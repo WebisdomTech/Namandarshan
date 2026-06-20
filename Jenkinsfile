@@ -9,11 +9,11 @@ pipeline {
             }
         }
 
-        // stage('Frontend Test') {
-        //     steps {
-        //         bat 'npm test'
-        //     }
-        // }
+        stage('Frontend Test') {
+            steps {
+                bat 'npm test'
+            }
+        }
 
         stage('Frontend Build') {
             steps {
@@ -29,12 +29,12 @@ pipeline {
             }
         }
 
-        // stage('Backend Test') {
-        //     steps {
-        //         dir('backend') {
-        //             bat 'npm test'
-        //         }
-        //     }
-        // }
+        stage('Backend Test') {
+            steps {
+                dir('backend') {
+                    bat 'npm test'
+                }
+            }
+        }
     }
 }
