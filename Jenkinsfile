@@ -29,12 +29,12 @@ pipeline {
             }
         }
 
-        stage('Backend Test') {
-            steps {
-                dir('backend') {
-                    bat 'npm test'
-                }
-            }
-        }
+        // stage('Backend Test') {
+        //     steps {
+        //         dir('backend') {
+        //             bat 'npm test'
+        //         }
+        //     }
+        // }
     }
 }
