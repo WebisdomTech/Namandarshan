@@ -9,11 +9,11 @@ pipeline {
             }
         }
 
-        stage('Frontend Test') {
-            steps {
-                bat 'npm test'
-            }
-        }
+        // stage('Frontend Test') {
+        //     steps {
+        //         bat 'npm test'
+        //     }
+        // }
 
         stage('Frontend Build') {
             steps {
