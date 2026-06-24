@@ -41,7 +41,7 @@ pipeline {
             steps {
                 bat 'npm install'
                 bat 'npx playwright install --with-deps'
-                bat 'npm run test:e2e -- tests/new-tests/home.spec.ts'
+                bat 'npx playwright test tests/new-tests --config=playwright.naman.config.ts'
             }
         }
     }
