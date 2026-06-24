@@ -40,6 +40,7 @@ pipeline {
         stage('Frontend E2E Test') {
             steps {
                 bat 'npm install'
+                bat 'npx playwright install --with-deps'
                 bat 'npm run test:e2e -- tests/new-tests/home.spec.ts'
             }
         }
