@@ -36,5 +36,12 @@ pipeline {
                 }
             }
         }
+
+        stage('Frontend E2E Test') {
+            steps {
+                bat 'npm install'
+                bat 'npm run test:e2e -- tests/new-tests/home.spec.ts'
+            }
+        }
     }
 }
