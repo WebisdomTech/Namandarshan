@@ -326,7 +326,7 @@ const Header = () => {
 
       {/* Mobile Menu */}
       {isMenuOpen && (
-        <div className="lg:hidden absolute top-full left-0 right-0 bg-white border-t border-border shadow-lg">
+        <div className="lg:hidden absolute top-full left-0 right-0 bg-white border-t border-border shadow-lg max-h-[calc(100svh-var(--header-height))] overflow-y-auto">
           <nav className="container mx-auto px-4 py-4">
             <div className="flex flex-col gap-2">
               {navLinks.map((link) => {
