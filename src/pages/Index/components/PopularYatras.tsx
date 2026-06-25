@@ -13,7 +13,7 @@ const PopularYatras = () => {
       id: "kedarnath",
       title: "Kedarnath Yatra",
       description: "A holy journey to the abode of Lord Shiva in the Himalayas.",
-      image: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/kedarnath-300x300_ftg56k.webp",
+      image: "/images/kedarnath-yatra-banner.jpg",
       link: "/kedarnath-yatra",
       duration: "5 Days / 4 Nights",
       location: "Uttarakhand"
@@ -22,7 +22,7 @@ const PopularYatras = () => {
       id: "vrindavan",
       title: "Vrindavan Yatra",
       description: "Experience the divine love of Radha and Krishna in Vrindavan.",
-      image: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/Mathura-Vrindavan-Spiritual-haven-for-devotees-Prem-Mandir-Image-3-300x200_epa3t3.webp",
+      image: "/assets/vrindavan_4k.png",
       link: "/vrindavan-yatra",
       duration: "3 Days / 2 Nights",
       location: "Uttar Pradesh"
@@ -31,7 +31,7 @@ const PopularYatras = () => {
       id: "ayodhya",
       title: "Ayodhya Yatra",
       description: "The birthplace of Lord Ram and spiritual capital of devotion.",
-      image: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/ram-murti_hlfmqw.jpg",
+      image: "/images/ayodhya-yatra-banner.jpg",
       link: "/ayodhya-yatra",
       duration: "3 Days / 2 Nights",
       location: "Ayodhya, UP"
@@ -40,7 +40,7 @@ const PopularYatras = () => {
       id: "chardham",
       title: "Char Dham Yatra",
       description: "One of the most sacred Hindu pilgrimages covering four divine abodes.",
-      image: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/badrinath-2-300x225_kqgg5s.jpg",
+      image: "/images/chardham-yatra-banner.jpg",
       link: "/char-dham-yatra",
       duration: "11 Days / 10 Nights",
       location: "Uttarakhand"

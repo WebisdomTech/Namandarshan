@@ -81,7 +81,7 @@ const JagannathYatra = () => {
                 {/* Hero Section */}
                 <div className="relative h-[400px] md:h-[500px] w-full">
                     <img
-                        src="https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/7.2-1_oy202e.jpg"
+                        src="/assets/jagannath_4k.png"
                         alt="Jagannath Puri Yatra"
                         className="w-full h-full object-cover"
                     />

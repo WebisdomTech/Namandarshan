@@ -163,6 +163,79 @@ const FilterPill = ({ label, slug }: { label: string, slug: string }) => {
   );
 };
 
+// Robust temple-matching utility to prevent cross-temple mismatches (e.g. Jain Dharamshala / Shankar Shree showing in other temples)
+const matchTemple = (item: any, targetSlug: string): boolean => {
+  const itemTemple = (item.temple || "").toLowerCase();
+  const pageSlug = (targetSlug || "").toLowerCase();
+
+  // 1. Strict substring check on normalized temple name/slug
+  const dbTempleNorm = itemTemple.replace(/[^a-z0-9]/g, "");
+  const slugNorm = pageSlug.replace(/[^a-z0-9]/g, "");
+
+  if (dbTempleNorm && slugNorm) {
+    if (dbTempleNorm.includes(slugNorm) || slugNorm.includes(dbTempleNorm)) {
+      return true;
+    }
+  }
+
+  // 2. Prevent mismatch of known primary temples
+  const getPrimaryKeyword = (str: string): string | null => {
+    const lower = str.toLowerCase();
+    if (lower.includes("badrinath")) return "badrinath";
+    if (lower.includes("kedarnath")) return "kedarnath";
+    if (lower.includes("somnath")) return "somnath";
+    if (lower.includes("mahakaleshwar") || lower.includes("ujjain")) return "mahakaleshwar";
+    if (lower.includes("kashi") || lower.includes("vishwanath") || lower.includes("varanasi")) return "kashi";
+    if (lower.includes("tirupati") || lower.includes("balaji")) return "tirupati";
+    if (lower.includes("ram-mandir") || lower.includes("ayodhya") || lower.includes("janmabhoomi")) {
+      if (lower.includes("krishna")) return "krishna-janmabhoomi";
+      return "ayodhya";
+    }
+    if (lower.includes("krishna-janmabhoomi")) return "krishna-janmabhoomi";
+    if (lower.includes("parasnath")) return "parasnath";
+    if (lower.includes("golden-temple") || lower.includes("amritsar")) return "golden-temple";
+    if (lower.includes("vaishno")) return "vaishno-devi";
+    if (lower.includes("salasar")) return "salasar";
+    if (lower.includes("sabarimala")) return "sabarimala";
+    return null;
+  };
+
+  const itemPrimary = getPrimaryKeyword(itemTemple);
+  const pagePrimary = getPrimaryKeyword(pageSlug);
+
+  if (itemPrimary && pagePrimary && itemPrimary !== pagePrimary) {
+    return false; // Confirmed mismatch between two known distinct temples
+  }
+
+  // 3. Fallback: Fuzzy word-based keyword matching with a solid stopWords set
+  const stopWords = new Set([
+    "the", "temple", "mandir", "near", "jyotirlinga", "jyotirling", "accommodation", 
+    "hotel", "ashram", "dharamshala", "devi", "dham", "sri", "shri", "shree", "yatra", 
+    "gate", "road", "bhawan", "niwas", "jain", "digambar", "shankar", "opp", "opposite", 
+    "hall", "street", "nagar", "chowk", "palace", "inn", "grand", "residency", "regency", 
+    "international", "house", "guest", "stay", "stays", "lounge", "villa", "resort", 
+    "resorts", "suites", "suite", "plaza", "castle", "lake", "view", "house", "mata", "ma"
+  ]);
+
+  const slugWords = pageSlug
+    .split("-")
+    .filter(word => word.length > 2 && !stopWords.has(word));
+
+  if (slugWords.length > 0) {
+    const getWords = (str: string) =>
+      (str || "").toLowerCase().split(/[^a-z0-9]+/).filter(w => w.length > 0);
+
+    const templeWords = getWords(itemTemple);
+
+    const hasKeywordMatch = slugWords.some(word => 
+      templeWords.includes(word)
+    );
+    if (hasKeywordMatch) return true;
+  }
+
+  return false;
+};
+
 const AccommodationLanding = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const [showSuggestions, setShowSuggestions] = useState(false);
@@ -213,44 +286,7 @@ const AccommodationLanding = () => {
   }, []);
 
   const getAccommodationCount = (templeName: string, templeSlug: string) => {
-    const slugNorm = (templeSlug || templeName || "").toLowerCase().replace(/[^a-z0-9]/g, "");
-    const activeSlug = templeSlug || templeName || "";
-
-    const matches = accommodations.filter((item) => {
-      const dbTempleNorm = (item.temple || "").toLowerCase().replace(/[^a-z0-9]/g, "");
-      const dbSlugNorm = (item.slug || "").toLowerCase().replace(/[^a-z0-9]/g, "");
-      const dbNameNorm = (item.name || "").toLowerCase().replace(/[^a-z0-9]/g, "");
-
-      if (dbTempleNorm.includes(slugNorm) || slugNorm.includes(dbTempleNorm) || dbSlugNorm.includes(slugNorm)) {
-        return true;
-      }
-
-      const stopWords = new Set(["the", "temple", "mandir", "near", "jyotirlinga", "jyotirling", "accommodation", "hotel", "ashram", "dharamshala", "dham", "yatra", "sri", "shri", "devi", "gate", "road", "bhawan", "niwas"]);
-      const slugWords = activeSlug
-        .toLowerCase()
-        .replace(/[^a-z0-9\s-]/g, "")
-        .split(/[\s-]+/)
-        .filter(word => word.length > 2 && !stopWords.has(word));
-
-      if (slugWords.length > 0) {
-        const getWords = (str: string) =>
-          (str || "").toLowerCase().split(/[^a-z0-9]+/).filter(w => w.length > 0);
-
-        const templeWords = getWords(item.temple);
-        const slugWordsList = getWords(item.slug);
-        const nameWords = getWords(item.name);
-
-        const hasKeywordMatch = slugWords.some(word =>
-          templeWords.includes(word) ||
-          slugWordsList.includes(word) ||
-          nameWords.includes(word)
-        );
-        if (hasKeywordMatch) return true;
-      }
-
-      return false;
-    });
-
+    const matches = accommodations.filter((item) => matchTemple(item, templeSlug || templeName || ""));
     return matches.length;
   };
 
@@ -281,7 +317,14 @@ const AccommodationLanding = () => {
 
     if (match) return match.slug;
 
-    const stopWords = new Set(["the", "temple", "mandir", "near", "jyotirlinga", "jyotirling", "accommodation", "hotel", "ashram", "dharamshala", "dham", "yatra", "sri", "shri", "devi", "gate", "road", "bhawan", "niwas"]);
+    const stopWords = new Set([
+      "the", "temple", "mandir", "near", "jyotirlinga", "jyotirling", "accommodation", 
+      "hotel", "ashram", "dharamshala", "devi", "dham", "sri", "shri", "shree", "yatra", 
+      "gate", "road", "bhawan", "niwas", "jain", "digambar", "shankar", "opp", "opposite", 
+      "hall", "street", "nagar", "chowk", "palace", "inn", "grand", "residency", "regency", 
+      "international", "house", "guest", "stay", "stays", "lounge", "villa", "resort", 
+      "resorts", "suites", "suite", "plaza", "castle", "lake", "view", "house", "mata", "ma"
+    ]);
     const dbWords = templeName
       .toLowerCase()
       .replace(/[^a-z0-9\s-]/g, "")
@@ -347,9 +390,6 @@ const AccommodationLanding = () => {
   }).length;
 
   const getCountText = (templeName: string, templeSlug: string) => {
-    const slugNorm = (templeSlug || templeName || "").toLowerCase().replace(/[^a-z0-9]/g, "");
-    const activeSlug = templeSlug || templeName || "";
-
     // Filter accommodations matching this temple and typeParam
     const matches = accommodations.filter((item) => {
       const itemType = (item.type || "").toLowerCase();
@@ -357,41 +397,7 @@ const AccommodationLanding = () => {
       const isTypeMatch = itemType.includes(targetType) || targetType.includes(itemType);
       if (!isTypeMatch) return false;
 
-      const dbTempleNorm = (item.temple || "").toLowerCase().replace(/[^a-z0-9]/g, "");
-      const dbSlugNorm = (item.slug || "").toLowerCase().replace(/[^a-z0-9]/g, "");
-      const dbNameNorm = (item.name || "").toLowerCase().replace(/[^a-z0-9]/g, "");
-
-      // Check strict match first
-      if (dbTempleNorm.includes(slugNorm) || slugNorm.includes(dbTempleNorm) || dbSlugNorm.includes(slugNorm)) {
-        return true;
-      }
-
-      // Fallback: Fuzzy word-based keyword matching (e.g. "golden", "kedarnath", "kashi", "tirupati")
-      const stopWords = new Set(["the", "temple", "mandir", "near", "jyotirlinga", "jyotirling", "accommodation", "hotel", "ashram", "dharamshala", "dham", "yatra", "sri", "shri", "devi", "gate", "road", "bhawan", "niwas"]);
-      const slugWords = activeSlug
-        .toLowerCase()
-        .replace(/[^a-z0-9\s-]/g, "")
-        .split(/[\s-]+/)
-        .filter(word => word.length > 2 && !stopWords.has(word));
-
-      if (slugWords.length > 0) {
-        const getWords = (str: string) =>
-          (str || "").toLowerCase().split(/[^a-z0-9]+/).filter(w => w.length > 0);
-
-        const templeWords = getWords(item.temple);
-        const slugWordsList = getWords(item.slug);
-        const nameWords = getWords(item.name);
-
-        // If at least one unique keyword matches, consider it a match
-        const hasKeywordMatch = slugWords.some(word =>
-          templeWords.includes(word) ||
-          slugWordsList.includes(word) ||
-          nameWords.includes(word)
-        );
-        if (hasKeywordMatch) return true;
-      }
-
-      return false;
+      return matchTemple(item, templeSlug || templeName || "");
     });
 
     const count = matches.length;
@@ -667,7 +673,7 @@ const AccommodationLanding = () => {
             {displayedFeatured.map((dharamshala) => (
               <div key={dharamshala.id} className="bg-white rounded-2xl border border-stone-200 shadow-sm p-4 flex flex-col md:flex-row gap-6 hover:shadow-md transition-shadow">
                 {/* Photo Placeholder */}
-                <div className="w-full md:w-56 h-48 md:h-auto rounded-xl overflow-hidden relative bg-[#ded7cc] flex items-center justify-center flex-shrink-0">
+                <div className="w-full md:w-56 h-48 md:h-44 rounded-xl overflow-hidden relative bg-[#ded7cc] flex items-center justify-center flex-shrink-0">
                   {dharamshala.image ? (
                     <img 
                       src={dharamshala.image} 

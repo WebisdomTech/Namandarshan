@@ -180,7 +180,7 @@ const PrasadamDetails = () => {
         body: JSON.stringify(orderData),
       });
       console.log("Response Status:", res.status);
-
+      
       if (res.ok) {
         const prasadamRes = await res.json();
         const packageData = {

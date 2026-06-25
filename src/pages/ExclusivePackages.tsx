@@ -9,7 +9,7 @@ import SEO from "@/components/SEO";
 const yatraPackages = [
     {
         title: "Char Dham Yatra",
-        image: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/badrinath-2-300x225_kqgg5s.jpg",
+        image: "/images/chardham-yatra-banner.jpg",
         duration: "11 Days / 10 Nights",
         location: "Uttarakhand",
         description: "One of the most sacred Hindu pilgrimages covering four divine abodes.",
@@ -25,7 +25,7 @@ const yatraPackages = [
     },
     {
         title: "Ayodhya Yatra",
-        image: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/ram-murti_hlfmqw.jpg",
+        image: "/images/ayodhya-yatra-banner.jpg",
         duration: "3 Days / 2 Nights",
         location: "Ayodhya, UP",
         description: "The birthplace of Lord Ram and spiritual capital of devotion.",
@@ -33,7 +33,7 @@ const yatraPackages = [
     },
     {
         title: "Kedarnath Yatra",
-        image: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/kedarnath-300x300_ftg56k.webp",
+        image: "/images/kedarnath-yatra-banner.jpg",
         duration: "5 Days / 4 Nights",
         location: "Uttarakhand",
         description: "A holy journey to the abode of Lord Shiva in the Himalayas.",
@@ -41,7 +41,7 @@ const yatraPackages = [
     },
     {
         title: "Jagannath Yatra",
-        image: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/7.2-1_oy202e.jpg",
+        image: "/assets/jagannath_4k.png",
         duration: "4 Days / 3 Nights",
         location: "Puri, Odisha",
         description: "Visit the sacred land of Mahaprabhu Jagannath.",
@@ -49,7 +49,7 @@ const yatraPackages = [
     },
     {
         title: "Vrindavan Yatra",
-        image: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/Mathura-Vrindavan-Spiritual-haven-for-devotees-Prem-Mandir-Image-3-300x200_epa3t3.webp",
+        image: "/assets/vrindavan_4k.png",
         duration: "3 Days / 2 Nights",
         location: "Uttar Pradesh",
         description: "Experience the divine love of Radha and Krishna in Vrindavan.",

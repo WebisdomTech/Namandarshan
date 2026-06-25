@@ -5,13 +5,14 @@ import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import { Helmet } from 'react-helmet-async';
 import { getApiUrl } from "@/utils/api";
-import { Clock, MapPin, CheckCircle2, ChevronDown, PlayCircle, Star, ShieldCheck, Sparkles, Calendar, Users, ArrowLeft, Home, ChevronRight } from "lucide-react";
+import { Clock, MapPin, CheckCircle2, ChevronDown, PlayCircle, Star, ShieldCheck, Sparkles, Calendar, Users, ArrowLeft, Home, ChevronRight, Music, Video } from "lucide-react";
 import { Link } from "react-router-dom";
 import SacredRitualProcess from "./components/SacredRitualProcess";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import PujaBookingModal from "@/components/booking/PujaBookingModal";
 import { ShareGuide } from "@/components/common/ShareGuide";
+import TempleCard from "@/pages/Temples/components/TempleCard";
 
 import PujaPricingTiers from "./components/PujaPricingTiers";
 import PujaBenefits from "./components/PujaBenefits";
@@ -43,6 +44,29 @@ const PujaDetails = () => {
     const [searchParams, setSearchParams] = useSearchParams();
     const formId = "puja-booking";
     const [isBookingModalOpen, setIsBookingModalOpen] = useState(searchParams.get("form") === formId);
+    const [suggestedTemples, setSuggestedTemples] = useState<any[]>([]);
+    const [templesLoading, setTemplesLoading] = useState(true);
+
+    useEffect(() => {
+        setTemplesLoading(true);
+        fetch(getApiUrl("/api/temples"))
+            .then(res => res.json())
+            .then(data => {
+                let list = [];
+                if (data.success && Array.isArray(data.data)) {
+                    list = data.data;
+                } else if (Array.isArray(data)) {
+                    list = data;
+                }
+                const shuffled = [...list].sort(() => 0.5 - Math.random());
+                setSuggestedTemples(shuffled.slice(0, 3));
+                setTemplesLoading(false);
+            })
+            .catch(err => {
+                console.error("Failed to load suggested temples:", err);
+                setTemplesLoading(false);
+            });
+    }, []);
 
     useEffect(() => {
         setIsBookingModalOpen(searchParams.get("form") === formId);
@@ -77,6 +101,20 @@ const PujaDetails = () => {
                     });
             });
     }, [slug]);
+
+    const getEmbedUrl = (url: string) => {
+        if (!url) return "";
+        if (url.includes("youtube.com/embed/")) return url;
+        if (url.includes("youtube.com/watch?v=")) {
+            const id = url.split("v=")[1]?.split("&")[0];
+            return `https://www.youtube.com/embed/${id}`;
+        }
+        if (url.includes("youtu.be/")) {
+            const id = url.split("youtu.be/")[1]?.split("?")[0];
+            return `https://www.youtube.com/embed/${id}`;
+        }
+        return url;
+    };
 
     const handleOpen = () => {
         setSearchParams(prev => {
@@ -224,9 +262,9 @@ const PujaDetails = () => {
                 keywords={puja.seoKeywords || ["Online Puja", puja.title, "Vedic Rituals", "Hindu Puja", puja.location]}
             />
             <Header />
-            <main className="flex-grow pt-[148px] lg:pt-[198px]">
+            <main className="flex-grow" style={{ paddingTop: "var(--header-height, 148px)" }}>
                 {/* Breadcrumbs - Non-sticky on Mobile, Sticky on Desktop */}
-                <div className="relative lg:sticky lg:top-[198px] z-40 bg-[#fffdf4] py-3 border-b border-stone-200 shadow-sm w-full mb-8">
+                <div className="puja-breadcrumbs-sticky z-40 bg-[#fffdf4] py-3 border-b border-stone-200 shadow-sm w-full mb-8">
                     <div className="container mx-auto px-4 max-w-7xl">
                         {/* Breadcrumb and Share */}
                         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
@@ -276,7 +314,7 @@ const PujaDetails = () => {
                 <div id="puja-content-start" />
 
                 {/* Full-width Sticky Nav Anchors - Sticky Block 2 */}
-                <div className="sticky top-[140px] lg:top-[278px] z-40 bg-white/95 backdrop-blur-md border-b border-stone-200 shadow-sm mb-12">
+                <div className="puja-tabs-sticky z-40 bg-white/95 backdrop-blur-md border-b border-stone-200 shadow-sm mb-12">
                     <div className="container mx-auto px-4 max-w-7xl">
                         <div id="puja-tabs-nav" className="flex justify-between items-center text-sm font-bold text-stone-500 overflow-x-auto whitespace-nowrap gap-6 no-scrollbar pt-3">
                             {[
@@ -369,6 +407,49 @@ const PujaDetails = () => {
                                 <PujaPricingTiers onBook={handleBooking} />
                             </div>
 
+                            {/* Audio Player */}
+                            {puja.audioUrl && (
+                                <div id="audio" className="scroll-mt-80 bg-white rounded-3xl p-8 shadow-sm border border-stone-200">
+                                    <div className="flex items-center gap-3 mb-6">
+                                        <div className="w-12 h-12 rounded-2xl bg-orange-100 flex items-center justify-center">
+                                            <Music className="w-6 h-6 text-orange-600" />
+                                        </div>
+                                        <h3 className="font-display text-2xl font-bold text-stone-900">
+                                            Listen to {puja.title}
+                                        </h3>
+                                    </div>
+                                    <div className="bg-stone-50 p-6 rounded-2xl border border-stone-100">
+                                        <audio controls className="w-full">
+                                            <source src={puja.audioUrl} type="audio/mpeg" />
+                                            Your browser does not support the audio element.
+                                        </audio>
+                                    </div>
+                                </div>
+                            )}
+
+                            {/* Watch Video */}
+                            {puja.videoUrl && (
+                                <div id="video" className="scroll-mt-80 bg-white rounded-3xl p-8 shadow-sm border border-stone-200">
+                                    <div className="flex items-center gap-3 mb-6">
+                                        <div className="w-12 h-12 rounded-2xl bg-orange-100 flex items-center justify-center">
+                                            <Video className="w-6 h-6 text-orange-600" />
+                                        </div>
+                                        <h3 className="font-display text-2xl font-bold text-stone-900">
+                                            Watch {puja.title} Video
+                                        </h3>
+                                    </div>
+                                    <div className="relative rounded-2xl overflow-hidden shadow-md aspect-video max-w-3xl mx-auto border border-stone-100 bg-black">
+                                        <iframe
+                                            src={getEmbedUrl(puja.videoUrl)}
+                                            title={puja.title}
+                                            className="absolute inset-0 w-full h-full"
+                                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                            allowFullScreen
+                                        ></iframe>
+                                    </div>
+                                </div>
+                            )}
+
                             <div id="reviews" className="scroll-mt-80">
                                 <PujaTestimonials puja={puja} />
                             </div>
@@ -454,6 +535,26 @@ const PujaDetails = () => {
                 {/* 10. Related Pujas (Mobile Only) */}
                 <div id="related" className="container mx-auto px-4 max-w-7xl scroll-mt-48 lg:hidden">
                     <RelatedPujas currentSlug={slug} />
+                </div>
+
+                {/* Suggested Temples Section */}
+                <div className="container mx-auto px-4 max-w-7xl mt-12 mb-16">
+                    <h3 className="font-display text-2xl font-bold text-stone-900 mb-6 flex items-center gap-2">
+                        <span>🕉</span> Suggested Temples to Explore
+                    </h3>
+                    {templesLoading ? (
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                            {[1, 2, 3].map((n) => (
+                                <div key={n} className="h-80 bg-white rounded-3xl border border-stone-250 animate-pulse shadow-sm" />
+                            ))}
+                        </div>
+                    ) : (
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                            {suggestedTemples.map((temple) => (
+                                <TempleCard key={temple._id} temple={temple} />
+                            ))}
+                        </div>
+                    )}
                 </div>
             </main>
 

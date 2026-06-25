@@ -260,6 +260,13 @@ const AccommodationDetails = () => {
                   )}
                 </p>
               )}
+
+              {/* Catchphrase / Subtitle */}
+              {stay.subtitle && (
+                <p className="text-stone-600 text-sm md:text-base font-semibold italic mt-3.5 pl-3 border-l-2 border-[#D77E1E]/40 max-w-2xl">
+                  "{stay.subtitle}"
+                </p>
+              )}
             </div>
 
             {/* Premium Ratings Bubble */}

@@ -90,7 +90,7 @@ const CharDhamYatra = () => {
                 {/* Hero Section */}
                 <div className="relative h-[400px] md:h-[500px] w-full">
                     <img
-                        src="https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/badrinath-2-300x225_kqgg5s.jpg"
+                        src="/images/chardham-yatra-banner.jpg"
                         alt="Char Dham Yatra"
                         className="w-full h-full object-cover"
                     />

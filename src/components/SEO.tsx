@@ -32,7 +32,14 @@ const SEO = ({
         if (typeof window === 'undefined') return null;
 
         const urlParams = new URLSearchParams(window.location.search);
-        const path = window.location.pathname;
+        let path = window.location.pathname;
+
+        // Clean path of multiple dashes and leading/trailing dashes in segments
+        path = path.replace(/-+/g, '-');
+        path = path.split('/').map(segment => {
+            return segment.replace(/^-+/, '').replace(/-+$/, '');
+        }).join('/');
+
         const normPath = path.endsWith('/') ? path : `${path}/`;
 
         // 1. Tracking Rule: If 'trk' parameter is present, canonical is the homepage
@@ -60,7 +67,15 @@ const SEO = ({
             '/darshan/jagannath-temple-vipdarshan/': '/temples/jagannath-temple',
             '/darshan/vontimitta-kodandarama-swamy-temple-vipdarshan/': '/temples/vontimitta-kodandarama-swamy-temple',
             '/darshan/shri-siddhivinayak-ganapati-temple-vipdarshan/': '/temples/siddhivinayak-temple',
-            '/darshan/yaganti-uma-maheswara-temple-vipdarshan/': '/temples/yaganti-uma-maheswara-temple'
+            '/darshan/yaganti-uma-maheswara-temple-vipdarshan/': '/temples/yaganti-uma-maheswara-temple',
+            '/darshan/shahji-temple-vipdarshan/': '/temples/shahji-temple',
+            '/darshan/divine-darshan-at-shree-krishna-janmabhoomi-vipdarshan/': '/temples/shree-krishna-janmabhoomi-temple',
+            '/darshan/rangji-temple-vipdarshan/': '/temples/rangji-temple',
+            '/darshan/sabarimala-sastha-temple-pathanamthitta-vipdarshan/': '/temples/sabarimala-temple',
+            '/darshan/mahakaleshwar-jyotirlinga-ujjain-vipdarshan/': '/temples/mahakaleshwar-jyotirlinga-temple',
+            '/darshan/trimbakeshwar-jyotirlinga-vipdarshan/': '/temples/trimbakeshwar-jyotirlinga-temple',
+            '/darshan/jagannath-temple-darshan-vipdarshan/': '/temples/jagannath-temple',
+            '/darshan/jagannath-temple-darshan/': '/temples/jagannath-temple'
         };
 
         if (darshanMappings[normPath]) {
@@ -73,7 +88,9 @@ const SEO = ({
             '/live-darshan/kedarnath-temple/': '/temples/kedarnath-temple',
             '/live-darshan/tirupati-balaji/': '/temples/tirupati-balaji-temple',
             '/live-darshan/ram-mandir/': '/temples/ram-mandir',
-            '/live-darshan/mahakaleshwar/': '/temples/mahakaleshwar-temple'
+            '/live-darshan/mahakaleshwar/': '/temples/mahakaleshwar-temple',
+            '/live-darshan/badrinath-temple/': '/temples/badrinath-temple',
+            '/live-darshan/salasar-dham/': '/temples/salasar-dham-temple'
         };
 
         if (liveMappings[normPath]) {
