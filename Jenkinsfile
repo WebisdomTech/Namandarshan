@@ -36,5 +36,13 @@ pipeline {
                 }
             }
         }
+
+        stage('Frontend E2E Test') {
+            steps {
+                bat 'npm install'
+                bat 'npx playwright install --with-deps'
+                bat 'npx playwright test tests/new-tests --config=playwright.naman.config.ts'
+            }
+        }
     }
 }
