@@ -760,7 +760,7 @@ const AartiDetailPage = () => {
               )}
 
               {/* Listen Audio */}
-              {aarti.audioUrl && (
+              {/* {aarti.audioUrl && (
                 <div className="bg-white rounded-[32px] p-8 md:p-12 shadow-sm border border-orange-100">
                   <div className="flex items-center gap-3 mb-6">
                     <div className="w-12 h-12 rounded-2xl bg-orange-100 flex items-center justify-center">
@@ -782,7 +782,7 @@ const AartiDetailPage = () => {
                     </div>
                   </div>
                 </div>
-              )}
+              )} */}
 
               {/* Watch Video */}
               {aarti.videoUrl && (
@@ -950,13 +950,20 @@ const AartiDetailPage = () => {
                     const foundRaw = isString ? allAartis.find((a: any) => a.slug === slug) : null;
                     const found = foundRaw ? getTranslatedAarti(foundRaw, isHindi) : null;
                     
-                    const title = found 
-                      ? (isHindi ? found.title?.hindi : found.title?.english) || found.title?.english || found.title
-                      : isString ? formatSlug(item) : item.title;
+                    // const title = found 
+                    //   ? (isHindi ? found.title?.hindi : found.title?.english) || found.title?.english || found.title
+                    //   : isString ? formatSlug(item) : item.title;
 
+                    const title = found 
+                      ? (isHindi ? found.title?.hindi : found.title?.english) || found.title?.english || found.title?.hindi || ""
+                      : isString ? formatSlug(item) : (typeof item.title === 'string' ? item.title : item.title?.english || "");
+                      
+                    // const deity = found 
+                    //   ? (isHindi ? found.deity?.hindi : found.deity?.english) || found.deity?.english || found.deity
+                    //   : isString ? "" : item.deity;
                     const deity = found 
-                      ? (isHindi ? found.deity?.hindi : found.deity?.english) || found.deity?.english || found.deity
-                      : isString ? "" : item.deity;
+  ? (isHindi ? found.deity?.hindi : found.deity?.english) || found.deity?.english || found.deity?.hindi || ""
+  : isString ? "" : (typeof item.deity === 'string' ? item.deity : item.deity?.english || "");
 
                     const thumbnail = found ? found.thumbnail : (isString ? "" : item.thumbnail);
 
