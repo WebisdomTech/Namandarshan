@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+
 import { useParams, Link, useSearchParams, useLocation } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { getApiUrl } from "@/utils/api";
@@ -41,7 +42,7 @@ const DarshanBookingPage = () => {
     // URL Tracking Logic
     const formId = `booking-darshan-${slug}`;
     const [isBookingOpen, setIsBookingOpen] = useState(searchParams.get("form") === formId);
-
+    const [darshanType, setDarshanType] = useState<"guided" | "full">("full");
     const [showBhimashankarNotice, setShowBhimashankarNotice] = useState(false);
     const isYatraTemple = slug === "dwarkadhish-darshan-vipdarshan" || slug === "somnath-jyotirlinga-darshan-vipdarshan";
     const hideGuidedDarshan = slug === "dwarkadhish-darshan-vipdarshan";
@@ -57,13 +58,14 @@ const DarshanBookingPage = () => {
         setIsBookingOpen(searchParams.get("form") === formId);
     }, [searchParams, formId]);
 
-    const handleOpen = () => {
-        setSearchParams(prev => {
-            const newParams = new URLSearchParams(prev);
-            newParams.set("form", formId);
-            return newParams;
-        }, { replace: false });
-    };
+    const handleOpen = (selectedType: "guided" | "full") => {
+    setDarshanType(selectedType);
+    setSearchParams(prev => {
+        const newParams = new URLSearchParams(prev);
+        newParams.set("form", formId);
+        return newParams;
+    }, { replace: false });
+};
 
     const handleClose = () => {
         setSearchParams(prev => {
@@ -245,9 +247,10 @@ const DarshanBookingPage = () => {
                 isOpen={isBookingOpen}
                 onClose={handleClose}
                 type="darshan"
+                darshanType={darshanType}
                 serviceName={temple ? temple.name : ""}
-                serviceId={slug}
-            />
+    serviceId={slug}
+/>
 
             {/* Bhimashankar Special Notice Popup */}
             <Dialog open={showBhimashankarNotice} onOpenChange={setShowBhimashankarNotice}>
@@ -387,24 +390,24 @@ const DarshanBookingPage = () => {
 
                         <div className="flex flex-col sm:flex-row gap-4">
 
+                        
                         {!hideGuidedDarshan && (
-                            <Button
-                            className="w-full md:w-auto px-6 py-4 text-lg font-bold bg-orange-500 hover:bg-orange-600 shadow-lg hover:shadow-xl transition-all rounded-xl h-auto whitespace-normal break-words"
-                            onClick={handleOpen}
+                        <Button
+                                className="w-full md:w-auto px-6 py-4 text-lg font-bold bg-orange-500 hover:bg-orange-600 shadow-lg hover:shadow-xl transition-all rounded-xl h-auto whitespace-normal break-words"
+                                onClick={() => handleOpen("guided")}
                             >
-                            Book Guided Darshan
+                                Book Guided Darshan
                             </Button>
-                        )}
+                            )}
 
-                        <div className="w-full md:w-auto">
+                            <div className="w-full md:w-auto">
                             <Button
                             className="w-full px-6 py-4 text-lg font-bold bg-orange-500 hover:bg-orange-600 text-white shadow-lg hover:shadow-xl transition-all rounded-xl h-auto whitespace-normal break-words"
-                            onClick={handleOpen}
+                            onClick={() => handleOpen("full")}
                             >
                             {isYatraTemple ? "Book Full Yatra Package" : "Book Full Package"}
                             </Button>
-                        </div>
-
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -603,8 +606,8 @@ const DarshanBookingPage = () => {
                                     <li
                                         key={idx}
                                         className={className}
-                                        onClick={isBookCta ? handleOpen : undefined}
-                                    >
+                                        onClick={isBookCta ? () => handleOpen("guided") : undefined}
+                                        >
                                         <span className="mt-1 flex-shrink-0">{icon}</span>
                                         <span>{point}</span>
                                     </li>
@@ -733,7 +736,7 @@ const DarshanBookingPage = () => {
                         <Button
                             size="lg"
                             className="bg-orange-500 hover:bg-orange-600 text-white font-bold text-lg px-12 py-6 rounded-lg shadow-lg hover:shadow-xl transition-all"
-                            onClick={handleOpen}
+                             onClick={() => handleOpen("guided")}
                         >
                             Book Guided Darshan
                         </Button>
@@ -850,7 +853,7 @@ const DarshanBookingPage = () => {
 
                             {temple.crowdFreeExperience.ctaText && (
                                 <button
-                                    onClick={handleOpen}
+                                     onClick={() => handleOpen("guided")}
                                     className="mt-6 w-full md:w-auto px-8 py-3 bg-orange-500 hover:bg-orange-600 text-white font-bold text-lg rounded-xl transition-all shadow-md flex items-center justify-center gap-2 h-auto whitespace-normal break-words"
                                 >
                                     <span>🕉️</span>

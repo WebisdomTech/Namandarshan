@@ -18,12 +18,13 @@ interface BookingModalProps {
     onClose: () => void;
     title?: string;
     type?: string; // 'general', 'yatra', 'darshan', 'temple', etc.
+    darshanType?: "guided" | "full";
     serviceName?: string;
     serviceId?: string; // Slug for redirection
     initialRequest?: string;
 }
 
-const BookingModal = ({ isOpen, onClose, title, type = "general", serviceName, serviceId, initialRequest }: BookingModalProps) => {
+const BookingModal = ({ isOpen, onClose, title, type = "general", darshanType, serviceName, serviceId, initialRequest }: BookingModalProps) => {
     const { user } = useAuth();
     const [searchParams, setSearchParams] = useSearchParams();
     const navigate = useNavigate();
@@ -78,6 +79,7 @@ const BookingModal = ({ isOpen, onClose, title, type = "general", serviceName, s
 
         const bookingData = {
             type,
+            darshanType,
             serviceId,
             serviceName: serviceName || title || "General Inquiry",
             userDetails: {

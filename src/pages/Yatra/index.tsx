@@ -11,6 +11,7 @@ import { getApiUrl } from "@/utils/api";
 import { MapPin, Calendar, Users, ArrowRight, ShieldCheck, Star, Car, Sparkles } from "lucide-react";
 import { Link, useSearchParams } from "react-router-dom";
 import { Button } from "@/components/ui/button";
+import KanwarYatra from "./KanwarYatra";
 import {
     Carousel,
     CarouselContent,
