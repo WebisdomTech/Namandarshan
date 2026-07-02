@@ -300,7 +300,7 @@ const AartiPage = () => {
                         </div>
 
                         <h2 className="text-2xl font-black text-white leading-tight">
-                          {aarti.title.hindi}
+                          {aarti.title.hindi ? aarti.title.hindi.replace(/\bLyrics\b/gi, "लिरिक्स").trim() : ""}
                         </h2>
 
                         <p className="text-orange-100 text-sm mt-1">

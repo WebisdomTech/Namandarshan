@@ -8,6 +8,7 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import LinkifiedText from "@/components/common/LinkifiedText";
+import { formatDarshanName } from "@/utils/slugUtils";
 import { ShareGuide } from "@/components/common/ShareGuide";
 import InternationalTemple from "../../InternationalTemple";
 
@@ -72,7 +73,7 @@ const DarshanNestedLayout = () => {
 
     const fixCase = (text: string) => text ? text.replace(/jyotirlinga/gi, 'Jyotirlinga') : text;
 
-    let pageTitle = `${temple?.name || "Temple"} Darshan Assistance`;
+    let pageTitle = `${formatDarshanName(temple?.name || "Temple")} Assistance`;
     if (slug?.includes('ram-mandir')) {
         pageTitle = "Ayodhya Ram Mandir Darshan Assistance";
     } else if (slug?.includes('somnath-jyotirlinga')) {
@@ -106,7 +107,7 @@ const DarshanNestedLayout = () => {
                         <div className="aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl relative">
                             <img
                                 src={temple.image || "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80"}
-                                alt={`${temple.name} - ${temple.location}. View from the front Entrance.`}
+                                alt={`${formatDarshanName(temple.name)} - ${temple.location}. View from the front Entrance.`}
                                 className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                             />
                             <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-60"></div>
@@ -210,7 +211,7 @@ const DarshanNestedLayout = () => {
             <BookingModal
                 isOpen={isBookingOpen}
                 onClose={handleClose}
-                title={temple?.name}
+                title={formatDarshanName(temple?.name)}
                 type="darshan"
             />
         </div>

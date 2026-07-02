@@ -11,5 +11,16 @@ export const generateSlug = (name: string, type: 'temple' | 'darshan' | 'puja' |
         slug += suffix;
     }
 
+
     return slug;
 };
+
+export const formatDarshanName = (name: string): string => {
+    if (!name) return "";
+    const trimmed = name.trim();
+    if (!/darshan/i.test(trimmed)) {
+        return `${trimmed} Darshan`;
+    }
+    return trimmed;
+};
+

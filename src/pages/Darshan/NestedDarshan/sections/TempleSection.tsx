@@ -1,6 +1,8 @@
 import { useOutletContext } from 'react-router-dom';
-import { Clock, AlarmClock, Star } from 'lucide-react';
+import { Clock, AlarmClock, Star, HandHeart } from 'lucide-react';
 import LinkifiedText from '@/components/common/LinkifiedText';
+import { formatDarshanName } from '@/utils/slugUtils';
+import { Button } from '@/components/ui/button';
 
 const TempleSection: React.FC = () => {
     const { temple, fixCase } = useOutletContext<{ temple: any; fixCase: (t: string) => string }>();
@@ -10,7 +12,7 @@ const TempleSection: React.FC = () => {
             <section id="Temple" className="scroll-mt-32">
                 <h2 className="font-display text-2xl md:text-3xl font-bold text-orange-500 mb-6 flex items-center gap-3">
                     <span className="text-3xl">🕉</span>
-                    About {temple.name}
+                    About {formatDarshanName(temple.name)}
                 </h2>
                 <div className="space-y-6 text-lg text-gray-700 leading-relaxed">
                     {temple.historyArchitectureDesc && (
@@ -20,10 +22,10 @@ const TempleSection: React.FC = () => {
                     {/* SEO "Smart Play" Strategy Section for VIP Darshan Search Intent */}
                     <div className="mt-8 bg-amber-50/60 p-6 rounded-2xl border border-amber-100">
                         <h3 className="font-display text-2xl font-bold text-amber-900 mb-4">
-                            Looking for VIP Darshan at {temple.name}?
+                            Looking for VIP Darshan at {formatDarshanName(temple.name)}?
                         </h3>
                         <p className="mb-4">
-                            Many devotees search for VIP Darshan or Special Darshan at {temple.name}. Please note that queue management is strictly handled by temple authorities, and skip-the-line access is not permitted. Instead, we elevate your visit with our Guided Darshan Assistance, ensuring you have a Pandit Ji by your side to navigate the complex and explain its rich history.
+                            Many devotees search for VIP Darshan or Special Darshan at {formatDarshanName(temple.name)}. Please note that queue management is strictly handled by temple authorities, and skip-the-line access is not permitted. Instead, we elevate your visit with our Guided Darshan Assistance, ensuring you have a Pandit Ji by your side to navigate the complex and explain its rich history.
                         </p>
                         <p>
                             <strong>Understanding the difference between a VIP Darshan and our Guided Assistance:</strong> While a VIP Darshan (which we do not offer) focuses solely on bypassing the crowd, our Guided Darshan Assistance focuses on spiritual enrichment. You will proceed through standard queues, but with the dedicated support of a local Pandit Ji who knows the temple's daily rituals intimately.
@@ -38,7 +40,7 @@ const TempleSection: React.FC = () => {
                     <Star className="w-7 h-7 text-orange-500 fill-none" />
                     Types of Darshan
                 </h2>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-6">
                     <div className="bg-white p-6 rounded-2xl border border-orange-100/80 shadow-sm hover:shadow-md transition-all duration-300">
                         <h3 className="font-display text-xl font-bold text-gray-900 mb-2">General Darshan</h3>
                         <p className="text-gray-600 text-sm md:text-base leading-relaxed">
@@ -57,21 +59,33 @@ const TempleSection: React.FC = () => {
                             Special access passes to sit or stand within the temple during the morning, noon, or evening Aartis.
                         </p>
                     </div>
-                    <div className="bg-white p-6 rounded-2xl border border-orange-100/80 shadow-sm hover:shadow-md transition-all duration-300">
-                        <h3 className="font-display text-xl font-bold text-gray-900 mb-2">Personalized Darshan Support</h3>
-                        <p className="text-gray-600 text-sm md:text-base leading-relaxed">
-                            Guided walkthrough and assistance by local experts to assist with custom rituals, priority passes, and smooth movement inside the temple complex.
-                        </p>
+                </div>
+
+                {/* Small Banner Type for Guided Darshan Support */}
+                <div className="bg-gradient-to-r from-orange-50 via-amber-50 to-orange-50 p-6 md:p-8 rounded-2xl border border-orange-200/80 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                    <div className="flex items-start gap-4">
+                        <div className="w-12 h-12 rounded-2xl bg-orange-500 text-white flex items-center justify-center flex-shrink-0 shadow-md">
+                            <HandHeart className="w-6 h-6" />
+                        </div>
+                        <div>
+                            <h3 className="font-display text-xl md:text-2xl font-bold text-gray-900 mb-1">
+                                Guided Darshan Support
+                            </h3>
+                            <p className="text-gray-700 text-base md:text-lg leading-relaxed">
+                                Assistance with darshan planning and temple visit coordination for a seamless experience.
+                            </p>
+                        </div>
                     </div>
                 </div>
             </section>
+
 
             {/* Significance Section */}
             {temple.significance && (temple.significance.title || temple.significance.description || (temple.significance.points && temple.significance.points.length > 0)) && (
                 <section>
                     <h2 className="font-display text-2xl md:text-3xl font-bold text-orange-500 mb-6 flex items-center gap-3">
                         <span className="text-3xl">✨</span>
-                        {temple.significance.title || `Significance of ${temple.name}`}
+                        {temple.significance.title || `Significance of ${formatDarshanName(temple.name)}`}
                     </h2>
                     <div className="space-y-4 text-lg text-gray-700 leading-relaxed">
                         {temple.significance.description && <LinkifiedText text={fixCase(temple.significance.description)} />}
@@ -101,7 +115,7 @@ const TempleSection: React.FC = () => {
                     <div>
                         {(!temple.scheduleSummer?.length && !temple.scheduleWinter?.length) && (
                             <>
-                                <h3 className="font-bold text-xl text-gray-800 mb-6">{temple.name} Darshan Timing</h3>
+                                <h3 className="font-bold text-xl text-gray-800 mb-6">{formatDarshanName(temple.name)} Timing</h3>
                                 <div className="space-y-4 text-gray-700">
                                     {temple.schedule && temple.schedule.length > 0 ? (
                                         temple.schedule.map((slot: any, index: number) => (
@@ -159,7 +173,7 @@ const TempleSection: React.FC = () => {
                         <div className="w-full aspect-video bg-amber-50/50 rounded-xl overflow-hidden flex items-center justify-center relative p-2">
                             <img
                                 src={temple.mapImage || "https://t4.ftcdn.net/jpg/04/14/66/60/360_F_414666045_L7y5u0b1h1d3b0b1h1d3b0b1h1d3b0b1.jpg"}
-                                alt={`${temple.name} Map Image`}
+                                alt={`${formatDarshanName(temple.name)} Map Image`}
                                 className="w-auto h-auto max-w-full max-h-full object-contain rounded-lg border-4 border-double border-amber-200 shadow-md hover:scale-105 transition-all duration-500"
                             />
                         </div>
