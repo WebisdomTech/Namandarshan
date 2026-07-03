@@ -51,7 +51,7 @@ const heroSlides: HeroSlide[] = [
     image: "assets/Home_page_banner/Front_Kanwar_Yatra.png",
     tagline: "Join Us for an Unforgettable Spiritual Journey",
     heading: "Kanwar Yatra",
-    cta: "Begin Your Journe",
+    cta: "Begin Your Journey",
     path: "/kanwar-yatra",
   },
   {
