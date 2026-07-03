@@ -182,8 +182,9 @@ const AccommodationDetails = () => {
   return (
     <div className="min-h-screen flex flex-col bg-[#F5F5F9] font-sans text-stone-800">
       <SEO
-        title={`${stay.name} Stays Near ${stay.temple || temple_name?.replace(/-/g, ' ')} | Naman Darshan`}
+        title={stay.seoTitle || `${stay.name} Stays Near ${stay.temple || temple_name?.replace(/-/g, ' ')} | Naman Darshan`}
         description={stay.metaDescription || `Reserve your room at ${stay.name} close to ${stay.temple} with Naman Darshan.`}
+        keywords={stay.seoKeywords}
       />
       <Header />
 

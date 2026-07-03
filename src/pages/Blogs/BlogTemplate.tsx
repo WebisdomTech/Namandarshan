@@ -41,6 +41,7 @@ interface BlogData {
     seoTitle?: string;
     seoDescription?: string;
     seoKeywords?: string[];
+    structuredData?: any;
 }
 
 const BlogTemplate = () => {
@@ -149,6 +150,7 @@ const BlogTemplate = () => {
                 description={blog.seoDescription || blog.excerpt}
                 keywords={blog.seoKeywords || [blog.category, ...blog.tags]}
                 image={blog.featuredImage}
+                structuredData={blog.structuredData}
             />
             <Header />
 

@@ -45,7 +45,7 @@ const DarshanBookingPage = () => {
     const [darshanType, setDarshanType] = useState<"guided" | "full">("full");
     const [showBhimashankarNotice, setShowBhimashankarNotice] = useState(false);
     const isYatraTemple = slug === "dwarkadhish-darshan-vipdarshan" || slug === "somnath-jyotirlinga-darshan-vipdarshan";
-    const hideGuidedDarshan = slug === "dwarkadhish-darshan-vipdarshan";
+    const hideGuidedDarshan = false;
     useEffect(() => {
         if (slug === 'bhimashankar-temple-vipdarshan') {
             setShowBhimashankarNotice(true);
@@ -579,6 +579,29 @@ const DarshanBookingPage = () => {
                                 </div>
                             ))}
                         </div>
+
+                        {/* Small Banner Type for Guided Darshan Support */}
+                        <div className="bg-gradient-to-r from-orange-50 via-amber-50 to-orange-50 p-6 md:p-8 rounded-2xl border border-orange-200/80 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-6 mt-8">
+                            <div className="flex items-start gap-4">
+                                <div className="w-12 h-12 rounded-2xl bg-orange-500 text-white flex items-center justify-center flex-shrink-0 shadow-md">
+                                    <HandHeart className="w-6 h-6" />
+                                </div>
+                                <div>
+                                    <h3 className="font-display text-xl md:text-2xl font-bold text-gray-900 mb-1">
+                                        Guided Darshan Support
+                                    </h3>
+                                    <p className="text-gray-700 text-base md:text-lg leading-relaxed">
+                                        Assistance with darshan planning and temple visit coordination for a seamless experience.
+                                    </p>
+                                </div>
+                            </div>
+                            <Button
+                                onClick={handleOpen}
+                                className="w-full md:w-auto px-6 py-3 bg-orange-500 hover:bg-orange-600 text-white font-bold text-base rounded-xl transition-all shadow-md flex-shrink-0 h-auto whitespace-normal"
+                            >
+                                Book Guided Support
+                            </Button>
+                        </div>
                     </section>
                 )}
 
@@ -730,16 +753,6 @@ const DarshanBookingPage = () => {
                                 <p className="text-gray-600 leading-relaxed text-sm">{item.desc}</p>
                             </div>
                         ))}
-                    </div>
-
-                    <div className="mt-12 flex justify-center">
-                        <Button
-                            size="lg"
-                            className="bg-orange-500 hover:bg-orange-600 text-white font-bold text-lg px-12 py-6 rounded-lg shadow-lg hover:shadow-xl transition-all"
-                             onClick={() => handleOpen("guided")}
-                        >
-                            Book Guided Darshan
-                        </Button>
                     </div>
                 </section>
 

@@ -16,9 +16,43 @@ import ChadhavaCard from "@/pages/Chadhava/components/ChadhavaCard";
 
 const getTranslatedAarti = (rawAarti: any, isHindi: boolean) => {
   if (!rawAarti) return null;
-  if (isHindi) return rawAarti;
 
   const translated = { ...rawAarti };
+
+  if (translated.title && typeof translated.title === 'object') {
+    if (isHindi && translated.title.hindi) {
+      translated.title = {
+        ...translated.title,
+        hindi: translated.title.hindi.replace(/\bLyrics\b/gi, "लिरिक्स").trim()
+      };
+    }
+  }
+
+  if (rawAarti.about && typeof rawAarti.about === 'object') {
+    translated.about = isHindi 
+      ? (rawAarti.about.hindi || "") 
+      : (rawAarti.about.english || rawAarti.about.hindi || "");
+  }
+
+  if (rawAarti.spiritualSignificance && typeof rawAarti.spiritualSignificance === 'object') {
+    translated.spiritualSignificance = isHindi 
+      ? (rawAarti.spiritualSignificance.hindi || "") 
+      : (rawAarti.spiritualSignificance.english || rawAarti.spiritualSignificance.hindi || "");
+  }
+
+  if (rawAarti.bestTime && typeof rawAarti.bestTime === 'object') {
+    translated.bestTime = isHindi 
+      ? (rawAarti.bestTime.hindi || "") 
+      : (rawAarti.bestTime.english || rawAarti.bestTime.hindi || "");
+  }
+
+  if (rawAarti.howToSing && typeof rawAarti.howToSing === 'object') {
+    translated.howToSing = isHindi 
+      ? (rawAarti.howToSing.hindi || "") 
+      : (rawAarti.howToSing.english || rawAarti.howToSing.hindi || "");
+  }
+
+  if (isHindi) return translated;
 
   if (rawAarti.slug === "शिव-जी-की-आरती–ॐ-जय-शिव-ओंकारा-Lyrics") {
     translated.title = {
@@ -419,9 +453,11 @@ const AartiDetailPage = () => {
   return (
     <div className="min-h-screen flex flex-col bg-stone-50">
       <SEO
-        title={isHindi ? aarti.title.hindi : aarti.title.english}
-        description={isHindi ? aarti.deity.hindi : aarti.deity.english}
+        title={aarti.seoTitle || (isHindi ? aarti.title.hindi : aarti.title.english)}
+        description={aarti.seoDescription || (isHindi ? aarti.deity.hindi : aarti.deity.english)}
+        keywords={aarti.seoKeywords}
         schemas={buildSchemas()}
+        structuredData={aarti.structuredData}
       />
 
       <Header />
@@ -447,7 +483,9 @@ const AartiDetailPage = () => {
 
               {/* H1 Title: Strict SEO Format */}
               <h1 className="text-3xl md:text-5xl lg:text-6xl font-black tracking-tight leading-tight mb-4">
-                {isHindi ? aarti.title.hindi : aarti.title.english} Lyrics in Hindi | English | Meaning, Benefits & Spiritual Significance
+                {isHindi 
+                  ? `${aarti.title.hindi || aarti.title.english} लिरिक्स हिंदी में | अंग्रेजी | अर्थ, लाभ और आध्यात्मिक महत्व`
+                  : `${aarti.title.english} Lyrics in Hindi | English | Meaning, Benefits & Spiritual Significance`}
               </h1>
 
               <p className="text-orange-100 text-lg max-w-2xl mb-8">
@@ -541,7 +579,7 @@ const AartiDetailPage = () => {
                       <Sparkles className="w-6 h-6 text-orange-600" />
                     </div>
                     <h2 className="text-2xl md:text-3xl font-black text-stone-900">
-                      About {isHindi ? aarti.title.hindi : aarti.title.english}
+                      {isHindi ? `${aarti.title.hindi || aarti.title.english} के बारे में` : `About ${aarti.title.english}`}
                     </h2>
                   </div>
                   <div 
@@ -559,7 +597,7 @@ const AartiDetailPage = () => {
                       <BookOpen className="w-6 h-6 text-orange-600" />
                     </div>
                     <h2 className="text-2xl md:text-3xl font-black text-stone-900">
-                      Lyrics in Hindi
+                      {isHindi ? "हिंदी में लिरिक्स" : "Lyrics in Hindi"}
                     </h2>
                   </div>
                   {/<[a-z][\s\S]*>/i.test(aarti.lyricsHindi) ? (
@@ -587,7 +625,7 @@ const AartiDetailPage = () => {
                       <BookOpen className="w-6 h-6 text-orange-600" />
                     </div>
                     <h2 className="text-2xl md:text-3xl font-black text-stone-900">
-                      Lyrics in English (Transliteration)
+                      {isHindi ? "अंग्रेजी (Transliteration) में लिरिक्स" : "Lyrics in English (Transliteration)"}
                     </h2>
                   </div>
                   {/<[a-z][\s\S]*>/i.test(aarti.lyricsRoman) ? (
@@ -615,7 +653,7 @@ const AartiDetailPage = () => {
                       <Languages className="w-6 h-6 text-orange-600" />
                     </div>
                     <h2 className="text-2xl md:text-3xl font-black text-stone-900">
-                      English Meaning of {isHindi ? aarti.title.hindi : aarti.title.english}
+                      {isHindi ? `${aarti.title.hindi || aarti.title.english} का अंग्रेजी अर्थ` : `English Meaning of ${aarti.title.english}`}
                     </h2>
                   </div>
                   <div 
@@ -633,7 +671,7 @@ const AartiDetailPage = () => {
                       <Flame className="w-6 h-6 text-orange-600" />
                     </div>
                     <h2 className="text-2xl md:text-3xl font-black text-stone-900">
-                      Spiritual Significance of {isHindi ? aarti.title.hindi : aarti.title.english}
+                      {isHindi ? `${aarti.title.hindi || aarti.title.english} का आध्यात्मिक महत्व` : `Spiritual Significance of ${aarti.title.english}`}
                     </h2>
                   </div>
                   <div 
@@ -651,7 +689,7 @@ const AartiDetailPage = () => {
                       <Sparkles className="w-6 h-6 text-orange-600" />
                     </div>
                     <h2 className="text-2xl md:text-3xl font-black text-stone-900">
-                      Benefits of Singing {isHindi ? aarti.title.hindi : aarti.title.english}
+                      {isHindi ? `${aarti.title.hindi || aarti.title.english} गाने के लाभ` : `Benefits of Singing ${aarti.title.english}`}
                     </h2>
                   </div>
                   <ul className="space-y-4">
@@ -673,7 +711,7 @@ const AartiDetailPage = () => {
                       <Sparkles className="w-6 h-6 text-orange-600" />
                     </div>
                     <h2 className="text-2xl md:text-3xl font-black text-stone-900">
-                      Best Time to Sing {isHindi ? aarti.title.hindi : aarti.title.english}
+                      {isHindi ? `${aarti.title.hindi || aarti.title.english} गाने का सबसे अच्छा समय` : `Best Time to Sing ${aarti.title.english}`}
                     </h2>
                   </div>
                   <div 
@@ -691,7 +729,7 @@ const AartiDetailPage = () => {
                       <Sparkles className="w-6 h-6 text-orange-600" />
                     </div>
                     <h2 className="text-2xl md:text-3xl font-black text-stone-900">
-                      How to Sing {isHindi ? aarti.title.hindi : aarti.title.english}
+                      {isHindi ? `${aarti.title.hindi || aarti.title.english} कैसे गाएं` : `How to Sing ${aarti.title.english}`}
                     </h2>
                   </div>
                   <div 
@@ -709,7 +747,7 @@ const AartiDetailPage = () => {
                       <Sparkles className="w-6 h-6 text-orange-600" />
                     </div>
                     <h2 className="text-2xl md:text-3xl font-black text-stone-900">
-                      Which Deity is Worshipped Through This Bhajan?
+                      {isHindi ? "इस भजन के माध्यम से किस देवता की पूजा की जाती है?" : "Which Deity is Worshipped Through This Bhajan?"}
                     </h2>
                   </div>
                   <div 
@@ -727,7 +765,7 @@ const AartiDetailPage = () => {
                       <Sparkles className="w-6 h-6 text-orange-600" />
                     </div>
                     <h2 className="text-2xl md:text-3xl font-black text-stone-900">
-                      Festivals & Occasions to Sing This Bhajan
+                      {isHindi ? "इस भजन को गाने के त्यौहार और अवसर" : "Festivals & Occasions to Sing This Bhajan"}
                     </h2>
                   </div>
                   <ul className="space-y-4">
@@ -749,7 +787,7 @@ const AartiDetailPage = () => {
                       <Sparkles className="w-6 h-6 text-orange-600" />
                     </div>
                     <h2 className="text-2xl md:text-3xl font-black text-stone-900">
-                      What This Bhajan Teaches Us
+                      {isHindi ? "यह भजन हमें क्या सिखाता है" : "What This Bhajan Teaches Us"}
                     </h2>
                   </div>
                   <div 
@@ -792,7 +830,7 @@ const AartiDetailPage = () => {
                       <Video className="w-6 h-6 text-orange-600" />
                     </div>
                     <h2 className="text-2xl md:text-3xl font-black text-stone-900">
-                      Watch {isHindi ? aarti.title.hindi : aarti.title.english} Video
+                      {isHindi ? `${aarti.title.hindi || aarti.title.english} का वीडियो देखें` : `Watch ${aarti.title.english} Video`}
                     </h2>
                   </div>
                   <div className="relative rounded-3xl overflow-hidden shadow-lg aspect-video max-w-3xl mx-auto border border-orange-100 bg-black">
@@ -827,7 +865,7 @@ const AartiDetailPage = () => {
                       <HelpCircle className="w-6 h-6 text-orange-600" />
                     </div>
                     <h2 className="text-2xl md:text-3xl font-black text-stone-900">
-                      Frequently Asked Questions (FAQs)
+                      {isHindi ? "अक्सर पूछे जाने वाले प्रश्न (FAQs)" : "Frequently Asked Questions (FAQs)"}
                     </h2>
                   </div>
                   <div className="space-y-4">
@@ -941,7 +979,7 @@ const AartiDetailPage = () => {
             {suggestedAartis.length > 0 && (
               <div className="bg-white rounded-[32px] p-6 shadow-sm border border-orange-100">
                 <h2 className="text-xl font-black text-stone-900 mb-6 border-b pb-2">
-                  Related Aartis
+                  {isHindi ? "संबंधित आरती" : "Related Aartis"}
                 </h2>
                 <div className="flex flex-col gap-6">
                   {suggestedAartis.map((item: any, i: number) => {
@@ -987,7 +1025,7 @@ const AartiDetailPage = () => {
                             href={`/bhajan-aarti/${slug}`}
                             className="inline-flex items-center justify-center w-full py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-sm transition-colors duration-300"
                           >
-                            Read Lyrics
+                            {isHindi ? "लिरिक्स पढ़ें" : "Read Lyrics"}
                           </a>
                         </div>
                       </div>
@@ -1001,7 +1039,7 @@ const AartiDetailPage = () => {
             {suggestedBhajans.length > 0 && (
               <div className="bg-white rounded-[32px] p-6 shadow-sm border border-orange-100">
                 <h2 className="text-xl font-black text-stone-900 mb-6 border-b pb-2">
-                  Related Bhajans
+                  {isHindi ? "संबंधित भजन" : "Related Bhajans"}
                 </h2>
                 <div className="flex flex-col gap-6">
                   {suggestedBhajans.map((item: any, i: number) => {
@@ -1047,7 +1085,7 @@ const AartiDetailPage = () => {
                             href={`/bhajan-aarti/${slug}`}
                             className="inline-flex items-center justify-center w-full py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-sm transition-colors duration-300"
                           >
-                            Read Lyrics
+                            {isHindi ? "लिरिक्स पढ़ें" : "Read Lyrics"}
                           </a>
                         </div>
                       </div>
