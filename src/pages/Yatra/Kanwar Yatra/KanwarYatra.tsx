@@ -34,7 +34,7 @@ const KanwarYatra = () => {
 
           <div className="mb-14">
             <img
-              src="/KawarYatra1.png"
+              src="/KawarYatra1.jpeg"
               alt="Kanwariyas carrying kavad on the Haridwar route during Kanwar Yatra"
               width={700}
               className="w-full h-auto rounded-2xl shadow-xl object-cover border border-stone-200"
@@ -303,10 +303,10 @@ const KanwarYatra = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-14">
             {[
-              ["Full Dates", "Day-by-day Shravan calendar", "/kanwar-yatra-2026/dates"],
-              ["Jalabhishek at Home", "Can't walk? Do it from home", "/at-home-jalabhishek"],
-              ["Routes by City", "Delhi, UP, Haryana paths", "/kanwar-yatra-2026/routes"],
-              ["Samagri List", "What to pack, what's banned", "/samagri"],
+              ["Full Dates", "Day-by-day Shravan calendar", "/#"],
+              ["Jalabhishek at Home", "Can't walk? Do it from home", "/#"],
+              ["Routes by City", "Delhi, UP, Haryana paths", "/#"],
+              ["Samagri List", "What to pack, what's banned", "/#"],
             ].map(([title, subtitle, href]) => (
               <Link
                 key={title}
@@ -346,16 +346,16 @@ const KanwarYatra = () => {
             <div className="border border-stone-200 rounded-2xl p-6 bg-white hover:shadow-lg hover:border-amber-300 transition">
               <h4 className="font-serif text-lg font-bold text-stone-900 mb-2">Dates &amp; Calendar</h4>
               <p className="text-stone-600 text-sm mb-3">Full Shravan 2026 calendar with auspicious muhurtas, Ekadashi and Shivratri dates.</p>
-              <Link to="/kanwar-yatra-2026/dates" className="text-amber-700 font-semibold text-sm hover:text-amber-800">
+              {/* <Link to="/kanwar-yatra-2026/dates" className="text-amber-700 font-semibold text-sm hover:text-amber-800">
                 Dates →
-              </Link>
+              </Link> */}
             </div>
             <div className="border border-stone-200 rounded-2xl p-6 bg-white hover:shadow-lg hover:border-amber-300 transition">
               <h4 className="font-serif text-lg font-bold text-stone-900 mb-2">Route Guides</h4>
               <p className="text-stone-600 text-sm mb-3">Detailed route maps, rest camp locations, road closure schedules, and safety contacts.</p>
-              <Link to="/kanwar-yatra-2026/routes" className="text-amber-700 font-semibold text-sm hover:text-amber-800">
+              {/* <Link to="/kanwar-yatra-2026/routes" className="text-amber-700 font-semibold text-sm hover:text-amber-800">
                 Routes →
-              </Link>
+              </Link> */}
             </div>
             <div className="border border-stone-200 rounded-2xl p-6 bg-white hover:shadow-lg hover:border-amber-300 transition">
               <h4 className="font-serif text-lg font-bold text-stone-900 mb-2">Samagri Checklist</h4>
