@@ -48,11 +48,15 @@ const heroSlides: HeroSlide[] = [
   // },
   // New: Prasadam Banner
   {
-    image: "assets/Home_page_banner/Front_Kanwar_Yatra.png",
+    image: "assets/Home_page_banner/Kanwar_Yatra_Banner.png",
     tagline: "Join Us for an Unforgettable Spiritual Journey",
     heading: "Kanwar Yatra",
     cta: "Begin Your Journe",
     path: "/kanwar-yatra",
+    style: {
+    objectFit: "fill",
+    objectPosition: "center",
+  },
   },
   {
     image: "/assets/Home_page_banner/prasadam_banner_hq.webp",

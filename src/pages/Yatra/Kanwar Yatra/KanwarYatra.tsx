@@ -28,9 +28,7 @@ const KanwarYatra = () => {
               Kanwar Yatra 2026: Dates, Routes, Rules &amp; Complete Guide
             </h1>
             <p className="text-lg text-stone-600 leading-relaxed mb-6">
-              Your complete guide to Kanwar Yatra 2026 — covering start dates, Sawan
-              Shivratri, major pilgrimage routes, samagri checklist, and how to
-              perform jalabhishek at home during Shravan Maas.
+              Everything a kanwariya needs to plan the journey — dates, routes, rules, and how to do Jalabhishek even if you can't walk the yatra.
             </p>
           </div>
 
@@ -69,7 +67,7 @@ const KanwarYatra = () => {
             cover more than 100 kilometers on bare feet. Among the most revered
             forms of the yatra is the Dak Kanwar, where a devotee walks the entire
             route — from ghat to temple — without stopping, sometimes completing
-            over 100 km in a single stretch of 24–30 hours. The kavad must not
+            over 100 km in a single stretch of 24–36 hours. The kavad must not
             touch the ground from the moment the water is collected until it is
             offered.
           </p>
@@ -133,48 +131,8 @@ const KanwarYatra = () => {
           </div>
 
           {/* Quick Answer */}
-          <div className="text-xs uppercase tracking-widest font-semibold text-amber-700 mb-2">
-            Quick Answer
-          </div>
-          <p className="text-stone-700 leading-relaxed mb-6">
-            Kanwar Yatra 2026 runs from{" "}
-            <strong className="text-orange-700">11 July to 9 August 2026</strong>{" "}
-            (Shravan Maas, Vikram Samvat 2083), with Sawan Shivratri — the most
-            auspicious day for jalabhishek — falling on{" "}
-            <strong className="text-orange-700">25 July 2026</strong>. Devotees
-            collect Ganga jal from a sacred ghat and carry it on foot to a Shiva
-            temple to perform jalabhishek, an offering that honors Shiva for
-            drinking the Halahala poison during Samudra Manthan.
-          </p>
-
-          <div className="overflow-x-auto mb-6 rounded-xl border border-stone-200">
-            <table className="w-full text-left border-collapse text-sm">
-              <thead>
-                <tr className="bg-amber-50">
-                  <th className="px-4 py-3 font-semibold text-stone-900">Quick fact</th>
-                  <th className="px-4 py-3 font-semibold text-stone-900">Details</th>
-                </tr>
-              </thead>
-              <tbody>
-                {[
-                  ["Festival", "Kanwar Yatra"],
-                  ["Dedicated to", "Lord Shiva"],
-                  ["Month", "Shravan Maas"],
-                  ["Starts from", "Haridwar / Sultanganj / Gangotri"],
-                  ["Main ritual", "Jalabhishek"],
-                  ["Most important day", "Sawan Shivratri (25 July 2026)"],
-                  ["Main chant", "Bol Bam"],
-                  ["Main offering", "Gangajal"],
-                  ["Yatra window 2026", "11 July – 9 August 2026"],
-                ].map(([label, value]) => (
-                  <tr key={label} className="odd:bg-white even:bg-stone-50 border-t border-stone-200">
-                    <td className="px-4 py-3 font-medium text-stone-800">{label}</td>
-                    <td className="px-4 py-3 text-stone-600">{value}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          
+                
 
           <p className="text-stone-700 leading-relaxed mb-14">
             Can't travel this year? You can perform jalabhishek at your nearest
@@ -202,31 +160,20 @@ const KanwarYatra = () => {
             systems.
           </p>
 
-          <div className="overflow-x-auto mb-6 rounded-xl border border-stone-200">
+ <div className="overflow-x-auto mb-14 rounded-xl border border-stone-200">
             <table className="w-full text-left border-collapse text-sm">
-              <thead>
-                <tr className="bg-stone-900 text-white">
-                  <th className="px-4 py-3 font-semibold">Yatra begins</th>
-                  <th className="px-4 py-3 font-semibold">Sawan Shivratri (most auspicious)</th>
-                  <th className="px-4 py-3 font-semibold">Yatra ends</th>
-                </tr>
-              </thead>
               <tbody>
-                <tr className="bg-white border-t border-stone-200">
-                  <td className="px-4 py-3 font-bold text-orange-700">11 July 2026</td>
-                  <td className="px-4 py-3 font-bold text-orange-700">25 July 2026</td>
-                  <td className="px-4 py-3 font-bold text-orange-700">9 August 2026</td>
-                </tr>
-                <tr className="bg-stone-50 border-t border-stone-200 text-stone-600">
-                  <td className="px-4 py-3">Shravan Shukla Pratipada</td>
-                  <td className="px-4 py-3">Shravan Krishna Chaturdashi</td>
-                  <td className="px-4 py-3">Shravan Purnima / Raksha Bandhan</td>
-                </tr>
-                <tr className="bg-white border-t border-stone-200 text-stone-600">
-                  <td className="px-4 py-3">Samvat 2083, Shravan Maas</td>
-                  <td className="px-4 py-3">Samvat 2083, Shravan Maas</td>
-                  <td className="px-4 py-3">Samvat 2083, Shravan Maas</td>
-                </tr>
+                {[
+                  ["Yatra Begins", "30 July 2026"],
+                  ["Shravan Shivratri", "11 August 2026"],
+                  ["Shravan Ends", "29 August 2026"],
+                  ["Calendar followed", "Purnimanta (North)"],
+                ].map(([field, value]) => (
+                  <tr key={field} className="odd:bg-white even:bg-stone-50 border-t border-stone-200">
+                    <td className="px-4 py-3 font-medium text-stone-800">{field}</td>
+                    <td className="px-4 py-3 text-stone-600">{value}</td>
+                  </tr>
+                ))}
               </tbody>
             </table>
           </div>
@@ -261,168 +208,116 @@ const KanwarYatra = () => {
             />
           </div>
 
-          <div className="overflow-x-auto mb-6 rounded-xl border border-stone-200">
+<div className="overflow-x-auto mb-6 rounded-xl border border-stone-200">
             <table className="w-full text-left border-collapse text-sm">
               <thead>
                 <tr className="bg-stone-900 text-white">
                   <th className="px-4 py-3 font-semibold">Route</th>
-                  <th className="px-4 py-3 font-semibold">Start point</th>
-                  <th className="px-4 py-3 font-semibold">End point (Shiva temple)</th>
                   <th className="px-4 py-3 font-semibold">Distance</th>
+                  <th className="px-4 py-3 font-semibold">Guide</th>
                 </tr>
               </thead>
               <tbody>
                 <tr className="odd:bg-white even:bg-stone-50 border-t border-stone-200">
-                  <td className="px-4 py-3 font-semibold text-stone-900">Haridwar – Meerut</td>
-                  <td className="px-4 py-3 text-stone-600">Har Ki Pauri, Haridwar</td>
-                  <td className="px-4 py-3 text-stone-600">Augarnath Mandir, Meerut</td>
-                  <td className="px-4 py-3 text-stone-600">232 km</td>
+                  <td className="px-4 py-3 font-semibold text-stone-900">Haridwar → Delhi</td>
+                  <td className="px-4 py-3 text-stone-600">220 km</td>
+                  <td className="px-4 py-3 text-stone-600">
+                    <a href="#" className="text-orange-600 hover:underline font-medium">
+                      View guide →
+                    </a>
+                  </td>
                 </tr>
                 <tr className="odd:bg-white even:bg-stone-50 border-t border-stone-200">
-                  <td className="px-4 py-3 font-semibold text-stone-900">Sultanganj – Deoghar</td>
-                  <td className="px-4 py-3 text-stone-600">Sultanganj Ghat, Bihar</td>
-                  <td className="px-4 py-3 text-stone-600">Baidyanath Dham, Deoghar</td>
+                  <td className="px-4 py-3 font-semibold text-stone-900">Haridwar → Meerut</td>
+                  <td className="px-4 py-3 text-stone-600">110 km</td>
+                  <td className="px-4 py-3 text-stone-600">
+                    <a href="#" className="text-orange-600 hover:underline font-medium">
+                      View guide →
+                    </a>
+                  </td>
+                </tr>
+                <tr className="odd:bg-white even:bg-stone-50 border-t border-stone-200">
+                  <td className="px-4 py-3 font-semibold text-stone-900">Sultanganj → Deoghar</td>
                   <td className="px-4 py-3 text-stone-600">105 km</td>
+                  <td className="px-4 py-3 text-stone-600">
+                    <a href="#" className="text-orange-600 hover:underline font-medium">
+                      View guide →
+                    </a>
+                  </td>
                 </tr>
                 <tr className="odd:bg-white even:bg-stone-50 border-t border-stone-200">
-                  <td className="px-4 py-3 font-semibold text-stone-900">Haridwar – Delhi NCR</td>
-                  <td className="px-4 py-3 text-stone-600">Har Ki Pauri, Haridwar</td>
-                  <td className="px-4 py-3 text-stone-600">Various Shiva mandirs, NCR</td>
-                  <td className="px-4 py-3 text-stone-600">210–250 km</td>
-                </tr>
-                <tr className="odd:bg-white even:bg-stone-50 border-t border-stone-200">
-                  <td className="px-4 py-3 font-semibold text-stone-900">Gangotri – Kedarnath</td>
-                  <td className="px-4 py-3 text-stone-600">Gangotri Mandir</td>
-                  <td className="px-4 py-3 text-stone-600">Kedarnath Temple</td>
-                  <td className="px-4 py-3 text-stone-600">~28 km trek</td>
-                </tr>
-                <tr className="odd:bg-white even:bg-stone-50 border-t border-stone-200">
-                  <td className="px-4 py-3 font-semibold text-stone-900">Gaumukh Kanwar</td>
-                  <td className="px-4 py-3 text-stone-600">Gaumukh Glacier</td>
-                  <td className="px-4 py-3 text-stone-600">Local Shiva mandir (varies)</td>
-                  <td className="px-4 py-3 text-stone-600">Varies</td>
+                  <td className="px-4 py-3 font-semibold text-stone-900">Haridwar → Neelkanth</td>
+                  <td className="px-4 py-3 text-stone-600">15 km</td>
+                  <td className="px-4 py-3 text-stone-600">
+                    <a href="#" className="text-orange-600 hover:underline font-medium">
+                      View guide →
+                    </a>
+                  </td>
                 </tr>
               </tbody>
             </table>
           </div>
 
-          <h3 className="font-serif text-2xl font-bold text-stone-900 mb-4">
-            Which Route Should I Choose?
-          </h3>
-          <div className="overflow-x-auto mb-14 rounded-xl border border-stone-200">
-            <table className="w-full text-left border-collapse text-sm">
-              <thead>
-                <tr className="bg-amber-50">
-                  <th className="px-4 py-3 font-semibold text-stone-900">If you...</th>
-                  <th className="px-4 py-3 font-semibold text-stone-900">Consider</th>
-                  <th className="px-4 py-3 font-semibold text-stone-900">Why</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr className="odd:bg-white even:bg-stone-50 border-t border-stone-200">
-                  <td className="px-4 py-3 align-top">Live near Delhi NCR / western UP</td>
-                  <td className="px-4 py-3 align-top font-medium text-stone-800">Haridwar – Meerut or Delhi NCR</td>
-                  <td className="px-4 py-3 align-top text-stone-600">Shortest travel to the ghat; best camp and medical infrastructure.</td>
-                </tr>
-                <tr className="odd:bg-white even:bg-stone-50 border-t border-stone-200">
-                  <td className="px-4 py-3 align-top">Live in Bihar, Jharkhand, or West Bengal</td>
-                  <td className="px-4 py-3 align-top font-medium text-stone-800">Sultanganj – Deoghar</td>
-                  <td className="px-4 py-3 align-top text-stone-600">Shortest major route (105 km); accessible for first-timers.</td>
-                </tr>
-                <tr className="odd:bg-white even:bg-stone-50 border-t border-stone-200">
-                  <td className="px-4 py-3 align-top">Want a scenic, high-altitude pilgrimage</td>
-                  <td className="px-4 py-3 align-top font-medium text-stone-800">Gangotri – Kedarnath</td>
-                  <td className="px-4 py-3 align-top text-stone-600">Shorter distance but a real mountain trek; needs cold-weather prep.</td>
-                </tr>
-                <tr className="odd:bg-white even:bg-stone-50 border-t border-stone-200">
-                  <td className="px-4 py-3 align-top">Are an advanced devotee seeking austerity</td>
-                  <td className="px-4 py-3 align-top font-medium text-stone-800">Gaumukh Kanwar</td>
-                  <td className="px-4 py-3 align-top text-stone-600">Starts at the glacier — most demanding, least supported route.</td>
-                </tr>
-                <tr className="odd:bg-white even:bg-stone-50 border-t border-stone-200">
-                  <td className="px-4 py-3 align-top">Have limited time or health constraints</td>
-                  <td className="px-4 py-3 align-top font-medium text-stone-800">Vehicle kanwar or at-home jalabhishek</td>
-                  <td className="px-4 py-3 align-top text-stone-600">Equally valid devotionally; removes the physical demand.</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
 
-          {/* Journey timeline */}
-          <div className="text-xs uppercase tracking-widest font-semibold text-amber-700 mb-2" id="scroll_of_yatra">
-            The Path of the Yatra
-          </div>
-          <h2 className="font-serif text-3xl font-bold text-stone-900 mb-8">
-            The Journey, Step by Step
-          </h2>
 
-          <ol className="mb-14">
-            {[
-              { title: "Begin", date: "11 July", text: "Set intention, begin the sattvic diet, and depart for your chosen Ganga ghat." },
-              { title: "Collect Ganga Jal", date: "At the ghat", text: "Fill the kalash with sacred water; the kavad must not touch the ground from this point on." },
-              { title: "Walk the route", date: "On foot", text: 'Chant "Bol Bam," rest only at designated camps with kavad stands, and hydrate consistently.' },
-              { title: "Reach the Shiva mandir", date: "At the temple", text: "Queue for darshan and observe the temple's dress code and offering rules." },
-              { title: "Sawan Shivratri", date: "25 July — peak day", text: "The most auspicious jalabhishek window of the entire yatra — expect peak crowds." },
-              { title: "Perform jalabhishek", date: "The offering", text: "Offer Ganga jal, bel patra, and dhatura flowers at the Shiva lingam." },
-              { title: "Yatra concludes", date: "9 August", text: "Shravan Purnima / Raksha Bandhan marks the close of the 2026 yatra window." },
-            ].map((step, i, arr) => (
-              <li key={step.title} className="flex gap-5">
-                <div className="flex flex-col items-center">
-                  <span className="flex-shrink-0 w-9 h-9 rounded-full bg-amber-600 text-white font-bold text-sm flex items-center justify-center">
-                    {i + 1}
-                  </span>
-                  {i < arr.length - 1 && (
-                    <span className="w-px flex-1 bg-amber-200 my-1" />
-                  )}
-                </div>
-                <div className="pb-8">
-                  <div className="font-semibold text-stone-900">{step.title}</div>
-                  <div className="text-xs uppercase tracking-wide text-amber-700 font-medium mb-1">
-                    {step.date}
-                  </div>
-                  <p className="text-stone-600 leading-relaxed">{step.text}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
 
-          {/* Rules & checklist */}
-          <div className="text-xs uppercase tracking-widest font-semibold text-amber-700 mb-2">
-            Rules &amp; What to Carry
+       
+
+ <div className="text-xs uppercase tracking-widest font-semibold text-amber-700 mb-2">
+            Before You Go
           </div>
           <h2 className="font-serif text-3xl font-bold text-stone-900 mb-4">
-            Kanwar Yatra Rules &amp; What to Carry (Samagri Checklist)
+            Rules &amp; What to Carry
           </h2>
-          <p className="text-stone-700 leading-relaxed mb-6">
-            Following these rules is central to the sanctity of the yatra. Below
-            is a summary — see the full Kanwar Yatra Samagri page (
-            <Link to="/kanwar-yatra" className="text-amber-700 font-semibold underline decoration-amber-300 underline-offset-2 hover:text-amber-800">
-              samagri
-            </Link>
-            ) for a complete packing list, sourcing tips, and ritual guidance.
-          </p>
 
           <ul className="space-y-4 mb-6">
             {[
-              ["Wear saffron or white", "the color signals devotion and helps police and support teams identify kanwariyas at camps and checkpoints."],
-              ["Keep the kavad off the ground", "once the Ganga jal is collected, the kanwar must not touch the earth at any point until the jalabhishek is complete. Resting frames are set up at camps along all major routes."],
-              ["Observe a sattvic diet", "no meat, alcohol, onion, or garlic from the day you begin until the ritual offering is made."],
-              ["Carry government-issued ID", "Aadhaar card or equivalent for camp registration, medical access, and police checkpoints along major routes."],
-              ["Essential samagri", "kavad pole, dak pots (kalash) for the jal, bel patra leaves, dhatura flowers, chandan (sandalwood paste), incense sticks, and a small puja thali for the jalabhishek ritual."],
-              ["Medical essentials", "ORS sachets, blister pads, personal medication, and a basic first-aid kit. Heat exhaustion is the most common risk — walk during cooler morning or night hours and hydrate consistently."],
-            ].map(([title, text]) => (
-              <li key={title} className="flex gap-3 items-start">
+              "Carry a valid ID at all times during the yatra.",
+              "Kanwar height restrictions apply on most official routes.",
+              "Sharp objects and weapons are strictly prohibited.",
+              "Loudspeakers are permitted only within set decibel limits.",
+            ].map((item) => (
+              <li key={item} className="flex gap-3 items-start">
                 <span className="flex-shrink-0 w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mt-0.5">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={3}>
                     <path d="M5 13l4 4L19 7" />
                   </svg>
                 </span>
-                <p className="text-stone-700 leading-relaxed">
-                  <strong className="text-stone-900">{title}:</strong> {text}
-                </p>
+                <p className="text-stone-700 leading-relaxed">{item}</p>
               </li>
             ))}
           </ul>
+
+          <div className="border-l-4 border-amber-600 bg-amber-50 rounded-r-lg px-5 py-4 text-stone-700 mb-14 italic">
+            Rules above are based on prior years — always confirm locally
+            before you travel, as 2026 notifications may differ.
+          </div>
+
+          {/* Go Deeper — Explore by Topic */}
+          <div className="text-xs uppercase tracking-widest font-semibold text-amber-700 mb-2">
+            Go Deeper
+          </div>
+          <h2 className="font-serif text-3xl font-bold text-stone-900 mb-4">
+            Explore by Topic
+          </h2>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-14">
+            {[
+              ["Full Dates", "Day-by-day Shravan calendar", "/kanwar-yatra-2026/dates"],
+              ["Jalabhishek at Home", "Can't walk? Do it from home", "/at-home-jalabhishek"],
+              ["Routes by City", "Delhi, UP, Haryana paths", "/kanwar-yatra-2026/routes"],
+              ["Samagri List", "What to pack, what's banned", "/samagri"],
+            ].map(([title, subtitle, href]) => (
+              <Link
+                key={title}
+                to={href}
+                className="border border-stone-200 rounded-2xl p-6 bg-white hover:shadow-lg hover:border-amber-300 transition block"
+              >
+                <h4 className="font-serif text-lg font-bold text-stone-900 mb-2">{title}</h4>
+                <p className="text-stone-600 text-sm">{subtitle}</p>
+              </Link>
+            ))}
+          </div>
 
           <div className="border-l-4 border-amber-600 bg-amber-50 rounded-r-lg px-5 py-4 text-stone-700 mb-14">
             <strong className="text-stone-900">Confirm locally:</strong> Rules and
@@ -452,14 +347,14 @@ const KanwarYatra = () => {
               <h4 className="font-serif text-lg font-bold text-stone-900 mb-2">Dates &amp; Calendar</h4>
               <p className="text-stone-600 text-sm mb-3">Full Shravan 2026 calendar with auspicious muhurtas, Ekadashi and Shivratri dates.</p>
               <Link to="/kanwar-yatra-2026/dates" className="text-amber-700 font-semibold text-sm hover:text-amber-800">
-                {/* /kanwar-yatra-2026/dates → */}
+                Dates →
               </Link>
             </div>
             <div className="border border-stone-200 rounded-2xl p-6 bg-white hover:shadow-lg hover:border-amber-300 transition">
               <h4 className="font-serif text-lg font-bold text-stone-900 mb-2">Route Guides</h4>
               <p className="text-stone-600 text-sm mb-3">Detailed route maps, rest camp locations, road closure schedules, and safety contacts.</p>
               <Link to="/kanwar-yatra-2026/routes" className="text-amber-700 font-semibold text-sm hover:text-amber-800">
-                {/* /kanwar-yatra-2026/routes → */}
+                Routes →
               </Link>
             </div>
             <div className="border border-stone-200 rounded-2xl p-6 bg-white hover:shadow-lg hover:border-amber-300 transition">
@@ -498,7 +393,10 @@ const KanwarYatra = () => {
           </p>
 
           <div className="mb-14">
-            {[
+            {[    
+              ["When does Kanwar Yatra 2026 start", "The yatra begins on 30 July 2026, with Shravan Shivratri falling on 11 August."],
+              ["Can anyone join the yatra?","" ],
+              ["Is it safe to do the yatra alone?",],
               ["Who can participate in Kanwar Yatra 2026?", "Any Hindu devotee who observes the required vrats and is physically fit for the walk can join. There is no formal registration for most routes, though some state governments run camp enrollment for support services. Women may participate; norms around menstruation vary by tradition — confirm with your group or destination temple."],
               ["What is a Dak Kanwar?", "A Dak Kanwar is a devotee who walks the entire route — from the Ganga ghat to the Shiva temple — in one continuous stretch without stopping, often covering 100+ km in 24–30 hours. Dak kanwariyas are given right of way; major roads along their routes are closed to vehicles."],
               ["How much does Kanwar Yatra 2026 cost?", "Many camps along major routes provide free food and basic shelter, run by local trusts and organisations. Personal costs include transport to the ghat, the kavad and samagri (roughly Rs. 200–2,000), and any meals purchased along the route."],

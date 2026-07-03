@@ -17,7 +17,9 @@ import UserActivityTracker from "./components/common/UserActivityTracker";
 import ReferralTracker from "./components/common/ReferralTracker";
 
 // Lazy 
-const KanwarYatra = React.lazy(() => import("./pages/Yatra/KanwarYatra"));
+const KanwarYatra = React.lazy(() => import("./pages/Yatra/Kanwar Yatra/KanwarYatra"));
+// const KanwarYatraRoutes = React.lazy(() => import("./pages/Yatra/Kanwar Yatra/KanwarYatraRoutes"));
+// const KanwarYatraDates = React.lazy(() => import("./pages/Yatra/Kanwar Yatra/KanwarYatraDates"));
 const Index = React.lazy(() => import("./pages/Index"));
 const ExclusivePackages = React.lazy(() => import("./pages/ExclusivePackages"));
 const Yatra = React.lazy(() => import("./pages/Yatra"));
@@ -325,6 +327,8 @@ const App = () => {
                     >
                       <Routes>
                         <Route path="/kanwar-yatra" element={<KanwarYatra />} />
+                        {/* <Route path="/kanwar-yatra-2026/routes" element={<KanwarYatraRoutes />} />
+                        <Route path="/kanwar-yatra-2026/dates" element={<KanwarYatraDates />} /> */}
                         <Route path="/" element={<Index />} />
                         <Route
                           path="/exclusive-temple-darshan-packeges"
