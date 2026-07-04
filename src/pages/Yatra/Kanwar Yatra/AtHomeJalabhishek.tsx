@@ -167,8 +167,18 @@ const AtHomeJalabhishek = () => {
           {/* FAQs */}
           <h2 className="font-serif text-2xl font-bold text-red-900 mb-2 pt-12">
             FAQs
-          </h2>
-          <div>
+          </h2><div className="mb-14">
+            {[    
+              ["Can it be done at night?", "Yes. Many devotees walk at night to avoid the daytime heat, but always use well-lit, official Kanwar routes and follow local advisories.Is it safe to do the Kanwar Yatra alone?Yes, but traveling with a group is generally safer. If traveling alone, stay on official routes, remain alert, and follow local safety guidelines."],
+              ["Can women perform Jalabhishek?", "Yes — Jalabhishek can be performed by anyone, regardless of gender, with sincere devotion."]
+            ].map(([q, a]) => (
+              <div key={q} className="border-b border-stone-200 py-6 first:pt-0">
+                <div className="font-semibold text-lg text-stone-900 mb-2">{q}</div>
+                <p className="text-stone-600 leading-relaxed">{a}</p>
+              </div>
+            ))}
+          </div>
+          {/* <div>
             {faqs.map((faq, i) => {
               const isOpen = openFaq === i;
               return (
@@ -190,7 +200,7 @@ const AtHomeJalabhishek = () => {
                 </div>
               );
             })}
-          </div>
+          </div> */}
         </div>
       </main>
 

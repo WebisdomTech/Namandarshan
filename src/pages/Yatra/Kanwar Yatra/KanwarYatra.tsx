@@ -291,23 +291,7 @@ const KanwarYatra = () => {
             Explore by Topic
           </h2>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-14">
-            {[
-              ["Full Dates", "Day-by-day Shravan calendar", "/#"],
-              ["Jalabhishek at Home", "Can't walk? Do it from home", "/#"],
-              ["Routes by City", "Delhi, UP, Haryana paths", "/#"],
-              ["Samagri List", "What to pack, what's banned", "/#"],
-            ].map(([title, subtitle, href]) => (
-              <Link
-                key={title}
-                to={href}
-                className="border border-stone-200 rounded-2xl p-6 bg-white hover:shadow-lg hover:border-amber-300 transition block"
-              >
-                <h4 className="font-serif text-lg font-bold text-stone-900 mb-2">{title}</h4>
-                <p className="text-stone-600 text-sm">{subtitle}</p>
-              </Link>
-            ))}
-          </div>
+         
 
           <div className="border-l-4 border-amber-600 bg-amber-50 rounded-r-lg px-5 py-4 text-stone-700 mb-14">
             <strong className="text-stone-900">Confirm locally:</strong> Rules and
@@ -385,8 +369,8 @@ const KanwarYatra = () => {
           <div className="mb-14">
             {[    
               ["When does Kanwar Yatra 2026 start", "The yatra begins on 30 July 2026, with Shravan Shivratri falling on 11 August."],
-              ["Can anyone join the yatra?","" ],
-              ["Is it safe to do the yatra alone?",],
+              ["Can anyone join the yatra?","Yes. Anyone can join the Kanwar Yatra, provided they are physically fit and follow the pilgrimage's rules and traditions.Is it safe to do the Kanwar Yatra alone?Yes, but traveling with a group is recommended. If you go alone, follow official routes, stay alert, and follow local safety guidelines." ],
+              // ["Is it safe to do the yatra alone?",],
               ["Who can participate in Kanwar Yatra 2026?", "Any Hindu devotee who observes the required vrats and is physically fit for the walk can join. There is no formal registration for most routes, though some state governments run camp enrollment for support services. Women may participate; norms around menstruation vary by tradition — confirm with your group or destination temple."],
               ["What is a Dak Kanwar?", "A Dak Kanwar is a devotee who walks the entire route — from the Ganga ghat to the Shiva temple — in one continuous stretch without stopping, often covering 100+ km in 24–30 hours. Dak kanwariyas are given right of way; major roads along their routes are closed to vehicles."],
               ["How much does Kanwar Yatra 2026 cost?", "Many camps along major routes provide free food and basic shelter, run by local trusts and organisations. Personal costs include transport to the ghat, the kavad and samagri (roughly Rs. 200–2,000), and any meals purchased along the route."],
