@@ -52,6 +52,30 @@ const getTranslatedAarti = (rawAarti: any, isHindi: boolean) => {
       : (rawAarti.howToSing.english || rawAarti.howToSing.hindi || "");
   }
 
+  if (rawAarti.deityWorshipped && typeof rawAarti.deityWorshipped === 'object') {
+    translated.deityWorshipped = isHindi 
+      ? (rawAarti.deityWorshipped.hindi || "") 
+      : (rawAarti.deityWorshipped.english || rawAarti.deityWorshipped.hindi || "");
+  }
+
+  if (rawAarti.teachings && typeof rawAarti.teachings === 'object') {
+    translated.teachings = isHindi 
+      ? (rawAarti.teachings.hindi || "") 
+      : (rawAarti.teachings.english || rawAarti.teachings.hindi || "");
+  }
+
+  if (rawAarti.benefits && typeof rawAarti.benefits === 'object' && !Array.isArray(rawAarti.benefits)) {
+    translated.benefits = isHindi 
+      ? (rawAarti.benefits.hindi || []) 
+      : (rawAarti.benefits.english || rawAarti.benefits.hindi || []);
+  }
+
+  if (rawAarti.festivals && typeof rawAarti.festivals === 'object' && !Array.isArray(rawAarti.festivals)) {
+    translated.festivals = isHindi 
+      ? (rawAarti.festivals.hindi || []) 
+      : (rawAarti.festivals.english || rawAarti.festivals.hindi || []);
+  }
+
   if (isHindi) return translated;
 
   if (rawAarti.slug === "शिव-जी-की-आरती–ॐ-जय-शिव-ओंकारा-Lyrics") {
@@ -130,6 +154,50 @@ const getTranslatedAarti = (rawAarti: any, isHindi: boolean) => {
   }
 
   return translated;
+};
+
+const hasContent = (content: any) => {
+  if (!content) return false;
+  if (typeof content === 'string') {
+    const stripped = content.replace(/<[^>]*>/g, '').replace(/&nbsp;/g, '').trim();
+    return stripped.length > 0;
+  }
+  if (Array.isArray(content)) {
+    return content.filter(item => item && item.trim().length > 0).length > 0;
+  }
+  return false;
+};
+
+const getDynamicSectionHeading = (section: any, isHindi: boolean, aarti: any) => {
+  if (!section || !aarti) return "";
+
+  const headingEnglish = (section.heading?.english || "").toLowerCase();
+  const headingHindi = (section.heading?.hindi || "").toLowerCase();
+  const type = (section.type || "").toLowerCase();
+
+  const titleEnglish = aarti.title?.english || "";
+  const titleHindi = aarti.title?.hindi || titleEnglish;
+
+  if (type === "introduction" || headingHindi.includes("परिचय") || headingEnglish.includes("introduction") || headingEnglish.includes("about")) {
+    return isHindi ? `${titleHindi} के बारे में` : `About ${titleEnglish}`;
+  }
+  if (type === "lyrics" || headingHindi.includes("लिरिक्स") || headingEnglish.includes("lyrics")) {
+    return isHindi ? `${titleHindi} के लिरिक्स` : `Lyrics of ${titleEnglish}`;
+  }
+  if (type === "meaning" || headingHindi.includes("अर्थ") || headingEnglish.includes("meaning") || headingEnglish.includes("translation")) {
+    return isHindi ? `${titleHindi} का अर्थ और अनुवाद` : `Meaning & Translation of ${titleEnglish}`;
+  }
+  if (type === "benefits" || headingHindi.includes("लाभ") || headingEnglish.includes("benefits")) {
+    return isHindi ? `${titleHindi} गाने के लाभ` : `Benefits of Singing ${titleEnglish}`;
+  }
+  if (type === "spiritual-message" || type === "spiritual" || headingHindi.includes("आध्यात्मिक") || headingEnglish.includes("spiritual") || headingEnglish.includes("significance")) {
+    return isHindi ? `${titleHindi} का आध्यात्मिक महत्व` : `Spiritual Significance of ${titleEnglish}`;
+  }
+  if (type === "conclusion" || headingHindi.includes("निष्कर्ष") || headingEnglish.includes("conclusion")) {
+    return isHindi ? `${titleHindi} का निष्कर्ष` : `Conclusion of ${titleEnglish}`;
+  }
+
+  return isHindi ? (section.heading?.hindi || "") : (section.heading?.english || "");
 };
 
 const AartiDetailPage = () => {
@@ -572,7 +640,7 @@ const AartiDetailPage = () => {
               /* NEW TEMPLATE RENDER */
               <div className="space-y-12">
               {/* About Section */}
-              {aarti.about && (
+              {hasContent(aarti.about) && (
                 <div className="bg-white rounded-[32px] p-8 md:p-12 shadow-sm border border-orange-100">
                   <div className="flex items-center gap-3 mb-6">
                     <div className="w-12 h-12 rounded-2xl bg-orange-100 flex items-center justify-center">
@@ -590,7 +658,7 @@ const AartiDetailPage = () => {
               )}
 
               {/* Hindi Lyrics Section */}
-              {aarti.lyricsHindi && (isHindi || !aarti.lyricsRoman) && (
+              {hasContent(aarti.lyricsHindi) && (isHindi || !aarti.lyricsRoman) && (
                 <div className="bg-white rounded-[32px] p-8 md:p-12 shadow-sm border border-orange-100">
                   <div className="flex items-center gap-3 mb-8">
                     <div className="w-12 h-12 rounded-2xl bg-orange-100 flex items-center justify-center">
@@ -602,7 +670,7 @@ const AartiDetailPage = () => {
                   </div>
                   {/<[a-z][\s\S]*>/i.test(aarti.lyricsHindi) ? (
                     <div 
-                      className="text-stone-800 leading-relaxed text-lg md:text-2xl font-semibold text-center prose prose-stone max-w-none [&_p]:text-center"
+                       className="text-stone-800 leading-relaxed text-lg md:text-2xl font-semibold text-center prose prose-stone max-w-none [&_p]:text-center"
                       dangerouslySetInnerHTML={{ __html: aarti.lyricsHindi }}
                     />
                   ) : (
@@ -618,7 +686,7 @@ const AartiDetailPage = () => {
               )}
 
               {/* Roman Hindi Lyrics Section */}
-              {aarti.lyricsRoman && (!isHindi || !aarti.lyricsHindi) && (
+              {hasContent(aarti.lyricsRoman) && (!isHindi || !aarti.lyricsHindi) && (
                 <div className="bg-white rounded-[32px] p-8 md:p-12 shadow-sm border border-orange-100">
                   <div className="flex items-center gap-3 mb-8">
                     <div className="w-12 h-12 rounded-2xl bg-orange-100 flex items-center justify-center">
@@ -646,14 +714,14 @@ const AartiDetailPage = () => {
               )}
 
               {/* English Meaning Section */}
-              {aarti.englishMeaning && (
+              {hasContent(aarti.englishMeaning) && (
                 <div className="bg-white rounded-[32px] p-8 md:p-12 shadow-sm border border-orange-100">
                   <div className="flex items-center gap-3 mb-6">
                     <div className="w-12 h-12 rounded-2xl bg-orange-100 flex items-center justify-center">
                       <Languages className="w-6 h-6 text-orange-600" />
                     </div>
                     <h2 className="text-2xl md:text-3xl font-black text-stone-900">
-                      {isHindi ? `${aarti.title.hindi || aarti.title.english} का अंग्रेजी अर्थ` : `English Meaning of ${aarti.title.english}`}
+                      {isHindi ? `${aarti.title.hindi || aarti.title.english} का अर्थ और अनुवाद` : `Meaning & Translation of ${aarti.title.english}`}
                     </h2>
                   </div>
                   <div 
@@ -664,7 +732,7 @@ const AartiDetailPage = () => {
               )}
 
               {/* Spiritual Significance */}
-              {aarti.spiritualSignificance && (
+              {hasContent(aarti.spiritualSignificance) && (
                 <div className="bg-white rounded-[32px] p-8 md:p-12 shadow-sm border border-orange-100">
                   <div className="flex items-center gap-3 mb-6">
                     <div className="w-12 h-12 rounded-2xl bg-orange-100 flex items-center justify-center">
@@ -682,7 +750,7 @@ const AartiDetailPage = () => {
               )}
 
               {/* Benefits */}
-              {aarti.benefits && aarti.benefits.length > 0 && (
+              {hasContent(aarti.benefits) && (
                 <div className="bg-white rounded-[32px] p-8 md:p-12 shadow-sm border border-orange-100">
                   <div className="flex items-center gap-3 mb-6">
                     <div className="w-12 h-12 rounded-2xl bg-orange-100 flex items-center justify-center">
@@ -704,7 +772,7 @@ const AartiDetailPage = () => {
               )}
 
               {/* Best Time to Sing */}
-              {aarti.bestTime && (
+              {hasContent(aarti.bestTime) && (
                 <div className="bg-white rounded-[32px] p-8 md:p-12 shadow-sm border border-orange-100">
                   <div className="flex items-center gap-3 mb-6">
                     <div className="w-12 h-12 rounded-2xl bg-orange-100 flex items-center justify-center">
@@ -722,7 +790,7 @@ const AartiDetailPage = () => {
               )}
 
               {/* How to Sing Correctly */}
-              {aarti.howToSing && (
+              {hasContent(aarti.howToSing) && (
                 <div className="bg-white rounded-[32px] p-8 md:p-12 shadow-sm border border-orange-100">
                   <div className="flex items-center gap-3 mb-6">
                     <div className="w-12 h-12 rounded-2xl bg-orange-100 flex items-center justify-center">
@@ -740,7 +808,7 @@ const AartiDetailPage = () => {
               )}
 
               {/* Which Deity is Worshipped */}
-              {aarti.deityWorshipped && (
+              {hasContent(aarti.deityWorshipped) && (
                 <div className="bg-white rounded-[32px] p-8 md:p-12 shadow-sm border border-orange-100">
                   <div className="flex items-center gap-3 mb-6">
                     <div className="w-12 h-12 rounded-2xl bg-orange-100 flex items-center justify-center">
@@ -758,7 +826,7 @@ const AartiDetailPage = () => {
               )}
 
               {/* Festivals & Occasions */}
-              {aarti.festivals && aarti.festivals.length > 0 && (
+              {hasContent(aarti.festivals) && (
                 <div className="bg-white rounded-[32px] p-8 md:p-12 shadow-sm border border-orange-100">
                   <div className="flex items-center gap-3 mb-6">
                     <div className="w-12 h-12 rounded-2xl bg-orange-100 flex items-center justify-center">
@@ -780,7 +848,7 @@ const AartiDetailPage = () => {
               )}
 
               {/* What This Bhajan Teaches Us */}
-              {aarti.teachings && (
+              {hasContent(aarti.teachings) && (
                 <div className="bg-white rounded-[32px] p-8 md:p-12 shadow-sm border border-orange-100">
                   <div className="flex items-center gap-3 mb-6">
                     <div className="w-12 h-12 rounded-2xl bg-orange-100 flex items-center justify-center">
@@ -940,28 +1008,24 @@ const AartiDetailPage = () => {
 
                     <div>
                       <h2 className="text-2xl md:text-3xl font-black text-stone-900">
-                        {isHindi
-                          ? section.heading.hindi
-                          : section.heading.english}
+                        {getDynamicSectionHeading(section, isHindi, aarti)}
                       </h2>
-
-
                     </div>
                   </div>
 
                   {/* Content */}
-                  <div className="space-y-5 text-center">
+                  <div className={section.type === "lyrics" ? "space-y-4 text-center" : "space-y-5 text-left text-stone-700 leading-relaxed text-lg prose prose-stone max-w-none"}>
                     {(isHindi
                       ? section.content.hindi
                       : section.content.english
                     )?.map((line: string, i: number) => (
                       <p
                         key={i}
-                        className={`leading-relaxed text-stone-700 ${
+                        className={
                           section.type === "lyrics"
-                            ? "text-lg md:text-xl font-medium"
-                            : "text-base"
-                        }`}
+                            ? "text-lg md:text-2xl font-semibold text-stone-800 leading-relaxed"
+                            : "text-stone-700 leading-relaxed text-lg"
+                        }
                       >
                         {line}
                       </p>
@@ -1009,7 +1073,7 @@ const AartiDetailPage = () => {
                       <div key={i} className="bg-stone-50 rounded-3xl overflow-hidden border border-orange-100 shadow-sm flex flex-col group hover:shadow-md transition-all duration-300">
                         <div className="h-40 overflow-hidden relative bg-stone-200">
                           {thumbnail ? (
-                            <img src={thumbnail} alt={title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                            <img src={thumbnail} alt={title} className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" />
                           ) : (
                             <div className="w-full h-full flex items-center justify-center">
                               <Flame className="w-10 h-10 text-orange-400" />
@@ -1069,7 +1133,7 @@ const AartiDetailPage = () => {
                       <div key={i} className="bg-stone-50 rounded-3xl overflow-hidden border border-orange-100 shadow-sm flex flex-col group hover:shadow-md transition-all duration-300">
                         <div className="h-40 overflow-hidden relative bg-stone-200">
                           {thumbnail ? (
-                            <img src={thumbnail} alt={title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                            <img src={thumbnail} alt={title} className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" />
                           ) : (
                             <div className="w-full h-full flex items-center justify-center">
                               <Flame className="w-10 h-10 text-orange-400" />
