@@ -134,17 +134,7 @@ const KanwarYatra = () => {
           
                 
 
-          <p className="text-stone-700 leading-relaxed mb-14">
-            Can't travel this year? You can perform jalabhishek at your nearest
-            Shiva temple or at home — see the{" "}
-            <a
-             href="/kanwar-yatra"
-              className="text-amber-700 font-semibold underline decoration-amber-300 underline-offset-2 hover:text-amber-800"
-            >
-              step-by-step guide
-            </a>
-            .
-          </p>
+        
 
           {/* Dates */}
           <div className="text-xs uppercase tracking-widest font-semibold text-amber-700 mb-2">
@@ -326,7 +316,7 @@ const KanwarYatra = () => {
             before departure.
             <br />
             <strong className="text-stone-900">Full samagri list, item descriptions, and where to buy:</strong>{" "}
-            <Link to="/kanwar-yatra" className="text-amber-700 font-semibold underline decoration-amber-300 underline-offset-2 hover:text-amber-800">
+            <Link to="/kanwar-yatra-2026/samagri" className="text-amber-700 font-semibold underline decoration-amber-300 underline-offset-2 hover:text-amber-800">
               Samagri
             </Link>
           </div>
@@ -346,36 +336,36 @@ const KanwarYatra = () => {
             <div className="border border-stone-200 rounded-2xl p-6 bg-white hover:shadow-lg hover:border-amber-300 transition">
               <h4 className="font-serif text-lg font-bold text-stone-900 mb-2">Dates &amp; Calendar</h4>
               <p className="text-stone-600 text-sm mb-3">Full Shravan 2026 calendar with auspicious muhurtas, Ekadashi and Shivratri dates.</p>
-              {/* <Link to="/kanwar-yatra-2026/dates" className="text-amber-700 font-semibold text-sm hover:text-amber-800">
+              <Link to="/kanwar-yatra-2026/dates" className="text-amber-700 font-semibold text-sm hover:text-amber-800">
                 Dates →
-              </Link> */}
+              </Link>
             </div>
             <div className="border border-stone-200 rounded-2xl p-6 bg-white hover:shadow-lg hover:border-amber-300 transition">
               <h4 className="font-serif text-lg font-bold text-stone-900 mb-2">Route Guides</h4>
               <p className="text-stone-600 text-sm mb-3">Detailed route maps, rest camp locations, road closure schedules, and safety contacts.</p>
-              {/* <Link to="/kanwar-yatra-2026/routes" className="text-amber-700 font-semibold text-sm hover:text-amber-800">
+              <Link to="/kanwar-yatra-2026/routes" className="text-amber-700 font-semibold text-sm hover:text-amber-800">
                 Routes →
-              </Link> */}
+              </Link>
             </div>
             <div className="border border-stone-200 rounded-2xl p-6 bg-white hover:shadow-lg hover:border-amber-300 transition">
               <h4 className="font-serif text-lg font-bold text-stone-900 mb-2">Samagri Checklist</h4>
               <p className="text-stone-600 text-sm mb-3">Complete puja item list — what to carry, quantities needed, and where to buy.</p>
-              <Link to="/samagri" className="text-amber-700 font-semibold text-sm hover:text-amber-800">
-                {/* /samagri → */}
+              <Link to="/kanwar-yatra-2026/samagri" className="text-amber-700 font-semibold text-sm hover:text-amber-800">
+                Samagri List →
               </Link>
             </div>
             <div className="border border-stone-200 rounded-2xl p-6 bg-white hover:shadow-lg hover:border-amber-300 transition">
               <h4 className="font-serif text-lg font-bold text-stone-900 mb-2">Temple Guide</h4>
               <p className="text-stone-600 text-sm mb-3">Darshan timings, queue management, dress code, and offerings accepted at key temples.</p>
-              <Link to="/kanwar-yatra-2026/temples" className="text-amber-700 font-semibold text-sm hover:text-amber-800">
-                {/* /kanwar-yatra-2026/temples → */}
+              <Link to="/temples" className="text-amber-700 font-semibold text-sm hover:text-amber-800">
+                Temples →
               </Link>
             </div>
             <div className="md:col-span-2 border border-stone-200 rounded-2xl p-6 bg-white hover:shadow-lg hover:border-amber-300 transition">
               <h4 className="font-serif text-lg font-bold text-stone-900 mb-2">At-Home Jalabhishek</h4>
               <p className="text-stone-600 text-sm mb-3">Can't travel? Step-by-step guide to performing jalabhishek at your nearest mandir or home.</p>
-              <Link to="/at-home-jalabhishek" className="text-amber-700 font-semibold text-sm hover:text-amber-800">
-                {/* /at-home-jalabhishek → */}
+              <Link to="/kanwar-yatra-2026/at-home-jalabhishek" className="text-amber-700 font-semibold text-sm hover:text-amber-800">
+                At-Home Jalabhishek
               </Link>
             </div>
           </div>
@@ -426,7 +416,7 @@ const KanwarYatra = () => {
               The devotion is the same. The distance is different.
             </em>
             <Link
-              to="/kanwar-yatra"
+              to="/kanwar-yatra-2026/at-home-jalabhishek"
               className="inline-block bg-white text-amber-700 font-semibold px-7 py-3 rounded-full hover:bg-stone-100 transition"
             >
               Do Jalabhishek from Home →
