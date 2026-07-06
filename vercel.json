@@ -817,8 +817,11 @@
     },
     {
       "source": "/travel/adiyogi-shiva-temple",
-      "destination": "/temples/adiyogi-shiva-temple",
-      "permanent": true
+      "destination": "/404"
+    },
+    {
+      "source": "/darshan/mahakaleshwar-jyotirlinga",
+      "destination": "/404"
     },
     {
       "source": "/temples/vaishno-devi-temple/-",

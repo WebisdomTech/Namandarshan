@@ -685,7 +685,7 @@ const AartiDetailPage = () => {
                       <BookOpen className="w-6 h-6 text-orange-600" />
                     </div>
                     <h2 className="text-2xl md:text-3xl font-black text-stone-900">
-                      {isHindi ? "हिंदी में लिरिक्स" : "Lyrics in Hindi"}
+                      {isHindi ? `${aarti.title.hindi || aarti.title.english} के लिरिक्स` : `Lyrics of ${aarti.title.english}`}
                     </h2>
                   </div>
                   {/<[a-z][\s\S]*>/i.test(aarti.lyricsHindi) ? (
@@ -713,7 +713,7 @@ const AartiDetailPage = () => {
                       <BookOpen className="w-6 h-6 text-orange-600" />
                     </div>
                     <h2 className="text-2xl md:text-3xl font-black text-stone-900">
-                      {isHindi ? "अंग्रेजी (Transliteration) में लिरिक्स" : "Lyrics in English (Transliteration)"}
+                      {isHindi ? `${aarti.title.hindi || aarti.title.english} अंग्रेजी (Transliteration) में` : `English Transliteration of ${aarti.title.english}`}
                     </h2>
                   </div>
                   {/<[a-z][\s\S]*>/i.test(aarti.lyricsRoman) ? (

@@ -57,30 +57,6 @@ const SEO = ({
         // Root Pages
         if (normPath === '/live-darshan/') return 'https://namandarshan.com/';
 
-        // Darshan -> Temple Mappings
-        const darshanMappings: Record<string, string> = {
-            '/darshan/baidyanath-dham-temple-darshan/': '/temples/baidyanath-temple',
-            '/darshan/dwarkadhish-darshan/': '/temples/dwarkadhish-temple',
-            '/darshan/simhachalam-temple-vipdarshan/': '/temples/simhachalam-temple',
-            '/darshan/mahakaleshwar-vipdarshan/': '/temples/mahakaleshwar-temple',
-            '/darshan/kedarnath-dham-vipdarshan/': '/temples/kedarnath-temple',
-            '/darshan/jagannath-temple-vipdarshan/': '/temples/jagannath-temple',
-            '/darshan/vontimitta-kodandarama-swamy-temple-vipdarshan/': '/temples/vontimitta-kodandarama-swamy-temple',
-            '/darshan/shri-siddhivinayak-ganapati-temple-vipdarshan/': '/temples/siddhivinayak-temple',
-            '/darshan/yaganti-uma-maheswara-temple-vipdarshan/': '/temples/yaganti-uma-maheswara-temple',
-            '/darshan/shahji-temple-vipdarshan/': '/temples/shahji-temple',
-            '/darshan/divine-darshan-at-shree-krishna-janmabhoomi-vipdarshan/': '/temples/shree-krishna-janmabhoomi-temple',
-            '/darshan/rangji-temple-vipdarshan/': '/temples/rangji-temple',
-            '/darshan/sabarimala-sastha-temple-pathanamthitta-vipdarshan/': '/temples/sabarimala-temple',
-            '/darshan/mahakaleshwar-jyotirlinga-ujjain-vipdarshan/': '/temples/mahakaleshwar-jyotirlinga-temple',
-            '/darshan/trimbakeshwar-jyotirlinga-vipdarshan/': '/temples/trimbakeshwar-jyotirlinga-temple',
-            '/darshan/jagannath-temple-darshan-vipdarshan/': '/temples/jagannath-temple',
-            '/darshan/jagannath-temple-darshan/': '/temples/jagannath-temple'
-        };
-
-        if (darshanMappings[normPath]) {
-            return `https://namandarshan.com${darshanMappings[normPath]}`;
-        }
 
         // Live Darshan -> Temple Mappings
         const liveMappings: Record<string, string> = {
