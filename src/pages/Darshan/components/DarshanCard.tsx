@@ -13,7 +13,7 @@ interface DarshanCardProps {
     slug?: string;
 }
 
-import { generateSlug } from "@/utils/slugUtils";
+import { generateSlug, formatDarshanName } from "@/utils/slugUtils";
 import { s } from "node_modules/vite/dist/node/types.d-aGj9QkWt";
 
 const DarshanCard = ({ name, image, location, id, slug }: DarshanCardProps) => {
@@ -22,6 +22,7 @@ const DarshanCard = ({ name, image, location, id, slug }: DarshanCardProps) => {
     const formId = `booking-darshan-${uniqueId}`;
     const navigate = useNavigate();
     const [isBookingOpen, setIsBookingOpen] = useState(searchParams.get("form") === formId);
+    const darshanName = formatDarshanName(name);
 
     useEffect(() => {
         setIsBookingOpen(searchParams.get("form") === formId);
@@ -57,7 +58,7 @@ const DarshanCard = ({ name, image, location, id, slug }: DarshanCardProps) => {
                 <div className="relative h-64 overflow-hidden">
                     <img
                         src={image}
-                        alt={name}
+                        alt={darshanName}
                         className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-60" />
@@ -66,7 +67,7 @@ const DarshanCard = ({ name, image, location, id, slug }: DarshanCardProps) => {
                             <MapPin className="w-4 h-4 text-orange-400" />
                             {location}
                         </div>
-                        <h3 className="font-display text-2xl font-bold">{name}</h3>
+                        <h3 className="font-display text-2xl font-bold">{darshanName}</h3>
                     </div>
                 </div>
 

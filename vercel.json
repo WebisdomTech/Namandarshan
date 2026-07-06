@@ -817,7 +817,15 @@
     },
     {
       "source": "/travel/adiyogi-shiva-temple",
-      "destination": "/temples/adiyogi-shiva-temple",
+      "destination": "/404"
+    },
+    {
+      "source": "/darshan/mahakaleshwar-jyotirlinga",
+      "destination": "/404"
+    },
+    {
+      "source": "/ranganathaswamy-temple",
+      "destination": "/temples/ranganathaswamy-temple",
       "permanent": true
     },
     {

@@ -19,6 +19,26 @@ const getTranslatedAarti = (rawAarti: any, isHindi: boolean) => {
 
   const translated = { ...rawAarti };
 
+  if (rawAarti.faqs && Array.isArray(rawAarti.faqs)) {
+    translated.faqs = rawAarti.faqs.map((faq: any) => {
+      let q = "";
+      let a = "";
+      if (faq.question && typeof faq.question === 'object') {
+        q = isHindi ? (faq.question.hindi || faq.question.english || "") : (faq.question.english || faq.question.hindi || "");
+      } else {
+        q = faq.question || "";
+      }
+
+      if (faq.answer && typeof faq.answer === 'object') {
+        a = isHindi ? (faq.answer.hindi || faq.answer.english || "") : (faq.answer.english || faq.answer.hindi || "");
+      } else {
+        a = faq.answer || "";
+      }
+
+      return { question: q, answer: a };
+    });
+  }
+
   if (translated.title && typeof translated.title === 'object') {
     if (isHindi && translated.title.hindi) {
       translated.title = {
@@ -665,7 +685,7 @@ const AartiDetailPage = () => {
                       <BookOpen className="w-6 h-6 text-orange-600" />
                     </div>
                     <h2 className="text-2xl md:text-3xl font-black text-stone-900">
-                      {isHindi ? "हिंदी में लिरिक्स" : "Lyrics in Hindi"}
+                      {isHindi ? `${aarti.title.hindi || aarti.title.english} के लिरिक्स` : `Lyrics of ${aarti.title.english}`}
                     </h2>
                   </div>
                   {/<[a-z][\s\S]*>/i.test(aarti.lyricsHindi) ? (
@@ -693,7 +713,7 @@ const AartiDetailPage = () => {
                       <BookOpen className="w-6 h-6 text-orange-600" />
                     </div>
                     <h2 className="text-2xl md:text-3xl font-black text-stone-900">
-                      {isHindi ? "अंग्रेजी (Transliteration) में लिरिक्स" : "Lyrics in English (Transliteration)"}
+                      {isHindi ? `${aarti.title.hindi || aarti.title.english} अंग्रेजी (Transliteration) में` : `English Transliteration of ${aarti.title.english}`}
                     </h2>
                   </div>
                   {/<[a-z][\s\S]*>/i.test(aarti.lyricsRoman) ? (
