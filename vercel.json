@@ -824,6 +824,11 @@
       "destination": "/404"
     },
     {
+      "source": "/ranganathaswamy-temple",
+      "destination": "/temples/ranganathaswamy-temple",
+      "permanent": true
+    },
+    {
       "source": "/temples/vaishno-devi-temple/-",
       "destination": "/temples/vaishno-devi-temple",
       "permanent": true
