@@ -19,6 +19,26 @@ const getTranslatedAarti = (rawAarti: any, isHindi: boolean) => {
 
   const translated = { ...rawAarti };
 
+  if (rawAarti.faqs && Array.isArray(rawAarti.faqs)) {
+    translated.faqs = rawAarti.faqs.map((faq: any) => {
+      let q = "";
+      let a = "";
+      if (faq.question && typeof faq.question === 'object') {
+        q = isHindi ? (faq.question.hindi || faq.question.english || "") : (faq.question.english || faq.question.hindi || "");
+      } else {
+        q = faq.question || "";
+      }
+
+      if (faq.answer && typeof faq.answer === 'object') {
+        a = isHindi ? (faq.answer.hindi || faq.answer.english || "") : (faq.answer.english || faq.answer.hindi || "");
+      } else {
+        a = faq.answer || "";
+      }
+
+      return { question: q, answer: a };
+    });
+  }
+
   if (translated.title && typeof translated.title === 'object') {
     if (isHindi && translated.title.hindi) {
       translated.title = {

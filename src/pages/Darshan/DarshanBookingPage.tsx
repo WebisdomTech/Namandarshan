@@ -27,6 +27,7 @@ import SEO from "@/components/SEO";
 import LinkifiedText from "@/components/common/LinkifiedText";
 import { ShareGuide } from "@/components/common/ShareGuide";
 import { liveChannels } from "@/data/liveDarshanData";
+import { formatDarshanName } from "@/utils/slugUtils";
 
 import InternationalTemple from "../InternationalTemple";
 
@@ -194,11 +195,13 @@ const DarshanBookingPage = () => {
         return <InternationalTemple initialData={temple} />;
     }
 
+    const darshanName = formatDarshanName(temple?.name);
+
     // Helper to enforce Jyotirlinga capitalization (Case-insensitive catch)
     const fixCase = (text: string) => text ? text.replace(/jyotirlinga/gi, 'Jyotirlinga') : text;
 
     // Dynamic Title Logic based on user request (Overrides DB seoTitle to maintain strict format)
-    let pageTitle = `${temple?.name || "Temple"} Darshan Assistance`;
+    let pageTitle = `${darshanName} Assistance`;
     if (slug?.includes('ram-mandir')) {
         pageTitle = "Ayodhya Ram Mandir Darshan Assistance";
     } else if (slug?.includes('somnath-jyotirlinga')) {
@@ -324,10 +327,10 @@ const DarshanBookingPage = () => {
                         <ChevronRight className="w-4 h-4" />
                         <Link to="/darshan" className="hover:text-primary transition-colors">Darshan</Link>
                         <ChevronRight className="w-4 h-4" />
-                        <span className="text-foreground font-medium">{temple.name}</span>
+                        <span className="text-foreground font-medium">{darshanName}</span>
                     </div>
                     <ShareGuide
-                        pageTitle={temple.name}
+                        pageTitle={darshanName}
                         description={fixCase(temple.seoDescription) || temple.description?.slice(0, 160)}
                     />
                 </div>
@@ -337,7 +340,7 @@ const DarshanBookingPage = () => {
                     <div className="relative h-[300px] md:h-[500px] w-full rounded-3xl overflow-hidden shadow-2xl">
                         <img
                             src={temple.image}
-                            alt={temple.name}
+                            alt={darshanName}
                             className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
                         />
                     </div>
@@ -351,7 +354,7 @@ const DarshanBookingPage = () => {
 
                         <div>
                             <h1 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 leading-tight">
-                                {temple.name}
+                                {darshanName}
                             </h1>
                         </div>
 
@@ -445,7 +448,7 @@ const DarshanBookingPage = () => {
                 <section id="About" className="scroll-mt-32">
                     <h2 className="font-display text-2xl md:text-3xl font-bold text-orange-500 mb-6 flex items-center gap-3">
                         <span className="text-3xl">🕉</span>
-                        About {temple.name} Darshan
+                        About {darshanName}
                     </h2>
                     <div className="space-y-6 text-lg text-gray-700 leading-relaxed">
                         {/* <p className="whitespace-pre-line">{temple.description}</p> */}
@@ -474,7 +477,7 @@ const DarshanBookingPage = () => {
                             {/* Default Schedule - Only show if no seasonal schedule exists */}
                             {(!temple.scheduleSummer?.length && !temple.scheduleWinter?.length) && (
                                 <>
-                                    <h3 className="font-bold text-xl text-gray-805 mb-6">{temple.name} Darshan Timing</h3>
+                                    <h3 className="font-bold text-xl text-gray-805 mb-6">{darshanName} Timing</h3>
                                     <div className="space-y-4 text-gray-700">
                                         {temple.schedule && temple.schedule.length > 0 ? (
                                             temple.schedule.map((slot: any, index: number) => (
@@ -536,7 +539,7 @@ const DarshanBookingPage = () => {
                             <div className="w-full aspect-video bg-amber-50/50 rounded-xl overflow-hidden flex items-center justify-center relative p-2">
                                 <img
                                     src={slug?.includes('bhimashankar') ? "/images/bhimashankar_map.png" : (temple.mapImage || "https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=800&q=80")}
-                                    alt={`${temple.name} Map Image`}
+                                    alt={`${darshanName} Map`}
                                     onError={(e) => {
                                         if (slug?.includes('bhimashankar')) return; // Don't replace if it's our custom local image
                                         (e.target as HTMLImageElement).src = "https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=800&q=80";
@@ -596,7 +599,7 @@ const DarshanBookingPage = () => {
                                 </div>
                             </div>
                             <Button
-                                onClick={handleOpen}
+                                onClick={() => handleOpen("guided")}
                                 className="w-full md:w-auto px-6 py-3 bg-orange-500 hover:bg-orange-600 text-white font-bold text-base rounded-xl transition-all shadow-md flex-shrink-0 h-auto whitespace-normal"
                             >
                                 Book Guided Support
