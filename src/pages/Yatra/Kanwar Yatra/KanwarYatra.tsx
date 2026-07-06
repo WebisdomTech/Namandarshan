@@ -2,8 +2,31 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import { Link } from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
+import BookingModal from "@/components/booking/BookingModal";
+
 
 const KanwarYatra = () => {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const formId = "kanwar-yatra-booking";
+  const isBookingOpen = searchParams.get("form") === formId;
+
+  const handleBookingOpen = () => {
+    setSearchParams(prev => {
+      const newParams = new URLSearchParams(prev);
+      newParams.set("form", formId);
+      return newParams;
+    }, { replace: false });
+  };
+
+  const handleBookingClose = () => {
+    setSearchParams(prev => {
+      const newParams = new URLSearchParams(prev);
+      newParams.delete("form");
+      return newParams;
+    }, { replace: true });
+  };
+  
   return (
     <div className="min-h-screen flex flex-col bg-stone-50">
       <SEO
@@ -19,18 +42,36 @@ const KanwarYatra = () => {
         ]}
       />
       <Header />
+<BookingModal
+  isOpen={isBookingOpen}
+  onClose={handleBookingClose}
+  title="Kanwar Yatra 2026"
+  type="yatra"
+  serviceName="Kanwar Yatra 2026"
+  serviceId="kanwar-yatra-2026"
+/>
+
 
       <main className="flex-grow">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-16 md:pt-20">
           {/* Hero */}
-          <div className="mt-40">
-            <h1 className="font-serif text-4xl md:text-5xl font-bold leading-tight text-stone-900 mb-6">
-              Kanwar Yatra 2026: Dates, Routes, Rules &amp; Complete Guide
-            </h1>
-            <p className="text-lg text-stone-600 leading-relaxed mb-6">
-              Everything a kanwariya needs to plan the journey — dates, routes, rules, and how to do Jalabhishek even if you can't walk the yatra.
-            </p>
-          </div>
+{/* Hero */}
+<div className="mt-40">
+  <h1 className="font-serif text-4xl md:text-5xl font-bold leading-tight text-stone-900 mb-6">
+    Kanwar Yatra 2026: Dates, Routes, Rules &amp; Complete Guide
+  </h1>
+  <div className="flex flex-col sm:flex-row sm:items-center gap-4 mb-6">
+    <p className="text-lg text-stone-600 leading-relaxed">
+      Everything a kanwariya needs to plan the journey — dates, routes, rules, and how to do Jalabhishek even if you can't walk the yatra.
+    </p>
+    <button
+      onClick={handleBookingOpen}
+      className="relative inline-flex items-center justify-center text-white font-semibold px-6 py-3 rounded-full whitespace-nowrap flex-shrink-0 bg-gradient-to-r from-amber-600 via-orange-500 to-red-600 shadow-lg shadow-orange-500/50 animate-pulse hover:animate-none transition"
+    >
+      Join Kanwar Yatra
+    </button>
+  </div>
+</div>
 
           <div className="mb-14">
             <img

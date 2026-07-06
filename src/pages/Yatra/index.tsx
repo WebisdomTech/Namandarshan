@@ -11,7 +11,6 @@ import { getApiUrl } from "@/utils/api";
 import { MapPin, Calendar, Users, ArrowRight, ShieldCheck, Star, Car, Sparkles } from "lucide-react";
 import { Link, useSearchParams } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import KanwarYatra from "./Kanwar Yatra/KanwarYatra";
 import {
     Carousel,
     CarouselContent,
@@ -24,6 +23,14 @@ import TempleSearch from "./components/TempleSearch";
 import StateDestinationMap from "./components/StateDestinationMap";
 
 const yatraPackages = [
+    {
+        title: "Kanwar Yatra",
+        image: "public/Kanwar_Yatra2026.png", // 📌 TODO: add image file here
+        duration: "Shravan Maas 2026",
+        location: "Haridwar / Sultanganj / Gangotri",
+        description: "Carry sacred Ganga jal to perform Jalabhishek at revered Shiva temples.",
+        slug: "/kanwar-yatra"
+    },
     {
         title: "Char Dham Yatra",
         image: "/images/chardham-yatra-banner.jpg",
