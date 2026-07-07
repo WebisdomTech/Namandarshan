@@ -25,7 +25,7 @@ import StateDestinationMap from "./components/StateDestinationMap";
 const yatraPackages = [
     {
         title: "Kanwar Yatra",
-        image: "public/Kanwar_Yatra_page.png", // 📌 TODO: add image file here
+        image: "public/Kanwar_Yatra_page.jpg", // 📌 TODO: add image file here
         duration: "Shravan Maas 2026",
         location: "Haridwar / Sultanganj / Gangotri",
         description: "Carry sacred Ganga jal to perform Jalabhishek at revered Shiva temples.",
