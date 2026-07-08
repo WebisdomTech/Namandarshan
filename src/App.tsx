@@ -108,6 +108,7 @@ const AboutUs = React.lazy(() => import("./pages/AboutUs"));
 const NewsEvents = React.lazy(() => import("./pages/NewsEvents"));
 const NewsDetail = React.lazy(() => import("./pages/NewsEvents/NewsDetail"));
 const Gallery = React.lazy(() => import("./pages/Gallery"));
+const TermsConditionsPrasadam  = React.lazy(()=> import("./pages/Prasadam/components/Terms&ConditonsPrasadam"))
 const TermsConditions = React.lazy(() => import("./pages/TermsConditions"));
 const PrivacyPolicy = React.lazy(() => import("./pages/PrivacyPolicy"));
 const Disclaimer = React.lazy(() => import("./pages/Disclaimer"));
@@ -339,6 +340,7 @@ const App = () => {
                           element={<ExclusivePackages />}
                         />
                         <Route path="/referral" element={<Referral />} />
+                        <Route path="/termsandconditionprasadam" element={<TermsConditionsPrasadam />} />
                         <Route
                           path="/ai-yatra-planner"
                           element={<AiYatraPlanner />}

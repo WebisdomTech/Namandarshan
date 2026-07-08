@@ -249,6 +249,7 @@ const Chadhava = () => {
                             <span className="font-bold text-gray-800 text-sm md:text-base">Direct Blessings</span>
                         </div>
                     </div>
+                    
                 </div>
             </div>
 

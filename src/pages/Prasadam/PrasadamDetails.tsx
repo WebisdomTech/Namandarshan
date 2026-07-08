@@ -43,6 +43,7 @@ const PrasadamDetails = () => {
   const { slug } = useParams();
   const navigate = useNavigate();
   const { user } = useAuth();
+  const [agreed, setAgreed] = useState(false);   
   const [prasadam, setPrasadam] = useState<any>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [quantity, setQuantity] = useState(1);
@@ -648,7 +649,21 @@ const PrasadamDetails = () => {
                         value={formData.address}
                         onChange={handleInputChange}
                       />
+
                     </div>
+                    <label>
+  <input
+    type="checkbox"
+    checked={agreed}
+    className="mr-2"
+    onChange={(e) => setAgreed(e.target.checked)}
+    required
+  />
+  By ticking, you are confirming that you have read, understood, and agree to our{" "}
+  <Link to="/termsandconditionprasadam" style={{ color: "blue", textDecoration: "underline" }} target="_blank" rel="noopener noreferrer">
+    Terms and Conditions
+  </Link>.
+</label>
 
                     <Button
                       type="submit"
@@ -661,8 +676,10 @@ const PrasadamDetails = () => {
                         "Place Order Now"
                       )}
                     </Button>
-
-                    <p className="text-center text-xs text-stone-500 mt-4 flex items-center justify-center gap-2">
+                      <p className="text-center text-xs text-stone-500 mt-4 flex items-center justify-center gap-2">
+                        Our service assists you in procuring Prasadam from the temple or vendors. As an independent platform, we simply manage the logistics of your request."
+                      </p>
+                    {/* <p className="text-center text-xs text-stone-500 mt-4 flex items-center justify-center gap-2">
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
                         width="24"
@@ -679,7 +696,7 @@ const PrasadamDetails = () => {
                         <path d="m9 12 2 2 4-4" />
                       </svg>
                       100% Secure & Authentic
-                    </p>
+                    </p> */}
                   </form>
                 </div>
               </div>

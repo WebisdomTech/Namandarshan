@@ -339,12 +339,12 @@ const AtHomeJalabhishek = () => {
                 </Link>
               ))}
 
-              <Link
-                to="/kanwar-yatra-2026"
-                className="block w-full text-center rounded-2xl bg-gradient-to-br from-red-900 to-red-700 text-white font-semibold text-sm px-4 py-4 shadow-lg shadow-red-900/30 hover:shadow-red-900/50 transition"
+                <button
+                onClick={handleBookingOpen}
+                className="w-full rounded-2xl bg-gradient-to-br from-amber-600 to-orange-600 text-white font-semibold text-sm px-4 py-4 shadow-lg shadow-orange-500/30 hover:shadow-orange-500/50 transition"
               >
-                Back to Full Kanwar Yatra Guide →
-              </Link>
+                Book Yatra Support →
+              </button>
             </div>
           </aside>
         </div>

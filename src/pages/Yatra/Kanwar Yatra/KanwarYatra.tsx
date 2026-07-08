@@ -84,7 +84,7 @@ const KanwarYatra = () => {
   {/* Background image layer */}
   <div className="absolute inset-0 z-0">
     <img
-      src="./assets/Home_page_banner/Kanwar_Yatra_Banner.jpeg"
+      src="./assets/The_Main_Kanwar.jpg"
       alt="Kanwariyas carrying kavad on the Haridwar route during Kanwar Yatra"
       className="w-full h-full object-fit"
     />
@@ -114,7 +114,7 @@ const KanwarYatra = () => {
                 — Complete Guide
               </h1>
 
-              <p className="text-lg text-stone-300 leading-relaxed mb-8 max-w-xl">
+              <p className="text-lg text-orange-50   leading-relaxed mb-8 max-w-xl">
                 Everything a kanwariya needs to plan the journey — dates, routes,
                 rules, and how to do Jalabhishek even if you can't walk the yatra.
               </p>

@@ -221,7 +221,50 @@ const ChadhavaDetails = () => {
 
                 {/* Description & Significance (Full Width Below) */}
 
-
+                        {/* Chadhava Service Disclaimer */}
+<div className="border border-dashed border-gray-300 rounded-xl p-6 md:p-8 bg-gray-50 mt-8">
+    <h2 className="font-display text-xl font-bold text-gray-900 mb-4">
+        Chadhava (Offering) Service Disclaimer
+    </h2>
+    <div className="space-y-4">
+        <div>
+            <h3 className="font-bold text-gray-900 text-sm mb-1">1. Independent Representative Service</h3>
+            <p className="text-gray-600 text-sm leading-relaxed">
+                Namandarshan is an independent, private platform that facilitates spiritual services for devotees. We are not a temple trust, nor are we affiliated with, endorsed by, or acting as official representatives of any temple administration or board.
+            </p>
+        </div>
+        <div>
+            <h3 className="font-bold text-gray-900 text-sm mb-1">2. Facilitation and Service Fees</h3>
+            <p className="text-gray-600 text-sm leading-relaxed">
+                Our Chadhava service acts strictly as a proxy, where our representatives make the offering at the temple on your behalf. The payment collected on Namandarshan includes the actual cost of the offering items (such as flowers, sweets, or garments) as well as our platform's facilitation and logistical fees.
+            </p>
+        </div>
+        <div>
+            <h3 className="font-bold text-gray-900 text-sm mb-1">3. Tax Exemptions and Receipts</h3>
+            <p className="text-gray-600 text-sm leading-relaxed">
+                Payments made for the Chadhava service through Namandarshan are for proxy facilitation and are not direct charitable donations to the temple trust. Therefore, these payments do not qualify for tax exemptions (such as Section 80G) unless explicitly stated otherwise with an official temple receipt.
+            </p>
+        </div>
+        <div>
+            <h3 className="font-bold text-gray-900 text-sm mb-1">4. Proof of Offering</h3>
+            <p className="text-gray-600 text-sm leading-relaxed">
+                While we execute every Chadhava with the utmost devotion and sincerity, temple rules often prohibit photography or videography inside the sanctum sanctorum. Consequently, Namandarshan may not always be able to provide digital media (photos/videos) as proof of the offering. We will provide updates based on our representative's confirmation of completion.
+            </p>
+        </div>
+        <div>
+            <h3 className="font-bold text-gray-900 text-sm mb-1">5. Sourcing of Chadhava Items</h3>
+            <p className="text-gray-600 text-sm leading-relaxed">
+                The items offered on your behalf are procured from local vendors surrounding the temple premises. Namandarshan ensures the items meet the standard requirements for temple offerings but does not manufacture these items.
+            </p>
+        </div>
+        <div>
+            <h3 className="font-bold text-gray-900 text-sm mb-1">6. Temple Timings and Restrictions</h3>
+            <p className="text-gray-600 text-sm leading-relaxed">
+                Chadhava executions are subject to temple operating hours, sudden administrative closures, VIP movements, or heavy crowds. In the event that an offering cannot be made on the exact requested date, Namandarshan will ensure it is completed on the next available auspicious day.
+            </p>
+        </div>
+    </div>
+</div>
 
                 {/* Devotee Experiences */}
                 {offering.reviews && offering.reviews.length > 0 && (
