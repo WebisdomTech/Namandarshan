@@ -228,7 +228,7 @@ const KanwarYatraRoutes = () => {
 
       <main className="flex-grow">
         {/* Hero */}
-        <div className="bg-gradient-to-br from-amber-700 to-rose-900 mt-56">
+        <div className="bg-gradient-to-br from-amber-700 to-rose-900 mt-36">
           <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-16 md:pt-20 pb-16 md:pb-20">
             <div className="text-xs uppercase tracking-widest font-semibold text-amber-200 mb-3">
               Find Your Path
@@ -247,7 +247,9 @@ const KanwarYatraRoutes = () => {
         </div>
 
         {/* Region jump nav */}
-        <div className="max-w-3xl mx-auto px-4 sm:px-6" >
+       {/* Region jump nav */}
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-[80%_20%] gap-10">
+          {/* Region pills — aligns with main content column */}
           <div className="flex flex-wrap gap-3 -mt-6 mb-4 relative z-10">
             {regions.map((region, i) => (
               <a
@@ -262,6 +264,23 @@ const KanwarYatraRoutes = () => {
                 {region.label}
               </a>
             ))}
+
+            <Link
+              to="/kanwar-yatra-2026/dates"
+              className="px-5 py-2 rounded-full text-sm font-semibold border bg-red-950 text-stone-700 text-white border-red-950 hover:border-red-900 transition"
+            >
+              2026 Dates
+            </Link>
+          </div>
+
+          {/* Book Your Yatra — aligns with the Quick Links sidebar column */}
+          <div className="hidden lg:block -mt-6 mb-4 relative z-10">
+            <button
+              onClick={handleBookingOpen}
+              className="w-full px-5 py-2 rounded-full text-sm font-semibold border bg-gradient-to-r from-amber-600 to-rose-700 text-white border-transparent shadow-lg hover:shadow-xl transition"
+            >
+              Book Your Yatra
+            </button>
           </div>
         </div>
 
@@ -304,7 +323,7 @@ const KanwarYatraRoutes = () => {
             <div className="mb-14">
               <div className="w-full aspect-[16/9] rounded-2xl overflow-hidden shadow-xl border border-stone-200 bg-stone-200 flex items-center justify-center">
                 <img
-                  src="/public/KNROUTESx.png"
+                  src="/public/KNROUTESx.jpg"
                   alt="Map of the Haridwar to Neelkanth Mahadev Kanwar Yatra route"
                   className="w-full h-full object-cover"
                 />
@@ -366,7 +385,7 @@ const KanwarYatraRoutes = () => {
             <div className="mb-14">
               <div className="w-full aspect-[16/9] rounded-2xl overflow-hidden shadow-xl border border-stone-200 bg-stone-200 flex items-center justify-center">
                 <img
-                  src="/public/KNROUTESy.png"
+                  src="/public/KNROUTESy.jpg"
                   alt="Map of the Delhi NCR to Haridwar Kanwar Yatra corridor"
                   className="w-full h-full object-cover"
                 />
@@ -411,7 +430,7 @@ const KanwarYatraRoutes = () => {
             <div className="mb-14">
               <div className="w-full aspect-[16/9] rounded-2xl overflow-hidden shadow-xl border border-stone-200 bg-stone-200 flex items-center justify-center">
                 <img
-                  src="/public/KNROUTESz.png"
+                  src="/public/KNROUTESz.jpg"
                   alt="Map of the Sultanganj to Baidyanath Dham Kanwar Yatra route"
                   className="w-full h-full object-cover"
                 />

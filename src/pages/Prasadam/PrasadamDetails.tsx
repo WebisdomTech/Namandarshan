@@ -778,11 +778,16 @@ const PrasadamDetails = () => {
                 </AccordionItem>
               ))}
             </Accordion>
+            
           </div>
+          
         )}
 
         {/* Other Divine Offerings */}
         <div className="container mx-auto px-4 max-w-6xl mt-24">
+          <p className="text-center text-xs text-stone-500 mt-4 flex items-center justify-center gap-2 pb-12">
+                        Our service assists you in procuring Prasadam from the temple or vendors. As an independent platform, we simply manage the logistics of your request."
+                      </p>
           <div className="flex items-center justify-between mb-12">
             <div className="h-1 flex-grow mr-6 bg-gradient-to-l from-orange-200 to-transparent rounded-full" />
             <h2 className="font-display text-3xl md:text-4xl font-bold text-stone-900 text-center">
