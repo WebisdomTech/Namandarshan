@@ -54,10 +54,10 @@ const heroSlides: HeroSlide[] = [
     cta: "Begin Your Journey",
     path: "/kanwar-yatra",
     style: {
-    objectFit: "fill",
-    objectPosition: "center",
-    
-  },  
+      objectFit: "fill",
+      objectPosition: "center",
+
+    },
 
   },
   {
@@ -70,7 +70,7 @@ const heroSlides: HeroSlide[] = [
   {
     image: DharamSath,
     tagline: "Share the gift of divine experiences with your family and friends.",
-    heading: "Spread the Light of Dharma",
+    heading: "Share the Light of Dharma Through Devotion",
     cta: "Spread Sanatan",
     path: "/referral",
   },
@@ -79,7 +79,7 @@ const heroSlides: HeroSlide[] = [
     image: "/assets/Home_page_banner/yatra_banner_hq.webp",
     tagline:
       "Don't just travel pilgrimage. Walk the sacred paths that millions have walked before you",
-    heading: "Answer the Divine Call",
+    heading: "Begin Your Sacred Temple Darshan Journey",
     cta: "Start your Journey",
     path: "/yatra",
   },
@@ -88,7 +88,7 @@ const heroSlides: HeroSlide[] = [
     image: "/assets/Home_page_banner/temples_banner_hq.webp",
     tagline:
       "Explore the rich history, sacred legends, and architectural marvels of India’s timeless temples.",
-    heading: "Unveil the Stories of Divine",
+    heading: "Discover the Stories, History & Legends of Sacred Temples",
     cta: "Explore Temples",
     path: "/temples",
   },
@@ -97,7 +97,7 @@ const heroSlides: HeroSlide[] = [
     image: kedarnathImage, // Using imported Kedarnath image for Travel
     tagline:
       "We handle the logistics; you focus on the devotion. Seamless travel packages for the modern seeker.",
-    heading: "Soulful Escapes",
+    heading: "Plan Sacred Pilgrimages to India's Holy Temples",
     cta: "Plan Your Trip",
     path: "/yatra",
   },
@@ -106,7 +106,7 @@ const heroSlides: HeroSlide[] = [
     image: astrology,
     tagline:
       "The stars have a plan for you. Illuminate your life path with precise ancient Vedic wisdom.",
-    heading: "Unlock Your Destiny",
+    heading: "Explore Kundli, Astrology & Spiritual Guidance",
     cta: "Reveal Your Path",
     path: "/astro-naman",
   },
@@ -115,7 +115,7 @@ const heroSlides: HeroSlide[] = [
     image: puja,
     tagline:
       "Bridge the gap between you and the divine. Authentic rituals for your family's prosperity.",
-    heading: "Invite Blessings",
+    heading: "Book Online Pujas & Receive Divine Blessings",
     cta: "Schedule a Puja",
     path: "/puja",
   },
@@ -123,7 +123,7 @@ const heroSlides: HeroSlide[] = [
   {
     image: chadhava,
     tagline: "Support Temple Development",
-    heading: "Make a Donation",
+    heading: "Offer Sacred Chadhava & Temple Prasadam",
     cta: "Book Chadhava",
     path: "/puja",
   },
@@ -439,10 +439,13 @@ const HeroSection = () => {
               {/* Tagline */}
               <p
                 key={`tagline-${currentSlide}`}
-                className={`text-sm md:text-xl font-medium text-white/90 mb-2 md:mb-4 transition-all duration-500 whitespace-normal ${heroSlides[currentSlide].path === "/darshan/banke-bihari"
-                  ? "md:whitespace-normal order-last"
-                  : "md:whitespace-nowrap"
-                  } px-4 ${textVisible
+                className={`text-sm sm:text-base md:text-lg lg:text-xl font-medium text-white/90 mb-2 md:mb-4 transition-all duration-500 px-4 ${heroSlides[currentSlide].path === "/darshan/banke-bihari"
+                  ? "whitespace-normal md:whitespace-normal order-last"
+                  : typeof heroSlides[currentSlide].tagline === "string" &&
+                    (heroSlides[currentSlide].tagline as string).length > 40
+                    ? "whitespace-normal md:whitespace-normal max-w-3xl mx-auto"
+                    : "whitespace-normal md:whitespace-nowrap"
+                  } ${textVisible
                     ? "opacity-100 translate-y-0"
                     : "opacity-0 translate-y-4"
                   }`}
@@ -453,10 +456,13 @@ const HeroSection = () => {
               {/* Main Heading */}
               <h1
                 key={`heading-${currentSlide}`}
-                className={`font-display text-3xl md:text-5xl lg:text-6xl xl:text-7xl font-bold mb-4 md:mb-8 transition-all duration-500 delay-100 whitespace-normal ${heroSlides[currentSlide].path === "/darshan/banke-bihari"
-                  ? "md:whitespace-normal"
-                  : "md:whitespace-nowrap"
-                  } leading-tight px-2 ${textVisible
+                className={`font-display text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold mb-4 md:mb-8 transition-all duration-500 delay-100 leading-tight px-2 ${heroSlides[currentSlide].path === "/darshan/banke-bihari"
+                  ? "whitespace-normal md:whitespace-normal"
+                  : typeof heroSlides[currentSlide].heading === "string" &&
+                    (heroSlides[currentSlide].heading as string).length > 25
+                    ? "whitespace-normal md:whitespace-normal max-w-4xl mx-auto"
+                    : "whitespace-normal md:whitespace-nowrap"
+                  } ${textVisible
                     ? "opacity-100 translate-y-0"
                     : "opacity-0 translate-y-4"
                   }`}

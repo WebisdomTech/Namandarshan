@@ -202,7 +202,7 @@ const getDynamicSectionHeading = (section: any, isHindi: boolean, aarti: any) =>
     return isHindi ? `${titleHindi} के बारे में` : `About ${titleEnglish}`;
   }
   if (type === "lyrics" || headingHindi.includes("लिरिक्स") || headingEnglish.includes("lyrics")) {
-    return isHindi ? `${titleHindi} के लिरिक्स` : `Lyrics of ${titleEnglish}`;
+    return isHindi ? `${titleHindi} हिंदी लिरिक्स` : `${titleEnglish} Hindi Lyrics`;
   }
   if (type === "meaning" || headingHindi.includes("अर्थ") || headingEnglish.includes("meaning") || headingEnglish.includes("translation")) {
     return isHindi ? `${titleHindi} का अर्थ और अनुवाद` : `Meaning & Translation of ${titleEnglish}`;
@@ -685,7 +685,7 @@ const AartiDetailPage = () => {
                       <BookOpen className="w-6 h-6 text-orange-600" />
                     </div>
                     <h2 className="text-2xl md:text-3xl font-black text-stone-900">
-                      {isHindi ? `${aarti.title.hindi || aarti.title.english} के लिरिक्स` : `Lyrics of ${aarti.title.english}`}
+                      {isHindi ? `${aarti.title.hindi || aarti.title.english} हिंदी लिरिक्स` : `${aarti.title.english} Hindi Lyrics`}
                     </h2>
                   </div>
                   {/<[a-z][\s\S]*>/i.test(aarti.lyricsHindi) ? (
