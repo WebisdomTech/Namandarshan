@@ -1214,8 +1214,8 @@
       "permanent": true
     },
     {
-      "source": "/travel/laxminarayan-temple-birla-mandir",
-      "destination": "/temples/laxminarayan-temple-birla-mandir-temple",
+      "source": "/travel/laxhminarayan-temple-birla-mandir",
+      "destination": "/temples/laxhminarayan-temple-birla-mandir-temple",
       "permanent": true
     },
     {
@@ -1613,8 +1613,8 @@
       "permanent": true
     },
     {
-      "source": "/pujas_/shri-maha-laxmi-mata-puja",
-      "destination": "/puja/shri-maha-laxmi-mata-puja",
+      "source": "/pujas_/shri-maha-laxhmi-mata-puja",
+      "destination": "/puja/shri-maha-laxhmi-mata-puja",
       "permanent": true
     },
     {

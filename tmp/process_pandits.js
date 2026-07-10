@@ -143,7 +143,7 @@ https://namandarshan.com/tour/yamunotri-temple
 https://namandarshan.com/admin-panel/
 https://namandarshan.com/mahakaleshwar-temple-ujjain-shiva-bhakti-agni-rituals-winter-darshan/
 https://namandarshan.com/your-booking-detail/
-https://namandarshan.com/travel/laxminarayan-temple-birla-mandir/
+https://namandarshan.com/travel/laxhminarayan-temple-birla-mandir/
 https://namandarshan.com/travel-category/kashi-vishwanath-temple/feed/
 https://namandarshan.com/jagannath_blog/
 https://namandarshan.com/travel/dakshineswar-kali-temple/
@@ -240,13 +240,13 @@ const panditRedirects = [];
 urls.forEach(urlStr => {
     if (urlStr.toLowerCase().includes('pandit') || urlStr.toLowerCase().includes('panditji')) {
         let path = urlStr.replace('https://namandarshan.com', '').replace('http://namandarshan.com', '');
-        
+
         // Strip trailing slash unless wildcard
         let cleanedPath = path;
         if (cleanedPath.endsWith('/') && cleanedPath !== '/' && !cleanedPath.includes('*')) {
             cleanedPath = cleanedPath.slice(0, -1);
         }
-        
+
         panditRedirects.push({
             source: cleanedPath,
             destination: "/vedic-consultants",

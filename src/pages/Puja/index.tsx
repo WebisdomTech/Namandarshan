@@ -67,8 +67,8 @@ const CustomSelect = ({
                                     setIsOpen(false);
                                 }}
                                 className={`w-full text-left px-4 py-2 text-xs md:text-sm font-semibold transition-colors flex items-center justify-between ${opt.value === value
-                                        ? "bg-orange-50 text-[#D77E1E]"
-                                        : "text-stone-750 hover:bg-stone-50"
+                                    ? "bg-orange-50 text-[#D77E1E]"
+                                    : "text-stone-750 hover:bg-stone-50"
                                     }`}
                             >
                                 <span className="truncate">{opt.label}</span>
@@ -100,7 +100,7 @@ const deitiesList: DeityFilterItem[] = [
     { name: "Buddh", icon: "BookOpen", gradient: "from-emerald-700 via-teal-800 to-emerald-950 text-emerald-300" },
     { name: "Rahu", icon: "Eclipse", gradient: "from-purple-950 via-slate-950 to-indigo-950 text-indigo-300" },
     { name: "Shani Dev", icon: "Scale", gradient: "from-slate-900 via-slate-950 to-neutral-800 text-slate-400" },
-    { name: "Maa Laxmi", image: "/assets/Maha Laxmi Mata Puja_ Adobe illustrator uhd (2).png" },
+    { name: "Maa laxhmi", image: "/assets/Maha laxhmi Mata Puja_ Adobe illustrator uhd (2).png" },
     { name: "Swarnakarshana Bhairav", icon: "Coins", gradient: "from-yellow-600 via-amber-500 to-yellow-800 text-yellow-100" },
     { name: "Maa Tara", image: "/assets/Maha Shakti Tridevi Puja_ Adobe illustrator (1).png" },
     { name: "Shivji", image: "/assets/shiv Rudrabhishek_Adobe illustrator (1).png" },
@@ -121,8 +121,8 @@ const pujaMetadataLookup: Record<string, { deity: string; category: string; temp
     "shiv-rudrabhishek-puja": { deity: "Shivji", category: "Popular Pujas", temple: "Kashi Vishwanath", state: "Uttar Pradesh" },
     "shiv-rudrabhishek": { deity: "Shivji", category: "Popular Pujas", temple: "Kashi Vishwanath", state: "Uttar Pradesh" },
     "2": { deity: "Shivji", category: "Popular Pujas", temple: "Kashi Vishwanath", state: "Uttar Pradesh" },
-    "maha-laxmi-mata-puja": { deity: "Maa Laxmi", category: "Popular Pujas", temple: "Home", state: "All" },
-    "3": { deity: "Maa Laxmi", category: "Popular Pujas", temple: "Home", state: "All" },
+    "maha-laxhmi-mata-puja": { deity: "Maa laxhmi", category: "Popular Pujas", temple: "Home", state: "All" },
+    "3": { deity: "Maa laxhmi", category: "Popular Pujas", temple: "Home", state: "All" },
     "panchamrut-abhishek-puja": { deity: "Shivji", category: "Temple Wise Pujas", temple: "Any Temple", state: "All" },
     "panchamrut-abhishek": { deity: "Shivji", category: "Temple Wise Pujas", temple: "Any Temple", state: "All" },
     "4": { deity: "Shivji", category: "Temple Wise Pujas", temple: "Any Temple", state: "All" },
@@ -267,7 +267,7 @@ const Puja = () => {
         let matchedDeity = "All Deities";
         if (lowerSlug.includes("hanuman") || lowerSlug.includes("sunderkand")) matchedDeity = "Hanumanji";
         else if (lowerSlug.includes("shiv") || lowerSlug.includes("rudra") || lowerSlug.includes("mahadev") || lowerSlug.includes("lingam") || lowerSlug.includes("abhisheka")) matchedDeity = "Shivji";
-        else if (lowerSlug.includes("laxmi") || lowerSlug.includes("narasimha")) matchedDeity = "Maa Laxmi";
+        else if (lowerSlug.includes("laxhmi") || lowerSlug.includes("narasimha")) matchedDeity = "Maa laxhmi";
         else if (lowerSlug.includes("ganesh")) matchedDeity = "Ganeshji";
         else if (lowerSlug.includes("durga") || lowerSlug.includes("chandi") || lowerSlug.includes("shakti") || lowerSlug.includes("devi") || lowerSlug.includes("bhairavi")) matchedDeity = "Maa Durga";
         else if (lowerSlug.includes("kali")) matchedDeity = "Maa Kali";
@@ -308,7 +308,7 @@ const Puja = () => {
                         puja.description.toLowerCase().includes(filterName.toLowerCase()) ||
                         (filterName === "Hanumanji" && (puja.title.toLowerCase().includes("hanuman") || puja.description.toLowerCase().includes("hanuman"))) ||
                         (filterName === "Shivji" && (puja.title.toLowerCase().includes("shiv") || puja.description.toLowerCase().includes("shiv"))) ||
-                        (filterName === "Maa Laxmi" && (puja.title.toLowerCase().includes("laxmi") || puja.description.toLowerCase().includes("laxmi"))) ||
+                        (filterName === "Maa laxhmi" && (puja.title.toLowerCase().includes("laxhmi") || puja.description.toLowerCase().includes("laxhmi"))) ||
                         (filterName === "Kaal Bhairav" && (puja.title.toLowerCase().includes("bhairav") || puja.description.toLowerCase().includes("bhairav"))) ||
                         (filterName === "Batuk Bhairav" && (puja.title.toLowerCase().includes("bhairav") || puja.description.toLowerCase().includes("bhairav"))) ||
                         (filterName === "Swarnakarshana Bhairav" && (puja.title.toLowerCase().includes("bhairav") || puja.description.toLowerCase().includes("bhairav"))) ||
@@ -366,11 +366,11 @@ const Puja = () => {
             buttonText: "RECEIVE DIVINE PROTECTION"
         },
         {
-            id: "maha-laxmi-mata-puja",
-            image: "/assets/Maha Laxmi Mata Puja_ Adobe illustrator uhd (2).png",
+            id: "maha-laxhmi-mata-puja",
+            image: "/assets/Maha laxhmi Mata Puja_ Adobe illustrator uhd (2).png",
             mobileImage: "/assets/3.png",
             subtitle: "SHRI-ABUNDANCE",
-            title: "Maha Laxmi Mata Puja",
+            title: "Maha laxhmi Mata Puja",
             buttonText: "INVOKE PROSPERITY"
         }
     ];
@@ -625,8 +625,8 @@ const Puja = () => {
                                                                             {/* Checkbox Overlay */}
                                                                             <div
                                                                                 className={`absolute top-1.5 right-1.5 h-5 w-5 rounded-md flex items-center justify-center border shadow transition-all ${isSelected
-                                                                                        ? 'bg-[#2563EB] border-[#2563EB] text-white'
-                                                                                        : 'bg-white/80 backdrop-blur-xs border-stone-300 text-transparent'
+                                                                                    ? 'bg-[#2563EB] border-[#2563EB] text-white'
+                                                                                    : 'bg-white/80 backdrop-blur-xs border-stone-300 text-transparent'
                                                                                     }`}
                                                                             >
                                                                                 <Check className="h-3 w-3 stroke-[3]" />

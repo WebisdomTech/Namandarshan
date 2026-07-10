@@ -92,24 +92,24 @@ export const pujas: PujaData[] = [
         seoKeywords: ["Shiv Rudrabhishek Puja booking", "Online Rudrabhishek Puja", "Lord Shiva Puja", "Rudra Abhishek benefits", "Shiva temple ritual"]
     },
     {
-        id: "maha-laxmi-mata-puja",
-        title: "Maha Laxmi Mata Puja",
+        id: "maha-laxhmi-mata-puja",
+        title: "Maha laxhmi Mata Puja",
         image: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/Gemini_Generated_Image_vtrtn1vtrtn1vtrt_scwv8g.png", // Divine/Aarti related
-        description: "Worship of Goddess Laxmi, the deity of wealth and prosperity, to invite abundance and financial stability into your life.",
-        about: "Maha Laxmi Puja is performed to invoke the blessings of the Goddess of Wealth. It is especially auspicious on Fridays and festive occasions like Diwali.",
+        description: "Worship of Goddess laxhmi, the deity of wealth and prosperity, to invite abundance and financial stability into your life.",
+        about: "Maha laxhmi Puja is performed to invoke the blessings of the Goddess of Wealth. It is especially auspicious on Fridays and festive occasions like Diwali.",
         benefits: "Financial stability, wealth accumulation, success in business, and overall abundance.",
         samagri: "Lotus flowers, Coins, Sweets, Red Cloth, Kumkum, Turmeric.",
         timing: "Friday or Purnima",
         duration: "1 to 1.5 hours",
         location: "Home / Temple",
         faqs: [
-            { question: "When should I perform Laxmi Puja?", answer: "It is best performed on Fridays, Purnima (Full Moon), or during Deepavali." },
-            { question: "Does this help with debt?", answer: "Yes, worshipping Mahalaxmi with true devotion helps clear financial blockages and debts." },
+            { question: "When should I perform laxhmi Puja?", answer: "It is best performed on Fridays, Purnima (Full Moon), or during Deepavali." },
+            { question: "Does this help with debt?", answer: "Yes, worshipping Mahalaxhmi with true devotion helps clear financial blockages and debts." },
             { question: "What should I wear?", answer: "Red or pink colored clothes are preferred for this puja." }
         ],
-        seoTitle: "Maha Laxmi Puja Booking | Wealth & Prosperity Ritual",
-        seoDescription: "Book Maha Laxmi Mata Puja online to invite wealth and abundance. Authentic Vedic rituals for financial stability and business success.",
-        seoKeywords: ["Maha Laxmi Puja booking", "Online Laxmi Puja", "Wealth puja", "Prosperity rituals", "Diwali Laxmi Puja", "Financial stability puja"]
+        seoTitle: "Maha laxhmi Puja Booking | Wealth & Prosperity Ritual",
+        seoDescription: "Book Maha laxhmi Mata Puja online to invite wealth and abundance. Authentic Vedic rituals for financial stability and business success.",
+        seoKeywords: ["Maha laxhmi Puja booking", "Online laxhmi Puja", "Wealth puja", "Prosperity rituals", "Diwali laxhmi Puja", "Financial stability puja"]
     },
     {
         id: "panchamrut-abhishek-puja",
@@ -155,7 +155,7 @@ export const pujas: PujaData[] = [
         id: "maha-shakti-tridevi-puja",
         title: "Maha Shakti Tridevi Puja",
         image: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/Gemini_Generated_Image_2kqx2p2kqx2p2kqx_mz29pb.png",
-        description: "Worship of the three supreme Goddesses – Durga (Power), Laxmi (Wealth), and Saraswati (Knowledge) – for holistic wellbeing.",
+        description: "Worship of the three supreme Goddesses – Durga (Power), laxhmi (Wealth), and Saraswati (Knowledge) – for holistic wellbeing.",
         about: "This powerful puja invokes the blessings of the Tridevi. It combines the energies of strength, wealth, and wisdom.",
         benefits: "Overall success, power, protection, wisdom, and prosperity.",
         samagri: "Red, White and Yellow flowers, Special Sarees, bangles, sweets.",
@@ -163,12 +163,12 @@ export const pujas: PujaData[] = [
         duration: "2 to 3 hours",
         location: "Shakti Peeth / Home",
         faqs: [
-            { question: "Who are the Tridevi?", answer: "Durga (Strength), Laxmi (Wealth), and Saraswati (Wisdom)." },
+            { question: "Who are the Tridevi?", answer: "Durga (Strength), laxhmi (Wealth), and Saraswati (Wisdom)." },
             { question: "Is this helpful for students?", answer: "Yes, worshipping Goddess Saraswati as part of this puja aids in education and arts." },
             { question: "Why perform Tridevi Puja?", answer: "It balances all aspects of life: Material success, mental peace, and spiritual power." }
         ],
-        seoTitle: "Maha Shakti Tridevi Puja | Worship Durga, Laxmi, Saraswati",
-        seoDescription: "Book Maha Shakti Tridevi Puja for holistic wellbeing. Invoke blessings of Durga, Laxmi, and Saraswati for power, wealth, and wisdom.",
-        seoKeywords: ["Maha Shakti Tridevi Puja", "Tridevi worship", "Durga Laxmi Saraswati puja", "Navratri puja booking", "Goddess worship rituals"]
+        seoTitle: "Maha Shakti Tridevi Puja | Worship Durga, laxhmi, Saraswati",
+        seoDescription: "Book Maha Shakti Tridevi Puja for holistic wellbeing. Invoke blessings of Durga, laxhmi, and Saraswati for power, wealth, and wisdom.",
+        seoKeywords: ["Maha Shakti Tridevi Puja", "Tridevi worship", "Durga laxhmi Saraswati puja", "Navratri puja booking", "Goddess worship rituals"]
     }
 ];
