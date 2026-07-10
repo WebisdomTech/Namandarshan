@@ -115,8 +115,14 @@ const AtHomeJalabhishek = () => {
             <img
               src="/KanwarYatraDates_Images.png"
               alt="Devotee performing Jalabhishek ritual at home on a Shivling"
-              className="w-full h-full "
+              className="hidden md:block w-full h-full "
             />
+           
+    <img
+      src="/public/BgKanwarYatraRoutesSmall.jpg"
+      alt="Kanwar Yatra packing essentials"
+      className="block md:hidden w-full h-full object-cover"
+    />
             {/* Dark overlay so text stays readable */}
             <div className="absolute inset-0 bg-stone-950/70" />
           </div>
@@ -288,6 +294,55 @@ const AtHomeJalabhishek = () => {
                 </tbody>
               </table>
             </div>
+             <div className="block md:hidden"> 
+            <div className="text-xs uppercase tracking-widest font-semibold text-amber-700 mb-2">
+              Explore by Topic
+            </div>
+            <h2 className="font-serif text-3xl font-bold text-stone-900 mb-4">
+              Explore by Topic
+            </h2>
+            <p className="text-stone-700 leading-relaxed mb-6">
+              Use the links below to go deeper on any aspect of Kanwar Yatra 2026.
+            </p>
+
+            <div className=" grid grid-cols-1 md:grid-cols-2 gap-5 mb-14">
+              <div className="border border-stone-200 rounded-2xl p-6 bg-white hover:shadow-lg hover:border-amber-300 transition">
+                <h4 className="font-serif text-lg font-bold text-stone-900 mb-2">Dates &amp; Calendar</h4>
+                <p className="text-stone-600 text-sm mb-3">Full Shravan 2026 calendar with auspicious muhurtas, Ekadashi and Shivratri dates.</p>
+                <Link to="/kanwar-yatra-2026/dates" className="text-amber-700 font-semibold text-sm hover:text-amber-800">
+                  Dates →
+                </Link>
+              </div>
+              <div className="border border-stone-200 rounded-2xl p-6 bg-white hover:shadow-lg hover:border-amber-300 transition">
+                <h4 className="font-serif text-lg font-bold text-stone-900 mb-2">Route Guides</h4>
+                <p className="text-stone-600 text-sm mb-3">Detailed route maps, rest camp locations, road closure schedules, and safety contacts.</p>
+                <Link to="/kanwar-yatra-2026/routes" className="text-amber-700 font-semibold text-sm hover:text-amber-800">
+                  Routes →
+                </Link>
+              </div>
+              <div className="border border-stone-200 rounded-2xl p-6 bg-white hover:shadow-lg hover:border-amber-300 transition">
+                <h4 className="font-serif text-lg font-bold text-stone-900 mb-2">Samagri Checklist</h4>
+                <p className="text-stone-600 text-sm mb-3">Complete puja item list — what to carry, quantities needed, and where to buy.</p>
+                <Link to="/kanwar-yatra-2026/samagri" className="text-amber-700 font-semibold text-sm hover:text-amber-800">
+                  Samagri List →
+                </Link>
+              </div>
+              <div className="border border-stone-200 rounded-2xl p-6 bg-white hover:shadow-lg hover:border-amber-300 transition">
+                <h4 className="font-serif text-lg font-bold text-stone-900 mb-2">Temple Guide</h4>
+                <p className="text-stone-600 text-sm mb-3">Darshan timings, queue management, dress code, and offerings accepted at key temples.</p>
+                <Link to="/temples" className="text-amber-700 font-semibold text-sm hover:text-amber-800">
+                  Temples →
+                </Link>
+              </div>
+              <div className="md:col-span-2 border border-stone-200 rounded-2xl p-6 bg-white hover:shadow-lg hover:border-amber-300 transition">
+                <h4 className="font-serif text-lg font-bold text-stone-900 mb-2">At-Home Jalabhishek</h4>
+                <p className="text-stone-600 text-sm mb-3">Can't travel? Step-by-step guide to performing jalabhishek at your nearest mandir or home.</p>
+                <Link to="/kanwar-yatra-2026/at-home-jalabhishek" className="text-amber-700 font-semibold text-sm hover:text-amber-800">
+                  At-Home Jalabhishek
+                </Link>
+              </div>
+            </div></div>
+
 
             {/* FAQs */}
             <h2 className="font-serif text-2xl font-bold text-red-900 mb-2 pt-12">
