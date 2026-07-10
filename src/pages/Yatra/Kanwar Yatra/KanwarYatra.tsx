@@ -86,7 +86,12 @@ const KanwarYatra = () => {
     <img
       src="./assets/The_Main_Kanwar.jpeg"
       alt="Kanwariyas carrying kavad on the Haridwar route during Kanwar Yatra"
-      className="w-full h-full object-fit"
+      className=" hidden md:block w-full h-full object-fit"
+    />
+    <img
+      src="/public/BgKanwarYatraRoutesSmall.jpg"
+      alt="Kanwar Yatra packing essentials"
+      className="block md:hidden w-full h-full object-cover"
     />
     {/* Dark overlay so text stays readable */}
    

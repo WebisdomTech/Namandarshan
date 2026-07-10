@@ -111,21 +111,91 @@ const KanwarYatraSamagri = () => {
 
       <main className="flex-grow">
         {/* Hero */}
-        <div className="bg-gradient-to-br from-amber-700 to-rose-900 mt-36 pb-12">
-          <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-16 md:pt-20 pb-16 md:pb-20">
-            <div className="text-xs uppercase tracking-widest font-semibold text-amber-200 mb-3">
-              Don't Leave Without These
-            </div>
-            <h1 className="font-serif text-4xl md:text-5xl font-bold leading-tight text-white mb-6">
-              Kanwar Yatra 2026: Complete Packing List
-            </h1>
-            <p className="text-lg text-amber-50 leading-relaxed">
-              Everything a kanwariya needs to carry — the essential samagri,
-              clothing and gear, what's banned on official routes, and a few
-              tips to pack smart for the walk.
-            </p>
-          </div>
-        </div>
+       <section className="relative overflow-hidden bg-stone-950 mt-12 pt-44 pb-20 md:pt-44 md:pb-28">
+  {/* Background image layer */}
+  <div className="absolute inset-0 z-0">
+    {/* Mobile background */}
+    <img
+      src="/public/BgKanwarYatraRoutesSmall.jpg"
+      alt="Kanwar Yatra packing essentials"
+      className="block md:hidden w-full h-full object-cover"
+    />
+    {/* Desktop background */}
+    <img
+      src="/public/Test3.jpeg"
+      alt="Kanwar Yatra packing essentials"
+      className="hidden md:block w-full h-full "
+    />
+    {/* Dark overlay so text stays readable */}
+    <div className="absolute inset-0 bg-stone-950/60" />
+  </div>
+
+  {/* Content on top of the image */}
+  <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-[1.2fr_0.8fr] gap-12 items-center">
+    {/* Left: headline */}
+    <div>
+      <div className="inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-4 py-1.5 text-xs font-semibold text-amber-300 mb-6">
+        <span className="text-amber-400">★</span>
+        Don't Leave Without These
+      </div>
+
+      <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl font-bold leading-tight text-white mb-6">
+        Kanwar Yatra 2026:{" "}
+        <span className="bg-gradient-to-r from-amber-400 via-orange-400 to-red-400 bg-clip-text text-transparent">
+          Complete Packing List
+        </span>
+      </h1>
+
+      <p className="text-lg text-orange-50 leading-relaxed mb-8 max-w-xl">
+        Everything a kanwariya needs to carry — the essential samagri,
+        clothing and gear, what's banned on official routes, and a few
+        tips to pack smart for the walk.
+      </p>
+
+      <div className="flex flex-wrap items-center gap-4 mb-8">
+        <button
+          onClick={handleBookingOpen}
+          className="relative inline-flex items-center justify-center gap-2 text-white font-semibold px-7 py-3.5 rounded-full whitespace-nowrap bg-gradient-to-r from-amber-600 via-orange-500 to-red-600 shadow-lg shadow-orange-500/40 animate-pulse hover:animate-none transition"
+        >
+          Join Kanwar Yatra
+          <ArrowRight size={18} />
+        </button>
+        <Link
+          to="/kanwar-yatra-2026/at-home-jalabhishek"
+          className="inline-flex items-center justify-center text-amber-700 bg-white font-semibold px-7 py-3.5 rounded-full border border-stone-600 hover:bg-stone-800 transition whitespace-nowrap"
+        >
+          Jalabhishek from Home
+        </Link>
+      </div>
+
+      <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-amber-100">
+        <span className="flex items-center gap-2">
+          <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />
+          Essential Samagri
+        </span>
+        <span className="flex items-center gap-2">
+          <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />
+          Clothing &amp; Gear
+        </span>
+        <span className="flex items-center gap-2">
+          <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />
+          Banned Items on Route
+        </span>
+      </div>
+    </div>
+
+    {/* Right: packing list image box — desktop only, hidden on mobile */}
+    <div className="hidden md:block relative rounded-3xl border border-amber-500/30 bg-white/5 backdrop-blur-sm shadow-2xl">
+      <div className="rounded-2xl overflow-hidden">
+        <img
+          src="/public/YatraJal.png"
+          alt="Kanwar Yatra packing list essentials"
+          className="w-full h-96 object-cover rounded-2xl"
+        />
+      </div>
+    </div>
+  </div>
+</section>
 
         {/* Section jump nav */}
         <div className="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-[80%_20%] gap-10">
@@ -283,7 +353,55 @@ const KanwarYatraSamagri = () => {
                 ))}
               </ul>
             </div>
-          </div>
+          </div> <div className="block md:hidden"> 
+            <div className="text-xs uppercase tracking-widest font-semibold text-amber-700 mb-2">
+              Explore by Topic
+            </div>
+            <h2 className="font-serif text-3xl font-bold text-stone-900 mb-4">
+              Explore by Topic
+            </h2>
+            <p className="text-stone-700 leading-relaxed mb-6">
+              Use the links below to go deeper on any aspect of Kanwar Yatra 2026.
+            </p>
+
+            <div className=" grid grid-cols-1 md:grid-cols-2 gap-5 mb-14">
+              <div className="border border-stone-200 rounded-2xl p-6 bg-white hover:shadow-lg hover:border-amber-300 transition">
+                <h4 className="font-serif text-lg font-bold text-stone-900 mb-2">Dates &amp; Calendar</h4>
+                <p className="text-stone-600 text-sm mb-3">Full Shravan 2026 calendar with auspicious muhurtas, Ekadashi and Shivratri dates.</p>
+                <Link to="/kanwar-yatra-2026/dates" className="text-amber-700 font-semibold text-sm hover:text-amber-800">
+                  Dates →
+                </Link>
+              </div>
+              <div className="border border-stone-200 rounded-2xl p-6 bg-white hover:shadow-lg hover:border-amber-300 transition">
+                <h4 className="font-serif text-lg font-bold text-stone-900 mb-2">Route Guides</h4>
+                <p className="text-stone-600 text-sm mb-3">Detailed route maps, rest camp locations, road closure schedules, and safety contacts.</p>
+                <Link to="/kanwar-yatra-2026/routes" className="text-amber-700 font-semibold text-sm hover:text-amber-800">
+                  Routes →
+                </Link>
+              </div>
+              <div className="border border-stone-200 rounded-2xl p-6 bg-white hover:shadow-lg hover:border-amber-300 transition">
+                <h4 className="font-serif text-lg font-bold text-stone-900 mb-2">Samagri Checklist</h4>
+                <p className="text-stone-600 text-sm mb-3">Complete puja item list — what to carry, quantities needed, and where to buy.</p>
+                <Link to="/kanwar-yatra-2026/samagri" className="text-amber-700 font-semibold text-sm hover:text-amber-800">
+                  Samagri List →
+                </Link>
+              </div>
+              <div className="border border-stone-200 rounded-2xl p-6 bg-white hover:shadow-lg hover:border-amber-300 transition">
+                <h4 className="font-serif text-lg font-bold text-stone-900 mb-2">Temple Guide</h4>
+                <p className="text-stone-600 text-sm mb-3">Darshan timings, queue management, dress code, and offerings accepted at key temples.</p>
+                <Link to="/temples" className="text-amber-700 font-semibold text-sm hover:text-amber-800">
+                  Temples →
+                </Link>
+              </div>
+              <div className="md:col-span-2 border border-stone-200 rounded-2xl p-6 bg-white hover:shadow-lg hover:border-amber-300 transition">
+                <h4 className="font-serif text-lg font-bold text-stone-900 mb-2">At-Home Jalabhishek</h4>
+                <p className="text-stone-600 text-sm mb-3">Can't travel? Step-by-step guide to performing jalabhishek at your nearest mandir or home.</p>
+                <Link to="/kanwar-yatra-2026/at-home-jalabhishek" className="text-amber-700 font-semibold text-sm hover:text-amber-800">
+                  At-Home Jalabhishek
+                </Link>
+              </div>
+            </div></div>
+
 
           {/* ---------- SIDEBAR (20%) ---------- */}
           <aside className="hidden lg:block">
