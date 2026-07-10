@@ -387,7 +387,7 @@ const KanwarYatraRoutes = () => {
             <div className="mb-14">
               <div className="w-full aspect-[16/9] rounded-2xl overflow-hidden shadow-xl border border-stone-200 bg-stone-200 flex items-center justify-center">
                 <img
-                  src="/public/assets/referral/RouteKanwarA.jpg"
+                  src="/assets/referral/RouteKanwarA.jpg"
                   alt="Map of the Haridwar to Neelkanth Mahadev Kanwar Yatra route"
                   className="w-full h-full object-cover"
                 />
@@ -449,7 +449,7 @@ const KanwarYatraRoutes = () => {
             <div className="mb-14">
               <div className="w-full aspect-[16/9] rounded-2xl overflow-hidden shadow-xl border border-stone-200 bg-stone-200 flex items-center justify-center">
                 <img
-                  src="/public/assets/referral/RouteKanwarB.jpg"
+                  src="/assets/referral/RouteKanwarB.jpg"
                   alt="Map of the Delhi NCR to Haridwar Kanwar Yatra corridor"
                   className="w-full h-full object-cover"
                 />
@@ -494,7 +494,7 @@ const KanwarYatraRoutes = () => {
             <div className="mb-14">
               <div className="w-full aspect-[16/9] rounded-2xl overflow-hidden shadow-xl border border-stone-200 bg-stone-200 flex items-center justify-center">
                 <img
-                  src="/public/assets/referral/RouteKanwarC.jpg"
+                  src="/assets/referral/RouteKanwarC.jpg"
                   alt="Map of the Sultanganj to Baidyanath Dham Kanwar Yatra route"
                   className="w-full h-full object-cover"
                 />

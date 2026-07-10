@@ -11,7 +11,7 @@ node_modules
 dist
 dist-ssr
 *.local
-
+ 
 # Editor directories and files
 .vscode/* 
 !.vscode/extensions.json
@@ -51,7 +51,7 @@ audit_results.*
 backend_routes.*
 backend_tree.*
 build_error.*
-build_output*
+build_output* 
 err.txt
 lint_output.*
 out.txt

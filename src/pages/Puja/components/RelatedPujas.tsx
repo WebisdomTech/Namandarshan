@@ -6,7 +6,7 @@ import { getApiUrl } from "@/utils/api";
 const pujaImageMap: Record<string, string> = {
     "shiv-rudrabhishek-puja": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/Gemini_Generated_Image_y6utrty6utrty6ut_x8hlhj.png",
     "shiv-rudrabhishek": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/Gemini_Generated_Image_y6utrty6utrty6ut_x8hlhj.png",
-    "maha-laxmi-mata-puja": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/Gemini_Generated_Image_vtrtn1vtrtn1vtrt_scwv8g.png",
+    "maha-laxhmi-mata-puja": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/Gemini_Generated_Image_vtrtn1vtrtn1vtrt_scwv8g.png",
     "panchamrut-abhishek-puja": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/panc-main_t40eog.jpg",
     "shodashopachar-puja": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/sodh-main_zg2dc3.jpg",
     "maha-shakti-tridevi-puja": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/Gemini_Generated_Image_2kqx2p2kqx2p2kqx_mz29pb.png",
@@ -16,14 +16,14 @@ const pujaImageMap: Record<string, string> = {
 
 function calculateSimilarity(p1: any, p2: any) {
     if (!p1 || !p2) return 0;
-    
+
     let score = 0;
-    
+
     // 1. Category match
     if (p1.category && p2.category && p1.category === p2.category) {
         score += 3;
     }
-    
+
     // 2. problemAddressed matching (split by space/comma)
     const getProblemWords = (p: any) => {
         return (p.problemAddressed || "")
@@ -35,7 +35,7 @@ function calculateSimilarity(p1: any, p2: any) {
     const words2 = getProblemWords(p2);
     const commonProblems = words1.filter((w: string) => words2.includes(w));
     score += commonProblems.length * 5;
-    
+
     // 3. Title & benefits keyword match
     const getKeywordText = (p: any) => {
         const titleText = p.title || "";
@@ -43,24 +43,24 @@ function calculateSimilarity(p1: any, p2: any) {
         const descriptionText = p.description || "";
         return `${titleText} ${benefitsText} ${descriptionText}`.toLowerCase();
     };
-    
+
     const text1 = getKeywordText(p1);
     const text2 = getKeywordText(p2);
-    
+
     const themes = [
         "protection", "family", "shield", "suraksha", "raksha", "nazar", "evil",
-        "wealth", "financial", "laxmi", "money", "abundance", "prosperity", "business",
+        "wealth", "financial", "laxhmi", "money", "abundance", "prosperity", "business",
         "health", "healing", "disease", "illness", "recovery", "peace", "calm",
         "enemy", "enemies", "rival", "lawsuit", "legal", "court",
         "marriage", "relationship", "love", "family peace"
     ];
-    
+
     themes.forEach(theme => {
         if (text1.includes(theme) && text2.includes(theme)) {
             score += 8;
         }
     });
-    
+
     return score;
 }
 
@@ -73,17 +73,17 @@ export default function RelatedPujas({ currentSlug, variant = "grid" }: { curren
             .then(data => {
                 if (Array.isArray(data) && data.length > 1) {
                     const currentPuja = data.find(p => p.slug === currentSlug);
-                    
+
                     // Filter out the current puja
                     let otherPujas = data.filter(p => p.slug !== currentSlug);
-                    
+
                     // Sort by similarity
                     if (currentPuja) {
                         otherPujas.sort((a, b) => {
                             return calculateSimilarity(b, currentPuja) - calculateSimilarity(a, currentPuja);
                         });
                     }
-                    
+
                     const mapped = otherPujas.map(p => ({
                         id: p.id || p._id,
                         title: p.title,
@@ -99,19 +99,19 @@ export default function RelatedPujas({ currentSlug, variant = "grid" }: { curren
                 console.error("Error fetching related pujas, using fallbacks:", err);
                 const staticPujas = [
                     { id: "shiv-rudrabhishek-puja", title: "Shiv Rudrabhishek", image: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/Gemini_Generated_Image_y6utrty6utrty6ut_x8hlhj.png", slug: "shiv-rudrabhishek-puja", category: "Popular Pujas", benefits: "health healing peace" },
-                    { id: "maha-laxmi-mata-puja", title: "Maha Laxmi Mata Puja", image: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/Gemini_Generated_Image_vtrtn1vtrtn1vtrt_scwv8g.png", slug: "maha-laxmi-mata-puja", category: "Popular Pujas", benefits: "wealth financial abundance prosperity" },
+                    { id: "maha-laxhmi-mata-puja", title: "Maha laxhmi Mata Puja", image: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/Gemini_Generated_Image_vtrtn1vtrtn1vtrt_scwv8g.png", slug: "maha-laxhmi-mata-puja", category: "Popular Pujas", benefits: "wealth financial abundance prosperity" },
                     { id: "panchamrut-abhishek-puja", title: "Panchamrut Abhishek", image: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/panc-main_t40eog.jpg", slug: "panchamrut-abhishek-puja", category: "Popular Pujas", benefits: "health recovery" },
                     { id: "shodashopachar-puja", title: "Shodashopachar Puja", image: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/sodh-main_zg2dc3.jpg", slug: "shodashopachar-puja", category: "Popular Pujas", benefits: "peace blessing" },
                     { id: "maha-shakti-tridevi-puja", title: "Maha Shakti Tridevi Puja", image: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/Gemini_Generated_Image_2kqx2p2kqx2p2kqx_mz29pb.png", slug: "maha-shakti-tridevi-puja", category: "Popular Pujas", benefits: "protection family shield raksha" }
                 ];
-                
+
                 const currentPuja = staticPujas.find(p => p.slug === currentSlug) || { slug: currentSlug, title: "", benefits: "" };
                 let otherPujas = staticPujas.filter(p => p.slug !== currentSlug);
-                
+
                 otherPujas.sort((a, b) => {
                     return calculateSimilarity(b, currentPuja) - calculateSimilarity(a, currentPuja);
                 });
-                
+
                 setRelated(otherPujas.slice(0, 3));
             });
     }, [currentSlug]);
