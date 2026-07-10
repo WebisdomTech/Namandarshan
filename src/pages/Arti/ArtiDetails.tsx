@@ -49,50 +49,50 @@ const getTranslatedAarti = (rawAarti: any, isHindi: boolean) => {
   }
 
   if (rawAarti.about && typeof rawAarti.about === 'object') {
-    translated.about = isHindi 
-      ? (rawAarti.about.hindi || "") 
+    translated.about = isHindi
+      ? (rawAarti.about.hindi || "")
       : (rawAarti.about.english || rawAarti.about.hindi || "");
   }
 
   if (rawAarti.spiritualSignificance && typeof rawAarti.spiritualSignificance === 'object') {
-    translated.spiritualSignificance = isHindi 
-      ? (rawAarti.spiritualSignificance.hindi || "") 
+    translated.spiritualSignificance = isHindi
+      ? (rawAarti.spiritualSignificance.hindi || "")
       : (rawAarti.spiritualSignificance.english || rawAarti.spiritualSignificance.hindi || "");
   }
 
   if (rawAarti.bestTime && typeof rawAarti.bestTime === 'object') {
-    translated.bestTime = isHindi 
-      ? (rawAarti.bestTime.hindi || "") 
+    translated.bestTime = isHindi
+      ? (rawAarti.bestTime.hindi || "")
       : (rawAarti.bestTime.english || rawAarti.bestTime.hindi || "");
   }
 
   if (rawAarti.howToSing && typeof rawAarti.howToSing === 'object') {
-    translated.howToSing = isHindi 
-      ? (rawAarti.howToSing.hindi || "") 
+    translated.howToSing = isHindi
+      ? (rawAarti.howToSing.hindi || "")
       : (rawAarti.howToSing.english || rawAarti.howToSing.hindi || "");
   }
 
   if (rawAarti.deityWorshipped && typeof rawAarti.deityWorshipped === 'object') {
-    translated.deityWorshipped = isHindi 
-      ? (rawAarti.deityWorshipped.hindi || "") 
+    translated.deityWorshipped = isHindi
+      ? (rawAarti.deityWorshipped.hindi || "")
       : (rawAarti.deityWorshipped.english || rawAarti.deityWorshipped.hindi || "");
   }
 
   if (rawAarti.teachings && typeof rawAarti.teachings === 'object') {
-    translated.teachings = isHindi 
-      ? (rawAarti.teachings.hindi || "") 
+    translated.teachings = isHindi
+      ? (rawAarti.teachings.hindi || "")
       : (rawAarti.teachings.english || rawAarti.teachings.hindi || "");
   }
 
   if (rawAarti.benefits && typeof rawAarti.benefits === 'object' && !Array.isArray(rawAarti.benefits)) {
-    translated.benefits = isHindi 
-      ? (rawAarti.benefits.hindi || []) 
+    translated.benefits = isHindi
+      ? (rawAarti.benefits.hindi || [])
       : (rawAarti.benefits.english || rawAarti.benefits.hindi || []);
   }
 
   if (rawAarti.festivals && typeof rawAarti.festivals === 'object' && !Array.isArray(rawAarti.festivals)) {
-    translated.festivals = isHindi 
-      ? (rawAarti.festivals.hindi || []) 
+    translated.festivals = isHindi
+      ? (rawAarti.festivals.hindi || [])
       : (rawAarti.festivals.english || rawAarti.festivals.hindi || []);
   }
 
@@ -200,6 +200,14 @@ const getDynamicSectionHeading = (section: any, isHindi: boolean, aarti: any) =>
 
   if (type === "introduction" || headingHindi.includes("परिचय") || headingEnglish.includes("introduction") || headingEnglish.includes("about")) {
     return isHindi ? `${titleHindi} के बारे में` : `About ${titleEnglish}`;
+  }
+  if (
+    type === "hinglish" ||
+    headingEnglish.includes("transliteration") ||
+    headingEnglish.includes("hinglish") ||
+    headingEnglish.includes("english lyrics")
+  ) {
+    return isHindi ? `${titleHindi} अंग्रेजी (Transliteration) में` : `${titleEnglish} Transliteration Lyrics in English`;
   }
   if (type === "lyrics" || headingHindi.includes("लिरिक्स") || headingEnglish.includes("lyrics")) {
     return isHindi ? `${titleHindi} हिंदी लिरिक्स` : `${titleEnglish} Hindi Lyrics`;
@@ -348,13 +356,13 @@ const AartiDetailPage = () => {
     const fetchAarti = async () => {
       try {
         const response = await fetch(getApiUrl(`/api/aarti/${slug}`), {
-            method:"GET"
+          method: "GET"
         });
 
         const result = await response.json();
 
-        if(result.success){
-            setRawAarti(result.data);
+        if (result.success) {
+          setRawAarti(result.data);
         }
       } catch (error) {
         console.log(error);
@@ -390,8 +398,8 @@ const AartiDetailPage = () => {
     return (
       <div className="min-h-screen flex items-center justify-center bg-stone-50">
         <div className="flex flex-col items-center gap-2">
-            <div className="w-8 h-8 border-4 border-orange-500 border-t-transparent rounded-full animate-spin" />
-            <span className="text-sm font-semibold text-stone-500">Loading...</span>
+          <div className="w-8 h-8 border-4 border-orange-500 border-t-transparent rounded-full animate-spin" />
+          <span className="text-sm font-semibold text-stone-500">Loading...</span>
         </div>
       </div>
     );
@@ -401,8 +409,8 @@ const AartiDetailPage = () => {
     return (
       <div className="min-h-screen flex items-center justify-center bg-stone-50">
         <div className="text-center">
-            <h1 className="text-2xl font-bold text-stone-700 mb-2">Aarti / Bhajan Not Found</h1>
-            <a href="/bhajan-aarti" className="text-orange-500 font-bold hover:underline">Go Back to Listing</a>
+          <h1 className="text-2xl font-bold text-stone-700 mb-2">Aarti / Bhajan Not Found</h1>
+          <a href="/bhajan-aarti" className="text-orange-500 font-bold hover:underline">Go Back to Listing</a>
         </div>
       </div>
     );
@@ -413,12 +421,12 @@ const AartiDetailPage = () => {
     if (!url) return "";
     if (url.includes("youtube.com/embed/")) return url;
     if (url.includes("youtube.com/watch?v=")) {
-        const id = url.split("v=")[1]?.split("&")[0];
-        return `https://www.youtube.com/embed/${id}`;
+      const id = url.split("v=")[1]?.split("&")[0];
+      return `https://www.youtube.com/embed/${id}`;
     }
     if (url.includes("youtu.be/")) {
-        const id = url.split("youtu.be/")[1]?.split("?")[0];
-        return `https://www.youtube.com/embed/${id}`;
+      const id = url.split("youtu.be/")[1]?.split("?")[0];
+      return `https://www.youtube.com/embed/${id}`;
     }
     return url;
   };
@@ -437,9 +445,9 @@ const AartiDetailPage = () => {
   // Convert slug to readable text
   const formatSlug = (slugText: string) => {
     return slugText
-        .split("-")
-        .map(w => w.charAt(0).toUpperCase() + w.slice(1))
-        .join(" ");
+      .split("-")
+      .map(w => w.charAt(0).toUpperCase() + w.slice(1))
+      .join(" ");
   };
 
   // SEO Schema Definitions
@@ -491,8 +499,8 @@ const AartiDetailPage = () => {
           "url": "https://namandarshan.com/logo.png"
         }
       },
-      "description": isHindi 
-        ? `${aarti.title.hindi} के लिरिक्स, हिंदी और अंग्रेजी में, अंग्रेजी अर्थ, लाभ और आध्यात्मिक महत्व।` 
+      "description": isHindi
+        ? `${aarti.title.hindi} के लिरिक्स, हिंदी और अंग्रेजी में, अंग्रेजी अर्थ, लाभ और आध्यात्मिक महत्व।`
         : `Read ${aarti.title.english} lyrics in Hindi & English along with English meaning, spiritual significance, benefits, and FAQ.`
     };
 
@@ -559,9 +567,9 @@ const AartiDetailPage = () => {
               alt={aarti.title.english}
               className="w-full h-[500px] object-contain bg-stone-900"
             />
-          
+
             <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/20" />
-              
+
             <div className="absolute bottom-0 left-0 right-0 p-8 md:p-14 text-white">
               <div className="inline-flex items-center gap-2 bg-orange-500/90 backdrop-blur-md px-4 py-2 rounded-full text-[10px] font-black uppercase tracking-[0.25em] mb-5">
                 <Flame className="w-4 h-4" />
@@ -571,7 +579,7 @@ const AartiDetailPage = () => {
 
               {/* H1 Title: Strict SEO Format */}
               <h1 className="text-3xl md:text-5xl lg:text-6xl font-black tracking-tight leading-tight mb-4">
-                {isHindi 
+                {isHindi
                   ? `${aarti.title.hindi || aarti.title.english} लिरिक्स हिंदी में | अंग्रेजी | अर्थ, लाभ और आध्यात्मिक महत्व`
                   : `${aarti.title.english} Lyrics in Hindi | English | Meaning, Benefits & Spiritual Significance`}
               </h1>
@@ -585,22 +593,22 @@ const AartiDetailPage = () => {
               {aarti.audioUrl && (
                 <div className="flex flex-col gap-4 max-w-3xl">
                   <div className="flex items-center gap-4">
-                    <button 
+                    <button
                       onClick={togglePlay}
                       className="w-14 h-14 flex-shrink-0 bg-orange-500 hover:bg-orange-600 text-white rounded-full flex items-center justify-center transition-transform hover:scale-105 shadow-lg"
                     >
                       {isPlaying ? <Pause className="w-6 h-6" /> : <Play className="w-6 h-6 ml-1" />}
                     </button>
-                    
+
                     <div className="flex-grow flex items-center gap-3">
                       <span className="text-xs font-medium w-10 text-right">
                         {Math.floor(progress / 60)}:{(Math.floor(progress % 60)).toString().padStart(2, '0')}
                       </span>
-                      <input 
-                        type="range" 
-                        min={0} 
-                        max={duration || 100} 
-                        value={progress} 
+                      <input
+                        type="range"
+                        min={0}
+                        max={duration || 100}
+                        value={progress}
                         onChange={handleSeek}
                         className="w-full h-2 bg-white/30 rounded-lg appearance-none cursor-pointer accent-orange-500"
                       />
@@ -609,10 +617,10 @@ const AartiDetailPage = () => {
                       </span>
                     </div>
                   </div>
-                  
-                  <audio 
+
+                  <audio
                     ref={audioRef}
-                    src={aarti.audioUrl} 
+                    src={aarti.audioUrl}
                     onTimeUpdate={handleTimeUpdate}
                     onLoadedMetadata={handleLoadedMetadata}
                     onEnded={() => setIsPlaying(false)}
@@ -630,22 +638,20 @@ const AartiDetailPage = () => {
             <div className="bg-white p-2 rounded-full shadow-md border border-orange-100 inline-flex items-center gap-2">
               <button
                 onClick={() => setIsHindi(true)}
-                className={`px-6 py-3 rounded-full text-sm font-bold transition-all duration-300 ${
-                  isHindi
+                className={`px-6 py-3 rounded-full text-sm font-bold transition-all duration-300 ${isHindi
                     ? "bg-orange-500 text-white"
                     : "text-stone-600 hover:bg-orange-50"
-                }`}
+                  }`}
               >
                 हिंदी
               </button>
 
               <button
                 onClick={() => setIsHindi(false)}
-                className={`px-6 py-3 rounded-full text-sm font-bold transition-all duration-300 ${
-                  !isHindi
+                className={`px-6 py-3 rounded-full text-sm font-bold transition-all duration-300 ${!isHindi
                     ? "bg-orange-500 text-white"
                     : "text-stone-600 hover:bg-orange-50"
-                }`}
+                  }`}
               >
                 English
               </button>
@@ -659,234 +665,234 @@ const AartiDetailPage = () => {
             {aarti.isTemplate ? (
               /* NEW TEMPLATE RENDER */
               <div className="space-y-12">
-              {/* About Section */}
-              {hasContent(aarti.about) && (
-                <div className="bg-white rounded-[32px] p-8 md:p-12 shadow-sm border border-orange-100">
-                  <div className="flex items-center gap-3 mb-6">
-                    <div className="w-12 h-12 rounded-2xl bg-orange-100 flex items-center justify-center">
-                      <Sparkles className="w-6 h-6 text-orange-600" />
+                {/* About Section */}
+                {hasContent(aarti.about) && (
+                  <div className="bg-white rounded-[32px] p-8 md:p-12 shadow-sm border border-orange-100">
+                    <div className="flex items-center gap-3 mb-6">
+                      <div className="w-12 h-12 rounded-2xl bg-orange-100 flex items-center justify-center">
+                        <Sparkles className="w-6 h-6 text-orange-600" />
+                      </div>
+                      <h2 className="text-2xl md:text-3xl font-black text-stone-900">
+                        {isHindi ? `${aarti.title.hindi || aarti.title.english} के बारे में` : `About ${aarti.title.english}`}
+                      </h2>
                     </div>
-                    <h2 className="text-2xl md:text-3xl font-black text-stone-900">
-                      {isHindi ? `${aarti.title.hindi || aarti.title.english} के बारे में` : `About ${aarti.title.english}`}
-                    </h2>
-                  </div>
-                  <div 
-                    className="text-stone-700 leading-relaxed text-lg prose prose-stone max-w-none" 
-                    dangerouslySetInnerHTML={{ __html: aarti.about }}
-                  />
-                </div>
-              )}
-
-              {/* Hindi Lyrics Section */}
-              {hasContent(aarti.lyricsHindi) && (isHindi || !aarti.lyricsRoman) && (
-                <div className="bg-white rounded-[32px] p-8 md:p-12 shadow-sm border border-orange-100">
-                  <div className="flex items-center gap-3 mb-8">
-                    <div className="w-12 h-12 rounded-2xl bg-orange-100 flex items-center justify-center">
-                      <BookOpen className="w-6 h-6 text-orange-600" />
-                    </div>
-                    <h2 className="text-2xl md:text-3xl font-black text-stone-900">
-                      {isHindi ? `${aarti.title.hindi || aarti.title.english} हिंदी लिरिक्स` : `${aarti.title.english} Hindi Lyrics`}
-                    </h2>
-                  </div>
-                  {/<[a-z][\s\S]*>/i.test(aarti.lyricsHindi) ? (
-                    <div 
-                       className="text-stone-800 leading-relaxed text-lg md:text-2xl font-semibold text-center prose prose-stone max-w-none [&_p]:text-center"
-                      dangerouslySetInnerHTML={{ __html: aarti.lyricsHindi }}
+                    <div
+                      className="text-stone-700 leading-relaxed text-lg prose prose-stone max-w-none"
+                      dangerouslySetInnerHTML={{ __html: aarti.about }}
                     />
-                  ) : (
-                    <div className="space-y-4 text-center">
-                      {aarti.lyricsHindi.split("\n").map((line: string, i: number) => (
-                        <p key={i} className="text-lg md:text-2xl font-semibold text-stone-800 leading-relaxed">
-                          {line}
-                        </p>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              )}
-
-              {/* Roman Hindi Lyrics Section */}
-              {hasContent(aarti.lyricsRoman) && (!isHindi || !aarti.lyricsHindi) && (
-                <div className="bg-white rounded-[32px] p-8 md:p-12 shadow-sm border border-orange-100">
-                  <div className="flex items-center gap-3 mb-8">
-                    <div className="w-12 h-12 rounded-2xl bg-orange-100 flex items-center justify-center">
-                      <BookOpen className="w-6 h-6 text-orange-600" />
-                    </div>
-                    <h2 className="text-2xl md:text-3xl font-black text-stone-900">
-                      {isHindi ? `${aarti.title.hindi || aarti.title.english} अंग्रेजी (Transliteration) में` : `English Transliteration of ${aarti.title.english}`}
-                    </h2>
                   </div>
-                  {/<[a-z][\s\S]*>/i.test(aarti.lyricsRoman) ? (
-                    <div 
-                      className="text-stone-700 leading-relaxed text-lg md:text-xl font-medium italic text-center prose prose-stone max-w-none [&_p]:text-center"
-                      dangerouslySetInnerHTML={{ __html: aarti.lyricsRoman }}
+                )}
+
+                {/* Hindi Lyrics Section */}
+                {hasContent(aarti.lyricsHindi) && (isHindi || !aarti.lyricsRoman) && (
+                  <div className="bg-white rounded-[32px] p-8 md:p-12 shadow-sm border border-orange-100">
+                    <div className="flex items-center gap-3 mb-8">
+                      <div className="w-12 h-12 rounded-2xl bg-orange-100 flex items-center justify-center">
+                        <BookOpen className="w-6 h-6 text-orange-600" />
+                      </div>
+                      <h2 className="text-2xl md:text-3xl font-black text-stone-900">
+                        {isHindi ? `${aarti.title.hindi || aarti.title.english} हिंदी लिरिक्स` : `${aarti.title.english} Hindi Lyrics`}
+                      </h2>
+                    </div>
+                    {/<[a-z][\s\S]*>/i.test(aarti.lyricsHindi) ? (
+                      <div
+                        className="text-stone-800 leading-relaxed text-lg md:text-2xl font-semibold text-center prose prose-stone max-w-none [&_p]:text-center"
+                        dangerouslySetInnerHTML={{ __html: aarti.lyricsHindi }}
+                      />
+                    ) : (
+                      <div className="space-y-4 text-center">
+                        {aarti.lyricsHindi.split("\n").map((line: string, i: number) => (
+                          <p key={i} className="text-lg md:text-2xl font-semibold text-stone-800 leading-relaxed">
+                            {line}
+                          </p>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                {/* Roman Hindi Lyrics Section */}
+                {hasContent(aarti.lyricsRoman) && (!isHindi || !aarti.lyricsHindi) && (
+                  <div className="bg-white rounded-[32px] p-8 md:p-12 shadow-sm border border-orange-100">
+                    <div className="flex items-center gap-3 mb-8">
+                      <div className="w-12 h-12 rounded-2xl bg-orange-100 flex items-center justify-center">
+                        <BookOpen className="w-6 h-6 text-orange-600" />
+                      </div>
+                      <h2 className="text-2xl md:text-3xl font-black text-stone-900">
+                        {isHindi ? `${aarti.title.hindi || aarti.title.english} अंग्रेजी (Transliteration) में` : `${aarti.title.english} Transliteration Lyrics in English`}
+                      </h2>
+                    </div>
+                    {/<[a-z][\s\S]*>/i.test(aarti.lyricsRoman) ? (
+                      <div
+                        className="text-stone-700 leading-relaxed text-lg md:text-xl font-medium italic text-center prose prose-stone max-w-none [&_p]:text-center"
+                        dangerouslySetInnerHTML={{ __html: aarti.lyricsRoman }}
+                      />
+                    ) : (
+                      <div className="space-y-4 text-center">
+                        {aarti.lyricsRoman.split("\n").map((line: string, i: number) => (
+                          <p key={i} className="text-lg md:text-xl font-medium text-stone-700 leading-relaxed italic">
+                            {line}
+                          </p>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                {/* English Meaning Section */}
+                {hasContent(aarti.englishMeaning) && (
+                  <div className="bg-white rounded-[32px] p-8 md:p-12 shadow-sm border border-orange-100">
+                    <div className="flex items-center gap-3 mb-6">
+                      <div className="w-12 h-12 rounded-2xl bg-orange-100 flex items-center justify-center">
+                        <Languages className="w-6 h-6 text-orange-600" />
+                      </div>
+                      <h2 className="text-2xl md:text-3xl font-black text-stone-900">
+                        {isHindi ? `${aarti.title.hindi || aarti.title.english} का अर्थ और अनुवाद` : `Meaning & Translation of ${aarti.title.english}`}
+                      </h2>
+                    </div>
+                    <div
+                      className="text-stone-700 leading-relaxed text-lg prose prose-stone max-w-none"
+                      dangerouslySetInnerHTML={{ __html: aarti.englishMeaning }}
                     />
-                  ) : (
-                    <div className="space-y-4 text-center">
-                      {aarti.lyricsRoman.split("\n").map((line: string, i: number) => (
-                        <p key={i} className="text-lg md:text-xl font-medium text-stone-700 leading-relaxed italic">
-                          {line}
-                        </p>
+                  </div>
+                )}
+
+                {/* Spiritual Significance */}
+                {hasContent(aarti.spiritualSignificance) && (
+                  <div className="bg-white rounded-[32px] p-8 md:p-12 shadow-sm border border-orange-100">
+                    <div className="flex items-center gap-3 mb-6">
+                      <div className="w-12 h-12 rounded-2xl bg-orange-100 flex items-center justify-center">
+                        <Flame className="w-6 h-6 text-orange-600" />
+                      </div>
+                      <h2 className="text-2xl md:text-3xl font-black text-stone-900">
+                        {isHindi ? `${aarti.title.hindi || aarti.title.english} का आध्यात्मिक महत्व` : `Spiritual Significance of ${aarti.title.english}`}
+                      </h2>
+                    </div>
+                    <div
+                      className="text-stone-700 leading-relaxed text-lg prose prose-stone max-w-none"
+                      dangerouslySetInnerHTML={{ __html: aarti.spiritualSignificance }}
+                    />
+                  </div>
+                )}
+
+                {/* Benefits */}
+                {hasContent(aarti.benefits) && (
+                  <div className="bg-white rounded-[32px] p-8 md:p-12 shadow-sm border border-orange-100">
+                    <div className="flex items-center gap-3 mb-6">
+                      <div className="w-12 h-12 rounded-2xl bg-orange-100 flex items-center justify-center">
+                        <Sparkles className="w-6 h-6 text-orange-600" />
+                      </div>
+                      <h2 className="text-2xl md:text-3xl font-black text-stone-900">
+                        {isHindi ? `${aarti.title.hindi || aarti.title.english} गाने के लाभ` : `Benefits of Singing ${aarti.title.english}`}
+                      </h2>
+                    </div>
+                    <ul className="space-y-4">
+                      {aarti.benefits.map((benefit: string, i: number) => (
+                        <li key={i} className="flex items-start gap-3 text-stone-700 text-lg leading-relaxed">
+                          <span className="w-2.5 h-2.5 rounded-full bg-orange-500 mt-2.5 shrink-0" />
+                          <span>{benefit}</span>
+                        </li>
                       ))}
-                    </div>
-                  )}
-                </div>
-              )}
-
-              {/* English Meaning Section */}
-              {hasContent(aarti.englishMeaning) && (
-                <div className="bg-white rounded-[32px] p-8 md:p-12 shadow-sm border border-orange-100">
-                  <div className="flex items-center gap-3 mb-6">
-                    <div className="w-12 h-12 rounded-2xl bg-orange-100 flex items-center justify-center">
-                      <Languages className="w-6 h-6 text-orange-600" />
-                    </div>
-                    <h2 className="text-2xl md:text-3xl font-black text-stone-900">
-                      {isHindi ? `${aarti.title.hindi || aarti.title.english} का अर्थ और अनुवाद` : `Meaning & Translation of ${aarti.title.english}`}
-                    </h2>
+                    </ul>
                   </div>
-                  <div 
-                    className="text-stone-700 leading-relaxed text-lg prose prose-stone max-w-none" 
-                    dangerouslySetInnerHTML={{ __html: aarti.englishMeaning }}
-                  />
-                </div>
-              )}
+                )}
 
-              {/* Spiritual Significance */}
-              {hasContent(aarti.spiritualSignificance) && (
-                <div className="bg-white rounded-[32px] p-8 md:p-12 shadow-sm border border-orange-100">
-                  <div className="flex items-center gap-3 mb-6">
-                    <div className="w-12 h-12 rounded-2xl bg-orange-100 flex items-center justify-center">
-                      <Flame className="w-6 h-6 text-orange-600" />
+                {/* Best Time to Sing */}
+                {hasContent(aarti.bestTime) && (
+                  <div className="bg-white rounded-[32px] p-8 md:p-12 shadow-sm border border-orange-100">
+                    <div className="flex items-center gap-3 mb-6">
+                      <div className="w-12 h-12 rounded-2xl bg-orange-100 flex items-center justify-center">
+                        <Sparkles className="w-6 h-6 text-orange-600" />
+                      </div>
+                      <h2 className="text-2xl md:text-3xl font-black text-stone-900">
+                        {isHindi ? `${aarti.title.hindi || aarti.title.english} गाने का सबसे अच्छा समय` : `Best Time to Sing ${aarti.title.english}`}
+                      </h2>
                     </div>
-                    <h2 className="text-2xl md:text-3xl font-black text-stone-900">
-                      {isHindi ? `${aarti.title.hindi || aarti.title.english} का आध्यात्मिक महत्व` : `Spiritual Significance of ${aarti.title.english}`}
-                    </h2>
+                    <div
+                      className="text-stone-700 leading-relaxed text-lg prose prose-stone max-w-none"
+                      dangerouslySetInnerHTML={{ __html: aarti.bestTime }}
+                    />
                   </div>
-                  <div 
-                    className="text-stone-700 leading-relaxed text-lg prose prose-stone max-w-none" 
-                    dangerouslySetInnerHTML={{ __html: aarti.spiritualSignificance }}
-                  />
-                </div>
-              )}
+                )}
 
-              {/* Benefits */}
-              {hasContent(aarti.benefits) && (
-                <div className="bg-white rounded-[32px] p-8 md:p-12 shadow-sm border border-orange-100">
-                  <div className="flex items-center gap-3 mb-6">
-                    <div className="w-12 h-12 rounded-2xl bg-orange-100 flex items-center justify-center">
-                      <Sparkles className="w-6 h-6 text-orange-600" />
+                {/* How to Sing Correctly */}
+                {hasContent(aarti.howToSing) && (
+                  <div className="bg-white rounded-[32px] p-8 md:p-12 shadow-sm border border-orange-100">
+                    <div className="flex items-center gap-3 mb-6">
+                      <div className="w-12 h-12 rounded-2xl bg-orange-100 flex items-center justify-center">
+                        <Sparkles className="w-6 h-6 text-orange-600" />
+                      </div>
+                      <h2 className="text-2xl md:text-3xl font-black text-stone-900">
+                        {isHindi ? `${aarti.title.hindi || aarti.title.english} कैसे गाएं` : `How to Sing ${aarti.title.english}`}
+                      </h2>
                     </div>
-                    <h2 className="text-2xl md:text-3xl font-black text-stone-900">
-                      {isHindi ? `${aarti.title.hindi || aarti.title.english} गाने के लाभ` : `Benefits of Singing ${aarti.title.english}`}
-                    </h2>
+                    <div
+                      className="text-stone-700 leading-relaxed text-lg prose prose-stone max-w-none"
+                      dangerouslySetInnerHTML={{ __html: aarti.howToSing }}
+                    />
                   </div>
-                  <ul className="space-y-4">
-                    {aarti.benefits.map((benefit: string, i: number) => (
-                      <li key={i} className="flex items-start gap-3 text-stone-700 text-lg leading-relaxed">
-                        <span className="w-2.5 h-2.5 rounded-full bg-orange-500 mt-2.5 shrink-0" />
-                        <span>{benefit}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
+                )}
 
-              {/* Best Time to Sing */}
-              {hasContent(aarti.bestTime) && (
-                <div className="bg-white rounded-[32px] p-8 md:p-12 shadow-sm border border-orange-100">
-                  <div className="flex items-center gap-3 mb-6">
-                    <div className="w-12 h-12 rounded-2xl bg-orange-100 flex items-center justify-center">
-                      <Sparkles className="w-6 h-6 text-orange-600" />
+                {/* Which Deity is Worshipped */}
+                {hasContent(aarti.deityWorshipped) && (
+                  <div className="bg-white rounded-[32px] p-8 md:p-12 shadow-sm border border-orange-100">
+                    <div className="flex items-center gap-3 mb-6">
+                      <div className="w-12 h-12 rounded-2xl bg-orange-100 flex items-center justify-center">
+                        <Sparkles className="w-6 h-6 text-orange-600" />
+                      </div>
+                      <h2 className="text-2xl md:text-3xl font-black text-stone-900">
+                        {isHindi ? "इस भजन के माध्यम से किस देवता की पूजा की जाती है?" : "Which Deity is Worshipped Through This Bhajan?"}
+                      </h2>
                     </div>
-                    <h2 className="text-2xl md:text-3xl font-black text-stone-900">
-                      {isHindi ? `${aarti.title.hindi || aarti.title.english} गाने का सबसे अच्छा समय` : `Best Time to Sing ${aarti.title.english}`}
-                    </h2>
+                    <div
+                      className="text-stone-700 leading-relaxed text-lg prose prose-stone max-w-none"
+                      dangerouslySetInnerHTML={{ __html: aarti.deityWorshipped }}
+                    />
                   </div>
-                  <div 
-                    className="text-stone-700 leading-relaxed text-lg prose prose-stone max-w-none" 
-                    dangerouslySetInnerHTML={{ __html: aarti.bestTime }}
-                  />
-                </div>
-              )}
+                )}
 
-              {/* How to Sing Correctly */}
-              {hasContent(aarti.howToSing) && (
-                <div className="bg-white rounded-[32px] p-8 md:p-12 shadow-sm border border-orange-100">
-                  <div className="flex items-center gap-3 mb-6">
-                    <div className="w-12 h-12 rounded-2xl bg-orange-100 flex items-center justify-center">
-                      <Sparkles className="w-6 h-6 text-orange-600" />
+                {/* Festivals & Occasions */}
+                {hasContent(aarti.festivals) && (
+                  <div className="bg-white rounded-[32px] p-8 md:p-12 shadow-sm border border-orange-100">
+                    <div className="flex items-center gap-3 mb-6">
+                      <div className="w-12 h-12 rounded-2xl bg-orange-100 flex items-center justify-center">
+                        <Sparkles className="w-6 h-6 text-orange-600" />
+                      </div>
+                      <h2 className="text-2xl md:text-3xl font-black text-stone-900">
+                        {isHindi ? "इस भजन को गाने के त्यौहार और अवसर" : "Festivals & Occasions to Sing This Bhajan"}
+                      </h2>
                     </div>
-                    <h2 className="text-2xl md:text-3xl font-black text-stone-900">
-                      {isHindi ? `${aarti.title.hindi || aarti.title.english} कैसे गाएं` : `How to Sing ${aarti.title.english}`}
-                    </h2>
+                    <ul className="space-y-4">
+                      {aarti.festivals.map((occasion: string, i: number) => (
+                        <li key={i} className="flex items-start gap-3 text-stone-700 text-lg leading-relaxed">
+                          <span className="w-2.5 h-2.5 rounded-full bg-orange-500 mt-2.5 shrink-0" />
+                          <span>{occasion}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
-                  <div 
-                    className="text-stone-700 leading-relaxed text-lg prose prose-stone max-w-none" 
-                    dangerouslySetInnerHTML={{ __html: aarti.howToSing }}
-                  />
-                </div>
-              )}
+                )}
 
-              {/* Which Deity is Worshipped */}
-              {hasContent(aarti.deityWorshipped) && (
-                <div className="bg-white rounded-[32px] p-8 md:p-12 shadow-sm border border-orange-100">
-                  <div className="flex items-center gap-3 mb-6">
-                    <div className="w-12 h-12 rounded-2xl bg-orange-100 flex items-center justify-center">
-                      <Sparkles className="w-6 h-6 text-orange-600" />
+                {/* What This Bhajan Teaches Us */}
+                {hasContent(aarti.teachings) && (
+                  <div className="bg-white rounded-[32px] p-8 md:p-12 shadow-sm border border-orange-100">
+                    <div className="flex items-center gap-3 mb-6">
+                      <div className="w-12 h-12 rounded-2xl bg-orange-100 flex items-center justify-center">
+                        <Sparkles className="w-6 h-6 text-orange-600" />
+                      </div>
+                      <h2 className="text-2xl md:text-3xl font-black text-stone-900">
+                        {isHindi ? "यह भजन हमें क्या सिखाता है" : "What This Bhajan Teaches Us"}
+                      </h2>
                     </div>
-                    <h2 className="text-2xl md:text-3xl font-black text-stone-900">
-                      {isHindi ? "इस भजन के माध्यम से किस देवता की पूजा की जाती है?" : "Which Deity is Worshipped Through This Bhajan?"}
-                    </h2>
+                    <div
+                      className="text-stone-700 leading-relaxed text-lg prose prose-stone max-w-none"
+                      dangerouslySetInnerHTML={{ __html: aarti.teachings }}
+                    />
                   </div>
-                  <div 
-                    className="text-stone-700 leading-relaxed text-lg prose prose-stone max-w-none" 
-                    dangerouslySetInnerHTML={{ __html: aarti.deityWorshipped }}
-                  />
-                </div>
-              )}
+                )}
 
-              {/* Festivals & Occasions */}
-              {hasContent(aarti.festivals) && (
-                <div className="bg-white rounded-[32px] p-8 md:p-12 shadow-sm border border-orange-100">
-                  <div className="flex items-center gap-3 mb-6">
-                    <div className="w-12 h-12 rounded-2xl bg-orange-100 flex items-center justify-center">
-                      <Sparkles className="w-6 h-6 text-orange-600" />
-                    </div>
-                    <h2 className="text-2xl md:text-3xl font-black text-stone-900">
-                      {isHindi ? "इस भजन को गाने के त्यौहार और अवसर" : "Festivals & Occasions to Sing This Bhajan"}
-                    </h2>
-                  </div>
-                  <ul className="space-y-4">
-                    {aarti.festivals.map((occasion: string, i: number) => (
-                      <li key={i} className="flex items-start gap-3 text-stone-700 text-lg leading-relaxed">
-                        <span className="w-2.5 h-2.5 rounded-full bg-orange-500 mt-2.5 shrink-0" />
-                        <span>{occasion}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-
-              {/* What This Bhajan Teaches Us */}
-              {hasContent(aarti.teachings) && (
-                <div className="bg-white rounded-[32px] p-8 md:p-12 shadow-sm border border-orange-100">
-                  <div className="flex items-center gap-3 mb-6">
-                    <div className="w-12 h-12 rounded-2xl bg-orange-100 flex items-center justify-center">
-                      <Sparkles className="w-6 h-6 text-orange-600" />
-                    </div>
-                    <h2 className="text-2xl md:text-3xl font-black text-stone-900">
-                      {isHindi ? "यह भजन हमें क्या सिखाता है" : "What This Bhajan Teaches Us"}
-                    </h2>
-                  </div>
-                  <div 
-                    className="text-stone-700 leading-relaxed text-lg prose prose-stone max-w-none" 
-                    dangerouslySetInnerHTML={{ __html: aarti.teachings }}
-                  />
-                </div>
-              )}
-
-              {/* Listen Audio */}
-              {/* {aarti.audioUrl && (
+                {/* Listen Audio */}
+                {/* {aarti.audioUrl && (
                 <div className="bg-white rounded-[32px] p-8 md:p-12 shadow-sm border border-orange-100">
                   <div className="flex items-center gap-3 mb-6">
                     <div className="w-12 h-12 rounded-2xl bg-orange-100 flex items-center justify-center">
@@ -910,151 +916,151 @@ const AartiDetailPage = () => {
                 </div>
               )} */}
 
-              {/* Watch Video */}
-              {aarti.videoUrl && (
-                <div className="bg-white rounded-[32px] p-8 md:p-12 shadow-sm border border-orange-100">
-                  <div className="flex items-center gap-3 mb-6">
-                    <div className="w-12 h-12 rounded-2xl bg-orange-100 flex items-center justify-center">
-                      <Video className="w-6 h-6 text-orange-600" />
-                    </div>
-                    <h2 className="text-2xl md:text-3xl font-black text-stone-900">
-                      {isHindi ? `${aarti.title.hindi || aarti.title.english} का वीडियो देखें` : `Watch ${aarti.title.english} Video`}
-                    </h2>
-                  </div>
-                  <div className="relative rounded-3xl overflow-hidden shadow-lg aspect-video max-w-3xl mx-auto border border-orange-100 bg-black">
-                    {isYouTubeUrl(aarti.videoUrl) ? (
-                      <iframe
-                        src={getEmbedUrl(aarti.videoUrl)}
-                        title={aarti.title.english}
-                        className="absolute inset-0 w-full h-full"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                        allowFullScreen
-                      ></iframe>
-                    ) : (
-                      <video
-                        src={getResolvedVideoUrl(aarti.videoUrl)}
-                        controls
-                        playsInline
-                        preload="auto"
-                        className="absolute inset-0 w-full h-full object-contain"
-                      />
-                    )}
-                  </div>
-                </div>
-              )}
-
-
-
-              {/* Frequently Asked Questions */}
-              {aarti.faqs && aarti.faqs.length > 0 && (
-                <div className="bg-white rounded-[32px] p-8 md:p-12 shadow-sm border border-orange-100">
-                  <div className="flex items-center gap-3 mb-8">
-                    <div className="w-12 h-12 rounded-2xl bg-orange-100 flex items-center justify-center">
-                      <HelpCircle className="w-6 h-6 text-orange-600" />
-                    </div>
-                    <h2 className="text-2xl md:text-3xl font-black text-stone-900">
-                      {isHindi ? "अक्सर पूछे जाने वाले प्रश्न (FAQs)" : "Frequently Asked Questions (FAQs)"}
-                    </h2>
-                  </div>
-                  <div className="space-y-4">
-                    {aarti.faqs.map((faq: any, i: number) => (
-                      <div key={i} className="border border-orange-100 rounded-2xl bg-stone-50/30 overflow-hidden shadow-xs">
-                        <h3 className="text-lg font-black text-stone-900 p-5 bg-stone-50/50 flex justify-between items-center select-none leading-snug">
-                          {faq.question}
-                        </h3>
-                        <div className="p-5 border-t border-orange-50/50 text-stone-600 leading-relaxed text-base">
-                          {faq.answer || "Answer not available."}
-                        </div>
+                {/* Watch Video */}
+                {aarti.videoUrl && (
+                  <div className="bg-white rounded-[32px] p-8 md:p-12 shadow-sm border border-orange-100">
+                    <div className="flex items-center gap-3 mb-6">
+                      <div className="w-12 h-12 rounded-2xl bg-orange-100 flex items-center justify-center">
+                        <Video className="w-6 h-6 text-orange-600" />
                       </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
-        ) : (
-          /* LEGACY LAYOUT FALLBACK */
-            <div className="space-y-10">
-              {(aarti.sections || [])
-                .filter((section: any) => {
-                  const headingEnglish = (section.heading?.english || "").toLowerCase();
-                  const headingHindi = (section.heading?.hindi || "").toLowerCase();
-                  
-                  if (isHindi) {
-                    // Hindi Mode:
-                    // 1. Hide if no Hindi content
-                    const hasHindiContent = section.content?.hindi && section.content.hindi.filter((l: string) => l && l.trim() !== "").length > 0;
-                    if (!hasHindiContent) return false;
-                    
-                    // 2. Hide if heading specifically points to English / Roman / Transliteration
-                    if (
-                      headingEnglish.includes("english") || 
-                      headingEnglish.includes("roman") || 
-                      headingEnglish.includes("transliteration") ||
-                      headingHindi.includes("अंग्रेजी") ||
-                      headingHindi.includes("इंग्लिश")
-                    ) {
-                      return false;
-                    }
-                  } else {
-                    // English Mode:
-                    // 1. Hide if no English content
-                    const hasEnglishContent = section.content?.english && section.content.english.filter((l: string) => l && l.trim() !== "").length > 0;
-                    if (!hasEnglishContent) return false;
-                    
-                    // 2. Hide if heading specifically points to Hindi
-                    if (
-                      headingEnglish.includes("hindi") ||
-                      headingHindi.includes("हिंदी")
-                    ) {
-                      return false;
-                    }
-                  }
-                  return true;
-                })
-                .map((section: any, index: number) => (
-                <div
-                  key={index}
-                  className="bg-white rounded-[32px] p-8 md:p-10 shadow-sm border border-orange-100"
-                >
-                  {/* Heading */}
-                  <div className="flex items-center gap-3 mb-8">
-                    <div className="w-12 h-12 rounded-2xl bg-orange-100 flex items-center justify-center">
-                      {section.type === "lyrics" ? (
-                        <BookOpen className="w-6 h-6 text-orange-600" />
-                      ) : (
-                        <Sparkles className="w-6 h-6 text-orange-600" />
-                      )}
-                    </div>
-
-                    <div>
                       <h2 className="text-2xl md:text-3xl font-black text-stone-900">
-                        {getDynamicSectionHeading(section, isHindi, aarti)}
+                        {isHindi ? `${aarti.title.hindi || aarti.title.english} का वीडियो देखें` : `Watch ${aarti.title.english} Video`}
                       </h2>
                     </div>
+                    <div className="relative rounded-3xl overflow-hidden shadow-lg aspect-video max-w-3xl mx-auto border border-orange-100 bg-black">
+                      {isYouTubeUrl(aarti.videoUrl) ? (
+                        <iframe
+                          src={getEmbedUrl(aarti.videoUrl)}
+                          title={aarti.title.english}
+                          className="absolute inset-0 w-full h-full"
+                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                          allowFullScreen
+                        ></iframe>
+                      ) : (
+                        <video
+                          src={getResolvedVideoUrl(aarti.videoUrl)}
+                          controls
+                          playsInline
+                          preload="auto"
+                          className="absolute inset-0 w-full h-full object-contain"
+                        />
+                      )}
+                    </div>
                   </div>
+                )}
 
-                  {/* Content */}
-                  <div className={section.type === "lyrics" ? "space-y-4 text-center" : "space-y-5 text-left text-stone-700 leading-relaxed text-lg prose prose-stone max-w-none"}>
-                    {(isHindi
-                      ? section.content.hindi
-                      : section.content.english
-                    )?.map((line: string, i: number) => (
-                      <p
-                        key={i}
-                        className={
-                          section.type === "lyrics"
-                            ? "text-lg md:text-2xl font-semibold text-stone-800 leading-relaxed"
-                            : "text-stone-700 leading-relaxed text-lg"
-                        }
-                      >
-                        {line}
-                      </p>
-                    ))}
+
+
+                {/* Frequently Asked Questions */}
+                {aarti.faqs && aarti.faqs.length > 0 && (
+                  <div className="bg-white rounded-[32px] p-8 md:p-12 shadow-sm border border-orange-100">
+                    <div className="flex items-center gap-3 mb-8">
+                      <div className="w-12 h-12 rounded-2xl bg-orange-100 flex items-center justify-center">
+                        <HelpCircle className="w-6 h-6 text-orange-600" />
+                      </div>
+                      <h2 className="text-2xl md:text-3xl font-black text-stone-900">
+                        {isHindi ? "अक्सर पूछे जाने वाले प्रश्न (FAQs)" : "Frequently Asked Questions (FAQs)"}
+                      </h2>
+                    </div>
+                    <div className="space-y-4">
+                      {aarti.faqs.map((faq: any, i: number) => (
+                        <div key={i} className="border border-orange-100 rounded-2xl bg-stone-50/30 overflow-hidden shadow-xs">
+                          <h3 className="text-lg font-black text-stone-900 p-5 bg-stone-50/50 flex justify-between items-center select-none leading-snug">
+                            {faq.question}
+                          </h3>
+                          <div className="p-5 border-t border-orange-50/50 text-stone-600 leading-relaxed text-base">
+                            {faq.answer || "Answer not available."}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
                   </div>
-                </div>
-              ))}
-            </div>
-        )}
+                )}
+              </div>
+            ) : (
+              /* LEGACY LAYOUT FALLBACK */
+              <div className="space-y-10">
+                {(aarti.sections || [])
+                  .filter((section: any) => {
+                    const headingEnglish = (section.heading?.english || "").toLowerCase();
+                    const headingHindi = (section.heading?.hindi || "").toLowerCase();
+
+                    if (isHindi) {
+                      // Hindi Mode:
+                      // 1. Hide if no Hindi content
+                      const hasHindiContent = section.content?.hindi && section.content.hindi.filter((l: string) => l && l.trim() !== "").length > 0;
+                      if (!hasHindiContent) return false;
+
+                      // 2. Hide if heading specifically points to English / Roman / Transliteration
+                      if (
+                        headingEnglish.includes("english") ||
+                        headingEnglish.includes("roman") ||
+                        headingEnglish.includes("transliteration") ||
+                        headingHindi.includes("अंग्रेजी") ||
+                        headingHindi.includes("इंग्लिश")
+                      ) {
+                        return false;
+                      }
+                    } else {
+                      // English Mode:
+                      // 1. Hide if no English content
+                      const hasEnglishContent = section.content?.english && section.content.english.filter((l: string) => l && l.trim() !== "").length > 0;
+                      if (!hasEnglishContent) return false;
+
+                      // 2. Hide if heading specifically points to Hindi
+                      if (
+                        headingEnglish.includes("hindi") ||
+                        headingHindi.includes("हिंदी")
+                      ) {
+                        return false;
+                      }
+                    }
+                    return true;
+                  })
+                  .map((section: any, index: number) => (
+                    <div
+                      key={index}
+                      className="bg-white rounded-[32px] p-8 md:p-10 shadow-sm border border-orange-100"
+                    >
+                      {/* Heading */}
+                      <div className="flex items-center gap-3 mb-8">
+                        <div className="w-12 h-12 rounded-2xl bg-orange-100 flex items-center justify-center">
+                          {section.type === "lyrics" || section.type === "hinglish" ? (
+                            <BookOpen className="w-6 h-6 text-orange-600" />
+                          ) : (
+                            <Sparkles className="w-6 h-6 text-orange-600" />
+                          )}
+                        </div>
+
+                        <div>
+                          <h2 className="text-2xl md:text-3xl font-black text-stone-900">
+                            {getDynamicSectionHeading(section, isHindi, aarti)}
+                          </h2>
+                        </div>
+                      </div>
+
+                      {/* Content */}
+                      <div className={(section.type === "lyrics" || section.type === "hinglish") ? "space-y-4 text-center" : "space-y-5 text-left text-stone-700 leading-relaxed text-lg prose prose-stone max-w-none"}>
+                        {(isHindi
+                          ? section.content.hindi
+                          : section.content.english
+                        )?.map((line: string, i: number) => (
+                          <p
+                            key={i}
+                            className={
+                              (section.type === "lyrics" || section.type === "hinglish")
+                                ? "text-lg md:text-2xl font-semibold text-stone-800 leading-relaxed"
+                                : "text-stone-700 leading-relaxed text-lg"
+                            }
+                          >
+                            {line}
+                          </p>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+              </div>
+            )}
           </div>
 
           {/* Right Sidebar */}
@@ -1071,21 +1077,21 @@ const AartiDetailPage = () => {
                     const slug = isString ? item : item.slug;
                     const foundRaw = isString ? allAartis.find((a: any) => a.slug === slug) : null;
                     const found = foundRaw ? getTranslatedAarti(foundRaw, isHindi) : null;
-                    
+
                     // const title = found 
                     //   ? (isHindi ? found.title?.hindi : found.title?.english) || found.title?.english || found.title
                     //   : isString ? formatSlug(item) : item.title;
 
-                    const title = found 
+                    const title = found
                       ? (isHindi ? found.title?.hindi : found.title?.english) || found.title?.english || found.title?.hindi || ""
                       : isString ? formatSlug(item) : (typeof item.title === 'string' ? item.title : item.title?.english || "");
-                      
+
                     // const deity = found 
                     //   ? (isHindi ? found.deity?.hindi : found.deity?.english) || found.deity?.english || found.deity
                     //   : isString ? "" : item.deity;
-                    const deity = found 
-                                  ? (isHindi ? found.deity?.hindi : found.deity?.english) || found.deity?.english || found.deity?.hindi || ""
-                                  : isString ? "" : (typeof item.deity === 'string' ? item.deity : item.deity?.english || "");
+                    const deity = found
+                      ? (isHindi ? found.deity?.hindi : found.deity?.english) || found.deity?.english || found.deity?.hindi || ""
+                      : isString ? "" : (typeof item.deity === 'string' ? item.deity : item.deity?.english || "");
 
                     const thumbnail = found ? found.thumbnail : (isString ? "" : item.thumbnail);
 
@@ -1131,7 +1137,7 @@ const AartiDetailPage = () => {
                     const slug = isString ? item : item.slug;
                     const foundRaw = isString ? allAartis.find((a: any) => a.slug === slug) : null;
                     const found = foundRaw ? getTranslatedAarti(foundRaw, isHindi) : null;
-                    
+
                     // const title = found 
                     //   ? (isHindi ? found.title?.hindi : found.title?.english) || found.title?.english || found.title
                     //   : isString ? formatSlug(item) : item.title;
@@ -1140,11 +1146,11 @@ const AartiDetailPage = () => {
                     //   ? (isHindi ? found.deity?.hindi : found.deity?.english) || found.deity?.english || found.deity
                     //   : isString ? "" : item.deity;
 
-                    const title = found 
+                    const title = found
                       ? (isHindi ? found.title?.hindi : found.title?.english) || found.title?.english || found.title?.hindi || ""
                       : isString ? formatSlug(item) : (typeof item.title === 'string' ? item.title : item.title?.english || "");
 
-                    const deity = found 
+                    const deity = found
                       ? (isHindi ? found.deity?.hindi : found.deity?.english) || found.deity?.english || found.deity?.hindi || ""
                       : isString ? "" : (typeof item.deity === 'string' ? item.deity : item.deity?.english || "");
                     const thumbnail = found ? found.thumbnail : (isString ? "" : item.thumbnail);
