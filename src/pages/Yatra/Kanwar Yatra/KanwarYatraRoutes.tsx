@@ -233,13 +233,13 @@ const KanwarYatraRoutes = () => {
   <div className="absolute inset-0 z-0">
     {/* Mobile background */}
     <img
-      src="/public/BgKanwarYatraRoutesSmall.jpg"
+      src="/BgKanwarYatraRoutesSmall.jpg"
       alt="Kanwar Yatra route through Delhi, UP and Haryana"
       className="block md:hidden w-full h-full object-cover"
     />
     {/* Desktop background */}
     <img
-      src="/public/BgKanwarYatraRoutes.jpg"
+      src="/BgKanwarYatraRoutes.jpg"
       alt="Kanwar Yatra route through Delhi, UP and Haryana"
       className="hidden md:block w-full h-full object-cover"
     />
@@ -302,7 +302,7 @@ const KanwarYatraRoutes = () => {
     <div className="hidden md:block relative rounded-3xl border border-amber-500/30 bg-white/5 backdrop-blur-sm shadow-2xl">
       <div className="rounded-2xl overflow-hidden">
         <img
-          src="/public/BgKanwarYatraRoutesSmall.jpg"
+          src="/BgKanwarYatraRoutesSmall.jpg"
           alt="Kanwar Yatra route map"
           className="w-full h-96 object-cover rounded-2xl"
         />

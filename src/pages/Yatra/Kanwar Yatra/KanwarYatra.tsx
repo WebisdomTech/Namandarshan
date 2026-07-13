@@ -84,12 +84,12 @@ const KanwarYatra = () => {
   {/* Background image layer */}
   <div className="absolute inset-0 z-0">
     <img
-      src="./assets/The_Main_Kanwar.jpeg"
+      src="/assets/The_Main_Kanwar.jpeg"
       alt="Kanwariyas carrying kavad on the Haridwar route during Kanwar Yatra"
       className=" hidden md:block w-full h-full object-fit"
     />
     <img
-      src="/public/BgKanwarYatraRoutesSmall.jpg"
+      src="/BgKanwarYatraRoutesSmall.jpg"
       alt="Kanwar Yatra packing essentials"
       className="block md:hidden w-full h-full object-cover"
     />
