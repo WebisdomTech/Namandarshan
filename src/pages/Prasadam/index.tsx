@@ -54,9 +54,9 @@ const Prasadam = () => {
     return (
         <div className="min-h-screen flex flex-col bg-stone-50">
             <SEO
-                title="Divine Prasadam Home Delivery"
+                title="Temple Prasadam Online | Sacred Offerings & VIP Guide"
                 keywords={["Prasadam Online", "Temple Prasad", "Home Delivery Prasad", "Sacred Offerings", "Tirupati Laddu"]}
-                description="Explore temples, darshan guides, puja services, prasad offerings, and spiritual blogs in one place."
+                description="Receive authentic temple prasadam from renowned temples with trusted delivery, sacred blessings and VIP temple guidance for devotees worldwide."
             />
             <Header />
             <main className="flex-grow pt-44 md:pt-48 lg:pt-52 pb-16">

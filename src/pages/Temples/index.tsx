@@ -131,9 +131,9 @@ const Temples = () => {
     return (
         <div className="min-h-screen flex flex-col bg-background">
             <SEO
-                title="All Temples"
+                title="Hindu Temples Worldwide | VIP Darshan Guidance & Timings"
                 keywords={["Temples in India", "Hindu Temples", "Pilgrimage Sites", "Temple List", "Sacred Sites"]}
-                description="Explore temples, darshan guides, puja services, prasad offerings, and spiritual blogs in one place."
+                description="Explore famous Hindu temples worldwide with temple history, timings, rituals, festivals and VIP darshan guidance to help plan your pilgrimage."
             />
             <Header />
             <main className="flex-grow pt-52 md:pt-56 lg:pt-60 pb-16">

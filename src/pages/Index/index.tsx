@@ -180,8 +180,8 @@ const Index = () => {
     <div className="min-h-screen">
 
       <SEO
-        title="Guided Darshan Assistance in India | Naman Darshan"
-        description="Experience Guided Darshan Assistance and online puja for Kashi Vishwanath, Tirupati Balaji, Mahakaleshwar and Ram Mandir with Naman Darshan. Connect with a knowledgeable Pandit Ji."
+        title="Temple Darshan, Online Puja & VIP Guidance | Naman Darshan"
+        description="Discover temples worldwide, book online pujas, receive sacred prasadam, offer chadhava and explore trusted VIP darshan guidance for your spiritual journey."
         keywords={[
           "darshan",
           "Guided Darshan Assistance",

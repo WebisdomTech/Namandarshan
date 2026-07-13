@@ -54,7 +54,7 @@ const Chadhava = () => {
         const matchesSearch = offering.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
             offering.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
             offering.templeName.toLowerCase().includes(searchQuery.toLowerCase());
-        const matchesState = selectedState === "all" || selectedState === "all_states" ||offering.templeName === selectedState;
+        const matchesState = selectedState === "all" || selectedState === "all_states" || offering.templeName === selectedState;
         return matchesSearch && matchesState;
     });
 
@@ -78,9 +78,9 @@ const Chadhava = () => {
     return (
         <div className="min-h-screen flex flex-col bg-background">
             <SEO
-                title="Vedic Chadhava Offerings"
+                title="Temple Chadhava Online | Sacred Offerings & VIP Guide"
                 keywords={["Chadhava", "Temple Offerings", "Online Pooja", "Hindu Rituals", "Vedic Chadhava", "Temple Donation"]}
-                description="Explore temples, darshan guides, puja services, prasad offerings, and spiritual blogs in one place."
+                description="Offer sacred chadhava online to your chosen deity with trusted temple rituals, offerings and VIP guidance for a meaningful spiritual experience."
             />
             <Header />
 
@@ -249,7 +249,7 @@ const Chadhava = () => {
                             <span className="font-bold text-gray-800 text-sm md:text-base">Direct Blessings</span>
                         </div>
                     </div>
-                    
+
                 </div>
             </div>
 
