@@ -89,7 +89,7 @@ const KanwarYatra = () => {
       className=" hidden md:block w-full h-full object-fit"
     />
     <img
-      src="/BgKanwarYatraRoutesSmall.jpg"
+      src="/assets/BgKanwarYatraRoutesSmall.jpg"
       alt="Kanwar Yatra packing essentials"
       className="block md:hidden w-full h-full object-cover"
     />
