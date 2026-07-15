@@ -19,6 +19,7 @@ const CTASection = lazy(() => import("./components/CTASection"));
 const SpiritualReads = lazy(() => import("./components/SpiritualReads"));
 const FAQSection = lazy(() => import("./components/FAQSection"));
 const AiKundaliSection = lazy(() => import("./components/AiKundaliSection"));
+const AccommodationSection = lazy(() => import("./components/AccommodationSection"));
 
 const schemas = [
   {
@@ -180,8 +181,9 @@ const Index = () => {
     <div className="min-h-screen">
 
       <SEO
-        title="Temple Darshan, Online Puja & VIP Guidance | Naman Darshan"
-        description="Discover temples worldwide, book online pujas, receive sacred prasadam, offer chadhava and explore trusted VIP darshan guidance for your spiritual journey."
+        title="Temple Darshan Assistance & Online Puja | Naman Darshan"
+        description="Explore temple darshan assistance, online puja, prasadam, chadhava and yatra services. Namandarshan does not provide VIP Darshan but offers trusted darshan assistance.
+        "
         keywords={[
           "darshan",
           "Guided Darshan Assistance",
@@ -232,6 +234,12 @@ const Index = () => {
         <Suspense fallback={<div className="min-h-[400px]" />}>
           <RevealOnScroll>
             <PopularYatras />
+          </RevealOnScroll>
+        </Suspense>
+
+        <Suspense fallback={<div className="min-h-[400px]" />}>
+          <RevealOnScroll>
+            <AccommodationSection />
           </RevealOnScroll>
         </Suspense>
 

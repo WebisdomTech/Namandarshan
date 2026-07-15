@@ -92,8 +92,8 @@ const AartiPage = () => {
   return (
     <div className="min-h-screen flex flex-col bg-stone-50">
       <SEO
-        title="Hindu Aarti, Bhajan Lyrics, Audio & Devotional Songs"
-        description="Explore thousands of Hindu bhajans, aarti lyrics, devotional songs, chalisas, mantras, audio and videos in Hindi and English for every deity and festival."
+        title="Bhajan, Aarti Lyrics & Devotional Songs | Naman Darshan"
+        description="Listen to Hindu bhajans, aartis, lyrics and devotional songs dedicated to Shiva, Krishna, Ram, Hanuman, Durga and many other deities."
         keywords={[
           "Aarti",
           "Bhajan",

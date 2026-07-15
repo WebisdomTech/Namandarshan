@@ -126,9 +126,9 @@ const Darshan = () => {
     return (
         <div className="min-h-screen flex flex-col bg-stone-50">
             <SEO
-                title="Temple Darshan & VIP Guidance | Timings, Entry & Seva"
+                title="Temple Darshan Assistance & Timings | Naman Darshan"
                 keywords={["Get Assisted Darshan", "Skip the Queue", "Temple Entry Pass", "Darshan Booking India", "Special Darshan"]}
-                description="Find temple darshan timings, entry details, seva options and VIP darshan guidance for renowned temples across India and around the world."
+                description="Find temple darshan timings, entry details and seva information. Namandarshan does not provide VIP Darshan but offers trusted darshan assistance."
             />
             <Header />
             <main className="flex-grow pt-40 md:pt-48 lg:pt-52 pb-16">

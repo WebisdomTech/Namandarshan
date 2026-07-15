@@ -131,9 +131,9 @@ const Temples = () => {
     return (
         <div className="min-h-screen flex flex-col bg-background">
             <SEO
-                title="Hindu Temples Worldwide | VIP Darshan Guidance & Timings"
+                title="Famous Hindu Temples Worldwide | Naman Darshan"
                 keywords={["Temples in India", "Hindu Temples", "Pilgrimage Sites", "Temple List", "Sacred Sites"]}
-                description="Explore famous Hindu temples worldwide with temple history, timings, rituals, festivals and VIP darshan guidance to help plan your pilgrimage."
+                description="Discover famous Hindu temples, timings, rituals and festivals. Namandarshan does not provide VIP Darshan but offers temple visit and darshan assistance."
             />
             <Header />
             <main className="flex-grow pt-52 md:pt-56 lg:pt-60 pb-16">

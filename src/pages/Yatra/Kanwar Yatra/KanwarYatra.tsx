@@ -4,7 +4,7 @@ import SEO from "@/components/SEO";
 import { Link } from "react-router-dom";
 import { useSearchParams } from "react-router-dom";
 import BookingModal from "@/components/booking/BookingModal";
-import { Calendar, Route, Droplets, Landmark, ArrowRight } from "lucide-react";
+import { Calendar, Route, Droplets, Landmark, ArrowRight, Hotel } from "lucide-react";
 
 const KanwarYatra = () => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -39,6 +39,12 @@ const KanwarYatra = () => {
       label: "Route Guides",
       desc: "Maps, rest camps, road closures.",
       to: "/kanwar-yatra-2026/routes",
+    },
+    {
+      icon: Hotel,
+      label: "Stays & Dharamshalas",
+      desc: "Verified hotels, ashrams & dharamshalas.",
+      to: "/kanwar-yatra-2026/stays",
     },
     {
       icon: Droplets,
@@ -124,19 +130,25 @@ const KanwarYatra = () => {
                 rules, and how to do Jalabhishek even if you can't walk the yatra.
               </p>
 
-              <div className="flex flex-wrap items-center gap-4 mb-8">
+              <div className="flex flex-col sm:flex-row sm:items-center gap-3 mb-8 w-full max-w-md sm:max-w-none">
                 <button
                   onClick={handleBookingOpen}
-                  className="relative inline-flex items-center justify-center gap-2 text-white font-semibold px-7 py-3.5 rounded-full whitespace-nowrap bg-gradient-to-r from-amber-600 via-orange-500 to-red-600 shadow-lg shadow-orange-500/40 animate-pulse hover:animate-none transition"
+                  className="relative inline-flex items-center justify-center gap-2 text-white font-semibold text-sm px-5 py-3 sm:px-6 sm:py-3.5 rounded-full whitespace-nowrap bg-gradient-to-r from-amber-600 via-orange-500 to-red-600 shadow-lg shadow-orange-500/40 animate-pulse hover:animate-none transition w-full sm:w-auto"
                 >
                   Join Kanwar Yatra
-                  <ArrowRight size={18} />
+                  <ArrowRight size={16} />
                 </button>
                 <Link
                   to="/kanwar-yatra-2026/at-home-jalabhishek"
-                  className="inline-flex items-center justify-center text-amber-700 bg-white font-semibold px-7 py-3.5 rounded-full border border-stone-600 hover:bg-stone-800 transition whitespace-nowrap"
+                  className="inline-flex items-center justify-center text-amber-700 bg-white font-semibold text-sm px-5 py-3 sm:px-6 sm:py-3.5 rounded-full border border-stone-300 hover:bg-stone-50 transition whitespace-nowrap w-full sm:w-auto text-center"
                 >
                   Jalabhishek from Home
+                </Link>
+                <Link
+                  to="/kanwar-yatra-2026/stays"
+                  className="inline-flex items-center justify-center text-white bg-[#D77E1E] hover:bg-[#b86a16] font-semibold text-sm px-5 py-3 sm:px-6 sm:py-3.5 rounded-full shadow-lg transition whitespace-nowrap w-full sm:w-auto text-center"
+                >
+                  Book Stays &amp; Hotels
                 </Link>
               </div>
 
@@ -493,6 +505,57 @@ const KanwarYatra = () => {
                 <p className="text-stone-600 text-sm mb-3">Can't travel? Step-by-step guide to performing jalabhishek at your nearest mandir or home.</p>
                 <Link to="/kanwar-yatra-2026/at-home-jalabhishek" className="text-amber-700 font-semibold text-sm hover:text-amber-800">
                   At-Home Jalabhishek
+                </Link>
+              </div>
+            </div>
+
+            {/* Stays & Accommodations */}
+            <div className="text-xs uppercase tracking-widest font-semibold text-amber-700 mb-2 mt-8">
+              Accommodations
+            </div>
+            <h2 className="font-serif text-3xl font-bold text-stone-900 mb-4">
+              Stays & Dharamshalas for Kanwar Yatra 2026
+            </h2>
+            <p className="text-stone-700 leading-relaxed mb-6">
+              Compare and book verified accommodations near major Kanwar Yatra points like Haridwar (starting point) and Deoghar / Baidyanath Dham (destination).
+            </p>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-14">
+              {/* Card 1: Haridwar Stays */}
+              <div className="border border-stone-200 rounded-2xl p-6 bg-white hover:shadow-lg hover:border-amber-300 transition flex flex-col justify-between">
+                <div>
+                  <span className="inline-block bg-amber-50 text-amber-700 border border-amber-200 text-xs font-bold px-2.5 py-1 rounded-md mb-3">
+                    Starting Point Stays
+                  </span>
+                  <h4 className="font-serif text-xl font-bold text-stone-900 mb-2">Stays in Haridwar</h4>
+                  <p className="text-stone-600 text-sm mb-6">
+                    Find clean hotels, ashrams, and community dharamshalas near Har Ki Pauri and bathing ghats in Haridwar.
+                  </p>
+                </div>
+                <Link
+                  to="/kanwar-yatra-2026/stays?searchTerm=Haridwar"
+                  className="text-amber-700 font-semibold text-sm hover:text-amber-800 flex items-center gap-1 mt-auto font-sans"
+                >
+                  Explore Haridwar Stays <ArrowRight size={14} />
+                </Link>
+              </div>
+
+              {/* Card 2: Deoghar Stays */}
+              <div className="border border-stone-200 rounded-2xl p-6 bg-white hover:shadow-lg hover:border-amber-300 transition flex flex-col justify-between">
+                <div>
+                  <span className="inline-block bg-orange-50 text-[#D77E1E] border border-orange-100 text-xs font-bold px-2.5 py-1 rounded-md mb-3">
+                    Destination Point Stays
+                  </span>
+                  <h4 className="font-serif text-xl font-bold text-stone-900 mb-2">Stays in Deoghar</h4>
+                  <p className="text-stone-600 text-sm mb-6">
+                    Book convenient stays adjacent to Baba Baidyanath Dham temple for smooth jalabhishek and rest.
+                  </p>
+                </div>
+                <Link
+                  to="/kanwar-yatra-2026/stays?searchTerm=Deoghar"
+                  className="text-amber-700 font-semibold text-sm hover:text-amber-800 flex items-center gap-1 mt-auto font-sans"
+                >
+                  Explore Deoghar Stays <ArrowRight size={14} />
                 </Link>
               </div>
             </div>

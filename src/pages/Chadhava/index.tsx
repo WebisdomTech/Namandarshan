@@ -78,9 +78,9 @@ const Chadhava = () => {
     return (
         <div className="min-h-screen flex flex-col bg-background">
             <SEO
-                title="Temple Chadhava Online | Sacred Offerings & VIP Guide"
+                title="Temple Chadhava Online | Naman Darshan"
                 keywords={["Chadhava", "Temple Offerings", "Online Pooja", "Hindu Rituals", "Vedic Chadhava", "Temple Donation"]}
-                description="Offer sacred chadhava online to your chosen deity with trusted temple rituals, offerings and VIP guidance for a meaningful spiritual experience."
+                description="Offer sacred chadhava online through trusted temple rituals. Namandarshan does not provide VIP Darshan but offers darshan assistance."
             />
             <Header />
 

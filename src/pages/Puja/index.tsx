@@ -378,9 +378,9 @@ const Puja = () => {
     return (
         <div className="min-h-screen flex flex-col bg-stone-50">
             <SEO
-                title="Online Puja & Temple Rituals | VIP Puja Guidance"
+                title="Online Puja & Temple Rituals | Naman Darshan"
                 keywords={["Online Puja", "Vedic Rituals", "E-Puja", "Rudrabhishek Online", "Hindu Ceremonies"]}
-                description="Book online pujas performed by experienced temple priests. Explore rituals, spiritual benefits, temple offerings and VIP guidance for devotees."
+                description="Book online pujas performed by experienced priests. Namandarshan does not provide VIP Darshan but offers temple guidance and darshan assistance."
             />
             <Header />
             <main className="flex-grow pt-40 md:pt-48 lg:pt-52 pb-16"> {/* Adjusted padding to match fixed header height */}

@@ -153,7 +153,7 @@ const Yatra = () => {
     return (
         <div className="min-h-screen flex flex-col bg-stone-50">
             <SEO
-                title="Pilgrimage Tours & Yatra Packages | VIP Darshan Guide."
+                title="Temple Yatra Packages Worldwide | Naman Darshan"
                 keywords={[
                     "Hindu pilgrimage tour packages India",
                     "Char Dham Yatra packages from Delhi",
@@ -168,7 +168,7 @@ const Yatra = () => {
                     "Jagannath Puri Rath Yatra package",
                     "Vrindavan Mathura tour package 3 days"
                 ]}
-                description="Discover pilgrimage tours and temple yatra packages with accommodation, travel planning and VIP darshan guidance for sacred destinations."
+                description="Plan your pilgrimage with temple yatra packages and travel support. Namandarshan does not provide VIP Darshan but offers darshan assistance."
             />
             <Header />
             <AstroBookingModal

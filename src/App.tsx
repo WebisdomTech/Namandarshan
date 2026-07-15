@@ -22,6 +22,8 @@ const KanwarYatraRoutes = React.lazy(() => import("./pages/Yatra/Kanwar Yatra/Ka
 const AtHomeJalabhishek = React.lazy(() => import("./pages/Yatra/Kanwar Yatra/AtHomeJalabhishek"));
 const KanwarYatraDates = React.lazy(() => import("./pages/Yatra/Kanwar Yatra/KanwarYatraDates"));
 const KanwarYatraSamagri = React.lazy(() => import("./pages/Yatra/Kanwar Yatra/KanwarYatraSamagri"));
+const KanwarYatraStays = React.lazy(() => import("./pages/Yatra/Kanwar Yatra/KanwarYatraStays"));
+const KanwarYatraStayDetails = React.lazy(() => import("./pages/Yatra/Kanwar Yatra/KanwarYatraStayDetails"));
 const Index = React.lazy(() => import("./pages/Index"));
 const ExclusivePackages = React.lazy(() => import("./pages/ExclusivePackages"));
 const Yatra = React.lazy(() => import("./pages/Yatra"));
@@ -334,6 +336,8 @@ const App = () => {
                         <Route path="/kanwar-yatra-2026/dates" element={<KanwarYatraDates />} />
                         <Route path="/kanwar-yatra-2026/samagri" element={<KanwarYatraSamagri />} />
                         <Route path="/kanwar-yatra-2026/at-home-jalabhishek" element={<AtHomeJalabhishek />} />
+                        <Route path="/kanwar-yatra-2026/stays" element={<KanwarYatraStays />} />
+                        <Route path="/kanwar-yatra-2026/stays/:slug" element={<KanwarYatraStayDetails />} />
                         <Route path="/" element={<Index />} />
                         <Route
                           path="/exclusive-temple-darshan-packeges"
