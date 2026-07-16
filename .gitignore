@@ -42,7 +42,6 @@ backend/*.log
 # Playwright
 playwright-report
 test-results
-
 # ── Debug & artifact files (do not commit) ──────────────────────────
 *.txt
 !public/**/*.txt
