@@ -15,7 +15,6 @@ const Header = () => {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isAtTop, setIsAtTop] = useState(true);
   const [isAstroDropdownOpen, setIsAstroDropdownOpen] = useState(false);
-  const [isAccommodationDropdownOpen, setIsAccommodationDropdownOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -246,55 +245,7 @@ const Header = () => {
               </div>
             </div>
 
-            {/* Stays Dropdown */}
-            <div
-              className="relative group"
-              onMouseEnter={() => setIsAccommodationDropdownOpen(true)}
-              onMouseLeave={() => setIsAccommodationDropdownOpen(false)}
-            >
-              <Link
-                to="/yatra/dharamshalas"
-                className={`font-medium transition-colors flex items-center gap-1 ${(location.pathname.startsWith("/yatra/hotels") || location.pathname.startsWith("/yatra/dharamshalas") || location.pathname.startsWith("/yatra/ashrams"))
-                  ? "text-divine-blue font-semibold"
-                  : isAtTop
-                    ? "text-primary-foreground hover:text-divine-blue"
-                    : "text-primary-foreground/90 hover:text-primary-foreground"
-                  }`}
-              >
-                Stays
-                <ChevronDown className="w-4 h-4" />
-              </Link>
 
-              {/* Dropdown Menu */}
-              <div
-                className={`absolute z-50 top-full left-1/2 -translate-x-1/2 pt-2 w-48 transition-all origin-top flex flex-col ${isAccommodationDropdownOpen ? "opacity-100 scale-100 visible" : "opacity-0 scale-95 invisible"
-                  }`}
-              >
-                <div className="bg-white rounded-xl shadow-xl border border-border py-2 px-1">
-                  <Link
-                    to="/yatra/hotels"
-                    className="block px-4 py-2.5 text-sm font-medium text-slate-700 hover:text-primary hover:bg-slate-50 rounded-lg transition-colors"
-                    onClick={() => setIsAccommodationDropdownOpen(false)}
-                  >
-                    Hotels
-                  </Link>
-                  <Link
-                    to="/yatra/dharamshalas"
-                    className="block px-4 py-2.5 text-sm font-medium text-slate-700 hover:text-primary hover:bg-slate-50 rounded-lg transition-colors"
-                    onClick={() => setIsAccommodationDropdownOpen(false)}
-                  >
-                    Dharamshalas
-                  </Link>
-                  <Link
-                    to="/yatra/ashrams"
-                    className="block px-4 py-2.5 text-sm font-medium text-slate-700 hover:text-primary hover:bg-slate-50 rounded-lg transition-colors"
-                    onClick={() => setIsAccommodationDropdownOpen(false)}
-                  >
-                    Ashrams
-                  </Link>
-                </div>
-              </div>
-            </div>
 
             {/* Devotee Wall Link */}
             <Link
@@ -440,39 +391,7 @@ const Header = () => {
                 </div>
               </div>
 
-              {/* Mobile Stays Links */}
-              <div className="flex flex-col gap-1 border-t border-b border-border py-2 my-1">
-                <Link
-                  to="/yatra/dharamshalas"
-                  className="px-4 py-2 rounded-lg text-foreground font-semibold hover:bg-secondary transition-colors"
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  Stays & Accommodations
-                </Link>
-                <div className="pl-8 flex flex-col gap-1">
-                  <Link
-                    to="/yatra/hotels"
-                    className="px-4 py-2 rounded-lg text-slate-600 hover:bg-secondary transition-colors text-sm font-medium"
-                    onClick={() => setIsMenuOpen(false)}
-                  >
-                    Hotels
-                  </Link>
-                  <Link
-                    to="/yatra/dharamshalas"
-                    className="px-4 py-2 rounded-lg text-slate-600 hover:bg-secondary transition-colors text-sm font-medium"
-                    onClick={() => setIsMenuOpen(false)}
-                  >
-                    Dharamshalas
-                  </Link>
-                  <Link
-                    to="/yatra/ashrams"
-                    className="px-4 py-2 rounded-lg text-slate-600 hover:bg-secondary transition-colors text-sm font-medium"
-                    onClick={() => setIsMenuOpen(false)}
-                  >
-                    Ashrams
-                  </Link>
-                </div>
-              </div>
+
 
               {/* Mobile Devotee Wall Link */}
               <Link
