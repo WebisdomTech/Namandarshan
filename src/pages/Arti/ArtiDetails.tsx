@@ -577,12 +577,12 @@ const AartiDetailPage = () => {
                 {isHindi ? aarti.deity?.hindi : aarti.deity?.english}
               </div>
 
-              {/* H1 Title: Strict SEO Format */}
-              <h1 className="text-3xl md:text-5xl lg:text-6xl font-black tracking-tight leading-tight mb-4">
+              {/* H2 Title */}
+              <h2 className="text-2xl md:text-4xl lg:text-5xl font-black tracking-tight leading-tight mb-4">
                 {isHindi
-                  ? `${aarti.title.hindi || aarti.title.english} लिरिक्स हिंदी में | अंग्रेजी | अर्थ, लाभ और आध्यात्मिक महत्व`
-                  : `${aarti.title.english} Lyrics in Hindi | English | Meaning, Benefits & Spiritual Significance`}
-              </h1>
+                  ? `${aarti.title.hindi || aarti.title.english} अर्थ, लाभ और आध्यात्मिक महत्व`
+                  : `${aarti.title.english} Meaning, Benefits & Spiritual Significance`}
+              </h2>
 
               <p className="text-orange-100 text-lg max-w-2xl mb-8">
                 {isHindi

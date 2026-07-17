@@ -20,7 +20,10 @@ import {
     Instagram,
     Linkedin,
     Share2,
-    Home
+    Home,
+    Compass,
+    Sparkles,
+    MapPin
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -137,6 +140,87 @@ const BlogTemplate = () => {
         </div>
     );
 
+    // Related Promo Card configuration
+    const getRelatedPromoCard = () => {
+        const titleLower = (blog?.title || "").toLowerCase();
+        const slugLower = (blog?.slug || "").toLowerCase();
+        const categoryLower = (blog?.category || "").toLowerCase();
+
+        // 1. Kanwar Yatra
+        if (titleLower.includes("kanwar") || slugLower.includes("kanwar") || titleLower.includes("kawad")) {
+            return {
+                title: "Kanwar Yatra 2026",
+                subtitle: "Special Pilgrimage Guide",
+                description: "Get routes, dates, stay accommodations, and puja samagri details for your sacred Kanwar Yatra.",
+                btnText: "Explore Kanwar Yatra",
+                link: "/kanwar-yatra",
+                gradient: "from-orange-500 via-red-500 to-yellow-600",
+                icon: "compass"
+            };
+        }
+        
+        // 2. Astrology / Kundli
+        if (titleLower.includes("astrology") || slugLower.includes("astrology") || 
+            titleLower.includes("sign") || slugLower.includes("sign") || 
+            titleLower.includes("gochar") || slugLower.includes("gochar") || 
+            titleLower.includes("kundli") || slugLower.includes("kundali") ||
+            categoryLower.includes("astrology") || categoryLower.includes("astro")) {
+            return {
+                title: "Personalized AI Kundli",
+                subtitle: "Vedic Astrology Insights",
+                description: "Get detailed insights into your life, career, and relationships with our advanced AI Kundli generator.",
+                btnText: "Generate Free Kundli",
+                link: "/ai-kundli",
+                gradient: "from-indigo-600 via-purple-700 to-pink-700",
+                icon: "sparkles"
+            };
+        }
+
+        // 3. Pujas / Rituals
+        if (titleLower.includes("puja") || slugLower.includes("puja") || 
+            titleLower.includes("pooja") || slugLower.includes("pooja") || 
+            titleLower.includes("vastu") || slugLower.includes("vastu") ||
+            categoryLower.includes("puja") || categoryLower.includes("pooja")) {
+            return {
+                title: "Book Divine Pujas",
+                subtitle: "Online Puja Seva",
+                description: "Participate in authentic Vedic rituals and pujas performed by experienced Pandits at sacred temples.",
+                btnText: "Book a Puja Now",
+                link: "/puja",
+                gradient: "from-amber-500 to-orange-700",
+                icon: "heart"
+            };
+        }
+
+        // 4. Temples / Darshan (Default Yatra / Darshan promo)
+        return {
+            title: "Temple Darshan",
+            subtitle: "Hassle-free Pilgrimages",
+            description: "Experience divine darshan at India's top temples with 100% confirmation, stays, and guided support.",
+            btnText: "Explore Darshan Packages",
+            link: "/darshan",
+            gradient: "from-orange-600 via-amber-600 to-red-600",
+            icon: "mapPin"
+        };
+    };
+
+    const promo = getRelatedPromoCard();
+
+    const renderPromoIcon = (iconName: string) => {
+        const iconClasses = "w-16 h-16 text-white/10 absolute right-4 bottom-4 transform group-hover:scale-110 group-hover:rotate-6 transition-all duration-500";
+        switch (iconName) {
+            case 'compass':
+                return <Compass className={iconClasses} />;
+            case 'sparkles':
+                return <Sparkles className={iconClasses} />;
+            case 'heart':
+                return <Heart className={iconClasses} />;
+            case 'mapPin':
+            default:
+                return <MapPin className={iconClasses} />;
+        }
+    };
+
     // Inject IDs into content for scrolling
     let processedContent = blog.content;
     toc.forEach((item, index) => {
@@ -221,7 +305,7 @@ const BlogTemplate = () => {
                         
                         {/* 1. Left Sidebar: Table of Contents */}
                         <div className="hidden lg:block lg:col-span-3 order-2 lg:order-1">
-                            <div className="bg-white rounded-2xl p-6 shadow-sm border border-stone-100 h-full">
+                            <div className="bg-white rounded-2xl p-6 shadow-sm border border-stone-100 sticky top-40 md:top-48 lg:top-52 self-start max-h-[calc(100vh-var(--header-height)-4rem)] overflow-y-auto">
                                 <h3 className="font-display text-xl font-bold text-stone-800 mb-6 border-b pb-3">
                                     Table of Contents
                                 </h3>
@@ -339,35 +423,68 @@ const BlogTemplate = () => {
                             </div>
                         </div>
 
-                        {/* 3. Right Sidebar: Recent Posts */}
+                        {/* 3. Right Sidebar: Recent Posts & Related Promo */}
                         <div className="lg:col-span-3 order-3">
-                            <div className="bg-white rounded-2xl overflow-hidden shadow-sm border border-stone-100 sticky top-36">
-                                {/* Header */}
-                                <div className="bg-orange-500 text-white p-4">
-                                    <h3 className="font-display text-lg font-bold">Recent Posts</h3>
+                            <div className="sticky top-40 md:top-48 lg:top-52 self-start space-y-6">
+                                {/* Recent Posts Card */}
+                                <div className="bg-white rounded-2xl overflow-hidden shadow-sm border border-stone-100">
+                                    {/* Header */}
+                                    <div className="bg-orange-500 text-white p-4">
+                                        <h3 className="font-display text-lg font-bold">Recent Posts</h3>
+                                    </div>
+                                    
+                                    {/* List */}
+                                    <div className="p-4">
+                                        {recentBlogs.length > 0 ? (
+                                            <ul className="space-y-4">
+                                                {recentBlogs.map((rBlog, index) => (
+                                                    <li key={index} className="border-b last:border-none pb-4 last:pb-0">
+                                                        <Link to={`/blog/${rBlog.slug}`} className="group">
+                                                            <h4 className="text-sm font-semibold text-stone-800 group-hover:text-orange-600 transition-colors line-clamp-2 leading-snug">
+                                                                {rBlog.title}
+                                                            </h4>
+                                                            <p className="text-xs text-stone-400 mt-1">
+                                                                {new Date(rBlog.publishDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}
+                                                            </p>
+                                                        </Link>
+                                                    </li>
+                                                ))}
+                                            </ul>
+                                        ) : (
+                                            <p className="text-sm text-stone-500">No recent posts.</p>
+                                        )}
+                                    </div>
                                 </div>
-                                
-                                {/* List */}
-                                <div className="p-4">
-                                    {recentBlogs.length > 0 ? (
-                                        <ul className="space-y-4">
-                                            {recentBlogs.map((rBlog, index) => (
-                                                <li key={index} className="border-b last:border-none pb-4 last:pb-0">
-                                                    <Link to={`/blog/${rBlog.slug}`} className="group">
-                                                        <h4 className="text-sm font-semibold text-stone-800 group-hover:text-orange-600 transition-colors line-clamp-2 leading-snug">
-                                                            {rBlog.title}
-                                                        </h4>
-                                                        <p className="text-xs text-stone-400 mt-1">
-                                                            {new Date(rBlog.publishDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}
-                                                        </p>
-                                                    </Link>
-                                                </li>
-                                            ))}
-                                        </ul>
-                                    ) : (
-                                        <p className="text-sm text-stone-500">No recent posts.</p>
-                                    )}
-                                </div>
+
+                                {/* Dynamic Related Promo Card */}
+                                {promo && (
+                                    <Link to={promo.link} className="block group">
+                                        <div className={`relative overflow-hidden rounded-2xl p-6 text-white bg-gradient-to-br ${promo.gradient} shadow-md hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 border border-white/10 flex flex-col justify-between min-h-[220px]`}>
+                                            {/* Decorative Background Glow */}
+                                            <div className="absolute -top-10 -left-10 w-24 h-24 bg-white/5 rounded-full blur-xl pointer-events-none" />
+                                            <div className="absolute -bottom-10 -right-10 w-32 h-32 bg-black/10 rounded-full blur-lg pointer-events-none" />
+                                            
+                                            {renderPromoIcon(promo.icon)}
+
+                                            <div>
+                                                <span className="inline-block bg-white/20 backdrop-blur-sm text-white text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full mb-3 tracking-wider">
+                                                    {promo.subtitle}
+                                                </span>
+                                                <h4 className="font-display text-lg font-bold leading-tight mb-2 group-hover:text-amber-100 transition-colors">
+                                                    {promo.title}
+                                                </h4>
+                                                <p className="text-white/80 text-xs leading-relaxed font-medium mb-6 max-w-[85%]">
+                                                    {promo.description}
+                                                </p>
+                                            </div>
+
+                                            <div className="flex items-center gap-1.5 text-xs font-bold bg-white text-stone-900 px-4 py-2.5 rounded-full self-start shadow-md hover:bg-stone-50 transition-colors mt-auto">
+                                                <span>{promo.btnText}</span>
+                                                <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                                            </div>
+                                        </div>
+                                    </Link>
+                                )}
                             </div>
                         </div>
 
