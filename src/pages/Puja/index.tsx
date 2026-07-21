@@ -100,7 +100,7 @@ const deitiesList: DeityFilterItem[] = [
     { name: "Buddh", icon: "BookOpen", gradient: "from-emerald-700 via-teal-800 to-emerald-950 text-emerald-300" },
     { name: "Rahu", icon: "Eclipse", gradient: "from-purple-950 via-slate-950 to-indigo-950 text-indigo-300" },
     { name: "Shani Dev", icon: "Scale", gradient: "from-slate-900 via-slate-950 to-neutral-800 text-slate-400" },
-    { name: "Maa laxhmi", image: "/assets/Maha laxhmi Mata Puja_ Adobe illustrator uhd (2).png" },
+    { name: "Maa laxhmi", image: "/assets/Maha Laxmi Mata Puja_ Adobe illustrator uhd (2).png" },
     { name: "Swarnakarshana Bhairav", icon: "Coins", gradient: "from-yellow-600 via-amber-500 to-yellow-800 text-yellow-100" },
     { name: "Maa Tara", image: "/assets/Maha Shakti Tridevi Puja_ Adobe illustrator (1).png" },
     { name: "Shivji", image: "/assets/shiv Rudrabhishek_Adobe illustrator (1).png" },
@@ -367,7 +367,7 @@ const Puja = () => {
         },
         {
             id: "maha-laxhmi-mata-puja",
-            image: "/assets/Maha laxhmi Mata Puja_ Adobe illustrator uhd (2).png",
+            image: "/assets/Maha Laxmi Mata Puja_ Adobe illustrator uhd (2).png",
             mobileImage: "/assets/3.png",
             subtitle: "SHRI-ABUNDANCE",
             title: "Maha laxhmi Mata Puja",

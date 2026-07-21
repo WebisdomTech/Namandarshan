@@ -229,8 +229,17 @@ const getDynamicSectionHeading = (section: any, isHindi: boolean, aarti: any) =>
 };
 
 const AartiDetailPage = () => {
-  const { slug } = useParams();
+  const { slug: rawSlug } = useParams();
+  const slug = rawSlug ? rawSlug.replace(/\/+$/, "") : "";
   const navigate = useNavigate();
+
+  useEffect(() => {
+    if (slug === "maa-saraswati-aarti-om-jai-veene-wali") {
+      navigate("/bhajan-aarti/maa-saraswati-aarti-hindi-lyrics", { replace: true });
+    } else if (slug === "solah-shukrawar-vidhi-anusar-lyrics") {
+      navigate("/bhajan-aarti", { replace: true });
+    }
+  }, [slug, navigate]);
 
   const [rawAarti, setRawAarti] = useState<any>(null);
   const [allAartis, setAllAartis] = useState<any[]>([]);
@@ -283,10 +292,15 @@ const AartiDetailPage = () => {
   const renderVideoCard = (extraClasses: string = "") => {
     if (!aarti || !aarti.videoUrl) return null;
     return (
-      <div className={`bg-white rounded-[32px] p-6 shadow-sm border border-orange-100 ${extraClasses}`}>
-        <h2 className="text-xl font-black text-stone-900 mb-6 border-b pb-2">
-          {isHindi ? `${aarti.title.hindi || aarti.title.english} का वीडियो देखें` : `Watch ${aarti.title.english} Video`}
-        </h2>
+      <div className={`bg-white/90 backdrop-blur-md rounded-[32px] p-8 md:p-12 shadow-[0_8px_30px_rgb(0,0,0,0.015)] border border-orange-100/70 hover:shadow-[0_20px_50px_rgba(249,115,22,0.03)] hover:border-orange-200/50 transition-all duration-500 ${extraClasses}`}>
+        <div className="flex items-center gap-3 mb-6">
+          <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-red-500 to-orange-500 flex items-center justify-center shadow-md shadow-orange-500/20">
+            <Video className="w-6 h-6 text-white" />
+          </div>
+          <h2 className="text-2xl md:text-3xl font-black text-stone-900">
+            {isHindi ? `${aarti.title.hindi || aarti.title.english} का वीडियो देखें` : `Watch ${aarti.title.english} Video`}
+          </h2>
+        </div>
         <div className="relative rounded-3xl overflow-hidden shadow-lg aspect-video w-full border border-orange-100 bg-black">
           {isYouTubeUrl(aarti.videoUrl) ? (
             <iframe
@@ -577,7 +591,6 @@ const AartiDetailPage = () => {
   };
 
   const hasSidebarContent = !!(
-    aarti.videoUrl ||
     (suggestedAartis && suggestedAartis.length > 0) ||
     (suggestedBhajans && suggestedBhajans.length > 0) ||
     (aarti.relatedTemples && aarti.relatedTemples.length > 0) ||
@@ -728,6 +741,9 @@ const AartiDetailPage = () => {
                   </div>
                 )}
 
+                {/* Watch Video (Above lyrics, visible on desktop and mobile) */}
+                {renderVideoCard("block mb-12")}
+
                 {/* Hindi Lyrics Section */}
                 {hasContent(aarti.lyricsHindi) && (isHindi || !aarti.lyricsRoman) && (
                   <div className="bg-gradient-to-br from-amber-50/60 via-orange-50/30 to-amber-50/50 rounded-[32px] p-8 md:p-12 shadow-[0_8px_30px_rgb(0,0,0,0.01)] border border-amber-200/50 relative overflow-hidden group hover:shadow-[0_20px_50px_rgba(245,158,11,0.06)] hover:border-amber-300 transition-all duration-500">
@@ -739,7 +755,7 @@ const AartiDetailPage = () => {
 
                     <div className="flex items-center gap-3 mb-8">
                       <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-red-600 to-orange-500 flex items-center justify-center shadow-md shadow-orange-500/20">
-                        <BookOpen className="w-6 h-6 text-white" />
+                        <Music className="w-6 h-6 text-white" />
                       </div>
                       <h2 className="text-2xl md:text-3xl font-black text-stone-900">
                         {isHindi ? `${aarti.title.hindi || aarti.title.english} हिंदी लिरिक्स` : `${aarti.title.english} Hindi Lyrics`}
@@ -773,7 +789,7 @@ const AartiDetailPage = () => {
 
                     <div className="flex items-center gap-3 mb-8">
                       <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-red-600 to-orange-500 flex items-center justify-center shadow-md shadow-orange-500/20">
-                        <BookOpen className="w-6 h-6 text-white" />
+                        <Music className="w-6 h-6 text-white" />
                       </div>
                       <h2 className="text-2xl md:text-3xl font-black text-stone-900">
                         {isHindi ? `${aarti.title.hindi || aarti.title.english} अंग्रेजी (Transliteration) में` : `${aarti.title.english} Transliteration Lyrics in English`}
@@ -795,9 +811,6 @@ const AartiDetailPage = () => {
                     )}
                   </div>
                 )}
-
-                {/* Mobile-only Video Player */}
-                {renderVideoCard("block lg:hidden")}
 
                 {/* English Meaning Section */}
                 {hasContent(aarti.englishMeaning) && (
@@ -1049,18 +1062,24 @@ const AartiDetailPage = () => {
 
                   // Find index of last lyrics section
                   let lastLyricsIndex = -1;
+                  let firstLyricsIndex = -1;
                   filtered.forEach((section: any, idx: number) => {
                     if (section.type === "lyrics" || section.type === "hinglish") {
                       lastLyricsIndex = idx;
+                      if (firstLyricsIndex === -1) {
+                        firstLyricsIndex = idx;
+                      }
                     }
                   });
 
                   return (
                     <div className="space-y-12">
+                      {firstLyricsIndex === -1 && renderVideoCard("block mb-12")}
                       {filtered.map((section: any, index: number) => {
                         const isLyrics = section.type === "lyrics" || section.type === "hinglish";
                         return (
                           <Fragment key={index}>
+                            {index === firstLyricsIndex && renderVideoCard("block mb-12")}
                             <div
                               className={isLyrics
                                 ? "bg-gradient-to-br from-amber-50/60 via-orange-50/30 to-amber-50/50 rounded-[32px] p-8 md:p-12 shadow-[0_8px_30px_rgb(0,0,0,0.01)] border border-amber-200/50 relative overflow-hidden group hover:shadow-[0_20px_50px_rgba(245,158,11,0.06)] hover:border-amber-300 transition-all duration-500"
@@ -1085,7 +1104,7 @@ const AartiDetailPage = () => {
                                     : "bg-gradient-to-br from-orange-500 to-amber-500 shadow-orange-500/20"
                                 }`}>
                                   {isLyrics ? (
-                                    <BookOpen className="w-6 h-6 text-white" />
+                                    <Music className="w-6 h-6 text-white" />
                                   ) : (
                                     <Sparkles className="w-6 h-6 text-white" />
                                   )}
@@ -1120,11 +1139,9 @@ const AartiDetailPage = () => {
                                 ))}
                               </div>
                             </div>
-                            {index === lastLyricsIndex && renderVideoCard("block lg:hidden mt-12")}
                           </Fragment>
                         );
                       })}
-                      {lastLyricsIndex === -1 && renderVideoCard("block lg:hidden mt-12")}
                     </div>
                   );
                 })()}
@@ -1135,9 +1152,6 @@ const AartiDetailPage = () => {
           {/* Right Sidebar */}
           {hasSidebarContent && (
             <div className="w-full lg:w-[400px] shrink-0 space-y-8 lg:sticky lg:top-56">
-            {/* Watch Video (Desktop only) */}
-            {renderVideoCard("hidden lg:block")}
-
             {/* Related Aartis */}
             {suggestedAartis.length > 0 && (
               <div className="bg-white rounded-[32px] p-6 shadow-sm border border-orange-100">

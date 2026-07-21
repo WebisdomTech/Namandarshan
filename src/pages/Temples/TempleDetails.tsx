@@ -21,6 +21,7 @@ import RequestServiceModal from "@/components/booking/RequestServiceModal";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
+import NotFound from "../NotFound";
 import { getApiUrl } from "@/utils/api";
 import { ShareGuide } from "@/components/common/ShareGuide";
 
@@ -85,7 +86,8 @@ const TEMPLE_TO_DARSHAN_SLUG_MAP: Record<string, string> = {
 };
 
 const TempleDetails = () => {
-  const { slug } = useParams();
+  const { slug: rawSlug } = useParams();
+  const slug = rawSlug ? rawSlug.replace(/\/+$/, "") : "";
   const navigate = useNavigate();
   const [temple, setTemple] = useState<any>(null);
   const [loading, setLoading] = useState(true);
@@ -161,6 +163,26 @@ const TempleDetails = () => {
 
   useEffect(() => {
     if (!slug) return;
+    const redirects: Record<string, string> = {
+      "sri-lakshmi-narasimha-swamy-devasthanam": "sri-lakshmi-narasimha-swamy-temple",
+      "shri-ram-janmabhoomi-teerth-kshetra": "ram-janmabhoomi-temple",
+      "sri-koteswara-siddeshwara-swamy": "kotilingala-temple",
+      "shri-nageshwar-jyotirlinga": "nageshwar-jyotirlinga-temple",
+      "shree-somnath-jyotirlinga": "shree-somnath-jyotirling-temple",
+      "jhandewalan-mandir-delhi": "jhandewalan-temple",
+      "shree-neelkanth-mahadev": "neelkanth-mahadev-temple",
+      "mahakaleshwar-darshan": "mahakaleshwar-jyotirlinga-temple",
+      "khatu-shyam-ji-temple-rajasthan---complete-guide-for-devotees-temple": "khatu-shyam-ji-temple-rajasthan-complete-guide-for-devotees-temple",
+      "shri-kshetra-dharmasthala-manjunatha-swamy": "shri-kshetra-dharmasthala-temple"
+    };
+
+    if (redirects[slug]) {
+      navigate(`/temples/${redirects[slug]}`, { replace: true });
+    }
+  }, [slug, navigate]);
+
+  useEffect(() => {
+    if (!slug) return;
     setLoading(true);
     fetch(getApiUrl(`/api/temples/${slug}`))
       .then(res => {
@@ -233,9 +255,7 @@ const TempleDetails = () => {
 
   if (loading) return <div className="min-h-screen flex items-center justify-center">Loading...</div>;
   if (!temple) {
-    // Redirect to temples listing — handles both hidden and genuinely missing temples
-    navigate('/temples', { replace: true });
-    return null;
+    return <NotFound />;
   }
 
   return (

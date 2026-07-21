@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 
-import { useParams, Link, useSearchParams, useLocation } from "react-router-dom";
+import { useParams, Link, useSearchParams, useLocation, useNavigate } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { getApiUrl } from "@/utils/api";
 import { Button } from "@/components/ui/button";
@@ -32,9 +32,22 @@ import { formatDarshanName } from "@/utils/slugUtils";
 import InternationalTemple from "../InternationalTemple";
 
 const DarshanBookingPage = () => {
-    const { slug } = useParams();
+    const { slug: rawSlug } = useParams();
+    const slug = rawSlug ? rawSlug.replace(/\/+$/, "") : "";
     const location = useLocation();
+    const navigate = useNavigate();
     const [searchParams, setSearchParams] = useSearchParams();
+
+    useEffect(() => {
+        if (slug === "sri-potuluri-veera-brahmendra-swamy-vipdarshan") {
+            navigate("/darshan/sri-potuluri-veera-brahmendra-swamy-matam-vipdarshan", { replace: true });
+        } else if (slug === "padmanabha-swamy-temple-vipdarshan") {
+            navigate("/darshan/padmanabhaswamy-temple-vipdarshan", { replace: true });
+        } else if (slug === "sabarimala-temple-vipdarshan") {
+            navigate("/darshan/sabarimala-sastha-temple-pathanamthitta-vipdarshan", { replace: true });
+        }
+    }, [slug, navigate]);
+
     const [temple, setTemple] = useState<any>(null);
     const [loading, setLoading] = useState(true);
     const hasScrolledRef = useRef(false);

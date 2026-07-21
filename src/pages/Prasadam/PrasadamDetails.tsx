@@ -40,7 +40,8 @@ declare global {
 }
 
 const PrasadamDetails = () => {
-  const { slug } = useParams();
+  const { slug: rawSlug } = useParams();
+  const slug = rawSlug ? rawSlug.replace(/\/+$/, "") : "";
   const navigate = useNavigate();
   const { user } = useAuth();
   const [agreed, setAgreed] = useState(false);   
@@ -67,6 +68,12 @@ const PrasadamDetails = () => {
       }));
     }
   }, [user]);
+
+  useEffect(() => {
+    if (slug === "the-most-traditional-and-sacred-offering-is-the-neelkanth-maha-prasad-dry-fruit-mishri--panchamrit-and-bael-patra-wood-apple-leaves-prasadam") {
+      navigate("/prasadam/shree-neelkanth-mahadev-temple-bhang-prasad", { replace: true });
+    }
+  }, [slug, navigate]);
 
   const { markConverted } = useFormAbandonmentTracker({
     isOpen: true, // Always open because it's a page, not a modal
