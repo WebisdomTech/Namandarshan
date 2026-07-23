@@ -3,7 +3,7 @@ import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import { Link, useSearchParams } from "react-router-dom";
 import BookingModal from "@/components/booking/BookingModal";
-import { Calendar, Route, Droplets, Landmark, ArrowRight } from "lucide-react";
+import { Calendar, Route, Droplets, Landmark, ArrowRight, Hotel } from "lucide-react";
 
 const keyDates = [
   { icon: "🗓️", label: "Yatra Starts", value: "30 Jul 2026" },
@@ -251,9 +251,80 @@ const KanwarYatraDates = () => {
         </div>
         {/* ================= /HERO ================= */}
 
-        {/* ================= BODY: 80 / 20 ================= */}
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-14 grid lg:grid-cols-[80%_20%] gap-10">
-          {/* ---------- MAIN CONTENT (80%) ---------- */}
+        {/* ================= BODY: 3-Column Layout ================= */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-14 grid grid-cols-1 lg:grid-cols-[280px_1fr_240px] gap-8 items-start">
+          {/* ---------- LEFT COL: ACCOMMODATIONS (280px) ---------- */}
+          <aside className="hidden lg:block space-y-6">
+            <div className="sticky top-24 z-20 space-y-4">
+              <div className="text-xs uppercase tracking-widest font-extrabold text-[#D77E1E] mb-2 px-1">
+                Accommodations
+              </div>
+              
+              {/* Main Card */}
+              <Link
+                to="/kanwar-yatra-2026/stays"
+                className="group block rounded-2xl border border-orange-100 bg-gradient-to-br from-amber-50/60 to-white p-5 hover:border-orange-300 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 relative overflow-hidden"
+              >
+                <div className="absolute top-0 right-0 w-24 h-24 bg-orange-100/30 rounded-full blur-2xl -mr-6 -mt-6 group-hover:bg-orange-200/40 transition-colors" />
+                <div className="h-11 w-11 rounded-xl bg-gradient-to-br from-orange-500 to-amber-500 text-white flex items-center justify-center mb-4 group-hover:scale-110 transition-transform shadow-md shadow-orange-500/20">
+                  <Hotel size={20} />
+                </div>
+                <div className="font-serif font-black text-stone-900 text-base mb-1.5 flex items-center gap-1.5">
+                  Kanwar Yatra Stays
+                  <span className="inline-flex h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+                </div>
+                <p className="text-stone-600 text-xs leading-relaxed mb-3 font-sans">
+                  Verified hotels, ashrams &amp; dharamshalas for pilgrims.
+                </p>
+                <span className="text-[#D77E1E] text-xs font-bold inline-flex items-center gap-1 font-sans group-hover:translate-x-1 transition-transform">
+                  Explore Stays <ArrowRight size={13} />
+                </span>
+              </Link>
+
+              {/* Sub-cards */}
+              <div className="space-y-4 pt-2">
+                {/* Card 1: Haridwar Stays */}
+                <div className="group border border-stone-200/80 rounded-2xl p-5 bg-white hover:shadow-lg hover:border-amber-300 hover:-translate-y-0.5 transition-all duration-300 flex flex-col justify-between relative overflow-hidden">
+                  <div>
+                    <span className="inline-block bg-amber-100/70 text-amber-800 border border-amber-200/60 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full mb-3 uppercase tracking-wider">
+                      Starting Point
+                    </span>
+                    <h4 className="font-serif text-sm font-bold text-stone-900 mb-1.5 group-hover:text-amber-700 transition-colors">Stays in Haridwar</h4>
+                    <p className="text-stone-500 text-[11px] leading-relaxed mb-4">
+                      Find clean hotels, ashrams, and community dharamshalas near Har Ki Pauri and bathing ghats in Haridwar.
+                    </p>
+                  </div>
+                  <Link
+                    to="/kanwar-yatra-2026/stays?searchTerm=Haridwar"
+                    className="text-amber-700 font-bold text-xs hover:text-amber-800 flex items-center gap-1 mt-auto font-sans group-hover:translate-x-1 transition-transform"
+                  >
+                    Explore Haridwar Stays <ArrowRight size={13} />
+                  </Link>
+                </div>
+
+                {/* Card 2: Deoghar Stays */}
+                <div className="group border border-stone-200/80 rounded-2xl p-5 bg-white hover:shadow-lg hover:border-orange-300 hover:-translate-y-0.5 transition-all duration-300 flex flex-col justify-between relative overflow-hidden">
+                  <div>
+                    <span className="inline-block bg-orange-100/70 text-orange-800 border border-orange-200/60 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full mb-3 uppercase tracking-wider">
+                      Destination Point
+                    </span>
+                    <h4 className="font-serif text-sm font-bold text-stone-900 mb-1.5 group-hover:text-orange-600 transition-colors">Stays in Deoghar</h4>
+                    <p className="text-stone-500 text-[11px] leading-relaxed mb-4">
+                      Book convenient stays adjacent to Baba Baidyanath Dham temple for smooth jalabhishek and rest.
+                    </p>
+                  </div>
+                  <Link
+                    to="/kanwar-yatra-2026/stays?searchTerm=Deoghar"
+                    className="text-orange-600 font-bold text-xs hover:text-[#D77E1E] flex items-center gap-1 mt-auto font-sans group-hover:translate-x-1 transition-transform"
+                  >
+                    Explore Deoghar Stays <ArrowRight size={13} />
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </aside>
+
+          {/* ---------- MAIN CONTENT ---------- */}
           <div className="min-w-0">
             <p className="text-sm text-stone-500 mb-12">
               Dates shown follow the Purnimanta calendar used across North India
@@ -394,32 +465,52 @@ const KanwarYatraDates = () => {
             </div>
           </div>
 
-          {/* ---------- SIDEBAR (20%) ---------- */}
+          {/* ---------- SIDEBAR ---------- */}
           <aside className="hidden lg:block mb-36">
-            <div className="sticky top-40 z-20 space-y-4">
-              <div className="text-xs uppercase tracking-widest font-semibold text-red-800 mb-1 px-1">
+            <div className="sticky top-24 z-20 space-y-4">
+              <div className="text-xs uppercase tracking-widest font-extrabold text-red-900 mb-2 px-1">
                 Quick Links
               </div>
-              {quickLinks.map(({ icon: Icon, label, desc, to }) => (
-                <Link
-                  key={label}
-                  to={to}
-                  className="group block rounded-2xl border border-stone-200 bg-white p-4 hover:border-orange-300 hover:shadow-md transition"
-                >
-                  <div className="h-10 w-10 rounded-xl bg-orange-50 text-red-800 flex items-center justify-center mb-3 group-hover:bg-orange-100 transition">
-                    <Icon size={18} />
-                  </div>
-                  <div className="font-serif font-bold text-stone-900 text-sm mb-1">
-                    {label}
-                  </div>
-                  <p className="text-stone-500 text-xs leading-relaxed mb-2">
-                    {desc}
-                  </p>
-                  <span className="text-red-800 text-xs font-semibold inline-flex items-center gap-1">
-                    Explore <ArrowRight size={12} />
-                  </span>
-                </Link>
-              ))}
+              {quickLinks.map(({ icon: Icon, label, desc, to }) => {
+                let bgLight = "bg-orange-50 text-orange-600 group-hover:bg-orange-100";
+                let borderHover = "hover:border-orange-300";
+                if (label.includes("Route")) {
+                  bgLight = "bg-emerald-50 text-emerald-600 group-hover:bg-emerald-100/80 group-hover:text-emerald-700";
+                  borderHover = "hover:border-emerald-300";
+                } else if (label.includes("Samagri")) {
+                  bgLight = "bg-sky-50 text-sky-600 group-hover:bg-sky-100/80 group-hover:text-sky-700";
+                  borderHover = "hover:border-sky-300";
+                } else if (label.includes("Jalabhishek")) {
+                  bgLight = "bg-amber-50 text-amber-600 group-hover:bg-amber-100/80 group-hover:text-amber-700";
+                  borderHover = "hover:border-amber-300";
+                } else if (label.includes("Temple")) {
+                  bgLight = "bg-purple-50 text-purple-600 group-hover:bg-purple-100/80 group-hover:text-purple-700";
+                  borderHover = "hover:border-purple-300";
+                } else if (label.includes("Guide")) {
+                  bgLight = "bg-red-50 text-red-600 group-hover:bg-red-100/80 group-hover:text-red-700";
+                  borderHover = "hover:border-red-300";
+                }
+                return (
+                  <Link
+                    key={label}
+                    to={to}
+                    className={`group block rounded-2xl border border-stone-200/80 bg-white p-5 hover:shadow-lg ${borderHover} hover:-translate-y-1 transition-all duration-300 relative overflow-hidden`}
+                  >
+                    <div className={`h-11 w-11 rounded-xl ${bgLight} flex items-center justify-center mb-4 transition-all duration-300 group-hover:scale-110 shadow-sm`}>
+                      <Icon size={20} />
+                    </div>
+                    <div className="font-serif font-bold text-stone-900 text-sm mb-1.5 group-hover:text-orange-600 transition-colors">
+                      {label}
+                    </div>
+                    <p className="text-stone-500 text-xs leading-relaxed mb-3">
+                      {desc}
+                    </p>
+                    <span className="text-orange-600 text-xs font-bold inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                      Explore <ArrowRight size={12} />
+                    </span>
+                  </Link>
+                );
+              })}
 
               <button
                 onClick={handleBookingOpen}

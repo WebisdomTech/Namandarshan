@@ -3,7 +3,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route, Navigate, useParams } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate, useParams, useSearchParams } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import ScrollToTop from "./components/ScrollToTop";
 import FloatingActionButtons from "./components/layout/FloatingActionButtons";
@@ -22,6 +22,8 @@ const KanwarYatraRoutes = React.lazy(() => import("./pages/Yatra/Kanwar Yatra/Ka
 const AtHomeJalabhishek = React.lazy(() => import("./pages/Yatra/Kanwar Yatra/AtHomeJalabhishek"));
 const KanwarYatraDates = React.lazy(() => import("./pages/Yatra/Kanwar Yatra/KanwarYatraDates"));
 const KanwarYatraSamagri = React.lazy(() => import("./pages/Yatra/Kanwar Yatra/KanwarYatraSamagri"));
+const KanwarYatraStays = React.lazy(() => import("./pages/Yatra/Kanwar Yatra/KanwarYatraStays"));
+const KanwarYatraStayDetails = React.lazy(() => import("./pages/Yatra/Kanwar Yatra/KanwarYatraStayDetails"));
 const Index = React.lazy(() => import("./pages/Index"));
 const ExclusivePackages = React.lazy(() => import("./pages/ExclusivePackages"));
 const Yatra = React.lazy(() => import("./pages/Yatra"));
@@ -297,6 +299,14 @@ const ParamsRedirect = ({ targetPattern }: { targetPattern: string }) => {
   return <Navigate to={target} replace />;
 };
 
+const BookOpenBlocker = ({ children }: { children: React.ReactNode }) => {
+  const [searchParams] = useSearchParams();
+  if (searchParams.get("book") === "open") {
+    return <NotFound />;
+  }
+  return <>{children}</>;
+};
+
 const App = () => {
   const AMPLIFY_URL = "https://main.d2j2dgxrbts39r.amplifyapp.com";
 
@@ -328,12 +338,15 @@ const App = () => {
                         </div>
                       }
                     >
-                      <Routes>
+                      <BookOpenBlocker>
+                        <Routes>
                         <Route path="/kanwar-yatra" element={<KanwarYatra />} />
                         <Route path="/kanwar-yatra-2026/routes" element={<KanwarYatraRoutes />} />
                         <Route path="/kanwar-yatra-2026/dates" element={<KanwarYatraDates />} />
                         <Route path="/kanwar-yatra-2026/samagri" element={<KanwarYatraSamagri />} />
                         <Route path="/kanwar-yatra-2026/at-home-jalabhishek" element={<AtHomeJalabhishek />} />
+                        <Route path="/kanwar-yatra-2026/stays" element={<KanwarYatraStays />} />
+                        <Route path="/kanwar-yatra-2026/stays/:slug" element={<KanwarYatraStayDetails />} />
                         <Route path="/" element={<Index />} />
                         <Route
                           path="/exclusive-temple-darshan-packeges"
@@ -889,8 +902,10 @@ const App = () => {
                             />
                           }
                         />
-                        <Route path="*" element={<NotFound />} />
-                      </Routes>
+                         <Route path="/404" element={<NotFound />} />
+                         <Route path="*" element={<NotFound />} />
+                        </Routes>
+                      </BookOpenBlocker>
                     </Suspense>
                   </TooltipProvider>
                 </ThemeProvider>

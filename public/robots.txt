@@ -37,6 +37,14 @@ Disallow: /wp-admin/
 Disallow: /wp-includes/
 Disallow: /baidyanath-temple
 Disallow: /baidyanath-temple/
+Disallow: /travel/
+Disallow: /travel-category/
+Disallow: /travel-organizer/
+Disallow: /ttbm_guide/
+Disallow: /ttbm_places/
+Disallow: /ttbm_tour_tag/
+Disallow: /category/
+Disallow: /pandit-in-
 
 Allow: /wp-content/uploads/
 

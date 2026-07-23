@@ -4,7 +4,7 @@ import SEO from "@/components/SEO";
 import { Link } from "react-router-dom";
 import { useSearchParams } from "react-router-dom";
 import BookingModal from "@/components/booking/BookingModal";
-import { Calendar, Route, Droplets, Landmark, ArrowRight } from "lucide-react";
+import { Calendar, Route, Droplets, Landmark, ArrowRight, Hotel } from "lucide-react";
 
 const KanwarYatra = () => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -39,6 +39,12 @@ const KanwarYatra = () => {
       label: "Route Guides",
       desc: "Maps, rest camps, road closures.",
       to: "/kanwar-yatra-2026/routes",
+    },
+    {
+      icon: Hotel,
+      label: "Stays & Dharamshalas",
+      desc: "Verified hotels, ashrams & dharamshalas.",
+      to: "/kanwar-yatra-2026/stays",
     },
     {
       icon: Droplets,
@@ -84,63 +90,65 @@ const KanwarYatra = () => {
   {/* Background image layer */}
   <div className="absolute inset-0 z-0">
     <img
-      src="./assets/The_Main_Kanwar.jpeg"
+      src="/assets/The_Main_Kanwar.jpeg"
       alt="Kanwariyas carrying kavad on the Haridwar route during Kanwar Yatra"
-      className=" hidden md:block w-full h-full object-fit"
+      className="hidden md:block w-full h-full object-cover"
     />
     <img
-      src="/public/assets/BgKanwarYatraRoutesSmall.jpg"
+      src="/assets/BgKanwarYatraRoutesSmall.jpg"
       alt="Kanwar Yatra packing essentials"
       className="block md:hidden w-full h-full object-cover"
     />
     {/* Dark overlay so text stays readable */}
-   
+    <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/45 to-transparent z-10" />
   </div>
 
-  {/* Content on top of the image */}
-  <div className="relative z-10 max-w-6xl mx-auto px-6">
-    {/* your heading, paragraph, buttons, etc go here */}
-  </div>
-  
+  <div className="relative z-20 max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-[1.2fr_0.8fr] gap-12 items-center">
+    {/* Left: headline */}
+    <div>
+      <div className="inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-4 py-1.5 text-xs font-semibold text-amber-300 mb-6">
+        <span className="text-amber-400">★</span>
+        Trusted by lakhs of kanwariyas every Shravan
+      </div>
 
-          <div className="relative max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-[1.2fr_0.8fr] gap-12 items-center">
-            {/* Left: headline */}
-            <div>
-              <div className="inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-4 py-1.5 text-xs font-semibold text-amber-300 mb-6">
-                <span className="text-amber-400">★</span>
-                Trusted by lakhs of kanwariyas every Shravan
-              </div>
+      <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl font-bold leading-tight text-white mb-6 drop-shadow-[0_4px_12px_rgba(0,0,0,0.85)]">
+        Kanwar Yatra 2026:{" "}
+        <span className="bg-gradient-to-r from-amber-300 via-orange-400 to-rose-400 bg-clip-text text-transparent font-extrabold">
+          Dates, Routes &amp; Rules
+        </span>{" "}
+        — Complete Guide
+      </h1>
 
-              <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl font-bold leading-tight text-white mb-6">
-                Kanwar Yatra 2026:{" "}
-                <span className="bg-gradient-to-r from-amber-400 via-orange-400 to-red-400 bg-clip-text text-transparent">
-                  Dates, Routes &amp; Rules
-                </span>{" "}
-                — Complete Guide
-              </h1>
+      <p className="text-lg text-orange-50/90 leading-relaxed mb-8 max-w-xl drop-shadow-[0_2px_4px_rgba(0,0,0,0.85)]">
+        Everything a kanwariya needs to plan the journey — dates, routes,
+        rules, and how to do Jalabhishek even if you can't walk the yatra.
+      </p>
 
-              <p className="text-lg text-orange-50   leading-relaxed mb-8 max-w-xl">
-                Everything a kanwariya needs to plan the journey — dates, routes,
-                rules, and how to do Jalabhishek even if you can't walk the yatra.
-              </p>
+      <div className="flex flex-col sm:flex-row sm:items-center gap-3 mb-8 w-full max-w-md sm:max-w-none">
+        <button
+          onClick={handleBookingOpen}
+          className="relative inline-flex items-center justify-center gap-2 font-semibold text-sm px-5 py-3 sm:px-6 sm:py-3.5 rounded-full whitespace-nowrap bg-gradient-to-r from-amber-600 via-orange-500 to-red-600 shadow-lg shadow-orange-500/40 animate-pulse hover:animate-none transition w-full sm:w-auto"
+          style={{ color: '#ffffff' }}
+        >
+          <span className="text-white" style={{ color: '#ffffff' }}>Join Kanwar Yatra</span>
+          <ArrowRight size={16} style={{ color: '#ffffff' }} />
+        </button>
+        <Link
+          to="/kanwar-yatra-2026/at-home-jalabhishek"
+          className="inline-flex items-center justify-center text-amber-900 bg-white font-semibold text-sm px-5 py-3 sm:px-6 sm:py-3.5 rounded-full border border-stone-300 hover:bg-stone-50 transition whitespace-nowrap w-full sm:w-auto text-center"
+        >
+          Jalabhishek from Home
+        </Link>
+        <Link
+          to="/kanwar-yatra-2026/stays"
+          className="inline-flex items-center justify-center font-semibold text-sm px-5 py-3 sm:px-6 sm:py-3.5 rounded-full shadow-lg transition whitespace-nowrap w-full sm:w-auto text-center bg-[#D77E1E] hover:bg-[#b86a16]"
+          style={{ color: '#ffffff' }}
+        >
+          <span className="text-white" style={{ color: '#ffffff' }}>Book Stays &amp; Hotels</span>
+        </Link>
+      </div>
 
-              <div className="flex flex-wrap items-center gap-4 mb-8">
-                <button
-                  onClick={handleBookingOpen}
-                  className="relative inline-flex items-center justify-center gap-2 text-white font-semibold px-7 py-3.5 rounded-full whitespace-nowrap bg-gradient-to-r from-amber-600 via-orange-500 to-red-600 shadow-lg shadow-orange-500/40 animate-pulse hover:animate-none transition"
-                >
-                  Join Kanwar Yatra
-                  <ArrowRight size={18} />
-                </button>
-                <Link
-                  to="/kanwar-yatra-2026/at-home-jalabhishek"
-                  className="inline-flex items-center justify-center text-amber-700 bg-white font-semibold px-7 py-3.5 rounded-full border border-stone-600 hover:bg-stone-800 transition whitespace-nowrap"
-                >
-                  Jalabhishek from Home
-                </Link>
-              </div>
-
-              <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-amber-100">
+              <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-amber-100 font-semibold drop-shadow-[0_1.5px_3px_rgba(0,0,0,0.9)]">
                 <span className="flex items-center gap-2">
                   <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />
                   Verified Shravan 2026 Dates
@@ -200,9 +208,82 @@ const KanwarYatra = () => {
           </div>
         </section>
 
-        {/* ================= BODY: 80 / 20 ================= */}
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-16 grid lg:grid-cols-[80%_20%] gap-10">
-          {/* ---------- MAIN CONTENT (80%) ---------- */}
+        {/* ================= BODY: 3-Column Layout ================= */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-14 grid grid-cols-1 lg:grid-cols-[280px_1fr_240px] gap-8 items-start">
+          {/* ---------- LEFT COL: ACCOMMODATIONS (280px) ---------- */}
+          <aside className="hidden lg:block sticky top-40 md:top-48 lg:top-52 self-start z-20">
+            <div className="space-y-3 pr-1">
+              <div className="text-xs uppercase tracking-widest font-extrabold text-[#D77E1E] mb-2 px-1">
+                Accommodations
+              </div>
+              
+              {/* Main Card */}
+              <Link
+                to="/kanwar-yatra-2026/stays"
+                className="group block rounded-2xl bg-gradient-to-br from-amber-600 via-orange-500 to-red-600 p-4 text-white shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 relative overflow-hidden border border-white/10"
+              >
+                <div className="absolute top-0 right-0 w-24 h-24 bg-white/10 rounded-full blur-2xl -mr-6 -mt-6 group-hover:bg-white/20 transition-colors" />
+                <div className="h-9 w-9 rounded-xl bg-white/20 text-white flex items-center justify-center mb-3 group-hover:scale-110 transition-transform shadow-sm">
+                  <Hotel size={18} />
+                </div>
+                <div className="font-serif font-black text-white text-base mb-1 flex items-center gap-1.5">
+                  Kanwar Yatra Stays
+                  <span className="inline-flex h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+                </div>
+                <p className="text-white/90 text-[11px] leading-snug mb-2 font-sans">
+                  Verified hotels, ashrams &amp; dharamshalas for pilgrims.
+                </p>
+                <span className="text-white font-bold text-xs inline-flex items-center gap-1 font-sans group-hover:translate-x-1 transition-transform">
+                  Explore Stays <ArrowRight size={13} />
+                </span>
+              </Link>
+
+              {/* Sub-cards */}
+              <div className="space-y-3 pt-1">
+                {/* Card 1: Haridwar Stays */}
+                <div className="group rounded-2xl bg-gradient-to-br from-orange-500 via-red-500 to-rose-600 p-4 text-white shadow-md hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 flex flex-col justify-between relative overflow-hidden border border-white/10">
+                  <div className="absolute top-0 right-0 w-20 h-20 bg-white/5 rounded-full blur-xl pointer-events-none" />
+                  <div>
+                    <span className="inline-block bg-white/20 backdrop-blur-sm text-white text-[9px] font-extrabold px-2 py-0.5 rounded-full mb-2 uppercase tracking-wider">
+                      Starting Point
+                    </span>
+                    <h4 className="font-serif text-sm font-bold text-white mb-1 group-hover:text-amber-200 transition-colors">Stays in Haridwar</h4>
+                    <p className="text-white/95 text-[10px] leading-snug mb-3 line-clamp-2">
+                      Find clean hotels, ashrams, and community dharamshalas near Har Ki Pauri and bathing ghats in Haridwar.
+                    </p>
+                  </div>
+                  <Link
+                    to="/kanwar-yatra-2026/stays?searchTerm=Haridwar"
+                    className="text-white font-bold text-xs hover:text-amber-200 flex items-center gap-1 mt-auto font-sans group-hover:translate-x-1 transition-transform"
+                  >
+                    Explore Haridwar Stays <ArrowRight size={13} />
+                  </Link>
+                </div>
+
+                {/* Card 2: Deoghar Stays */}
+                <div className="group rounded-2xl bg-gradient-to-br from-red-600 via-orange-600 to-amber-500 p-4 text-white shadow-md hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 flex flex-col justify-between relative overflow-hidden border border-white/10">
+                  <div className="absolute top-0 right-0 w-20 h-20 bg-white/5 rounded-full blur-xl pointer-events-none" />
+                  <div>
+                    <span className="inline-block bg-white/20 backdrop-blur-sm text-white text-[9px] font-extrabold px-2 py-0.5 rounded-full mb-2 uppercase tracking-wider">
+                      Destination Point
+                    </span>
+                    <h4 className="font-serif text-sm font-bold text-white mb-1 group-hover:text-amber-200 transition-colors">Stays in Deoghar</h4>
+                    <p className="text-white/95 text-[10px] leading-snug mb-3 line-clamp-2">
+                      Book convenient stays adjacent to Baba Baidyanath Dham temple for smooth jalabhishek and rest.
+                    </p>
+                  </div>
+                  <Link
+                    to="/kanwar-yatra-2026/stays?searchTerm=Deoghar"
+                    className="text-white font-bold text-xs hover:text-amber-200 flex items-center gap-1 mt-auto font-sans group-hover:translate-x-1 transition-transform"
+                  >
+                    Explore Deoghar Stays <ArrowRight size={13} />
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </aside>
+
+          {/* ---------- MAIN CONTENT ---------- */}
           <div className="min-w-0">
 
             {/* What is Kanwar Yatra */}
@@ -497,6 +578,57 @@ const KanwarYatra = () => {
               </div>
             </div>
 
+            {/* Stays & Accommodations */}
+            <div className="text-xs uppercase tracking-widest font-semibold text-amber-700 mb-2 mt-8">
+              Accommodations
+            </div>
+            <h2 className="font-serif text-3xl font-bold text-stone-900 mb-4">
+              Stays & Dharamshalas for Kanwar Yatra 2026
+            </h2>
+            <p className="text-stone-700 leading-relaxed mb-6">
+              Compare and book verified accommodations near major Kanwar Yatra points like Haridwar (starting point) and Deoghar / Baidyanath Dham (destination).
+            </p>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-14">
+              {/* Card 1: Haridwar Stays */}
+              <div className="border border-stone-200 rounded-2xl p-6 bg-white hover:shadow-lg hover:border-amber-300 transition flex flex-col justify-between">
+                <div>
+                  <span className="inline-block bg-amber-50 text-amber-700 border border-amber-200 text-xs font-bold px-2.5 py-1 rounded-md mb-3">
+                    Starting Point Stays
+                  </span>
+                  <h4 className="font-serif text-xl font-bold text-stone-900 mb-2">Stays in Haridwar</h4>
+                  <p className="text-stone-600 text-sm mb-6">
+                    Find clean hotels, ashrams, and community dharamshalas near Har Ki Pauri and bathing ghats in Haridwar.
+                  </p>
+                </div>
+                <Link
+                  to="/kanwar-yatra-2026/stays?searchTerm=Haridwar"
+                  className="text-amber-700 font-semibold text-sm hover:text-amber-800 flex items-center gap-1 mt-auto font-sans"
+                >
+                  Explore Haridwar Stays <ArrowRight size={14} />
+                </Link>
+              </div>
+
+              {/* Card 2: Deoghar Stays */}
+              <div className="border border-stone-200 rounded-2xl p-6 bg-white hover:shadow-lg hover:border-amber-300 transition flex flex-col justify-between">
+                <div>
+                  <span className="inline-block bg-orange-50 text-[#D77E1E] border border-orange-100 text-xs font-bold px-2.5 py-1 rounded-md mb-3">
+                    Destination Point Stays
+                  </span>
+                  <h4 className="font-serif text-xl font-bold text-stone-900 mb-2">Stays in Deoghar</h4>
+                  <p className="text-stone-600 text-sm mb-6">
+                    Book convenient stays adjacent to Baba Baidyanath Dham temple for smooth jalabhishek and rest.
+                  </p>
+                </div>
+                <Link
+                  to="/kanwar-yatra-2026/stays?searchTerm=Deoghar"
+                  className="text-amber-700 font-semibold text-sm hover:text-amber-800 flex items-center gap-1 mt-auto font-sans"
+                >
+                  Explore Deoghar Stays <ArrowRight size={14} />
+                </Link>
+              </div>
+            </div>
+
             {/* FAQ */}
             <div className="text-xs uppercase tracking-widest font-semibold text-amber-700 mb-2">
               Frequently Asked Questions
@@ -528,36 +660,52 @@ const KanwarYatra = () => {
             </div>
           </div>
 
-          {/* ---------- SIDEBAR (20%) ---------- */}
-          <aside className="hidden lg:block">
-            <div className="sticky top-40 z-20 space-y-4">
-              <div className="text-xs uppercase tracking-widest font-semibold text-amber-700 mb-1 px-1">
+          {/* ---------- SIDEBAR ---------- */}
+          <aside className="hidden lg:block sticky top-40 md:top-48 lg:top-52 self-start z-20">
+            <div className="space-y-3 pr-1">
+              <div className="text-xs uppercase tracking-widest font-extrabold text-[#D77E1E] mb-2 px-1">
                 Quick Links
               </div>
-              {quickLinks.map(({ icon: Icon, label, desc, to }) => (
-                <Link
-                  key={label}
-                  to={to}
-                  className="group block rounded-2xl border border-stone-200 bg-white p-4 hover:border-amber-300 hover:shadow-md transition"
-                >
-                  <div className="h-10 w-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center mb-3 group-hover:bg-amber-100 transition">
-                    <Icon size={18} />
-                  </div>
-                  <div className="font-serif font-bold text-stone-900 text-sm mb-1">
-                    {label}
-                  </div>
-                  <p className="text-stone-500 text-xs leading-relaxed mb-2">
-                    {desc}
-                  </p>
-                  <span className="text-amber-700 text-xs font-semibold inline-flex items-center gap-1">
-                    Explore <ArrowRight size={12} />
-                  </span>
-                </Link>
-              ))}
+              {quickLinks.map(({ icon: Icon, label, desc, to }) => {
+                let cardGradient = "from-orange-500 via-amber-500 to-yellow-600";
+                if (label.includes("Dates")) {
+                  cardGradient = "from-amber-500 via-orange-500 to-red-500";
+                } else if (label.includes("Route")) {
+                  cardGradient = "from-red-600 via-orange-600 to-amber-500";
+                } else if (label.includes("Stays")) {
+                  cardGradient = "from-orange-500 via-amber-500 to-yellow-600";
+                } else if (label.includes("Jalabhishek")) {
+                  cardGradient = "from-yellow-500 via-amber-500 to-orange-500";
+                } else if (label.includes("Temple")) {
+                  cardGradient = "from-orange-600 via-red-500 to-rose-600";
+                }
+                return (
+                  <Link
+                    key={label}
+                    to={to}
+                    className={`group block rounded-2xl bg-gradient-to-br ${cardGradient} p-4 text-white shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 relative overflow-hidden border border-white/10`}
+                  >
+                    <div className="absolute -top-10 -left-10 w-24 h-24 bg-white/10 rounded-full blur-xl pointer-events-none" />
+                    <div className="absolute -bottom-10 -right-10 w-32 h-32 bg-black/10 rounded-full blur-lg pointer-events-none" />
+                    <div className="h-9 w-9 rounded-xl bg-white/20 text-white flex items-center justify-center mb-3 transition-all duration-300 group-hover:scale-110 shadow-sm">
+                      <Icon size={18} />
+                    </div>
+                    <div className="font-serif font-bold text-white text-xs mb-1 group-hover:text-amber-200 transition-colors">
+                      {label}
+                    </div>
+                    <p className="text-white/85 text-[10px] leading-snug mb-2.5 line-clamp-2">
+                      {desc}
+                    </p>
+                    <span className="text-white font-bold text-[11px] inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                      Explore <ArrowRight size={11} />
+                    </span>
+                  </Link>
+                );
+              })}
 
               <button
                 onClick={handleBookingOpen}
-                className="w-full rounded-2xl bg-gradient-to-br from-amber-600 to-orange-600 text-white font-semibold text-sm px-4 py-4 shadow-lg shadow-orange-500/30 hover:shadow-orange-500/50 transition"
+                className="w-full rounded-2xl bg-gradient-to-br from-amber-600 to-[#D77E1E] text-white font-semibold text-sm px-4 py-4 shadow-lg shadow-orange-500/30 hover:shadow-orange-500/50 transition"
               >
                 Book Yatra Support →
               </button>

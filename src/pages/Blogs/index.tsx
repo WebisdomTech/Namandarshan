@@ -55,15 +55,17 @@ const Blogs = () => {
         fetch(getApiUrl('/api/blogs?limit=1000'))
             .then(res => res.json())
             .then(data => {
-                if (data.success) {
-                    const mapped = data.data.map((b: any) => ({
-                        title: b.title,
-                        excerpt: b.excerpt,
-                        image: b.featuredImage,
-                        date: new Date(b.publishDate || b.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }),
-                        link: `/blog/${b.slug}`,
-                        readTime: b.readTime
-                    }));
+                if (data.success && Array.isArray(data.data)) {
+                    const mapped = data.data
+                        .filter((b: any) => b && b.title && b.slug)
+                        .map((b: any) => ({
+                            title: b.title,
+                            excerpt: b.excerpt,
+                            image: b.featuredImage,
+                            date: new Date(b.publishDate || b.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }),
+                            link: `/blog/${b.slug}`,
+                            readTime: b.readTime
+                        }));
                     setDynamicBlogs(mapped);
                 }
             })

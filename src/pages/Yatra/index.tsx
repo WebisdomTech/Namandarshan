@@ -25,7 +25,7 @@ import StateDestinationMap from "./components/StateDestinationMap";
 const yatraPackages = [
     {
         title: "Kanwar Yatra",
-        image: "/assets/YatraPackKanwar.jpeg", 
+        image: "/assets/YatraPackKanwar.jpeg",
         duration: "Shravan Maas 2026",
         location: "Haridwar / Sultanganj / Gangotri",
         description: "Carry sacred Ganga jal to perform Jalabhishek at revered Shiva temples.",
@@ -153,7 +153,7 @@ const Yatra = () => {
     return (
         <div className="min-h-screen flex flex-col bg-stone-50">
             <SEO
-                title="Pilgrimage Yatra Packages - Char Dham, Ayodhya, Shirdi & More"
+                title="Temple Yatra Packages Worldwide | Naman Darshan"
                 keywords={[
                     "Hindu pilgrimage tour packages India",
                     "Char Dham Yatra packages from Delhi",
@@ -168,7 +168,7 @@ const Yatra = () => {
                     "Jagannath Puri Rath Yatra package",
                     "Vrindavan Mathura tour package 3 days"
                 ]}
-                description="Request comprehensive Hindu pilgrimage Yatra packages for Char Dham, Ayodhya Ram Mandir, Shirdi Sai Baba, Jagannath Puri, and Vrindavan. Our all-inclusive spiritual tours include Guided Darshan Assistance, comfortable accommodation, luxury transport, and guided assistance. Whether you are looking for a Kedarnath helicopter coordination or a senior-citizen-friendly tour, Naman Darshan ensures a seamless and divine journey. Explore our verified packages and start your spiritual odyssey today."
+                description="Plan your pilgrimage with temple yatra packages and travel support. Namandarshan does not provide VIP Darshan but offers darshan assistance."
             />
             <Header />
             <AstroBookingModal
@@ -266,7 +266,7 @@ const Yatra = () => {
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                        
+
                         {/* Banner 1: Hotels */}
                         <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#1E293B] to-[#0F172A] text-white p-8 flex flex-col justify-between min-h-[280px] shadow-md border border-slate-800 group hover:shadow-lg hover:scale-[1.01] transition-all duration-300">
                             <div className="z-10">

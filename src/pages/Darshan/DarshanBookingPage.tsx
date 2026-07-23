@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 
-import { useParams, Link, useSearchParams, useLocation } from "react-router-dom";
+import { useParams, Link, useSearchParams, useLocation, useNavigate } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { getApiUrl } from "@/utils/api";
 import { Button } from "@/components/ui/button";
@@ -32,9 +32,22 @@ import { formatDarshanName } from "@/utils/slugUtils";
 import InternationalTemple from "../InternationalTemple";
 
 const DarshanBookingPage = () => {
-    const { slug } = useParams();
+    const { slug: rawSlug } = useParams();
+    const slug = rawSlug ? rawSlug.replace(/\/+$/, "") : "";
     const location = useLocation();
+    const navigate = useNavigate();
     const [searchParams, setSearchParams] = useSearchParams();
+
+    useEffect(() => {
+        if (slug === "sri-potuluri-veera-brahmendra-swamy-vipdarshan") {
+            navigate("/darshan/sri-potuluri-veera-brahmendra-swamy-matam-vipdarshan", { replace: true });
+        } else if (slug === "padmanabha-swamy-temple-vipdarshan") {
+            navigate("/darshan/padmanabhaswamy-temple-vipdarshan", { replace: true });
+        } else if (slug === "sabarimala-temple-vipdarshan") {
+            navigate("/darshan/sabarimala-sastha-temple-pathanamthitta-vipdarshan", { replace: true });
+        }
+    }, [slug, navigate]);
+
     const [temple, setTemple] = useState<any>(null);
     const [loading, setLoading] = useState(true);
     const hasScrolledRef = useRef(false);
@@ -44,16 +57,8 @@ const DarshanBookingPage = () => {
     const formId = `booking-darshan-${slug}`;
     const [isBookingOpen, setIsBookingOpen] = useState(searchParams.get("form") === formId);
     const [darshanType, setDarshanType] = useState<"guided" | "full">("full");
-    const [showBhimashankarNotice, setShowBhimashankarNotice] = useState(false);
     const isYatraTemple = slug === "dwarkadhish-darshan-vipdarshan" || slug === "somnath-jyotirlinga-darshan-vipdarshan";
     const hideGuidedDarshan = false;
-    useEffect(() => {
-        if (slug === 'bhimashankar-temple-vipdarshan') {
-            setShowBhimashankarNotice(true);
-        } else {
-            setShowBhimashankarNotice(false);
-        }
-    }, [slug]);
 
     useEffect(() => {
         setIsBookingOpen(searchParams.get("form") === formId);
@@ -200,12 +205,15 @@ const DarshanBookingPage = () => {
     // Helper to enforce Jyotirlinga capitalization (Case-insensitive catch)
     const fixCase = (text: string) => text ? text.replace(/jyotirlinga/gi, 'Jyotirlinga') : text;
 
-    // Dynamic Title Logic based on user request (Overrides DB seoTitle to maintain strict format)
-    let pageTitle = `${darshanName} Assistance`;
-    if (slug?.includes('ram-mandir')) {
-        pageTitle = "Ayodhya Ram Mandir Darshan Assistance";
-    } else if (slug?.includes('somnath-jyotirlinga')) {
-        pageTitle = "Somnath Temple Darshan Assistance Jyotirlinga";
+    // Dynamic Title Logic based on user request (Prioritizes DB seoTitle, falls back to strict default format)
+    let pageTitle = temple?.seoTitle;
+    if (!pageTitle) {
+        pageTitle = `${darshanName} Assistance`;
+        if (slug?.includes('ram-mandir')) {
+            pageTitle = "Ayodhya Ram Mandir Darshan Assistance";
+        } else if (slug?.includes('somnath-jyotirlinga')) {
+            pageTitle = "Somnath Temple Darshan Assistance Jyotirlinga";
+        }
     }
 
     return (
@@ -255,65 +263,7 @@ const DarshanBookingPage = () => {
     serviceId={slug}
 />
 
-            {/* Bhimashankar Special Notice Popup */}
-            <Dialog open={showBhimashankarNotice} onOpenChange={setShowBhimashankarNotice}>
-                <DialogContent className="sm:max-w-[700px] max-h-[90vh] w-[95vw] p-0 border-0 rounded-2xl shadow-2xl bg-white flex flex-col overflow-hidden">
-                    {/* Decorative Top header */}
-                    <div className="bg-gradient-to-r from-red-600 to-orange-500 p-6 md:p-8 text-center relative flex-shrink-0">
-                        <div className="absolute inset-0 bg-black/10"></div>
-                        <div className="relative z-10 flex flex-col items-center">
-                            <div className="bg-white/20 p-4 rounded-full mb-4 backdrop-blur-sm border border-white/30 shadow-inner">
-                                <AlertTriangle className="w-10 h-10 text-white" strokeWidth={2.5} />
-                            </div>
-                            <DialogTitle className="text-2xl md:text-3xl text-white font-bold font-display leading-tight">
-                                Important Notice
-                            </DialogTitle>
-                            <p className="text-white/90 font-bold mt-2 text-lg tracking-wide uppercase">Bhimashankar Temple</p>
-                        </div>
-                    </div>
 
-                    <div className="p-6 md:p-8 pt-6 overflow-y-auto flex-grow">
-                        <DialogDescription asChild>
-                            <div className="text-gray-700 text-sm md:text-base space-y-5 text-left leading-relaxed">
-
-                                <h3 className="text-xl md:text-2xl font-bold text-gray-900 border-b border-gray-100 pb-3 mb-2 flex items-center gap-2">
-                                    Temple Closed Until <span className="text-red-500">31 May 2026</span>
-                                </h3>
-
-                                <p className="font-bold text-gray-800 border-l-4 border-orange-500 pl-4 py-2 italic bg-orange-50/50 rounded-r-lg shadow-sm">
-                                    - Message from District Collector and District Magistrate Jitendra Dudi.
-                                </p>
-
-                                <p><strong className="text-orange-700 font-bold">Pune, dated 7 April</strong> – The construction of a grand assembly hall (Sabhamandap) and development works in the surroundings of Shri Kshetra Bhimashankar Temple are progressing at a rapid pace. To ensure the safety of devotees, it has been decided to keep the temple closed for daily darshan from <strong className="text-red-600 bg-red-50 border border-red-100 px-2 py-0.5 rounded shadow-sm">9 April 2026 to 31 May 2026</strong>.</p>
-
-                                <p>In the backdrop of the Simhastha Kumbh Mela scheduled in Nashik (2027), a significant increase in devotees is anticipated. Consequently, infrastructure and facility development works are being undertaken to manage the anticipated footfall.</p>
-
-                                <p>The existing assembly hall was found inadequate, and the construction of a new grand Sabhamandap is underway. The old main Sabhamandap has been completely dismantled. Due to the presence of heavy machinery, large stones, and construction materials within the temple surroundings, it is unsafe to keep the temple open for darshan during this period.</p>
-
-                                <p>Approximately 75% of the Sabhamandap construction has been completed. The entry route has been completely closed to facilitate the stepped access pathway construction.</p>
-
-                                <p>Shri Kshetra Bhimashankar is a high rainfall region. Considering the likelihood of rainfall beginning in the first week of June, it is essential to complete the works before that period.</p>
-
-                                <div className="bg-gradient-to-br from-orange-50 to-amber-50 p-5 rounded-xl border border-orange-200 shadow-sm mt-6 flex gap-4 items-start">
-                                    <span className="text-3xl mt-1 drop-shadow-sm">🙏</span>
-                                    <p className="font-bold text-orange-950 leading-snug">
-                                        The District Collector has appealed to devotees and local residents to cooperate with the temple trust, district administration, police authorities, and all concerned agencies during this period.
-                                    </p>
-                                </div>
-                            </div>
-                        </DialogDescription>
-                    </div>
-
-                    <DialogFooter className="px-6 md:px-8 pb-8 pt-2 sm:justify-center border-none flex-shrink-0 shadow-[0_-10px_20px_-10px_rgba(0,0,0,0.05)] z-10">
-                        <Button
-                            className="w-full sm:w-auto bg-gradient-to-r from-red-600 to-red-500 hover:from-red-700 hover:to-red-600 focus:ring-4 focus:ring-red-500/20 text-white font-bold px-12 py-6 rounded-xl h-auto text-lg transition-all shadow-lg hover:shadow-xl hover:-translate-y-1 active:scale-95"
-                            onClick={() => setShowBhimashankarNotice(false)}
-                        >
-                            I Understand
-                        </Button>
-                    </DialogFooter>
-                </DialogContent>
-            </Dialog>
 
             {/* New Hero Section */}
             <div

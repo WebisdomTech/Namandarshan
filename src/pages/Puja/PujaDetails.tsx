@@ -37,7 +37,8 @@ const sectionLabels: Record<string, string> = {
 };
 
 const PujaDetails = () => {
-    const { slug } = useParams();
+    const { slug: rawSlug } = useParams();
+    const slug = rawSlug ? rawSlug.replace(/\/+$/, "") : "";
     const navigate = useNavigate();
     const [puja, setPuja] = useState<any | null>(null);
     const [loading, setLoading] = useState(true);

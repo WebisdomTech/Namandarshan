@@ -15,7 +15,6 @@ const Header = () => {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isAtTop, setIsAtTop] = useState(true);
   const [isAstroDropdownOpen, setIsAstroDropdownOpen] = useState(false);
-  const [isAccommodationDropdownOpen, setIsAccommodationDropdownOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -246,6 +245,8 @@ const Header = () => {
               </div>
             </div>
 
+
+
             {/* Devotee Wall Link */}
             <Link
               to="/devotee-wall"
@@ -389,6 +390,8 @@ const Header = () => {
                   </Link>
                 </div>
               </div>
+
+
 
               {/* Mobile Devotee Wall Link */}
               <Link

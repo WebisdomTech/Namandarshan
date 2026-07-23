@@ -119,7 +119,7 @@ const AtHomeJalabhishek = () => {
             />
            
     <img
-      src="/public/assets/BgKanwarYatraRoutesSmall.jpg"  
+      src="/assets/BgKanwarYatraRoutesSmall.jpg"
       alt="Kanwar Yatra packing essentials"
       className="block md:hidden w-full h-full object-cover"
     />

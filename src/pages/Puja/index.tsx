@@ -100,7 +100,7 @@ const deitiesList: DeityFilterItem[] = [
     { name: "Buddh", icon: "BookOpen", gradient: "from-emerald-700 via-teal-800 to-emerald-950 text-emerald-300" },
     { name: "Rahu", icon: "Eclipse", gradient: "from-purple-950 via-slate-950 to-indigo-950 text-indigo-300" },
     { name: "Shani Dev", icon: "Scale", gradient: "from-slate-900 via-slate-950 to-neutral-800 text-slate-400" },
-    { name: "Maa laxhmi", image: "/assets/Maha laxhmi Mata Puja_ Adobe illustrator uhd (2).png" },
+    { name: "Maa laxhmi", image: "/assets/Maha Laxmi Mata Puja_ Adobe illustrator uhd (2).png" },
     { name: "Swarnakarshana Bhairav", icon: "Coins", gradient: "from-yellow-600 via-amber-500 to-yellow-800 text-yellow-100" },
     { name: "Maa Tara", image: "/assets/Maha Shakti Tridevi Puja_ Adobe illustrator (1).png" },
     { name: "Shivji", image: "/assets/shiv Rudrabhishek_Adobe illustrator (1).png" },
@@ -367,7 +367,7 @@ const Puja = () => {
         },
         {
             id: "maha-laxhmi-mata-puja",
-            image: "/assets/Maha laxhmi Mata Puja_ Adobe illustrator uhd (2).png",
+            image: "/assets/Maha Laxmi Mata Puja_ Adobe illustrator uhd (2).png",
             mobileImage: "/assets/3.png",
             subtitle: "SHRI-ABUNDANCE",
             title: "Maha laxhmi Mata Puja",
@@ -378,9 +378,9 @@ const Puja = () => {
     return (
         <div className="min-h-screen flex flex-col bg-stone-50">
             <SEO
-                title="Online Puja Booking"
+                title="Online Puja & Temple Rituals | Naman Darshan"
                 keywords={["Online Puja", "Vedic Rituals", "E-Puja", "Rudrabhishek Online", "Hindu Ceremonies"]}
-                description="Explore temples, darshan guides, puja services, prasad offerings, and spiritual blogs in one place."
+                description="Book online pujas performed by experienced priests. Namandarshan does not provide VIP Darshan but offers temple guidance and darshan assistance."
             />
             <Header />
             <main className="flex-grow pt-40 md:pt-48 lg:pt-52 pb-16"> {/* Adjusted padding to match fixed header height */}

@@ -116,13 +116,13 @@ const KanwarYatraSamagri = () => {
   <div className="absolute inset-0 z-0">
     {/* Mobile background */}
     <img
-      src="/public/assets/BgKanwarYatraRoutesSmall.jpg"
+      src="/assets/BgKanwarYatraRoutesSmall.jpg"
       alt="Kanwar Yatra packing essentials"
       className="block md:hidden w-full h-full object-cover"
     />
     {/* Desktop background */}
     <img
-      src="/public/assets/BgKanwarYatraRoutes.jpg"
+      src="/assets/BgKanwarYatraRoutes.jpg"
       alt="Kanwar Yatra packing essentials"
       className="hidden md:block w-full h-full "
     />
@@ -152,19 +152,25 @@ const KanwarYatraSamagri = () => {
         tips to pack smart for the walk.
       </p>
 
-      <div className="flex flex-wrap items-center gap-4 mb-8">
+      <div className="flex flex-col sm:flex-row sm:items-center gap-3 mb-8 w-full max-w-md sm:max-w-none">
         <button
           onClick={handleBookingOpen}
-          className="relative inline-flex items-center justify-center gap-2 text-white font-semibold px-7 py-3.5 rounded-full whitespace-nowrap bg-gradient-to-r from-amber-600 via-orange-500 to-red-600 shadow-lg shadow-orange-500/40 animate-pulse hover:animate-none transition"
+          className="relative inline-flex items-center justify-center gap-2 text-white font-semibold text-sm px-5 py-3 sm:px-6 sm:py-3.5 rounded-full whitespace-nowrap bg-gradient-to-r from-amber-600 via-orange-500 to-red-600 shadow-lg shadow-orange-500/40 animate-pulse hover:animate-none transition w-full sm:w-auto"
         >
           Join Kanwar Yatra
-          <ArrowRight size={18} />
+          <ArrowRight size={16} />
         </button>
         <Link
           to="/kanwar-yatra-2026/at-home-jalabhishek"
-          className="inline-flex items-center justify-center text-amber-700 bg-white font-semibold px-7 py-3.5 rounded-full border border-stone-600 hover:bg-stone-800 transition whitespace-nowrap"
+          className="inline-flex items-center justify-center text-amber-700 bg-white font-semibold text-sm px-5 py-3 sm:px-6 sm:py-3.5 rounded-full border border-stone-300 hover:bg-stone-50 transition whitespace-nowrap w-full sm:w-auto text-center"
         >
           Jalabhishek from Home
+        </Link>
+        <Link
+          to="/kanwar-yatra-2026/stays"
+          className="inline-flex items-center justify-center text-white bg-[#D77E1E] hover:bg-[#b86a16] font-semibold text-sm px-5 py-3 sm:px-6 sm:py-3.5 rounded-full shadow-lg transition whitespace-nowrap w-full sm:w-auto text-center"
+        >
+          Book Stays &amp; Hotels
         </Link>
       </div>
 
@@ -188,7 +194,7 @@ const KanwarYatraSamagri = () => {
     <div className="hidden md:block relative rounded-3xl border border-amber-500/30 bg-white/5 backdrop-blur-sm shadow-2xl">
       <div className="rounded-2xl overflow-hidden">
         <img
-          src="/public/assets/BgKanwarYatraRoutesSmall.jpg"
+          src="/assets/BgKanwarYatraRoutesSmall.jpg"
           alt="Kanwar Yatra packing list essentials"
           className="w-full h-96 object-cover rounded-2xl"
         />

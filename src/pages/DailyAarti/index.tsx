@@ -8,8 +8,8 @@ const DailyAarti = () => {
     return (
         <div className="min-h-screen flex flex-col pt-40 md:pt-48 bg-background">
             <SEO
-                title="Daily Live Aarti & Darshan"
-                description="Experience the divine with live daily aarti and spiritual ceremonies directly from the temple."
+                title="Bhajan & Aarti Lyrics, Audio & Devotional Songs | Naman Darshan"
+                description="Listen to devotional bhajans and aartis with lyrics, audio and spiritual meanings. Discover daily prayers for Shiva, Krishna, Ram, Hanuman and more."
                 keywords={["daily aarti", "live aarti", "online darshan", "temple aarti"]}
             />
             <Header />

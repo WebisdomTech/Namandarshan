@@ -1,11 +1,11 @@
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState, useRef, Fragment } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 
-import { Flame, BookOpen, Languages, Sparkles, Play, Pause, Music, Volume2, HelpCircle, ArrowRight, Video } from "lucide-react";
+import { Flame, BookOpen, Languages, Sparkles, Play, Pause, Music, Volume2, HelpCircle, ArrowRight, Video, Heart, Clock, Calendar, Award, ChevronDown, ChevronUp } from "lucide-react";
 import { getApiUrl } from "@/utils/api";
 import { Button } from "react-day-picker";
 
@@ -229,8 +229,17 @@ const getDynamicSectionHeading = (section: any, isHindi: boolean, aarti: any) =>
 };
 
 const AartiDetailPage = () => {
-  const { slug } = useParams();
+  const { slug: rawSlug } = useParams();
+  const slug = rawSlug ? rawSlug.replace(/\/+$/, "") : "";
   const navigate = useNavigate();
+
+  useEffect(() => {
+    if (slug === "maa-saraswati-aarti-om-jai-veene-wali") {
+      navigate("/bhajan-aarti/maa-saraswati-aarti-hindi-lyrics", { replace: true });
+    } else if (slug === "solah-shukrawar-vidhi-anusar-lyrics") {
+      navigate("/bhajan-aarti", { replace: true });
+    }
+  }, [slug, navigate]);
 
   const [rawAarti, setRawAarti] = useState<any>(null);
   const [allAartis, setAllAartis] = useState<any[]>([]);
@@ -241,6 +250,8 @@ const AartiDetailPage = () => {
 
   // true = hindi | false = english
   const [isHindi, setIsHindi] = useState(true);
+  const [isLyricsExpanded, setIsLyricsExpanded] = useState(false);
+  const [isRomanLyricsExpanded, setIsRomanLyricsExpanded] = useState(false);
 
   const [loading, setLoading] = useState(true);
 
@@ -278,6 +289,41 @@ const AartiDetailPage = () => {
       audioRef.current.currentTime = time;
       setProgress(time);
     }
+  };
+
+  const renderVideoCard = (extraClasses: string = "") => {
+    if (!aarti || !aarti.videoUrl) return null;
+    return (
+      <div className={`bg-white/90 backdrop-blur-md rounded-[32px] p-8 md:p-12 shadow-[0_8px_30px_rgb(0,0,0,0.015)] border border-orange-100/70 hover:shadow-[0_20px_50px_rgba(249,115,22,0.03)] hover:border-orange-200/50 transition-all duration-500 ${extraClasses}`}>
+        <div className="flex items-center gap-3 mb-6">
+          <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-red-500 to-orange-500 flex items-center justify-center shadow-md shadow-orange-500/20">
+            <Video className="w-6 h-6 text-white" />
+          </div>
+          <h2 className="text-2xl md:text-3xl font-black text-stone-900">
+            {isHindi ? `${aarti.title.hindi || aarti.title.english} का वीडियो देखें` : `Watch ${aarti.title.english} Video`}
+          </h2>
+        </div>
+        <div className="relative rounded-3xl overflow-hidden shadow-lg aspect-video w-full border border-orange-100 bg-black">
+          {isYouTubeUrl(aarti.videoUrl) ? (
+            <iframe
+              src={getEmbedUrl(aarti.videoUrl)}
+              title={aarti.title.english}
+              className="absolute inset-0 w-full h-full"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+            ></iframe>
+          ) : (
+            <video
+              src={getResolvedVideoUrl(aarti.videoUrl)}
+              controls
+              playsInline
+              preload="auto"
+              className="absolute inset-0 w-full h-full object-contain"
+            />
+          )}
+        </div>
+      </div>
+    );
   };
 
   const [suggestedAartis, setSuggestedAartis] = useState<any[]>([]);
@@ -546,8 +592,22 @@ const AartiDetailPage = () => {
     ];
   };
 
+  const hasSidebarContent = !!(
+    (suggestedAartis && suggestedAartis.length > 0) ||
+    (suggestedBhajans && suggestedBhajans.length > 0) ||
+    (aarti.relatedTemples && aarti.relatedTemples.length > 0) ||
+    (aarti.relatedPujas && aarti.relatedPujas.length > 0) ||
+    (aarti.relatedPrasadam && aarti.relatedPrasadam.length > 0) ||
+    (aarti.relatedChadhava && aarti.relatedChadhava.length > 0)
+  );
+
   return (
-    <div className="min-h-screen flex flex-col bg-stone-50">
+    <div className="min-h-screen flex flex-col bg-[#F9F5EB] relative overflow-x-clip">
+      {/* Decorative fixed gradient blobs that stay visible on scroll */}
+      <div className="fixed top-0 left-0 w-[500px] h-[500px] bg-gradient-to-br from-orange-200/20 to-amber-100/0 rounded-full blur-[140px] pointer-events-none" />
+      <div className="fixed top-0 right-0 w-[600px] h-[600px] bg-gradient-to-br from-amber-200/25 to-orange-200/0 rounded-full blur-[140px] pointer-events-none" />
+      <div className="fixed top-[40%] left-0 w-[600px] h-[600px] bg-gradient-to-tr from-orange-200/15 to-amber-100/0 rounded-full blur-[140px] pointer-events-none" />
+      <div className="fixed bottom-0 right-0 w-[500px] h-[500px] bg-gradient-to-br from-rose-100/20 to-orange-100/0 rounded-full blur-[120px] pointer-events-none" />
       <SEO
         title={aarti.seoTitle || (isHindi ? aarti.title.hindi : aarti.title.english)}
         description={aarti.seoDescription || (isHindi ? aarti.deity.hindi : aarti.deity.english)}
@@ -577,12 +637,12 @@ const AartiDetailPage = () => {
                 {isHindi ? aarti.deity?.hindi : aarti.deity?.english}
               </div>
 
-              {/* H1 Title: Strict SEO Format */}
-              <h1 className="text-3xl md:text-5xl lg:text-6xl font-black tracking-tight leading-tight mb-4">
+              {/* H2 Title */}
+              <h2 className="text-2xl md:text-4xl lg:text-5xl font-black tracking-tight leading-tight mb-4">
                 {isHindi
-                  ? `${aarti.title.hindi || aarti.title.english} लिरिक्स हिंदी में | अंग्रेजी | अर्थ, लाभ और आध्यात्मिक महत्व`
-                  : `${aarti.title.english} Lyrics in Hindi | English | Meaning, Benefits & Spiritual Significance`}
-              </h1>
+                  ? `${aarti.title.hindi || aarti.title.english} अर्थ, लाभ और आध्यात्मिक महत्व`
+                  : `${aarti.title.english} Meaning, Benefits & Spiritual Significance`}
+              </h2>
 
               <p className="text-orange-100 text-lg max-w-2xl mb-8">
                 {isHindi
@@ -660,98 +720,165 @@ const AartiDetailPage = () => {
         </section>
 
         {/* Content sections */}
-        <div className="container mx-auto px-4 flex flex-col lg:flex-row gap-8 items-start">
-          <div className="flex-1 w-full min-w-0">
+        <div className={`container mx-auto px-4 flex flex-col lg:flex-row gap-8 items-start ${!hasSidebarContent ? "justify-center" : ""}`}>
+          <div className={`flex-1 w-full min-w-0 ${!hasSidebarContent ? "max-w-4xl mx-auto" : ""}`}>
             {aarti.isTemplate ? (
               /* NEW TEMPLATE RENDER */
               <div className="space-y-12">
                 {/* About Section */}
                 {hasContent(aarti.about) && (
-                  <div className="bg-white rounded-[32px] p-8 md:p-12 shadow-sm border border-orange-100">
+                  <div className="bg-white/90 backdrop-blur-md rounded-[32px] p-8 md:p-12 shadow-[0_8px_30px_rgb(0,0,0,0.015)] border border-orange-100/70 hover:shadow-[0_20px_50px_rgba(249,115,22,0.03)] hover:border-orange-200/50 transition-all duration-500">
                     <div className="flex items-center gap-3 mb-6">
-                      <div className="w-12 h-12 rounded-2xl bg-orange-100 flex items-center justify-center">
-                        <Sparkles className="w-6 h-6 text-orange-600" />
+                      <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-orange-500 to-amber-500 flex items-center justify-center shadow-md shadow-orange-500/20">
+                        <Sparkles className="w-6 h-6 text-white" />
                       </div>
                       <h2 className="text-2xl md:text-3xl font-black text-stone-900">
                         {isHindi ? `${aarti.title.hindi || aarti.title.english} के बारे में` : `About ${aarti.title.english}`}
                       </h2>
                     </div>
                     <div
-                      className="text-stone-700 leading-relaxed text-lg prose prose-stone max-w-none"
+                      className="text-stone-700 leading-relaxed text-lg prose prose-stone max-w-none [&_strong]:text-orange-950 [&_strong]:font-black [&_strong]:block [&_strong]:text-xl [&_strong]:mt-8 [&_strong]:mb-3 [&_strong]:border-l-4 [&_strong]:border-orange-500 [&_strong]:pl-3 [&_strong:first-of-type]:mt-2 [&_p]:mb-4"
                       dangerouslySetInnerHTML={{ __html: aarti.about }}
                     />
                   </div>
                 )}
 
+                {/* Watch Video (Above lyrics, visible on desktop and mobile) */}
+                {renderVideoCard("block mb-12")}
+
                 {/* Hindi Lyrics Section */}
                 {hasContent(aarti.lyricsHindi) && (isHindi || !aarti.lyricsRoman) && (
-                  <div className="bg-white rounded-[32px] p-8 md:p-12 shadow-sm border border-orange-100">
+                  <div className="bg-gradient-to-br from-amber-50/60 via-orange-50/30 to-amber-50/50 rounded-[32px] p-8 md:p-12 shadow-[0_8px_30px_rgb(0,0,0,0.01)] border border-amber-200/50 relative group hover:shadow-[0_20px_50px_rgba(245,158,11,0.06)] hover:border-amber-300 transition-all duration-500">
+                    {/* Decorative gold frame corners */}
+                    <div className="absolute top-4 left-4 w-6 h-6 border-t-2 border-l-2 border-amber-400 opacity-60 group-hover:opacity-100 transition-opacity pointer-events-none" />
+                    <div className="absolute top-4 right-4 w-6 h-6 border-t-2 border-r-2 border-amber-400 opacity-60 group-hover:opacity-100 transition-opacity pointer-events-none" />
+                    <div className="absolute bottom-4 left-4 w-6 h-6 border-b-2 border-l-2 border-amber-400 opacity-60 group-hover:opacity-100 transition-opacity pointer-events-none" />
+                    <div className="absolute bottom-4 right-4 w-6 h-6 border-b-2 border-r-2 border-amber-400 opacity-60 group-hover:opacity-100 transition-opacity pointer-events-none" />
+
                     <div className="flex items-center gap-3 mb-8">
-                      <div className="w-12 h-12 rounded-2xl bg-orange-100 flex items-center justify-center">
-                        <BookOpen className="w-6 h-6 text-orange-600" />
+                      <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-red-600 to-orange-500 flex items-center justify-center shadow-md shadow-orange-500/20">
+                        <Music className="w-6 h-6 text-white" />
                       </div>
                       <h2 className="text-2xl md:text-3xl font-black text-stone-900">
                         {isHindi ? `${aarti.title.hindi || aarti.title.english} हिंदी लिरिक्स` : `${aarti.title.english} Hindi Lyrics`}
                       </h2>
                     </div>
-                    {/<[a-z][\s\S]*>/i.test(aarti.lyricsHindi) ? (
-                      <div
-                        className="text-stone-800 leading-relaxed text-lg md:text-2xl font-semibold text-center prose prose-stone max-w-none [&_p]:text-center"
-                        dangerouslySetInnerHTML={{ __html: aarti.lyricsHindi }}
-                      />
-                    ) : (
-                      <div className="space-y-4 text-center">
-                        {aarti.lyricsHindi.split("\n").map((line: string, i: number) => (
-                          <p key={i} className="text-lg md:text-2xl font-semibold text-stone-800 leading-relaxed">
-                            {line}
-                          </p>
-                        ))}
-                      </div>
-                    )}
+
+                    <div className={`relative transition-all duration-500 overflow-hidden ${!isLyricsExpanded ? "max-h-[380px]" : "max-h-none"}`}>
+                      {/<[a-z][\s\S]*>/i.test(aarti.lyricsHindi) ? (
+                        <div
+                          className="text-stone-900 leading-relaxed text-xl md:text-2xl font-extrabold text-center prose prose-stone max-w-none [&_p]:text-center [&_p]:mb-4 [&_p]:font-extrabold [&_p]:text-stone-900 [&_p]:leading-loose [&_p]:tracking-wide"
+                          dangerouslySetInnerHTML={{ __html: aarti.lyricsHindi }}
+                        />
+                      ) : (
+                        <div className="space-y-4 text-center">
+                          {aarti.lyricsHindi.split("\n").map((line: string, i: number) => (
+                            <p key={i} className="text-lg md:text-2xl font-extrabold text-stone-900 leading-loose tracking-wide">
+                              {line}
+                            </p>
+                          ))}
+                        </div>
+                      )}
+
+                      {!isLyricsExpanded && (
+                        <div className="absolute bottom-0 left-0 right-0 h-44 bg-gradient-to-t from-amber-50/95 via-amber-50/80 to-transparent pointer-events-none" />
+                      )}
+                    </div>
+
+                    <div className="mt-6 flex justify-center relative z-10">
+                      <button
+                        onClick={() => setIsLyricsExpanded(!isLyricsExpanded)}
+                        className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 text-white font-bold text-base md:text-lg shadow-lg shadow-orange-500/25 hover:shadow-orange-500/40 transition-all duration-300 active:scale-95 cursor-pointer"
+                      >
+                        {isLyricsExpanded ? (
+                          <>
+                            {isHindi ? "कम दिखाएं" : "Show Less"}
+                            <ChevronUp className="w-5 h-5" />
+                          </>
+                        ) : (
+                          <>
+                            {isHindi ? "और पढ़ें (Read More)" : "Read Full Lyrics"}
+                            <ChevronDown className="w-5 h-5 animate-bounce" />
+                          </>
+                        )}
+                      </button>
+                    </div>
                   </div>
                 )}
 
                 {/* Roman Hindi Lyrics Section */}
                 {hasContent(aarti.lyricsRoman) && (!isHindi || !aarti.lyricsHindi) && (
-                  <div className="bg-white rounded-[32px] p-8 md:p-12 shadow-sm border border-orange-100">
+                  <div className="bg-gradient-to-br from-amber-50/60 via-orange-50/30 to-amber-50/50 rounded-[32px] p-8 md:p-12 shadow-[0_8px_30px_rgb(0,0,0,0.01)] border border-amber-200/50 relative group hover:shadow-[0_20px_50px_rgba(245,158,11,0.06)] hover:border-amber-300 transition-all duration-500">
+                    {/* Decorative gold frame corners */}
+                    <div className="absolute top-4 left-4 w-6 h-6 border-t-2 border-l-2 border-amber-400 opacity-60 group-hover:opacity-100 transition-opacity pointer-events-none" />
+                    <div className="absolute top-4 right-4 w-6 h-6 border-t-2 border-r-2 border-amber-400 opacity-60 group-hover:opacity-100 transition-opacity pointer-events-none" />
+                    <div className="absolute bottom-4 left-4 w-6 h-6 border-b-2 border-l-2 border-amber-400 opacity-60 group-hover:opacity-100 transition-opacity pointer-events-none" />
+                    <div className="absolute bottom-4 right-4 w-6 h-6 border-b-2 border-r-2 border-amber-400 opacity-60 group-hover:opacity-100 transition-opacity pointer-events-none" />
+
                     <div className="flex items-center gap-3 mb-8">
-                      <div className="w-12 h-12 rounded-2xl bg-orange-100 flex items-center justify-center">
-                        <BookOpen className="w-6 h-6 text-orange-600" />
+                      <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-red-600 to-orange-500 flex items-center justify-center shadow-md shadow-orange-500/20">
+                        <Music className="w-6 h-6 text-white" />
                       </div>
                       <h2 className="text-2xl md:text-3xl font-black text-stone-900">
                         {isHindi ? `${aarti.title.hindi || aarti.title.english} अंग्रेजी (Transliteration) में` : `${aarti.title.english} Transliteration Lyrics in English`}
                       </h2>
                     </div>
-                    {/<[a-z][\s\S]*>/i.test(aarti.lyricsRoman) ? (
-                      <div
-                        className="text-stone-700 leading-relaxed text-lg md:text-xl font-medium italic text-center prose prose-stone max-w-none [&_p]:text-center"
-                        dangerouslySetInnerHTML={{ __html: aarti.lyricsRoman }}
-                      />
-                    ) : (
-                      <div className="space-y-4 text-center">
-                        {aarti.lyricsRoman.split("\n").map((line: string, i: number) => (
-                          <p key={i} className="text-lg md:text-xl font-medium text-stone-700 leading-relaxed italic">
-                            {line}
-                          </p>
-                        ))}
-                      </div>
-                    )}
+
+                    <div className={`relative transition-all duration-500 overflow-hidden ${!isRomanLyricsExpanded ? "max-h-[380px]" : "max-h-none"}`}>
+                      {/<[a-z][\s\S]*>/i.test(aarti.lyricsRoman) ? (
+                        <div
+                          className="text-stone-700 leading-relaxed text-lg md:text-xl font-semibold italic text-center prose prose-stone max-w-none [&_p]:text-center [&_p]:mb-4 [&_p]:font-semibold [&_p]:text-stone-800 [&_p]:leading-loose"
+                          dangerouslySetInnerHTML={{ __html: aarti.lyricsRoman }}
+                        />
+                      ) : (
+                        <div className="space-y-4 text-center">
+                          {aarti.lyricsRoman.split("\n").map((line: string, i: number) => (
+                            <p key={i} className="text-lg md:text-xl font-semibold text-stone-800 leading-loose italic">
+                              {line}
+                            </p>
+                          ))}
+                        </div>
+                      )}
+
+                      {!isRomanLyricsExpanded && (
+                        <div className="absolute bottom-0 left-0 right-0 h-44 bg-gradient-to-t from-amber-50/95 via-amber-50/80 to-transparent pointer-events-none" />
+                      )}
+                    </div>
+
+                    <div className="mt-6 flex justify-center relative z-10">
+                      <button
+                        onClick={() => setIsRomanLyricsExpanded(!isRomanLyricsExpanded)}
+                        className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 text-white font-bold text-base md:text-lg shadow-lg shadow-orange-500/25 hover:shadow-orange-500/40 transition-all duration-300 active:scale-95 cursor-pointer"
+                      >
+                        {isRomanLyricsExpanded ? (
+                          <>
+                            {isHindi ? "कम दिखाएं" : "Show Less"}
+                            <ChevronUp className="w-5 h-5" />
+                          </>
+                        ) : (
+                          <>
+                            {isHindi ? "और पढ़ें (Read More)" : "Read Full Lyrics"}
+                            <ChevronDown className="w-5 h-5 animate-bounce" />
+                          </>
+                        )}
+                      </button>
+                    </div>
                   </div>
                 )}
 
                 {/* English Meaning Section */}
                 {hasContent(aarti.englishMeaning) && (
-                  <div className="bg-white rounded-[32px] p-8 md:p-12 shadow-sm border border-orange-100">
+                  <div className="bg-white/90 backdrop-blur-md rounded-[32px] p-8 md:p-12 shadow-[0_8px_30px_rgb(0,0,0,0.015)] border border-orange-100/70 hover:shadow-[0_20px_50px_rgba(249,115,22,0.03)] hover:border-orange-200/50 transition-all duration-500">
                     <div className="flex items-center gap-3 mb-6">
-                      <div className="w-12 h-12 rounded-2xl bg-orange-100 flex items-center justify-center">
-                        <Languages className="w-6 h-6 text-orange-600" />
+                      <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-500 flex items-center justify-center shadow-md shadow-indigo-500/20">
+                        <Languages className="w-6 h-6 text-white" />
                       </div>
                       <h2 className="text-2xl md:text-3xl font-black text-stone-900">
                         {isHindi ? `${aarti.title.hindi || aarti.title.english} का अर्थ और अनुवाद` : `Meaning & Translation of ${aarti.title.english}`}
                       </h2>
                     </div>
                     <div
-                      className="text-stone-700 leading-relaxed text-lg prose prose-stone max-w-none"
+                      className="text-stone-700 leading-relaxed text-lg prose prose-stone max-w-none [&_strong]:text-orange-950 [&_strong]:font-black [&_strong]:block [&_strong]:text-xl [&_strong]:mt-8 [&_strong]:mb-3 [&_strong]:border-l-4 [&_strong]:border-orange-500 [&_strong]:pl-3 [&_strong:first-of-type]:mt-2 [&_p]:mb-4"
                       dangerouslySetInnerHTML={{ __html: aarti.englishMeaning }}
                     />
                   </div>
@@ -759,17 +886,17 @@ const AartiDetailPage = () => {
 
                 {/* Spiritual Significance */}
                 {hasContent(aarti.spiritualSignificance) && (
-                  <div className="bg-white rounded-[32px] p-8 md:p-12 shadow-sm border border-orange-100">
+                  <div className="bg-white/90 backdrop-blur-md rounded-[32px] p-8 md:p-12 shadow-[0_8px_30px_rgb(0,0,0,0.015)] border border-orange-100/70 hover:shadow-[0_20px_50px_rgba(249,115,22,0.03)] hover:border-orange-200/50 transition-all duration-500">
                     <div className="flex items-center gap-3 mb-6">
-                      <div className="w-12 h-12 rounded-2xl bg-orange-100 flex items-center justify-center">
-                        <Flame className="w-6 h-6 text-orange-600" />
+                      <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-500 to-red-500 flex items-center justify-center shadow-md shadow-orange-500/20">
+                        <Flame className="w-6 h-6 text-white" />
                       </div>
                       <h2 className="text-2xl md:text-3xl font-black text-stone-900">
                         {isHindi ? `${aarti.title.hindi || aarti.title.english} का आध्यात्मिक महत्व` : `Spiritual Significance of ${aarti.title.english}`}
                       </h2>
                     </div>
                     <div
-                      className="text-stone-700 leading-relaxed text-lg prose prose-stone max-w-none"
+                      className="text-stone-700 leading-relaxed text-lg prose prose-stone max-w-none [&_strong]:text-orange-950 [&_strong]:font-black [&_strong]:block [&_strong]:text-xl [&_strong]:mt-8 [&_strong]:mb-3 [&_strong]:border-l-4 [&_strong]:border-orange-500 [&_strong]:pl-3 [&_strong:first-of-type]:mt-2 [&_p]:mb-4"
                       dangerouslySetInnerHTML={{ __html: aarti.spiritualSignificance }}
                     />
                   </div>
@@ -777,10 +904,10 @@ const AartiDetailPage = () => {
 
                 {/* Benefits */}
                 {hasContent(aarti.benefits) && (
-                  <div className="bg-white rounded-[32px] p-8 md:p-12 shadow-sm border border-orange-100">
+                  <div className="bg-white/90 backdrop-blur-md rounded-[32px] p-8 md:p-12 shadow-[0_8px_30px_rgb(0,0,0,0.015)] border border-orange-100/70 hover:shadow-[0_20px_50px_rgba(249,115,22,0.03)] hover:border-orange-200/50 transition-all duration-500">
                     <div className="flex items-center gap-3 mb-6">
-                      <div className="w-12 h-12 rounded-2xl bg-orange-100 flex items-center justify-center">
-                        <Sparkles className="w-6 h-6 text-orange-600" />
+                      <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-rose-500 to-pink-500 flex items-center justify-center shadow-md shadow-rose-500/20">
+                        <Heart className="w-6 h-6 text-white" />
                       </div>
                       <h2 className="text-2xl md:text-3xl font-black text-stone-900">
                         {isHindi ? `${aarti.title.hindi || aarti.title.english} गाने के लाभ` : `Benefits of Singing ${aarti.title.english}`}
@@ -788,8 +915,8 @@ const AartiDetailPage = () => {
                     </div>
                     <ul className="space-y-4">
                       {aarti.benefits.map((benefit: string, i: number) => (
-                        <li key={i} className="flex items-start gap-3 text-stone-700 text-lg leading-relaxed">
-                          <span className="w-2.5 h-2.5 rounded-full bg-orange-500 mt-2.5 shrink-0" />
+                        <li key={i} className="flex items-start gap-3.5 text-stone-700 text-lg leading-relaxed group/li">
+                          <span className="w-2.5 h-2.5 rounded-full bg-gradient-to-r from-orange-500 to-amber-500 mt-2.5 shrink-0 shadow-xs group-hover/li:scale-120 transition-transform" />
                           <span>{benefit}</span>
                         </li>
                       ))}
@@ -799,17 +926,17 @@ const AartiDetailPage = () => {
 
                 {/* Best Time to Sing */}
                 {hasContent(aarti.bestTime) && (
-                  <div className="bg-white rounded-[32px] p-8 md:p-12 shadow-sm border border-orange-100">
+                  <div className="bg-white/90 backdrop-blur-md rounded-[32px] p-8 md:p-12 shadow-[0_8px_30px_rgb(0,0,0,0.015)] border border-orange-100/70 hover:shadow-[0_20px_50px_rgba(249,115,22,0.03)] hover:border-orange-200/50 transition-all duration-500">
                     <div className="flex items-center gap-3 mb-6">
-                      <div className="w-12 h-12 rounded-2xl bg-orange-100 flex items-center justify-center">
-                        <Sparkles className="w-6 h-6 text-orange-600" />
+                      <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-500 to-blue-500 flex items-center justify-center shadow-md shadow-blue-500/20">
+                        <Clock className="w-6 h-6 text-white" />
                       </div>
                       <h2 className="text-2xl md:text-3xl font-black text-stone-900">
                         {isHindi ? `${aarti.title.hindi || aarti.title.english} गाने का सबसे अच्छा समय` : `Best Time to Sing ${aarti.title.english}`}
                       </h2>
                     </div>
                     <div
-                      className="text-stone-700 leading-relaxed text-lg prose prose-stone max-w-none"
+                      className="text-stone-700 leading-relaxed text-lg prose prose-stone max-w-none [&_strong]:text-orange-950 [&_strong]:font-black [&_strong]:block [&_strong]:text-xl [&_strong]:mt-8 [&_strong]:mb-3 [&_strong]:border-l-4 [&_strong]:border-orange-500 [&_strong]:pl-3 [&_strong:first-of-type]:mt-2 [&_p]:mb-4"
                       dangerouslySetInnerHTML={{ __html: aarti.bestTime }}
                     />
                   </div>
@@ -817,17 +944,17 @@ const AartiDetailPage = () => {
 
                 {/* How to Sing Correctly */}
                 {hasContent(aarti.howToSing) && (
-                  <div className="bg-white rounded-[32px] p-8 md:p-12 shadow-sm border border-orange-100">
+                  <div className="bg-white/90 backdrop-blur-md rounded-[32px] p-8 md:p-12 shadow-[0_8px_30px_rgb(0,0,0,0.015)] border border-orange-100/70 hover:shadow-[0_20px_50px_rgba(249,115,22,0.03)] hover:border-orange-200/50 transition-all duration-500">
                     <div className="flex items-center gap-3 mb-6">
-                      <div className="w-12 h-12 rounded-2xl bg-orange-100 flex items-center justify-center">
-                        <Sparkles className="w-6 h-6 text-orange-600" />
+                      <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-violet-500 to-fuchsia-500 flex items-center justify-center shadow-md shadow-violet-500/20">
+                        <Music className="w-6 h-6 text-white" />
                       </div>
                       <h2 className="text-2xl md:text-3xl font-black text-stone-900">
                         {isHindi ? `${aarti.title.hindi || aarti.title.english} कैसे गाएं` : `How to Sing ${aarti.title.english}`}
                       </h2>
                     </div>
                     <div
-                      className="text-stone-700 leading-relaxed text-lg prose prose-stone max-w-none"
+                      className="text-stone-700 leading-relaxed text-lg prose prose-stone max-w-none [&_strong]:text-orange-950 [&_strong]:font-black [&_strong]:block [&_strong]:text-xl [&_strong]:mt-8 [&_strong]:mb-3 [&_strong]:border-l-4 [&_strong]:border-orange-500 [&_strong]:pl-3 [&_strong:first-of-type]:mt-2 [&_p]:mb-4"
                       dangerouslySetInnerHTML={{ __html: aarti.howToSing }}
                     />
                   </div>
@@ -835,17 +962,17 @@ const AartiDetailPage = () => {
 
                 {/* Which Deity is Worshipped */}
                 {hasContent(aarti.deityWorshipped) && (
-                  <div className="bg-white rounded-[32px] p-8 md:p-12 shadow-sm border border-orange-100">
+                  <div className="bg-white/90 backdrop-blur-md rounded-[32px] p-8 md:p-12 shadow-[0_8px_30px_rgb(0,0,0,0.015)] border border-orange-100/70 hover:shadow-[0_20px_50px_rgba(249,115,22,0.03)] hover:border-orange-200/50 transition-all duration-500">
                     <div className="flex items-center gap-3 mb-6">
-                      <div className="w-12 h-12 rounded-2xl bg-orange-100 flex items-center justify-center">
-                        <Sparkles className="w-6 h-6 text-orange-600" />
+                      <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-teal-500 to-emerald-500 flex items-center justify-center shadow-md shadow-teal-500/20">
+                        <Flame className="w-6 h-6 text-white" />
                       </div>
                       <h2 className="text-2xl md:text-3xl font-black text-stone-900">
                         {isHindi ? "इस भजन के माध्यम से किस देवता की पूजा की जाती है?" : "Which Deity is Worshipped Through This Bhajan?"}
                       </h2>
                     </div>
                     <div
-                      className="text-stone-700 leading-relaxed text-lg prose prose-stone max-w-none"
+                      className="text-stone-700 leading-relaxed text-lg prose prose-stone max-w-none [&_strong]:text-orange-950 [&_strong]:font-black [&_strong]:block [&_strong]:text-xl [&_strong]:mt-8 [&_strong]:mb-3 [&_strong]:border-l-4 [&_strong]:border-orange-500 [&_strong]:pl-3 [&_strong:first-of-type]:mt-2 [&_p]:mb-4"
                       dangerouslySetInnerHTML={{ __html: aarti.deityWorshipped }}
                     />
                   </div>
@@ -853,10 +980,10 @@ const AartiDetailPage = () => {
 
                 {/* Festivals & Occasions */}
                 {hasContent(aarti.festivals) && (
-                  <div className="bg-white rounded-[32px] p-8 md:p-12 shadow-sm border border-orange-100">
+                  <div className="bg-white/90 backdrop-blur-md rounded-[32px] p-8 md:p-12 shadow-[0_8px_30px_rgb(0,0,0,0.015)] border border-orange-100/70 hover:shadow-[0_20px_50px_rgba(249,115,22,0.03)] hover:border-orange-200/50 transition-all duration-500">
                     <div className="flex items-center gap-3 mb-6">
-                      <div className="w-12 h-12 rounded-2xl bg-orange-100 flex items-center justify-center">
-                        <Sparkles className="w-6 h-6 text-orange-600" />
+                      <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-500 flex items-center justify-center shadow-md shadow-teal-500/20">
+                        <Calendar className="w-6 h-6 text-white" />
                       </div>
                       <h2 className="text-2xl md:text-3xl font-black text-stone-900">
                         {isHindi ? "इस भजन को गाने के त्यौहार और अवसर" : "Festivals & Occasions to Sing This Bhajan"}
@@ -864,8 +991,8 @@ const AartiDetailPage = () => {
                     </div>
                     <ul className="space-y-4">
                       {aarti.festivals.map((occasion: string, i: number) => (
-                        <li key={i} className="flex items-start gap-3 text-stone-700 text-lg leading-relaxed">
-                          <span className="w-2.5 h-2.5 rounded-full bg-orange-500 mt-2.5 shrink-0" />
+                        <li key={i} className="flex items-start gap-3.5 text-stone-700 text-lg leading-relaxed group/li">
+                          <span className="w-2.5 h-2.5 rounded-full bg-gradient-to-r from-orange-500 to-amber-500 mt-2.5 shrink-0 shadow-xs group-hover/li:scale-120 transition-transform" />
                           <span>{occasion}</span>
                         </li>
                       ))}
@@ -875,17 +1002,17 @@ const AartiDetailPage = () => {
 
                 {/* What This Bhajan Teaches Us */}
                 {hasContent(aarti.teachings) && (
-                  <div className="bg-white rounded-[32px] p-8 md:p-12 shadow-sm border border-orange-100">
+                  <div className="bg-white/90 backdrop-blur-md rounded-[32px] p-8 md:p-12 shadow-[0_8px_30px_rgb(0,0,0,0.015)] border border-orange-100/70 hover:shadow-[0_20px_50px_rgba(249,115,22,0.03)] hover:border-orange-200/50 transition-all duration-500">
                     <div className="flex items-center gap-3 mb-6">
-                      <div className="w-12 h-12 rounded-2xl bg-orange-100 flex items-center justify-center">
-                        <Sparkles className="w-6 h-6 text-orange-600" />
+                      <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-500 to-yellow-500 flex items-center justify-center shadow-md shadow-orange-500/20">
+                        <Award className="w-6 h-6 text-white" />
                       </div>
                       <h2 className="text-2xl md:text-3xl font-black text-stone-900">
                         {isHindi ? "यह भजन हमें क्या सिखाता है" : "What This Bhajan Teaches Us"}
                       </h2>
                     </div>
                     <div
-                      className="text-stone-700 leading-relaxed text-lg prose prose-stone max-w-none"
+                      className="text-stone-700 leading-relaxed text-lg prose prose-stone max-w-none [&_strong]:text-orange-950 [&_strong]:font-black [&_strong]:block [&_strong]:text-xl [&_strong]:mt-8 [&_strong]:mb-3 [&_strong]:border-l-4 [&_strong]:border-orange-500 [&_strong]:pl-3 [&_strong:first-of-type]:mt-2 [&_p]:mb-4"
                       dangerouslySetInnerHTML={{ __html: aarti.teachings }}
                     />
                   </div>
@@ -916,47 +1043,16 @@ const AartiDetailPage = () => {
                 </div>
               )} */}
 
-                {/* Watch Video */}
-                {aarti.videoUrl && (
-                  <div className="bg-white rounded-[32px] p-8 md:p-12 shadow-sm border border-orange-100">
-                    <div className="flex items-center gap-3 mb-6">
-                      <div className="w-12 h-12 rounded-2xl bg-orange-100 flex items-center justify-center">
-                        <Video className="w-6 h-6 text-orange-600" />
-                      </div>
-                      <h2 className="text-2xl md:text-3xl font-black text-stone-900">
-                        {isHindi ? `${aarti.title.hindi || aarti.title.english} का वीडियो देखें` : `Watch ${aarti.title.english} Video`}
-                      </h2>
-                    </div>
-                    <div className="relative rounded-3xl overflow-hidden shadow-lg aspect-video max-w-3xl mx-auto border border-orange-100 bg-black">
-                      {isYouTubeUrl(aarti.videoUrl) ? (
-                        <iframe
-                          src={getEmbedUrl(aarti.videoUrl)}
-                          title={aarti.title.english}
-                          className="absolute inset-0 w-full h-full"
-                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                          allowFullScreen
-                        ></iframe>
-                      ) : (
-                        <video
-                          src={getResolvedVideoUrl(aarti.videoUrl)}
-                          controls
-                          playsInline
-                          preload="auto"
-                          className="absolute inset-0 w-full h-full object-contain"
-                        />
-                      )}
-                    </div>
-                  </div>
-                )}
+
 
 
 
                 {/* Frequently Asked Questions */}
                 {aarti.faqs && aarti.faqs.length > 0 && (
-                  <div className="bg-white rounded-[32px] p-8 md:p-12 shadow-sm border border-orange-100">
+                  <div className="bg-white/90 backdrop-blur-md rounded-[32px] p-8 md:p-12 shadow-[0_8px_30px_rgb(0,0,0,0.015)] border border-orange-100/70 hover:shadow-[0_20px_50px_rgba(249,115,22,0.03)] hover:border-orange-200/50 transition-all duration-500">
                     <div className="flex items-center gap-3 mb-8">
-                      <div className="w-12 h-12 rounded-2xl bg-orange-100 flex items-center justify-center">
-                        <HelpCircle className="w-6 h-6 text-orange-600" />
+                      <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center shadow-md shadow-blue-500/20">
+                        <HelpCircle className="w-6 h-6 text-white" />
                       </div>
                       <h2 className="text-2xl md:text-3xl font-black text-stone-900">
                         {isHindi ? "अक्सर पूछे जाने वाले प्रश्न (FAQs)" : "Frequently Asked Questions (FAQs)"}
@@ -964,11 +1060,11 @@ const AartiDetailPage = () => {
                     </div>
                     <div className="space-y-4">
                       {aarti.faqs.map((faq: any, i: number) => (
-                        <div key={i} className="border border-orange-100 rounded-2xl bg-stone-50/30 overflow-hidden shadow-xs">
-                          <h3 className="text-lg font-black text-stone-900 p-5 bg-stone-50/50 flex justify-between items-center select-none leading-snug">
+                        <div key={i} className="border border-orange-100/70 rounded-2xl bg-stone-50/20 overflow-hidden shadow-xs hover:border-orange-200/60 transition-all duration-300">
+                          <h3 className="text-lg font-black text-stone-900 p-5 bg-stone-50/40 flex justify-between items-center select-none leading-snug">
                             {faq.question}
                           </h3>
-                          <div className="p-5 border-t border-orange-50/50 text-stone-600 leading-relaxed text-base">
+                          <div className="p-5 border-t border-orange-50/40 text-stone-600 leading-relaxed text-base bg-white/40">
                             {faq.answer || "Answer not available."}
                           </div>
                         </div>
@@ -980,8 +1076,8 @@ const AartiDetailPage = () => {
             ) : (
               /* LEGACY LAYOUT FALLBACK */
               <div className="space-y-10">
-                {(aarti.sections || [])
-                  .filter((section: any) => {
+                {(() => {
+                  const filtered = (aarti.sections || []).filter((section: any) => {
                     const headingEnglish = (section.heading?.english || "").toLowerCase();
                     const headingHindi = (section.heading?.hindi || "").toLowerCase();
 
@@ -1016,55 +1112,100 @@ const AartiDetailPage = () => {
                       }
                     }
                     return true;
-                  })
-                  .map((section: any, index: number) => (
-                    <div
-                      key={index}
-                      className="bg-white rounded-[32px] p-8 md:p-10 shadow-sm border border-orange-100"
-                    >
-                      {/* Heading */}
-                      <div className="flex items-center gap-3 mb-8">
-                        <div className="w-12 h-12 rounded-2xl bg-orange-100 flex items-center justify-center">
-                          {section.type === "lyrics" || section.type === "hinglish" ? (
-                            <BookOpen className="w-6 h-6 text-orange-600" />
-                          ) : (
-                            <Sparkles className="w-6 h-6 text-orange-600" />
-                          )}
-                        </div>
+                  });
 
-                        <div>
-                          <h2 className="text-2xl md:text-3xl font-black text-stone-900">
-                            {getDynamicSectionHeading(section, isHindi, aarti)}
-                          </h2>
-                        </div>
-                      </div>
+                  // Find index of last lyrics section
+                  let lastLyricsIndex = -1;
+                  let firstLyricsIndex = -1;
+                  filtered.forEach((section: any, idx: number) => {
+                    if (section.type === "lyrics" || section.type === "hinglish") {
+                      lastLyricsIndex = idx;
+                      if (firstLyricsIndex === -1) {
+                        firstLyricsIndex = idx;
+                      }
+                    }
+                  });
 
-                      {/* Content */}
-                      <div className={(section.type === "lyrics" || section.type === "hinglish") ? "space-y-4 text-center" : "space-y-5 text-left text-stone-700 leading-relaxed text-lg prose prose-stone max-w-none"}>
-                        {(isHindi
-                          ? section.content.hindi
-                          : section.content.english
-                        )?.map((line: string, i: number) => (
-                          <p
-                            key={i}
-                            className={
-                              (section.type === "lyrics" || section.type === "hinglish")
-                                ? "text-lg md:text-2xl font-semibold text-stone-800 leading-relaxed"
-                                : "text-stone-700 leading-relaxed text-lg"
-                            }
-                          >
-                            {line}
-                          </p>
-                        ))}
-                      </div>
+                  return (
+                    <div className="space-y-12">
+                      {firstLyricsIndex === -1 && renderVideoCard("block mb-12")}
+                      {filtered.map((section: any, index: number) => {
+                        const isLyrics = section.type === "lyrics" || section.type === "hinglish";
+                        return (
+                          <Fragment key={index}>
+                            {index === firstLyricsIndex && renderVideoCard("block mb-12")}
+                            <div
+                              className={isLyrics
+                                ? "bg-gradient-to-br from-amber-50/60 via-orange-50/30 to-amber-50/50 rounded-[32px] p-8 md:p-12 shadow-[0_8px_30px_rgb(0,0,0,0.01)] border border-amber-200/50 relative overflow-hidden group hover:shadow-[0_20px_50px_rgba(245,158,11,0.06)] hover:border-amber-300 transition-all duration-500"
+                                : "bg-white/90 backdrop-blur-md rounded-[32px] p-8 md:p-12 shadow-[0_8px_30px_rgb(0,0,0,0.015)] border border-orange-100/70 hover:shadow-[0_20px_50px_rgba(249,115,22,0.03)] hover:border-orange-200/50 transition-all duration-500"
+                              }
+                            >
+                              {isLyrics && (
+                                <>
+                                  {/* Decorative gold frame corners */}
+                                  <div className="absolute top-4 left-4 w-6 h-6 border-t-2 border-l-2 border-amber-400 opacity-60 group-hover:opacity-100 transition-opacity pointer-events-none" />
+                                  <div className="absolute top-4 right-4 w-6 h-6 border-t-2 border-r-2 border-amber-400 opacity-60 group-hover:opacity-100 transition-opacity pointer-events-none" />
+                                  <div className="absolute bottom-4 left-4 w-6 h-6 border-b-2 border-l-2 border-amber-400 opacity-60 group-hover:opacity-100 transition-opacity pointer-events-none" />
+                                  <div className="absolute bottom-4 right-4 w-6 h-6 border-b-2 border-r-2 border-amber-400 opacity-60 group-hover:opacity-100 transition-opacity pointer-events-none" />
+                                </>
+                              )}
+
+                              {/* Heading */}
+                              <div className="flex items-center gap-3 mb-8">
+                                <div className={`w-12 h-12 rounded-2xl flex items-center justify-center shadow-md ${
+                                  isLyrics 
+                                    ? "bg-gradient-to-br from-red-600 to-orange-500 shadow-orange-500/20" 
+                                    : "bg-gradient-to-br from-orange-500 to-amber-500 shadow-orange-500/20"
+                                }`}>
+                                  {isLyrics ? (
+                                    <Music className="w-6 h-6 text-white" />
+                                  ) : (
+                                    <Sparkles className="w-6 h-6 text-white" />
+                                  )}
+                                </div>
+
+                                <div>
+                                  <h2 className="text-2xl md:text-3xl font-black text-stone-900">
+                                    {getDynamicSectionHeading(section, isHindi, aarti)}
+                                  </h2>
+                                </div>
+                              </div>
+
+                              {/* Content */}
+                              <div className={isLyrics ? "space-y-4 text-center" : "space-y-5 text-left text-stone-700 leading-relaxed text-lg prose prose-stone max-w-none [&_strong]:text-orange-950 [&_strong]:font-black [&_strong]:block [&_strong]:text-xl [&_strong]:mt-8 [&_strong]:mb-3 [&_strong]:border-l-4 [&_strong]:border-orange-500 [&_strong]:pl-3 [&_strong:first-of-type]:mt-2 [&_p]:mb-4"}>
+                                {(isHindi
+                                  ? section.content.hindi
+                                  : section.content.english
+                                )?.map((line: string, i: number) => (
+                                  <p
+                                    key={i}
+                                    className={
+                                      isLyrics
+                                        ? (section.type === "lyrics" 
+                                            ? "text-lg md:text-2xl font-extrabold text-stone-900 leading-loose tracking-wide"
+                                            : "text-lg md:text-xl font-semibold text-stone-800 leading-loose italic"
+                                          )
+                                        : "text-stone-700 leading-relaxed text-lg"
+                                    }
+                                  >
+                                    {line}
+                                  </p>
+                                ))}
+                              </div>
+                            </div>
+                          </Fragment>
+                        );
+                      })}
                     </div>
-                  ))}
+                  );
+                })()}
               </div>
             )}
           </div>
 
           {/* Right Sidebar */}
-          <div className="w-full lg:w-[400px] shrink-0 space-y-8 sticky top-32">
+          {hasSidebarContent && (
+            <div className="w-full lg:w-[400px] shrink-0 space-y-8 lg:sticky lg:top-56">
             {/* Related Aartis */}
             {suggestedAartis.length > 0 && (
               <div className="bg-white rounded-[32px] p-6 shadow-sm border border-orange-100">
@@ -1078,17 +1219,10 @@ const AartiDetailPage = () => {
                     const foundRaw = isString ? allAartis.find((a: any) => a.slug === slug) : null;
                     const found = foundRaw ? getTranslatedAarti(foundRaw, isHindi) : null;
 
-                    // const title = found 
-                    //   ? (isHindi ? found.title?.hindi : found.title?.english) || found.title?.english || found.title
-                    //   : isString ? formatSlug(item) : item.title;
-
                     const title = found
                       ? (isHindi ? found.title?.hindi : found.title?.english) || found.title?.english || found.title?.hindi || ""
                       : isString ? formatSlug(item) : (typeof item.title === 'string' ? item.title : item.title?.english || "");
 
-                    // const deity = found 
-                    //   ? (isHindi ? found.deity?.hindi : found.deity?.english) || found.deity?.english || found.deity
-                    //   : isString ? "" : item.deity;
                     const deity = found
                       ? (isHindi ? found.deity?.hindi : found.deity?.english) || found.deity?.english || found.deity?.hindi || ""
                       : isString ? "" : (typeof item.deity === 'string' ? item.deity : item.deity?.english || "");
@@ -1096,8 +1230,8 @@ const AartiDetailPage = () => {
                     const thumbnail = found ? found.thumbnail : (isString ? "" : item.thumbnail);
 
                     return (
-                      <div key={i} className="bg-stone-50 rounded-3xl overflow-hidden border border-orange-100 shadow-sm flex flex-col group hover:shadow-md transition-all duration-300">
-                        <div className="h-40 overflow-hidden relative bg-stone-200">
+                      <div key={i} className="bg-[#FCF8F2] rounded-3xl overflow-hidden border border-orange-100 shadow-sm flex flex-col group hover:shadow-md transition-all duration-300">
+                        <div className="h-40 overflow-hidden relative bg-amber-50">
                           {thumbnail ? (
                             <img src={thumbnail} alt={title} className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" />
                           ) : (
@@ -1138,14 +1272,6 @@ const AartiDetailPage = () => {
                     const foundRaw = isString ? allAartis.find((a: any) => a.slug === slug) : null;
                     const found = foundRaw ? getTranslatedAarti(foundRaw, isHindi) : null;
 
-                    // const title = found 
-                    //   ? (isHindi ? found.title?.hindi : found.title?.english) || found.title?.english || found.title
-                    //   : isString ? formatSlug(item) : item.title;
-
-                    // const deity = found 
-                    //   ? (isHindi ? found.deity?.hindi : found.deity?.english) || found.deity?.english || found.deity
-                    //   : isString ? "" : item.deity;
-
                     const title = found
                       ? (isHindi ? found.title?.hindi : found.title?.english) || found.title?.english || found.title?.hindi || ""
                       : isString ? formatSlug(item) : (typeof item.title === 'string' ? item.title : item.title?.english || "");
@@ -1156,8 +1282,8 @@ const AartiDetailPage = () => {
                     const thumbnail = found ? found.thumbnail : (isString ? "" : item.thumbnail);
 
                     return (
-                      <div key={i} className="bg-stone-50 rounded-3xl overflow-hidden border border-orange-100 shadow-sm flex flex-col group hover:shadow-md transition-all duration-300">
-                        <div className="h-40 overflow-hidden relative bg-stone-200">
+                      <div key={i} className="bg-[#FCF8F2] rounded-3xl overflow-hidden border border-orange-100 shadow-sm flex flex-col group hover:shadow-md transition-all duration-300">
+                        <div className="h-40 overflow-hidden relative bg-amber-50">
                           {thumbnail ? (
                             <img src={thumbnail} alt={title} className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" />
                           ) : (
@@ -1184,6 +1310,7 @@ const AartiDetailPage = () => {
                 </div>
               </div>
             )}
+
 
             {/* Related Temples */}
             {aarti.relatedTemples && aarti.relatedTemples.length > 0 && (
@@ -1351,6 +1478,7 @@ const AartiDetailPage = () => {
               </div>
             )}
           </div>
+          )}
         </div>
 
 

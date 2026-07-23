@@ -63,7 +63,7 @@ const AartiPage = () => {
   const filteredAarties = aarties.filter((aarti: any) => {
     // 1. Search Query
     const searchLower = searchQuery.toLowerCase();
-    const matchesSearch = 
+    const matchesSearch =
       (aarti.title?.english || "").toLowerCase().includes(searchLower) ||
       (aarti.title?.hindi || "").toLowerCase().includes(searchLower) ||
       (aarti.deity?.english || "").toLowerCase().includes(searchLower) ||
@@ -76,13 +76,13 @@ const AartiPage = () => {
     const englishTitle = (aarti.title?.english || "").toLowerCase();
     const hindiTitle = (aarti.title?.hindi || "").toLowerCase();
     const tags = (aarti.tags || []).map((t: string) => t.toLowerCase());
-    
+
     const isAarti = aarti.type
       ? aarti.type === "aarti"
-      : (englishTitle.includes("aarti") || 
-         hindiTitle.includes("आरती") || 
-         tags.includes("aarti") || 
-         tags.includes("आरती"));
+      : (englishTitle.includes("aarti") ||
+        hindiTitle.includes("आरती") ||
+        tags.includes("aarti") ||
+        tags.includes("आरती"));
 
     if (filterType === "aarti") return isAarti;
     if (filterType === "bhajan") return !isAarti;
@@ -92,8 +92,8 @@ const AartiPage = () => {
   return (
     <div className="min-h-screen flex flex-col bg-stone-50">
       <SEO
-        title="Aarti & Bhajan Collection"
-        description="Explore devotional Aartis, Bhajans, lyrics, meanings, and spiritual significance."
+        title="Bhajan, Aarti Lyrics & Devotional Songs | Naman Darshan"
+        description="Listen to Hindu bhajans, aartis, lyrics and devotional songs dedicated to Shiva, Krishna, Ram, Hanuman, Durga and many other deities."
         keywords={[
           "Aarti",
           "Bhajan",
@@ -140,12 +140,11 @@ const AartiPage = () => {
               </div>
 
               <h1 className="text-4xl md:text-6xl font-black tracking-tight leading-tight mb-6">
-                Aarti & Bhajan Collection
+                Hindu Aarti, Bhajan Lyrics, Audio & Devotional Songs
               </h1>
 
               <p className="max-w-3xl mx-auto text-orange-50 text-lg leading-relaxed">
-                Explore sacred Aartis, Bhajans, devotional lyrics, meanings, and
-                spiritual significance in both Hindi and English.
+                Explore thousands of Hindu bhajans, aarti lyrics, devotional songs, chalisas, mantras, audio and videos in Hindi and English for every deity and festival.
               </p>
             </div>
           </div>
@@ -210,34 +209,33 @@ const AartiPage = () => {
               <div className="flex flex-wrap items-center gap-3">
                 {[
                   { id: "all", label: "All", count: aarties.length },
-                  { 
-                    id: "aarti", 
-                    label: "Aarti", 
+                  {
+                    id: "aarti",
+                    label: "Aarti",
                     count: aarties.filter((a: any) => {
                       const et = (a.title?.english || "").toLowerCase();
                       const ht = (a.title?.hindi || "").toLowerCase();
                       const tg = (a.tags || []).map((t: string) => t.toLowerCase());
                       return et.includes("aarti") || ht.includes("आरती") || tg.includes("aarti") || tg.includes("आरती");
-                    }).length 
+                    }).length
                   },
-                  { 
-                    id: "bhajan", 
-                    label: "Bhajan", 
+                  {
+                    id: "bhajan",
+                    label: "Bhajan",
                     count: aarties.filter((a: any) => {
                       const et = (a.title?.english || "").toLowerCase();
                       const ht = (a.title?.hindi || "").toLowerCase();
                       const tg = (a.tags || []).map((t: string) => t.toLowerCase());
                       return !(et.includes("aarti") || ht.includes("आरती") || tg.includes("aarti") || tg.includes("आरती"));
-                    }).length 
+                    }).length
                   }
                 ].map((option) => (
                   <label
                     key={option.id}
-                    className={`flex items-center gap-3 px-5 py-2.5 rounded-xl border text-sm font-black cursor-pointer transition-all duration-300 select-none ${
-                      filterType === option.id
-                        ? "bg-orange-500 border-orange-500 text-white shadow-md shadow-orange-100/50"
-                        : "bg-white border-stone-200 text-stone-600 hover:bg-stone-50 hover:border-stone-300"
-                    }`}
+                    className={`flex items-center gap-3 px-5 py-2.5 rounded-xl border text-sm font-black cursor-pointer transition-all duration-300 select-none ${filterType === option.id
+                      ? "bg-orange-500 border-orange-500 text-white shadow-md shadow-orange-100/50"
+                      : "bg-white border-stone-200 text-stone-600 hover:bg-stone-50 hover:border-stone-300"
+                      }`}
                   >
                     <div className="relative flex items-center justify-center">
                       <input
@@ -248,11 +246,10 @@ const AartiPage = () => {
                         onChange={() => setFilterType(option.id as any)}
                         className="sr-only"
                       />
-                      <div className={`w-4.5 h-4.5 rounded-full border-2 flex items-center justify-center transition-all ${
-                        filterType === option.id
-                          ? "border-white bg-white"
-                          : "border-stone-300 bg-stone-50"
-                      }`}>
+                      <div className={`w-4.5 h-4.5 rounded-full border-2 flex items-center justify-center transition-all ${filterType === option.id
+                        ? "border-white bg-white"
+                        : "border-stone-300 bg-stone-50"
+                        }`}>
                         {filterType === option.id && (
                           <div className="w-2 h-2 rounded-full bg-orange-600" />
                         )}
