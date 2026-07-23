@@ -5,7 +5,7 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 
-import { Flame, BookOpen, Languages, Sparkles, Play, Pause, Music, Volume2, HelpCircle, ArrowRight, Video, Heart, Clock, Calendar, Award } from "lucide-react";
+import { Flame, BookOpen, Languages, Sparkles, Play, Pause, Music, Volume2, HelpCircle, ArrowRight, Video, Heart, Clock, Calendar, Award, ChevronDown, ChevronUp } from "lucide-react";
 import { getApiUrl } from "@/utils/api";
 import { Button } from "react-day-picker";
 
@@ -250,6 +250,8 @@ const AartiDetailPage = () => {
 
   // true = hindi | false = english
   const [isHindi, setIsHindi] = useState(true);
+  const [isLyricsExpanded, setIsLyricsExpanded] = useState(false);
+  const [isRomanLyricsExpanded, setIsRomanLyricsExpanded] = useState(false);
 
   const [loading, setLoading] = useState(true);
 
@@ -746,7 +748,7 @@ const AartiDetailPage = () => {
 
                 {/* Hindi Lyrics Section */}
                 {hasContent(aarti.lyricsHindi) && (isHindi || !aarti.lyricsRoman) && (
-                  <div className="bg-gradient-to-br from-amber-50/60 via-orange-50/30 to-amber-50/50 rounded-[32px] p-8 md:p-12 shadow-[0_8px_30px_rgb(0,0,0,0.01)] border border-amber-200/50 relative overflow-hidden group hover:shadow-[0_20px_50px_rgba(245,158,11,0.06)] hover:border-amber-300 transition-all duration-500">
+                  <div className="bg-gradient-to-br from-amber-50/60 via-orange-50/30 to-amber-50/50 rounded-[32px] p-8 md:p-12 shadow-[0_8px_30px_rgb(0,0,0,0.01)] border border-amber-200/50 relative group hover:shadow-[0_20px_50px_rgba(245,158,11,0.06)] hover:border-amber-300 transition-all duration-500">
                     {/* Decorative gold frame corners */}
                     <div className="absolute top-4 left-4 w-6 h-6 border-t-2 border-l-2 border-amber-400 opacity-60 group-hover:opacity-100 transition-opacity pointer-events-none" />
                     <div className="absolute top-4 right-4 w-6 h-6 border-t-2 border-r-2 border-amber-400 opacity-60 group-hover:opacity-100 transition-opacity pointer-events-none" />
@@ -761,26 +763,52 @@ const AartiDetailPage = () => {
                         {isHindi ? `${aarti.title.hindi || aarti.title.english} हिंदी लिरिक्स` : `${aarti.title.english} Hindi Lyrics`}
                       </h2>
                     </div>
-                    {/<[a-z][\s\S]*>/i.test(aarti.lyricsHindi) ? (
-                      <div
-                        className="text-stone-900 leading-relaxed text-xl md:text-2xl font-extrabold text-center prose prose-stone max-w-none [&_p]:text-center [&_p]:mb-4 [&_p]:font-extrabold [&_p]:text-stone-900 [&_p]:leading-loose [&_p]:tracking-wide"
-                        dangerouslySetInnerHTML={{ __html: aarti.lyricsHindi }}
-                      />
-                    ) : (
-                      <div className="space-y-4 text-center">
-                        {aarti.lyricsHindi.split("\n").map((line: string, i: number) => (
-                          <p key={i} className="text-lg md:text-2xl font-extrabold text-stone-900 leading-loose tracking-wide">
-                            {line}
-                          </p>
-                        ))}
-                      </div>
-                    )}
+
+                    <div className={`relative transition-all duration-500 overflow-hidden ${!isLyricsExpanded ? "max-h-[380px]" : "max-h-none"}`}>
+                      {/<[a-z][\s\S]*>/i.test(aarti.lyricsHindi) ? (
+                        <div
+                          className="text-stone-900 leading-relaxed text-xl md:text-2xl font-extrabold text-center prose prose-stone max-w-none [&_p]:text-center [&_p]:mb-4 [&_p]:font-extrabold [&_p]:text-stone-900 [&_p]:leading-loose [&_p]:tracking-wide"
+                          dangerouslySetInnerHTML={{ __html: aarti.lyricsHindi }}
+                        />
+                      ) : (
+                        <div className="space-y-4 text-center">
+                          {aarti.lyricsHindi.split("\n").map((line: string, i: number) => (
+                            <p key={i} className="text-lg md:text-2xl font-extrabold text-stone-900 leading-loose tracking-wide">
+                              {line}
+                            </p>
+                          ))}
+                        </div>
+                      )}
+
+                      {!isLyricsExpanded && (
+                        <div className="absolute bottom-0 left-0 right-0 h-44 bg-gradient-to-t from-amber-50/95 via-amber-50/80 to-transparent pointer-events-none" />
+                      )}
+                    </div>
+
+                    <div className="mt-6 flex justify-center relative z-10">
+                      <button
+                        onClick={() => setIsLyricsExpanded(!isLyricsExpanded)}
+                        className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 text-white font-bold text-base md:text-lg shadow-lg shadow-orange-500/25 hover:shadow-orange-500/40 transition-all duration-300 active:scale-95 cursor-pointer"
+                      >
+                        {isLyricsExpanded ? (
+                          <>
+                            {isHindi ? "कम दिखाएं" : "Show Less"}
+                            <ChevronUp className="w-5 h-5" />
+                          </>
+                        ) : (
+                          <>
+                            {isHindi ? "और पढ़ें (Read More)" : "Read Full Lyrics"}
+                            <ChevronDown className="w-5 h-5 animate-bounce" />
+                          </>
+                        )}
+                      </button>
+                    </div>
                   </div>
                 )}
 
                 {/* Roman Hindi Lyrics Section */}
                 {hasContent(aarti.lyricsRoman) && (!isHindi || !aarti.lyricsHindi) && (
-                  <div className="bg-gradient-to-br from-amber-50/60 via-orange-50/30 to-amber-50/50 rounded-[32px] p-8 md:p-12 shadow-[0_8px_30px_rgb(0,0,0,0.01)] border border-amber-200/50 relative overflow-hidden group hover:shadow-[0_20px_50px_rgba(245,158,11,0.06)] hover:border-amber-300 transition-all duration-500">
+                  <div className="bg-gradient-to-br from-amber-50/60 via-orange-50/30 to-amber-50/50 rounded-[32px] p-8 md:p-12 shadow-[0_8px_30px_rgb(0,0,0,0.01)] border border-amber-200/50 relative group hover:shadow-[0_20px_50px_rgba(245,158,11,0.06)] hover:border-amber-300 transition-all duration-500">
                     {/* Decorative gold frame corners */}
                     <div className="absolute top-4 left-4 w-6 h-6 border-t-2 border-l-2 border-amber-400 opacity-60 group-hover:opacity-100 transition-opacity pointer-events-none" />
                     <div className="absolute top-4 right-4 w-6 h-6 border-t-2 border-r-2 border-amber-400 opacity-60 group-hover:opacity-100 transition-opacity pointer-events-none" />
@@ -795,20 +823,46 @@ const AartiDetailPage = () => {
                         {isHindi ? `${aarti.title.hindi || aarti.title.english} अंग्रेजी (Transliteration) में` : `${aarti.title.english} Transliteration Lyrics in English`}
                       </h2>
                     </div>
-                    {/<[a-z][\s\S]*>/i.test(aarti.lyricsRoman) ? (
-                      <div
-                        className="text-stone-700 leading-relaxed text-lg md:text-xl font-semibold italic text-center prose prose-stone max-w-none [&_p]:text-center [&_p]:mb-4 [&_p]:font-semibold [&_p]:text-stone-800 [&_p]:leading-loose"
-                        dangerouslySetInnerHTML={{ __html: aarti.lyricsRoman }}
-                      />
-                    ) : (
-                      <div className="space-y-4 text-center">
-                        {aarti.lyricsRoman.split("\n").map((line: string, i: number) => (
-                          <p key={i} className="text-lg md:text-xl font-semibold text-stone-800 leading-loose italic">
-                            {line}
-                          </p>
-                        ))}
-                      </div>
-                    )}
+
+                    <div className={`relative transition-all duration-500 overflow-hidden ${!isRomanLyricsExpanded ? "max-h-[380px]" : "max-h-none"}`}>
+                      {/<[a-z][\s\S]*>/i.test(aarti.lyricsRoman) ? (
+                        <div
+                          className="text-stone-700 leading-relaxed text-lg md:text-xl font-semibold italic text-center prose prose-stone max-w-none [&_p]:text-center [&_p]:mb-4 [&_p]:font-semibold [&_p]:text-stone-800 [&_p]:leading-loose"
+                          dangerouslySetInnerHTML={{ __html: aarti.lyricsRoman }}
+                        />
+                      ) : (
+                        <div className="space-y-4 text-center">
+                          {aarti.lyricsRoman.split("\n").map((line: string, i: number) => (
+                            <p key={i} className="text-lg md:text-xl font-semibold text-stone-800 leading-loose italic">
+                              {line}
+                            </p>
+                          ))}
+                        </div>
+                      )}
+
+                      {!isRomanLyricsExpanded && (
+                        <div className="absolute bottom-0 left-0 right-0 h-44 bg-gradient-to-t from-amber-50/95 via-amber-50/80 to-transparent pointer-events-none" />
+                      )}
+                    </div>
+
+                    <div className="mt-6 flex justify-center relative z-10">
+                      <button
+                        onClick={() => setIsRomanLyricsExpanded(!isRomanLyricsExpanded)}
+                        className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 text-white font-bold text-base md:text-lg shadow-lg shadow-orange-500/25 hover:shadow-orange-500/40 transition-all duration-300 active:scale-95 cursor-pointer"
+                      >
+                        {isRomanLyricsExpanded ? (
+                          <>
+                            {isHindi ? "कम दिखाएं" : "Show Less"}
+                            <ChevronUp className="w-5 h-5" />
+                          </>
+                        ) : (
+                          <>
+                            {isHindi ? "और पढ़ें (Read More)" : "Read Full Lyrics"}
+                            <ChevronDown className="w-5 h-5 animate-bounce" />
+                          </>
+                        )}
+                      </button>
+                    </div>
                   </div>
                 )}
 
