@@ -53,6 +53,9 @@ const PrasadamDetails = () => {
     mobile: "",
     email: "",
     whatsapp: "",
+    pincode: "",
+    state: "",
+    city: "",
     address: "",
   });
 
@@ -154,23 +157,26 @@ const PrasadamDetails = () => {
     //   return;
     // }
 
-    const orderData = {
-      type: "prasadam",
-      serviceId: slug,
-      serviceName: prasadam.title,
-      userDetails: {
-        name: formData.name,
-        mobile: formData.mobile,
-        email: formData.email,
-        whatsapp: formData.whatsapp,
-        address: formData.address,
-      },
-      bookingDetails: {
-        prasadamId: prasadam.id,
-        quantity: quantity,
-      },
-    };
-
+   const orderData = {
+  type: "prasadam",
+  serviceId: slug,
+  serviceName: prasadam.title,
+  userDetails: {
+    name: formData.name,
+    mobile: formData.mobile,
+    email: formData.email,
+    whatsapp: formData.whatsapp,
+    address: formData.address,
+    city: formData.city,
+    pincode: formData.pincode,
+    state: formData.state,
+  
+  },
+  bookingDetails: {
+    prasadamId: prasadam.id,
+    quantity: quantity,
+  },
+};
     localStorage.setItem("phoneNumber", formData.mobile);
 
     try {
@@ -218,6 +224,9 @@ const PrasadamDetails = () => {
             mobile: "",
             email: "",
             whatsapp: "",
+            pincode: "",
+            state: "",
+            city: "",
             address: "",
           });
           setQuantity(1);
@@ -633,6 +642,64 @@ const PrasadamDetails = () => {
                         onChange={handleInputChange}
                       />
                     </div>
+                    <div className="grid grid-cols-2 gap-4">
+                    <div className="space-y-2">
+                         <Label
+                          htmlFor="pincode"
+                          className="text-stone-600 uppercase text-xs font-bold tracking-wider"
+    >
+      Pincode *
+    </Label>
+    <Input
+      id="pincode"
+      type="text"
+      inputMode="numeric"
+      pattern="[0-9]{6}"
+      maxLength={6}
+      required
+      className="h-12 rounded-xl bg-stone-50 border-stone-200"
+      placeholder="e.g. 110001"
+      value={formData.pincode}
+      onChange={handleInputChange}
+    />
+  </div>
+
+  <div className="space-y-2">
+    <Label
+      htmlFor="city"
+      className="text-stone-600 uppercase text-xs font-bold tracking-wider"
+    >
+      City *
+    </Label>
+    <Input
+      id="city"
+      type="text"
+      required
+      className="h-12 rounded-xl bg-stone-50 border-stone-200"
+      placeholder="e.g. New Delhi"
+      value={formData.city}
+      onChange={handleInputChange}
+    />
+  </div>
+          
+</div>
+<div className="space-y-2">
+            <Label
+             htmlFor="state"
+            className="text-stone-600 uppercase text-xs font-bold tracking-wider"
+            >
+              State *
+            </Label>
+            <Input
+             id="state"
+             type="text"
+             required
+             className="h-12 rounded-xl bg-stone-50 border-stone-200"
+             placeholder="e.g. Delhi"
+             value={formData.state}
+             onChange={handleInputChange}
+            />
+         </div>
 
                     <div className="space-y-2">
                       <Label
