@@ -213,8 +213,8 @@ const initializeRoutes = () => {
     // --- SEO Injection & Static Files ---
     const fs = require('fs');
 
-    // Helper function to inject meta tags
-    const injectMeta = (data, html) => {
+    // Helper function to inject meta tags & server-side self-canonical tags
+    const injectMeta = (data, html, reqPath = "/") => {
         let title = 'Naman Darshan';
         let description = 'Book your divine experience.';
         let image = 'https://namandarshan.com/assets/logo.png';
@@ -235,6 +235,16 @@ const initializeRoutes = () => {
             }
         }
 
+        // Compute clean self-canonical URL (HTTPS, no trailing slash for non-root)
+        let cleanPath = (reqPath || "/").split("?")[0].replace(/-+/g, "-");
+        if (cleanPath !== "/" && cleanPath.endsWith("/")) {
+            cleanPath = cleanPath.slice(0, -1);
+        }
+        const canonicalUrl = `https://namandarshan.com${cleanPath === "" ? "/" : cleanPath}`;
+
+        // Strip existing canonical tags to guarantee strictly ONE canonical tag per page
+        let cleanHtml = html.replace(/<link\s+rel=["']canonical["'][^>]*>/gi, "");
+
         const metaTags = `
             <title>${title}</title>
             <meta name="description" content="${description}" />
@@ -243,10 +253,11 @@ const initializeRoutes = () => {
             <meta property="og:description" content="${description}" />
             <meta property="og:image" content="${image}" />
             <meta property="twitter:card" content="summary_large_image" />
+            <link rel="canonical" href="${canonicalUrl}" />
             ${structuredData}
         `;
 
-        return html.replace('</head>', `${metaTags}</head>`);
+        return cleanHtml.replace('</head>', `${metaTags}</head>`);
     };
 
     // SEO Route for Temple Details
@@ -255,9 +266,6 @@ const initializeRoutes = () => {
             const Temple = require('../api/models/Temple');
             const param = req.params.slug;
 
-            // Logic to find temple by slug (handling "*-temple" suffix variations if necessary)
-            // Existing logic in temples.js suggests slug or id. Here we assume slug.
-            // We replicate the logic from temples.js slightly for robustness
             const possibleSlugs = [param];
             if (param.endsWith('-temple')) possibleSlugs.push(param.replace(/-temple$/, ''));
             else possibleSlugs.push(param + '-temple');
@@ -273,7 +281,7 @@ const initializeRoutes = () => {
                         console.error('Error reading index.html:', err);
                         return next();
                     }
-                    res.send(injectMeta(temple, data));
+                    res.send(injectMeta(temple, data, req.path));
                 });
             } else {
                 next();
@@ -289,9 +297,7 @@ const initializeRoutes = () => {
         try {
             const Darshan = require('../api/models/Darshan');
             const param = req.params.slug;
-            // Similar slug logic might be needed, but assuming direct slug match for now or just checking
             const darshan = await Darshan.findOne({
-                // Flexible slug matching if needed, or just regular slug
                 $or: [{ slug: param }, { _id: (mongoose.Types.ObjectId.isValid(param) ? param : null) }]
             });
 
@@ -304,7 +310,7 @@ const initializeRoutes = () => {
                         console.error('Error reading index.html:', err);
                         return next();
                     }
-                    res.send(injectMeta(darshan, data));
+                    res.send(injectMeta(darshan, data, req.path));
                 });
             } else {
                 next();
@@ -335,9 +341,17 @@ const initializeRoutes = () => {
         console.log('✓ Serving static frontend from:', BUILD_PATH);
         app.use(express.static(BUILD_PATH));
 
-        // Catch-all for SPA - use middleware instead of wildcard route for Express 5 compatibility
+        // Catch-all for SPA - inject server-side self-canonical tags
         app.use((req, res) => {
-            res.sendFile(path.resolve(BUILD_PATH, 'index.html'));
+            const indexFile = path.resolve(BUILD_PATH, 'index.html');
+            if (fs.existsSync(indexFile)) {
+                fs.readFile(indexFile, 'utf8', (err, data) => {
+                    if (err) return res.sendFile(indexFile);
+                    res.send(injectMeta(null, data, req.path));
+                });
+            } else {
+                res.status(404).send('Not Found');
+            }
         });
     } else {
         console.warn('⚠️ Frontend build NOT found. SPA catch-all route not registered.');

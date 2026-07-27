@@ -27,12 +27,10 @@ const SEO = ({
     const metaDescription = description || defaultDescription;
     const metaKeywords = Array.isArray(keywords) ? keywords.join(', ') : (keywords || defaultKeywords);
 
-    // Advanced Canonical Logic
+    // Advanced Self-Canonical Logic
     const getCanonicalUrl = (): string | null => {
-        if (typeof window === 'undefined') return null;
-
-        const urlParams = new URLSearchParams(window.location.search);
-        let path = window.location.pathname;
+        let path = typeof window !== 'undefined' ? window.location.pathname : '';
+        if (!path) return 'https://namandarshan.com/';
 
         // Clean path of multiple dashes and leading/trailing dashes in segments
         path = path.replace(/-+/g, '-');
@@ -40,52 +38,30 @@ const SEO = ({
             return segment.replace(/^-+/, '').replace(/-+$/, '');
         }).join('/');
 
-        const normPath = path.endsWith('/') ? path : `${path}/`;
-
-        // 1. Tracking Rule: If 'trk' parameter is present, canonical is the homepage
-        if (urlParams.has('trk')) {
-            return 'https://namandarshan.com/';
-        }
-
-        // 2. WordPress ID Rule: Omit canonical for numeric slugs (e.g., /temples/50)
+        // Omit canonical for numeric ID legacy slugs (e.g. /temples/50)
         if (/\/\d+\/?$/.test(path)) {
             return null;
         }
 
-        // 3. Mapping Rules from User Table
-        
-        // Root Pages
-        if (normPath === '/live-darshan/') return 'https://namandarshan.com/';
-
-
-        // Live Darshan -> Temple Mappings
-        const liveMappings: Record<string, string> = {
-            '/live-darshan/somnath-temple/': '/temples/somnath-temple',
-            '/live-darshan/kedarnath-temple/': '/temples/kedarnath-temple',
-            '/live-darshan/tirupati-balaji/': '/temples/tirupati-balaji-temple',
-            '/live-darshan/ram-mandir/': '/temples/ram-mandir',
-            '/live-darshan/mahakaleshwar/': '/temples/mahakaleshwar-temple',
-            '/live-darshan/badrinath-temple/': '/temples/badrinath-temple',
-            '/live-darshan/salasar-dham/': '/temples/salasar-dham-temple'
-        };
-
-        if (liveMappings[normPath]) {
-            return `https://namandarshan.com${liveMappings[normPath]}`;
-        }
-
-        // 4. Default Clean URL Rule: Remove trailing slashes for all paths except root
+        // Clean trailing slash for all paths except root '/'
         let cleanPath = path;
-        
         if (cleanPath !== '/' && cleanPath.endsWith('/')) {
             cleanPath = cleanPath.slice(0, -1);
         }
 
-        return `https://namandarshan.com${cleanPath}`;
+        return `https://namandarshan.com${cleanPath === '' ? '/' : cleanPath}`;
     };
 
     let canonicalUrl = url || getCanonicalUrl();
-    if (canonicalUrl && canonicalUrl !== 'https://namandarshan.com/' && canonicalUrl.endsWith('/')) {
-        canonicalUrl = canonicalUrl.slice(0, -1);
+    if (canonicalUrl) {
+        // Ensure canonical URL is fully qualified HTTPS
+        if (!canonicalUrl.startsWith('http')) {
+            canonicalUrl = `https://namandarshan.com${canonicalUrl.startsWith('/') ? '' : '/'}${canonicalUrl}`;
+        }
+        // Remove trailing slash for non-root paths
+        if (canonicalUrl !== 'https://namandarshan.com/' && canonicalUrl.endsWith('/')) {
+            canonicalUrl = canonicalUrl.slice(0, -1);
+        }
     }
 
     const renderStructuredData = (data: any) => {
