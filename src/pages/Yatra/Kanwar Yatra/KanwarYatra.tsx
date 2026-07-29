@@ -1,13 +1,15 @@
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
-import { Link } from "react-router-dom";
-import { useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import BookingModal from "@/components/booking/BookingModal";
-import { Calendar, Route, Droplets, Landmark, ArrowRight, Hotel } from "lucide-react";
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Calendar, Route, Droplets, Landmark, ArrowRight, Hotel, ShieldAlert, ShieldCheck, Clock, Info, ChevronDown, CheckCircle2, ExternalLink, X } from "lucide-react";
 
 const KanwarYatra = () => {
   const [searchParams, setSearchParams] = useSearchParams();
+  const [showFullAdvisory, setShowFullAdvisory] = useState(false);
   const formId = "kanwar-yatra-booking";
   const isBookingOpen = searchParams.get("form") === formId;
 
@@ -60,19 +62,79 @@ const KanwarYatra = () => {
     },
   ];
 
+  const advisorySchema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://namandarshan.com/kanwar-yatra#webpage",
+        "url": "https://namandarshan.com/kanwar-yatra",
+        "name": "Kanwar Yatra — Safe Darshan and Route Planning with Naman Darshan",
+        "description": "Advisory and route planning guide for Kanwar Yatra, including live route notes, time bands, safety protocols, family care, and assistance.",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Naman Darshan",
+          "url": "https://namandarshan.com"
+        },
+        "mainEntity": {
+          "@type": "Service",
+          "name": "Kanwar Yatra Safe Darshan & Route Planning Assistance",
+          "provider": {
+            "@type": "Organization",
+            "name": "Naman Darshan"
+          },
+          "description": "Route planning, real-time flow alerts, safe exits, and on-ground guidance for Kanwar Yatra pilgrims."
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://namandarshan.com/kanwar-yatra#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can you guarantee fast darshan?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. We provide respectful planning and on-ground assistance. Temple and administration rules prevail."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Best time today?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "We confirm day-of shoulder windows and route you accordingly."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where to stand?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "We share a safe-zone map and a fixed regroup point."
+            }
+          }
+        ]
+      }
+    ]
+  };
+
   return (
     <div className="min-h-screen flex flex-col bg-stone-50">
       <SEO
-        title="Kanwar Yatra 2026: Dates, Routes, Rules & Complete Guide"
-        description="Complete guide to Kanwar Yatra 2026. Discover start and end dates, major routes, essential rules, what to carry, and how to perform Jalabhishek from home."
+        title="Kanwar Yatra Darshan & Safe Route Planning"
+        description="Advisory and route planning guide for Kanwar Yatra, including live route notes, time bands, safety protocols, family care, and assistance."
         keywords={[
           "kanwar yatra 2026",
           "kanwar yatra date 2026",
-          "kanwar yatra start date 2026",
+          "kanwar yatra safe route planning",
+          "kanwar yatra darshan assistance",
           "sawan shivratri 2026",
           "kanwar yatra routes",
           "jalabhishek at home",
         ]}
+        url="https://namandarshan.com/kanwar-yatra"
+        schemas={[advisorySchema]}
       />
       <Header />
       <BookingModal
@@ -112,16 +174,15 @@ const KanwarYatra = () => {
       </div>
 
       <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl font-bold leading-tight text-white mb-6 drop-shadow-[0_4px_12px_rgba(0,0,0,0.85)]">
-        Kanwar Yatra 2026:{" "}
+        Kanwar Yatra —{" "}
         <span className="bg-gradient-to-r from-amber-300 via-orange-400 to-rose-400 bg-clip-text text-transparent font-extrabold">
-          Dates, Routes &amp; Rules
+          Safe Darshan &amp; Route Planning
         </span>{" "}
-        — Complete Guide
+        with Naman Darshan
       </h1>
 
       <p className="text-lg text-orange-50/90 leading-relaxed mb-8 max-w-xl drop-shadow-[0_2px_4px_rgba(0,0,0,0.85)]">
-        Everything a kanwariya needs to plan the journey — dates, routes,
-        rules, and how to do Jalabhishek even if you can't walk the yatra.
+        Everything a kanwariya needs to plan the journey — dates, routes, live alerts, personalized microplans, and on-ground safety assistance.
       </p>
 
       <div className="flex flex-col sm:flex-row sm:items-center gap-3 mb-8 w-full max-w-md sm:max-w-none">
@@ -148,17 +209,21 @@ const KanwarYatra = () => {
         </Link>
       </div>
 
-              <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-amber-100 font-semibold drop-shadow-[0_1.5px_3px_rgba(0,0,0,0.9)]">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 text-sm text-amber-100 font-semibold drop-shadow-[0_1.5px_3px_rgba(0,0,0,0.9)] max-w-xl">
                 <span className="flex items-center gap-2">
-                  <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-amber-500 flex-shrink-0" />
+                  Official Advisory &amp; Route Safety
+                </span>
+                <span className="flex items-center gap-2">
+                  <span className="h-1.5 w-1.5 rounded-full bg-amber-500 flex-shrink-0" />
                   Verified Shravan 2026 Dates
                 </span>
                 <span className="flex items-center gap-2">
-                  <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-amber-500 flex-shrink-0" />
                   Route Maps &amp; Rest Camps
                 </span>
                 <span className="flex items-center gap-2">
-                  <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-amber-500 flex-shrink-0" />
                   At-Home Jalabhishek Guide
                 </span>
               </div>
@@ -284,10 +349,14 @@ const KanwarYatra = () => {
           </aside>
 
           {/* ---------- MAIN CONTENT ---------- */}
-          <div className="min-w-0">
+          <div className="min-w-0 space-y-10">
+
+
+
+
 
             {/* What is Kanwar Yatra */}
-            <div className="text-xs uppercase tracking-widest font-semibold text-amber-700 mb-2">
+            <div className="text-xs uppercase tracking-widest font-semibold text-amber-700 mb-2 pt-4">
               What is Kanwar Yatra
             </div>
             <h2 className="font-serif text-3xl font-bold text-stone-900 mb-4">
@@ -305,7 +374,8 @@ const KanwarYatra = () => {
               all creation. Offering Ganga jal — the holiest of waters — to the Shiva
               lingam is an act of devotion, gratitude, and atonement.
             </p>
-            <p className="text-stone-700 leading-relaxed mb-14">
+
+            <p className="text-stone-700 leading-relaxed mb-6">
               The yatra draws the greatest crowds during Sawan Shivratri, when the
               offering of Ganga jal is considered most auspicious. Participants wear
               saffron or white, chant "Bol Bam" throughout the journey, and often
@@ -316,6 +386,36 @@ const KanwarYatra = () => {
               touch the ground from the moment the water is collected until it is
               offered.
             </p>
+
+            {/* Official Advisory Notice Banner Under 2nd Paragraph */}
+            <div className="bg-amber-50/90 border border-amber-200 rounded-2xl p-5 md:p-6 shadow-sm space-y-4 my-8">
+              <div className="flex flex-col sm:flex-row items-start gap-4">
+                <div className="w-8 h-8 rounded-full bg-amber-500 text-white flex items-center justify-center font-bold text-sm flex-shrink-0 mt-0.5">
+                  !
+                </div>
+                <div className="text-sm text-amber-950 space-y-1 leading-relaxed flex-grow">
+                  <span className="font-bold text-amber-900 text-base block">Official Advisory</span>
+                  <p>
+                    <strong>Note:</strong> This information is advisory and aligned with official sources. Final entry, timings, and policies are set by local administration and temple authorities. We never promise queue-jumping or guaranteed entry.
+                  </p>
+                </div>
+              </div>
+
+              {/* Popup Trigger Button Under Official Advisory */}
+              <div className="pt-3 border-t border-amber-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <span className="text-xs text-amber-900 font-medium flex items-center gap-1.5">
+                  <Info className="w-4 h-4 text-amber-600 flex-shrink-0" />
+                  Official route guidelines, water offerings, stay protocols & safety advisories
+                </span>
+                <Button
+                  onClick={() => setShowFullAdvisory(true)}
+                  className="bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-700 hover:to-orange-700 text-white font-semibold text-xs md:text-sm px-5 py-2.5 rounded-xl shadow-md transition-all flex items-center justify-center gap-2"
+                >
+                  <span>View Full Official Advisory Content</span>
+                  <ExternalLink className="w-4 h-4" />
+                </Button>
+              </div>
+            </div>
 
             {/* Who should undertake */}
             <div className="text-xs uppercase tracking-widest font-semibold text-amber-700 mb-2">
@@ -713,8 +813,40 @@ const KanwarYatra = () => {
           </aside>
         </div>
 
+        {/* Official Advisory Banner At End of Content */}
+        <div className="max-w-4xl mx-auto px-4 mt-12">
+          <div className="bg-amber-50/90 border border-amber-200 rounded-2xl p-5 md:p-6 shadow-sm space-y-4">
+            <div className="flex flex-col sm:flex-row items-start gap-4">
+              <div className="w-8 h-8 rounded-full bg-amber-500 text-white flex items-center justify-center font-bold text-sm flex-shrink-0 mt-0.5">
+                !
+              </div>
+              <div className="text-sm text-amber-950 space-y-1 leading-relaxed flex-grow">
+                <span className="font-bold text-amber-900 text-base block">Official Advisory</span>
+                <p>
+                  <strong>Note:</strong> This information is advisory and aligned with official sources. Final entry, timings, and policies are set by local administration and temple authorities. We never promise queue-jumping or guaranteed entry.
+                </p>
+              </div>
+            </div>
+
+            {/* Popup Trigger Button Under Official Advisory */}
+            <div className="pt-3 border-t border-amber-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <span className="text-xs text-amber-900 font-medium flex items-center gap-1.5">
+                <Info className="w-4 h-4 text-amber-600 flex-shrink-0" />
+                Official route guidelines, water offerings, stay protocols & safety advisories
+              </span>
+              <Button
+                onClick={() => setShowFullAdvisory(true)}
+                className="bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-700 hover:to-orange-700 text-white font-semibold text-xs md:text-sm px-5 py-2.5 rounded-xl shadow-md transition-all flex items-center justify-center gap-2"
+              >
+                <span>View Full Official Advisory Content</span>
+                <ExternalLink className="w-4 h-4" />
+              </Button>
+            </div>
+          </div>
+        </div>
+
         {/* CTA */}
-        <div className="bg-gradient-to-br from-amber-600 to-rose-800 py-16 px-4 mt-16">
+        <div className="bg-gradient-to-br from-amber-600 to-rose-800 py-16 px-4 mt-12">
           <div className="max-w-2xl mx-auto text-center text-white">
             <h3 className="font-serif text-3xl font-bold mb-4">
               Can't make the yatra this year?
@@ -737,6 +869,149 @@ const KanwarYatra = () => {
       </main>
 
       <Footer />
+
+      {/* Official Advisory Popup Modal */}
+      {showFullAdvisory && (
+        <div 
+          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6 animate-fadeIn"
+          onClick={() => setShowFullAdvisory(false)}
+        >
+          <div 
+            className="relative w-full max-w-4xl max-h-[85vh] bg-white rounded-3xl shadow-2xl border border-amber-200 flex flex-col overflow-hidden text-stone-800 animate-in zoom-in-95"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Modal Header (Solid, Fixed Top) */}
+            <div className="flex items-start justify-between border-b border-amber-200/80 p-5 md:px-8 md:py-6 bg-white z-20 flex-shrink-0 gap-4">
+              <div>
+                <h3 className="font-serif font-bold text-xl md:text-2xl text-amber-950 flex items-center gap-2">
+                  <ShieldCheck className="w-6 h-6 text-amber-600 flex-shrink-0" />
+                  Official Yatra Guidelines & Advisory Details
+                </h3>
+                <p className="text-xs text-amber-800 font-medium mt-1">Last updated: July 2026</p>
+              </div>
+              <button
+                onClick={() => setShowFullAdvisory(false)}
+                className="w-9 h-9 rounded-full bg-stone-100 hover:bg-amber-100 text-stone-600 hover:text-amber-900 flex items-center justify-center transition-colors flex-shrink-0"
+                aria-label="Close modal"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            {/* Modal Body (Scrolls Underneath Header) */}
+            <div className="p-5 md:p-8 space-y-6 overflow-y-auto flex-grow">
+              {/* Section 1: What changes on routes */}
+              <div className="space-y-3">
+                <h4 className="font-bold text-base text-amber-950 flex items-center gap-2 border-b border-stone-200 pb-2">
+                  <Clock className="w-5 h-5 text-amber-600" /> What Changes on Kanwar Routes (and How We Help)
+                </h4>
+                <div className="grid md:grid-cols-3 gap-4 text-xs">
+                  <div className="bg-amber-50/70 p-4 rounded-xl border border-amber-200/80">
+                    <strong className="text-amber-950 block mb-1">Route Controls & Diversions:</strong>
+                    <p className="text-stone-700 leading-relaxed">Barricades, one-way pedestrian loops, and police cutoffs shift by the hour. We share live route notes and a gentler approach path.</p>
+                  </div>
+                  <div className="bg-amber-50/70 p-4 rounded-xl border border-amber-200/80">
+                    <strong className="text-amber-950 block mb-1">Peak Bands You Will Feel:</strong>
+                    <p className="text-stone-700 leading-relaxed">Early morning builds fast. Late afternoon surges before aarti. We guide you into shoulder windows.</p>
+                  </div>
+                  <div className="bg-amber-50/70 p-4 rounded-xl border border-amber-200/80">
+                    <strong className="text-amber-950 block mb-1">Local Rules That Trip People Up:</strong>
+                    <p className="text-stone-700 leading-relaxed">Footwear, glass/plastic restrictions, loudspeakers, and riverbank protocols. We brief your group the night before.</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Section 2: Microplan */}
+              <div className="space-y-3 pt-2">
+                <h4 className="font-bold text-base text-amber-950 flex items-center gap-2 border-b border-stone-200 pb-2">
+                  <Route className="w-5 h-5 text-amber-600" /> Your Microplan — Done for You
+                </h4>
+                <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+                  <div className="bg-amber-50/60 p-3.5 rounded-xl border border-amber-200/70">
+                    <strong className="text-amber-900 block mb-1">Meet Point + Pin:</strong>
+                    <p className="text-stone-700 leading-relaxed">A safe, reachable spot away from choke points sent to your phone.</p>
+                  </div>
+                  <div className="bg-amber-50/60 p-3.5 rounded-xl border border-amber-200/70">
+                    <strong className="text-amber-900 block mb-1">Time Bands:</strong>
+                    <p className="text-stone-700 leading-relaxed font-mono">“Start now” or “Wait 20 mins” live crowd flow alerts.</p>
+                  </div>
+                  <div className="bg-amber-50/60 p-3.5 rounded-xl border border-amber-200/70">
+                    <strong className="text-amber-900 block mb-1">Egress Points:</strong>
+                    <p className="text-stone-700 leading-relaxed">Two clean sideways exits pre-flagged on your route map.</p>
+                  </div>
+                  <div className="bg-amber-50/60 p-3.5 rounded-xl border border-amber-200/70">
+                    <strong className="text-amber-900 block mb-1">Essentials SMS:</strong>
+                    <p className="text-stone-700 leading-relaxed">Checklist sent night before: water, cap, snacks, ID, small change.</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Section 3: Do's & Don'ts */}
+              <div className="grid md:grid-cols-2 gap-4 text-xs pt-2">
+                <div className="bg-emerald-50/80 border border-emerald-200 rounded-xl p-4 space-y-2">
+                  <strong className="text-emerald-950 font-bold block border-b border-emerald-200 pb-1">✓ Do’s — With Our Guidance</strong>
+                  <ul className="space-y-1.5 list-disc pl-4 text-stone-700">
+                    <li>Use designated lanes, respect police lines, keep children & elders to inner side.</li>
+                    <li>Carry water, ORS, and a light cloth to cover from sun or splash.</li>
+                    <li>Wear modest dress and follow temple/ghat entry sequences.</li>
+                  </ul>
+                </div>
+                <div className="bg-rose-50/80 border border-rose-200 rounded-xl p-4 space-y-2">
+                  <strong className="text-rose-950 font-bold block border-b border-rose-200 pb-1">✕ Don’ts — We Will Remind You</strong>
+                  <ul className="space-y-1.5 list-disc pl-4 text-stone-700">
+                    <li>Do not push against crowd flow or climb barriers/vehicles. No drones.</li>
+                    <li>Avoid rail crossings and junction narrows during peak surge hours.</li>
+                    <li>Skip informal stalls that block egress routes.</li>
+                  </ul>
+                </div>
+              </div>
+
+              {/* Section 4: Fast FAQs */}
+              <div className="space-y-3 pt-2">
+                <h4 className="font-bold text-base text-amber-950 flex items-center gap-2 border-b border-stone-200 pb-2">
+                  <Info className="w-5 h-5 text-amber-600" /> Fast FAQs with Our Assistance
+                </h4>
+                <div className="space-y-2 text-xs">
+                  <div className="bg-stone-50 p-3 rounded-xl border border-stone-200">
+                    <strong className="text-stone-900 block">Can you guarantee fast darshan?</strong>
+                    <p className="text-stone-700">No. We provide respectful planning and on-ground assistance. Temple & administration rules prevail.</p>
+                  </div>
+                  <div className="bg-stone-50 p-3 rounded-xl border border-stone-200">
+                    <strong className="text-stone-900 block">Best time today?</strong>
+                    <p className="text-stone-700">We confirm day-of shoulder windows and route you accordingly.</p>
+                  </div>
+                  <div className="bg-stone-50 p-3 rounded-xl border border-stone-200">
+                    <strong className="text-stone-900 block">Where to stand?</strong>
+                    <p className="text-stone-700">We share a safe-zone map and a fixed regroup point.</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* CTA Banner */}
+              <div className="bg-gradient-to-r from-amber-600 to-orange-600 rounded-2xl p-5 text-white flex flex-col sm:flex-row items-center justify-between gap-4 shadow-md">
+                <div>
+                  <h5 className="font-bold text-base md:text-lg">Plan Kanwar Yatra with Assistance</h5>
+                  <p className="text-amber-100 text-xs">Assisted route navigation, crowd management, stay & safety planning.</p>
+                </div>
+                <Button
+                  onClick={() => {
+                    setShowFullAdvisory(false);
+                    handleBookingOpen();
+                  }}
+                  className="bg-stone-900 hover:bg-stone-800 text-white font-bold px-6 py-3 rounded-full text-xs md:text-sm shadow-md whitespace-nowrap"
+                >
+                  Plan Kanwar Yatra — Book Now
+                </Button>
+              </div>
+
+              {/* Modal Disclaimer Note */}
+              <div className="text-xs text-amber-900 bg-amber-50 p-3 rounded-lg border border-amber-200/80 leading-relaxed">
+                <strong>Note:</strong> This information is advisory and aligned with official sources. Final entry, timings, and policies are set by local administration and temple authorities. We never promise queue-jumping or guaranteed entry.
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
