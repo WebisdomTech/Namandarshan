@@ -4,7 +4,7 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import { Helmet } from "react-helmet-async";
-import BookingModal from "@/components/booking/BookingModal";
+import AccommodationBookingModal from "@/components/booking/AccommodationBookingModal";
 import { getApiUrl } from "@/utils/api";
 import { 
   ChevronRight, Star, ShieldCheck, MapPin, Clock, Phone, Utensils, 
@@ -196,13 +196,12 @@ const KanwarYatraStayDetails = () => {
 
       <Header />
       
-      <BookingModal
+      <AccommodationBookingModal
         isOpen={isBookingOpen}
         onClose={handleBookingClose}
-        title={`Inquire: ${stay.name}`}
-        type="yatra"
-        serviceName={stay.name}
-        serviceId={stay._id}
+        templeName={stay.temple || "Haridwar Kanwar Route"}
+        propertyName={stay.name}
+        accommodationType={stay.type || "Dharamshala"}
       />
 
       <main className="flex-grow pb-24" style={{ paddingTop: "var(--header-height)" }}>

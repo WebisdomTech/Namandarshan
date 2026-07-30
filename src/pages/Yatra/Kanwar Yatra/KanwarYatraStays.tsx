@@ -3,7 +3,7 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import { Link, useSearchParams } from "react-router-dom";
-import BookingModal from "@/components/booking/BookingModal";
+import AccommodationBookingModal from "@/components/booking/AccommodationBookingModal";
 import { getApiUrl } from "@/utils/api";
 import { Search, MapPin, Building2, ShieldCheck, Clock, ArrowRight, Eye, Phone, HelpCircle } from "lucide-react";
 
@@ -32,6 +32,7 @@ const KanwarYatraStays = () => {
   const [selectedState, setSelectedState] = useState("All");
   const [selectedType, setSelectedType] = useState("All");
   const [selectedPlace, setSelectedPlace] = useState("All");
+  const [selectedStayForModal, setSelectedStayForModal] = useState<Stay | null>(null);
   
   const formId = "kanwar-yatra-stay-booking";
   const [activeStayName, setActiveStayName] = useState("Kanwar Yatra Stay");
@@ -67,9 +68,10 @@ const KanwarYatraStays = () => {
     }
   };
 
-  const handleBookingOpen = (stayName: string, stayId: string) => {
-    setActiveStayName(stayName);
-    setActiveStayId(stayId);
+  const handleBookingOpen = (stayItem: Stay) => {
+    setSelectedStayForModal(stayItem);
+    setActiveStayName(stayItem.name);
+    setActiveStayId(stayItem._id);
     setSearchParams((prev) => {
       const newParams = new URLSearchParams(prev);
       newParams.set("form", formId);
@@ -119,13 +121,12 @@ const KanwarYatraStays = () => {
       />
       <Header />
       
-      <BookingModal
+      <AccommodationBookingModal
         isOpen={isBookingOpen}
         onClose={handleBookingClose}
-        title={`Inquire: ${activeStayName}`}
-        type="yatra"
-        serviceName={activeStayName}
-        serviceId={activeStayId}
+        templeName={selectedStayForModal?.temple || "Haridwar Kanwar Route"}
+        propertyName={selectedStayForModal?.name || activeStayName}
+        accommodationType={selectedStayForModal?.type || "Dharamshala"}
       />
 
       <main className="flex-grow pb-24" style={{ paddingTop: "var(--header-height)" }}>
@@ -402,7 +403,7 @@ const KanwarYatraStays = () => {
                         <Eye size={14} /> Details
                       </Link>
                       <button
-                        onClick={() => handleBookingOpen(stay.name, stay._id)}
+                        onClick={() => handleBookingOpen(stay)}
                         className="inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold shadow-sm transition"
                       >
                         Book Now
