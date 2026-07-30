@@ -7,8 +7,9 @@ import { getApiUrl } from "@/utils/api";
 import { 
   ChevronRight, Phone, ArrowRight, CheckCircle2, Footprints, MapPin, 
   Utensils, Snowflake, Users, Accessibility, Info, Star, SlidersHorizontal, 
-  Sparkles, X, Search, ShieldAlert, AlignJustify
+  Sparkles, X, Search, ShieldAlert, AlignJustify, Calendar
 } from "lucide-react";
+import AccommodationBookingModal from "@/components/booking/AccommodationBookingModal";
 
 // Robust static mock fallback data to keep existing Ujjain and other pages loaded
 const staticMockData = [
@@ -174,6 +175,10 @@ const Accommodation = () => {
   const [sortBy, setSortBy] = useState("popularity"); // popularity, priceLow, priceHigh, distance
   const [textSearch, setTextSearch] = useState("");
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
+
+  // Booking Modal State
+  const [bookingModalOpen, setBookingModalOpen] = useState(false);
+  const [selectedProperty, setSelectedProperty] = useState<any>(null);
 
   // Fetch stays from Database dynamically
   useEffect(() => {
@@ -643,21 +648,15 @@ const Accommodation = () => {
 
                       {/* Action buttons */}
                       <div className="flex flex-row md:flex-col gap-2 w-auto md:w-full">
-                        {item.phoneNumber ? (
-                          <a 
-                            href={`tel:${item.phoneNumber.replace(/\s+/g, '')}`} 
-                            className="bg-[#D77E1E] text-white hover:bg-[#c2711b] px-3.5 py-2 rounded-xl font-extrabold text-[11px] sm:text-xs flex items-center justify-center gap-1 shadow-sm transition-colors cursor-pointer text-center whitespace-nowrap"
-                          >
-                            <Phone className="w-3.5 h-3.5 shrink-0" /> Call to Book
-                          </a>
-                        ) : (
-                          <button 
-                            disabled 
-                            className="bg-stone-200 text-stone-400 px-3.5 py-2 rounded-xl font-bold text-[11px] sm:text-xs cursor-not-allowed text-center whitespace-nowrap"
-                          >
-                            Booking Full
-                          </button>
-                        )}
+                        <button 
+                          onClick={() => {
+                            setSelectedProperty(item);
+                            setBookingModalOpen(true);
+                          }}
+                          className="bg-[#D77E1E] text-white hover:bg-[#c2711b] px-3.5 py-2 rounded-xl font-extrabold text-[11px] sm:text-xs flex items-center justify-center gap-1.5 shadow-sm transition-colors cursor-pointer text-center whitespace-nowrap"
+                        >
+                          <Calendar className="w-3.5 h-3.5 shrink-0" /> Book Room Now
+                        </button>
                         <Link 
                           to={typeParam === "Hotel" ? `/yatra/hotels/${slug || "temple"}/${item.slug}` : typeParam === "Ashram" ? `/yatra/ashrams/${slug || "temple"}/${item.slug}` : `/yatra/dharamshalas/${slug || "temple"}/${item.slug}`}
                           className="bg-white text-stone-800 border border-stone-300 hover:bg-stone-50 px-3.5 py-2 rounded-xl font-extrabold text-[11px] sm:text-xs flex items-center justify-center gap-1 shadow-sm transition-colors text-center whitespace-nowrap"
@@ -851,6 +850,14 @@ const Accommodation = () => {
           </div>
         )}
 
+        {/* Accommodation Booking Modal */}
+        <AccommodationBookingModal
+          isOpen={bookingModalOpen}
+          onClose={() => setBookingModalOpen(false)}
+          templeName={selectedProperty?.temple || slug?.replace(/-/g, ' ')}
+          propertyName={selectedProperty?.name}
+          accommodationType={selectedProperty?.type || typeParam}
+        />
       </main>
 
       <Footer />

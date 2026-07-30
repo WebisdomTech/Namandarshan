@@ -4,6 +4,7 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import { getApiUrl } from "@/utils/api";
+import AccommodationBookingModal from "@/components/booking/AccommodationBookingModal";
 
 // Mock Data for Popular Temples
 const popularTemples = [
@@ -243,6 +244,8 @@ const AccommodationLanding = () => {
   const [accommodations, setAccommodations] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [showAllTemples, setShowAllTemples] = useState(false);
+  const [isBookingModalOpen, setIsBookingModalOpen] = useState(false);
+  const [selectedTempleForModal, setSelectedTempleForModal] = useState("");
   const navigate = useNavigate();
 
   const typeParam = window.location.pathname.includes("/hotel")
@@ -787,6 +790,13 @@ const AccommodationLanding = () => {
         </div>
 
       </main>
+
+      <AccommodationBookingModal
+        isOpen={isBookingModalOpen}
+        onClose={() => setIsBookingModalOpen(false)}
+        templeName={selectedTempleForModal}
+        accommodationType={typeParam}
+      />
 
       <Footer />
     </div>

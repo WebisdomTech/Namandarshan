@@ -9,6 +9,7 @@ import {
   Utensils, Snowflake, Users, Accessibility, ArrowLeft, Calendar, Star,
   Compass, Info, ShieldCheck, Heart, Share2, Award, Wifi, ShieldAlert, Sparkles, X, ChevronLeft
 } from "lucide-react";
+import AccommodationBookingModal from "@/components/booking/AccommodationBookingModal";
 
 // Robust static mock fallback data to keep existing Ujjain and other pages loaded
 const staticMockLookup: Record<string, any> = {
@@ -74,11 +75,36 @@ const staticMockLookup: Record<string, any> = {
   }
 };
 
+const HighlightExpandableText = ({ text, maxChars = 35 }: { text: string; maxChars?: number }) => {
+  const [expanded, setExpanded] = useState(false);
+
+  if (!text) return <span>N/A</span>;
+  if (text.length <= maxChars) {
+    return <span className="font-extrabold text-stone-850 text-xs md:text-sm">{text}</span>;
+  }
+
+  return (
+    <div>
+      <span className="font-extrabold text-stone-850 text-xs md:text-sm leading-snug">
+        {expanded ? text : `${text.slice(0, maxChars).trim()}...`}
+      </span>
+      <button
+        type="button"
+        onClick={() => setExpanded(!expanded)}
+        className="text-[#D77E1E] hover:text-[#b86715] font-bold text-[11px] hover:underline ml-1 inline-block focus:outline-none cursor-pointer"
+      >
+        {expanded ? "See less" : "See more"}
+      </button>
+    </div>
+  );
+};
+
 const AccommodationDetails = () => {
   const { temple_name, dharamshala_name } = useParams();
   const navigate = useNavigate();
   const [stay, setStay] = useState<any | null>(null);
   const [loading, setLoading] = useState(true);
+  const [isBookingModalOpen, setIsBookingModalOpen] = useState(false);
 
   // Image Viewer State
   const [viewerOpen, setViewerOpen] = useState(false);
@@ -334,40 +360,40 @@ const AccommodationDetails = () => {
 
             {/* Highlights Bar */}
             <div className="bg-white rounded-2xl border border-stone-200 shadow-sm p-5 grid grid-cols-2 md:grid-cols-4 gap-4 divide-y-0 divide-x divide-stone-100">
-              <div className="flex items-center gap-3">
-                <div className="bg-stone-50 p-2 rounded-xl border border-stone-200 text-stone-500 shrink-0">
+              <div className="flex items-start gap-3">
+                <div className="bg-stone-50 p-2 rounded-xl border border-stone-200 text-stone-500 shrink-0 mt-0.5">
                   <Snowflake className="w-4.5 h-4.5" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <p className="text-[10px] text-stone-400 font-bold uppercase tracking-wider">Cooling</p>
-                  <p className="text-xs md:text-sm font-extrabold text-stone-850 mt-0.5">{stay.ac || "AC Available"}</p>
+                  <HighlightExpandableText text={stay.ac || "AC Available"} />
                 </div>
               </div>
-              <div className="flex items-center gap-3 pl-4">
-                <div className="bg-stone-50 p-2 rounded-xl border border-stone-200 text-stone-500 shrink-0">
+              <div className="flex items-start gap-3 pl-4">
+                <div className="bg-stone-50 p-2 rounded-xl border border-stone-200 text-stone-500 shrink-0 mt-0.5">
                   <Utensils className="w-4.5 h-4.5" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <p className="text-[10px] text-stone-400 font-bold uppercase tracking-wider">Dining</p>
-                  <p className="text-xs md:text-sm font-extrabold text-stone-850 mt-0.5">{stay.food || "Prasadam Served"}</p>
+                  <HighlightExpandableText text={stay.food || "Prasadam Served"} />
                 </div>
               </div>
-              <div className="flex items-center gap-3 pl-4">
-                <div className="bg-stone-50 p-2 rounded-xl border border-stone-200 text-stone-500 shrink-0">
+              <div className="flex items-start gap-3 pl-4">
+                <div className="bg-stone-50 p-2 rounded-xl border border-stone-200 text-stone-500 shrink-0 mt-0.5">
                   <Users className="w-4.5 h-4.5" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <p className="text-[10px] text-stone-400 font-bold uppercase tracking-wider">Ideal For</p>
-                  <p className="text-xs md:text-sm font-extrabold text-stone-850 mt-0.5">{stay.occupancy || "Families & Groups"}</p>
+                  <HighlightExpandableText text={stay.occupancy || "Families & Groups"} />
                 </div>
               </div>
-              <div className="flex items-center gap-3 pl-4">
-                <div className="bg-stone-50 p-2 rounded-xl border border-stone-200 text-stone-500 shrink-0">
+              <div className="flex items-start gap-3 pl-4">
+                <div className="bg-stone-50 p-2 rounded-xl border border-stone-200 text-stone-500 shrink-0 mt-0.5">
                   <Accessibility className="w-4.5 h-4.5" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <p className="text-[10px] text-stone-400 font-bold uppercase tracking-wider">Access</p>
-                  <p className="text-xs md:text-sm font-extrabold text-stone-850 mt-0.5">{stay.accessibility || "Elderly Friendly"}</p>
+                  <HighlightExpandableText text={stay.accessibility || "Elderly Friendly"} />
                 </div>
               </div>
             </div>
@@ -626,21 +652,13 @@ const AccommodationDetails = () => {
 
               {/* Desktop Booking Actions */}
               <div className="hidden lg:block space-y-2">
-                {stay.phoneNumber ? (
-                  <a
-                    href={`tel:${stay.phoneNumber.replace(/\s+/g, '')}`}
-                    className="bg-[#D77E1E] text-white hover:bg-[#c2711b] py-3.5 px-6 rounded-xl font-extrabold text-sm flex items-center justify-center gap-1.5 shadow-sm transition-all text-center w-full"
-                  >
-                    <Phone className="w-4 h-4 shrink-0" /> Call to Book Room
-                  </a>
-                ) : (
-                  <a
-                    href="tel:+918591222999"
-                    className="bg-emerald-600 text-white hover:bg-emerald-700 py-3.5 px-6 rounded-xl font-extrabold text-sm flex items-center justify-center gap-1.5 shadow-sm transition-all text-center w-full"
-                  >
-                    <Phone className="w-4 h-4 shrink-0" /> Contact Support
-                  </a>
-                )}
+                <button
+                  type="button"
+                  onClick={() => setIsBookingModalOpen(true)}
+                  className="bg-[#D77E1E] text-white hover:bg-[#c2711b] py-3.5 px-6 rounded-xl font-extrabold text-sm flex items-center justify-center gap-1.5 shadow-md transition-all text-center w-full"
+                >
+                  <Calendar className="w-4 h-4 shrink-0" /> Check Availability & Book 🏨
+                </button>
 
                 {/* Back button */}
                 <button
@@ -673,9 +691,9 @@ const AccommodationDetails = () => {
       </main>
       <Footer />
 
-      {/* Mobile Sticky Booking Bar (Puja Style) */}
-      <div className="fixed bottom-0 left-0 right-0 bg-stone-900 border-t border-stone-800 p-4 z-50 shadow-[0_-10px_40px_rgba(0,0,0,0.3)] animate-in slide-in-from-bottom duration-500 lg:hidden">
-        <div className="container mx-auto flex items-center justify-between gap-4">
+      {/* Mobile Sticky Booking Bar */}
+      <div className="fixed bottom-0 left-0 right-0 bg-stone-900 border-t border-stone-800 p-3.5 z-50 shadow-[0_-10px_40px_rgba(0,0,0,0.3)] animate-in slide-in-from-bottom duration-500 lg:hidden">
+        <div className="container mx-auto flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 flex-1 min-w-0">
             <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center shrink-0">
               <ShieldCheck className="w-5 h-5 text-emerald-400" />
@@ -685,23 +703,24 @@ const AccommodationDetails = () => {
               <p className="font-bold text-sm sm:text-base truncate">{stay.name}</p>
             </div>
           </div>
-          {stay.phoneNumber ? (
-            <a
-              href={`tel:${stay.phoneNumber.replace(/\s+/g, '')}`}
-              className="bg-[#D77E1E] hover:bg-orange-600 text-white font-bold px-5 sm:px-6 py-3 rounded-xl shadow-lg shrink-0 text-sm sm:text-base transition-transform hover:scale-105 whitespace-nowrap"
-            >
-              Book Now
-            </a>
-          ) : (
-            <a
-              href="tel:+918591222999"
-              className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-5 sm:px-6 py-3 rounded-xl shadow-lg shrink-0 text-sm sm:text-base transition-transform hover:scale-105 whitespace-nowrap"
-            >
-              Support
-            </a>
-          )}
+          <button
+            type="button"
+            onClick={() => setIsBookingModalOpen(true)}
+            className="bg-[#D77E1E] hover:bg-orange-600 text-white font-bold px-5 sm:px-6 py-3 rounded-xl shadow-lg shrink-0 text-sm sm:text-base transition-transform hover:scale-105 whitespace-nowrap"
+          >
+            Book Stay Now 🏨
+          </button>
         </div>
       </div>
+
+      {/* Accommodation Booking & Inquiry Modal */}
+      <AccommodationBookingModal
+        isOpen={isBookingModalOpen}
+        onClose={() => setIsBookingModalOpen(false)}
+        templeName={stay.temple}
+        propertyName={stay.name}
+        accommodationType={stay.type || activePathType}
+      />
 
       {/* Fullscreen Image Viewer Modal */}
       {viewerOpen && (
