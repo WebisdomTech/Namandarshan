@@ -346,6 +346,9 @@ const App = () => {
                         <Route path="/kanwar-yatra-2026/samagri" element={<KanwarYatraSamagri />} />
                         <Route path="/kanwar-yatra-2026/at-home-jalabhishek" element={<AtHomeJalabhishek />} />
                         <Route path="/kanwar-yatra-2026/stays" element={<KanwarYatraStays />} />
+                        <Route path="/kanwar-yatra-2026/stays/haridwar" element={<KanwarYatraStays initialCity="Haridwar" />} />
+                        <Route path="/kanwar-yatra-2026/stays/deoghar" element={<KanwarYatraStays initialCity="Deoghar" />} />
+                        <Route path="/kanwar-yatra-2026/stays/city/:city" element={<KanwarYatraStays />} />
                         <Route path="/kanwar-yatra-2026/stays/:slug" element={<KanwarYatraStayDetails />} />
                         <Route path="/" element={<Index />} />
                         <Route

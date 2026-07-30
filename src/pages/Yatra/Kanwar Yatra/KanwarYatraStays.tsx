@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, useSearchParams, useNavigate, useParams } from "react-router-dom";
 import AccommodationBookingModal from "@/components/booking/AccommodationBookingModal";
 import { getApiUrl } from "@/utils/api";
 import { Search, MapPin, Building2, ShieldCheck, Clock, ArrowRight, Eye, Phone, HelpCircle } from "lucide-react";
@@ -23,7 +23,15 @@ interface Stay {
   phoneNumber?: string;
 }
 
-const KanwarYatraStays = () => {
+interface KanwarYatraStaysProps {
+  initialCity?: string;
+}
+
+const KanwarYatraStays: React.FC<KanwarYatraStaysProps> = ({ initialCity }) => {
+  const { city } = useParams<{ city?: string }>();
+  const navigate = useNavigate();
+  const activeCity = initialCity || (city ? city.charAt(0).toUpperCase() + city.slice(1).toLowerCase() : undefined);
+
   const [stays, setStays] = useState<Stay[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
@@ -31,13 +39,19 @@ const KanwarYatraStays = () => {
   const [searchTerm, setSearchTerm] = useState(searchParams.get("searchTerm") || "");
   const [selectedState, setSelectedState] = useState("All");
   const [selectedType, setSelectedType] = useState("All");
-  const [selectedPlace, setSelectedPlace] = useState("All");
+  const [selectedPlace, setSelectedPlace] = useState(activeCity || "All");
   const [selectedStayForModal, setSelectedStayForModal] = useState<Stay | null>(null);
   
   const formId = "kanwar-yatra-stay-booking";
   const [activeStayName, setActiveStayName] = useState("Kanwar Yatra Stay");
   const [activeStayId, setActiveStayId] = useState("kanwar-yatra-stays");
   const isBookingOpen = searchParams.get("form") === formId;
+
+  useEffect(() => {
+    if (activeCity) {
+      setSelectedPlace(activeCity);
+    }
+  }, [activeCity]);
 
   useEffect(() => {
     const term = searchParams.get("searchTerm") || "";
@@ -246,6 +260,11 @@ const KanwarYatraStays = () => {
                     setSelectedState("All");
                     setSelectedType("All");
                     setSelectedPlace("All");
+                    setSearchParams((prev) => {
+                      const newParams = new URLSearchParams(prev);
+                      newParams.delete("searchTerm");
+                      return newParams;
+                    }, { replace: true });
                   }}
                   className="text-orange-600 hover:text-orange-800 font-semibold"
                 >
@@ -268,7 +287,18 @@ const KanwarYatraStays = () => {
                 return (
                   <button
                     key={place}
-                    onClick={() => setSelectedPlace(place)}
+                    onClick={() => {
+                      setSelectedPlace(place);
+                      if (place === "All") {
+                        navigate("/kanwar-yatra-2026/stays");
+                      } else if (place.toLowerCase() === "haridwar") {
+                        navigate("/kanwar-yatra-2026/stays/haridwar");
+                      } else if (place.toLowerCase() === "deoghar") {
+                        navigate("/kanwar-yatra-2026/stays/deoghar");
+                      } else {
+                        navigate(`/kanwar-yatra-2026/stays/city/${place.toLowerCase()}`);
+                      }
+                    }}
                     className={`px-4 py-2 rounded-full text-xs font-bold transition-all whitespace-nowrap border flex items-center gap-2 shadow-sm ${
                       selectedPlace === place
                         ? "bg-orange-600 text-white border-orange-600 shadow-md transform scale-[1.02]"

@@ -406,7 +406,7 @@ const KanwarYatraRoutes = () => {
                     </p>
                   </div>
                   <Link
-                    to="/kanwar-yatra-2026/stays?searchTerm=Haridwar"
+                    to="/kanwar-yatra-2026/stays/haridwar"
                     className="text-amber-700 font-bold text-xs hover:text-amber-800 flex items-center gap-1 mt-auto font-sans group-hover:translate-x-1 transition-transform"
                   >
                     Explore Haridwar Stays <ArrowRight size={13} />
@@ -425,7 +425,7 @@ const KanwarYatraRoutes = () => {
                     </p>
                   </div>
                   <Link
-                    to="/kanwar-yatra-2026/stays?searchTerm=Deoghar"
+                    to="/kanwar-yatra-2026/stays/deoghar"
                     className="text-orange-600 font-bold text-xs hover:text-[#D77E1E] flex items-center gap-1 mt-auto font-sans group-hover:translate-x-1 transition-transform"
                   >
                     Explore Deoghar Stays <ArrowRight size={13} />
@@ -659,7 +659,7 @@ const KanwarYatraRoutes = () => {
                     </p>
                   </div>
                   <Link
-                    to="/kanwar-yatra-2026/stays?searchTerm=Haridwar"
+                    to="/kanwar-yatra-2026/stays/haridwar"
                     className="text-amber-700 font-semibold text-sm hover:text-amber-800 flex items-center gap-1 mt-auto font-sans"
                   >
                     Explore Haridwar Stays <ArrowRight size={14} />
@@ -678,7 +678,7 @@ const KanwarYatraRoutes = () => {
                     </p>
                   </div>
                   <Link
-                    to="/kanwar-yatra-2026/stays?searchTerm=Deoghar"
+                    to="/kanwar-yatra-2026/stays/deoghar"
                     className="text-amber-700 font-semibold text-sm hover:text-amber-800 flex items-center gap-1 mt-auto font-sans"
                   >
                     Explore Deoghar Stays <ArrowRight size={14} />
