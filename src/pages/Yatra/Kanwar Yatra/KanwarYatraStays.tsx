@@ -53,10 +53,20 @@ const KanwarYatraStays: React.FC<KanwarYatraStaysProps> = ({ initialCity }) => {
     }
   }, [activeCity]);
 
+  // Permanently redirect legacy ?searchTerm= URLs to clean city route URLs
   useEffect(() => {
-    const term = searchParams.get("searchTerm") || "";
-    setSearchTerm(term);
-  }, [searchParams]);
+    const rawSearchTerm = searchParams.get("searchTerm");
+    if (rawSearchTerm) {
+      const termLower = rawSearchTerm.toLowerCase();
+      if (termLower === "haridwar") {
+        navigate("/kanwar-yatra-2026/stays/haridwar", { replace: true });
+      } else if (termLower === "deoghar") {
+        navigate("/kanwar-yatra-2026/stays/deoghar", { replace: true });
+      } else {
+        navigate(`/kanwar-yatra-2026/stays/city/${termLower}`, { replace: true });
+      }
+    }
+  }, [searchParams, navigate]);
 
   useEffect(() => {
     fetchStays();
