@@ -67,7 +67,7 @@ const KanwarYatra = () => {
     "@graph": [
       {
         "@type": "WebPage",
-        "@id": "https://namandarshan.com/kanwar-yatra#webpage",
+        "@id": "https://namandarshan.com/kanwar-yatra",
         "url": "https://namandarshan.com/kanwar-yatra",
         "name": "Kanwar Yatra — Safe Darshan and Route Planning with Naman Darshan",
         "description": "Advisory and route planning guide for Kanwar Yatra, including live route notes, time bands, safety protocols, family care, and assistance.",
@@ -88,7 +88,7 @@ const KanwarYatra = () => {
       },
       {
         "@type": "FAQPage",
-        "@id": "https://namandarshan.com/kanwar-yatra#faq",
+        "@id": "https://namandarshan.com/kanwar-yatra",
         "mainEntity": [
           {
             "@type": "Question",
