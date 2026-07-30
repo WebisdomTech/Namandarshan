@@ -583,16 +583,6 @@ const KanwarYatraStayDetails = () => {
                   >
                     Check Availability
                   </Button>
-                  
-                  {stay.phoneNumber && (
-                    <a
-                      href={`tel:${stay.phoneNumber}`}
-                      className="flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl bg-orange-700/50 hover:bg-orange-750/70 border border-orange-500/30 text-xs font-bold text-white transition-all hover:scale-[1.02]"
-                    >
-                      <Phone size={14} className="text-yellow-300" />
-                      <span>Contact Support: {stay.phoneNumber}</span>
-                    </a>
-                  )}
                 </div>
               </div>
 
