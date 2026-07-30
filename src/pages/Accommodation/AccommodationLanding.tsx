@@ -405,7 +405,21 @@ const AccommodationLanding = () => {
 
     const count = matches.length;
     const typeLabel = typeParam === "Hotel" ? "Hotels" : typeParam === "Ashram" ? "Ashrams" : "Dharamshalas";
-    return `${count} ${typeLabel}`;
+    
+    if (count > 0) {
+      return `${count} ${typeLabel}`;
+    }
+
+    // Fallback for popular temples when DB returns 0 or during load
+    const popMatch = popularTemples.find(pt => pt.slug === templeSlug || (pt.name && templeName && pt.name.toLowerCase().includes(templeName.toLowerCase())));
+    if (popMatch && popMatch.count) {
+      const num = parseInt(popMatch.count);
+      if (!isNaN(num) && num > 0) {
+        return `${num} ${typeLabel}`;
+      }
+    }
+
+    return `Stays Available`;
   };
 
   const handleSearch = (e: React.FormEvent) => {
