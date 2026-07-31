@@ -177,4 +177,31 @@
     <priority>0.7</priority>
     <changefreq>monthly</changefreq>
   </url>
+
+  <!-- Mahakaleshwar Hotel Accommodations -->
+  <url>
+    <loc>https://namandarshan.com/yatra/hotels/mahakaleshwar/hotel-nandi-accommodation</loc>
+    <priority>0.8</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://namandarshan.com/yatra/hotels/mahakaleshwar/hotel-shivanjali-palace-accommodation</loc>
+    <priority>0.8</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://namandarshan.com/yatra/hotels/mahakaleshwar/hotel-mahakal-avantika-palace-accommodation</loc>
+    <priority>0.8</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://namandarshan.com/yatra/hotels/mahakaleshwar/hotel-shipra-avenue-accommodation</loc>
+    <priority>0.8</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://namandarshan.com/yatra/hotels/mahakaleshwar/eklavya-palace-accommodation</loc>
+    <priority>0.8</priority>
+    <changefreq>weekly</changefreq>
+  </url>
 </urlset>

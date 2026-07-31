@@ -44,6 +44,191 @@
   ],
   "redirects": [
     {
+      "source": "/news-and-events(/?)",
+      "destination": "/news-events",
+      "permanent": true
+    },
+    {
+      "source": "/ayodhya",
+      "destination": "/ayodhya-yatra",
+      "permanent": true
+    },
+    {
+      "source": "/blog/chhadimar-holi-gokul-guide(/?)",
+      "destination": "/blog/chhadimar-holi-gokul-2026-darshan-guide-tips",
+      "permanent": true
+    },
+    {
+      "source": "/blog/phalen-gaon-fire-holi-guide(/?)",
+      "destination": "/blog/phalen-gaon-ki-holi-2026-fire-ritual-travel-guide-tips",
+      "permanent": true
+    },
+    {
+      "source": "/blog/dauji-huranga-baldeo-guide(/?)",
+      "destination": "/blog/dauji-huranga-2026-baldeo-darshan-guide-tips",
+      "permanent": true
+    },
+    {
+      "source": "/blog/barsana-lathmar-holi-guide(/?)",
+      "destination": "/blog/lathmar-holi-barsana-2026-darshan-guide",
+      "permanent": true
+    },
+    {
+      "source": "/pandit-in-:slug*",
+      "destination": "/vedic-consultants",
+      "permanent": true
+    },
+    {
+      "source": "/shodashopachar-puja-kedarnath(/?)",
+      "destination": "/puja/shodashopachar-puja",
+      "permanent": true
+    },
+    {
+      "source": "/kashi-vishwanath-temple-varanasi(/?)",
+      "destination": "/temples/kashi-vishwanath-temple",
+      "permanent": true
+    },
+    {
+      "source": "/trimbakeshwar-jyotirlinga-nashik-maharashtra(/?)",
+      "destination": "/temples/trimbakeshwar-jyotirlinga-temple",
+      "permanent": true
+    },
+    {
+      "source": "/ranganathaswamy-temple(/?)",
+      "destination": "/temples/sri-ranganathaswamy-temple",
+      "permanent": true
+    },
+    {
+      "source": "/chamundeshwari-temple(/?)",
+      "destination": "/temples/chamundeshwari-temple",
+      "permanent": true
+    },
+    {
+      "source": "/dakshineswar-kali-temple(/?)",
+      "destination": "/temples/dakshineswar-kali-temple",
+      "permanent": true
+    },
+    {
+      "source": "/shree-somnath-jyotirling-temple(/?)",
+      "destination": "/temples/shree-somnath-jyotirling-temple",
+      "permanent": true
+    },
+    {
+      "source": "/kedarnath-temple(/?)",
+      "destination": "/temples/kedarnath-temple",
+      "permanent": true
+    },
+    {
+      "source": "/kashi-vishwanath-temple(/?)",
+      "destination": "/temples/kashi-vishwanath-temple",
+      "permanent": true
+    },
+    {
+      "source": "/the-golden-temple(/?)",
+      "destination": "/temples/golden-temple-amritsar",
+      "permanent": true
+    },
+    {
+      "source": "/trinetra_ganesh_temple/",
+      "destination": "/temples/trinetra-ganesh-temple",
+      "permanent": true
+    },
+    {
+      "source": "/meenakshi-temple/",
+      "destination": "/temples/meenakshi-temple",
+      "permanent": true
+    },
+    {
+      "source": "/birla-mandir/",
+      "destination": "/temples/birla-mandir-temple",
+      "permanent": true
+    },
+    {
+      "source": "/mehandipur-balaji-temple/",
+      "destination": "/temples/mehandipur-balaji-temple",
+      "permanent": true
+    },
+    {
+      "source": "/lingaraj-temple-bhubaneswar-odisha/",
+      "destination": "/temples/lingaraj-temple",
+      "permanent": true
+    },
+    {
+      "source": "/vindhyachal-temple-mirzapur/",
+      "destination": "/temples/vindhyachal-temple",
+      "permanent": true
+    },
+    {
+      "source": "/temples/sri-malyadri-lakshmi-narasimha-swamy/",
+      "destination": "/temples/sri-malyadri-lakshmi-narasimha-swamy-temple",
+      "permanent": true
+    },
+    {
+      "source": "/temples/sri-malyadri-lakshmi-narasimha-swamy",
+      "destination": "/temples/sri-malyadri-lakshmi-narasimha-swamy-temple",
+      "permanent": true
+    },
+    {
+      "source": "/prasadam/mata-vaishno-devi-prasad-prasadam/",
+      "destination": "/prasadam/mata-vaishno-devi",
+      "permanent": true
+    },
+    {
+      "source": "/prasadam/mata-vaishno-devi-prasad-prasadam",
+      "destination": "/prasadam/mata-vaishno-devi",
+      "permanent": true
+    },
+    {
+      "source": "/darshan/mahakaleshwar-vipdarshan/",
+      "destination": "/darshan/mahakaleshwar-jyotirlinga-ujjain-vipdarshan",
+      "permanent": true
+    },
+    {
+      "source": "/darshan/mahakaleshwar-vipdarshan",
+      "destination": "/darshan/mahakaleshwar-jyotirlinga-ujjain-vipdarshan",
+      "permanent": true
+    },
+    {
+      "source": "/darshan/baidyanath-dham-temple-vipdarshan/",
+      "destination": "/darshan/baidyanath-dham-temple-darshan-vipdarshan",
+      "permanent": true
+    },
+    {
+      "source": "/darshan/baidyanath-dham-temple-vipdarshan",
+      "destination": "/darshan/baidyanath-dham-temple-darshan-vipdarshan",
+      "permanent": true
+    },
+    {
+      "source": "/darshan/baidyanath-dham-temple-darshan/",
+      "destination": "/darshan/baidyanath-dham-temple-darshan-vipdarshan",
+      "permanent": true
+    },
+    {
+      "source": "/darshan/baidyanath-dham-temple-darshan",
+      "destination": "/darshan/baidyanath-dham-temple-darshan-vipdarshan",
+      "permanent": true
+    },
+    {
+      "source": "/darshan/ram-mandir-darshan/",
+      "destination": "/darshan/ram-mandir-vipdarshan",
+      "permanent": true
+    },
+    {
+      "source": "/darshan/ram-mandir-darshan",
+      "destination": "/darshan/ram-mandir-vipdarshan",
+      "permanent": true
+    },
+    {
+      "source": "/darshan/mansa-devi-temple-vip-vipdarshan/",
+      "destination": "/darshan/mansa-devi-temple-vipdarshan",
+      "permanent": true
+    },
+    {
+      "source": "/darshan/mansa-devi-temple-vip-vipdarshan",
+      "destination": "/darshan/mansa-devi-temple-vipdarshan",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [
         {
@@ -725,11 +910,6 @@
     {
       "source": "/penchalakona-lakshmi-narasimha-swamy-temple-puja",
       "destination": "/puja/Penchalakona-Lakshmi-Narasimha-swamy-Nithyakalyanotsavam",
-      "permanent": true
-    },
-    {
-      "source": "/darshan",
-      "destination": "/temples/darshan",
       "permanent": true
     },
     {
@@ -2334,6 +2514,182 @@
     {
       "source": "/ai/(.*)",
       "destination": "/backend/api/index.js"
+    },
+    {
+      "source": "/darshan/palitana-jain-tirth-temple(/?)",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/wp-json/(.*)",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/travel-category/(.*)",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/travel-category/baidyanath-temple/feed(/?)",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/yatra/ashrams/mahakaleshwar(/?)",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/temples/:id(\\d+)/",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/temples/:id(\\d+)",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/kashi%20darshan(/?)",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/puja/%20/linga-bhairavi-devi-abhishekam-puja(/?)",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/home-duplicate-147",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/home1-2",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/home1",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/add-ons/:path*",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/Effortless",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/puja_/:path*",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/testing/:path*",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/yatra_testing/:path*",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/jagannath_blog/:path*",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/mahakal_blog/:path*",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/2024/:path*",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/erp-subscription/:path*",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/packages-2/:path*",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/package/:path*",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/puja-booking-online/:path*",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/puja-booking/:path*",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/puja-booking",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/book-panditji/:path*",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/our-accommodations/:path*",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/register/:path*",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/admin-panel/:path*",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/crm-dashboard/:path*",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/crm-logout/:path*",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/crm-login/:path*",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/crm-login",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/my-trips-login/:path*",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/lotus-grid-2/:path*",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/orchid-grid-2/:path*",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/find-2/:path*",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/find-2",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/pages/:path*",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/pages",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/wp-content/plugins/:path*",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/tour/:path*",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/tour",
+      "destination": "/api/gone"
     },
     {
       "source": "/(.*)",

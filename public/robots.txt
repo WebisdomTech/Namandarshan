@@ -39,6 +39,8 @@ Disallow: /baidyanath-temple
 Disallow: /baidyanath-temple/
 Disallow: /travel/
 Disallow: /travel-category/
+Disallow: /travel-category/*
+Disallow: /tour/
 Disallow: /travel-organizer/
 Disallow: /ttbm_guide/
 Disallow: /ttbm_places/
