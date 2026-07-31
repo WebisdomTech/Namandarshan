@@ -1936,7 +1936,7 @@
   ],
   "rewrites": [
     {
-      "source": "/travel/:path*",
+      "source": "/travel/(.*)",
       "destination": "/api/gone"
     },
     {
@@ -1944,7 +1944,7 @@
       "destination": "/api/gone"
     },
     {
-      "source": "/travel-category/:path*",
+      "source": "/travel-category/(.*)",
       "destination": "/api/gone"
     },
     {
@@ -1952,7 +1952,7 @@
       "destination": "/api/gone"
     },
     {
-      "source": "/travel-organizer/:path*",
+      "source": "/travel-organizer/(.*)",
       "destination": "/api/gone"
     },
     {
@@ -1960,7 +1960,7 @@
       "destination": "/api/gone"
     },
     {
-      "source": "/elementor-hf/:path*",
+      "source": "/elementor-hf/(.*)",
       "destination": "/api/gone"
     },
     {
@@ -1968,7 +1968,7 @@
       "destination": "/api/gone"
     },
     {
-      "source": "/wp-includes/:path*",
+      "source": "/wp-includes/(.*)",
       "destination": "/api/gone"
     },
     {
@@ -1976,7 +1976,7 @@
       "destination": "/api/gone"
     },
     {
-      "source": "/wp-json/:path*",
+      "source": "/wp-json/(.*)",
       "destination": "/api/gone"
     },
     {
@@ -1984,7 +1984,7 @@
       "destination": "/api/gone"
     },
     {
-      "source": "/wp-admin/:path*",
+      "source": "/wp-admin/(.*)",
       "destination": "/api/gone"
     },
     {
@@ -1992,7 +1992,7 @@
       "destination": "/api/gone"
     },
     {
-      "source": "/wp-content/:path*",
+      "source": "/wp-content/(.*)",
       "destination": "/api/gone"
     },
     {
@@ -2000,7 +2000,7 @@
       "destination": "/api/gone"
     },
     {
-      "source": "/ttbm_guide/:path*",
+      "source": "/ttbm_guide/(.*)",
       "destination": "/api/gone"
     },
     {
@@ -2008,7 +2008,7 @@
       "destination": "/api/gone"
     },
     {
-      "source": "/ttbm_places/:path*",
+      "source": "/ttbm_places/(.*)",
       "destination": "/api/gone"
     },
     {
@@ -2016,7 +2016,7 @@
       "destination": "/api/gone"
     },
     {
-      "source": "/ttbm_tour_tag/:path*",
+      "source": "/ttbm_tour_tag/(.*)",
       "destination": "/api/gone"
     },
     {
@@ -2024,7 +2024,7 @@
       "destination": "/api/gone"
     },
     {
-      "source": "/category/:path*",
+      "source": "/category/(.*)",
       "destination": "/api/gone"
     },
     {
@@ -2032,7 +2032,7 @@
       "destination": "/api/gone"
     },
     {
-      "source": "/search/:path*",
+      "source": "/search/(.*)",
       "destination": "/api/gone"
     },
     {
@@ -2044,7 +2044,7 @@
       "destination": "/api/gone"
     },
     {
-      "source": "/puja/( |%20)/:path*",
+      "source": "/puja/( |%20)/(.*)",
       "destination": "/api/gone"
     },
     {
@@ -2564,7 +2564,7 @@
       "destination": "/api/gone"
     },
     {
-      "source": "/add-ons/:path*",
+      "source": "/add-ons/(.*)",
       "destination": "/api/gone"
     },
     {
@@ -2572,47 +2572,47 @@
       "destination": "/api/gone"
     },
     {
-      "source": "/puja_/:path*",
+      "source": "/puja_/(.*)",
       "destination": "/api/gone"
     },
     {
-      "source": "/testing/:path*",
+      "source": "/testing/(.*)",
       "destination": "/api/gone"
     },
     {
-      "source": "/yatra_testing/:path*",
+      "source": "/yatra_testing/(.*)",
       "destination": "/api/gone"
     },
     {
-      "source": "/jagannath_blog/:path*",
+      "source": "/jagannath_blog/(.*)",
       "destination": "/api/gone"
     },
     {
-      "source": "/mahakal_blog/:path*",
+      "source": "/mahakal_blog/(.*)",
       "destination": "/api/gone"
     },
     {
-      "source": "/2024/:path*",
+      "source": "/2024/(.*)",
       "destination": "/api/gone"
     },
     {
-      "source": "/erp-subscription/:path*",
+      "source": "/erp-subscription/(.*)",
       "destination": "/api/gone"
     },
     {
-      "source": "/packages-2/:path*",
+      "source": "/packages-2/(.*)",
       "destination": "/api/gone"
     },
     {
-      "source": "/package/:path*",
+      "source": "/package/(.*)",
       "destination": "/api/gone"
     },
     {
-      "source": "/puja-booking-online/:path*",
+      "source": "/puja-booking-online/(.*)",
       "destination": "/api/gone"
     },
     {
-      "source": "/puja-booking/:path*",
+      "source": "/puja-booking/(.*)",
       "destination": "/api/gone"
     },
     {
@@ -2620,31 +2620,31 @@
       "destination": "/api/gone"
     },
     {
-      "source": "/book-panditji/:path*",
+      "source": "/book-panditji/(.*)",
       "destination": "/api/gone"
     },
     {
-      "source": "/our-accommodations/:path*",
+      "source": "/our-accommodations/(.*)",
       "destination": "/api/gone"
     },
     {
-      "source": "/register/:path*",
+      "source": "/register/(.*)",
       "destination": "/api/gone"
     },
     {
-      "source": "/admin-panel/:path*",
+      "source": "/admin-panel/(.*)",
       "destination": "/api/gone"
     },
     {
-      "source": "/crm-dashboard/:path*",
+      "source": "/crm-dashboard/(.*)",
       "destination": "/api/gone"
     },
     {
-      "source": "/crm-logout/:path*",
+      "source": "/crm-logout/(.*)",
       "destination": "/api/gone"
     },
     {
-      "source": "/crm-login/:path*",
+      "source": "/crm-login/(.*)",
       "destination": "/api/gone"
     },
     {
@@ -2652,19 +2652,19 @@
       "destination": "/api/gone"
     },
     {
-      "source": "/my-trips-login/:path*",
+      "source": "/my-trips-login/(.*)",
       "destination": "/api/gone"
     },
     {
-      "source": "/lotus-grid-2/:path*",
+      "source": "/lotus-grid-2/(.*)",
       "destination": "/api/gone"
     },
     {
-      "source": "/orchid-grid-2/:path*",
+      "source": "/orchid-grid-2/(.*)",
       "destination": "/api/gone"
     },
     {
-      "source": "/find-2/:path*",
+      "source": "/find-2/(.*)",
       "destination": "/api/gone"
     },
     {
@@ -2672,7 +2672,7 @@
       "destination": "/api/gone"
     },
     {
-      "source": "/pages/:path*",
+      "source": "/pages/(.*)",
       "destination": "/api/gone"
     },
     {
@@ -2680,15 +2680,247 @@
       "destination": "/api/gone"
     },
     {
-      "source": "/wp-content/plugins/:path*",
+      "source": "/wp-content/plugins/(.*)",
       "destination": "/api/gone"
     },
     {
-      "source": "/tour/:path*",
+      "source": "/tour/(.*)",
       "destination": "/api/gone"
     },
     {
       "source": "/tour",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/add-ons/",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/add-ons",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/puja_/",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/puja_",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/testing/",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/testing",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/yatra_testing/",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/yatra_testing",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/jagannath_blog/",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/jagannath_blog",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/mahakal_blog/",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/mahakal_blog",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/2024/",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/2024",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/erp-subscription/",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/erp-subscription",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/packages-2/",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/packages-2",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/package/",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/package",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/puja-booking-online/",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/puja-booking-online",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/puja-booking/",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/book-panditji/",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/book-panditji",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/our-accommodations/",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/our-accommodations",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/register/",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/register",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/admin-panel/",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/admin-panel",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/crm-dashboard/",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/crm-dashboard",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/crm-logout/",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/crm-logout",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/crm-login/",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/my-trips-login/",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/my-trips-login",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/lotus-grid-2/",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/lotus-grid-2",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/orchid-grid-2/",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/orchid-grid-2",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/find-2/",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/pages/",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/search/",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/category/",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/ttbm_tour_tag/",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/ttbm_places/",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/ttbm_guide/",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/wp-content/",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/wp-admin/",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/wp-json/",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/wp-includes/",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/elementor-hf/",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/travel-organizer/",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/tour/",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/travel-category/",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/travel/",
       "destination": "/api/gone"
     },
     {
