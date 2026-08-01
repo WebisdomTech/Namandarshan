@@ -637,25 +637,17 @@ body {
 
 /* Puja Details Page Sticky Offsets */
 .puja-breadcrumbs-sticky {
-  position: relative;
-}
-
-@media (min-width: 1024px) {
-  .puja-breadcrumbs-sticky {
-    position: sticky !important;
-    top: var(--header-height, 198px) !important;
-  }
+  position: relative !important;
 }
 
 .puja-tabs-sticky {
   position: sticky !important;
-  /* On mobile: sticks directly below the header */
-  top: var(--header-height, 140px) !important;
+  top: var(--header-height, 164px) !important;
+  z-index: 30;
 }
 
 @media (min-width: 1024px) {
   .puja-tabs-sticky {
-    /* On desktop: sticks below header + breadcrumbs height (approx 48px) */
-    top: calc(var(--header-height, 198px) + 48px) !important;
+    top: var(--header-height, 164px) !important;
   }
 }

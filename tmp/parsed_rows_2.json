@@ -1,0 +1,1436 @@
+[
+  {
+    "id": 1,
+    "url": "https://namandarshan.com/travel/shree-somnath-jyotirling-temple/",
+    "lastCrawled": "2026-07-11",
+    "devTask": "\"Soft 404 of wrong category ( Travel ) must be follow below process to stop google crawling:Return 410 Gone."
+  },
+  {
+    "id": 2,
+    "url": "https://namandarshan.com/travel-category/platinum-yatra-package",
+    "lastCrawled": "2026-07-11",
+    "devTask": "If you simply want Googlebot not to crawl it, then adding a Disallow rule in robots.txt will change the crawl status to \"No\" once Google processes the updated robots file."
+  },
+  {
+    "id": 3,
+    "url": "https://namandarshan.com/travel-category/platinum-yatra-package/",
+    "lastCrawled": "2026-07-11",
+    "devTask": ""
+  },
+  {
+    "id": 4,
+    "url": "https://namandarshan.com/elementor-hf/kashi-vishwanath-temple",
+    "lastCrawled": "2026-07-11",
+    "devTask": ""
+  },
+  {
+    "id": 5,
+    "url": "https://namandarshan.com/elementor-hf/kashi-vishwanath-temple/",
+    "lastCrawled": "2026-07-11",
+    "devTask": ""
+  },
+  {
+    "id": 6,
+    "url": "https://namandarshan.com/travel/shree-kashi-vishwanath-darshan-tour",
+    "lastCrawled": "2026-07-11",
+    "devTask": ""
+  },
+  {
+    "id": 7,
+    "url": "https://namandarshan.com/travel/shree-kashi-vishwanath-darshan-tour/",
+    "lastCrawled": "2026-07-11",
+    "devTask": ""
+  },
+  {
+    "id": 8,
+    "url": "https://namandarshan.com/yatra/ashrams/ram-mandir",
+    "lastCrawled": "2026-07-11",
+    "devTask": ""
+  },
+  {
+    "id": 9,
+    "url": "https://namandarshan.com/travel/sabarimala-sastha-temple",
+    "lastCrawled": "2026-07-11",
+    "devTask": ""
+  },
+  {
+    "id": 10,
+    "url": "https://namandarshan.com/travel/sabarimala-sastha-temple/",
+    "lastCrawled": "2026-07-11",
+    "devTask": ""
+  },
+  {
+    "id": 11,
+    "url": "https://namandarshan.com/travel/shree-somnath-jyotirling-temple",
+    "lastCrawled": "2026-07-10",
+    "devTask": ""
+  },
+  {
+    "id": 12,
+    "url": "https://namandarshan.com/darshan/mahakaleshwar-jyotirlinga",
+    "lastCrawled": "2026-07-10",
+    "devTask": ""
+  },
+  {
+    "id": 13,
+    "url": "https://namandarshan.com/yatra/dharamshalas/kedarnath",
+    "lastCrawled": "2026-07-10",
+    "devTask": ""
+  },
+  {
+    "id": 14,
+    "url": "https://namandarshan.com/contact",
+    "lastCrawled": "2026-07-09",
+    "devTask": ""
+  },
+  {
+    "id": 15,
+    "url": "https://namandarshan.com/the-golden-temple/",
+    "lastCrawled": "2026-07-09",
+    "devTask": ""
+  },
+  {
+    "id": 16,
+    "url": "https://namandarshan.com/pages",
+    "lastCrawled": "2026-07-09",
+    "devTask": ""
+  },
+  {
+    "id": 17,
+    "url": "https://namandarshan.com/pages/",
+    "lastCrawled": "2026-07-09",
+    "devTask": ""
+  },
+  {
+    "id": 18,
+    "url": "https://namandarshan.com/find-2/",
+    "lastCrawled": "2026-07-09",
+    "devTask": ""
+  },
+  {
+    "id": 19,
+    "url": "https://namandarshan.com/elementor-hf/home1",
+    "lastCrawled": "2026-07-09",
+    "devTask": ""
+  },
+  {
+    "id": 20,
+    "url": "https://namandarshan.com/travel-category/baidyanath-temple/feed/",
+    "lastCrawled": "2026-07-09",
+    "devTask": ""
+  },
+  {
+    "id": 21,
+    "url": "https://namandarshan.com/travel-category/guruvayur-temple/feed",
+    "lastCrawled": "2026-07-09",
+    "devTask": ""
+  },
+  {
+    "id": 22,
+    "url": "https://namandarshan.com/travel-category/guruvayur-temple/feed/",
+    "lastCrawled": "2026-07-09",
+    "devTask": ""
+  },
+  {
+    "id": 23,
+    "url": "https://namandarshan.com/travel-category/udupi-sri-krishna-matha",
+    "lastCrawled": "2026-07-09",
+    "devTask": ""
+  },
+  {
+    "id": 24,
+    "url": "https://namandarshan.com/travel-category/udupi-sri-krishna-matha/",
+    "lastCrawled": "2026-07-09",
+    "devTask": ""
+  },
+  {
+    "id": 25,
+    "url": "https://namandarshan.com/yatra/dharamshalas/tirupati-balaji",
+    "lastCrawled": "2026-07-08",
+    "devTask": ""
+  },
+  {
+    "id": 26,
+    "url": "https://namandarshan.com/travel/kamakhyay-temple",
+    "lastCrawled": "2026-07-08",
+    "devTask": ""
+  },
+  {
+    "id": 27,
+    "url": "https://namandarshan.com/elementor-hf/home1/",
+    "lastCrawled": "2026-07-05",
+    "devTask": ""
+  },
+  {
+    "id": 28,
+    "url": "https://namandarshan.com/tour/shodashopachar-puja-kedarnath",
+    "lastCrawled": "2026-07-05",
+    "devTask": ""
+  },
+  {
+    "id": 29,
+    "url": "https://namandarshan.com/tour/shodashopachar-puja-kedarnath/",
+    "lastCrawled": "2026-07-05",
+    "devTask": ""
+  },
+  {
+    "id": 30,
+    "url": "https://namandarshan.com/kashi-vishwanath-temple",
+    "lastCrawled": "2026-06-30",
+    "devTask": ""
+  },
+  {
+    "id": 31,
+    "url": "https://namandarshan.com/travel/airavatesvara-temple/",
+    "lastCrawled": "2026-06-24",
+    "devTask": ""
+  },
+  {
+    "id": 32,
+    "url": "https://namandarshan.com/shodashopachar-puja-kedarnath",
+    "lastCrawled": "2026-06-22",
+    "devTask": ""
+  },
+  {
+    "id": 33,
+    "url": "https://namandarshan.com/kedarnath-temple",
+    "lastCrawled": "2026-06-19",
+    "devTask": ""
+  },
+  {
+    "id": 34,
+    "url": "https://namandarshan.com/kedarnath-temple/",
+    "lastCrawled": "2026-06-19",
+    "devTask": ""
+  },
+  {
+    "id": 35,
+    "url": "https://namandarshan.com/shodashopachar-puja-kedarnath/",
+    "lastCrawled": "2026-06-18",
+    "devTask": ""
+  },
+  {
+    "id": 36,
+    "url": "https://namandarshan.com/travel-category/kalighat-kali-temple",
+    "lastCrawled": "2026-06-15",
+    "devTask": ""
+  },
+  {
+    "id": 37,
+    "url": "https://namandarshan.com/travel-category/kalighat-kali-temple/",
+    "lastCrawled": "2026-06-15",
+    "devTask": ""
+  },
+  {
+    "id": 38,
+    "url": "https://namandarshan.com/travel/neelkanth-mahadev-temple",
+    "lastCrawled": "2026-06-13",
+    "devTask": ""
+  },
+  {
+    "id": 39,
+    "url": "https://namandarshan.com/travel/neelkanth-mahadev-temple/",
+    "lastCrawled": "2026-06-13",
+    "devTask": ""
+  },
+  {
+    "id": 40,
+    "url": "https://namandarshan.com/travel-category/adiyogi-shiva-temple",
+    "lastCrawled": "2026-06-12",
+    "devTask": ""
+  },
+  {
+    "id": 41,
+    "url": "https://namandarshan.com/travel-category/adiyogi-shiva-temple/",
+    "lastCrawled": "2026-06-12",
+    "devTask": ""
+  },
+  {
+    "id": 42,
+    "url": "https://namandarshan.com/travel/guruvayur-temple-guruvayur-kerala",
+    "lastCrawled": "2026-06-09",
+    "devTask": ""
+  },
+  {
+    "id": 43,
+    "url": "https://namandarshan.com/travel/guruvayur-temple-guruvayur-kerala/",
+    "lastCrawled": "2026-06-09",
+    "devTask": ""
+  },
+  {
+    "id": 44,
+    "url": "https://namandarshan.com/the-kamakhya-temple-3",
+    "lastCrawled": "2026-06-09",
+    "devTask": ""
+  },
+  {
+    "id": 45,
+    "url": "https://namandarshan.com/the-kamakhya-temple-3/",
+    "lastCrawled": "2026-06-09",
+    "devTask": ""
+  },
+  {
+    "id": 46,
+    "url": "https://namandarshan.com/tour/trimbakeshwar-jyotirlinga/",
+    "lastCrawled": "2026-06-08",
+    "devTask": ""
+  },
+  {
+    "id": 47,
+    "url": "https://namandarshan.com/shree-somnath-jyotirling-temple",
+    "lastCrawled": "2026-06-08",
+    "devTask": ""
+  },
+  {
+    "id": 48,
+    "url": "https://namandarshan.com/wp-includes/js/tinymce",
+    "lastCrawled": "2026-06-08",
+    "devTask": ""
+  },
+  {
+    "id": 49,
+    "url": "https://namandarshan.com/dakshineswar-kali-temple/",
+    "lastCrawled": "2026-06-07",
+    "devTask": ""
+  },
+  {
+    "id": 50,
+    "url": "https://namandarshan.com/shree-somnath-jyotirling-temple/",
+    "lastCrawled": "2026-06-07",
+    "devTask": ""
+  },
+  {
+    "id": 51,
+    "url": "https://namandarshan.com/chamundeshwari-temple",
+    "lastCrawled": "2026-06-07",
+    "devTask": ""
+  },
+  {
+    "id": 52,
+    "url": "https://namandarshan.com/chamundeshwari-temple/",
+    "lastCrawled": "2026-06-07",
+    "devTask": ""
+  },
+  {
+    "id": 53,
+    "url": "https://namandarshan.com/birla-mandir/",
+    "lastCrawled": "2026-06-06",
+    "devTask": ""
+  },
+  {
+    "id": 54,
+    "url": "https://namandarshan.com/wp-json/elementskit/v1/",
+    "lastCrawled": "2026-06-06",
+    "devTask": ""
+  },
+  {
+    "id": 55,
+    "url": "https://namandarshan.com/wp-admin/admin-ajax.php",
+    "lastCrawled": "2026-06-06",
+    "devTask": ""
+  },
+  {
+    "id": 56,
+    "url": "https://namandarshan.com/meenakshi-temple/",
+    "lastCrawled": "2026-06-05",
+    "devTask": ""
+  },
+  {
+    "id": 57,
+    "url": "https://namandarshan.com/baidyanath-temple/",
+    "lastCrawled": "2026-06-05",
+    "devTask": ""
+  },
+  {
+    "id": 58,
+    "url": "https://namandarshan.com/belur-math-howrah/",
+    "lastCrawled": "2026-06-05",
+    "devTask": ""
+  },
+  {
+    "id": 59,
+    "url": "https://namandarshan.com/trinetra_ganesh_temple/",
+    "lastCrawled": "2026-06-04",
+    "devTask": ""
+  },
+  {
+    "id": 60,
+    "url": "https://namandarshan.com/live-darshan-jagannath/",
+    "lastCrawled": "2026-06-04",
+    "devTask": ""
+  },
+  {
+    "id": 61,
+    "url": "https://namandarshan.com/travel-category/iskcon-mayapur",
+    "lastCrawled": "2026-06-03",
+    "devTask": ""
+  },
+  {
+    "id": 62,
+    "url": "https://namandarshan.com/travel-category/iskcon-mayapur/",
+    "lastCrawled": "2026-06-03",
+    "devTask": ""
+  },
+  {
+    "id": 63,
+    "url": "https://namandarshan.com/penchalakona-lakshmi-narasimha-swamy-temple-prasadam",
+    "lastCrawled": "2026-05-27",
+    "devTask": ""
+  },
+  {
+    "id": 64,
+    "url": "https://namandarshan.com/ttbm_guide/shamim",
+    "lastCrawled": "2026-05-27",
+    "devTask": ""
+  },
+  {
+    "id": 65,
+    "url": "https://namandarshan.com/kanipakam-varasiddhi-vinayaka-swamy-temple-puja",
+    "lastCrawled": "2026-05-26",
+    "devTask": ""
+  },
+  {
+    "id": 66,
+    "url": "https://namandarshan.com/uttarakhand-prasadam",
+    "lastCrawled": "2026-05-26",
+    "devTask": ""
+  },
+  {
+    "id": 67,
+    "url": "https://namandarshan.com/neelkanth-mahadev-prasadam-online",
+    "lastCrawled": "2026-05-26",
+    "devTask": ""
+  },
+  {
+    "id": 68,
+    "url": "https://namandarshan.com/travel-category/chamundeshwari-temple",
+    "lastCrawled": "2026-05-26",
+    "devTask": ""
+  },
+  {
+    "id": 69,
+    "url": "https://namandarshan.com/travel-category/chamundeshwari-temple/",
+    "lastCrawled": "2026-05-26",
+    "devTask": ""
+  },
+  {
+    "id": 70,
+    "url": "https://namandarshan.com/puja/ /linga-bhairavi-devi-abhishekam-puja",
+    "lastCrawled": "2026-05-25",
+    "devTask": ""
+  },
+  {
+    "id": 71,
+    "url": "https://namandarshan.com/travel/ramanathaswamy-temple",
+    "lastCrawled": "2026-05-24",
+    "devTask": ""
+  },
+  {
+    "id": 72,
+    "url": "https://namandarshan.com/travel/ramanathaswamy-temple/",
+    "lastCrawled": "2026-05-24",
+    "devTask": ""
+  },
+  {
+    "id": 73,
+    "url": "https://namandarshan.com/travel/meenakshi-temple",
+    "lastCrawled": "2026-05-17",
+    "devTask": ""
+  },
+  {
+    "id": 74,
+    "url": "https://namandarshan.com/malyadri-lakshmi-narasimha-swamy-temple-prasadam",
+    "lastCrawled": "2026-05-14",
+    "devTask": ""
+  },
+  {
+    "id": 75,
+    "url": "https://namandarshan.com/pandit-in-haridwar",
+    "lastCrawled": "2026-05-12",
+    "devTask": ""
+  },
+  {
+    "id": 76,
+    "url": "https://namandarshan.com/ram-bhakti-utsav-at-ram-mandir-ayodhya-winter-darshan",
+    "lastCrawled": "2026-05-11",
+    "devTask": ""
+  },
+  {
+    "id": 77,
+    "url": "https://namandarshan.com/ram-bhakti-utsav-at-ram-mandir-ayodhya-winter-darshan/",
+    "lastCrawled": "2026-05-11",
+    "devTask": ""
+  },
+  {
+    "id": 78,
+    "url": "https://namandarshan.com/linga-bhairavi-temple-coimbatore-darshan",
+    "lastCrawled": "2026-05-10",
+    "devTask": ""
+  },
+  {
+    "id": 79,
+    "url": "https://namandarshan.com/travel/adiyogi-shiva-temple/",
+    "lastCrawled": "2026-05-05",
+    "devTask": ""
+  },
+  {
+    "id": 80,
+    "url": "https://namandarshan.com/search/{search_term_string}/feed/rss2/",
+    "lastCrawled": "2026-05-03",
+    "devTask": ""
+  },
+  {
+    "id": 81,
+    "url": "https://namandarshan.com/kashi darshan/",
+    "lastCrawled": "2026-05-03",
+    "devTask": ""
+  },
+  {
+    "id": 82,
+    "url": "https://namandarshan.com/temples/vaishno-devi-temple/-",
+    "lastCrawled": "2026-05-02",
+    "devTask": ""
+  },
+  {
+    "id": 83,
+    "url": "https://namandarshan.com/tirupati-balaji-temple-devotional-darshan-experience-winter-season/",
+    "lastCrawled": "2026-05-01",
+    "devTask": ""
+  },
+  {
+    "id": 84,
+    "url": "https://namandarshan.com/travel/jagannath-yatra-packages/",
+    "lastCrawled": "2026-04-30",
+    "devTask": ""
+  },
+  {
+    "id": 85,
+    "url": "https://namandarshan.com/chandi-devi-temple-vip-darshan-haridwar",
+    "lastCrawled": "2026-04-30",
+    "devTask": ""
+  },
+  {
+    "id": 86,
+    "url": "https://namandarshan.com/Effortless",
+    "lastCrawled": "2026-04-30",
+    "devTask": ""
+  },
+  {
+    "id": 87,
+    "url": "https://namandarshan.com/kanipakam-varasiddhi-vinayaka-swamy-temple-prasadam",
+    "lastCrawled": "2026-04-29",
+    "devTask": ""
+  },
+  {
+    "id": 88,
+    "url": "https://namandarshan.com/malyadri-lakshmi-narasimha-swamy-temple-puja",
+    "lastCrawled": "2026-04-29",
+    "devTask": ""
+  },
+  {
+    "id": 89,
+    "url": "https://namandarshan.com/bhitargaon-temple-vip-darshan-kanpur",
+    "lastCrawled": "2026-04-28",
+    "devTask": ""
+  },
+  {
+    "id": 90,
+    "url": "https://namandarshan.com/uttarakhand-temple",
+    "lastCrawled": "2026-04-28",
+    "devTask": ""
+  },
+  {
+    "id": 91,
+    "url": "https://namandarshan.com/add-ons/",
+    "lastCrawled": "2026-04-28",
+    "devTask": ""
+  },
+  {
+    "id": 92,
+    "url": "https://namandarshan.com/vaishno-devi-temple/-",
+    "lastCrawled": "2026-04-28",
+    "devTask": ""
+  },
+  {
+    "id": 93,
+    "url": "https://namandarshan.com/5-lingaraj-temple-bhubaneswar-odisha/",
+    "lastCrawled": "2026-04-27",
+    "devTask": ""
+  },
+  {
+    "id": 94,
+    "url": "https://namandarshan.com/uttar-pradesh-temple",
+    "lastCrawled": "2026-04-26",
+    "devTask": ""
+  },
+  {
+    "id": 95,
+    "url": "https://namandarshan.com/orchid-grid-2/",
+    "lastCrawled": "2026-04-25",
+    "devTask": ""
+  },
+  {
+    "id": 96,
+    "url": "https://namandarshan.com/lotus-grid-2/",
+    "lastCrawled": "2026-04-25",
+    "devTask": ""
+  },
+  {
+    "id": 97,
+    "url": "https://namandarshan.com/my-trips-login/",
+    "lastCrawled": "2026-04-25",
+    "devTask": ""
+  },
+  {
+    "id": 98,
+    "url": "https://namandarshan.com/blog/barsana-lathmar-holi-guide",
+    "lastCrawled": "2026-04-25",
+    "devTask": ""
+  },
+  {
+    "id": 99,
+    "url": "https://namandarshan.com/badrinath-temple-darshan-2026-timings-vip-pass",
+    "lastCrawled": "2026-04-24",
+    "devTask": ""
+  },
+  {
+    "id": 100,
+    "url": "https://namandarshan.com/search?q=%7Bsearch_term_string%7D",
+    "lastCrawled": "2026-04-24",
+    "devTask": ""
+  },
+  {
+    "id": 101,
+    "url": "https://namandarshan.com/travel-organizer/jagannath-yatra-packages/",
+    "lastCrawled": "2026-04-24",
+    "devTask": ""
+  },
+  {
+    "id": 102,
+    "url": "https://namandarshan.com/travel/sai-baba-mandir/",
+    "lastCrawled": "2026-04-24",
+    "devTask": ""
+  },
+  {
+    "id": 103,
+    "url": "https://namandarshan.com/ttbm_places/alexanderplatz-alexa/",
+    "lastCrawled": "2026-04-23",
+    "devTask": ""
+  },
+  {
+    "id": 104,
+    "url": "https://namandarshan.com/ttbm_places/rotes-rathaus-neptune-fountain/",
+    "lastCrawled": "2026-04-22",
+    "devTask": ""
+  },
+  {
+    "id": 105,
+    "url": "https://namandarshan.com/travel-category/thillai-nataraja-temple/",
+    "lastCrawled": "2026-04-22",
+    "devTask": ""
+  },
+  {
+    "id": 106,
+    "url": "https://namandarshan.com/our-accommodations/",
+    "lastCrawled": "2026-04-21",
+    "devTask": ""
+  },
+  {
+    "id": 107,
+    "url": "https://namandarshan.com/ttbm_guide/sumon/",
+    "lastCrawled": "2026-04-21",
+    "devTask": ""
+  },
+  {
+    "id": 108,
+    "url": "https://namandarshan.com/travel/jagannath-temple/",
+    "lastCrawled": "2026-04-20",
+    "devTask": ""
+  },
+  {
+    "id": 109,
+    "url": "https://namandarshan.com/travel/virupaksha-temple-hampi-karnataka/",
+    "lastCrawled": "2026-04-20",
+    "devTask": ""
+  },
+  {
+    "id": 110,
+    "url": "https://namandarshan.com/mahakal_blog/",
+    "lastCrawled": "2026-04-20",
+    "devTask": ""
+  },
+  {
+    "id": 111,
+    "url": "https://namandarshan.com/category/news1/",
+    "lastCrawled": "2026-04-20",
+    "devTask": ""
+  },
+  {
+    "id": 112,
+    "url": "https://namandarshan.com/pandit-in-trimbakeshwar/",
+    "lastCrawled": "2026-04-16",
+    "devTask": ""
+  },
+  {
+    "id": 113,
+    "url": "https://namandarshan.com/mata-vaishno-devi-2/",
+    "lastCrawled": "2026-04-16",
+    "devTask": ""
+  },
+  {
+    "id": 114,
+    "url": "https://namandarshan.com/travel/lingaraj-temple/",
+    "lastCrawled": "2026-04-10",
+    "devTask": ""
+  },
+  {
+    "id": 115,
+    "url": "https://namandarshan.com/travel/naina-devi-temple/",
+    "lastCrawled": "2026-04-09",
+    "devTask": ""
+  },
+  {
+    "id": 116,
+    "url": "https://namandarshan.com/ranganathaswamy-temple/",
+    "lastCrawled": "2026-04-09",
+    "devTask": ""
+  },
+  {
+    "id": 117,
+    "url": "https://namandarshan.com/iskon-mayapur/",
+    "lastCrawled": "2026-04-08",
+    "devTask": ""
+  },
+  {
+    "id": 118,
+    "url": "https://namandarshan.com/travel/badrinath-temple/",
+    "lastCrawled": "2026-04-08",
+    "devTask": ""
+  },
+  {
+    "id": 119,
+    "url": "https://namandarshan.com/trimbakeshwar-jyotirlinga-nashik-maharashtra/",
+    "lastCrawled": "2026-04-07",
+    "devTask": ""
+  },
+  {
+    "id": 120,
+    "url": "https://namandarshan.com/uttarakhand-temples",
+    "lastCrawled": "2026-04-06",
+    "devTask": ""
+  },
+  {
+    "id": 121,
+    "url": "https://namandarshan.com/neelkanth-mahadev-temple-vip-darshan-rishikesh",
+    "lastCrawled": "2026-04-06",
+    "devTask": ""
+  },
+  {
+    "id": 122,
+    "url": "https://namandarshan.com/travel/virupaksha-temple/",
+    "lastCrawled": "2026-04-06",
+    "devTask": ""
+  },
+  {
+    "id": 123,
+    "url": "https://namandarshan.com/travel-category/guruvayur-temple/",
+    "lastCrawled": "2026-04-05",
+    "devTask": ""
+  },
+  {
+    "id": 124,
+    "url": "https://namandarshan.com/travel/kedarnath-yatra-package/",
+    "lastCrawled": "2026-04-05",
+    "devTask": ""
+  },
+  {
+    "id": 125,
+    "url": "https://namandarshan.com/crm-login/",
+    "lastCrawled": "2026-04-04",
+    "devTask": ""
+  },
+  {
+    "id": 126,
+    "url": "https://namandarshan.com/travel/swaminarayan-akshardham-mandir/",
+    "lastCrawled": "2026-04-03",
+    "devTask": ""
+  },
+  {
+    "id": 127,
+    "url": "https://namandarshan.com/travel-category/lingaraj-temple/",
+    "lastCrawled": "2026-04-02",
+    "devTask": ""
+  },
+  {
+    "id": 128,
+    "url": "https://namandarshan.com/puja-booking-online/",
+    "lastCrawled": "2026-04-01",
+    "devTask": ""
+  },
+  {
+    "id": 129,
+    "url": "https://namandarshan.com/travel/pandit-mayur-ratnakar-kodilkar/",
+    "lastCrawled": "2026-04-01",
+    "devTask": ""
+  },
+  {
+    "id": 130,
+    "url": "https://namandarshan.com/pandit-in-omkareshwar/",
+    "lastCrawled": "2026-04-01",
+    "devTask": ""
+  },
+  {
+    "id": 131,
+    "url": "https://namandarshan.com/kashi-darshan/",
+    "lastCrawled": "2026-04-01",
+    "devTask": ""
+  },
+  {
+    "id": 132,
+    "url": "https://namandarshan.com/travel-category/airavatesvara-temple/",
+    "lastCrawled": "2026-03-31",
+    "devTask": ""
+  },
+  {
+    "id": 133,
+    "url": "https://namandarshan.com/travel-category/parasnath-digambar-jain-temple/feed/",
+    "lastCrawled": "2026-03-31",
+    "devTask": ""
+  },
+  {
+    "id": 134,
+    "url": "https://namandarshan.com/travel-category/vindhyachal-temple/",
+    "lastCrawled": "2026-03-27",
+    "devTask": ""
+  },
+  {
+    "id": 135,
+    "url": "https://namandarshan.com/category/uncategorized/",
+    "lastCrawled": "2026-03-27",
+    "devTask": ""
+  },
+  {
+    "id": 136,
+    "url": "https://namandarshan.com/travel-category/sri-venkateswara-swami-temple/",
+    "lastCrawled": "2026-03-27",
+    "devTask": ""
+  },
+  {
+    "id": 137,
+    "url": "https://namandarshan.com/news-and-events/",
+    "lastCrawled": "2026-03-27",
+    "devTask": ""
+  },
+  {
+    "id": 138,
+    "url": "https://namandarshan.com/travel/birla-mandir/",
+    "lastCrawled": "2026-03-27",
+    "devTask": ""
+  },
+  {
+    "id": 139,
+    "url": "https://namandarshan.com/pages-2/",
+    "lastCrawled": "2026-03-27",
+    "devTask": ""
+  },
+  {
+    "id": 140,
+    "url": "https://namandarshan.com/ttbm_tour_tag/bhimashankar-rudrabhishek-puja/",
+    "lastCrawled": "2026-03-27",
+    "devTask": ""
+  },
+  {
+    "id": 141,
+    "url": "https://namandarshan.com/travel/shirdi-yatra-packages/",
+    "lastCrawled": "2026-03-26",
+    "devTask": ""
+  },
+  {
+    "id": 142,
+    "url": "https://namandarshan.com/pandit-in-ujjain/",
+    "lastCrawled": "2026-03-26",
+    "devTask": ""
+  },
+  {
+    "id": 143,
+    "url": "https://namandarshan.com/elementor-hf/home1-2/",
+    "lastCrawled": "2026-03-25",
+    "devTask": ""
+  },
+  {
+    "id": 144,
+    "url": "https://namandarshan.com/ttbm_places/brandenburger-tor/",
+    "lastCrawled": "2026-03-25",
+    "devTask": ""
+  },
+  {
+    "id": 145,
+    "url": "https://namandarshan.com/crm-logout/",
+    "lastCrawled": "2026-03-25",
+    "devTask": ""
+  },
+  {
+    "id": 146,
+    "url": "https://namandarshan.com/penchalakona-lakshmi-narasimha-swamy-temple-darshan",
+    "lastCrawled": "2026-03-24",
+    "devTask": ""
+  },
+  {
+    "id": 147,
+    "url": "https://namandarshan.com/book-panditji/",
+    "lastCrawled": "2026-03-24",
+    "devTask": ""
+  },
+  {
+    "id": 148,
+    "url": "https://namandarshan.com/travel-category/dakshineswar-kali-temple/",
+    "lastCrawled": "2026-03-24",
+    "devTask": ""
+  },
+  {
+    "id": 149,
+    "url": "https://namandarshan.com/pandit-in-deoghar/",
+    "lastCrawled": "2026-03-24",
+    "devTask": ""
+  },
+  {
+    "id": 150,
+    "url": "https://namandarshan.com/travel/ayodhya-yatra-packages/",
+    "lastCrawled": "2026-03-23",
+    "devTask": ""
+  },
+  {
+    "id": 151,
+    "url": "https://namandarshan.com/travel-category/palani-murugan-temple/",
+    "lastCrawled": "2026-03-23",
+    "devTask": ""
+  },
+  {
+    "id": 152,
+    "url": "https://namandarshan.com/travel-category/ramanathaswamy-temple/",
+    "lastCrawled": "2026-03-23",
+    "devTask": ""
+  },
+  {
+    "id": 153,
+    "url": "https://namandarshan.com/live-darshan-badrinath/",
+    "lastCrawled": "2026-03-23",
+    "devTask": ""
+  },
+  {
+    "id": 154,
+    "url": "https://namandarshan.com/travel/kanyakumari-amman-temple/",
+    "lastCrawled": "2026-03-23",
+    "devTask": ""
+  },
+  {
+    "id": 155,
+    "url": "https://namandarshan.com/travel-category/trimbakeshwar-jyotirlinga/",
+    "lastCrawled": "2026-03-23",
+    "devTask": ""
+  },
+  {
+    "id": 156,
+    "url": "https://namandarshan.com/wp-content/plugins/*",
+    "lastCrawled": "2026-03-23",
+    "devTask": ""
+  },
+  {
+    "id": 157,
+    "url": "https://namandarshan.com/malyadri-lakshmi-narasimha-swamy-temple-darshan",
+    "lastCrawled": "2026-03-22",
+    "devTask": ""
+  },
+  {
+    "id": 158,
+    "url": "https://namandarshan.com/kanipakam-varasiddhi-vinayaka-swamy-temple-darshan",
+    "lastCrawled": "2026-03-22",
+    "devTask": ""
+  },
+  {
+    "id": 159,
+    "url": "https://namandarshan.com/travel/padmanabhaswamy-temple/",
+    "lastCrawled": "2026-03-22",
+    "devTask": ""
+  },
+  {
+    "id": 160,
+    "url": "https://namandarshan.com/blog/golden-temple-yatra/feed/",
+    "lastCrawled": "2026-03-20",
+    "devTask": ""
+  },
+  {
+    "id": 161,
+    "url": "https://namandarshan.com/travel/mehandipur-balaji-temple/",
+    "lastCrawled": "2026-03-20",
+    "devTask": ""
+  },
+  {
+    "id": 162,
+    "url": "https://namandarshan.com/travel-category/varadharaja-perumal-temple/",
+    "lastCrawled": "2026-03-19",
+    "devTask": ""
+  },
+  {
+    "id": 163,
+    "url": "https://namandarshan.com/pandit-in-haridwar/",
+    "lastCrawled": "2026-03-19",
+    "devTask": ""
+  },
+  {
+    "id": 164,
+    "url": "https://namandarshan.com/2024/02/14/golden-temple-yatra/",
+    "lastCrawled": "2026-03-19",
+    "devTask": ""
+  },
+  {
+    "id": 165,
+    "url": "https://namandarshan.com/blog/golden-temple-yatra/",
+    "lastCrawled": "2026-03-19",
+    "devTask": ""
+  },
+  {
+    "id": 166,
+    "url": "https://namandarshan.com/erp-subscription/",
+    "lastCrawled": "2026-03-18",
+    "devTask": ""
+  },
+  {
+    "id": 167,
+    "url": "https://namandarshan.com/ayodhya",
+    "lastCrawled": "2026-03-18",
+    "devTask": ""
+  },
+  {
+    "id": 168,
+    "url": "https://namandarshan.com/tour/kedarnath-yatra-package/",
+    "lastCrawled": "2026-03-18",
+    "devTask": ""
+  },
+  {
+    "id": 169,
+    "url": "https://namandarshan.com/yatra_testing/",
+    "lastCrawled": "2026-03-17",
+    "devTask": ""
+  },
+  {
+    "id": 170,
+    "url": "https://namandarshan.com/travel-category/baidyanath-temple/",
+    "lastCrawled": "2026-03-17",
+    "devTask": ""
+  },
+  {
+    "id": 171,
+    "url": "https://namandarshan.com/tour/",
+    "lastCrawled": "2026-03-15",
+    "devTask": ""
+  },
+  {
+    "id": 172,
+    "url": "https://namandarshan.com/tour/yamunotri-temple/",
+    "lastCrawled": "2026-03-15",
+    "devTask": ""
+  },
+  {
+    "id": 173,
+    "url": "https://namandarshan.com/tour/kedarnath-temple/",
+    "lastCrawled": "2026-03-15",
+    "devTask": ""
+  },
+  {
+    "id": 174,
+    "url": "https://namandarshan.com/testing/",
+    "lastCrawled": "2026-03-14",
+    "devTask": ""
+  },
+  {
+    "id": 175,
+    "url": "https://namandarshan.com/travel/banke-bihari-temple/",
+    "lastCrawled": "2026-03-13",
+    "devTask": ""
+  },
+  {
+    "id": 176,
+    "url": "https://namandarshan.com/travel-category/parasnath-digambar-jain-temple/",
+    "lastCrawled": "2026-03-11",
+    "devTask": ""
+  },
+  {
+    "id": 177,
+    "url": "https://namandarshan.com/travel/tara-temple-tarapith/",
+    "lastCrawled": "2026-03-11",
+    "devTask": ""
+  },
+  {
+    "id": 178,
+    "url": "https://namandarshan.com/crm-dashboard/",
+    "lastCrawled": "2026-03-10",
+    "devTask": ""
+  },
+  {
+    "id": 179,
+    "url": "https://namandarshan.com/travel/yamunotri-temple/",
+    "lastCrawled": "2026-03-09",
+    "devTask": ""
+  },
+  {
+    "id": 180,
+    "url": "https://namandarshan.com/travel/belur-math/",
+    "lastCrawled": "2026-03-08",
+    "devTask": ""
+  },
+  {
+    "id": 181,
+    "url": "https://namandarshan.com/travel-category/kanyakumari-bhagavathy-amman/",
+    "lastCrawled": "2026-03-08",
+    "devTask": ""
+  },
+  {
+    "id": 182,
+    "url": "https://namandarshan.com/puja-booking/",
+    "lastCrawled": "2026-03-07",
+    "devTask": ""
+  },
+  {
+    "id": 183,
+    "url": "https://namandarshan.com/tour/ayodhya-yatra-packages/",
+    "lastCrawled": "2026-03-07",
+    "devTask": ""
+  },
+  {
+    "id": 184,
+    "url": "https://namandarshan.com/kashi-vishwanath-temple-varanasi/",
+    "lastCrawled": "2026-03-07",
+    "devTask": ""
+  },
+  {
+    "id": 185,
+    "url": "https://namandarshan.com/tour/sri-venkateswara-swami-temple/",
+    "lastCrawled": "2026-03-07",
+    "devTask": ""
+  },
+  {
+    "id": 186,
+    "url": "https://namandarshan.com/pandit-in-rameswaram/",
+    "lastCrawled": "2026-03-07",
+    "devTask": ""
+  },
+  {
+    "id": 187,
+    "url": "https://namandarshan.com/package/ayodhya-yatra/",
+    "lastCrawled": "2026-03-07",
+    "devTask": ""
+  },
+  {
+    "id": 188,
+    "url": "https://namandarshan.com/blog/dauji-huranga-baldeo-guide",
+    "lastCrawled": "2026-03-07",
+    "devTask": ""
+  },
+  {
+    "id": 189,
+    "url": "https://namandarshan.com/blog/phalen-gaon-fire-holi-guide",
+    "lastCrawled": "2026-03-07",
+    "devTask": ""
+  },
+  {
+    "id": 190,
+    "url": "https://namandarshan.com/blog/chhadimar-holi-gokul-guide",
+    "lastCrawled": "2026-03-06",
+    "devTask": ""
+  },
+  {
+    "id": 191,
+    "url": "https://namandarshan.com/ranganathaswamy-temple/?book=open",
+    "lastCrawled": "2026-03-06",
+    "devTask": ""
+  },
+  {
+    "id": 192,
+    "url": "https://namandarshan.com/travel/kedarnath-platinum-yatra-package/",
+    "lastCrawled": "2026-03-05",
+    "devTask": ""
+  },
+  {
+    "id": 193,
+    "url": "https://namandarshan.com/register/",
+    "lastCrawled": "2026-03-05",
+    "devTask": ""
+  },
+  {
+    "id": 194,
+    "url": "https://namandarshan.com/tour/yamunotri-temple",
+    "lastCrawled": "2026-03-05",
+    "devTask": ""
+  },
+  {
+    "id": 195,
+    "url": "https://namandarshan.com/admin-panel/",
+    "lastCrawled": "2026-03-04",
+    "devTask": ""
+  },
+  {
+    "id": 196,
+    "url": "https://namandarshan.com/mahakaleshwar-temple-ujjain-shiva-bhakti-agni-rituals-winter-darshan/",
+    "lastCrawled": "2026-03-04",
+    "devTask": ""
+  },
+  {
+    "id": 197,
+    "url": "https://namandarshan.com/your-booking-detail/",
+    "lastCrawled": "2026-03-04",
+    "devTask": ""
+  },
+  {
+    "id": 198,
+    "url": "https://namandarshan.com/travel/laxminarayan-temple-birla-mandir/",
+    "lastCrawled": "2026-03-04",
+    "devTask": ""
+  },
+  {
+    "id": 199,
+    "url": "https://namandarshan.com/travel-category/kashi-vishwanath-temple/feed/",
+    "lastCrawled": "2026-03-03",
+    "devTask": ""
+  },
+  {
+    "id": 200,
+    "url": "https://namandarshan.com/jagannath_blog/",
+    "lastCrawled": "2026-03-03",
+    "devTask": ""
+  },
+  {
+    "id": 201,
+    "url": "https://namandarshan.com/travel/dakshineswar-kali-temple/",
+    "lastCrawled": "2026-03-03",
+    "devTask": ""
+  },
+  {
+    "id": 202,
+    "url": "https://namandarshan.com/travel-organizer/vrindavan-yatra-package/",
+    "lastCrawled": "2026-03-02",
+    "devTask": ""
+  },
+  {
+    "id": 203,
+    "url": "https://namandarshan.com/travel-category/mehandipur-balaji-temple/",
+    "lastCrawled": "2026-03-02",
+    "devTask": ""
+  },
+  {
+    "id": 204,
+    "url": "https://namandarshan.com/travel/chardham-yatra-packages/",
+    "lastCrawled": "2026-03-02",
+    "devTask": ""
+  },
+  {
+    "id": 205,
+    "url": "https://namandarshan.com/travel-category/meenakshi-temple/",
+    "lastCrawled": "2026-03-02",
+    "devTask": ""
+  },
+  {
+    "id": 206,
+    "url": "https://namandarshan.com/tour/the-golden-temple/",
+    "lastCrawled": "2026-03-01",
+    "devTask": ""
+  },
+  {
+    "id": 207,
+    "url": "https://namandarshan.com/pandit-in-varanasi/",
+    "lastCrawled": "2026-02-28",
+    "devTask": ""
+  },
+  {
+    "id": 208,
+    "url": "https://namandarshan.com/travel/baidyanath-temple/",
+    "lastCrawled": "2026-02-28",
+    "devTask": ""
+  },
+  {
+    "id": 209,
+    "url": "https://namandarshan.com/travel-category/jagannath-temple/",
+    "lastCrawled": "2026-02-28",
+    "devTask": ""
+  },
+  {
+    "id": 210,
+    "url": "https://namandarshan.com/packages-2/",
+    "lastCrawled": "2026-02-27",
+    "devTask": ""
+  },
+  {
+    "id": 211,
+    "url": "https://namandarshan.com/travel/thillai-nataraja-temple-chidambaram-tamil-nadu/",
+    "lastCrawled": "2026-02-27",
+    "devTask": ""
+  },
+  {
+    "id": 212,
+    "url": "https://namandarshan.com/live-darshan-golden/",
+    "lastCrawled": "2026-02-27",
+    "devTask": ""
+  },
+  {
+    "id": 213,
+    "url": "https://namandarshan.com/travel/udupi-sri-krishna/",
+    "lastCrawled": "2026-02-25",
+    "devTask": ""
+  },
+  {
+    "id": 214,
+    "url": "https://namandarshan.com/pandit-in-nashik/",
+    "lastCrawled": "2026-02-25",
+    "devTask": ""
+  },
+  {
+    "id": 215,
+    "url": "https://namandarshan.com/pandit-in-rishikesh/",
+    "lastCrawled": "2026-02-25",
+    "devTask": ""
+  },
+  {
+    "id": 216,
+    "url": "https://namandarshan.com/blog/padmanabhaswamy-temple-yatra/",
+    "lastCrawled": "2026-02-25",
+    "devTask": ""
+  },
+  {
+    "id": 217,
+    "url": "https://namandarshan.com/travel/trimbakeshwar-jyotirlinga/",
+    "lastCrawled": "2026-02-25",
+    "devTask": ""
+  },
+  {
+    "id": 218,
+    "url": "https://namandarshan.com/puja-booking",
+    "lastCrawled": "2026-02-24",
+    "devTask": ""
+  },
+  {
+    "id": 219,
+    "url": "https://namandarshan.com/pandit-in-yamunotri/",
+    "lastCrawled": "2026-02-23",
+    "devTask": ""
+  },
+  {
+    "id": 220,
+    "url": "https://namandarshan.com/ttbm_places/gendarmenmarkt-taubenstr/",
+    "lastCrawled": "2026-02-23",
+    "devTask": ""
+  },
+  {
+    "id": 221,
+    "url": "https://namandarshan.com/travel-organizer/jagannath-yatra-packages/feed/",
+    "lastCrawled": "2026-02-23",
+    "devTask": ""
+  },
+  {
+    "id": 222,
+    "url": "https://namandarshan.com/elementor-hf/home-duplicate-147/",
+    "lastCrawled": "2026-02-23",
+    "devTask": ""
+  },
+  {
+    "id": 223,
+    "url": "https://namandarshan.com/puja_/",
+    "lastCrawled": "2026-02-23",
+    "devTask": ""
+  },
+  {
+    "id": 224,
+    "url": "https://namandarshan.com/travel-category/iskcon-mayapur/feed/",
+    "lastCrawled": "2026-02-22",
+    "devTask": ""
+  },
+  {
+    "id": 225,
+    "url": "https://namandarshan.com/crm-login",
+    "lastCrawled": "2026-02-22",
+    "devTask": ""
+  },
+  {
+    "id": 226,
+    "url": "https://namandarshan.com/blog/mysteries-of-jagannath-puri",
+    "lastCrawled": "2026-02-22",
+    "devTask": ""
+  },
+  {
+    "id": 227,
+    "url": "https://namandarshan.com/travel-category/platinum-yatra-package/feed/",
+    "lastCrawled": "2026-02-22",
+    "devTask": ""
+  },
+  {
+    "id": 228,
+    "url": "https://namandarshan.com/travel-category/varadharaja-perumal-temple/feed/",
+    "lastCrawled": "2026-02-22",
+    "devTask": ""
+  },
+  {
+    "id": 229,
+    "url": "https://namandarshan.com/travel/siddhivinayak-temple/",
+    "lastCrawled": "2026-02-22",
+    "devTask": ""
+  },
+  {
+    "id": 230,
+    "url": "https://namandarshan.com/travel-category/udupi-sri-krishna-matha/feed/",
+    "lastCrawled": "2026-02-20",
+    "devTask": ""
+  },
+  {
+    "id": 231,
+    "url": "https://namandarshan.com/travel/kalighat-kali-temple/",
+    "lastCrawled": "2026-02-20",
+    "devTask": ""
+  },
+  {
+    "id": 232,
+    "url": "https://namandarshan.com/wp-admin/admin.php",
+    "lastCrawled": "2026-02-20",
+    "devTask": ""
+  },
+  {
+    "id": 233,
+    "url": "https://namandarshan.com/travel-category/mahakaleshwar-jyotirlinga/feed/",
+    "lastCrawled": "2026-02-20",
+    "devTask": ""
+  },
+  {
+    "id": 234,
+    "url": "https://namandarshan.com/tour/varadharaja-perumal/",
+    "lastCrawled": "2026-02-20",
+    "devTask": ""
+  },
+  {
+    "id": 235,
+    "url": "https://namandarshan.com/tour/vaishno-devi-temple/",
+    "lastCrawled": "2026-02-20",
+    "devTask": ""
+  },
+  {
+    "id": 236,
+    "url": "https://namandarshan.com/tour/chardham-yatra-packages/",
+    "lastCrawled": "2026-02-20",
+    "devTask": ""
+  },
+  {
+    "id": 237,
+    "url": "https://namandarshan.com/travel-category/chamundeshwari-temple/feed/",
+    "lastCrawled": "2026-02-20",
+    "devTask": ""
+  },
+  {
+    "id": 238,
+    "url": "https://namandarshan.com/product/68e36caf94276/feed/",
+    "lastCrawled": "2026-02-18",
+    "devTask": ""
+  },
+  {
+    "id": 239,
+    "url": "https://namandarshan.com/travel-category/swaminarayan-akshardham-mandir/feed/",
+    "lastCrawled": "2026-02-17",
+    "devTask": "still many of the urls are showing 404 error"
+  }
+]

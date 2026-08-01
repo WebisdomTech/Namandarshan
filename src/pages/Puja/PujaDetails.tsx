@@ -263,9 +263,9 @@ const PujaDetails = () => {
                 keywords={puja.seoKeywords || ["Online Puja", puja.title, "Vedic Rituals", "Hindu Puja", puja.location]}
             />
             <Header />
-            <main className="flex-grow" style={{ paddingTop: "var(--header-height, 148px)" }}>
-                {/* Breadcrumbs - Non-sticky on Mobile, Sticky on Desktop */}
-                <div className="puja-breadcrumbs-sticky z-40 bg-[#fffdf4] py-3 border-b border-stone-200 shadow-sm w-full mb-8">
+            <main className="flex-grow" style={{ paddingTop: "var(--header-height, 164px)" }}>
+                {/* Breadcrumbs - Clean Static Bar */}
+                <div className="bg-[#fffdf4] py-3 border-b border-stone-200 shadow-sm w-full mb-8 relative z-20">
                     <div className="container mx-auto px-4 max-w-7xl">
                         {/* Breadcrumb and Share */}
                         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
@@ -287,7 +287,7 @@ const PujaDetails = () => {
                 <div className="container mx-auto px-4 max-w-7xl mb-8">
                     <div className="flex flex-col lg:flex-row gap-8 items-start">
                         {/* 1. H1 Title & Hero Image */}
-                        <div id="about" className="w-full lg:w-[65%] space-y-6 scroll-mt-44">
+                        <div id="about" className="w-full lg:w-[65%] space-y-6 scroll-mt-60">
                             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-700 text-xs font-bold uppercase tracking-wider">
                                 <Star className="w-3 h-3 fill-current" />
                                 Premium Vedic Ritual
@@ -305,7 +305,7 @@ const PujaDetails = () => {
                         </div>
 
                         {/* Right Column: Top Select Package Card */}
-                        <div className="hidden lg:block w-full lg:w-[35%] space-y-6 lg:sticky lg:top-[210px] z-30">
+                        <div className="hidden lg:block w-full lg:w-[35%] space-y-6 lg:sticky lg:top-[225px] z-30">
                             <PujaPricingTiers onBook={handleBooking} />
                         </div>
                     </div>
@@ -357,7 +357,7 @@ const PujaDetails = () => {
                         {/* Left Column - Main Content (Scroll Flow) */}
                         <div className="w-full lg:w-[65%] space-y-12 min-h-[450px]">
                             {/* 1. About section */}
-                            <div id="about" className="scroll-mt-80 bg-white p-6 md:p-8 rounded-2xl border border-stone-200 shadow-sm space-y-6">
+                            <div id="about" className="scroll-mt-60 bg-white p-6 md:p-8 rounded-2xl border border-stone-200 shadow-sm space-y-6">
                                 <h3 className="font-display text-2xl font-bold text-stone-900 flex items-center gap-3">
                                     <Sparkles className="w-6 h-6 text-saffron" />
                                     About {puja.title}
@@ -382,35 +382,35 @@ const PujaDetails = () => {
                                 </div>
                             </div>
 
-                            <div id="benefits" className="scroll-mt-80">
+                            <div id="benefits" className="scroll-mt-60">
                                 <PujaBenefits puja={puja} />
                             </div>
 
-                            <div id="who-should-do" className="scroll-mt-80">
+                            <div id="who-should-do" className="scroll-mt-60">
                                 <PujaWhoShouldDo puja={puja} />
                             </div>
 
 
 
-                            <div id="muhurat" className="scroll-mt-80">
+                            <div id="muhurat" className="scroll-mt-60">
                                 <PujaMuhurat puja={puja} />
                             </div>
 
-                            <div id="process" className="scroll-mt-80">
+                            <div id="process" className="scroll-mt-60">
                                 <SacredRitualProcess puja={puja} />
                             </div>
 
-                            <div id="temple" className="scroll-mt-80">
+                            <div id="temple" className="scroll-mt-60">
                                 <PujaTempleDetails puja={puja} />
                             </div>
 
-                            <div id="packages" className="scroll-mt-80 lg:hidden">
+                            <div id="packages" className="scroll-mt-60 lg:hidden">
                                 <PujaPricingTiers onBook={handleBooking} />
                             </div>
 
                             {/* Audio Player */}
                             {puja.audioUrl && (
-                                <div id="audio" className="scroll-mt-80 bg-white rounded-3xl p-8 shadow-sm border border-stone-200">
+                                <div id="audio" className="scroll-mt-60 bg-white rounded-3xl p-8 shadow-sm border border-stone-200">
                                     <div className="flex items-center gap-3 mb-6">
                                         <div className="w-12 h-12 rounded-2xl bg-orange-100 flex items-center justify-center">
                                             <Music className="w-6 h-6 text-orange-600" />
@@ -430,7 +430,7 @@ const PujaDetails = () => {
 
                             {/* Watch Video */}
                             {puja.videoUrl && (
-                                <div id="video" className="scroll-mt-80 bg-white rounded-3xl p-8 shadow-sm border border-stone-200">
+                                <div id="video" className="scroll-mt-60 bg-white rounded-3xl p-8 shadow-sm border border-stone-200">
                                     <div className="flex items-center gap-3 mb-6">
                                         <div className="w-12 h-12 rounded-2xl bg-orange-100 flex items-center justify-center">
                                             <Video className="w-6 h-6 text-orange-600" />
