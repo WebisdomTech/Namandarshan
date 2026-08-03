@@ -42,7 +42,7 @@ const formatMoney = (amount: number) =>
 const VedicConsultants = () => {
   const navigate = useNavigate();
   const location = useLocation();
-  const { isUserAuthenticated, isLoading: isAuthLoading, user } = useAuth();
+  const { isUserAuthenticated, isLoading: isAuthLoading, user, updateUserProfile } = useAuth();
   const { balance, isLoading: isWalletLoading, isLowBalance, refreshBalance } = useWallet();
   const hasWalletBalance = canStartConsultation(balance);
 
@@ -119,11 +119,6 @@ const VedicConsultants = () => {
       return false;
     }
 
-    if (!hasWalletBalance) {
-      setShowRecharge(true);
-      return false;
-    }
-
     return true;
   };
 
@@ -145,16 +140,27 @@ const VedicConsultants = () => {
         price: pandit.pricePerMinute || pandit.price || 0,
       };
 
+      if (!user || (user as any).hasUsedFreeChat !== true) {
+        updateUserProfile({ hasUsedFreeChat: true });
+      }
+
+      const isFreeSession = !user || (user as any).hasUsedFreeChat !== true;
+
       navigate("/astro-chat", {
         state: {
           astrologer,
           bookingId: started.bookingId,
           roomId: started.bookingId,
           durationSeconds: started.durationSeconds,
+          isFreeSession,
         },
       });
     } catch (error: any) {
-      toast.error(error?.message || "Unable to start consultation.");
+      if (error?.message?.includes("Add money")) {
+        setShowRecharge(true);
+      } else {
+        toast.error(error?.message || "Unable to start consultation.");
+      }
     } finally {
       setIsStartingId(null);
     }
@@ -202,9 +208,22 @@ const VedicConsultants = () => {
                 <h1 className="text-3xl md:text-4xl font-bold font-display text-stone-900">
                   {isUserAuthenticated ? `Namaste, ${firstName}` : "Vedic Consultants"}
                 </h1>
-                <p className="text-base text-stone-600 mt-2 max-w-2xl">
-                  Connect with verified pandits for private chat consultations. Get real-time astrological advice and Kundali guidance.
+                <p className="text-lg text-stone-600 leading-relaxed">
+                  Find answers to your life's most pressing questions. Connect with our experienced astrologers for personalized readings, Kundali matching, and Vastu advice.
                 </p>
+                
+                {/* New User Offer Banner */}
+                {(!user || (user as any).hasUsedFreeChat !== true) && (
+                  <div className="mt-8 inline-flex items-center gap-3 bg-gradient-to-r from-green-50 to-emerald-50 border border-green-200 text-green-800 px-6 py-4 rounded-2xl shadow-sm hover:shadow-md transition-shadow animate-fade-in">
+                    <div className="bg-green-100 p-2 rounded-full">
+                        <span className="text-2xl block animate-bounce">🎁</span>
+                    </div>
+                    <div className="text-left">
+                        <h3 className="font-bold text-lg leading-tight">First Chat is Free!</h3>
+                        <p className="text-sm font-medium text-green-700">New users get their first 5 minutes completely free.</p>
+                    </div>
+                  </div>
+                )}
               </div>
 
               <div className="flex flex-wrap items-center gap-3">
@@ -427,6 +446,13 @@ const VedicConsultants = () => {
                         >
                           {status}
                         </div>
+                        
+                        {/* Free Chat Badge */}
+                        {(!user || (user as any).hasUsedFreeChat !== true) && (
+                          <div className="absolute top-4 left-4 z-20 bg-gradient-to-r from-green-600 to-emerald-500 text-white px-3 py-1.5 rounded-full font-bold text-xs shadow-lg flex items-center gap-1.5 border border-green-400/50 backdrop-blur-sm">
+                              <span>⭐</span> 5 Mins Free
+                          </div>
+                        )}
 
                         {/* Consultant Image & Header */}
                         <div className="relative h-60 overflow-hidden bg-white">

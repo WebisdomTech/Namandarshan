@@ -173,6 +173,23 @@ export const fetchBookingSession = async (bookingId: string) => {
   return data;
 };
 
+export const resumeWalletConsultationSession = async (bookingId: string) => {
+  const token = readUserToken();
+  const response = await fetch(getApiUrl(`/api/bookings/${encodeURIComponent(bookingId)}/resume`), {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
+
+  const data = await readJsonResponse<any>(response);
+  if (!response.ok || data.success === false) {
+    throw new Error(data.message || "Unable to resume consultation.");
+  }
+
+  return data;
+};
+
 export const finalizeWalletConsultationSession = async (bookingId: string) => {
   const token = readUserToken();
   const response = await fetch(getApiUrl(`/api/bookings/${encodeURIComponent(bookingId)}/finalize`), {

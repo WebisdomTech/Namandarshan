@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { Loader2, LogOut, Star } from "lucide-react";
+import { Camera, Image as ImageIcon, Loader2, LogOut, Star } from "lucide-react";
 import Header from "@/components/layout/Header";
 import RechargeModal from "@/components/astrologer/RechargeModal";
 import SessionTimer from "@/components/session/sessionTimer";
@@ -15,13 +15,16 @@ import {
   startWalletConsultationSession,
   submitConsultationFeedback,
   fetchBookingSession,
+  resumeWalletConsultationSession,
 } from "@/utils/consultationSession";
 import { toast } from "sonner";
+import { getApiBaseUrl } from "@/utils/api";
 
 interface ChatMessage {
   id: string | number;
   sender: "user" | "astro";
   text: string;
+  imageUrl?: string;
   time: string;
 }
 
@@ -33,6 +36,7 @@ const mapToClientMessage = (m: any): ChatMessage => {
     id: m.id || String(Math.random()),
     sender: isAstro ? "astro" : "user",
     text: m.body || m.text || "",
+    imageUrl: m.imageUrl,
     time: m.time || timeStr,
   };
 };
@@ -76,6 +80,7 @@ const AstroChat = () => {
   const { balance, isLoading: isWalletLoading, refreshBalance } = useWallet();
   const hasWalletBalance = canStartConsultation(balance);
   const isPandit = ["pandit", "astrologer"].includes(user?.role || "");
+  const isFirstChat = location.state?.isFreeSession || (!user || (user as any).hasUsedFreeChat !== true);
 
   const astrologer = useMemo(() => {
     const stateAstrologer = location.state?.astrologer || {};
@@ -84,6 +89,7 @@ const AstroChat = () => {
       name: stateAstrologer.name || stateAstrologer.displayName || "Pandit",
       avatar: stateAstrologer.avatar || stateAstrologer.image || DEFAULT_AVATAR,
       image: stateAstrologer.image || stateAstrologer.avatar || DEFAULT_AVATAR,
+      price: stateAstrologer.price || stateAstrologer.pricePerMinute || 0,
     };
   }, [location.state?.astrologer]);
 
@@ -113,6 +119,7 @@ const AstroChat = () => {
   const [message, setMessage] = useState("");
   const [sessionEnded, setSessionEnded] = useState(false);
   const [showRecharge, setShowRecharge] = useState(false);
+  const [isFreeChatExpired, setIsFreeChatExpired] = useState(false);
   const [feedbackRating, setFeedbackRating] = useState(0);
   const [feedbackComment, setFeedbackComment] = useState("");
   const [isSubmittingFeedback, setIsSubmittingFeedback] = useState(false);
@@ -121,9 +128,12 @@ const AstroChat = () => {
   const [moneyDeducted, setMoneyDeducted] = useState(0);
   const [finalizedDebitAmount, setFinalizedDebitAmount] = useState<number | null>(null);
   const [finalizedWalletBalance, setFinalizedWalletBalance] = useState<number | null>(null);
+  const [isFeedbackHidden, setIsFeedbackHidden] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const activeBookingIdRef = useRef(routeBookingId);
   const hasFinalizedRef = useRef(false);
+  const [isUploadingImage, setIsUploadingImage] = useState(false);
 
   const roomId =
     location.state?.roomId ||
@@ -355,7 +365,7 @@ const AstroChat = () => {
   useEffect(() => {
     if (isStartingSession) return;
 
-    if (!isPandit && !hasWalletBalance) {
+    if (!isPandit && !hasWalletBalance && !isFirstChat) {
       toast.error("Add money to your wallet to start this consultation.");
       navigate("/wallet", { replace: true });
       return;
@@ -443,12 +453,33 @@ const AstroChat = () => {
       }
     };
 
+    const handleFreeExpired = (payload: { bookingId?: string; message?: string }) => {
+      const matchesBooking = payload.bookingId && payload.bookingId === activeBookingIdRef.current;
+      if (!matchesBooking) return;
+
+      setIsFreeChatExpired(true);
+      setShowRecharge(true);
+      toast.error(payload.message || "Your free session has ended.");
+    };
+
+    const handleResumed = (payload: { bookingId?: string; message?: string }) => {
+      const matchesBooking = payload.bookingId && payload.bookingId === activeBookingIdRef.current;
+      if (!matchesBooking) return;
+
+      setIsFreeChatExpired(false);
+      setShowRecharge(false);
+      void refreshBalance();
+      toast.success(payload.message || "Session resumed.");
+    };
+
     socket.on("chat:message", handleIncoming);
     socket.on("consultation:auto-ended", handleAutoEnded);
     socket.on("consultation:ended", handleConsultationEnded);
     socket.on("wallet:update", handleWalletUpdate);
     socket.on("session:stats", handleSessionStats);
     socket.on("wallet:low", handleWalletLow);
+    socket.on("consultation:free-expired", handleFreeExpired);
+    socket.on("consultation:resumed", handleResumed);
 
     return () => {
       socket.off("chat:message", handleIncoming);
@@ -457,6 +488,8 @@ const AstroChat = () => {
       socket.off("wallet:update", handleWalletUpdate);
       socket.off("session:stats", handleSessionStats);
       socket.off("wallet:low", handleWalletLow);
+      socket.off("consultation:free-expired", handleFreeExpired);
+      socket.off("consultation:resumed", handleResumed);
     };
   }, [isPandit, navigate, refreshBalance, roomId, socket]);
 
@@ -476,7 +509,7 @@ const AstroChat = () => {
       return;
     }
 
-    if (!isPandit && !hasWalletBalance) {
+    if (!isPandit && !hasWalletBalance && !isFirstChat) {
       setShowRecharge(true);
       return;
     }
@@ -485,6 +518,56 @@ const AstroChat = () => {
 
     socket?.emit("chat:message", { roomId, text: message.trim(), sender: senderRole });
     setMessage("");
+  };
+
+  const handleImageUpload = async (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (!file || sessionEnded) return;
+
+    if (isStartingSession || !roomId) {
+      toast.message("Starting your consultation...");
+      return;
+    }
+
+    if (!isPandit && !hasWalletBalance && !isFirstChat) {
+      setShowRecharge(true);
+      return;
+    }
+
+    if (file.size > 10 * 1024 * 1024) {
+      toast.error("Image must be less than 10MB");
+      return;
+    }
+
+    setIsUploadingImage(true);
+    const formData = new FormData();
+    formData.append("file", file);
+
+    try {
+      const response = await fetch(`${getApiBaseUrl()}/api/upload`, {
+        method: "POST",
+        body: formData,
+      });
+
+      if (!response.ok) throw new Error("Failed to upload image");
+
+      const data = await response.json();
+      if (data.url) {
+        socket?.emit("chat:message", {
+          roomId,
+          text: "📷 Image",
+          imageUrl: data.url,
+          sender: senderRole,
+        });
+      }
+    } catch (error) {
+      toast.error(getErrorMessage(error, "Unable to send image"));
+    } finally {
+      setIsUploadingImage(false);
+      if (fileInputRef.current) {
+        fileInputRef.current.value = "";
+      }
+    }
   };
 
   const handleExpire = useCallback(() => {
@@ -622,7 +705,14 @@ const AstroChat = () => {
                     msg.sender === "user" ? "bg-orange-500 text-white" : "bg-gray-100 text-slate-900"
                   }`}
                 >
-                  <p>{msg.text}</p>
+                  {msg.imageUrl && (
+                    <img
+                      src={msg.imageUrl}
+                      alt="Attachment"
+                      className="mb-2 max-h-60 w-auto rounded-lg object-contain bg-black/5"
+                    />
+                  )}
+                  {(!msg.imageUrl || msg.text !== "📷 Image") && <p>{msg.text}</p>}
                   <p className={`mt-1 text-xs ${msg.sender === "user" ? "text-orange-100" : "text-gray-500"}`}>
                     {msg.time}
                   </p>
@@ -631,8 +721,16 @@ const AstroChat = () => {
             ))}
           </div>
 
-          {sessionEnded && !isPandit ? (
-            <div className="shrink-0 space-y-3 rounded-b-xl border bg-white p-4 text-center sm:space-y-4 sm:p-5">
+          {sessionEnded && !isPandit && !isFeedbackHidden ? (
+            <div className="relative shrink-0 space-y-3 rounded-b-xl border bg-white p-4 text-center sm:space-y-4 sm:p-5">
+              <button
+                type="button"
+                onClick={() => setIsFeedbackHidden(true)}
+                className="absolute right-3 top-3 rounded-full p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-600"
+                aria-label="Close"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+              </button>
               <p className="font-semibold text-gray-700">Your session has ended.</p>
 
               {finalizedDebitAmount !== null && (
@@ -708,8 +806,16 @@ const AstroChat = () => {
                 )}
               </div>
             </div>
-          ) : sessionEnded && isPandit ? (
-            <div className="shrink-0 space-y-3 rounded-b-xl border bg-white p-4 text-center sm:space-y-4 sm:p-5">
+          ) : sessionEnded && isPandit && !isFeedbackHidden ? (
+            <div className="relative shrink-0 space-y-3 rounded-b-xl border bg-white p-4 text-center sm:space-y-4 sm:p-5">
+              <button
+                type="button"
+                onClick={() => setIsFeedbackHidden(true)}
+                className="absolute right-3 top-3 rounded-full p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-600"
+                aria-label="Close"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+              </button>
               <p className="font-semibold text-gray-700">This consultation has ended.</p>
               <button
                 type="button"
@@ -719,21 +825,48 @@ const AstroChat = () => {
                 Back to Dashboard
               </button>
             </div>
+          ) : sessionEnded && isFeedbackHidden ? (
+            <div className="shrink-0 rounded-b-xl border bg-white p-3 sm:p-4 text-center flex justify-between items-center">
+              <p className="text-sm font-medium text-gray-500">Session Ended</p>
+              <button
+                type="button"
+                onClick={() => navigate(isPandit ? "/pandit-dashboard" : "/devotee-dashboard", { replace: true })}
+                className="rounded-lg bg-orange-500 px-4 py-2 text-sm font-medium text-white hover:bg-orange-600"
+              >
+                Back to Dashboard
+              </button>
+            </div>
           ) : (
             <div className="shrink-0 rounded-b-xl border bg-white p-3 sm:p-4">
               <div className="flex gap-2 sm:gap-3">
                 <input
+                  type="file"
+                  accept="image/*"
+                  ref={fileInputRef}
+                  onChange={handleImageUpload}
+                  className="hidden"
+                />
+                <button
+                  type="button"
+                  onClick={() => fileInputRef.current?.click()}
+                  disabled={isEndingSession || isFreeChatExpired || isUploadingImage}
+                  className="flex h-[46px] w-[46px] shrink-0 items-center justify-center rounded-xl border border-gray-200 bg-gray-50 text-gray-500 hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-60 sm:h-[48px] sm:w-[48px]"
+                  title="Attach Image"
+                >
+                  {isUploadingImage ? <Loader2 className="h-5 w-5 animate-spin" /> : <Camera className="h-5 w-5" />}
+                </button>
+                <input
                   value={message}
                   onChange={(event) => setMessage(event.target.value)}
                   onKeyDown={(event) => event.key === "Enter" && sendMessage()}
-                  disabled={isEndingSession}
+                  disabled={isEndingSession || isFreeChatExpired}
                   placeholder="Type your message..."
                   className="min-w-0 flex-1 rounded-xl border px-4 py-3 focus:outline-none disabled:cursor-not-allowed disabled:bg-slate-50"
                 />
                 <button
                   type="button"
                   onClick={sendMessage}
-                  disabled={isEndingSession}
+                  disabled={isEndingSession || isFreeChatExpired}
                   className="rounded-xl bg-orange-500 px-4 font-medium text-white hover:bg-orange-600 disabled:cursor-not-allowed disabled:opacity-60 sm:px-6"
                 >
                   Send
@@ -747,7 +880,16 @@ const AstroChat = () => {
       {showRecharge && (
         <RechargeModal
           onClose={() => setShowRecharge(false)}
-          reasonMessage="Add money to continue your consultation."
+          onSuccess={async (newBalance) => {
+            if (isFreeChatExpired && activeBookingId) {
+               try {
+                 await resumeWalletConsultationSession(activeBookingId);
+               } catch (e: unknown) {
+                 toast.error(e instanceof Error ? e.message : 'Failed to resume session');
+               }
+            }
+          }}
+          reasonMessage={isFreeChatExpired ? "Your 5 Minutes Free Chat has ended. To continue chatting with this consultant, please recharge your wallet." : "Add money to continue your consultation."}
         />
       )}
     </div>
