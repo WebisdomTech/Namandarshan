@@ -59,7 +59,7 @@ const DevoteeDashboard = () => {
         if (Array.isArray(data)) {
           // Filter to only astro consultations
           const astroBookings = data.filter((b: any) => b.type === "astro");
-          setRecentBookings(astroBookings.slice(0, 5));
+          setRecentBookings(astroBookings);
         }
       })
       .catch((err) => console.error("Failed to load user bookings:", err))
@@ -143,6 +143,7 @@ const DevoteeDashboard = () => {
             bookingId: started.bookingId,
             roomId: started.bookingId,
             durationSeconds: started.durationSeconds,
+            isFreeSession: Boolean((started.booking as any)?.isFreeSession || (started.session as any)?.isFreeSession),
           },
         });
         return;
@@ -158,10 +159,11 @@ const DevoteeDashboard = () => {
         },
       });
     } catch (startError: any) {
-      if (startError?.message?.includes("Add money")) {
+      const msg = startError?.message || "Unable to start consultation.";
+      if (msg.toLowerCase().includes("wallet") || msg.toLowerCase().includes("add money")) {
         setShowRecharge(true);
       } else {
-        toast.error(startError?.message || "Unable to start consultation.");
+        toast.error(msg);
       }
     } finally {
       setIsStartingId(null);
@@ -253,7 +255,7 @@ const DevoteeDashboard = () => {
             {isUserAuthenticated && (
               <div className="rounded-lg border border-slate-200 bg-white p-5 shadow-sm">
                 <h3 className="text-sm font-semibold text-slate-700">Previous Chats & Calls</h3>
-                <div className="mt-4 space-y-3">
+                <div className="mt-4 max-h-72 overflow-y-auto space-y-3 pr-1">
                   {isLoadingBookings ? (
                     <div className="flex justify-center py-4">
                       <RefreshCw className="h-5 w-5 animate-spin text-slate-400" />

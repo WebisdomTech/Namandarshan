@@ -1,10 +1,10 @@
 const express = require('express');
 const router = express.Router();
 const mongoose = require('mongoose');
-const BookingSchema = require('../models/Booking');
-const PanditProfileSchema = require('../models/PanditProfile');
+const Booking = require('../models/Booking');
+const PanditProfile = require('../models/PanditProfile');
 const User = require('../models/User');
-const { readAuthSession } = require('../middleware/auth');
+const { readAuthSession } = require('../middleware/auth-consultation');
 const { notifyPanditBookingRequest } = require('../services/panditRequestNotifications');
 const {
     PANDIT_JOIN_GRACE_MS,
@@ -15,10 +15,6 @@ const {
     getVerifiedWalletBalance,
 } = require('../services/walletIntegrity');
 
-const Booking = mongoose.models.Booking || mongoose.model('Booking', BookingSchema);
-const PanditProfile =
-    mongoose.models.PanditProfile || mongoose.model('PanditProfile', PanditProfileSchema);
-
 function requireUserSession(req, res) {
     const session = readAuthSession(req);
     if (!session) {
@@ -26,8 +22,8 @@ function requireUserSession(req, res) {
         return null;
     }
 
-    if (session.role !== 'user') {
-        res.status(403).json({ success: false, message: 'Only customer accounts can access wallets.' });
+    if (session.role !== 'user' && session.role !== 'pandit') {
+        res.status(403).json({ success: false, message: 'Invalid role for wallet access.' });
         return null;
     }
 
@@ -84,6 +80,8 @@ function toSerializableBooking(booking) {
         panditJoinedAt: item.panditJoinedAt?.toISOString?.() || item.panditJoinedAt || null,
         endedReason: item.endedReason || '',
         autoEndedAt: item.autoEndedAt?.toISOString?.() || item.autoEndedAt || null,
+        isFreeSession: Boolean(item.isFreeSession),
+        freeMinutes: Number(item.freeMinutes || (item.isFreeSession ? 5 : 0)),
     };
 }
 
@@ -109,6 +107,8 @@ function sessionSnapshot(booking) {
         remainingSeconds,
         durationMinutes: Math.max(1, Number(booking.durationMinutes) || 5),
         status,
+        isFreeSession: Boolean(booking.isFreeSession),
+        freeMinutes: Number(booking.freeMinutes || (booking.isFreeSession ? 5 : 0)),
     };
 }
 
@@ -121,17 +121,35 @@ async function startWalletSession(req, res) {
     }
 
     try {
-        const { balance } = await getVerifiedWalletBalance(session.id);
-
-        if (!Number.isFinite(balance) || balance <= 0) {
-            return res.status(403).json({ success: false, message: 'Add money to your wallet to start this consultation.' });
-        }
-
         const { astrologerId, mode, name, concern, birthDate, birthTime, place, durationMinutes } = req.body;
         const consultationMode = String(mode || '').trim();
 
         if (!['chat', 'call'].includes(consultationMode)) {
             return res.status(400).json({ success: false, message: 'A valid consultation mode is required.' });
+        }
+
+        // Check if user is eligible for 5 free minutes (First time chat consultation)
+        let isFreeSession = false;
+        if (consultationMode === 'chat') {
+            const queryConditions = [];
+            if (session.id) queryConditions.push({ customerId: String(session.id) });
+            if (session.email) queryConditions.push({ customerEmail: String(session.email).toLowerCase() });
+
+            const usedFreeSessionCount = queryConditions.length > 0 ? await Booking.countDocuments({
+                $or: queryConditions,
+                mode: 'chat',
+                isFreeSession: true,
+            }) : 0;
+
+            if (usedFreeSessionCount === 0) {
+                isFreeSession = true;
+            }
+        }
+
+        const { balance } = await getVerifiedWalletBalance(session.id);
+
+        if (!isFreeSession && (!Number.isFinite(balance) || balance <= 0)) {
+            return res.status(403).json({ success: false, message: 'Add money to your wallet to start this consultation.' });
         }
 
         const profile = await findPanditProfile(astrologerId);
@@ -158,6 +176,7 @@ async function startWalletSession(req, res) {
         const startedAt = new Date();
         const booking = await Booking.create({
             bookingId: createBookingId(),
+            type: "astro", // Set type to astro
             astrologerId: String(profile.userId || profile._id),
             astrologerName: profile.displayName,
             customerId: session.id,
@@ -168,6 +187,8 @@ async function startWalletSession(req, res) {
             durationMinutes: duration,
             bookingFee,
             pricePerMinute,
+            isFreeSession,
+            freeMinutes: isFreeSession ? 5 : 0,
             amountPaid: 0,
             currency: process.env.RAZORPAY_CURRENCY || 'INR',
             paymentStatus: 'wallet_pending',

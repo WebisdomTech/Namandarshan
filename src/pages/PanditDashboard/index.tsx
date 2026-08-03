@@ -648,6 +648,16 @@ const PanditDashboard = () => {
             </div>
 
             <div className="flex min-w-0 items-center gap-2">
+              <button
+                type="button"
+                onClick={() => navigate("/admin/pandit-earnings")}
+                className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50"
+                title="Admin Earnings & Payouts"
+              >
+                <IndianRupee className="h-4 w-4 text-orange-600" />
+                Admin Payouts
+              </button>
+
               <div className="relative">
                 <button
                   type="button"
