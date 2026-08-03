@@ -1,13 +1,11 @@
 const express = require("express");
 const mongoose = require("mongoose");
-const BookingSchema = require("../models/Booking.js");
-const PanditProfileSchema = require("../models/PanditProfile.js");
-const { readAuthSession } = require("../middleware/auth.js");
+const Booking = require("../models/Booking.js");
+const PanditProfile = require("../models/PanditProfile.js");
+const PanditPayout = require("../models/PanditPayout.js");
+const { readAuthSession } = require("../middleware/auth-consultation.js");
 
 const router = express.Router();
-const Booking = mongoose.models.Booking || mongoose.model("Booking", BookingSchema);
-const PanditProfile =
-  mongoose.models.PanditProfile || mongoose.model("PanditProfile", PanditProfileSchema);
 
 const RANGE_DAYS = {
   "7d": 7,
@@ -45,8 +43,7 @@ function normalizeCsvList(value) {
 }
 
 function normalizeModes(value) {
-  const modes = normalizeCsvList(value).filter((mode) => ["chat", "call"].includes(mode));
-  return modes.length ? Array.from(new Set(modes)) : ["chat", "call"];
+  return ["chat"];
 }
 
 function serializePanditProfile(profile) {
@@ -67,7 +64,7 @@ function serializePanditProfile(profile) {
     expertise: item.expertise || "",
     bio: item.bio || "",
     languages: item.languages || [],
-    modes: item.modes?.length ? item.modes : ["chat", "call"],
+    modes: ["chat"],
     price: asNumber(item.pricePerMinute),
     pricePerMinute: asNumber(item.pricePerMinute),
     experience: `${asNumber(item.experienceYears)} Years`,
@@ -142,7 +139,7 @@ router.get("/profile", async (req, res, next) => {
         expertise: "",
         bio: "",
         languages: [],
-        modes: ["chat", "call"],
+        modes: ["chat"],
         price: 13,
         pricePerMinute: 13,
         experience: "0 Years",
@@ -255,8 +252,27 @@ function createEmptyModeSummary() {
   };
 }
 
+// Function to calculate pandit dual-deduction platform fee for display
+function getPanditPlatformFee(booking) {
+  if (booking.endedReason === "pandit_no_show" || booking.paymentStatus === "no_show") return 0;
+  
+  const pricePerMinute = Number(booking.pricePerMinute || 0);
+  
+  const endedAt = asDate(booking.sessionEndsAt) || new Date();
+  const sessionStartedAt = booking.sessionStartedAt ? new Date(booking.sessionStartedAt) : null;
+  if (!sessionStartedAt || Number.isNaN(sessionStartedAt.getTime())) return 0;
+
+  const durationMinutes = Number(booking.durationMinutes || 0);
+  const elapsedMinutes = Math.max(1, Math.ceil((endedAt.getTime() - sessionStartedAt.getTime()) / (60 * 1000)));
+  const actualMinutes = Math.min(elapsedMinutes, durationMinutes);
+
+  return Math.round(actualMinutes * (pricePerMinute * 0.20) * 100) / 100;
+}
+
 function serializeBooking(booking) {
   const bookingDate = getBookingDate(booking);
+  const earnings = getBookingEarnings(booking);
+  const fee = getPanditPlatformFee(booking);
 
   return {
     bookingId: booking.bookingId,
@@ -267,7 +283,8 @@ function serializeBooking(booking) {
     concern: booking.concern,
     mode: booking.mode,
     durationMinutes: asNumber(booking.durationMinutes),
-    earnings: getBookingEarnings(booking),
+    earnings: earnings - fee, // Pandit's net earnings after platform fee deduction
+    platformFee: fee,
     paymentStatus: booking.paymentStatus || "paid",
     status: getDisplayStatus(booking),
     bookedAt: bookingDate ? bookingDate.toISOString() : null,
@@ -366,6 +383,7 @@ router.get(["/", "/summary"], async (req, res, next) => {
           "sessionEndsAt",
           "createdAt",
           "updatedAt",
+          "pricePerMinute"
         ].join(" ")
       )
       .lean();
@@ -378,9 +396,10 @@ router.get(["/", "/summary"], async (req, res, next) => {
       completedBookings: 0,
       activeBookings: 0,
       totalMinutes: 0,
-      earnings: 0,
+      earnings: 0, // gross
       completedEarnings: 0,
       averageBookingValue: 0,
+      platformFeeDeductions: 0 // Track platform fee deductions
     };
     const byMode = {
       call: createEmptyModeSummary(),
@@ -392,22 +411,26 @@ router.get(["/", "/summary"], async (req, res, next) => {
       const mode = booking.mode === "call" ? "call" : "chat";
       const status = getDisplayStatus(booking, now);
       const durationMinutes = asNumber(booking.durationMinutes);
-      const earnings = getBookingEarnings(booking);
+      const grossEarnings = getBookingEarnings(booking);
+      const fee = getPanditPlatformFee(booking);
+      const netEarnings = grossEarnings - fee;
+      
       const bookingDate = getBookingDate(booking);
       const dayKey = bookingDate ? dateKeyFormatter.format(bookingDate) : "unscheduled";
 
       totals.totalBookings += 1;
       totals.totalMinutes += durationMinutes;
-      totals.earnings += earnings;
+      totals.earnings += netEarnings; // Pandit's net earnings
+      totals.platformFeeDeductions += fee;
       totals.callBookings += mode === "call" ? 1 : 0;
       totals.chatBookings += mode === "chat" ? 1 : 0;
       totals.completedBookings += status === "completed" ? 1 : 0;
       totals.activeBookings += ["active", "confirmed"].includes(status) ? 1 : 0;
-      totals.completedEarnings += status === "completed" ? earnings : 0;
+      totals.completedEarnings += status === "completed" ? netEarnings : 0;
 
       byMode[mode].bookings += 1;
       byMode[mode].minutes += durationMinutes;
-      byMode[mode].earnings += earnings;
+      byMode[mode].earnings += netEarnings;
 
       if (!dailyMap.has(dayKey)) {
         dailyMap.set(dayKey, {
@@ -423,7 +446,7 @@ router.get(["/", "/summary"], async (req, res, next) => {
       const daily = dailyMap.get(dayKey);
       daily.bookings += 1;
       daily.minutes += durationMinutes;
-      daily.earnings += earnings;
+      daily.earnings += netEarnings;
       daily.callBookings += mode === "call" ? 1 : 0;
       daily.chatBookings += mode === "chat" ? 1 : 0;
     });
@@ -444,6 +467,171 @@ router.get(["/", "/summary"], async (req, res, next) => {
       byMode,
       daily: Array.from(dailyMap.values()).sort((a, b) => a.date.localeCompare(b.date)),
       recentBookings: bookings.slice(0, 12).map(serializeBooking),
+    });
+  } catch (error) {
+    next(error);
+  }
+});
+
+// GET /api/pandit-dashboard/admin/payouts - Financial summary and payouts
+router.get("/admin/payouts", async (req, res, next) => {
+  try {
+    const pandits = await PanditProfile.find({}).lean();
+    const bookings = await Booking.find({
+      mode: { $in: ["chat", "call"] },
+    }).lean();
+    const payouts = await PanditPayout.find({}).sort({ processedAt: -1 }).lean();
+
+    const panditStatsMap = new Map();
+
+    pandits.forEach((p) => {
+      const id = String(p.userId || p._id);
+      panditStatsMap.set(id, {
+        panditId: id,
+        panditName: p.displayName || p.name || "Pandit",
+        name: p.displayName || p.name || "Pandit",
+        email: p.email || "",
+        pricePerMinute: asNumber(p.pricePerMinute || p.price || 13),
+        status: p.status || "online",
+        totalBookings: 0,
+        completedBookings: 0,
+        totalSessions: 0,
+        totalMinutes: 0,
+        grossEarnings: 0,
+        platformFee: 0,
+        netEarnings: 0,
+        totalPaidOut: 0,
+        pendingPayout: 0,
+      });
+    });
+
+    const now = new Date();
+    bookings.forEach((b) => {
+      const id = String(b.astrologerId || "");
+      if (!id) return;
+
+      if (!panditStatsMap.has(id)) {
+        panditStatsMap.set(id, {
+          panditId: id,
+          panditName: b.astrologerName || "Pandit",
+          name: b.astrologerName || "Pandit",
+          email: "",
+          pricePerMinute: asNumber(b.pricePerMinute || 13),
+          status: "online",
+          totalBookings: 0,
+          completedBookings: 0,
+          totalSessions: 0,
+          totalMinutes: 0,
+          grossEarnings: 0,
+          platformFee: 0,
+          netEarnings: 0,
+          totalPaidOut: 0,
+          pendingPayout: 0,
+        });
+      }
+
+      const stats = panditStatsMap.get(id);
+      const displayStatus = getDisplayStatus(b, now);
+      const gross = getBookingEarnings(b);
+      const fee = getPanditPlatformFee(b);
+      const net = gross - fee;
+      const minutes = asNumber(b.durationMinutes);
+
+      stats.totalBookings += 1;
+      stats.totalSessions += 1;
+      if (displayStatus === "completed" || b.status === "completed" || gross > 0) {
+        stats.completedBookings += 1;
+        stats.totalMinutes += minutes;
+        stats.grossEarnings += gross;
+        stats.platformFee += fee;
+        stats.netEarnings += net;
+      }
+    });
+
+    payouts.forEach((po) => {
+      const id = String(po.panditId);
+      if (panditStatsMap.has(id)) {
+        const stats = panditStatsMap.get(id);
+        stats.totalPaidOut += asNumber(po.amount);
+      }
+    });
+
+    let totalGrossEarnings = 0;
+    let totalPlatformCommission = 0;
+    let totalNetPanditEarnings = 0;
+    let totalPaidOut = 0;
+    let totalPendingPayout = 0;
+
+    panditStatsMap.forEach((stats) => {
+      stats.pendingPayout = Math.max(0, stats.netEarnings - stats.totalPaidOut);
+      totalGrossEarnings += stats.grossEarnings;
+      totalPlatformCommission += stats.platformFee;
+      totalNetPanditEarnings += stats.netEarnings;
+      totalPaidOut += stats.totalPaidOut;
+      totalPendingPayout += stats.pendingPayout;
+    });
+
+    const panditList = Array.from(panditStatsMap.values());
+
+    res.json({
+      success: true,
+      totals: {
+        totalGrossEarnings,
+        totalPlatformCommission,
+        totalNetPanditEarnings,
+        totalPaidOut,
+        totalPendingPayout,
+        totalPandits: panditList.length,
+      },
+      pandits: panditList,
+      panditStats: panditList,
+      payoutHistory: payouts,
+    });
+  } catch (error) {
+    next(error);
+  }
+});
+
+// POST /api/pandit-dashboard/admin/payouts - Record payout
+router.post("/admin/payouts", async (req, res, next) => {
+  try {
+    const { panditId, amount, paymentMethod, referenceNumber, notes } = req.body;
+    const payoutAmount = Number(amount);
+
+    if (!panditId) {
+      return res.status(400).json({ success: false, message: "Pandit ID is required." });
+    }
+
+    if (!Number.isFinite(payoutAmount) || payoutAmount <= 0) {
+      return res.status(400).json({ success: false, message: "Valid payout amount is required." });
+    }
+
+    const profile = await PanditProfile.findOne({
+      $or: [
+        { userId: panditId },
+        { _id: mongoose.Types.ObjectId.isValid(panditId) ? panditId : null },
+      ],
+    }).lean();
+
+    const payoutId = `PO-${Math.random().toString(36).slice(2, 6).toUpperCase()}-${Date.now().toString().slice(-4)}`;
+
+    const payout = await PanditPayout.create({
+      payoutId,
+      panditId,
+      panditName: profile?.displayName || req.body.panditName || "Pandit",
+      panditEmail: profile?.email || req.body.panditEmail || "",
+      amount: payoutAmount,
+      paymentMethod: paymentMethod || "bank_transfer",
+      referenceNumber: String(referenceNumber || "").trim(),
+      notes: String(notes || "").trim(),
+      status: "completed",
+      processedAt: new Date(),
+    });
+
+    res.status(201).json({
+      success: true,
+      message: "Payout recorded successfully.",
+      payout,
     });
   } catch (error) {
     next(error);

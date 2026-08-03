@@ -1,14 +1,15 @@
 const express = require('express');
 const mongoose = require('mongoose');
 
-
-
 function calculateWalletDebitAmount(booking, endedAt = new Date()) {
   if (!booking) return 0;
   if (booking.endedReason === 'pandit_no_show') return 0;
 
-  const sessionStartedAt = booking.sessionStartedAt ? new Date(booking.sessionStartedAt) : null;
-  if (!sessionStartedAt || Number.isNaN(sessionStartedAt.getTime())) return 0;
+  // Money is ONLY debited if the connection was established (pandit joined)
+  if (!booking.panditJoinedAt) return 0;
+
+  const connectionEstablishedAt = new Date(booking.panditJoinedAt);
+  if (Number.isNaN(connectionEstablishedAt.getTime())) return 0;
 
   const durationMinutes = Number(booking.durationMinutes || 0);
   const pricePerMinute = Number(
@@ -24,7 +25,7 @@ function calculateWalletDebitAmount(booking, endedAt = new Date()) {
   const endTime = endedAt ? new Date(endedAt) : new Date();
   if (Number.isNaN(endTime.getTime())) return 0;
 
-  const elapsedMinutes = Math.max(1, Math.ceil((endTime.getTime() - sessionStartedAt.getTime()) / (60 * 1000)));
+  const elapsedMinutes = Math.max(1, Math.ceil((endTime.getTime() - connectionEstablishedAt.getTime()) / (60 * 1000)));
   const actualMinutes = Math.min(elapsedMinutes, durationMinutes);
   return actualMinutes * pricePerMinute;
 }

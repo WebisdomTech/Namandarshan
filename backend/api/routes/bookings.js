@@ -1,81 +1,269 @@
 const express = require('express');
 const router = express.Router();
 const mongoose = require('mongoose');
-const { randomUUID } = require("crypto");
-const BookingSchema = require("../models/Booking.js");
-const PanditProfileSchema = require('../models/PanditProfile.js');
-const Booking = mongoose.models.Booking || mongoose.model("Booking", BookingSchema);
-const PanditProfile =
-  mongoose.models.PanditProfile || mongoose.model('PanditProfile', PanditProfileSchema);
+const Booking = require('../models/Booking');
+const { incrementReferralCount } = require('../utils/referralUtils');
 
-const { createPaymentOrder, publicCheckoutOrder } = require("../services/payments.js");
-const { notifyPanditBookingRequest } = require("../services/panditRequestNotifications.js");
-const { readAuthSession, recordWalletSpendForSession } = require("../middleware/auth.js");
-const { getWalletDebitAmount, shouldDebitWalletForBooking } = require("../utils/bookingBilling.js");
+const { sendBookingConfirmation, sendFeedbackEmail, sendInvoiceEmail } = require('../../utils/mailer');
+const { sendWhatsAppMessage, sendBookingReceivedMessage, sendFeedbackMessage, sendInvoiceGeneratedMessage } = require('../utils/whatsappNotifier');
+
+// Create a new booking
+router.post('/', async (req, res) => {
+    try {
+        let details = req.body;
+
+       
+
+
+        // Basic validation
+        if (!details.type || !details.userDetails || !details.userDetails.email) {
+            return res.status(400).json({ error: "Missing required fields: type, userDetails.email" });
+        }
+
+         if(details.type === "prasadam"){
+            const PRASADAM_PRICE = 501;
+            const PACKAGING_PRICE = 99;
+            const DELIVERY_PRICE = 99;
+
+            const qty = details.bookingDetails?.quantity || 1;
+            const subtotal = qty * PRASADAM_PRICE;
+            const packagingFee = PACKAGING_PRICE * qty;
+            const deliveryFee = DELIVERY_PRICE;
+            const totalAmount = subtotal + packagingFee + deliveryFee;
+
+            let pricing = {
+                subtotal,
+                packagingFee,
+                deliveryFee,
+                totalAmount,
+            }
+
+            details.pricing = pricing;
+            details.totalAmount = totalAmount;
+
+         }
+
+        if (details.type === "chadhava") {
+            const CHADHAVA_PRICE = 1500;
+
+            details.price = CHADHAVA_PRICE;
+            details.revenue = CHADHAVA_PRICE;
+        }
+
+        if(details.type === "astro"){
+            const ASTRO_PRICE = 501;
+            if(details.bookingDetails?.duration == 30){
+                details.price = ASTRO_PRICE;
+                details.revenue = ASTRO_PRICE;
+            }else if(details.bookingDetails?.duration == 45){
+                details.price = ASTRO_PRICE + 250;
+                details.revenue = ASTRO_PRICE + 250;
+            }else if(details.bookingDetails?.duration == 60){
+                details.price = ASTRO_PRICE + 500;
+                details.revenue = ASTRO_PRICE + 500;
+            }else{
+                 details.price = ASTRO_PRICE + 750;
+                 details.revenue = ASTRO_PRICE + 750;
+            }
+        }
+        // Explicitly carry over darshanType so it is always persisted at root level
+        if (details.type === 'darshan' || details.type === 'temple') {
+            const dt = details.darshanType || details.bookingDetails?.darshanType;
+            if (dt === 'guided' || dt === 'full') {
+                details.darshanType = dt;
+            }
+        }
+
+        const newBooking = new Booking(details);
+        console.log("[Booking] Creating booking — type:", details.type, "| darshanType:", details.darshanType, "| raw body darshanType:", req.body.darshanType);
+        const savedBooking = await newBooking.save();
+        console.log("[Booking] Saved — id:", savedBooking._id, "| darshanType:", savedBooking.darshanType);
+
+        // Handle referral tracking
+        if (req.body.referredBy) {
+            incrementReferralCount(req.body.referredBy).catch(err => console.error("Referral count background update failed:", err));
+        }
+
+        // Send email notifications
+        sendBookingConfirmation(savedBooking).catch(err => console.error("Email sending background task failed:", err));
+
+        // Send WhatsApp notification
+        const userWaNumber = savedBooking.userDetails?.whatsapp || savedBooking.userDetails?.mobile;
+        if (userWaNumber) {
+            const userName = savedBooking.userDetails?.name || "Devotee";
+            const serviceName = savedBooking.serviceName || savedBooking.type || "Service";
+            // Fire and forget
+            sendBookingReceivedMessage(userWaNumber, userName, serviceName).catch(err => console.error("Failed to send WA message:", err));
+        }
+
+        // Send FCM push notification (if user exists and has push enabled)
+        if (savedBooking.userDetails?.email) {
+            (async () => {
+                try {
+                    console.log('[FCM Debug] Starting FCM block for email:', savedBooking.userDetails.email);
+                    const User = require('../models/User');
+                    console.log('[FCM Debug] User model loaded');
+                    const fcmService = require('../services/fcmService');
+                    console.log('[FCM Debug] FCM service loaded');
+                    const user = await User.findOne({ email: savedBooking.userDetails.email.toLowerCase() });
+                    console.log('[FCM Debug] User lookup result:', user ? user._id : 'NOT FOUND');
+                    if (user) {
+                        let notificationType = 'booking';
+                        let entityId = savedBooking._id ? String(savedBooking._id) : '';
+                        let title = '🙏 Booking In Process';
+                        let body = `Your booking for ${savedBooking.serviceName || 'NamanDarshan services'} is in process. Our team will confirm it shortly.`;
+                        const serviceName = savedBooking.serviceName || 'temple';
+
+                        if (savedBooking.type === 'darshan') {
+                            notificationType = 'darshan';
+                            entityId = savedBooking.serviceId || String(savedBooking._id);
+                            title = '🙏 Darshan Booking In Process';
+                            body = `Your darshan booking at ${serviceName} is in process. We will confirm it shortly.`;
+                        } else if (savedBooking.type === 'puja') {
+                            notificationType = 'puja';
+                            entityId = savedBooking.serviceId || String(savedBooking._id);
+                            title = '🙏 Puja Booking In Process';
+                            body = `Your puja booking for ${serviceName} is in process. Our team will confirm it shortly.`;
+                        } else if (savedBooking.type === 'yatra') {
+                            notificationType = 'yatra';
+                            entityId = savedBooking.serviceId || String(savedBooking._id);
+                            title = '🙏 Yatra Booking In Process';
+                            body = `Your yatra package for ${serviceName} is in process. Our team will confirm it shortly.`;
+                        } else if (savedBooking.type === 'prasadam') {
+                            notificationType = 'prasadam';
+                            entityId = savedBooking.serviceId || String(savedBooking._id);
+                            title = '🙏 Prasadam Order In Process';
+                            body = `Your prasadam order for ${serviceName} is in process. We will confirm it shortly.`;
+                        } else if (savedBooking.type === 'temple') {
+                            notificationType = 'temple';
+                            entityId = savedBooking.serviceId || String(savedBooking._id);
+                            title = '🙏 Temple Booking In Process';
+                            body = `Your booking at ${serviceName} is in process. Our team will confirm it shortly.`;
+                        }
+
+                        await fcmService.sendToUser(
+                            user._id,
+                            {
+                                title,
+                                body,
+                                type: notificationType,   // top-level → FCM data block
+                                id: String(entityId)      // always a string
+                            },
+                            'pushEnabled'
+                        );
+                    }
+                } catch (pushErr) {
+                    console.error('[FCM Booking Notifier] Error:', pushErr.message);
+                }
+            })().catch(err => console.error('[FCM Booking Notifier] Unhandled error:', err));
+        }
+
+        // Emit real-time notification
+        const io = req.app.get("io");
+        if (io) {
+            io.emit("new_lead", {
+                type: "Booking",
+                recordType: "booking",
+                id: savedBooking._id,
+                name: savedBooking.userDetails?.name || "Unknown",
+                service: savedBooking.serviceName || savedBooking.type || "Booking",
+                location: savedBooking.templeDetails?.name || "Online",
+                timestamp: savedBooking.createdAt || new Date()
+            });
+        }
+
+        res.status(201).json(savedBooking);
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+// Get bookings for a specific user (My Trips)
+router.get('/user/:email', async (req, res) => {
+    try {
+        const { email } = req.params;
+        if (!email) {
+            return res.status(400).json({ error: "Email is required" });
+        }
+
+        const bookings = await Booking.find({
+            $or: [
+                { 'userDetails.email': email },
+                { customerEmail: email }
+            ]
+        }).sort({ createdAt: -1 });
+        res.json(bookings);
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+// Get all bookings (Admin only)
+router.get('/', async (req, res) => {
+    try {
+        // Fallback for query param (backward compatibility if needed)
+        const { email } = req.query;
+        if (email) {
+            const bookings = await Booking.find({
+                $or: [
+                    { 'userDetails.email': email },
+                    { customerEmail: email }
+                ]
+            }).sort({ createdAt: -1 });
+            return res.json(bookings);
+        }
+
+        const bookings = await Booking.find().sort({ createdAt: -1 });
+        res.json(bookings);
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+// Send Feedback Notification
+router.post('/:id/send-feedback', async (req, res) => {
+    try {
+        const lead = await Booking.findById(req.params.id);
+        if (!lead) return res.status(404).json({ success: false, message: 'Booking not found' });
+
+        const userName = lead.userDetails?.name || "Devotee";
+        const serviceName = lead.serviceName || lead.type || "Service";
+        const userWaNumber = lead.userDetails?.whatsapp || lead.userDetails?.mobile;
+        const userEmail = lead.userDetails?.email;
+
+        if (userEmail) sendFeedbackEmail(userEmail, userName, serviceName).catch(err => console.error(err));
+        if (userWaNumber) sendFeedbackMessage(userWaNumber, userName, serviceName).catch(err => console.error(err));
+
+        res.json({ success: true, message: 'Feedback notification sent' });
+    } catch (error) {
+        res.status(500).json({ success: false, message: 'Error sending feedback' });
+    }
+});
+
+// --- Consultation Session Endpoints ---
+const { randomUUID } = require("crypto");
+const PanditProfile = require('../models/PanditProfile');
+const { notifyPanditBookingRequest } = require("../services/panditRequestNotifications");
+const { readAuthSession, recordWalletSpendForSession } = require("../middleware/auth-consultation");
+const { getWalletDebitAmount, shouldDebitWalletForBooking } = require("../utils/bookingBilling");
 const {
   PANDIT_JOIN_GRACE_MS,
   autoEndIfPanditNoShow,
   clearPanditJoinTimeout,
   schedulePanditJoinTimeout,
-} = require("../services/consultationAutoEnd.js");
-const { getVerifiedWalletBalance } = require("../services/walletIntegrity.js");
+} = require("../services/consultationAutoEnd");
+const { getVerifiedWalletBalance } = require("../services/walletIntegrity");
 
 const signalTypes = new Set(["ready", "offer", "answer", "candidate", "leave"]);
-function createBookingId() {
-  return `AST-${Math.random().toString(36).slice(2, 6).toUpperCase()}-${Date.now()
-    .toString()
-    .slice(-4)}`;
+
+function normalizeFeedbackRating(value) {
+  const rating = Number(value);
+  if (!Number.isFinite(rating) || rating < 1 || rating > 5) return null;
+  return Math.round(rating);
 }
 
-function normalizeDuration(value) {
-  const duration = Number.parseInt(value, 10);
-  if (!Number.isFinite(duration)) return 5;
-  return Math.min(60, Math.max(5, duration));
-}
-
-async function findAstrologer(req, astrologerId) {
-  const id = String(astrologerId || "").trim();
-  if (!id) return null;
-
-  const profileLookup = [{ email: id.toLowerCase() }];
-  if (mongoose.Types.ObjectId.isValid(id)) {
-    profileLookup.push({ _id: id }, { userId: id });
-  }
-
-  const profile = await PanditProfile.findOne({ $or: profileLookup }).lean();
-  if (profile) {
-    return {
-      id: String(profile.userId || profile._id),
-      name: profile.displayName,
-      email: profile.email,
-      modes: profile.modes?.length ? profile.modes : ["chat", "call"],
-      pricePerMinute: Number(profile.pricePerMinute || 0),
-      status: profile.status || "online",
-      avatar: profile.avatar || "",
-    };
-  }
-
-  if (req.app.locals?.Astrologer) {
-    const lookup = [{ id }, { publicId: id }];
-    if (mongoose.Types.ObjectId.isValid(id)) {
-      lookup.push({ _id: id });
-    }
-
-    const astrologer = await req.app.locals.Astrologer.findOne({ $or: lookup }).lean();
-
-    if (astrologer) {
-      return {
-        id: String(astrologer.id || astrologer.publicId || astrologer._id),
-        name: astrologer.name,
-        email: astrologer.email,
-        modes: astrologer.modes?.length ? astrologer.modes : ["chat", "call"],
-        pricePerMinute: Number(astrologer.pricePerMinute || astrologer.price || 0),
-        status: astrologer.status || "online",
-      };
-    }
-  }
-
-  return null;
+function roundRating(value) {
+  return Math.round(Number(value || 0) * 10) / 10;
 }
 
 function getPanditProfileLookup(astrologerId) {
@@ -88,16 +276,6 @@ function getPanditProfileLookup(astrologerId) {
   }
 
   return lookup;
-}
-
-function normalizeFeedbackRating(value) {
-  const rating = Number(value);
-  if (!Number.isFinite(rating) || rating < 1 || rating > 5) return null;
-  return Math.round(rating);
-}
-
-function roundRating(value) {
-  return Math.round(Number(value || 0) * 10) / 10;
 }
 
 async function applyPanditRatingFromBooking(booking, previousRating, nextRating) {
@@ -131,9 +309,30 @@ async function applyPanditRatingFromBooking(booking, previousRating, nextRating)
 
 async function getAstrologerForSession(req, session) {
   if (!session) return null;
+  const id = String(session.id || "").trim();
+  const email = String(session.email || "").trim().toLowerCase();
 
-  const byId = await findAstrologer(req, session.id);
-  if (byId) return byId;
+  const profileLookup = [];
+  if (email) profileLookup.push({ email });
+  if (id) profileLookup.push({ email: id.toLowerCase() });
+  if (mongoose.Types.ObjectId.isValid(id)) {
+    profileLookup.push({ _id: id }, { userId: id });
+  }
+
+  if (profileLookup.length === 0) return null;
+
+  const profile = await PanditProfile.findOne({ $or: profileLookup }).lean();
+  if (profile) {
+    return {
+      id: String(profile.userId || profile._id),
+      name: profile.displayName,
+      email: profile.email,
+      modes: profile.modes?.length ? profile.modes : ["chat", "call"],
+      pricePerMinute: Number(profile.pricePerMinute || 0),
+      status: profile.status || "online",
+      avatar: profile.avatar || "",
+    };
+  }
 
   return null;
 }
@@ -178,7 +377,9 @@ function sessionSnapshot(booking) {
     waitingForPandit: !panditJoinedAt && status !== "completed",
     remainingSeconds,
     durationMinutes: Math.max(1, Number(booking.durationMinutes) || 5),
-    status
+    status,
+    isFreeSession: Boolean(booking.isFreeSession),
+    freeMinutes: Number(booking.freeMinutes || (booking.isFreeSession ? 5 : 0))
   };
 }
 
@@ -217,7 +418,9 @@ function toSerializableBooking(booking) {
     devoteeFeedback: item.devoteeFeedback || "",
     devoteeRatedAt: toIso(item.devoteeRatedAt),
     createdAt: toIso(item.createdAt),
-    updatedAt: toIso(item.updatedAt)
+    updatedAt: toIso(item.updatedAt),
+    isFreeSession: Boolean(item.isFreeSession),
+    freeMinutes: Number(item.freeMinutes || (item.isFreeSession ? 5 : 0))
   };
 }
 
@@ -243,9 +446,7 @@ function toSerializableSignal(signal) {
 }
 
 async function findBooking(req, bookingId) {
-  if (req.app.locals.mongoReady) {
-    return Booking.findOne({ bookingId });
-  }
+  return Booking.findOne({ bookingId });
 }
 
 async function readParticipant(req, res, booking) {
@@ -257,12 +458,29 @@ async function readParticipant(req, res, booking) {
   }
 
   const isCustomer =
-    session.role === "user" && (!booking.customerEmail || booking.customerEmail === session.email);
+    session.role === "user" &&
+    (!booking.customerEmail ||
+      booking.customerEmail.toLowerCase() === String(session.email || "").toLowerCase() ||
+      (booking.customerId && String(booking.customerId) === String(session.id)));
   const isPractitioner = ["astrologer", "pandit"].includes(session.role);
   const astrologerProfile =
     isPractitioner ? await getAstrologerForSession(req, session) : null;
+  const sessionEmail = String(session.email || "").toLowerCase();
+  const sessionId = String(session.id || "");
+  const bookingAstroId = String(booking.astrologerId || "").toLowerCase();
+
   const isAssignedAstrologer =
-    isPractitioner && astrologerProfile?.id === booking.astrologerId;
+    isPractitioner &&
+    (
+      (astrologerProfile && (
+        String(astrologerProfile.id || "").toLowerCase() === bookingAstroId ||
+        String(astrologerProfile.email || "").toLowerCase() === bookingAstroId
+      )) ||
+      (bookingAstroId && (
+        bookingAstroId === sessionId.toLowerCase() ||
+        (sessionEmail && bookingAstroId === sessionEmail)
+      ))
+    );
   const isAstrologerDesk = ["admin", "manager"].includes(session.role);
 
   if (!isCustomer && !isAssignedAstrologer && !isAstrologerDesk) {
@@ -302,17 +520,11 @@ async function ensureWalletHasBalance(req, session, res) {
   return true;
 }
 
-function isMongoReady(req) {
-  return Boolean(req.app.locals.mongoReady) || mongoose.connection.readyState === 1;
-}
-
 async function saveBooking(req, booking) {
   booking.updatedAt = new Date();
-
-  if (req.app.locals.mongoReady && typeof booking.save === "function") {
+  if (typeof booking.save === "function") {
     await booking.save();
   }
-
   return booking;
 }
 
@@ -351,6 +563,7 @@ async function finalizeCompletedSession(req, booking) {
   }
 
   try {
+    // 1. Debit the customer's wallet
     const spendResult = await recordWalletSpendForSession(req, {
       id: booking.customerId,
       email: booking.customerEmail,
@@ -361,6 +574,30 @@ async function finalizeCompletedSession(req, booking) {
       Number.isFinite(Number(spendResult.amountDebited)) ? Number(spendResult.amountDebited) : debitAmount;
     booking.walletDebitedAt = new Date();
     await saveBooking(req, booking);
+
+    // 2. Dual-Deduction: Debit Pandit (astrologer) 20% platform service fee
+    const sessionStartedAt = booking.sessionStartedAt ? new Date(booking.sessionStartedAt) : null;
+    if (sessionStartedAt && !Number.isNaN(sessionStartedAt.getTime()) && booking.endedReason !== 'pandit_no_show') {
+      const durationMinutes = Number(booking.durationMinutes || 0);
+      const elapsedMinutes = Math.max(1, Math.ceil((endedAt.getTime() - sessionStartedAt.getTime()) / (60 * 1000)));
+      const actualMinutes = Math.min(elapsedMinutes, durationMinutes);
+
+      const pricePerMinute = Number(booking.pricePerMinute || 0);
+      const panditDebitAmount = Math.round(actualMinutes * (pricePerMinute * 0.20) * 100) / 100;
+
+      if (panditDebitAmount > 0) {
+        console.log(`[Dual-Deduction] Finalizing session ${booking.bookingId}. Debiting Pandit ${booking.astrologerId} platform fee: ${panditDebitAmount}`);
+        const { debitWallet } = require("../services/walletIntegrity");
+        await debitWallet({
+          userId: booking.astrologerId,
+          amount: panditDebitAmount,
+          source: 'consultation-fee',
+          sourceId: booking.bookingId,
+          description: `Platform service fee (20% of ${pricePerMinute}/min) for session ${booking.bookingId}`
+        });
+      }
+    }
+
     return spendResult;
   } catch (error) {
     console.error('[bookings] Failed to debit wallet for completed session:', error);
@@ -383,193 +620,6 @@ async function buildSessionPayload(req, booking, participant) {
     messages: (item.chatMessages || []).map(toSerializableMessage)
   };
 }
-
-router.post("/", async (req, res, next) => {
-  try {
-    const session = readAuthSession(req);
-
-    if (!session) {
-      return res.status(401).json({ message: "Sign in to book a chat or call with an astrologer." });
-    }
-
-    if (session.role !== "user") {
-      return res.status(403).json({ message: "Only customer accounts can book chat or call sessions." });
-    }
-
-    const canProceed = await ensureWalletHasBalance(req, session, res);
-    if (!canProceed) {
-      return;
-    }
-
-    const { astrologerId, name, concern, mode, birthDate, birthTime, place, durationMinutes } =
-      req.body;
-
-    if (!astrologerId || !name || !concern || !mode) {
-      return res.status(400).json({
-        message: "Astrologer, name, concern, and booking mode are required."
-      });
-    }
-
-    const astrologer = await findAstrologer(req, astrologerId);
-
-    if (!astrologer) {
-      return res.status(404).json({ message: "Astrologer not found." });
-    }
-
-    if (!astrologer.modes.includes(mode)) {
-      return res.status(400).json({ message: `${astrologer.name} is not available for ${mode}.` });
-    }
-
-    const etaMinutes = astrologer.status === "online" ? 2 : astrologer.status === "busy" ? 8 : 25;
-    const duration = normalizeDuration(durationMinutes);
-    const bookingFee = Number(astrologer.pricePerMinute || 0) * duration;
-
-    if (bookingFee <= 0) {
-      return res.status(400).json({ message: "Unable to calculate booking fees." });
-    }
-
-    const bookingDraft = {
-      bookingId: createBookingId(),
-      astrologerId: astrologer.id,
-      astrologerName: astrologer.name,
-      customerId: session.id,
-      customerEmail: session.email,
-      customerName: name,
-      concern,
-      mode,
-      durationMinutes: duration,
-      bookingFee,
-      pricePerMinute: Number(astrologer.pricePerMinute || 0),
-      amountPaid: bookingFee,
-      currency: process.env.RAZORPAY_CURRENCY || "INR",
-      birthDate,
-      birthTime,
-      place,
-      etaMinutes,
-      status: "confirmed"
-    };
-
-    const paymentOrder = await createPaymentOrder(req, {
-      session,
-      purpose: "consultation",
-      amount: bookingFee,
-      receiptPrefix: "booking",
-      notes: {
-        purpose: "consultation",
-        bookingId: bookingDraft.bookingId,
-        astrologerId: astrologer.id,
-        mode
-      },
-      consultation: bookingDraft
-    });
-
-    res.status(201).json({
-      message: "Payment order created. Complete payment to confirm the booking.",
-      ...publicCheckoutOrder(paymentOrder),
-      booking: bookingDraft
-    });
-  } catch (error) {
-    next(error);
-  }
-});
-
-router.post("/wallet-session", async (req, res, next) => {
-  try {
-    const session = readAuthSession(req);
-
-    if (!session) {
-      return res.status(401).json({ message: "Sign in to start this consultation session." });
-    }
-
-    if (session.role !== "user") {
-      return res.status(403).json({ message: "Only devotee accounts can start wallet sessions." });
-    }
-
-    if (!isMongoReady(req)) {
-      return res.status(503).json({ message: "Consultation sessions are temporarily unavailable." });
-    }
-
-    const canProceed = await ensureWalletHasBalance(req, session, res);
-    if (!canProceed) {
-      return;
-    }
-
-    const { astrologerId, mode, name, concern, birthDate, birthTime, place, durationMinutes } =
-      req.body;
-    const consultationMode = String(mode || "").trim();
-
-    if (!astrologerId || !["chat", "call"].includes(consultationMode)) {
-      return res.status(400).json({ message: "Pandit and consultation mode are required." });
-    }
-
-    const astrologer = await findAstrologer(req, astrologerId);
-
-    if (!astrologer) {
-      return res.status(404).json({ message: "Pandit profile not found." });
-    }
-
-    if (astrologer.status === "offline") {
-      return res.status(400).json({ message: `${astrologer.name} is currently offline.` });
-    }
-
-    if (!astrologer.modes.includes(consultationMode)) {
-      return res
-        .status(400)
-        .json({ message: `${astrologer.name} is not available for ${consultationMode}.` });
-    }
-
-    const duration = normalizeDuration(durationMinutes);
-    const pricePerMinute = Number(astrologer.pricePerMinute || 0);
-    const bookingFee = pricePerMinute * duration;
-
-    if (bookingFee <= 0) {
-      return res.status(400).json({ message: "Unable to calculate consultation fees." });
-    }
-
-    const startedAt = new Date();
-    const booking = await Booking.create({
-      bookingId: createBookingId(),
-      astrologerId: astrologer.id,
-      astrologerName: astrologer.name,
-      customerId: session.id,
-      customerEmail: session.email,
-      customerName: String(name || session.name || "").trim() || "Devotee",
-      concern: String(concern || `Live ${consultationMode} consultation`).trim(),
-      mode: consultationMode,
-      durationMinutes: duration,
-      bookingFee,
-      pricePerMinute,
-      amountPaid: 0,
-      currency: process.env.RAZORPAY_CURRENCY || "INR",
-      paymentStatus: "wallet_pending",
-      birthDate,
-      birthTime,
-      place,
-      etaMinutes: 0,
-      status: "active",
-      sessionStartedAt: startedAt,
-      sessionEndsAt: new Date(startedAt.getTime() + duration * 60 * 1000)
-    });
-
-    void notifyPanditBookingRequest(req, booking, {
-      panditEmail: astrologer.email,
-      panditName: astrologer.name,
-    });
-    schedulePanditJoinTimeout(req, booking, Booking);
-
-    res.status(201).json({
-      success: true,
-      message: "Consultation session started.",
-      booking: toSerializableBooking(booking),
-      bookingId: booking.bookingId,
-      roomId: booking.bookingId,
-      durationSeconds: duration * 60,
-      session: sessionSnapshot(booking)
-    });
-  } catch (error) {
-    next(error);
-  }
-});
 
 router.get("/:bookingId/session", async (req, res, next) => {
   try {
@@ -646,6 +696,7 @@ router.post("/:bookingId/join", async (req, res, next) => {
       message: "Pandit joined this consultation.",
       booking: toSerializableBooking(booking),
       session: sessionSnapshot(booking),
+      messages: (booking.chatMessages || []).map(toSerializableMessage),
     });
   } catch (error) {
     next(error);
@@ -721,6 +772,19 @@ router.post("/:bookingId/finalize", async (req, res, next) => {
     const spendResult = await finalizeCompletedSession(req, booking);
     const debitAmount =
       booking.walletDebitedAmount || getWalletDebitAmount(booking, toDate(booking.sessionEndsAt) || new Date());
+
+    // Emit socket notifications to end session on both sides
+    const io = req.app.get("io");
+    if (io) {
+      io.to(booking.bookingId).emit("consultation:ended", {
+        bookingId: booking.bookingId,
+        message: "The consultation has been ended."
+      });
+      io.to(booking.bookingId).emit("call:end", {
+        bookingId: booking.bookingId,
+        message: "The call has ended."
+      });
+    }
 
     res.json({
       message: "Consultation session finalized.",
@@ -908,7 +972,7 @@ router.post("/:bookingId/signals", async (req, res, next) => {
 
     const signal = {
       id: randomUUID(),
-      senderRole: participant.participantRole,
+      senderRole: participant.senderRole || participant.participantRole,
       type,
       data: req.body.data || null,
       createdAt: new Date()
@@ -927,3 +991,4 @@ router.post("/:bookingId/signals", async (req, res, next) => {
 });
 
 module.exports = router;
+

@@ -67,7 +67,7 @@ const VedicConsultants = () => {
       .then((data) => {
         if (Array.isArray(data)) {
           const astroBookings = data.filter((b: any) => b.type === "astro");
-          setRecentBookings(astroBookings.slice(0, 5));
+          setRecentBookings(astroBookings);
         }
       })
       .catch((err) => console.error("Failed to load user bookings:", err))
@@ -119,11 +119,6 @@ const VedicConsultants = () => {
       return false;
     }
 
-    if (!hasWalletBalance) {
-      setShowRecharge(true);
-      return false;
-    }
-
     return true;
   };
 
@@ -151,10 +146,16 @@ const VedicConsultants = () => {
           bookingId: started.bookingId,
           roomId: started.bookingId,
           durationSeconds: started.durationSeconds,
+          isFreeSession: Boolean((started.booking as any)?.isFreeSession || (started.session as any)?.isFreeSession),
         },
       });
     } catch (error: any) {
-      toast.error(error?.message || "Unable to start consultation.");
+      const msg = error?.message || "Unable to start consultation.";
+      if (msg.toLowerCase().includes("wallet") || msg.toLowerCase().includes("add money")) {
+        setShowRecharge(true);
+      } else {
+        toast.error(msg);
+      }
     } finally {
       setIsStartingId(null);
     }
@@ -280,7 +281,7 @@ const VedicConsultants = () => {
                     <MessageCircle className="h-4 w-4 text-orange-500" />
                     Previous Consultations
                   </h3>
-                  <div className="mt-4 space-y-3">
+                  <div className="mt-4 max-h-72 overflow-y-auto space-y-3 pr-1">
                     {isLoadingBookings ? (
                       <div className="flex justify-center py-4">
                         <RefreshCw className="h-5 w-5 animate-spin text-stone-400" />

@@ -25,15 +25,28 @@ interface ChatMessage {
   time: string;
 }
 
+const formatMessageTime = (dateObj?: Date | string | number | null, fallbackTime?: string) => {
+  if (dateObj) {
+    const d = new Date(dateObj);
+    if (!Number.isNaN(d.getTime())) {
+      return d.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", hour12: true });
+    }
+  }
+  if (fallbackTime) return fallbackTime;
+  return new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", hour12: true });
+};
+
 const mapToClientMessage = (m: any): ChatMessage => {
-  const isAstro = m.senderRole === "astrologer" || m.sender === "astro";
-  const date = m.createdAt ? new Date(m.createdAt) : new Date();
-  const timeStr = date.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  const isAstro =
+    m.senderRole === "astrologer" ||
+    m.senderRole === "pandit" ||
+    m.sender === "astro" ||
+    m.sender === "astrologer";
   return {
     id: m.id || String(Math.random()),
     sender: isAstro ? "astro" : "user",
     text: m.body || m.text || "",
-    time: m.time || timeStr,
+    time: formatMessageTime(m.createdAt, m.time),
   };
 };
 
@@ -107,10 +120,12 @@ const AstroChat = () => {
       id: "welcome",
       sender: "astro",
       text: "Namaste. Welcome to your Naman Darshan consultation.",
-      time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+      time: formatMessageTime(new Date()),
     },
   ]);
   const [message, setMessage] = useState("");
+  const [isFreeSession, setIsFreeSession] = useState(Boolean(location.state?.isFreeSession));
+  const [isSessionLoaded, setIsSessionLoaded] = useState(isPandit || Boolean(location.state?.isFreeSession));
   const [sessionEnded, setSessionEnded] = useState(false);
   const [showRecharge, setShowRecharge] = useState(false);
   const [feedbackRating, setFeedbackRating] = useState(0);
@@ -150,6 +165,9 @@ const AstroChat = () => {
         const payload = await fetchBookingSession(activeBookingId);
         if (!cancelled && payload) {
           if (payload.booking) {
+            if (payload.booking.isFreeSession) {
+              setIsFreeSession(true);
+            }
             setMoneyDeducted(Number(payload.booking.walletDebitedAmount || 0));
             if (payload.booking.status === "completed") {
               setSessionEnded(true);
@@ -163,6 +181,9 @@ const AstroChat = () => {
             }
           }
           if (payload.session) {
+            if (payload.session.isFreeSession) {
+              setIsFreeSession(true);
+            }
             const remaining = Number(payload.session.remainingSeconds);
             if (Number.isFinite(remaining) && remaining > 0) {
               setEffectiveSessionSeconds(remaining);
@@ -183,6 +204,8 @@ const AstroChat = () => {
         }
       } catch (error) {
         console.error("[AstroChat] Failed to load session details:", error);
+      } finally {
+        if (!cancelled) setIsSessionLoaded(true);
       }
     };
 
@@ -237,6 +260,8 @@ const AstroChat = () => {
           toast.error(error instanceof Error ? error.message : "Unable to join this chat.");
           navigate("/pandit-dashboard", { replace: true });
         }
+      } finally {
+        if (!cancelled) setIsSessionLoaded(true);
       }
     };
 
@@ -297,12 +322,6 @@ const AstroChat = () => {
 
       if (isWalletLoading) return;
 
-      if (!hasWalletBalance) {
-        toast.error("Add money to your wallet to start this consultation.");
-        navigate("/wallet", { replace: true });
-        return;
-      }
-
       if (!astrologer.id) {
         toast.error("Select a pandit to start a consultation.");
         navigate("/devotee-dashboard", { replace: true });
@@ -325,12 +344,16 @@ const AstroChat = () => {
           return;
         }
 
+        if ((started.booking as any)?.isFreeSession || (started.session as any)?.isFreeSession) {
+          setIsFreeSession(true);
+        }
+
         activeBookingIdRef.current = started.bookingId;
         setActiveBookingId(started.bookingId);
         setEffectiveSessionSeconds(started.durationSeconds);
       } catch (error: unknown) {
         toast.error(getErrorMessage(error, "Unable to start consultation."));
-        navigate("/devotee-dashboard", { replace: true });
+        navigate("/wallet", { replace: true });
       } finally {
         if (!cancelled) setIsStartingSession(false);
       }
@@ -345,7 +368,6 @@ const AstroChat = () => {
     astrologer.id,
     astrologer.name,
     activeBookingId,
-    hasWalletBalance,
     initialSessionSeconds,
     isPandit,
     isWalletLoading,
@@ -353,9 +375,9 @@ const AstroChat = () => {
   ]);
 
   useEffect(() => {
-    if (isStartingSession) return;
+    if (isStartingSession || (activeBookingId && !isSessionLoaded)) return;
 
-    if (!isPandit && !hasWalletBalance) {
+    if (!isPandit && !hasWalletBalance && !isFreeSession) {
       toast.error("Add money to your wallet to start this consultation.");
       navigate("/wallet", { replace: true });
       return;
@@ -377,6 +399,12 @@ const AstroChat = () => {
     roomId,
     socket,
   ]);
+
+  useEffect(() => {
+    if (scrollRef.current) {
+      scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
+    }
+  }, [messages]);
 
   useEffect(() => {
     if (!socket) return;
@@ -476,7 +504,7 @@ const AstroChat = () => {
       return;
     }
 
-    if (!isPandit && !hasWalletBalance) {
+    if (!isPandit && !hasWalletBalance && !isFreeSession) {
       setShowRecharge(true);
       return;
     }
@@ -508,7 +536,7 @@ const AstroChat = () => {
   }, [finalizeSession, isEndingSession, sessionEnded, isPandit, navigate]);
 
   const submitFeedback = async () => {
-    const bookingId = activeBookingIdRef.current;
+    const bookingId = activeBookingIdRef.current || activeBookingId || routeBookingId;
     if (!bookingId) {
       toast.error("Unable to find this booking for feedback.");
       return;
@@ -528,8 +556,8 @@ const AstroChat = () => {
         rating: feedbackRating,
         comment: feedbackComment,
       });
+      setHasSubmittedFeedback(true);
       toast.success("Thanks for your feedback!");
-      navigate("/devotee-dashboard");
     } catch (error: unknown) {
       toast.error(getErrorMessage(error, "Unable to submit feedback."));
     } finally {
@@ -538,10 +566,10 @@ const AstroChat = () => {
   };
 
   return (
-    <div className="h-[100dvh] overflow-hidden bg-gray-100">
+    <div className="flex h-screen flex-col overflow-hidden bg-gray-100">
       <Header />
 
-      <main className="container mx-auto flex h-full flex-col px-3 pb-3 pt-[calc(var(--header-height,176px)+0.75rem)] sm:px-5">
+      <main className="container mx-auto flex min-h-0 flex-1 flex-col px-3 pb-3 pt-[calc(var(--header-height,176px)+0.5rem)] sm:px-5">
         <div className="mx-auto flex min-h-0 w-full max-w-5xl flex-1 flex-col">
           <div className="flex shrink-0 flex-col gap-3 rounded-t-xl border bg-white p-3 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-4">
             <div className="flex min-w-0 items-center gap-3">
@@ -574,6 +602,12 @@ const AstroChat = () => {
                     <p className="text-xs text-gray-500">Deducted ({astrologer.price || 0}/min)</p>
                     <p className="font-bold text-blue-600">Rs. {moneyDeducted}</p>
                   </div>
+                  {isFreeSession && (
+                    <div className="min-w-[120px] rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 sm:px-4">
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-amber-600">New User Offer</p>
+                      <p className="font-bold text-amber-700">🎁 5 Mins Free</p>
+                    </div>
+                  )}
                 </>
               )}
 
@@ -593,7 +627,7 @@ const AstroChat = () => {
                 )
               )}
 
-              {!sessionEnded && !isStartingSession && (
+              {!sessionEnded && !isStartingSession && !isPandit && (
                 <button
                   type="button"
                   onClick={exitChatSession}
@@ -612,23 +646,27 @@ const AstroChat = () => {
           </div>
 
           <div ref={scrollRef} className="min-h-0 flex-1 space-y-4 overflow-y-auto border-x bg-white p-3 sm:p-5">
-            {messages.map((msg) => (
-              <div
-                key={msg.id}
-                className={`flex ${msg.sender === senderRole ? "justify-end" : "justify-start"}`}
-              >
+            {messages.map((msg) => {
+              const isMyMessage = msg.sender === senderRole;
+              return (
                 <div
-                  className={`max-w-[75%] rounded-2xl px-4 py-3 ${
-                    msg.sender === "user" ? "bg-orange-500 text-white" : "bg-gray-100 text-slate-900"
-                  }`}
+                  key={msg.id}
+                  className={`flex ${isMyMessage ? "justify-end" : "justify-start"}`}
                 >
-                  <p>{msg.text}</p>
-                  <p className={`mt-1 text-xs ${msg.sender === "user" ? "text-orange-100" : "text-gray-500"}`}>
-                    {msg.time}
-                  </p>
+                  <div
+                    className={`max-w-[75%] rounded-2xl px-4 py-3 ${isMyMessage
+                      ? "bg-orange-500 text-white shadow-sm"
+                      : "bg-slate-100 text-slate-900 border border-slate-200 shadow-sm"
+                      }`}
+                  >
+                    <p className="whitespace-pre-wrap break-words text-sm leading-relaxed">{msg.text}</p>
+                    <p className={`mt-1 text-[11px] ${isMyMessage ? "text-orange-100 text-right" : "text-slate-500 text-left"}`}>
+                      {msg.time}
+                    </p>
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
 
           {sessionEnded && !isPandit ? (
