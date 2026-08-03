@@ -69,7 +69,7 @@
       "permanent": true
     },
     {
-      "source": "/pandit-in-:slug*",
+      "source": "/pandit-in-(.*)",
       "destination": "/vedic-consultants",
       "permanent": true
     },
@@ -3601,7 +3601,9 @@
     {
       "source": "/travel/shree-somnath-jyotirling-temple/",
       "destination": "/api/gone"
-    },
+    }
+  ],
+  "rewrites": [
     {
       "source": "/(.*)",
       "destination": "/index.html"
