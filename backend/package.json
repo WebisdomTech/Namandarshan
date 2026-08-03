@@ -1,7 +1,6 @@
 {
   "name": "backend",
   "version": "1.0.0",
-
   "description": "Temple Whisperer Backend",
   "main": "server/index.js",
   "scripts": {
@@ -25,7 +24,11 @@
     "mongoose": "^7.6.3",
     "node-cron": "^3.0.3",
     "nodemailer": "^8.0.4",
-    "socket.io": "^4.7.2"
+    "socket.io": "^4.7.2",
+    "@aws-sdk/client-s3": "^3.1079.0",
+    "multer": "^2.2.0",
+    "multer-s3": "^3.0.1",
+    "razorpay": "^2.9.6"
   },
   "devDependencies": {
     "nodemon": "^3.0.1"

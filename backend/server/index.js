@@ -1,12 +1,20 @@
 const express = require('express');
 const cors = require('cors');
 const path = require('path');
-require('dotenv').config({ path: path.resolve(__dirname, '.env') });
+const envPath = path.resolve(__dirname, '../.env');
+const dotenvResult = require('dotenv').config({ path: envPath });
+if (dotenvResult.error) {
+    console.warn(`⚠️ dotenv failed to load from ${envPath}:`, dotenvResult.error.message);
+} else {
+    console.log(`✓ dotenv loaded from ${envPath}`);
+}
 
 const http = require('http');
 const { Server } = require("socket.io");
 const Booking = require("../api/models/Booking");
 const Lead = require("../api/models/Lead");
+const connectDB = require("../api/config/db.js");
+const { sealExistingWallets } = require("../api/services/walletIntegrity");
 
 let whatsappDb;
 let WhatsAppLead;
@@ -25,6 +33,107 @@ app.set("io", io);
 
 io.on("connection", (socket) => {
     console.log(`[Socket.io] Client connected: ${socket.id}`);
+
+    socket.on("chat:join", ({ roomId }) => {
+        if (!roomId) return;
+        socket.join(roomId);
+    });
+
+    socket.on("chat:leave", ({ roomId }) => {
+        if (!roomId) return;
+        socket.leave(roomId);
+    });
+
+    socket.on("chat:message", ({ roomId, text, sender }) => {
+        if (!roomId || !String(text || "").trim()) return;
+        socket.to(roomId).emit("chat:message", {
+            id: `${Date.now()}-${socket.id}`,
+            sender: sender === "astro" ? "astro" : "user",
+            text: String(text).trim(),
+            time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+        });
+    });
+
+    socket.on("chat:feedback", (payload) => {
+        if (payload?.roomId) {
+            socket.to(payload.roomId).emit("chat:feedback", payload);
+        }
+    });
+
+    socket.on("pandit:subscribe", ({ panditId }) => {
+        const id = String(panditId || "").trim();
+        if (!id) return;
+        socket.join(`pandit:${id}`);
+    });
+
+    socket.on("pandit:unsubscribe", ({ panditId }) => {
+        const id = String(panditId || "").trim();
+        if (!id) return;
+        socket.leave(`pandit:${id}`);
+    });
+
+    socket.on("call:join", ({ roomId, bookingId, role, name }) => {
+        if (!roomId) return;
+        socket.join(roomId);
+        socket.to(roomId).emit("call:peer-joined", {
+            from: socket.id,
+            roomId,
+            bookingId,
+            role,
+            name,
+        });
+    });
+
+    socket.on("call:leave", ({ roomId, role, name }) => {
+        if (!roomId) return;
+        socket.to(roomId).emit("call:peer-left", {
+            from: socket.id,
+            roomId,
+            role,
+            name,
+        });
+        socket.leave(roomId);
+    });
+
+    socket.on("call:offer", ({ roomId, description }) => {
+        if (!roomId || !description) return;
+        socket.to(roomId).emit("call:offer", {
+            from: socket.id,
+            description,
+        });
+    });
+
+    socket.on("call:answer", ({ roomId, description }) => {
+        if (!roomId || !description) return;
+        socket.to(roomId).emit("call:answer", {
+            from: socket.id,
+            description,
+        });
+    });
+
+    socket.on("call:ice-candidate", ({ roomId, candidate }) => {
+        if (!roomId || !candidate) return;
+        socket.to(roomId).emit("call:ice-candidate", {
+            from: socket.id,
+            candidate,
+        });
+    });
+
+    socket.on("call:end", ({ roomId }) => {
+        if (!roomId) return;
+        socket.to(roomId).emit("call:end", {
+            from: socket.id,
+            roomId,
+        });
+    });
+
+    socket.on("astrologer:lock", (payload) => {
+        socket.broadcast.emit("astrologer:lock", payload);
+    });
+
+    socket.on("astrologer:unlock", (payload) => {
+        socket.broadcast.emit("astrologer:unlock", payload);
+    });
 
     socket.on("accept_lead", async (data) => {
         try {
@@ -68,21 +177,39 @@ app.use((req, res, next) => {
     next();
 });
 const PORT = process.env.PORT || 5001;
+const DEFAULT_ALLOWED_ORIGINS = [
+    'http://localhost:3000',
+    'http://localhost:8080',
+    'https://namandarshan.com',
+    'https://www.namandarshan.com',
+    'https://namandarshan-testing.vercel.app',
+    'https://namandarshan-astrotalk-testing-backend.onrender.com',
+];
+
+const getAllowedOrigins = () => {
+    const configuredOrigins = (process.env.CORS_ALLOWED_ORIGINS || '')
+        .split(',')
+        .map(origin => origin.trim())
+        .filter(Boolean);
+
+    return new Set([...DEFAULT_ALLOWED_ORIGINS, ...configuredOrigins]);
+};
+
+const isAllowedPreviewOrigin = (origin) => {
+    try {
+        const { hostname, protocol } = new URL(origin);
+        return protocol === 'https:' && hostname.endsWith('.amplifyapp.com');
+    } catch {
+        return false;
+    }
+};
 
 // Middleware
 app.use(cors({
     origin: function (origin, callback) {
-        // Sacred Whitelist for Devotee Wall
-        const allowedOrigins = [
-            'http://localhost:3000',
-            'http://localhost:8080',
-            'https://namandarshan.com',
-            'https://www.namandarshan.com',
-            'https://api.namandarshan.com'
-        ];
+        const allowedOrigins = getAllowedOrigins();
 
-        // Allow any amplifyapp.com subdomain
-        if (!origin || allowedOrigins.indexOf(origin) !== -1 || origin.endsWith('.amplifyapp.com')) {
+        if (!origin || allowedOrigins.has(origin) || isAllowedPreviewOrigin(origin)) {
             callback(null, true);
         } else {
             console.warn(`[CORS] Blocked request from unauthorized origin: ${origin}`);
@@ -102,54 +229,26 @@ app.use('/images', express.static(path.join(__dirname, '../public/images')));
 const mongoose = require('mongoose');
 console.log('Mongoose resolved to:', require.resolve('mongoose'));
 
-// Connect to Database FIRST
-const connectDB = async () => {
-    try {
-        if (mongoose.connection.readyState === 1) {
-            console.log('MongoDB already connected');
-            return;
-        }
-        console.log('Attempting MongoDB connection...');
-        await mongoose.connect(process.env.MONGODB_URI, {
-            serverSelectionTimeoutMS: 30000,
-            socketTimeoutMS: 45000,
-        });
-        console.log('✓ MongoDB Connected Successfully');
-
-        // Connect to WhatsApp MongoDB
-        if (process.env.WHATSAPP_MONGODB_URI) {
-            console.log('Attempting WhatsApp MongoDB connection...');
-            whatsappDb = mongoose.createConnection(process.env.WHATSAPP_MONGODB_URI);
-
-            whatsappDb.on('connected', () => {
-                console.log('✓ WhatsApp MongoDB Connected Successfully');
-                // Initialize WhatsApp models on this connection
-                const WhatsAppLeadSchema = require('../api/models/WhatsAppLead');
-                const ChatHistorySchema = require('../api/models/ChatHistory');
-
-                WhatsAppLead = whatsappDb.model('WhatsAppLead', WhatsAppLeadSchema, 'lead_from_whatsapp');
-                ChatHistory = whatsappDb.model('ChatHistory', ChatHistorySchema, 'chat_history');
-
-                app.set("WhatsAppLead", WhatsAppLead);
-                app.set("ChatHistory", ChatHistory);
-            });
-
-            whatsappDb.on('error', (err) => {
-                console.error('✗ WhatsApp MongoDB Connection Error:', err.message);
-            });
-        }
-    } catch (err) {
-        console.error('✗ MongoDB Connection Error:', err.message);
-        throw err; // Throw to prevent server from starting with bad DB connection
-    }
-};
-
 // Initialize routes AFTER DB connection
 const initializeRoutes = () => {
     // Routes - Register synchronously for Vercel
     const templeRoutes = require('../api/routes/temples');
     const darshanRoutes = require('../api/routes/darshan');
 
+    // --- API Routes ---
+    // Register and Login Routes
+    const userAuthRoutes = require('../api/routes/user-auth');
+    app.use('/api/auth', userAuthRoutes);
+
+    const paymentRoutes = require('../api/routes/payments');
+    app.use('/api/payments', paymentRoutes);
+
+    // const packageRoutes = require('../api/routes/package');
+    // app.use('/api/package', packageRoutes);
+
+    const walletRoutes = require('../api/routes/wallet');
+    app.use('/api/wallet', walletRoutes);
+    app.use('/api/pandit-dashboard', require('../api/routes/pandit-dashboard'));
 
     // Api routes 
     // (AI route removed from this specific folder to prevent dependency crashes)
@@ -167,20 +266,20 @@ const initializeRoutes = () => {
     app.use('/api/user-activity', require('../api/routes/user-activity'));
     app.use('/api/panchang', require('../api/routes/panchang'));
     app.use('/api/newsletter', require('../api/routes/newsletter'));
-    app.use('/api/posts', require('../api/routes/posts'));
+    // app.use('/api/posts', require('../api/routes/posts'));
 
     // CRM Routes
-    app.use('/api/crm/auth', require('../api/routes/crm-auth'));
-    app.use('/api/crm/leads', require('../api/routes/leads'));
-    app.use('/api/crm/bookings', require('../api/routes/bookings-crm')); // New route for existing bookings
-    app.use('/api/crm/users', require('../api/routes/crm-users'));
-    app.use('/api/crm/lead-transfers', require('../api/routes/lead-transfers'));
-    app.use('/api/crm/csv-import', require('../api/routes/csv-import'));
-    app.use('/api/crm/analytics', require('../api/routes/analytics'));
-    app.use('/api/crm/campaigns', require('../api/routes/campaigns'));
-    app.use('/api/crm/search', require('../api/routes/crm-search'));
-    app.use('/api/crm/consolidated', require('../api/routes/consolidated'));
-    app.use('/api/referrals', require('../api/routes/referrals'));
+    // app.use('/api/crm/auth', require('../api/routes/crm-auth'));
+    // app.use('/api/crm/leads', require('../api/routes/leads'));
+    // app.use('/api/crm/bookings', require('../api/routes/bookings-crm')); // New route for existing bookings
+    // app.use('/api/crm/users', require('../api/routes/crm-users'));
+    // app.use('/api/crm/lead-transfers', require('../api/routes/lead-transfers'));
+    // app.use('/api/crm/csv-import', require('../api/routes/csv-import'));
+    // app.use('/api/crm/analytics', require('../api/routes/analytics'));
+    // app.use('/api/crm/campaigns', require('../api/routes/campaigns'));
+    // app.use('/api/crm/search', require('../api/routes/crm-search'));
+    // app.use('/api/crm/consolidated', require('../api/routes/consolidated'));
+    // app.use('/api/referrals', require('../api/routes/referrals'));
 
     // Explicit 404 handler for API routes
     app.use('/api', (req, res) => {
@@ -213,8 +312,8 @@ const initializeRoutes = () => {
     // --- SEO Injection & Static Files ---
     const fs = require('fs');
 
-    // Helper function to inject meta tags & server-side self-canonical tags
-    const injectMeta = (data, html, reqPath = "/") => {
+    // Helper function to inject meta tags
+    const injectMeta = (data, html) => {
         let title = 'Naman Darshan';
         let description = 'Book your divine experience.';
         let image = 'https://namandarshan.com/assets/logo.png';
@@ -235,16 +334,6 @@ const initializeRoutes = () => {
             }
         }
 
-        // Compute clean self-canonical URL (HTTPS, no trailing slash for non-root)
-        let cleanPath = (reqPath || "/").split("?")[0].replace(/-+/g, "-");
-        if (cleanPath !== "/" && cleanPath.endsWith("/")) {
-            cleanPath = cleanPath.slice(0, -1);
-        }
-        const canonicalUrl = `https://namandarshan.com${cleanPath === "" ? "/" : cleanPath}`;
-
-        // Strip existing canonical tags to guarantee strictly ONE canonical tag per page
-        let cleanHtml = html.replace(/<link\s+rel=["']canonical["'][^>]*>/gi, "");
-
         const metaTags = `
             <title>${title}</title>
             <meta name="description" content="${description}" />
@@ -253,11 +342,10 @@ const initializeRoutes = () => {
             <meta property="og:description" content="${description}" />
             <meta property="og:image" content="${image}" />
             <meta property="twitter:card" content="summary_large_image" />
-            <link rel="canonical" href="${canonicalUrl}" />
             ${structuredData}
         `;
 
-        return cleanHtml.replace('</head>', `${metaTags}</head>`);
+        return html.replace('</head>', `${metaTags}</head>`);
     };
 
     // SEO Route for Temple Details
@@ -266,6 +354,9 @@ const initializeRoutes = () => {
             const Temple = require('../api/models/Temple');
             const param = req.params.slug;
 
+            // Logic to find temple by slug (handling "*-temple" suffix variations if necessary)
+            // Existing logic in temples.js suggests slug or id. Here we assume slug.
+            // We replicate the logic from temples.js slightly for robustness
             const possibleSlugs = [param];
             if (param.endsWith('-temple')) possibleSlugs.push(param.replace(/-temple$/, ''));
             else possibleSlugs.push(param + '-temple');
@@ -281,7 +372,7 @@ const initializeRoutes = () => {
                         console.error('Error reading index.html:', err);
                         return next();
                     }
-                    res.send(injectMeta(temple, data, req.path));
+                    res.send(injectMeta(temple, data));
                 });
             } else {
                 next();
@@ -297,7 +388,9 @@ const initializeRoutes = () => {
         try {
             const Darshan = require('../api/models/Darshan');
             const param = req.params.slug;
+            // Similar slug logic might be needed, but assuming direct slug match for now or just checking
             const darshan = await Darshan.findOne({
+                // Flexible slug matching if needed, or just regular slug
                 $or: [{ slug: param }, { _id: (mongoose.Types.ObjectId.isValid(param) ? param : null) }]
             });
 
@@ -310,7 +403,7 @@ const initializeRoutes = () => {
                         console.error('Error reading index.html:', err);
                         return next();
                     }
-                    res.send(injectMeta(darshan, data, req.path));
+                    res.send(injectMeta(darshan, data));
                 });
             } else {
                 next();
@@ -341,17 +434,9 @@ const initializeRoutes = () => {
         console.log('✓ Serving static frontend from:', BUILD_PATH);
         app.use(express.static(BUILD_PATH));
 
-        // Catch-all for SPA - inject server-side self-canonical tags
+        // Catch-all for SPA - use middleware instead of wildcard route for Express 5 compatibility
         app.use((req, res) => {
-            const indexFile = path.resolve(BUILD_PATH, 'index.html');
-            if (fs.existsSync(indexFile)) {
-                fs.readFile(indexFile, 'utf8', (err, data) => {
-                    if (err) return res.sendFile(indexFile);
-                    res.send(injectMeta(null, data, req.path));
-                });
-            } else {
-                res.status(404).send('Not Found');
-            }
+            res.sendFile(path.resolve(BUILD_PATH, 'index.html'));
         });
     } else {
         console.warn('⚠️ Frontend build NOT found. SPA catch-all route not registered.');
@@ -360,17 +445,29 @@ const initializeRoutes = () => {
     console.log('✓ Routes initialized');
 };
 
+const sealWalletsOnStartup = async () => {
+    try {
+        const { sealedCount } = await sealExistingWallets();
+        if (sealedCount > 0) {
+            console.log(`[WalletIntegrity] Sealed ${sealedCount} existing wallets.`);
+        }
+    } catch (error) {
+        console.error('[WalletIntegrity] Failed to seal existing wallets:', error);
+    }
+};
+
 // Start Server if running directly (e.g. Local or Render)
 // Vercel imports this file, so we don't want to listen there.
 if (require.main === module) {
     (async () => {
         try {
-            await connectDB();
+            await connectDB(app);
+            await sealWalletsOnStartup();
             initializeRoutes();
 
             // Start Newsletter Cron
-            const { startNewsletterCron } = require('../scripts/newsletterCron');
-            startNewsletterCron();
+            // const { startNewsletterCron } = require('../scripts/newsletterCron');
+            // startNewsletterCron();
 
             server.listen(PORT, () => {
                 console.log(`✓ Server and Socket Server is running on port ${PORT}`);
@@ -382,7 +479,8 @@ if (require.main === module) {
     })();
 } else {
     // For Vercel, connect and initialize routes immediately
-    connectDB().then(() => {
+    connectDB(app).then(() => {
+        void sealWalletsOnStartup();
         initializeRoutes();
     }).catch(err => {
         console.error('Failed to initialize:', err);

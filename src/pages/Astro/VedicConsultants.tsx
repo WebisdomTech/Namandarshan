@@ -1,292 +1,534 @@
-import React, { useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
+import { useSearchParams, useNavigate, useLocation, Link } from "react-router-dom";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import { ShareGuide } from "@/components/common/ShareGuide";
-import BookingModal from "@/components/booking/BookingModal";
-import { Star, MapPin, Clock, Languages, Award, ChevronRight } from "lucide-react";
+import RechargeModal from "@/components/astrologer/RechargeModal";
+import { Button } from "@/components/ui/button";
+import {
+  Star,
+  MapPin,
+  Languages,
+  Award,
+  MessageCircle,
+  Loader2,
+  Search,
+  Wallet,
+  CalendarDays,
+  RefreshCw,
+  AlertCircle,
+  ShieldCheck,
+} from "lucide-react";
+import { toast } from "sonner";
 
-import pandit1 from "@/assets/Pandit1.png";
-import pandit2 from "@/assets/Pandit2.png";
-import pandit3 from "@/assets/Pandit3.png";
-import pandit4 from "@/assets/Pandit4.png";
-import pandit5 from "@/assets/Pandit5.png";
-import pandit6 from "@/assets/Pandit6.png";
+import { useAuth } from "@/context/AuthContext";
+import { useWallet } from "@/context/WalletContext";
+import { canStartConsultation } from "@/utils/consultationAccess";
+import {
+  fetchPanditProfiles,
+  PanditProfile,
+  startWalletConsultationSession,
+} from "@/utils/consultationSession";
+import { getApiUrl } from "@/utils/api";
 
-interface Pundit {
-    id: number;
-    name: string;
-    location: string;
-    timing: string;
-    experience: string;
-    languages: string;
-    price: string;
-    image: string;
-    services: { name: string; desc?: string; price?: string }[];
-    expertise: string[];
-    extraInfo?: string;
-}
+const DEFAULT_DURATION_SECONDS = 300;
+const filterOptions = ["All", "Vedic", "Numerology", "Tarot", "Puja"];
+const DEFAULT_AVATAR = "/assets/pandit-assistant.png";
 
-const pundits: Pundit[] = [
-    {
-        id: 1,
-        name: "Paladya Astra and Numero Expert",
-        location: "Subhash Chauraha Civil Lines, Allahabad",
-        timing: "Open until 9:00 pm",
-        experience: "18 Years of Experience",
-        languages: "Hindi, English",
-        price: "₹ 300 onwards / session",
-        image: pandit1,
-        expertise: ["Vastu Consultation", "Kundali Matching", "Numerology"],
-        services: [
-            { name: "Kundali Matching", desc: "Finding the right partner is crucial, and astrologers...", price: "₹ 300 onwards / session" },
-            { name: "Astrology for Career Growth", desc: "Astrologers for Career provide guidance based on...", price: "₹ 200 onwards / session" },
-            { name: "Astrology for Education", desc: "Astrologers specializing in education offer...", price: "₹ 200 onwards / session" },
-        ]
-    },
-    {
-        id: 2,
-        name: "Pankaj Dubey",
-        location: "Dariyabad, Allahabad",
-        timing: "Open until 9:00 pm",
-        experience: "25 Years of Experience",
-        languages: "Hindi, Sanskrit",
-        price: "₹ 200 onwards / session",
-        image: pandit2,
-        expertise: ["Kundali Matching", "Vastu Consultation", "Career Guidance"],
-        services: [
-            { name: "Kundali Matching", desc: "Kundali matching is a vital process in Indian...", price: "₹ 300 onwards / session" },
-            { name: "Astrology for Career Growth", desc: "Astrologers for Career service provides insightful...", price: "₹ 200 onwards / session" },
-            { name: "Astrology for Education", desc: "Astrologers for education specialize in offering...", price: "₹ 200 onwards / session" },
-        ]
-    },
-    {
-        id: 3,
-        name: "Astro Rahul Srivastava",
-        location: "Allahpur, Allahabad",
-        timing: "Open until 8:00 pm",
-        experience: "17 Years of Experience",
-        languages: "Hindi",
-        price: "₹ 200 onwards / session",
-        image: pandit3,
-        expertise: ["Kundali Matching", "Vastu Consultation"],
-        services: [
-            { name: "Kundali Matching", desc: "Comprehensive matching for a happy married life." },
-            { name: "Vastu Consultation", desc: "Harmonizing your home and workplace." }
-        ]
-    },
-    {
-        id: 4,
-        name: 'ACHARYA RAJESH JI "MAHARAJ"',
-        location: "Banda (U.P.)",
-        timing: "Available on Call",
-        experience: "15+ Years of Experience",
-        languages: "Hindi, Sanskrit",
-        price: "Consultation Fee on Call",
-        image: pandit4,
-        expertise: ["Vaidik Research", "Astro Consultancy Services"],
-        extraInfo: "Lokmangal-Vaidik-Research-Astro-Consultancy-Services",
-        services: [
-            { name: "Vaidik Research Insights", desc: "Deep astrological research for life’s challenges." },
-            { name: "Comprehensive Charting", desc: "Understand your celestial map deeply." }
-        ]
-    },
-    {
-        id: 5,
-        name: "Astrologer Sri Ashimanandaji Jyotish Mahamohopadhay",
-        location: "Benachity, Durgapur",
-        timing: "Open until 10:00 pm",
-        experience: "31 Years of Experience",
-        languages: "Bengali, Hindi",
-        price: "₹ 500 Consultation Fee",
-        image: pandit5,
-        expertise: ["Vastu Shastra", "Life Suggestions"],
-        extraInfo: "11 'Friendly' Suggestions included",
-        services: [
-            { name: "Vastu Consultation", desc: "Specialist in Vastu Shastra for homes and commercial spaces." },
-            { name: "Personal Astrological Counseling", desc: "11 friendly customized suggestions for better living." }
-        ]
-    },
-    {
-        id: 6,
-        name: "Acharya Pandit Sanjay Ji",
-        location: "Jhotwara, Jaipur",
-        timing: "Open until 9:00 pm",
-        experience: "30 Years of Experience",
-        languages: "Hindi, Rajasthani",
-        price: "Consultation Fee on Call",
-        image: pandit6,
-        expertise: ["Kundli Matching", "Palm Reading"],
-        services: [
-            { name: "Kundli Matching", desc: "Ensuring celestial compatibility for couples." },
-            { name: "Palm Reading", desc: "Insightful readings of your lifelines and future." }
-        ]
-    }
-];
+const formatMoney = (amount: number) =>
+  `Rs. ${Number(amount || 0).toLocaleString("en-IN")}`;
 
 const VedicConsultants = () => {
-    const [searchParams, setSearchParams] = useSearchParams();
-    const formId = "astro-booking";
-    const isBookingOpen = searchParams.get("form") === formId;
-    const [selectedService, setSelectedService] = useState<string>("Vedic Consultation");
+  const navigate = useNavigate();
+  const location = useLocation();
+  const { isUserAuthenticated, isLoading: isAuthLoading, user } = useAuth();
+  const { balance, isLoading: isWalletLoading, isLowBalance, refreshBalance } = useWallet();
+  const hasWalletBalance = canStartConsultation(balance);
 
-    const handleOpen = (serviceName?: string) => {
-        if (serviceName) setSelectedService(serviceName);
-        setSearchParams(prev => {
-            const newParams = new URLSearchParams(prev);
-            newParams.set("form", formId);
-            return newParams;
-        }, { replace: false });
-    };
+  const [pandits, setPandits] = useState<PanditProfile[]>([]);
+  const [search, setSearch] = useState("");
+  const [activeFilter, setActiveFilter] = useState("All");
+  const [isLoadingPandits, setIsLoadingPandits] = useState(true);
+  const [isStartingId, setIsStartingId] = useState<string | null>(null);
+  const [showRecharge, setShowRecharge] = useState(false);
+  const [recentBookings, setRecentBookings] = useState<any[]>([]);
+  const [isLoadingBookings, setIsLoadingBookings] = useState(false);
 
-    const handleClose = () => {
-        setSearchParams(prev => {
-            const newParams = new URLSearchParams(prev);
-            newParams.delete("form");
-            return newParams;
-        }, { replace: true });
-    };
+  const firstName = user?.name?.split(" ")[0] || "Devotee";
 
-    return (
-        <div className="min-h-screen flex flex-col bg-stone-50">
-            <SEO
-                title="Vedic Consultants | Naman Darshan"
-                description="Connect with India's top certified Vedic astrologers, numerologists, and Vastu experts for Kundali matching, career growth, and life guidance."
-                keywords={["Vedic Consultants", "Astrologers India", "Kundali Matching", "Vastu Shastra", "Online Puja"]}
-            />
-            <Header />
-            <main className="flex-grow pt-40 md:pt-48 lg:pt-52 pb-16">
-                <BookingModal
-                    isOpen={isBookingOpen}
-                    onClose={handleClose}
-                    type="astro"
-                    serviceName={selectedService}
-                />
+  // Fetch recent user consultations
+  useEffect(() => {
+    if (!isUserAuthenticated || !user?.email) return;
 
-                {/* Breadcrumbs and Share */}
-                <div className="container mx-auto px-4 mb-8">
-                    <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-white p-4 rounded-2xl shadow-sm border border-stone-100">
-                        <nav className="flex items-center space-x-2 text-sm text-stone-500">
-                            <a href="/" className="hover:text-primary transition-colors">Home</a>
-                            <span>/</span>
-                            <a href="/astro-naman" className="hover:text-primary transition-colors">Astro</a>
-                            <span>/</span>
-                            <span className="text-primary font-medium">Vedic Consultants</span>
-                        </nav>
-                        <ShareGuide />
-                    </div>
-                </div>
+    setIsLoadingBookings(true);
+    fetch(getApiUrl(`/api/bookings/user/${encodeURIComponent(user.email)}`))
+      .then((res) => res.json())
+      .then((data) => {
+        if (Array.isArray(data)) {
+          const astroBookings = data.filter((b: any) => b.type === "astro");
+          setRecentBookings(astroBookings.slice(0, 5));
+        }
+      })
+      .catch((err) => console.error("Failed to load user bookings:", err))
+      .finally(() => setIsLoadingBookings(false));
+  }, [isUserAuthenticated, user?.email]);
 
-                {/* Hero Header */}
-                <div className="container mx-auto px-4 mb-12">
-                    <div className="text-center max-w-3xl mx-auto space-y-4">
-                        <div className="inline-block px-4 py-1.5 bg-orange-100 text-orange-700 font-bold text-sm rounded-full uppercase tracking-wider mb-2">
-                            Expert Guidance
-                        </div>
-                        <h1 className="font-display text-4xl md:text-5xl font-bold text-stone-900">
-                            Our Vedic Consultants
-                        </h1>
-                        <p className="text-lg text-stone-600 leading-relaxed">
-                            Find answers to your life's most pressing questions. Connect with our experienced astrologers for personalized readings, Kundali matching, and Vastu advice.
-                        </p>
-                    </div>
-                </div>
+  const loadPandits = useCallback(async () => {
+    setIsLoadingPandits(true);
+    try {
+      setPandits(await fetchPanditProfiles());
+    } catch (error: any) {
+      toast.error(error?.message || "Unable to load pandits.");
+      setPandits([]);
+    } finally {
+      setIsLoadingPandits(false);
+    }
+  }, []);
 
-                {/* Pundits List */}
-                <div className="container mx-auto px-4">
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                        {pundits.map((pundit) => (
-                            <div key={pundit.id} className="bg-white rounded-[2rem] shadow-sm hover:shadow-xl transition-all duration-300 border border-stone-100 overflow-hidden flex flex-col h-full group">
-                                {/* Consultant Image & Header */}
-                                <div className="relative h-64 overflow-hidden bg-white">
-                                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent z-10" />
-                                    <img
-                                        src={pundit.image}
-                                        alt={pundit.name}
-                                        className="w-full h-full object-contain object-bottom group-hover:scale-105 transition-transform duration-500"
-                                    />
-                                    <div className="absolute bottom-4 left-4 right-4 z-20 text-white">
-                                        <h2 className="text-2xl font-bold font-display leading-tight mb-1 drop-shadow-md">
-                                            {pundit.name}
-                                        </h2>
-                                        <div className="flex items-center gap-1.5 text-orange-300 text-sm font-medium">
-                                            <Award className="w-4 h-4" />
-                                            <span>{pundit.experience}</span>
-                                        </div>
-                                    </div>
-                                    {/* Quick Contact Badge */}
-                                    <div className="absolute top-4 right-4 z-20 bg-white/90 backdrop-blur-sm px-3 py-1.5 rounded-full text-stone-900 font-bold text-sm shadow-sm flex items-center gap-1.5">
-                                        <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-                                        {pundit.timing}
-                                    </div>
-                                </div>
+  useEffect(() => {
+    loadPandits();
+  }, [loadPandits]);
 
-                                {/* Body Content */}
-                                <div className="p-6 flex flex-col flex-grow">
-                                    {/* Essential Info */}
-                                    <div className="space-y-3 mb-6 pb-6 border-b border-stone-100">
-                                        <div className="flex items-start gap-3">
-                                            <MapPin className="w-5 h-5 text-stone-400 mt-0.5 shrink-0" />
-                                            <span className="text-stone-600 text-sm">{pundit.location}</span>
-                                        </div>
-                                        <div className="flex items-center gap-3">
-                                            <Languages className="w-5 h-5 text-stone-400 shrink-0" />
-                                            <span className="text-stone-600 text-sm">{pundit.languages}</span>
-                                        </div>
-                                        {pundit.extraInfo && (
-                                            <div className="flex items-start gap-3">
-                                                <Star className="w-5 h-5 text-orange-500 mt-0.5 shrink-0 fill-orange-500" />
-                                                <span className="text-stone-700 font-medium text-sm italic">{pundit.extraInfo}</span>
-                                            </div>
-                                        )}
-                                    </div>
+  const filteredPandits = useMemo(() => {
+    const query = search.trim().toLowerCase();
+    return pandits.filter((pandit) => {
+      const matchesSearch =
+        !query ||
+        [pandit.name, pandit.expertise, pandit.bio, ...(pandit.languages || [])]
+          .join(" ")
+          .toLowerCase()
+          .includes(query);
 
-                                    {/* Services / Expertise */}
-                                    <div className="flex-grow">
-                                        <h3 className="text-sm font-bold text-stone-900 uppercase tracking-wider mb-4 border-l-2 border-orange-500 pl-2">
-                                            Key Services
-                                        </h3>
-                                        <div className="space-y-4">
-                                            {pundit.services.map((svc, index) => (
-                                                <div key={index} className="group/svc relative pl-4 border-l border-stone-200 hover:border-orange-400 transition-colors">
-                                                    <div className="font-semibold text-stone-800 text-sm mb-1">{svc.name}</div>
-                                                    {svc.desc && <p className="text-xs text-stone-500 leading-relaxed mb-1.5">{svc.desc}</p>}
-                                                </div>
-                                            ))}
-                                        </div>
-                                    </div>
+      const matchesFilter =
+        activeFilter === "All" ||
+        (pandit.expertise || "").toLowerCase().includes(activeFilter.toLowerCase());
 
-                                    {/* Action Footers */}
-                                    <div className="mt-8 space-y-3 pt-6 border-t border-stone-100">
+      return matchesSearch && matchesFilter;
+    });
+  }, [activeFilter, pandits, search]);
 
-                                        <div className="flex gap-2">
-                                            <a
-                                                href={`https://api.whatsapp.com/send/?phone=918796973199&text=${encodeURIComponent(`Namaste 🙏\n\nI would like to book a Consultation with ${pundit.name}.`)}&type=phone_number&app_absent=0`}
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                className="flex-1 text-center bg-[#25D366] hover:bg-[#128C7E] text-white font-bold py-3 rounded-xl transition-all shadow-md flex items-center justify-center gap-1.5"
-                                            >
-                                                WhatsApp Now
-                                            </a>
-                                            <button
-                                                onClick={() => handleOpen(`Consultation with ${pundit.name}`)}
-                                                className="flex-[2] bg-orange-600 text-white font-bold py-3 rounded-xl shadow-lg hover:bg-orange-700 hover:shadow-orange-500/20 transition-all flex items-center justify-center gap-2"
-                                            >
-                                                Book Session
-                                                <ChevronRight className="w-4 h-4" />
-                                            </button>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-            </main>
-            <Footer />
+  const requireAccess = (pandit: PanditProfile) => {
+    if (!isUserAuthenticated) {
+      navigate("/login?redirect=" + encodeURIComponent(location.pathname + location.search));
+      return false;
+    }
+
+    if (isWalletLoading) {
+      toast.message("Checking wallet balance...");
+      return false;
+    }
+
+    if (!hasWalletBalance) {
+      setShowRecharge(true);
+      return false;
+    }
+
+    return true;
+  };
+
+  const startSession = async (pandit: PanditProfile) => {
+    if (!requireAccess(pandit)) return;
+
+    setIsStartingId(`${pandit.id}-chat`);
+
+    try {
+      const started = await startWalletConsultationSession({
+        pandit,
+        mode: "chat",
+        durationSeconds: DEFAULT_DURATION_SECONDS,
+      });
+      const astrologer = {
+        ...pandit,
+        avatar: pandit.avatar || pandit.image || DEFAULT_AVATAR,
+        image: pandit.image || pandit.avatar || DEFAULT_AVATAR,
+        price: pandit.pricePerMinute || pandit.price || 0,
+      };
+
+      navigate("/astro-chat", {
+        state: {
+          astrologer,
+          bookingId: started.bookingId,
+          roomId: started.bookingId,
+          durationSeconds: started.durationSeconds,
+        },
+      });
+    } catch (error: any) {
+      toast.error(error?.message || "Unable to start consultation.");
+    } finally {
+      setIsStartingId(null);
+    }
+  };
+
+  const walletState = !isUserAuthenticated
+    ? "Sign in required"
+    : hasWalletBalance
+      ? isLowBalance
+        ? "Low balance"
+        : "Ready"
+      : "Recharge needed";
+
+  return (
+    <div className="min-h-screen flex flex-col bg-stone-50">
+      <SEO
+        title="Vedic Consultants & Devotee Dashboard | Naman Darshan"
+        description="Connect with India's top certified Vedic astrologers, numerologists, and Vastu experts for Kundali matching, career growth, and live consultations."
+        keywords={["Vedic Consultants", "Astrologers India", "Kundali Matching", "Vastu Shastra", "Online Puja"]}
+      />
+      <Header />
+      <main className="flex-grow pt-40 md:pt-48 lg:pt-52 pb-16">
+        {/* Breadcrumbs and Share */}
+        <div className="container mx-auto px-4 mb-6">
+          <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-white p-4 rounded-2xl shadow-sm border border-stone-100">
+            <nav className="flex items-center space-x-2 text-sm text-stone-500">
+              <a href="/" className="hover:text-primary transition-colors">Home</a>
+              <span>/</span>
+              <a href="/astro-naman" className="hover:text-primary transition-colors">Astro</a>
+              <span>/</span>
+              <span className="text-primary font-medium">Vedic Consultants</span>
+            </nav>
+            <ShareGuide />
+          </div>
         </div>
-    );
+
+        {/* Hero Banner / Devotee Dashboard Welcome */}
+        <div className="container mx-auto px-4 mb-8">
+          <div className="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-stone-100">
+            <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+              <div>
+                <div className="inline-block px-4 py-1.5 bg-orange-100 text-orange-700 font-bold text-xs rounded-full uppercase tracking-wider mb-3">
+                  Devotee & Consultation Hub
+                </div>
+                <h1 className="text-3xl md:text-4xl font-bold font-display text-stone-900">
+                  {isUserAuthenticated ? `Namaste, ${firstName}` : "Vedic Consultants"}
+                </h1>
+                <p className="text-base text-stone-600 mt-2 max-w-2xl">
+                  Connect with verified pandits for private chat consultations. Get real-time astrological advice and Kundali guidance.
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3">
+                {isUserAuthenticated && (
+                  <Button
+                    type="button"
+                    size="lg"
+                    onClick={() => setShowRecharge(true)}
+                    className="rounded-xl bg-orange-600 hover:bg-orange-700 font-bold"
+                  >
+                    <Wallet className="h-4 w-4 mr-2" />
+                    Recharge Wallet
+                  </Button>
+                )}
+                <Button
+                  asChild
+                  type="button"
+                  variant="outline"
+                  size="lg"
+                  className="rounded-xl border-stone-300 bg-white"
+                >
+                  <Link to="/wallet">Wallet</Link>
+                </Button>
+                <Button
+                  asChild
+                  type="button"
+                  variant="outline"
+                  size="lg"
+                  className="rounded-xl border-stone-300 bg-white"
+                >
+                  <Link to="/my-trips">
+                    <CalendarDays className="h-4 w-4 mr-2" />
+                    My Trips
+                  </Link>
+                </Button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Main Grid: Sidebar + Pandits */}
+        <div className="container mx-auto px-4">
+          <div className="grid gap-8 lg:grid-cols-[320px_minmax(0,1fr)]">
+            {/* Sidebar */}
+            <aside className="space-y-6">
+              {/* Wallet Summary Card */}
+              <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
+                <div className="flex items-start justify-between gap-4">
+                  <div>
+                    <p className="text-xs font-semibold text-stone-500 uppercase tracking-wider">Wallet Balance</p>
+                    <p className="mt-1 text-3xl font-extrabold text-emerald-600">
+                      {isUserAuthenticated ? formatMoney(balance) : "Rs. 0"}
+                    </p>
+                  </div>
+                  <div className="rounded-xl bg-emerald-50 p-3 text-emerald-600">
+                    <Wallet className="h-6 w-6" />
+                  </div>
+                </div>
+                <div className="mt-4 flex items-center justify-between rounded-xl bg-stone-50 px-3 py-2">
+                  <span className="text-xs font-medium text-stone-600">Status</span>
+                  <span className={`rounded-full px-3 py-1 text-xs font-bold ${
+                    hasWalletBalance ? "bg-emerald-100 text-emerald-700" : "bg-amber-100 text-amber-800"
+                  }`}>
+                    {walletState}
+                  </span>
+                </div>
+              </div>
+
+              {/* Consultation History */}
+              {isUserAuthenticated && (
+                <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
+                  <h3 className="text-sm font-bold text-stone-800 flex items-center gap-2">
+                    <MessageCircle className="h-4 w-4 text-orange-500" />
+                    Previous Consultations
+                  </h3>
+                  <div className="mt-4 space-y-3">
+                    {isLoadingBookings ? (
+                      <div className="flex justify-center py-4">
+                        <RefreshCw className="h-5 w-5 animate-spin text-stone-400" />
+                      </div>
+                    ) : recentBookings.length > 0 ? (
+                      recentBookings.map((b) => {
+                        const displayPandit = b.astrologerName || "Pandit";
+                        const dateLabel = new Date(b.createdAt || b.date).toLocaleDateString("en-IN", {
+                          day: "numeric",
+                          month: "short",
+                        });
+
+                        return (
+                          <div key={b.bookingId || b._id} className="flex items-center justify-between border-b border-stone-100 pb-2.5 last:border-0 last:pb-0">
+                            <div className="min-w-0 flex-1">
+                              <p className="truncate text-xs font-bold text-stone-900">
+                                Acharya {displayPandit}
+                              </p>
+                              <p className="text-[11px] text-stone-500">
+                                {dateLabel} • Consultation
+                              </p>
+                            </div>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                navigate("/astro-chat", {
+                                  state: {
+                                    astrologer: {
+                                      id: b.astrologerId,
+                                      name: displayPandit,
+                                    },
+                                    bookingId: b.bookingId,
+                                    roomId: b.bookingId,
+                                    durationSeconds: Number(b.durationMinutes || 5) * 60,
+                                  },
+                                });
+                              }}
+                              className="ml-2 rounded-lg bg-orange-50 px-2.5 py-1 text-xs font-bold text-orange-600 hover:bg-orange-100 transition"
+                            >
+                              View Chat
+                            </button>
+                          </div>
+                        );
+                      })
+                    ) : (
+                      <p className="text-xs text-stone-500">No previous consultations found.</p>
+                    )}
+                  </div>
+                </div>
+              )}
+
+              {/* Search & Filters */}
+              <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
+                <label htmlFor="pandit-search" className="text-xs font-bold text-stone-700 uppercase tracking-wider block mb-2">
+                  Search Pandits
+                </label>
+                <div className="flex items-center gap-2 rounded-xl border border-stone-200 bg-white px-3 py-1">
+                  <Search className="h-4 w-4 text-stone-400" />
+                  <input
+                    id="pandit-search"
+                    value={search}
+                    onChange={(event) => setSearch(event.target.value)}
+                    placeholder="Name, language, expertise..."
+                    className="h-10 min-w-0 flex-1 bg-transparent text-xs outline-none"
+                  />
+                </div>
+
+                <div className="mt-4">
+                  <p className="text-xs font-bold text-stone-700 uppercase tracking-wider mb-2">Filter Category</p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {filterOptions.map((filter) => (
+                      <button
+                        key={filter}
+                        onClick={() => setActiveFilter(filter)}
+                        className={`rounded-lg px-3 py-1.5 text-xs font-bold transition ${
+                          activeFilter === filter
+                            ? "bg-orange-500 text-white shadow-sm"
+                            : "border border-stone-200 bg-stone-50 text-stone-700 hover:bg-stone-100"
+                        }`}
+                      >
+                        {filter}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={loadPandits}
+                  className="mt-4 w-full rounded-xl border-stone-300 bg-white text-xs font-bold"
+                >
+                  <RefreshCw className={`h-3.5 w-3.5 mr-1.5 ${isLoadingPandits ? "animate-spin" : ""}`} />
+                  Refresh List
+                </Button>
+              </div>
+            </aside>
+
+            {/* Main Consultants Grid */}
+            <main className="min-w-0">
+              <div className="mb-4 flex items-center justify-between gap-3">
+                <div>
+                  <h2 className="text-2xl font-bold font-display text-stone-900">Available Vedic Consultants</h2>
+                  <p className="text-xs text-stone-500">{filteredPandits.length} certified experts online</p>
+                </div>
+                <div className="hidden sm:flex items-center gap-2 rounded-xl bg-white px-3.5 py-2 text-xs font-bold text-stone-700 border border-stone-200 shadow-sm">
+                  <ShieldCheck className="h-4 w-4 text-emerald-600" />
+                  Verified Experts
+                </div>
+              </div>
+
+              {isLoadingPandits ? (
+                <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+                  {[1, 2, 3].map((item) => (
+                    <div key={item} className="h-96 animate-pulse rounded-[2rem] border bg-white" />
+                  ))}
+                </div>
+              ) : filteredPandits.length ? (
+                <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+                  {filteredPandits.map((pandit) => {
+                    const image = pandit.image || pandit.avatar || DEFAULT_AVATAR;
+                    const price = pandit.pricePerMinute || pandit.price || 0;
+                    const canChat = !pandit.modes || pandit.modes.includes("chat");
+                    const experience = pandit.experience || `${pandit.experienceYears || 0} Years`;
+                    const status = pandit.status || "online";
+                    const ratingCount = Number(pandit.ratingCount || 0);
+                    const ratingValue = Number(pandit.rating || 0);
+                    const ratingLabel = ratingCount > 0 ? ratingValue.toFixed(1) : "New";
+
+                    return (
+                      <div
+                        key={pandit.id}
+                        className="bg-white rounded-[2rem] shadow-sm hover:shadow-xl transition-all duration-300 border border-stone-100 overflow-hidden flex flex-col h-full group relative"
+                      >
+                        {/* Live Status Badge */}
+                        <div
+                          className={`absolute right-4 top-4 z-20 rounded-full px-3 py-1 text-xs font-semibold text-white capitalize ${
+                            status === "busy"
+                              ? "bg-amber-500"
+                              : status === "offline"
+                              ? "bg-slate-500"
+                              : "bg-green-500"
+                          }`}
+                        >
+                          {status}
+                        </div>
+
+                        {/* Consultant Image & Header */}
+                        <div className="relative h-60 overflow-hidden bg-white">
+                          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent z-10" />
+                          <img
+                            src={image}
+                            alt={pandit.name}
+                            className="w-full h-full object-contain object-bottom group-hover:scale-105 transition-transform duration-500"
+                          />
+                          <div className="absolute bottom-4 left-4 right-4 z-20 text-white">
+                            <h2 className="text-xl font-bold font-display leading-tight mb-1 drop-shadow-md">
+                              {pandit.name}
+                            </h2>
+                            <div className="flex items-center gap-1.5 text-orange-300 text-xs font-medium">
+                              <Award className="w-3.5 h-3.5" />
+                              <span>{experience}</span>
+                            </div>
+                          </div>
+                        </div>
+
+                        {/* Body Content */}
+                        <div className="p-5 flex flex-col flex-grow">
+                          {/* Info */}
+                          <div className="space-y-2.5 mb-4 pb-4 border-b border-stone-100 text-xs">
+                            <div className="flex items-start gap-2.5">
+                              <MapPin className="w-4 h-4 text-stone-400 mt-0.5 shrink-0" />
+                              <span className="text-stone-600 font-medium">{pandit.expertise || "Vedic Astrologer"}</span>
+                            </div>
+                            <div className="flex items-center gap-2.5">
+                              <Languages className="w-4 h-4 text-stone-400 shrink-0" />
+                              <span className="text-stone-600 font-medium">
+                                {(pandit.languages || []).join(", ") || "Hindi, English"}
+                              </span>
+                            </div>
+                            <div className="flex items-center gap-2.5">
+                              <Star className="w-4 h-4 text-amber-500 fill-amber-500 shrink-0" />
+                              <span className="text-stone-700 font-bold">
+                                {ratingLabel} {ratingCount > 0 ? `(${ratingCount} reviews)` : ""}
+                              </span>
+                            </div>
+                          </div>
+
+                          {/* Fee */}
+                          <div className="mb-4">
+                            <span className="text-[10px] text-gray-500 uppercase tracking-wider block font-bold">
+                              Consultation Fee
+                            </span>
+                            <span className="text-xl font-extrabold text-orange-600">
+                              ₹{price}{" "}
+                              <span className="text-xs font-normal text-stone-500">/ min</span>
+                            </span>
+                          </div>
+
+                          {/* Single Chat Now Action Button */}
+                          <div className="mt-auto pt-3 border-t border-stone-100">
+                            <button
+                              onClick={() => startSession(pandit)}
+                              disabled={
+                                !canChat ||
+                                status === "offline" ||
+                                isStartingId === `${pandit.id}-chat`
+                              }
+                              className="w-full flex items-center justify-center gap-2 rounded-xl bg-green-600 py-3 text-xs font-bold text-white hover:bg-green-700 transition disabled:opacity-50 disabled:bg-gray-300 shadow-sm"
+                            >
+                              {isStartingId === `${pandit.id}-chat` ? (
+                                <Loader2 className="w-4 h-4 animate-spin" />
+                              ) : (
+                                <MessageCircle size={16} />
+                              )}
+                              Chat Now
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              ) : (
+                <div className="rounded-2xl border border-dashed border-stone-300 bg-white p-10 text-center">
+                  <p className="text-lg font-semibold">No pandit profiles found.</p>
+                  <p className="mt-2 text-sm text-stone-500">No pandits match your search criteria.</p>
+                </div>
+              )}
+            </main>
+          </div>
+        </div>
+      </main>
+
+      {/* Recharge Modal */}
+      {showRecharge && (
+        <RechargeModal
+          onClose={() => setShowRecharge(false)}
+          onSuccess={() => {
+            refreshBalance();
+          }}
+          reasonMessage="Add money to start a live chat consultation with a pandit."
+        />
+      )}
+
+      <Footer />
+    </div>
+  );
 };
 
 export default VedicConsultants;
