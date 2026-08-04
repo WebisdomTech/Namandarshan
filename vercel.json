@@ -1435,10 +1435,6 @@
       "destination": "/api/gone"
     },
     {
-      "source": "/search/:search_term_string/feed/rss2/",
-      "destination": "/api/gone"
-    },
-    {
       "source": "/kashi%20darshan/",
       "destination": "/api/gone"
     },
@@ -2404,10 +2400,6 @@
       "destination": "/api/gone"
     },
     {
-      "source": "/search/%7Bsearch_term_string%7D/feed/rss2/",
-      "destination": "/api/gone"
-    },
-    {
       "source": "/kashi%20darshan/",
       "destination": "/api/gone"
     },
@@ -2705,10 +2697,6 @@
     },
     {
       "source": "/travel-category/trimbakeshwar-jyotirlinga/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/wp-content/plugins/*",
       "destination": "/api/gone"
     },
     {

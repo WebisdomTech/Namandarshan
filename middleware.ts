@@ -1,19 +1,21 @@
 import { next } from '@vercel/edge';
 
 export const config = {
+  // Use a simple catch-all matcher that path-to-regexp won't choke on.
+  // We'll filter out API and static assets inside the function body instead.
   matcher: [
-    // Match all request paths except for the ones starting with:
-    // - api (API routes)
-    // - _vercel (Vercel internals)
-    // - assets (vite static assets)
-    // - any path containing a file extension (e.g., .js, .css, .jpg, .png)
-    '/((?!api|_vercel|assets|.*\\..*).*)',
+    '/:path*'
   ],
 };
 
-export default function middleware(request: Request) {
+export default function middleware(request) {
   const url = new URL(request.url);
   let path = url.pathname;
+
+  // Filter out internal routes, API, and static assets with extensions manually
+  if (path.startsWith('/api/') || path.startsWith('/_vercel/') || path.startsWith('/assets/') || /\.[a-zA-Z0-9]+$/.test(path)) {
+    return next();
+  }
 
   // Clean path of multiple dashes and leading/trailing dashes in segments
   path = path.replace(/-+/g, '-');
