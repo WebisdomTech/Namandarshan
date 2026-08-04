@@ -9,6 +9,8 @@ import ScrollToTop from "./components/ScrollToTop";
 import FloatingActionButtons from "./components/layout/FloatingActionButtons";
 import { AuthProvider } from "./context/AuthContext";
 import { SocketProvider } from "./context/SocketContext";
+import { WalletProvider } from "./context/WalletContext";
+import { GOOGLE_PROVIDER_CLIENT_ID } from "./utils/googleAuth";
 import ProtectedRoute from "./components/common/ProtectedRoute";
 import { GoogleOAuthProvider } from "@react-oauth/google";
 import { ThemeProvider } from "./components/theme-provider";
@@ -103,6 +105,12 @@ const PrasadamSection = React.lazy(
 );
 
 const BookNowPage = React.lazy(() => import("./pages/BookNow"));
+const Wallet = React.lazy(() => import("./pages/Wallet"));
+const AstroCall = React.lazy(() => import("./pages/AstroCall"));
+const AstroChat = React.lazy(() => import("./pages/AstroChat"));
+const DevoteeDashboard = React.lazy(() => import("./pages/DevoteeDashboard"));
+const PanditDashboard = React.lazy(() => import("./pages/PanditDashboard"));
+const PanditEarnings = React.lazy(() => import("./pages/Admin/PanditEarnings"));
 
 const Arti = React.lazy(() => import("./pages/Arti"));
 const AartiDetails = React.lazy(() => import("./pages/Arti/ArtiDetails"));
@@ -316,12 +324,13 @@ const App = () => {
         <GoogleOAuthProvider
           clientId={
             import.meta.env.VITE_GOOGLE_CLIENT_ID ||
-            "dummy_client_id_please_configure"
+            GOOGLE_PROVIDER_CLIENT_ID
           }
         >
           <AuthProvider>
             <SocketProvider>
-              <BrowserRouter>
+              <WalletProvider>
+                <BrowserRouter>
                 <UserActivityTracker />
                 <ReferralTracker />
                 <ThemeProvider defaultTheme="smart" storageKey="vite-ui-theme">
@@ -588,6 +597,20 @@ const App = () => {
                           element={<Navigate to="/yatra/dharamshalas" replace />}
                         />
                         <Route path="/astro-naman" element={<Astro />} />
+                        <Route path="/astro-call" element={<AstroCall />} />
+                        <Route path="/astro-chat" element={<AstroChat />} />
+                        <Route path="/devotee-dashboard" element={<DevoteeDashboard />} />
+                        <Route path="/pandit-dashboard" element={<PanditDashboard />} />
+                        <Route path="/admin/pandit-earnings" element={<PanditEarnings />} />
+                        <Route path="/wallet" element={<Wallet />} />
+                        <Route
+                          path="/pandit-portal"
+                          element={<Navigate to="/login?mode=login&role=pandit&redirect=%2Fpandit-dashboard" replace />}
+                        />
+                        <Route
+                          path="/pandit-portal/login"
+                          element={<Navigate to="/login?mode=login&role=pandit&redirect=%2Fpandit-dashboard" replace />}
+                        />
                         <Route
                           path="/astro/:tab?"
                           element={<VedicConsultants />}
@@ -912,7 +935,8 @@ const App = () => {
                     </Suspense>
                   </TooltipProvider>
                 </ThemeProvider>
-              </BrowserRouter>
+                </BrowserRouter>
+              </WalletProvider>
             </SocketProvider>
           </AuthProvider>
         </GoogleOAuthProvider>

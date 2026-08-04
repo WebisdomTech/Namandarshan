@@ -105,11 +105,7 @@
     <priority>0.7</priority>
     <changefreq>weekly</changefreq>
   </url>
-  <url>
-    <loc>https://namandarshan.com/yatra/dharamshalas/kedarnath</loc>
-    <priority>0.7</priority>
-    <changefreq>weekly</changefreq>
-  </url>
+  
   <url>
     <loc>https://namandarshan.com/yatra/dharamshalas/shirdi</loc>
     <priority>0.7</priority>

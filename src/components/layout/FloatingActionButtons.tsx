@@ -45,8 +45,13 @@ const FloatingActionButtons = () => {
     // Only visible on the main Astro page
     const isAstroPage = location.pathname === '/astro-naman';
 
-    // Hide on CRM and Ops pages
-    const isHidden = location.pathname.startsWith('/crm') || location.pathname.startsWith('/ops') || location.pathname.startsWith('/admin');
+    // Hide on CRM and Ops pages, and during active chats/calls
+    const isHidden = 
+        location.pathname.startsWith('/crm') || 
+        location.pathname.startsWith('/ops') || 
+        location.pathname.startsWith('/admin') ||
+        location.pathname.startsWith('/astro-chat') ||
+        location.pathname.startsWith('/astro-call');
 
     // Show prompt after a short delay
     useEffect(() => {

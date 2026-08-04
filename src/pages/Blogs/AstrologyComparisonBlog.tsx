@@ -23,9 +23,9 @@ const AstrologyComparisonBlog = () => {
     ];
 
     const recentPosts = [
-        { title: "Dauji Huranga 2026 Guide", link: "/blog/dauji-huranga-baldeo-guide" },
-        { title: "Phalen Gaon Fire Holi", link: "/blog/phalen-gaon-fire-holi-guide" },
-        { title: "Gokul Chhadimar Holi", link: "/blog/chhadimar-holi-gokul-guide" }
+        { title: "Dauji Huranga 2026 Guide", link: "#" },
+        { title: "Phalen Gaon Fire Holi", link: "#" },
+        { title: "Gokul Chhadimar Holi", link: "#" }
     ];
 
     const scrollToSection = (id: string) => {
@@ -167,11 +167,11 @@ const AstrologyComparisonBlog = () => {
                                     <section className="bg-gradient-to-br from-primary to-orange-600 rounded-2xl p-8 text-white shadow-xl text-center">
                                         <h3 className="text-3xl font-bold mb-4">Uncover Your Divine Map</h3>
                                         <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                                            <Link to="/contact">
+                                            <span>
                                                 <Button size="lg" className="bg-white text-primary hover:bg-orange-50 font-bold px-8 py-6 text-lg rounded-xl">
                                                     Book a Consultation
                                                 </Button>
-                                            </Link>
+                                            </span>
                                         </div>
                                     </section>
                                 </div>

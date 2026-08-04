@@ -19,7 +19,7 @@ const GoldenTempleBlog = () => {
 
     const recentPosts = [
         { title: "The Legend of Kedarnath", link: "/blog/kedarnath-temple-yatra-history-legend" },
-        { title: "Mysteries of Jagannath Puri", link: "/blog/mysteries-of-jagannath-puri" },
+        { title: "Mysteries of Jagannath Puri", link: "#" },
         { title: "Ram Mandir Ayodhya Guide", link: "/blog/ram-mandir-ayodhya-history-darshan-guide" }
     ];
 

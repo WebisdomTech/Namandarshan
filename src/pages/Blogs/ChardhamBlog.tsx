@@ -18,7 +18,7 @@ const ChardhamBlog = () => {
     const recentPosts = [
         { title: "Kedarnath Temple Guide", link: "/blog/kedarnath-temple-yatra-history-legend" },
         { title: "Shirdi Sai Baba Yatra", link: "/blog/shirdi-yatra" },
-        { title: "Mysteries of Jagannath Puri", link: "/blog/mysteries-of-jagannath-puri" }
+        { title: "Mysteries of Jagannath Puri", link: "#" }
     ];
 
     const scrollToSection = (id: string) => {

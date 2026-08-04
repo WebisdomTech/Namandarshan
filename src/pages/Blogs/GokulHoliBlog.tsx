@@ -236,11 +236,11 @@ const GokulHoliBlog = () => {
                                             Let us handle the logistics of your Gokul visit. From timing guidance to temple coordination, Naman Darshan ensures a peaceful experience.
                                         </p>
                                         <div className="flex flex-col sm:flex-row gap-4">
-                                            <Link to="/contact">
+                                            <span>
                                                 <Button size="lg" className="w-full sm:w-auto bg-white text-orange-700 hover:bg-orange-50 font-bold">
                                                     Plan My Gokul Visit
                                                 </Button>
-                                            </Link>
+                                            </span>
                                         </div>
                                     </section>
                                 </div>

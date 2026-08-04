@@ -1,5 +1,7 @@
 // TODO: Replace with actual CRMUser model/collection lookup when available
 // For now, trust frontend role via x-user-id (session-based auth)
+const { creditWallet, debitWallet } = require('../services/walletIntegrity');
+
 const getUserFromHeader = (req) => {
   const userId = req.headers['x-user-id'];
   if (!userId) return null;
@@ -12,6 +14,69 @@ const getUserFromHeader = (req) => {
     name: 'CRM User'
   };
 };
+
+const jwt = require('jsonwebtoken');
+
+const JWT_SECRET = process.env.JWT_SECRET || 'namandarshan-secret';
+
+function readAuthSession(req) {
+  const authorization = req.headers.authorization;
+  if (!authorization || !authorization.startsWith('Bearer ')) {
+    return null;
+  }
+
+  const token = authorization.split(' ')[1];
+  try {
+    const payload = jwt.verify(token, JWT_SECRET);
+    return {
+      id: payload.id,
+      email: payload.email,
+      role: payload.role || 'user',
+      name: payload.name || ''
+    };
+  } catch (error) {
+    console.warn('🔐 Auth: Invalid or expired token', error.message);
+    return null;
+  }
+}
+
+async function creditWalletForSession(req, session, amount) {
+  const userId = session?.id;
+  const rechargeAmount = Number(amount);
+  if (!userId || !Number.isFinite(rechargeAmount) || rechargeAmount <= 0) {
+    throw new Error('Invalid wallet recharge arguments');
+  }
+
+  const result = await creditWallet({
+    userId,
+    amount: rechargeAmount,
+    source: 'payment',
+    sourceId: req?.body?.razorpay_payment_id || req?.body?.razorpay_order_id || '',
+    description: 'Wallet recharge'
+  });
+
+  return result.wallet;
+}
+
+async function recordWalletSpendForSession(req, session, amount) {
+  const userId = session?.id;
+  const spendAmount = Number(amount);
+  if (!userId || !Number.isFinite(spendAmount) || spendAmount <= 0) {
+    throw new Error('Invalid wallet spend arguments');
+  }
+
+  const result = await debitWallet({
+    userId,
+    amount: spendAmount,
+    source: 'consultation',
+    description: 'Consultation wallet spend'
+  });
+
+  return {
+    wallet: result.wallet,
+    amountDebited: result.amountDebited,
+  };
+}
 
 // Load CRM user from x-user-id header and populate req.user
 const loadCRMUser = async (req, res, next) => {
@@ -70,5 +135,8 @@ const requireAdminOrAbove = async (req, res, next) => {
 module.exports = {
   requireAuthenticated,
   requireAdminOrAbove,
-  loadCRMUser
+  loadCRMUser,
+  readAuthSession,
+  creditWalletForSession,
+  recordWalletSpendForSession
 };
