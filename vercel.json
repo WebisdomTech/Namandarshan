@@ -426,14 +426,6 @@
       "permanent": true
     },
     {
-      "source": "/elementor-hf/my-account-4",
-      "destination": "/404"
-    },
-    {
-      "source": "/elementor-hf/vrindavan-yatra-2",
-      "destination": "/404"
-    },
-    {
       "source": "/tour/kedarnath-platinum-yatra-package",
       "destination": "/exclusive-temple-darshan-packeges",
       "permanent": true
@@ -444,26 +436,6 @@
       "permanent": true
     },
     {
-      "source": "/product/68e1094555784/feed",
-      "destination": "/404"
-    },
-    {
-      "source": "/travel/shodashopachar-puja-kedarnath",
-      "destination": "/404"
-    },
-    {
-      "source": "/wp-includes/css/dashicons.min.css",
-      "destination": "/404"
-    },
-    {
-      "source": "/wp-includes/js/tinymce/skins/wordpress/wp-content.css",
-      "destination": "/404"
-    },
-    {
-      "source": "/wp-admin",
-      "destination": "/404"
-    },
-    {
       "source": "/tour/kashi-vishwanath-temple",
       "destination": "/temples/kashi-vishwanath-temple",
       "permanent": true
@@ -472,10 +444,6 @@
       "source": "/travel/parasnath-digambar-jain-temple",
       "destination": "/temples/parasnath-digambar-jain-temple",
       "permanent": true
-    },
-    {
-      "source": "/tour/baidyanath-temple",
-      "destination": "/404"
     },
     {
       "source": "/package/vrindavan-yatra",
@@ -490,10 +458,6 @@
     {
       "source": "/tour/badrinath-temple",
       "destination": "/"
-    },
-    {
-      "source": "/elementor-hf/home1-2-2",
-      "destination": "/404"
     },
     {
       "source": "/tour/kalighat-kali-temple",
@@ -526,21 +490,9 @@
       "permanent": true
     },
     {
-      "source": "/ttbm_guide/rabiul",
-      "destination": "/404"
-    },
-    {
       "source": "/tour/ranganathaswamy-temple",
       "destination": "/temples/ranganathaswamy-temple",
       "permanent": true
-    },
-    {
-      "source": "/wp-includes/js/wp-emoji-release.min.js",
-      "destination": "/404"
-    },
-    {
-      "source": "/elementor-hf/header",
-      "destination": "/404"
     },
     {
       "source": "/tour/shree-somnath-jyotirling-temple",
@@ -567,10 +519,6 @@
       "permanent": true
     },
     {
-      "source": "/wp-content/uploads/(.*)",
-      "destination": "/404"
-    },
-    {
       "source": "/tour/dakshineswar-kali-temple",
       "destination": "/temples/dakshineswar-kali-temple",
       "permanent": true
@@ -591,14 +539,6 @@
       "permanent": true
     },
     {
-      "source": "/travel/vrindavan-yatra-package-2",
-      "destination": "/404"
-    },
-    {
-      "source": "/yatra-specials",
-      "destination": "/404"
-    },
-    {
       "source": "/travel/bhimashankar-temple",
       "destination": "/temples/bhimashankar-jyotirlinga-temple",
       "permanent": true
@@ -607,10 +547,6 @@
       "source": "/travel-category/padmanabhaswamy-temple",
       "destination": "/temples/padmanabhaswamy-temple",
       "permanent": true
-    },
-    {
-      "source": "/elementor-hf/footer",
-      "destination": "/404"
     },
     {
       "source": "/tour/chamundeshwari-temple",
@@ -643,32 +579,8 @@
       "permanent": true
     },
     {
-      "source": "/wp-includes/(.*)",
-      "destination": "/404"
-    },
-    {
-      "source": "/wp-admin/(.*)",
-      "destination": "/404"
-    },
-    {
-      "source": "/elementor-hf/(.*)",
-      "destination": "/404"
-    },
-    {
-      "source": "/(.*)/feed",
-      "destination": "/404"
-    },
-    {
       "source": "/product/(.*)",
       "destination": "/"
-    },
-    {
-      "source": "/author/user/(.*)",
-      "destination": "/404"
-    },
-    {
-      "source": "/(.*)-sitemap.xml",
-      "destination": "/404"
     },
     {
       "source": "/airavatesvara-temple",
@@ -781,10 +693,6 @@
       "permanent": true
     },
     {
-      "source": "/bhimashankar-laghu-rudrabhishek",
-      "destination": "/404"
-    },
-    {
       "source": "/vip-darshan-package",
       "destination": "/darshan",
       "permanent": true
@@ -805,21 +713,9 @@
       "permanent": true
     },
     {
-      "source": "/haridwar-navgrah-dosh-nivaran-puja",
-      "destination": "/404"
-    },
-    {
       "source": "/parasnath-digambar-jain-temple",
       "destination": "/temples/parasnath-digambar-jain-temple",
       "permanent": true
-    },
-    {
-      "source": "/kedartnath-yatra",
-      "destination": "/404"
-    },
-    {
-      "source": "/yatra_specials",
-      "destination": "/404"
     },
     {
       "source": "/sri-venkateswara-swami-temple",
@@ -880,10 +776,6 @@
       "source": "/jyotirlinga",
       "destination": "/temples",
       "permanent": true
-    },
-    {
-      "source": "/wp-content/plugins/(.*)",
-      "destination": "/404"
     },
     {
       "source": "/pandit-in-dwarka",
