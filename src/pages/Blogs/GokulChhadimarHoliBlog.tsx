@@ -405,9 +405,9 @@ const GokulChhadimarHoliBlog = () => {
                                         <Link to="/blog/mathura-janmabhoomi-huranga-2026-darshan-guide" className="block p-3 hover:bg-slate-50 rounded-lg transition-colors border-b border-slate-100 group">
                                             <p className="text-sm font-medium text-slate-800 group-hover:text-primary transition-colors">Mathura Janmabhoomi Huranga</p>
                                         </Link>
-                                        <Link to="/blog/barsana-lathmar-holi-guide" className="block p-3 hover:bg-slate-50 rounded-lg transition-colors border-b border-slate-100 group">
+                                        <span>
                                             <p className="text-sm font-medium text-slate-800 group-hover:text-primary transition-colors">Barsana Lathmar Holi Complete Guide</p>
-                                        </Link>
+                                        </span>
                                         <Link to="/blog/nandgaon-lathmar-holi-dates-history" className="block p-3 hover:bg-slate-50 rounded-lg transition-colors border-b border-slate-100 group">
                                             <p className="text-sm font-medium text-slate-800 group-hover:text-primary transition-colors">Nandgaon Lathmar Holi: Dates & History</p>
                                         </Link>

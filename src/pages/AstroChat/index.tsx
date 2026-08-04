@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { Camera, Image as ImageIcon, Loader2, LogOut, Star } from "lucide-react";
+import { Camera, Image as ImageIcon, Loader2, LogOut, Star, Send } from "lucide-react";
 import Header from "@/components/layout/Header";
 import RechargeModal from "@/components/astrologer/RechargeModal";
 import SessionTimer from "@/components/session/sessionTimer";
@@ -73,6 +73,15 @@ type ConsultationAutoEndedPayload = {
 
 const DEFAULT_SESSION_SECONDS = 300;
 const DEFAULT_AVATAR = "/assets/pandit-assistant.png";
+
+const QUICK_REPLIES = [
+  "Namaste! 🙏",
+  "Aapka janam samay (Time of Birth) aur sthan (Place) kya hai?",
+  "Kripya apni detail share karein.",
+  "Main aapki kundali dekh raha hoon, thoda samay dijiye.",
+  "Ji, bilkul.",
+  "Koi aur sawaal hai aapka?",
+];
 
 const formatMoney = (amount?: number | null) =>
   `Rs. ${Number(amount || 0).toLocaleString("en-IN")}`;
@@ -149,6 +158,7 @@ const AstroChat = () => {
   const activeBookingIdRef = useRef(routeBookingId);
   const hasFinalizedRef = useRef(false);
   const [isUploadingImage, setIsUploadingImage] = useState(false);
+  const [selectedImage, setSelectedImage] = useState<string | null>(null);
 
   const roomId =
     location.state?.roomId ||
@@ -236,9 +246,14 @@ const AstroChat = () => {
 
     const loadBookingDevotee = async () => {
       try {
-        const payload: any = await markPanditJoinedConsultationSession(activeBookingId);
-        const customerName = payload.booking?.customerName?.trim();
-        const remainingSeconds = Number(payload.session?.remainingSeconds);
+        const [payload, sessionData] = await Promise.all([
+          markPanditJoinedConsultationSession(activeBookingId).catch(() => null) as Promise<any>,
+          fetchBookingSession(activeBookingId).catch(() => null) as Promise<any>
+        ]);
+
+        const effectivePayload = payload || sessionData || {};
+        const customerName = effectivePayload.booking?.customerName?.trim();
+        const remainingSeconds = Number(effectivePayload.session?.remainingSeconds);
 
         if (!cancelled && customerName) {
           setResolvedDevotee((prev) => ({
@@ -251,15 +266,16 @@ const AstroChat = () => {
           setEffectiveSessionSeconds(remainingSeconds);
         }
 
-        if (!cancelled && payload && (payload.booking?.status === "completed" || payload.session?.status === "completed")) {
+        if (!cancelled && effectivePayload && (effectivePayload.booking?.status === "completed" || effectivePayload.session?.status === "completed")) {
           setSessionEnded(true);
         }
 
-        if (!cancelled && payload && Array.isArray(payload.messages) && payload.messages.length > 0) {
+        const msgs = sessionData?.messages || payload?.messages;
+        if (!cancelled && msgs && Array.isArray(msgs) && msgs.length > 0) {
           setMessages((prev) => {
             const prevWelcome = prev.filter(m => m.id === "welcome");
             const existingIds = new Set(prevWelcome.map(m => m.id));
-            const clientMsgs = payload.messages.map(mapToClientMessage);
+            const clientMsgs = msgs.map(mapToClientMessage);
             const newMsgs = clientMsgs.filter((m: ChatMessage) => !existingIds.has(m.id));
             return [...prevWelcome, ...newMsgs];
           });
@@ -384,6 +400,43 @@ const AstroChat = () => {
     navigate,
   ]);
 
+  const socketRef = useRef(socket);
+  const roomIdRef = useRef(roomId);
+  const isPanditRef = useRef(isPandit);
+
+  useEffect(() => {
+    socketRef.current = socket;
+    roomIdRef.current = roomId;
+    isPanditRef.current = isPandit;
+  }, [socket, roomId, isPandit]);
+
+  useEffect(() => {
+    const handleBeforeUnload = () => {
+      if (!isPanditRef.current && !hasFinalizedRef.current && socketRef.current && roomIdRef.current) {
+        socketRef.current.emit("chat:message", {
+          roomId: roomIdRef.current,
+          text: "⚠️ The Devotee has disconnected or closed the chat.",
+          sender: "user",
+          id: String(Date.now()),
+        });
+      }
+    };
+    
+    window.addEventListener("beforeunload", handleBeforeUnload);
+    
+    return () => {
+      window.removeEventListener("beforeunload", handleBeforeUnload);
+      if (!isPanditRef.current && !hasFinalizedRef.current && socketRef.current && roomIdRef.current) {
+        socketRef.current.emit("chat:message", {
+          roomId: roomIdRef.current,
+          text: "⚠️ The Devotee has left the chat room.",
+          sender: "user",
+          id: String(Date.now()),
+        });
+      }
+    };
+  }, []);
+
   useEffect(() => {
     if (isStartingSession || (activeBookingId && !isSessionLoaded)) return;
 
@@ -408,6 +461,9 @@ const AstroChat = () => {
     navigate,
     roomId,
     socket,
+    activeBookingId,
+    isSessionLoaded,
+    isFirstChat
   ]);
 
   useEffect(() => {
@@ -419,9 +475,19 @@ const AstroChat = () => {
   useEffect(() => {
     if (!socket) return;
 
-    const handleIncoming = (msg: ChatMessage) => {
+    const handleIncoming = (rawMsg: any) => {
+      const msg = mapToClientMessage(rawMsg);
       setMessages((prev) => {
-        if (prev.some((m) => m.id === msg.id)) return prev;
+        // If the server didn't provide a real ID, we assigned a random one in mapToClientMessage.
+        // We only want to deduplicate if we have a real matching ID.
+        if (prev.some((m) => m.id === msg.id && m.id !== undefined)) return prev;
+        
+        // As a fallback to prevent duplicate messages if the server relays our exact text immediately:
+        // (This helps if the server echoes our message but without the ID we sent)
+        if (prev.some(m => m.text === msg.text && m.sender === msg.sender && m.time === msg.time)) {
+            return prev;
+        }
+
         return [...prev, msg];
       });
     };
@@ -531,7 +597,7 @@ const AstroChat = () => {
     };
   }, [finalizeSession]);
 
-  const sendMessage = () => {
+  const sendMessage = (textOverride?: string) => {
     if (isStartingSession || !roomId) {
       toast.message("Starting your consultation...");
       return;
@@ -542,10 +608,23 @@ const AstroChat = () => {
       return;
     }
 
-    if (!message.trim() || sessionEnded) return;
+    const newMsgText = (typeof textOverride === 'string' ? textOverride : message).trim();
+    if (!newMsgText || sessionEnded) return;
 
-    socket?.emit("chat:message", { roomId, text: message.trim(), sender: senderRole });
-    setMessage("");
+    const optimisticId = String(Date.now()) + Math.random().toString(36).slice(2, 6);
+    const optimisticMessage: ChatMessage = {
+      id: optimisticId,
+      sender: senderRole,
+      text: newMsgText,
+      time: formatMessageTime(new Date()),
+    };
+    
+    setMessages((prev) => [...prev, optimisticMessage]);
+
+    socket?.emit("chat:message", { roomId, text: newMsgText, sender: senderRole, id: optimisticId });
+    if (typeof textOverride !== 'string') {
+      setMessage("");
+    }
   };
 
   const handleImageUpload = async (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -581,11 +660,23 @@ const AstroChat = () => {
 
       const data = await response.json();
       if (data.url) {
+        const optimisticId = String(Date.now()) + Math.random().toString(36).slice(2, 6);
+        const optimisticMessage: ChatMessage = {
+          id: optimisticId,
+          sender: senderRole,
+          text: "📷 Image",
+          imageUrl: data.url,
+          time: formatMessageTime(new Date()),
+        };
+        
+        setMessages((prev) => [...prev, optimisticMessage]);
+
         socket?.emit("chat:message", {
           roomId,
           text: "📷 Image",
           imageUrl: data.url,
           sender: senderRole,
+          id: optimisticId,
         });
       }
     } catch (error) {
@@ -728,7 +819,18 @@ const AstroChat = () => {
             </div>
           </div>
 
-          <div ref={scrollRef} className="min-h-0 flex-1 space-y-4 overflow-y-auto border-x bg-white p-3 sm:p-5">
+          <div ref={scrollRef} className="relative min-h-0 flex-1 space-y-4 overflow-y-auto border-x bg-white p-3 sm:p-5">
+            {!isPandit && isFreeSession && !sessionEnded && (
+              <div className="sticky top-0 z-10 mx-auto mb-4 flex w-full max-w-lg items-center gap-3 rounded-2xl border border-emerald-200 bg-emerald-50/95 p-3 shadow-sm backdrop-blur-sm sm:p-4">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-xl shadow-inner">
+                  🎁
+                </div>
+                <div className="flex-1">
+                  <h3 className="text-sm font-bold text-emerald-900 sm:text-base">First Chat is Free!</h3>
+                  <p className="text-xs font-medium text-emerald-700 sm:text-sm">New users get their first 5 minutes completely free.</p>
+                </div>
+              </div>
+            )}
             {messages.map((msg) => {
               const isMyMessage = msg.sender === senderRole;
               return (
@@ -746,7 +848,8 @@ const AstroChat = () => {
                       <img
                         src={msg.imageUrl}
                         alt="Attachment"
-                        className="mb-2 max-h-60 w-auto rounded-lg object-contain bg-black/5"
+                        className="mb-2 max-h-60 w-auto cursor-pointer rounded-lg object-contain bg-black/5 transition hover:opacity-90"
+                        onClick={() => setSelectedImage(msg.imageUrl!)}
                       />
                     )}
                     {(!msg.imageUrl || msg.text !== "📷 Image") && (
@@ -762,7 +865,7 @@ const AstroChat = () => {
           </div>
 
           {sessionEnded && !isPandit && !isFeedbackHidden ? (
-            <div className="relative shrink-0 space-y-3 rounded-b-xl border bg-white p-4 text-center sm:space-y-4 sm:p-5">
+            <div className="relative shrink-0 max-h-[50vh] overflow-y-auto space-y-3 rounded-b-xl border bg-white p-4 text-center sm:space-y-4 sm:p-5">
               <button
                 type="button"
                 onClick={() => setIsFeedbackHidden(true)}
@@ -878,6 +981,20 @@ const AstroChat = () => {
             </div>
           ) : (
             <div className="shrink-0 rounded-b-xl border bg-white p-3 sm:p-4">
+              {isPandit && !sessionEnded && !isEndingSession && !isFreeChatExpired && (
+                <div className="mb-3 flex overflow-x-auto pb-2 scrollbar-hide gap-2.5 px-1 pt-1">
+                  {QUICK_REPLIES.map((reply, idx) => (
+                    <button
+                      key={idx}
+                      type="button"
+                      onClick={() => sendMessage(reply)}
+                      className="group relative flex shrink-0 items-center whitespace-nowrap rounded-full border border-orange-200/80 bg-gradient-to-br from-white to-orange-50/50 px-4 py-2 text-[13px] font-semibold tracking-wide text-orange-800 shadow-sm transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-orange-300 hover:from-orange-50 hover:to-orange-100 hover:text-orange-950 hover:shadow-md active:translate-y-0"
+                    >
+                      {reply}
+                    </button>
+                  ))}
+                </div>
+              )}
               <div className="flex gap-2 sm:gap-3">
                 <input
                   type="file"
@@ -901,15 +1018,16 @@ const AstroChat = () => {
                   onKeyDown={(event) => event.key === "Enter" && sendMessage()}
                   disabled={isEndingSession || isFreeChatExpired}
                   placeholder="Type your message..."
-                  className="min-w-0 flex-1 rounded-xl border px-4 py-3 focus:outline-none disabled:cursor-not-allowed disabled:bg-slate-50"
+                  className="min-w-0 flex-1 rounded-xl border px-3 py-2 text-sm sm:px-4 sm:py-3 sm:text-base focus:outline-none disabled:cursor-not-allowed disabled:bg-slate-50"
                 />
                 <button
                   type="button"
-                  onClick={sendMessage}
+                  onClick={() => sendMessage()}
                   disabled={isEndingSession || isFreeChatExpired}
-                  className="rounded-xl bg-orange-500 px-4 font-medium text-white hover:bg-orange-600 disabled:cursor-not-allowed disabled:opacity-60 sm:px-6"
+                  className="flex h-[46px] items-center justify-center rounded-xl bg-orange-500 px-4 font-medium text-white hover:bg-orange-600 disabled:cursor-not-allowed disabled:opacity-60 sm:h-[48px] sm:px-6"
                 >
-                  Send
+                  <span className="hidden sm:inline">Send</span>
+                  <Send className="h-5 w-5 sm:hidden" />
                 </button>
               </div>
             </div>
@@ -931,6 +1049,28 @@ const AstroChat = () => {
           }}
           reasonMessage={isFreeChatExpired ? "Your 5 Minutes Free Chat has ended. To continue chatting with this consultant, please recharge your wallet." : "Add money to continue your consultation."}
         />
+      )}
+
+      {selectedImage && (
+        <div 
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+          onClick={() => setSelectedImage(null)}
+        >
+          <button 
+            type="button"
+            className="absolute right-4 top-4 rounded-full bg-white/20 p-2 text-white hover:bg-white/40"
+            onClick={() => setSelectedImage(null)}
+            title="Close image"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+          <img 
+            src={selectedImage} 
+            alt="Full size attachment" 
+            className="max-h-full max-w-full rounded-lg object-contain shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          />
+        </div>
       )}
     </div>
   );

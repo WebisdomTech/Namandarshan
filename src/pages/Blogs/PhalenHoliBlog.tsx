@@ -23,7 +23,7 @@ const PhalenHoliBlog = () => {
     ];
 
     const recentPosts = [
-        { title: "Gokul Chhadimar Holi Guide", link: "/blog/chhadimar-holi-gokul-guide" },
+        { title: "Gokul Chhadimar Holi Guide", link: "#" },
         { title: "Mathura Janmabhoomi Huranga", link: "/blog/mathura-janmabhoomi-huranga" },
         { title: "Vrindavan Phoolwali Holi", link: "/blog/vrindavan-phoolwali-holi" }
     ];
@@ -218,11 +218,11 @@ const PhalenHoliBlog = () => {
                                         <p className="text-lg mb-6 opacity-90">
                                             Phalen is intense and infrastructure is tight. Let Naman Darshan handle your travel and darshan coordination across Braj for a safe experience.
                                         </p>
-                                        <Link to="/contact">
+                                        <span>
                                             <Button size="lg" className="bg-white text-red-700 hover:bg-red-50 font-bold">
                                                 Coordinate My Visit
                                             </Button>
-                                        </Link>
+                                        </span>
                                     </section>
                                 </div>
                             </div>

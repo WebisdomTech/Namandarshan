@@ -12,7 +12,6 @@ interface SearchResult {
 const STATIC_PAGES: SearchResult[] = [
     { title: "Home", url: "/", category: "Page" },
     { title: "About Us", url: "/about-us", category: "Page" },
-    { title: "Contact Us", url: "/contact", category: "Page" },
     { title: "Gallery", url: "/gallery", category: "Page" },
     { title: "Referral Program", url: "/referral", category: "Page" },
     { title: "AI Yatra Planner", url: "/ai-yatra-planner", category: "Tool" },

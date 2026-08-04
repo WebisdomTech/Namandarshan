@@ -16,6 +16,7 @@ import {
   Send,
   X,
   FileText,
+  UserPlus,
 } from "lucide-react";
 
 interface PanditEarningSummary {
@@ -61,6 +62,18 @@ const PanditEarnings: React.FC = () => {
   const [referenceId, setReferenceId] = useState("");
   const [notes, setNotes] = useState("");
   const [isSubmittingPayout, setIsSubmittingPayout] = useState(false);
+
+  const [showAddPanditModal, setShowAddPanditModal] = useState(false);
+  const [isAddingPandit, setIsAddingPandit] = useState(false);
+  const [newPandit, setNewPandit] = useState({
+    name: "",
+    email: "",
+    expertise: "",
+    pricePerMinute: "",
+    experienceYears: "",
+    bio: "",
+    languages: "",
+  });
 
   const fetchEarningsData = async () => {
     setLoading(true);
@@ -137,6 +150,37 @@ const PanditEarnings: React.FC = () => {
     }
   };
 
+  const handleAddPandit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newPandit.name || !newPandit.email) {
+      toast.error("Name and email are required.");
+      return;
+    }
+    
+    setIsAddingPandit(true);
+    try {
+      const response = await fetch(getApiUrl("/api/pandit-dashboard/pandits"), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(newPandit),
+      });
+      const data = await readJsonResponse<any>(response);
+      if (response.ok && data.success) {
+        toast.success(`Pandit ${newPandit.name} added successfully!`);
+        setShowAddPanditModal(false);
+        setNewPandit({ name: "", email: "", expertise: "", pricePerMinute: "", experienceYears: "", bio: "", languages: "" });
+        fetchEarningsData();
+      } else {
+        toast.error(data.message || "Failed to add pandit.");
+      }
+    } catch (error) {
+      console.error("Error adding pandit:", error);
+      toast.error("Error connecting to server.");
+    } finally {
+      setIsAddingPandit(false);
+    }
+  };
+
   const filteredPandits = pandits.filter(
     (p) =>
       p.panditName.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -172,6 +216,13 @@ const PanditEarnings: React.FC = () => {
             >
               <RefreshCw className={`w-4 h-4 ${loading ? "animate-spin" : ""}`} />
               Refresh Data
+            </button>
+            <button
+              onClick={() => setShowAddPanditModal(true)}
+              className="inline-flex items-center gap-2 bg-emerald-600 text-white px-4 py-2.5 rounded-xl font-medium shadow-sm hover:bg-emerald-700 transition active:scale-95"
+            >
+              <UserPlus className="w-4 h-4" />
+              Add Pandit
             </button>
             <Link
               to="/pandit-dashboard"
@@ -379,6 +430,138 @@ const PanditEarnings: React.FC = () => {
           </div>
         </div>
       </main>
+
+      {/* Add Pandit Modal */}
+      {showAddPanditModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+          <div className="bg-white rounded-2xl w-full max-w-lg shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+            <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
+              <h3 className="text-xl font-bold text-slate-900">Add New Pandit</h3>
+              <button
+                onClick={() => setShowAddPanditModal(false)}
+                className="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-full transition"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            
+            <div className="p-6 overflow-y-auto">
+              <form id="addPanditForm" onSubmit={handleAddPandit} className="space-y-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="space-y-1.5">
+                    <label className="text-sm font-medium text-slate-700">Display Name <span className="text-red-500">*</span></label>
+                    <input
+                      required
+                      type="text"
+                      value={newPandit.name}
+                      onChange={(e) => setNewPandit({ ...newPandit, name: e.target.value })}
+                      className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
+                      placeholder="e.g. Pandit Shastri"
+                    />
+                  </div>
+                  <div className="space-y-1.5">
+                    <label className="text-sm font-medium text-slate-700">Email Address <span className="text-red-500">*</span></label>
+                    <input
+                      required
+                      type="email"
+                      value={newPandit.email}
+                      onChange={(e) => setNewPandit({ ...newPandit, email: e.target.value })}
+                      className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
+                      placeholder="pandit@example.com"
+                    />
+                  </div>
+                </div>
+
+                <div className="space-y-1.5">
+                  <label className="text-sm font-medium text-slate-700">Expertise</label>
+                  <input
+                    type="text"
+                    value={newPandit.expertise}
+                    onChange={(e) => setNewPandit({ ...newPandit, expertise: e.target.value })}
+                    className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
+                    placeholder="e.g. Vedic Astrology, Tarot"
+                  />
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="space-y-1.5">
+                    <label className="text-sm font-medium text-slate-700">Price per Minute (₹)</label>
+                    <input
+                      type="number"
+                      min="1"
+                      value={newPandit.pricePerMinute}
+                      onChange={(e) => setNewPandit({ ...newPandit, pricePerMinute: e.target.value })}
+                      className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
+                      placeholder="15"
+                    />
+                  </div>
+                  <div className="space-y-1.5">
+                    <label className="text-sm font-medium text-slate-700">Experience (Years)</label>
+                    <input
+                      type="number"
+                      min="0"
+                      value={newPandit.experienceYears}
+                      onChange={(e) => setNewPandit({ ...newPandit, experienceYears: e.target.value })}
+                      className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
+                      placeholder="10"
+                    />
+                  </div>
+                </div>
+
+                <div className="space-y-1.5">
+                  <label className="text-sm font-medium text-slate-700">Languages</label>
+                  <input
+                    type="text"
+                    value={newPandit.languages}
+                    onChange={(e) => setNewPandit({ ...newPandit, languages: e.target.value })}
+                    className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
+                    placeholder="Hindi, English (comma separated)"
+                  />
+                </div>
+
+                <div className="space-y-1.5">
+                  <label className="text-sm font-medium text-slate-700">Bio</label>
+                  <textarea
+                    rows={3}
+                    value={newPandit.bio}
+                    onChange={(e) => setNewPandit({ ...newPandit, bio: e.target.value })}
+                    className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 resize-none"
+                    placeholder="Short description about the pandit..."
+                  />
+                </div>
+              </form>
+            </div>
+            
+            <div className="p-6 border-t border-slate-100 bg-slate-50/50 flex justify-end gap-3">
+              <button
+                type="button"
+                onClick={() => setShowAddPanditModal(false)}
+                className="px-5 py-2.5 rounded-xl font-medium text-slate-700 hover:bg-slate-200 transition"
+              >
+                Cancel
+              </button>
+              <button
+                form="addPanditForm"
+                type="submit"
+                disabled={isAddingPandit}
+                className="px-5 py-2.5 rounded-xl font-medium bg-emerald-600 hover:bg-emerald-700 text-white transition disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+              >
+                {isAddingPandit ? (
+                  <>
+                    <RefreshCw className="w-4 h-4 animate-spin" />
+                    Adding...
+                  </>
+                ) : (
+                  <>
+                    <UserPlus className="w-4 h-4" />
+                    Add Pandit
+                  </>
+                )}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Payout Processing Modal */}
       {selectedPandit && (

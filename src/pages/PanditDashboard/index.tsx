@@ -138,6 +138,44 @@ const ranges: Array<{ label: string; value: RangeOption }> = [
   { label: "All", value: "all" },
 ];
 
+const playNotificationSound = () => {
+  try {
+    const audioCtx = new (window.AudioContext || (window as any).webkitAudioContext)();
+    const duration = 10; 
+    const now = audioCtx.currentTime;
+    
+    const playTone = (freq: number, time: number, dur: number) => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, time);
+      
+      gain.gain.setValueAtTime(0, time);
+      gain.gain.linearRampToValueAtTime(0.2, time + dur * 0.1);
+      gain.gain.exponentialRampToValueAtTime(0.001, time + dur);
+      
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(time);
+      osc.stop(time + dur);
+    };
+
+    // Play a pleasant ring sequence every 2 seconds for 10 seconds
+    for (let i = 0; i < duration; i += 2) {
+      playTone(659.25, now + i + 0.0, 0.4); // E5
+      playTone(523.25, now + i + 0.2, 0.4); // C5
+      playTone(659.25, now + i + 0.4, 0.4); // E5
+      
+      playTone(659.25, now + i + 0.8, 0.4); // E5
+      playTone(523.25, now + i + 1.0, 0.4); // C5
+      playTone(659.25, now + i + 1.2, 0.4); // E5
+    }
+  } catch (e) {
+    console.error("Failed to play notification sound", e);
+  }
+};
+
 const emptyTotals: DashboardTotals = {
   totalBookings: 0,
   callBookings: 0,
@@ -396,9 +434,11 @@ const PanditDashboard = () => {
 
     setNotifications((prev) => {
       const previousById = new Map(prev.map((item) => [item.bookingId, item]));
+      let hasNew = false;
 
-      return activeRequests.map((request) => {
+      const next = activeRequests.map((request) => {
         const previous = previousById.get(request.bookingId);
+        if (!previous) hasNew = true;
         return previous
           ? {
               ...request,
@@ -407,6 +447,12 @@ const PanditDashboard = () => {
             }
           : request;
       });
+
+      if (hasNew) {
+        setTimeout(playNotificationSound, 0);
+      }
+
+      return next;
     });
   }, [dashboardLabel, data?.recentBookings]);
 
@@ -444,6 +490,8 @@ const PanditDashboard = () => {
         receivedAt: new Date().toISOString(),
         unread: true,
       };
+
+      playNotificationSound();
 
       setNotifications((prev) => [
         nextNotification,

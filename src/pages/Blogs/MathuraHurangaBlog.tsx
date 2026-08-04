@@ -23,7 +23,7 @@ const MathuraHurangaBlog = () => {
     ];
 
     const recentPosts = [
-        { title: "Barsana Lathmar Holi: Complete Guide", link: "/blog/barsana-lathmar-holi-guide" },
+        { title: "Barsana Lathmar Holi: Complete Guide", link: "#" },
         { title: "Ram Mandir Ayodhya: A Historic Victory", link: "/blog/ram-mandir-ayodhya-history-darshan-guide" },
         { title: "Vrindavan Phoolwali Holi Secrets", link: "/blog/vrindavan-phoolwali-holi" }
     ];

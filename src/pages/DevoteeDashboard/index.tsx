@@ -35,8 +35,17 @@ const formatMoney = (amount: number) =>
 
 const DevoteeDashboard = () => {
   const navigate = useNavigate();
-  const { isUserAuthenticated, isLoading: isAuthLoading, user } = useAuth();
+  const { isUserAuthenticated, isLoading: isAuthLoading, user, refreshUser } = useAuth();
+  
+  useEffect(() => {
+    // Refresh user data on mount to ensure we have the latest hasUsedFreeChat status
+    if (refreshUser) {
+      refreshUser();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const { balance, isLoading: isWalletLoading, isLowBalance, refreshBalance } = useWallet();
+  const [hasClaimedFreeChat, setHasClaimedFreeChat] = useState(false);
   const [pandits, setPandits] = useState<PanditProfile[]>([]);
   const [search, setSearch] = useState("");
   const [isLoadingPandits, setIsLoadingPandits] = useState(true);
@@ -170,6 +179,8 @@ const DevoteeDashboard = () => {
     }
   };
 
+  const hasUsedFreeChat = user && (user as any).hasUsedFreeChat === true;
+
   const walletState = !isUserAuthenticated
     ? "Sign in required"
     : hasWalletBalance
@@ -198,15 +209,51 @@ const DevoteeDashboard = () => {
                 </p>
                 
                 {/* New User Offer Banner */}
-                <div className="mt-5 inline-flex items-center gap-3 bg-gradient-to-r from-emerald-50 to-teal-50 border border-emerald-200 text-emerald-800 px-5 py-3 rounded-xl shadow-sm">
-                  <div className="bg-emerald-100 p-2 rounded-full">
-                      <span className="text-xl block animate-bounce">🎁</span>
+                {!hasUsedFreeChat && (
+                  <div className="mt-5 inline-flex flex-wrap items-center gap-3 bg-gradient-to-r from-emerald-50 to-teal-50 border border-emerald-200 text-emerald-800 px-5 py-3 rounded-xl shadow-sm">
+                    <div className="bg-emerald-100 p-2 rounded-full shrink-0">
+                        <span className="text-xl block animate-bounce">🎁</span>
+                    </div>
+                    <div className="text-left flex-1 min-w-[200px]">
+                        <h3 className="font-bold text-base leading-tight">First Chat is Free!</h3>
+                        <p className="text-xs font-medium text-emerald-700">New users get their first 5 minutes completely free.</p>
+                    </div>
+                    {!hasClaimedFreeChat ? (
+                      <Button 
+                        onClick={() => { 
+                          setHasClaimedFreeChat(true); 
+                          toast.success("Offer claimed! You can now start your free 5-minute chat."); 
+                        }} 
+                        className="ml-auto bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg px-4 py-2 h-auto text-sm shadow-sm"
+                      >
+                        Claim Now
+                      </Button>
+                    ) : (
+                      <div className="ml-auto rounded-lg bg-emerald-200/60 px-3 py-1.5 text-xs font-bold text-emerald-900 border border-emerald-300">
+                        Claimed ✅
+                      </div>
+                    )}
                   </div>
-                  <div className="text-left">
-                      <h3 className="font-bold text-base leading-tight">First Chat is Free!</h3>
-                      <p className="text-xs font-medium text-emerald-700">New users get their first 5 minutes completely free.</p>
+                )}
+
+                {/* Needs Recharge Banner */}
+                {hasUsedFreeChat && !hasWalletBalance && (
+                  <div className="mt-5 inline-flex flex-wrap items-center gap-3 bg-gradient-to-r from-orange-50 to-amber-50 border border-orange-200 text-orange-800 px-5 py-3 rounded-xl shadow-sm">
+                    <div className="bg-orange-100 p-2 rounded-full shrink-0">
+                        <Wallet className="h-5 w-5 text-orange-600" />
+                    </div>
+                    <div className="text-left flex-1 min-w-[200px]">
+                        <h3 className="font-bold text-base leading-tight">Recharge Required</h3>
+                        <p className="text-xs font-medium text-orange-700">Your free chat is over. Please recharge your wallet to continue chatting.</p>
+                    </div>
+                    <Button 
+                      onClick={() => setShowRecharge(true)}
+                      className="ml-auto bg-orange-500 hover:bg-orange-600 text-white rounded-lg px-4 py-2 h-auto text-sm shadow-sm"
+                    >
+                      Recharge Now
+                    </Button>
                   </div>
-                </div>
+                )}
               </div>
 
               <div className="flex flex-wrap gap-3">

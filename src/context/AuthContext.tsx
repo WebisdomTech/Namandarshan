@@ -50,6 +50,7 @@ interface AuthContextType {
     socialLogin: (provider: string, email?: string, name?: string, socialId?: string, role?: string, tokens?: SocialLoginTokens) => Promise<AuthResult>;
     loginWithGoogle: (accessToken: string, role?: string) => Promise<AuthResult>;
     updateUserProfile: (updates: Partial<User>) => Promise<AuthResult>;
+    refreshUser: () => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -96,6 +97,13 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
             logoutUser();
         } finally {
             setIsLoading(false);
+        }
+    };
+
+    const refreshUser = async () => {
+        const token = localStorage.getItem('userToken');
+        if (token) {
+            await fetchUserFromToken(token);
         }
     };
 
@@ -292,7 +300,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         <AuthContext.Provider value={{
             isUserAuthenticated, isAdminAuthenticated, user, admin, isLoading,
             loginUser, signupUser, loginAdmin, logoutUser, logoutAdmin,
-            sendOtp, verifyOtp, socialLogin, loginWithGoogle, updateUserProfile
+            sendOtp, verifyOtp, socialLogin, loginWithGoogle, updateUserProfile, refreshUser
         }}>
             {children}
         </AuthContext.Provider>

@@ -54,3 +54,5 @@ Allow: /wp-content/uploads/
 Sitemap: https://namandarshan.com/sitemap.xml
 Sitemap: https://namandarshan.com/sitemap-yatra.xml
 Sitemap: https://namandarshan.com/sitemap-livedarshan.xml
+Disallow: /travel-category/platinum-yatra-package
+Disallow: /travel-category/platinum-yatra-package/
