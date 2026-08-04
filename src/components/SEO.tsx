@@ -27,7 +27,8 @@ const SEO = ({
     const metaDescription = description || defaultDescription;
     const metaKeywords = Array.isArray(keywords) ? keywords.join(', ') : (keywords || defaultKeywords);
 
-    // Advanced Self-Canonical Logic
+    // Enforce strict self-canonicalization for Open Graph and Twitter tags
+    // The actual <link rel="canonical"> is now injected via Vercel Edge Middleware
     const getCanonicalUrl = (): string | null => {
         let path = typeof window !== 'undefined' ? window.location.pathname : '';
         if (!path) return 'https://namandarshan.com/';
@@ -38,7 +39,7 @@ const SEO = ({
             return segment.replace(/^-+/, '').replace(/-+$/, '');
         }).join('/');
 
-        // Omit canonical for numeric ID legacy slugs (e.g. /temples/50)
+        // Omit for numeric ID legacy slugs (e.g. /temples/50)
         if (/\/\d+\/?$/.test(path)) {
             return null;
         }
@@ -52,13 +53,12 @@ const SEO = ({
         return `https://namandarshan.com${cleanPath === '' ? '/' : cleanPath}`;
     };
 
-    let canonicalUrl = url || getCanonicalUrl();
+    // Ignore the `url` prop and always enforce self-canonicalization
+    let canonicalUrl = getCanonicalUrl();
     if (canonicalUrl) {
-        // Ensure canonical URL is fully qualified HTTPS
         if (!canonicalUrl.startsWith('http')) {
             canonicalUrl = `https://namandarshan.com${canonicalUrl.startsWith('/') ? '' : '/'}${canonicalUrl}`;
         }
-        // Remove trailing slash for non-root paths
         if (canonicalUrl !== 'https://namandarshan.com/' && canonicalUrl.endsWith('/')) {
             canonicalUrl = canonicalUrl.slice(0, -1);
         }
@@ -157,8 +157,7 @@ const SEO = ({
             <meta property="twitter:description" content={metaDescription} />
             <meta property="twitter:image" content={image} />
 
-            {/* Canonical Tag - Dynamic Rules from Checklist */}
-            {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+            {/* Server-side canonical is handled by Vercel Edge Middleware to ensure compliance with strict crawling rules */}
 
             {/* JSON-LD Schemas */}
             {schemas && schemas.map((schema, index) => (
