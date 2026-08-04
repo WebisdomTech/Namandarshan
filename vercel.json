@@ -857,7 +857,7 @@
       "permanent": true
     },
     {
-      "source": "/puja/ /linga-bhairavi-devi-abhishekam-puja",
+      "source": "/puja/%20/linga-bhairavi-devi-abhishekam-puja",
       "destination": "/puja/linga-bhairavi-devi-abhishekam-puja",
       "permanent": true
     },
@@ -1435,11 +1435,11 @@
       "destination": "/api/gone"
     },
     {
-      "source": "/search/{search_term_string}/feed/rss2/",
+      "source": "/search/:search_term_string/feed/rss2/",
       "destination": "/api/gone"
     },
     {
-      "source": "/kashi darshan/",
+      "source": "/kashi%20darshan/",
       "destination": "/api/gone"
     },
     {
@@ -1515,7 +1515,13 @@
       "destination": "/api/gone"
     },
     {
-      "source": "/search?q=%7Bsearch_term_string%7D",
+      "source": "/search",
+      "has": [
+        {
+          "type": "query",
+          "key": "q"
+        }
+      ],
       "destination": "/api/gone"
     },
     {
@@ -1739,7 +1745,7 @@
       "destination": "/api/gone"
     },
     {
-      "source": "/wp-content/plugins/*",
+      "source": "/wp-content/plugins/(.*)",
       "destination": "/api/gone"
     },
     {
@@ -1879,7 +1885,14 @@
       "destination": "/api/gone"
     },
     {
-      "source": "/ranganathaswamy-temple/?book=open",
+      "source": "/ranganathaswamy-temple",
+      "has": [
+        {
+          "type": "query",
+          "key": "book",
+          "value": "open"
+        }
+      ],
       "destination": "/api/gone"
     },
     {
@@ -2073,9 +2086,7 @@
     {
       "source": "/travel-category/swaminarayan-akshardham-mandir/feed/",
       "destination": "/api/gone"
-    }
-  ],
-  "rewrites": [
+    },
     {
       "source": "/(.*)",
       "destination": "/index.html"
