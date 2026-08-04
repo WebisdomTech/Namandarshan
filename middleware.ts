@@ -8,7 +8,7 @@ export const config = {
   ],
 };
 
-export default function middleware(request) {
+export default function middleware(request: Request) {
   const url = new URL(request.url);
   let path = url.pathname;
 
