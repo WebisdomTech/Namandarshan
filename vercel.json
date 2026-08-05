@@ -1971,8 +1971,8 @@
   ],
   "rewrites": [
     {
-      "source": "/:path((?!assets/|api/|.*\\.).*)",
-      "destination": "https://api.namandarshan.com/api/seo-render?path=/:path"
+      "source": "/:path*",
+      "destination": "https://api.namandarshan.com/api/seo-render?path=/:path*"
     }
   ]
 }
