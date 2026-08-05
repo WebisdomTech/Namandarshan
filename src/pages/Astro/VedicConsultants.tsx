@@ -32,6 +32,8 @@ import {
 } from "@/utils/consultationSession";
 import { getApiUrl } from "@/utils/api";
 
+import { useSocket } from "@/context/SocketContext";
+
 const DEFAULT_DURATION_SECONDS = 300;
 const filterOptions = ["All", "Vedic", "Numerology", "Tarot", "Puja"];
 const DEFAULT_AVATAR = "/assets/pandit-assistant.png";
@@ -42,9 +44,11 @@ const formatMoney = (amount: number) =>
 const VedicConsultants = () => {
   const navigate = useNavigate();
   const location = useLocation();
+  const { socket } = useSocket();
   const { isUserAuthenticated, isLoading: isAuthLoading, user, updateUserProfile } = useAuth();
   const { balance, isLoading: isWalletLoading, isLowBalance, refreshBalance } = useWallet();
-  const hasWalletBalance = canStartConsultation(balance);
+  const isFreeEligible = !user || (user as any)?.hasUsedFreeChat !== true;
+  const hasWalletBalance = canStartConsultation(balance, user);
 
   const [pandits, setPandits] = useState<PanditProfile[]>([]);
   const [search, setSearch] = useState("");
@@ -56,6 +60,34 @@ const VedicConsultants = () => {
   const [isLoadingBookings, setIsLoadingBookings] = useState(false);
 
   const firstName = user?.name?.split(" ")[0] || "Devotee";
+
+  // Listen for real-time socket status updates
+  useEffect(() => {
+    if (!socket) return;
+    const handleStatusUpdate = (data: { panditId: string; userId?: string; status: string }) => {
+      setPandits((prev) =>
+        prev.map((p) => {
+          const matches =
+            p.id === data.panditId ||
+            p.userId === data.userId ||
+            (data.panditId && String(p.id).includes(data.panditId)) ||
+            (data.userId && String(p.userId).includes(data.userId));
+          const validStatus = (["online", "busy", "offline"].includes(String(data.status).toLowerCase())
+            ? (String(data.status).toLowerCase() as "online" | "busy" | "offline")
+            : "online");
+          return matches ? { ...p, status: validStatus, availabilityStatus: validStatus } : p;
+        })
+      );
+    };
+
+    socket.on("pandit_status_updated", handleStatusUpdate);
+    socket.on("chat:pandit_status", handleStatusUpdate);
+
+    return () => {
+      socket.off("pandit_status_updated", handleStatusUpdate);
+      socket.off("chat:pandit_status", handleStatusUpdate);
+    };
+  }, [socket]);
 
   // Fetch recent user consultations
   useEffect(() => {
@@ -140,11 +172,7 @@ const VedicConsultants = () => {
         price: pandit.pricePerMinute || pandit.price || 0,
       };
 
-      if (!user || (user as any).hasUsedFreeChat !== true) {
-        updateUserProfile({ hasUsedFreeChat: true });
-      }
-
-      const isFreeSession = !user || (user as any).hasUsedFreeChat !== true;
+      const isFreeSession = Boolean((started.booking as any)?.isFreeSession || (started.session as any)?.isFreeSession || !user || (user as any).hasUsedFreeChat !== true);
 
       navigate("/astro-chat", {
         state: {
@@ -169,11 +197,13 @@ const VedicConsultants = () => {
 
   const walletState = !isUserAuthenticated
     ? "Sign in required"
-    : hasWalletBalance
-      ? isLowBalance
-        ? "Low balance"
-        : "Ready"
-      : "Recharge needed";
+    : isFreeEligible
+      ? "First Chat Free (5 Mins)"
+      : hasWalletBalance
+        ? isLowBalance
+          ? "Low balance"
+          : "Ready"
+        : "Recharge needed";
 
   return (
     <div className="min-h-screen flex flex-col bg-stone-50">
@@ -202,40 +232,44 @@ const VedicConsultants = () => {
         <div className="container mx-auto px-4 mb-8">
           <div className="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-stone-100">
             <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
-              <div>
-                <div className="inline-block px-4 py-1.5 bg-orange-100 text-orange-700 font-bold text-xs rounded-full uppercase tracking-wider mb-3">
+              {/* Left Section: Heading, description, free chat card */}
+              <div className="flex-1 max-w-2xl space-y-4">
+                <div className="inline-block px-4 py-1.5 bg-orange-100 text-orange-700 font-bold text-xs rounded-full uppercase tracking-wider">
                   Devotee & Consultation Hub
                 </div>
                 <h1 className="text-3xl md:text-4xl font-bold font-display text-stone-900">
                   {isUserAuthenticated ? `Namaste, ${firstName}` : "Vedic Consultants"}
                 </h1>
-                <p className="text-lg text-stone-600 leading-relaxed">
+                <p className="text-base md:text-lg text-stone-600 leading-relaxed">
                   Find answers to your life's most pressing questions. Connect with our experienced astrologers for personalized readings, Kundali matching, and Vastu advice.
                 </p>
                 
                 {/* New User Offer Banner */}
                 {(!user || (user as any).hasUsedFreeChat !== true) && (
-                  <div className="mt-8 inline-flex items-center gap-3 bg-gradient-to-r from-green-50 to-emerald-50 border border-green-200 text-green-800 px-6 py-4 rounded-2xl shadow-sm hover:shadow-md transition-shadow animate-fade-in">
-                    <div className="bg-green-100 p-2 rounded-full">
+                  <div className="pt-2">
+                    <div className="inline-flex items-center gap-3 bg-gradient-to-r from-green-50 to-emerald-50 border border-green-200 text-green-800 px-6 py-4 rounded-2xl shadow-sm hover:shadow-md transition-shadow">
+                      <div className="bg-green-100 p-2 rounded-full">
                         <span className="text-2xl block animate-bounce">🎁</span>
-                    </div>
-                    <div className="text-left">
+                      </div>
+                      <div className="text-left">
                         <h3 className="font-bold text-lg leading-tight">First Chat is Free!</h3>
                         <p className="text-sm font-medium text-green-700">New users get their first 5 minutes completely free.</p>
+                      </div>
                     </div>
                   </div>
                 )}
               </div>
 
-              <div className="flex flex-wrap items-center gap-3">
+              {/* Right Section: Vertically stacked, perfectly aligned buttons */}
+              <div className="flex flex-col sm:flex-row lg:flex-col items-center justify-center gap-4 shrink-0 w-full sm:w-auto lg:w-44 self-center lg:self-auto pt-4 lg:pt-0">
                 {isUserAuthenticated && (
                   <Button
                     type="button"
                     size="lg"
                     onClick={() => setShowRecharge(true)}
-                    className="rounded-xl bg-orange-600 hover:bg-orange-700 font-bold"
+                    className="w-full sm:w-40 lg:w-full h-11 rounded-2xl bg-orange-600 hover:bg-orange-700 font-bold text-sm text-white shadow-sm flex items-center justify-center gap-2"
                   >
-                    <Wallet className="h-4 w-4 mr-2" />
+                    <Wallet className="h-4 w-4" />
                     Recharge Wallet
                   </Button>
                 )}
@@ -244,7 +278,7 @@ const VedicConsultants = () => {
                   type="button"
                   variant="outline"
                   size="lg"
-                  className="rounded-xl border-stone-300 bg-white"
+                  className="w-full sm:w-40 lg:w-full h-11 rounded-2xl border border-orange-200 bg-white text-stone-800 hover:bg-orange-600 hover:text-white hover:border-orange-600 font-bold text-sm shadow-sm transition-all duration-200 flex items-center justify-center gap-2"
                 >
                   <Link to="/wallet">Wallet</Link>
                 </Button>
@@ -253,10 +287,10 @@ const VedicConsultants = () => {
                   type="button"
                   variant="outline"
                   size="lg"
-                  className="rounded-xl border-stone-300 bg-white"
+                  className="w-full sm:w-40 lg:w-full h-11 rounded-2xl border border-orange-200 bg-white text-stone-800 hover:bg-orange-600 hover:text-white hover:border-orange-600 font-bold text-sm shadow-sm transition-all duration-200 flex items-center justify-center gap-2"
                 >
                   <Link to="/my-trips">
-                    <CalendarDays className="h-4 w-4 mr-2" />
+                    <CalendarDays className="h-4 w-4" />
                     My Trips
                   </Link>
                 </Button>
@@ -435,22 +469,31 @@ const VedicConsultants = () => {
                         key={pandit.id}
                         className="bg-white rounded-[2rem] shadow-sm hover:shadow-xl transition-all duration-300 border border-stone-100 overflow-hidden flex flex-col h-full group relative"
                       >
-                        {/* Live Status Badge */}
+                        {/* Dynamic Live Availability Badge (Top-Left) */}
                         <div
-                          className={`absolute right-4 top-4 z-20 rounded-full px-3 py-1 text-xs font-semibold text-white capitalize ${
+                          className={`absolute left-4 top-4 z-20 rounded-full px-3 py-1.5 text-xs font-bold text-white capitalize shadow-md transition-all duration-300 flex items-center gap-1.5 ${
                             status === "busy"
-                              ? "bg-amber-500"
+                              ? "bg-red-500 shadow-red-500/20"
                               : status === "offline"
-                              ? "bg-slate-500"
-                              : "bg-green-500"
+                              ? "bg-slate-400 shadow-slate-400/20"
+                              : "bg-emerald-500 shadow-emerald-500/20"
                           }`}
                         >
-                          {status}
+                          <span
+                            className={`w-2 h-2 rounded-full ${
+                              status === "busy"
+                                ? "bg-white animate-ping"
+                                : status === "offline"
+                                ? "bg-slate-200"
+                                : "bg-emerald-200 animate-pulse"
+                            }`}
+                          />
+                          <span>{status === "busy" ? "Busy" : status === "offline" ? "Offline" : "Online"}</span>
                         </div>
                         
-                        {/* Free Chat Badge */}
+                        {/* Free Chat Badge (Top-Right) */}
                         {(!user || (user as any).hasUsedFreeChat !== true) && (
-                          <div className="absolute top-4 left-4 z-20 bg-gradient-to-r from-green-600 to-emerald-500 text-white px-3 py-1.5 rounded-full font-bold text-xs shadow-lg flex items-center gap-1.5 border border-green-400/50 backdrop-blur-sm">
+                          <div className="absolute top-4 right-4 z-20 bg-gradient-to-r from-green-600 to-emerald-500 text-white px-3 py-1.5 rounded-full font-bold text-xs shadow-lg flex items-center gap-1.5 border border-green-400/50 backdrop-blur-sm">
                               <span>⭐</span> 5 Mins Free
                           </div>
                         )}
@@ -513,17 +556,12 @@ const VedicConsultants = () => {
                               onClick={() => startSession(pandit)}
                               disabled={
                                 !canChat ||
-                                status === "offline" ||
                                 isStartingId === `${pandit.id}-chat`
                               }
-                              className="w-full flex items-center justify-center gap-2 rounded-xl bg-green-600 py-3 text-xs font-bold text-white hover:bg-green-700 transition disabled:opacity-50 disabled:bg-gray-300 shadow-sm"
+                              className="w-full flex items-center justify-center gap-2 rounded-xl py-3 text-xs font-bold transition shadow-sm bg-emerald-600 text-white hover:bg-emerald-700 shadow-emerald-600/20 disabled:opacity-50"
                             >
-                              {isStartingId === `${pandit.id}-chat` ? (
-                                <Loader2 className="w-4 h-4 animate-spin" />
-                              ) : (
-                                <MessageCircle size={16} />
-                              )}
-                              Chat Now
+                              <MessageCircle className="w-4 h-4" />
+                              {isStartingId === `${pandit.id}-chat` ? "Connecting..." : "Chat Now"}
                             </button>
                           </div>
                         </div>

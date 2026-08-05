@@ -100,7 +100,7 @@ const AstroChat = () => {
   const { socket, isConnected } = useSocket();
   const { user } = useAuth();
   const { balance, isLoading: isWalletLoading, refreshBalance } = useWallet();
-  const hasWalletBalance = canStartConsultation(balance);
+  const hasWalletBalance = canStartConsultation(balance, user);
   const isPandit = ["pandit", "astrologer"].includes(user?.role || "");
   const isFirstChat = location.state?.isFreeSession || (!user || (user as any).hasUsedFreeChat !== true);
 
