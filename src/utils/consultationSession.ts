@@ -18,6 +18,7 @@ export type PanditProfile = {
   experience?: string;
   experienceYears?: number;
   status?: "online" | "busy" | "offline";
+  availabilityStatus?: "online" | "busy" | "offline";
   image?: string;
   avatar?: string;
   rating?: number;
@@ -84,7 +85,7 @@ type SubmitConsultationFeedbackResponse = {
 };
 
 const readUserToken = () => {
-  const token = localStorage.getItem("userToken");
+  const token = localStorage.getItem("userToken") || localStorage.getItem("panditToken") || localStorage.getItem("panditAdminToken");
   if (!token) {
     throw new Error("Please login first.");
   }

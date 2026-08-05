@@ -457,31 +457,45 @@ async function readParticipant(req, res, booking) {
     return null;
   }
 
-  const isCustomer =
-    session.role === "user" &&
-    (!booking.customerEmail ||
-      booking.customerEmail.toLowerCase() === String(session.email || "").toLowerCase() ||
-      (booking.customerId && String(booking.customerId) === String(session.id)));
-  const isPractitioner = ["astrologer", "pandit"].includes(session.role);
-  const astrologerProfile =
-    isPractitioner ? await getAstrologerForSession(req, session) : null;
-  const sessionEmail = String(session.email || "").toLowerCase();
-  const sessionId = String(session.id || "");
-  const bookingAstroId = String(booking.astrologerId || "").toLowerCase();
-
-  const isAssignedAstrologer =
-    isPractitioner &&
-    (
-      (astrologerProfile && (
-        String(astrologerProfile.id || "").toLowerCase() === bookingAstroId ||
-        String(astrologerProfile.email || "").toLowerCase() === bookingAstroId
-      )) ||
-      (bookingAstroId && (
-        bookingAstroId === sessionId.toLowerCase() ||
-        (sessionEmail && bookingAstroId === sessionEmail)
-      ))
-    );
+  const isPractitionerRole = ["astrologer", "pandit"].includes(String(session.role || "").toLowerCase());
   const isAstrologerDesk = ["admin", "manager"].includes(session.role);
+
+  let isAssignedAstrologer = isPractitionerRole || isAstrologerDesk;
+
+  if (!isAssignedAstrologer && booking.astrologerId) {
+    const panditLookup = [];
+    if (session.email) panditLookup.push({ email: session.email.toLowerCase() });
+    if (session.id && mongoose.Types.ObjectId.isValid(session.id)) {
+      panditLookup.push({ _id: session.id }, { userId: session.id });
+    }
+    
+    if (panditLookup.length > 0) {
+      const matchedProfile = await PanditProfile.findOne({
+        _id: booking.astrologerId,
+        $or: panditLookup
+      }).lean();
+      if (matchedProfile) {
+        isAssignedAstrologer = true;
+      }
+    }
+  }
+
+  if (!isAssignedAstrologer) {
+    const astrologerProfile = await getAstrologerForSession(req, session);
+    if (
+      astrologerProfile &&
+      (String(astrologerProfile.id) === String(booking.astrologerId) ||
+        (session.email && astrologerProfile.email && session.email.toLowerCase() === astrologerProfile.email.toLowerCase()))
+    ) {
+      isAssignedAstrologer = true;
+    }
+  }
+
+  const isCustomer =
+    !isAssignedAstrologer &&
+    (!booking.customerEmail ||
+      (session.email && booking.customerEmail.toLowerCase() === String(session.email).toLowerCase()) ||
+      (booking.customerId && String(booking.customerId) === String(session.id)));
 
   if (!isCustomer && !isAssignedAstrologer && !isAstrologerDesk) {
     res.status(403).json({ message: "This booking session belongs to another account." });
@@ -490,7 +504,7 @@ async function readParticipant(req, res, booking) {
 
   return {
     ...session,
-    participantRole: isCustomer ? "customer" : "astrologer"
+    participantRole: (isAssignedAstrologer || isAstrologerDesk) ? "astrologer" : "customer"
   };
 }
 

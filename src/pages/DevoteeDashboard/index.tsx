@@ -25,6 +25,7 @@ import {
   PanditProfile,
   startWalletConsultationSession,
 } from "@/utils/consultationSession";
+import { useSocket } from "@/context/SocketContext";
 import { getApiUrl } from "@/utils/api";
 
 const loginRedirect = `/login?mode=login&redirect=${encodeURIComponent("/devotee-dashboard")}`;
@@ -55,8 +56,36 @@ const DevoteeDashboard = () => {
   const [recentBookings, setRecentBookings] = useState<any[]>([]);
   const [isLoadingBookings, setIsLoadingBookings] = useState(false);
 
-  const hasWalletBalance = canStartConsultation(balance);
+  const { socket } = useSocket();
+  const hasWalletBalance = canStartConsultation(balance, user);
   const firstName = user?.name?.split(" ")[0] || "Devotee";
+
+  useEffect(() => {
+    if (!socket) return;
+    const handleStatusUpdate = (data: { panditId: string; userId?: string; status: string }) => {
+      setPandits((prev) =>
+        prev.map((p) => {
+          const matches =
+            p.id === data.panditId ||
+            p.userId === data.userId ||
+            (data.panditId && String(p.id).includes(data.panditId)) ||
+            (data.userId && String(p.userId).includes(data.userId));
+          const validStatus = (["online", "busy", "offline"].includes(String(data.status).toLowerCase())
+            ? (String(data.status).toLowerCase() as "online" | "busy" | "offline")
+            : "online");
+          return matches ? { ...p, status: validStatus, availabilityStatus: validStatus } : p;
+        })
+      );
+    };
+
+    socket.on("pandit_status_updated", handleStatusUpdate);
+    socket.on("chat:pandit_status", handleStatusUpdate);
+
+    return () => {
+      socket.off("pandit_status_updated", handleStatusUpdate);
+      socket.off("chat:pandit_status", handleStatusUpdate);
+    };
+  }, [socket]);
 
   useEffect(() => {
     if (!isUserAuthenticated || !user?.email) return;
@@ -423,9 +452,26 @@ const DevoteeDashboard = () => {
                     <article key={pandit.id} className="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm">
                       <div className="relative h-36 bg-slate-100">
                         <img src={image} alt={pandit.name} className="h-full w-full object-cover" />
-                        <span className="absolute left-3 top-3 rounded-full bg-emerald-600 px-3 py-1 text-xs font-semibold text-white shadow-sm">
-                          {pandit.status || "online"}
-                        </span>
+                        <div
+                          className={`absolute left-3 top-3 rounded-full px-3 py-1 text-xs font-bold text-white capitalize shadow-sm flex items-center gap-1.5 ${
+                            (pandit.status || pandit.availabilityStatus) === "busy"
+                              ? "bg-red-500"
+                              : (pandit.status || pandit.availabilityStatus) === "offline"
+                              ? "bg-slate-400"
+                              : "bg-emerald-600"
+                          }`}
+                        >
+                          <span
+                            className={`w-2 h-2 rounded-full ${
+                              (pandit.status || pandit.availabilityStatus) === "busy"
+                                ? "bg-white animate-ping"
+                                : (pandit.status || pandit.availabilityStatus) === "offline"
+                                ? "bg-slate-200"
+                                : "bg-emerald-200 animate-pulse"
+                            }`}
+                          />
+                          <span>{(pandit.status || pandit.availabilityStatus) === "busy" ? "Busy" : (pandit.status || pandit.availabilityStatus) === "offline" ? "Offline" : "Online"}</span>
+                        </div>
                         {/* Free Chat Badge */}
                         <div className="absolute top-3 right-3 z-20 bg-gradient-to-r from-green-600 to-emerald-500 text-white px-3 py-1 text-xs font-bold rounded-full shadow-lg flex items-center gap-1.5 border border-green-400/50 backdrop-blur-sm">
                             <span>⭐</span> 5 Mins Free
@@ -472,10 +518,10 @@ const DevoteeDashboard = () => {
                             type="button"
                             disabled={!canChat || isStartingId === `${pandit.id}-chat`}
                             onClick={() => startSession(pandit, "chat")}
-                            className="w-full rounded-lg bg-emerald-600 hover:bg-emerald-700"
+                            className="w-full rounded-lg font-bold text-sm bg-emerald-600 hover:bg-emerald-700 text-white"
                           >
                             <MessageCircle className="h-4 w-4 mr-2" />
-                            Chat with Pandit
+                            {isStartingId === `${pandit.id}-chat` ? "Connecting..." : "Chat with Pandit"}
                           </Button>
                         </div>
                       </div>

@@ -110,7 +110,6 @@ const AstroCall = React.lazy(() => import("./pages/AstroCall"));
 const AstroChat = React.lazy(() => import("./pages/AstroChat"));
 const DevoteeDashboard = React.lazy(() => import("./pages/DevoteeDashboard"));
 const PanditDashboard = React.lazy(() => import("./pages/PanditDashboard"));
-const PanditEarnings = React.lazy(() => import("./pages/Admin/PanditEarnings"));
 
 const Arti = React.lazy(() => import("./pages/Arti"));
 const AartiDetails = React.lazy(() => import("./pages/Arti/ArtiDetails"));
@@ -601,7 +600,6 @@ const App = () => {
                         <Route path="/astro-chat" element={<AstroChat />} />
                         <Route path="/devotee-dashboard" element={<DevoteeDashboard />} />
                         <Route path="/pandit-dashboard" element={<PanditDashboard />} />
-                        <Route path="/admin/pandit-earnings" element={<PanditEarnings />} />
                         <Route path="/wallet" element={<Wallet />} />
                         <Route
                           path="/pandit-portal"

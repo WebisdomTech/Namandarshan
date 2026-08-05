@@ -1,4 +1,4 @@
-import { Star, MessageCircle } from "lucide-react";
+import { Star, MessageCircle, ShieldCheck } from "lucide-react";
 
 const AstrologerCard = ({ astrologer, onChat }: any) => {
   const canChat = !astrologer.modes || astrologer.modes.includes("chat");
@@ -11,13 +11,28 @@ const AstrologerCard = ({ astrologer, onChat }: any) => {
 
   return (
     <div className="relative rounded-2xl border bg-white p-5 shadow-sm transition-all duration-300 hover:shadow-xl">
-      <div className={`absolute right-4 top-4 rounded-full px-3 py-1 text-xs font-medium text-white ${
-        status === "busy" ? "bg-amber-500" : status === "offline" ? "bg-slate-500" : "bg-green-500"
-      }`}>
-        {status}
+      <div
+        className={`absolute left-4 top-4 rounded-full px-3 py-1.5 text-xs font-bold text-white capitalize shadow-md transition-all duration-300 flex items-center gap-1.5 ${
+          status === "busy"
+            ? "bg-red-500 shadow-red-500/20"
+            : status === "offline"
+            ? "bg-slate-400 shadow-slate-400/20"
+            : "bg-emerald-500 shadow-emerald-500/20"
+        }`}
+      >
+        <span
+          className={`w-2 h-2 rounded-full ${
+            status === "busy"
+              ? "bg-white animate-ping"
+              : status === "offline"
+              ? "bg-slate-200"
+              : "bg-emerald-200 animate-pulse"
+          }`}
+        />
+        <span>{status === "busy" ? "Busy" : status === "offline" ? "Offline" : "Online"}</span>
       </div>
 
-      <div className="absolute left-4 top-4 rounded-full bg-blue-500 px-3 py-1 text-xs font-medium text-white">
+      <div className="absolute right-4 top-4 rounded-full bg-blue-500 px-3 py-1 text-xs font-medium text-white">
         Verified
       </div>
 
@@ -71,7 +86,9 @@ const AstrologerCard = ({ astrologer, onChat }: any) => {
 
         <div className="text-right">
           <p className="text-xs text-gray-500">Status</p>
-          <p className="font-semibold capitalize text-green-600">{status === "offline" ? "Offline" : "Available"}</p>
+          <p className={`font-bold capitalize ${
+            status === "busy" ? "text-red-600" : status === "offline" ? "text-slate-500" : "text-emerald-600"
+          }`}>{status === "busy" ? "Busy" : status === "offline" ? "Offline" : "Online"}</p>
         </div>
       </div>
 
@@ -79,8 +96,8 @@ const AstrologerCard = ({ astrologer, onChat }: any) => {
         <button
           type="button"
           onClick={() => onChat(astrologer)}
-          disabled={!canChat || status === "offline"}
-          className="w-full rounded-xl bg-green-600 py-3 font-medium text-white transition hover:bg-green-700 disabled:bg-gray-300 shadow-sm flex items-center justify-center gap-2"
+          disabled={!canChat}
+          className="w-full rounded-xl py-3 font-semibold text-sm transition shadow-sm flex items-center justify-center gap-2 bg-emerald-600 text-white hover:bg-emerald-700 shadow-emerald-600/20 disabled:opacity-50"
         >
           <MessageCircle className="h-4 w-4" />
           Chat Now
