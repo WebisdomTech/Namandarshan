@@ -69,15 +69,6 @@ const schemas = [
           "Prasadam Delivery",
           "Pilgrimage Travel Packages"
         ]
-      },
-      {
-        "@type": "AggregateRating",
-        "itemReviewed": {
-          "@type": "Organization",
-          "name": "Naman Darshan"
-        },
-        "ratingValue": "4.8",
-        "reviewCount": "5000"
       }
     ]
   },
@@ -150,29 +141,6 @@ const schemas = [
         "item": "https://namandarshan.com/temples/ayodhya"
       }
     ]
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    "name": "Ram Mandir Guided Darshan Assistance",
-    "image": "https://namandarshan.com/images/ram-mandir-darshan.jpg",
-    "description": "Experience Guided Darshan Assistance at Ayodhya Ram Mandir with a dedicated local Pandit Ji through Naman Darshan.",
-    "brand": {
-      "@type": "Brand",
-      "name": "Naman Darshan"
-    },
-    "offers": {
-      "@type": "Offer",
-      "url": "https://namandarshan.com/darshan/ram-mandir-vip-darshan",
-      "priceCurrency": "INR",
-      "price": "2500",
-      "availability": "https://schema.org/InStock"
-    },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.8",
-      "reviewCount": "120"
-    }
   }
 ];
 

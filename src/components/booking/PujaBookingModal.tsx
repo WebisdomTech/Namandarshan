@@ -54,7 +54,7 @@ const PujaBookingModal = ({ isOpen, onClose, mode, bookingType = "Individual", p
 
     // Define allowed pujas for each mode
     const onlinePujas = [
-        "shodashopachar-puja-kedarnath",
+        "shodashopachar-puja",
         "bhimashankar-rudrabhishek-puja",
         "panchamrut-abhishek-bhimashankar",
         "mahapuja-bhimashankar"

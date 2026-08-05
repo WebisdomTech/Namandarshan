@@ -159,6 +159,22 @@ const SEO = ({
 
             {/* Server-side canonical is handled by Vercel Edge Middleware to ensure compliance with strict crawling rules */}
 
+            {/* Global Organization Schema */}
+            <script type="application/ld+json">
+                {JSON.stringify({
+                    "@context": "https://schema.org",
+                    "@type": "Organization",
+                    "name": "Namandarshan",
+                    "url": canonicalUrl || "https://namandarshan.com/",
+                    "logo": "https://namandarshan.com/logo.png",
+                    "parentOrganization": {
+                        "@type": "Organization",
+                        "name": "Traininglobe Consultancy Private Limited",
+                        "url": "https://namandarshan.com/"
+                    }
+                })}
+            </script>
+
             {/* JSON-LD Schemas */}
             {schemas && schemas.map((schema, index) => (
                 <script key={index} type="application/ld+json">
