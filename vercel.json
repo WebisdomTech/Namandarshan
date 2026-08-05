@@ -51,7 +51,7 @@
       "permanent": true
     },
     {
-      "source": "/pandit-in-:match*",
+      "source": "/pandit-in-varanasi",
       "destination": "/vedic-consultants",
       "permanent": true
     },
@@ -561,7 +561,7 @@
       "permanent": true
     },
     {
-      "source": "/product/:match*",
+      "source": "/product",
       "destination": "/"
     },
     {
@@ -1271,10 +1271,6 @@
       "destination": "/api/gone"
     },
     {
-      "source": "/puja/ /linga-bhairavi-devi-abhishekam-puja",
-      "destination": "/api/gone"
-    },
-    {
       "source": "/travel/ramanathaswamy-temple",
       "destination": "/api/gone"
     },
@@ -1308,14 +1304,6 @@
     },
     {
       "source": "/travel/adiyogi-shiva-temple/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/search/{search_term_string}/feed/rss2/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/kashi darshan/",
       "destination": "/api/gone"
     },
     {
@@ -1388,10 +1376,6 @@
     },
     {
       "source": "/badrinath-temple-darshan-2026-timings-vip-pass",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/search?q=%7Bsearch_term_string%7D",
       "destination": "/api/gone"
     },
     {
@@ -1752,10 +1736,6 @@
     },
     {
       "source": "/blog/chhadimar-holi-gokul-guide",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/ranganathaswamy-temple/?book=open",
       "destination": "/api/gone"
     },
     {
