@@ -25,6 +25,8 @@ Disallow: /*?tab=
 Disallow: /*?book=
 Disallow: /*?sort=
 Disallow: /*?filter=
+Disallow: /*?city=
+Disallow: /*?location=
 Disallow: /wp-json/
 Disallow: /langs/
 Disallow: /wp-content/
