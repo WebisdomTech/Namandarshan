@@ -1615,7 +1615,7 @@
       "destination": "/api/gone"
     },
     {
-      "source": "/wp-content/plugins/*",
+      "source": "/wp-content/plugins/:path*",
       "destination": "/api/gone"
     },
     {
