@@ -1950,11 +1950,5 @@
       "source": "/travel-category/swaminarayan-akshardham-mandir/feed/",
       "destination": "/api/gone"
     }
-  ],
-  "rewrites": [
-    {
-      "source": "/:path*",
-      "destination": "https://api.namandarshan.com/api/seo-render?path=/:path*"
-    }
   ]
 }
