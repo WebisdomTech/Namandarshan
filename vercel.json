@@ -44,27 +44,27 @@
   ],
   "redirects": [
     {
-      "source": "/news-and-events(/?)",
+      "source": "/news-and-events",
       "destination": "/news-events",
       "permanent": true
     },
     {
-      "source": "/blog/chhadimar-holi-gokul-guide(/?)",
+      "source": "/blog/chhadimar-holi-gokul-guide",
       "destination": "/blog/chhadimar-holi-gokul-2026-darshan-guide-tips",
       "permanent": true
     },
     {
-      "source": "/blog/phalen-gaon-fire-holi-guide(/?)",
+      "source": "/blog/phalen-gaon-fire-holi-guide",
       "destination": "/blog/phalen-gaon-ki-holi-2026-fire-ritual-travel-guide-tips",
       "permanent": true
     },
     {
-      "source": "/blog/dauji-huranga-baldeo-guide(/?)",
+      "source": "/blog/dauji-huranga-baldeo-guide",
       "destination": "/blog/dauji-huranga-2026-baldeo-darshan-guide-tips",
       "permanent": true
     },
     {
-      "source": "/blog/barsana-lathmar-holi-guide(/?)",
+      "source": "/blog/barsana-lathmar-holi-guide",
       "destination": "/blog/lathmar-holi-barsana-2026-darshan-guide",
       "permanent": true
     },
@@ -74,52 +74,52 @@
       "permanent": true
     },
     {
-      "source": "/shodashopachar-puja-kedarnath(/?)",
+      "source": "/shodashopachar-puja-kedarnath",
       "destination": "/puja/shodashopachar-puja",
       "permanent": true
     },
     {
-      "source": "/kashi-vishwanath-temple-varanasi(/?)",
+      "source": "/kashi-vishwanath-temple-varanasi",
       "destination": "/temples/kashi-vishwanath-temple",
       "permanent": true
     },
     {
-      "source": "/trimbakeshwar-jyotirlinga-nashik-maharashtra(/?)",
+      "source": "/trimbakeshwar-jyotirlinga-nashik-maharashtra",
       "destination": "/temples/trimbakeshwar-jyotirlinga-temple",
       "permanent": true
     },
     {
-      "source": "/ranganathaswamy-temple(/?)",
+      "source": "/ranganathaswamy-temple",
       "destination": "/temples/sri-ranganathaswamy-temple",
       "permanent": true
     },
     {
-      "source": "/chamundeshwari-temple(/?)",
+      "source": "/chamundeshwari-temple",
       "destination": "/temples/chamundeshwari-temple",
       "permanent": true
     },
     {
-      "source": "/dakshineswar-kali-temple(/?)",
+      "source": "/dakshineswar-kali-temple",
       "destination": "/temples/dakshineswar-kali-temple",
       "permanent": true
     },
     {
-      "source": "/shree-somnath-jyotirling-temple(/?)",
+      "source": "/shree-somnath-jyotirling-temple",
       "destination": "/temples/shree-somnath-jyotirling-temple",
       "permanent": true
     },
     {
-      "source": "/kedarnath-temple(/?)",
+      "source": "/kedarnath-temple",
       "destination": "/temples/kedarnath-temple",
       "permanent": true
     },
     {
-      "source": "/kashi-vishwanath-temple(/?)",
+      "source": "/kashi-vishwanath-temple",
       "destination": "/temples/kashi-vishwanath-temple",
       "permanent": true
     },
     {
-      "source": "/the-golden-temple(/?)",
+      "source": "/the-golden-temple",
       "destination": "/temples/golden-temple-amritsar",
       "permanent": true
     },
