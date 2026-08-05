@@ -21,6 +21,10 @@ Disallow: /my-account
 Disallow: /feed/
 Disallow: /*/feed/
 Disallow: /*uc_content_tabs*
+Disallow: /*?tab=
+Disallow: /*?book=
+Disallow: /*?sort=
+Disallow: /*?filter=
 Disallow: /wp-json/
 Disallow: /langs/
 Disallow: /wp-content/
