@@ -1933,5 +1933,11 @@
       "source": "/travel-category/swaminarayan-akshardham-mandir/feed/",
       "destination": "/api/gone"
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
   ]
 }
