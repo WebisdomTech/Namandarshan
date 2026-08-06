@@ -400,6 +400,26 @@ const BlogTemplate = () => {
                                             height: auto;
                                             box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
                                         }
+                                        .blog-content table {
+                                            width: 100%;
+                                            max-width: 100%;
+                                            border-collapse: collapse;
+                                            margin-bottom: 1.5rem;
+                                            overflow-x: auto;
+                                            display: block;
+                                            white-space: normal;
+                                        }
+                                        .blog-content th, .blog-content td {
+                                            border: 1px solid #e5e7eb;
+                                            padding: 0.75rem;
+                                            text-align: left;
+                                            min-width: 120px;
+                                        }
+                                        .blog-content th {
+                                            background-color: #f8fafc;
+                                            font-weight: 600;
+                                            color: #1e293b;
+                                        }
                                     `}</style>
                                     <div 
                                         dangerouslySetInnerHTML={{ __html: processedContent }}
