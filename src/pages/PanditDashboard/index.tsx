@@ -26,14 +26,26 @@ import {
   Star,
   type LucideIcon,
 } from "lucide-react";
-import { toast } from "sonner";
+import { toast, Toaster } from "sonner";
 import { getApiUrl, readJsonResponse } from "@/utils/api";
 import { useAuth } from "@/context/AuthContext";
 import { useSocket } from "@/context/SocketContext";
 import { useWallet } from "@/context/WalletContext";
 import RechargeModal from "@/components/astrologer/RechargeModal";
+
 import { Button } from "@/components/ui/button";
 import { markPanditJoinedConsultationSession } from "@/utils/consultationSession";
+
+import { DashboardLayout } from "./components/DashboardLayout";
+import { DashboardHero } from "./components/DashboardHero";
+import { ProfileCards } from "./components/ProfileCards";
+import { AnalyticsCharts } from "./components/AnalyticsCharts";
+import { WalletPayouts } from "./components/WalletPayouts";
+import { ReviewsSection } from "./components/ReviewsSection";
+import { ScheduleSection } from "./components/ScheduleSection";
+import { NotificationsSection } from "./components/NotificationsSection";
+import { HelpSection } from "./components/HelpSection";
+import { BookingsSection } from "./components/BookingsSection";
 
 type RangeOption = "7d" | "30d" | "90d" | "all";
 
@@ -324,6 +336,7 @@ const PanditDashboard = () => {
   const { socket, isConnected } = useSocket();
   const { balance, refreshBalance } = useWallet();
   const [showRecharge, setShowRecharge] = useState(false);
+  const [activeTab, setActiveTab] = useState("dashboard");
 
   // Profile Image Crop State
   const [cropModalOpen, setCropModalOpen] = useState(false);
@@ -557,6 +570,14 @@ const PanditDashboard = () => {
   const updateAvailabilityStatus = async (nextStatus: "online" | "busy" | "offline") => {
     const token = localStorage.getItem("userToken");
     if (!token) return;
+
+    // Save previous state for rollback
+    const previousStatus = profile?.availabilityStatus || "offline";
+    
+    // Optimistic Update
+    setProfileForm((prev) => ({ ...prev, availabilityStatus: nextStatus }));
+    setProfile((prev: any) => ({ ...prev, status: nextStatus, availabilityStatus: nextStatus }));
+
     try {
       const res = await fetch(getApiUrl("/api/pandit-dashboard/status"), {
         method: "PUT",
@@ -569,11 +590,14 @@ const PanditDashboard = () => {
       const payload = await res.json();
       if (payload.success) {
         toast.success(`Availability status set to ${nextStatus.toUpperCase()}`);
-        setProfileForm((prev) => ({ ...prev, availabilityStatus: nextStatus }));
-        setProfile((prev: any) => ({ ...prev, status: nextStatus, availabilityStatus: nextStatus }));
+      } else {
+        throw new Error(payload.message || "Failed to update status");
       }
     } catch (e) {
       toast.error("Failed to update status.");
+      // Rollback on failure
+      setProfileForm((prev) => ({ ...prev, availabilityStatus: previousStatus }));
+      setProfile((prev: any) => ({ ...prev, status: previousStatus, availabilityStatus: previousStatus }));
     }
   };
   const unreadNotificationCount = notifications.filter((item) => item.unread).length;
@@ -832,6 +856,7 @@ const PanditDashboard = () => {
     });
   };
 
+
   const toggleNotifications = () => {
     setIsNotificationsOpen((prev) => {
       const next = !prev;
@@ -843,803 +868,222 @@ const PanditDashboard = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-950">
-      <div className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
-        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-4 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
-          <div>
-            <p className="text-sm font-semibold uppercase text-orange-600">Naman Darshan</p>
-            <h1 className="text-2xl font-bold">Pandit Dashboard</h1>
-            <p className="text-sm text-slate-500">
-              {dashboardLabel}
-            </p>
-          </div>
-
-          <div className="flex flex-col gap-3 md:flex-row md:items-center">
-            <div className="flex rounded-lg border border-slate-200 bg-slate-100 p-1">
-              {ranges.map((item) => (
-                <button
-                  key={item.value}
-                  type="button"
-                  aria-pressed={range === item.value}
-                  onClick={() => updateParams({ range: item.value })}
-                  className={`h-9 min-w-14 rounded-md px-3 text-sm font-semibold transition ${
-                    range === item.value
-                      ? "bg-white text-slate-950 shadow-sm"
-                      : "text-slate-500 hover:text-slate-900"
-                  }`}
-                >
-                  {item.label}
-                </button>
-              ))}
-            </div>
-
-            <div className="flex min-w-0 items-center gap-2">
-              <button
-                type="button"
-                onClick={() => navigate("/admin/pandit-earnings")}
-                className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50"
-                title="Admin Earnings & Payouts"
-              >
-                <IndianRupee className="h-4 w-4 text-orange-600" />
-                Admin Payouts
-              </button>
-
-              <div className="relative">
-                <button
-                  type="button"
-                  title="Notifications"
-                  aria-label="Notifications"
-                  onClick={toggleNotifications}
-                  className="relative inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 transition hover:bg-slate-100"
-                >
-                  <Bell className="h-4 w-4" />
-                  {unreadNotificationCount > 0 && (
-                    <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-orange-600 px-1.5 text-[11px] font-bold text-white">
-                      {unreadNotificationCount > 9 ? "9+" : unreadNotificationCount}
-                    </span>
-                  )}
-                </button>
-
-                {isNotificationsOpen && (
-                  <div className="absolute right-0 top-12 z-40 w-[min(92vw,360px)] overflow-hidden rounded-lg border border-slate-200 bg-white shadow-xl">
-                    <div className="border-b border-slate-100 px-4 py-3">
-                      <p className="font-semibold text-slate-950">Requests</p>
-                      <p className="text-xs text-slate-500">New chat requests</p>
-                    </div>
-
-                    <div className="max-h-80 overflow-y-auto">
-                      {notifications.length > 0 ? (
-                        notifications.map((notification) => {
-                          const Icon = notification.mode === "call" ? PhoneCall : MessageCircle;
-
-                          return (
-                            <div key={notification.bookingId} className="border-b border-slate-100 px-4 py-3 last:border-b-0">
-                              <div className="flex items-start gap-3">
-                                <div className={`mt-0.5 rounded-lg p-2 ${notification.mode === "call" ? "bg-sky-50 text-sky-700" : "bg-emerald-50 text-emerald-700"}`}>
-                                  <Icon className="h-4 w-4" />
-                                </div>
-                                <div className="min-w-0 flex-1">
-                                  <p className="truncate text-sm font-semibold text-slate-950">
-                                    {notification.customerName}
-                                  </p>
-                                  <p className="truncate text-xs text-slate-500">
-                                    {notification.concern || `Live ${notification.mode} consultation`}
-                                  </p>
-                                  <p className="mt-1 text-xs text-slate-400">
-                                    {formatDate(notification.bookedAt || notification.receivedAt)}
-                                  </p>
-                                </div>
-                              </div>
-
-                              <button
-                                type="button"
-                                onClick={() => joinNotification(notification)}
-                                className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-slate-950 px-3 py-2 text-xs font-semibold text-white transition hover:bg-slate-800"
-                              >
-                                <Icon className="h-3.5 w-3.5" />
-                                Join {notification.mode}
-                              </button>
-                            </div>
-                          );
-                        })
-                      ) : (
-                        <div className="px-4 py-8 text-center text-sm font-medium text-slate-500">
-                          No new requests
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                )}
-              </div>
-              <div className="flex items-center gap-2 bg-slate-50 rounded-lg border border-slate-200 px-3 py-1.5">
-                <Wallet className="h-4 w-4 text-emerald-700" />
-                <span className="text-sm font-medium text-slate-600 hidden sm:inline">Wallet:</span>
-                <span className="text-sm font-bold text-emerald-700">{currency.format(balance)}</span>
-                <button
-                  type="button"
-                  onClick={() => setShowRecharge(true)}
-                  className="ml-1 rounded bg-orange-600 hover:bg-orange-700 text-white font-semibold text-xs px-2.5 py-1 transition"
-                >
-                  Recharge
-                </button>
-              </div>
-              <button
-                type="button"
-                title="Refresh dashboard"
-                onClick={() => void loadDashboard()}
-                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 transition hover:bg-slate-100"
-              >
-                <RefreshCw className={`h-4 w-4 ${isLoading ? "animate-spin" : ""}`} />
-              </button>
-              <button
-                type="button"
-                title="Logout"
-                onClick={handleLogout}
-                className="inline-flex items-center gap-2 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-sm font-semibold text-rose-700 transition hover:bg-rose-100"
-              >
-                <LogOut className="h-4 w-4" />
-                Logout
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <main className="mx-auto max-w-7xl space-y-6 px-4 py-6 sm:px-6 lg:px-8">
-        {error && (
-          <div className="flex items-start gap-3 rounded-lg border border-rose-200 bg-rose-50 p-4 text-rose-700">
-            <AlertCircle className="mt-0.5 h-5 w-5 shrink-0" />
-            <p className="text-sm font-medium">{error}</p>
-          </div>
+    <>
+      <DashboardLayout
+        activeTab={activeTab}
+        setActiveTab={setActiveTab}
+        walletBalance={balance}
+        unreadNotifications={notifications.filter(n => n.unread).length}
+        onLogout={logoutUser}
+        panditName={profile?.displayName || profile?.name || "Pandit Ji"}
+        isVerified={profile?.isActive}
+      >
+        {activeTab === "dashboard" && data && (
+          <DashboardHero 
+            panditName={profile?.displayName || profile?.name || "Pandit Ji"}
+            totals={data.totals}
+            availabilityStatus={profile?.availabilityStatus || "offline"}
+            onChangeStatus={updateAvailabilityStatus}
+            setActiveTab={setActiveTab}
+          />
+        )}
+        
+        {activeTab === "settings" && (
+          <ProfileCards
+            form={profileForm}
+            onChange={(field, value) => setProfileForm(prev => ({ ...prev, [field]: value }))}
+            onUploadImage={async (file) => {
+              const url = URL.createObjectURL(file);
+              setRawImageSrc(url);
+              setCropModalOpen(true);
+            }}
+            isUploading={isUploadingAvatar}
+          />
         )}
 
-        <section className="rounded-lg border border-slate-200 bg-white p-5 shadow-sm">
-          <div className="mb-5 flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
-            <div>
-              <h2 className="flex items-center gap-2 text-lg font-bold">
-                <UserRound className="h-5 w-5 text-orange-600" />
-                Pandit Profile
-              </h2>
-              <p className="text-sm text-slate-500">
-                This profile appears in the devotee dashboard for chat and call bookings.
-              </p>
-            </div>
-            <div className="flex flex-wrap items-center gap-3">
-              <div className="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200">
-                <button
-                  type="button"
-                  onClick={() => updateAvailabilityStatus("online")}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 ${
-                    (profileForm.availabilityStatus || profile?.availabilityStatus || profile?.status || "online") === "online"
-                      ? "bg-emerald-600 text-white shadow-sm ring-2 ring-emerald-300"
-                      : "text-slate-600 hover:text-slate-900"
-                  }`}
-                >
-                  <span className="w-2 h-2 rounded-full bg-emerald-300 animate-pulse" />
-                  Online
-                </button>
+        {activeTab === "analytics" && data && (
+          <AnalyticsCharts daily={data.daily} />
+        )}
 
-                <button
-                  type="button"
-                  onClick={() => updateAvailabilityStatus("busy")}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 ${
-                    (profileForm.availabilityStatus || profile?.availabilityStatus || profile?.status) === "busy"
-                      ? "bg-red-600 text-white shadow-sm ring-2 ring-red-300"
-                      : "text-slate-600 hover:text-slate-900"
-                  }`}
-                >
-                  <span className="w-2 h-2 rounded-full bg-white animate-ping" />
-                  Busy
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => updateAvailabilityStatus("offline")}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 ${
-                    (profileForm.availabilityStatus || profile?.availabilityStatus || profile?.status) === "offline"
-                      ? "bg-slate-700 text-white shadow-sm ring-2 ring-slate-400"
-                      : "text-slate-600 hover:text-slate-900"
-                  }`}
-                >
-                  <span className="w-2 h-2 rounded-full bg-slate-300" />
-                  Offline
-                </button>
-              </div>
-
-              <span className={`w-fit rounded-full px-3 py-1 text-xs font-semibold ${
-                profileForm.isActive ? "bg-emerald-100 text-emerald-700" : "bg-slate-100 text-slate-600"
-              }`}>
-                {profileForm.isActive ? "Visible to devotees" : "Hidden from devotees"}
-              </span>
-            </div>
-          </div>
-
-          {profileError && (
-            <div className="mb-4 flex items-start gap-3 rounded-lg border border-rose-200 bg-rose-50 p-3 text-rose-700">
-              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
-              <p className="text-sm font-medium">{profileError}</p>
-            </div>
-          )}
-
-          <form onSubmit={saveProfile} className="grid gap-4 lg:grid-cols-4">
-            <div className="lg:col-span-2">
-              <label className="text-sm font-semibold text-slate-700" htmlFor="displayName">
-                Display Name
-              </label>
-              <input
-                id="displayName"
-                value={profileForm.displayName}
-                onChange={(event) => updateProfileField("displayName", event.target.value)}
-                placeholder="e.g. Pandit Ji"
-                className="mt-2 h-11 w-full rounded-lg border border-slate-200 px-3 text-sm outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-100"
-              />
-            </div>
-
-            <div className="lg:col-span-2">
-              <label className="text-sm font-semibold text-slate-700" htmlFor="expertise">
-                Expertise
-              </label>
-              <input
-                id="expertise"
-                value={profileForm.expertise}
-                onChange={(event) => updateProfileField("expertise", event.target.value)}
-                placeholder="Vedic Astrology, Puja, Numerology"
-                className="mt-2 h-11 w-full rounded-lg border border-slate-200 px-3 text-sm outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-100"
-              />
-            </div>
-
-            <div>
-              <label className="text-sm font-semibold text-slate-700 flex items-center justify-between" htmlFor="pricePerMinute">
-                <span>Fee Per Minute</span>
-                <span className="text-[10px] font-normal text-slate-400 tracking-wide uppercase">Locked by CRM</span>
-              </label>
-              <input
-                id="pricePerMinute"
-                type="number"
-                min="1"
-                value={profileForm.pricePerMinute}
-                readOnly
-                disabled
-                className="mt-2 h-11 w-full rounded-lg border border-slate-200 bg-slate-50/70 px-3 text-sm font-medium text-slate-500 outline-none cursor-not-allowed"
-                title="Fee per minute is set by the CRM admin."
-              />
-            </div>
-
-            <div>
-              <label className="text-sm font-semibold text-slate-700" htmlFor="experienceYears">
-                Experience Years
-              </label>
-              <input
-                id="experienceYears"
-                type="number"
-                min="0"
-                value={profileForm.experienceYears}
-                onChange={(event) => updateProfileField("experienceYears", event.target.value)}
-                className="mt-2 h-11 w-full rounded-lg border border-slate-200 px-3 text-sm outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-100"
-              />
-            </div>
-
-
-
-            <div className="lg:col-span-2">
-              <label className="text-sm font-semibold text-slate-700" htmlFor="languages">
-                Languages
-              </label>
-              <input
-                id="languages"
-                value={profileForm.languages}
-                onChange={(event) => updateProfileField("languages", event.target.value)}
-                placeholder="Hindi, English, Sanskrit"
-                className="mt-2 h-11 w-full rounded-lg border border-slate-200 px-3 text-sm outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-100"
-              />
-            </div>
-
-            {/* Profile Photo Upload & Crop Section */}
-            <div className="lg:col-span-4 rounded-xl border border-slate-200 bg-slate-50/70 p-5">
-              <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5">
-                {/* Avatar Preview Frame */}
-                <div className="relative group shrink-0">
-                  <div className="w-24 h-24 rounded-full overflow-hidden border-4 border-white shadow-md bg-slate-200 flex items-center justify-center">
-                    {profileForm.avatar ? (
-                      <img
-                        src={profileForm.avatar}
-                        alt="Profile Preview"
-                        className="w-full h-full object-cover"
-                        onError={(e) => {
-                          (e.target as HTMLImageElement).src = "https://via.placeholder.com/150?text=Pandit";
-                        }}
-                      />
-                    ) : (
-                      <UserRound className="w-12 h-12 text-slate-400" />
-                    )}
-                  </div>
-                  <label className="absolute bottom-0 right-0 p-2 bg-orange-600 hover:bg-orange-700 text-white rounded-full shadow-lg cursor-pointer transition-transform hover:scale-105" title="Change & Crop Photo">
-                    <Camera className="w-4 h-4" />
-                    <input
-                      type="file"
-                      accept="image/*"
-                      onChange={handleFileSelect}
-                      className="hidden"
-                    />
-                  </label>
-                </div>
-
-                <div className="flex-1 space-y-3 w-full">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div>
-                      <h4 className="text-sm font-bold text-slate-800">Profile Photo</h4>
-                      <p className="text-xs text-slate-500">Upload and crop your photo. This photo will be visible to devotees.</p>
-                    </div>
-                    <label className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-orange-600 hover:bg-orange-700 text-white text-xs font-semibold rounded-lg shadow-sm cursor-pointer transition-colors">
-                      <Upload className="w-3.5 h-3.5" /> Upload & Crop Photo
-                      <input
-                        type="file"
-                        accept="image/*"
-                        onChange={handleFileSelect}
-                        className="hidden"
-                      />
-                    </label>
-                  </div>
-
-                  <div>
-                    <label className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider" htmlFor="avatar">
-                      Profile Image URL (Optional Direct Link)
-                    </label>
-                    <input
-                      id="avatar"
-                      value={profileForm.avatar}
-                      onChange={(event) => updateProfileField("avatar", event.target.value)}
-                      placeholder="https://..."
-                      className="mt-1 h-9 w-full rounded-lg border border-slate-200 bg-white px-3 text-xs outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-100"
-                    />
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="lg:col-span-4">
-              <label className="text-sm font-semibold text-slate-700" htmlFor="bio">
-                Bio
-              </label>
-              <textarea
-                id="bio"
-                rows={3}
-                value={profileForm.bio}
-                onChange={(event) => updateProfileField("bio", event.target.value)}
-                className="mt-2 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-100"
-              />
-            </div>
-
-            <div className="flex flex-wrap items-center gap-4 lg:col-span-4">
-              <label className="flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-semibold text-slate-500">
-                <input
-                  type="checkbox"
-                  checked={true}
-                  disabled={true}
-                  className="accent-orange-600"
-                />
-                Chat Enabled
-              </label>
-              <label className="flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-sm font-semibold">
-                <input
-                  type="checkbox"
-                  checked={profileForm.isActive}
-                  onChange={(event) => updateProfileField("isActive", event.target.checked)}
-                />
-                Show in devotee dashboard
-              </label>
-
-              <Button type="submit" disabled={isSavingProfile} className="ml-auto rounded-lg">
-                <Save className="h-4 w-4" />
-                {isSavingProfile ? "Saving..." : "Save Profile"}
-              </Button>
-            </div>
-          </form>
-        </section>
-
-        <div className="grid gap-4 md:grid-cols-3 xl:grid-cols-3">
-          <MetricCard
-            title="Total Earnings"
-            value={currency.format(totals.earnings)}
-            helper={`${currency.format(totals.completedEarnings)} from completed sessions`}
-            icon={IndianRupee}
-            accent="bg-emerald-50 text-emerald-700"
+        {activeTab === "wallet" || activeTab === "payouts" ? (
+          <WalletPayouts 
+            balance={balance} 
+            totalEarnings={data?.totals.earnings || 0}
+            completedEarnings={data?.totals.completedEarnings || 0}
+            onRecharge={() => setShowRecharge(true)}
           />
-          <MetricCard
-            title="Chat Bookings"
-            value={compactNumber.format(totals.chatBookings)}
-            helper={`${compactNumber.format(byMode.chat.minutes)} chat minutes`}
-            icon={MessageCircle}
-            accent="bg-violet-50 text-violet-700"
+        ) : null}
+
+        {activeTab === "reviews" && (
+          <ReviewsSection 
+            rating={profile?.rating || 4.5} 
+            ratingCount={profile?.ratingCount || 120}
+            feedbacks={feedbacks}
           />
-          <MetricCard
-            title="Completion Rate"
-            value={`${completionRate}%`}
-            helper={`${compactNumber.format(totals.activeBookings)} active or confirmed`}
-            icon={CheckCircle2}
-            accent="bg-amber-50 text-amber-700"
+        )}
+
+        {activeTab === "chats" && data && (
+          <BookingsSection bookings={data.recentBookings as any} mode="chat" />
+        )}
+
+        {activeTab === "calls" && data && (
+          <BookingsSection bookings={data.recentBookings as any} mode="call" />
+        )}
+
+        {activeTab === "schedule" && (
+          <ScheduleSection />
+        )}
+
+        {activeTab === "notifications" && (
+          <NotificationsSection 
+            notifications={notifications as any} 
+            onMarkAllRead={() => setNotifications(items => items.map(item => ({ ...item, unread: false })))}
+            onAccept={(n) => {
+              setNotifications(items => items.map(item => item.bookingId === n.bookingId ? { ...item, unread: false } : item));
+              
+              // Find full booking details or reconstruct them to join
+              const matchingBooking = data?.recentBookings?.find(b => b.bookingId === n.bookingId);
+              if (matchingBooking) {
+                void joinBooking(matchingBooking as RecentBooking);
+              } else {
+                void joinBooking({
+                  bookingId: n.bookingId,
+                  astrologerId: (n as any).astrologerId || currentPanditId || "",
+                  astrologerName: (n as any).astrologerName || dashboardLabel,
+                  customerName: n.customerName,
+                  mode: n.mode as "chat" | "call",
+                  durationMinutes: n.durationMinutes,
+                  status: n.status || "active",
+                  earnings: 0,
+                  paymentStatus: "paid",
+                  bookedAt: (n as any).bookedAt || n.receivedAt
+                } as RecentBooking);
+              }
+            }}
+            onDecline={(n) => {
+              setNotifications(items => items.map(item => item.bookingId === n.bookingId ? { ...item, unread: false } : item));
+              toast.success("Request declined.");
+            }}
           />
+        )}
+
+        {activeTab === "help" && (
+          <HelpSection />
+        )}
+      </DashboardLayout>
+
+      {/* Floating Save Button for Settings */}
+      {activeTab === "settings" && (
+        <div className="fixed bottom-6 right-6 lg:right-10 z-50">
+          <button
+            onClick={saveProfile}
+            disabled={isSavingProfile}
+            className="px-8 py-3 bg-orange-600 hover:bg-orange-700 text-white font-bold rounded-full shadow-lg shadow-orange-500/30 flex items-center gap-2 transition-all disabled:opacity-50"
+          >
+            {isSavingProfile ? (
+              <><Loader2 className="w-5 h-5 animate-spin" /> Saving...</>
+            ) : (
+              <><Save className="w-5 h-5" /> Save Profile</>
+            )}
+          </button>
         </div>
+      )}
 
-        <div className="grid gap-6 xl:grid-cols-[minmax(0,1.45fr)_minmax(320px,0.55fr)]">
-          <section className="rounded-lg border border-slate-200 bg-white p-5 shadow-sm">
-            <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
-              <div>
-                <h2 className="text-lg font-bold">Booking Trend</h2>
-                <p className="text-sm text-slate-500">Calls and chats by booking date</p>
-              </div>
-              <div className="flex items-center gap-4 text-xs font-semibold text-slate-500">
-                <span className="flex items-center gap-2">
-                  <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
-                  Chat
-                </span>
-              </div>
-            </div>
-
-            <div className="mt-6 h-72 overflow-x-auto">
-              {visibleDaily.length > 0 ? (
-                <div className="grid h-full min-w-[640px] grid-cols-[repeat(14,minmax(0,1fr))] items-end gap-3">
-                  {visibleDaily.map((item) => {
-                    const height = item.bookings > 0 ? Math.max(10, (item.bookings / maxDailyBookings) * 100) : 0;
-
-                    return (
-                      <div key={item.date} className="flex h-full flex-col justify-end gap-2">
-                        <div className="flex h-52 items-end rounded-md bg-slate-100 px-1.5 pb-1.5">
-                          <div
-                            className="flex w-full flex-col overflow-hidden rounded bg-emerald-500"
-                            style={{ height: `${height}%` }}
-                            title={`${item.bookings} bookings, ${currency.format(item.earnings)}`}
-                          />
-                        </div>
-                        <div className="text-center">
-                          <p className="text-xs font-semibold text-slate-700">{item.bookings}</p>
-                          <p className="text-[11px] text-slate-500">{formatDayLabel(item.date)}</p>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              ) : (
-                <div className="flex h-full items-center justify-center rounded-lg border border-dashed border-slate-200 text-sm font-medium text-slate-500">
-                  No bookings in this range
-                </div>
-              )}
-            </div>
-          </section>
-
-          <section className="rounded-lg border border-slate-200 bg-white p-5 shadow-sm">
-            <h2 className="text-lg font-bold">Chat Performance Details</h2>
-            <div className="mt-5 space-y-4">
-              {(["chat"] as const).map((mode) => {
-                const summary = byMode[mode];
-                const Icon = MessageCircle;
-                const total = Math.max(1, totals.totalBookings);
-                const width = Math.max(4, (summary.bookings / total) * 100);
-
-                return (
-                  <div key={mode} className="rounded-lg border border-slate-200 p-4">
-                    <div className="flex items-center justify-between gap-3">
-                      <div className="flex items-center gap-3">
-                        <div className="rounded-lg p-2 bg-emerald-50 text-emerald-700">
-                          <Icon className="h-4 w-4" />
-                        </div>
-                        <div>
-                          <p className="font-semibold capitalize">Chat Consultations</p>
-                          <p className="text-sm text-slate-500">{compactNumber.format(summary.minutes)} minutes</p>
-                        </div>
-                      </div>
-                      <div className="text-right">
-                        <p className="font-bold">{compactNumber.format(summary.bookings)}</p>
-                        <p className="text-sm text-slate-500">{currency.format(summary.earnings)}</p>
-                      </div>
-                    </div>
-                    <div className="mt-4 h-2 overflow-hidden rounded-full bg-slate-100">
-                      <div
-                        className="h-full rounded-full bg-emerald-500"
-                        style={{ width: `${summary.bookings > 0 ? width : 0}%` }}
-                      />
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-
-            <div className="mt-5 grid grid-cols-2 gap-3">
-              <div className="rounded-lg border border-slate-200 p-4">
-                <CalendarCheck className="h-5 w-5 text-orange-600" />
-                <p className="mt-3 text-2xl font-bold">{compactNumber.format(totals.totalBookings)}</p>
-                <p className="text-sm text-slate-500">Total bookings</p>
-              </div>
-              <div className="rounded-lg border border-slate-200 p-4">
-                <Clock3 className="h-5 w-5 text-blue-600" />
-                <p className="mt-3 text-2xl font-bold">{compactNumber.format(totals.totalMinutes)}</p>
-                <p className="text-sm text-slate-500">Total minutes</p>
-              </div>
-            </div>
-          </section>
-        </div>
-
-        {/* Devotee Feedback & Ratings Section (Compact) */}
-        <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm space-y-3">
-          <div className="flex items-center justify-between gap-3 border-b border-slate-100 pb-3">
-            <div className="flex items-center gap-2">
-              <Star className="h-5 w-5 text-amber-500 fill-amber-500" />
-              <h2 className="text-base font-bold text-slate-900">Devotee Feedback & Ratings</h2>
-            </div>
-            
-            <div className="flex items-center gap-1.5 bg-amber-50 border border-amber-200/80 px-2.5 py-1 rounded-lg text-xs font-semibold text-amber-800">
-              <span>⭐ {feedbackSummary?.avgRating || profile?.rating || "5.0"} / 5</span>
-              <span className="text-amber-600/70 font-normal">({feedbackSummary?.totalReviews || feedbacks.length || 0} reviews)</span>
-            </div>
-          </div>
-
-          {isLoadingFeedback ? (
-            <div className="py-6 text-center text-slate-400">
-              <Loader2 className="w-5 h-5 animate-spin mx-auto text-orange-500 mb-1" />
-              <p className="text-xs font-medium">Loading feedback...</p>
-            </div>
-          ) : feedbacks.length > 0 ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-              {feedbacks.map((fb) => (
-                <div key={fb.id || fb.bookingId} className="bg-slate-50/80 border border-slate-200/70 rounded-lg p-3 flex flex-col justify-between hover:border-amber-300 transition-all">
-                  <div className="space-y-1.5">
-                    <div className="flex items-center justify-between">
-                      <span className="font-semibold text-slate-900 text-xs truncate max-w-[150px]">{fb.customerName}</span>
-                      <div className="flex items-center gap-0.5">
-                        {[1, 2, 3, 4, 5].map((star) => (
-                          <Star
-                            key={star}
-                            className={`w-3 h-3 ${
-                              star <= fb.rating
-                                ? "text-amber-500 fill-amber-500"
-                                : "text-slate-300"
-                            }`}
-                          />
-                        ))}
-                      </div>
-                    </div>
-
-                    <p className="text-xs text-slate-600 italic line-clamp-2 bg-white px-2 py-1.5 rounded border border-slate-100">
-                      "{fb.comment || "No comment provided."}"
-                    </p>
-                  </div>
-
-                  <div className="mt-2 pt-1.5 border-t border-slate-200/50 flex items-center justify-between text-[10px] text-slate-400">
-                    <span>ID: {fb.bookingId}</span>
-                    <span>{fb.ratedAt ? new Date(fb.ratedAt).toLocaleDateString("en-IN", { day: "numeric", month: "short" }) : ""}</span>
-                  </div>
-                </div>
-              ))}
-            </div>
-          ) : (
-            <div className="py-6 text-center bg-slate-50/60 rounded-lg border border-dashed border-slate-200">
-              <p className="text-xs font-medium text-slate-500">No Devotee Feedback Yet</p>
-            </div>
-          )}
-        </section>
-
-        <section className="rounded-lg border border-slate-200 bg-white shadow-sm">
-          <div className="flex flex-col gap-2 border-b border-slate-200 p-5 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <h2 className="text-lg font-bold">Recent Bookings</h2>
-              <p className="text-sm text-slate-500">Latest call and chat sessions from MongoDB</p>
-            </div>
-            <div className="flex items-center gap-2 rounded-lg bg-slate-100 px-3 py-2 text-sm font-semibold text-slate-600">
-              <Users className="h-4 w-4" />
-              {data?.scope.panditName || dashboardLabel}
-            </div>
-          </div>
-
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[920px] text-left text-sm">
-              <thead className="bg-slate-50 text-xs uppercase text-slate-500">
-                <tr>
-                  <th className="px-5 py-3 font-semibold">Pandit</th>
-                  <th className="px-5 py-3 font-semibold">Customer</th>
-                  <th className="px-5 py-3 font-semibold">Mode</th>
-                  <th className="px-5 py-3 font-semibold">Status</th>
-                  <th className="px-5 py-3 font-semibold">Duration</th>
-                  <th className="px-5 py-3 font-semibold">Earnings</th>
-                  <th className="px-5 py-3 font-semibold">Booked At</th>
-                  <th className="px-5 py-3 font-semibold">Join</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100">
-                {data?.recentBookings?.length ? (
-                  data.recentBookings.map((booking) => {
-                    const canJoin = isOpenRequestStatus(booking.status);
-                    const isJoining = joiningBookingId === booking.bookingId;
-
-                    return (
-                    <tr key={booking.bookingId} className="hover:bg-slate-50">
-                      <td className="px-5 py-4">
-                        <p className="font-semibold text-slate-950">{booking.astrologerName || dashboardLabel}</p>
-                        <p className="max-w-72 truncate text-slate-500">{booking.concern || booking.astrologerName}</p>
-                      </td>
-                      <td className="px-5 py-4">
-                        <p className="font-medium text-slate-800">{booking.customerName || "Customer"}</p>
-                        <p className="text-slate-500">{booking.customerEmail || "No email"}</p>
-                      </td>
-                      <td className="px-5 py-4">
-                        <span className={`inline-flex rounded-full border px-2.5 py-1 text-xs font-bold capitalize ${modeClass(booking.mode)}`}>
-                          {booking.mode}
-                        </span>
-                      </td>
-                      <td className="px-5 py-4">
-                        <span className={`inline-flex rounded-full border px-2.5 py-1 text-xs font-bold capitalize ${statusClass(booking.status)}`}>
-                          {booking.status}
-                        </span>
-                      </td>
-                      <td className="px-5 py-4 font-medium">{compactNumber.format(booking.durationMinutes)} min</td>
-                      <td className="px-5 py-4 font-bold text-slate-950">{currency.format(booking.earnings)}</td>
-                      <td className="px-5 py-4 text-slate-600">{formatDate(booking.bookedAt)}</td>
-                      <td className="px-5 py-4">
-                        <button
-                          type="button"
-                          onClick={() => void joinBooking(booking)}
-                          disabled={!canJoin || isJoining || Boolean(joiningBookingId)}
-                          className="inline-flex items-center gap-2 rounded-lg bg-slate-950 px-3 py-2 text-xs font-semibold text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:bg-slate-300"
-                        >
-                          {isJoining ? (
-                            <RefreshCw className="h-3.5 w-3.5 animate-spin" />
-                          ) : booking.mode === "call" ? (
-                            <PhoneCall className="h-3.5 w-3.5" />
-                          ) : (
-                            <MessageCircle className="h-3.5 w-3.5" />
-                          )}
-                          {isJoining ? "Joining..." : canJoin ? "Join" : "Ended"}
-                        </button>
-                      </td>
-                    </tr>
-                    );
-                  })
-                ) : (
-                  <tr>
-                    <td colSpan={8} className="px-5 py-12 text-center text-sm font-medium text-slate-500">
-                      {isLoading ? "Loading bookings..." : "No bookings found"}
-                    </td>
-                  </tr>
-                )}
-              </tbody>
-            </table>
-          </div>
-        </section>
-      </main>
-      {/* Interactive Profile Image Crop Modal */}
+      {/* Modals from old code */}
       {cropModalOpen && rawImageSrc && (
-        <div className="fixed inset-0 z-[300] bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-100 flex flex-col max-h-[90vh] animate-in fade-in zoom-in-95 duration-200">
-            <div className="px-5 py-4 bg-slate-900 text-white flex items-center justify-between">
-              <h3 className="font-bold text-sm sm:text-base flex items-center gap-2">
-                <Crop className="w-5 h-5 text-orange-400" /> Crop & Adjust Profile Photo
-              </h3>
+        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+          <div className="w-full max-w-lg bg-white rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+            <div className="p-5 border-b border-slate-100 flex items-center justify-between bg-slate-50">
+              <div>
+                <h3 className="text-xl font-bold text-slate-900">Crop Profile Photo</h3>
+                <p className="text-sm text-slate-500 mt-1">Position and scale your photo</p>
+              </div>
               <button
                 type="button"
                 onClick={() => {
                   setCropModalOpen(false);
                   setRawImageSrc(null);
                 }}
-                className="text-slate-400 hover:text-white p-1 rounded-lg transition-colors"
+                className="w-10 h-10 flex items-center justify-center rounded-full bg-slate-200 text-slate-600 hover:bg-slate-300 transition"
               >
-                <X className="w-5 h-5" />
+                <span className="sr-only">Close</span>
+                &times;
               </button>
             </div>
 
-            <div className="p-6 space-y-5 overflow-y-auto flex-1 bg-slate-50">
-              {/* Interactive Preview Frame */}
-              <div className="relative w-60 h-60 mx-auto rounded-full overflow-hidden border-4 border-orange-500 shadow-xl bg-slate-900 flex items-center justify-center">
-                <div
-                  className="w-full h-full flex items-center justify-center overflow-hidden"
+            <div className="flex-1 bg-slate-900 relative overflow-hidden min-h-[350px] sm:min-h-[450px] flex items-center justify-center p-6">
+              <div
+                className="relative border-2 border-white/20 rounded-full overflow-hidden shadow-2xl"
+                style={{ width: "300px", height: "300px" }}
+              >
+                <div className="absolute inset-0 border-4 border-dashed border-white/40 rounded-full z-10 pointer-events-none" />
+                <img
+                  src={rawImageSrc}
+                  alt="Crop preview"
+                  className="max-w-none origin-center"
                   style={{
-                    transform: `scale(${cropZoom}) rotate(${cropRotation}deg) translate(${cropOffsetX}px, ${cropOffsetY}px)`,
+                    transform: `translate(${cropOffsetX}px, ${cropOffsetY}px) scale(${cropZoom}) rotate(${cropRotation}deg)`,
                     transition: "transform 0.1s ease-out",
                   }}
-                >
-                  <img
-                    src={rawImageSrc}
-                    alt="Crop preview"
-                    className="max-w-none w-full h-full object-cover"
-                  />
-                </div>
-                {/* Circular Mask Guide */}
-                <div className="absolute inset-0 border-2 border-dashed border-white/70 rounded-full pointer-events-none" />
-              </div>
-
-              {/* Crop Controls */}
-              <div className="space-y-4 bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
-                {/* Zoom Control */}
-                <div className="space-y-1">
-                  <div className="flex justify-between text-xs font-semibold text-slate-700">
-                    <span className="flex items-center gap-1"><ZoomIn className="w-3.5 h-3.5 text-orange-600" /> Zoom Level</span>
-                    <span>{cropZoom.toFixed(1)}x</span>
-                  </div>
-                  <input
-                    type="range"
-                    min="0.5"
-                    max="3.0"
-                    step="0.1"
-                    value={cropZoom}
-                    onChange={(e) => setCropZoom(parseFloat(e.target.value))}
-                    className="w-full accent-orange-600 h-2 bg-slate-200 rounded-lg cursor-pointer"
-                  />
-                </div>
-
-                {/* Horizontal Shift */}
-                <div className="space-y-1">
-                  <div className="flex justify-between text-xs font-semibold text-slate-700">
-                    <span>Move Horizontal (X)</span>
-                    <span>{cropOffsetX}px</span>
-                  </div>
-                  <input
-                    type="range"
-                    min="-100"
-                    max="100"
-                    step="5"
-                    value={cropOffsetX}
-                    onChange={(e) => setCropOffsetX(parseInt(e.target.value))}
-                    className="w-full accent-orange-600 h-2 bg-slate-200 rounded-lg cursor-pointer"
-                  />
-                </div>
-
-                {/* Vertical Shift */}
-                <div className="space-y-1">
-                  <div className="flex justify-between text-xs font-semibold text-slate-700">
-                    <span>Move Vertical (Y)</span>
-                    <span>{cropOffsetY}px</span>
-                  </div>
-                  <input
-                    type="range"
-                    min="-100"
-                    max="100"
-                    step="5"
-                    value={cropOffsetY}
-                    onChange={(e) => setCropOffsetY(parseInt(e.target.value))}
-                    className="w-full accent-orange-600 h-2 bg-slate-200 rounded-lg cursor-pointer"
-                  />
-                </div>
-
-                {/* Rotate Button */}
-                <div className="flex justify-end pt-1">
-                  <button
-                    type="button"
-                    onClick={() => setCropRotation((prev) => (prev + 90) % 360)}
-                    className="px-3 py-1.5 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg flex items-center gap-1.5 transition-colors"
-                  >
-                    <RotateCw className="w-3.5 h-3.5 text-orange-600" /> Rotate 90°
-                  </button>
-                </div>
+                  draggable={false}
+                />
               </div>
             </div>
 
-            {/* Modal Actions */}
-            <div className="px-5 py-4 bg-white border-t border-slate-100 flex items-center justify-end gap-3">
-              <button
-                type="button"
-                disabled={isUploadingAvatar}
-                onClick={() => {
-                  setCropModalOpen(false);
-                  setRawImageSrc(null);
-                }}
-                className="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl transition-colors"
-              >
-                Cancel
-              </button>
-              <button
-                type="button"
-                disabled={isUploadingAvatar}
-                onClick={handleApplyCropAndUpload}
-                className="px-5 py-2 text-xs font-bold text-white bg-orange-600 hover:bg-orange-700 rounded-xl shadow-md flex items-center gap-2 transition-all disabled:opacity-50"
-              >
-                {isUploadingAvatar ? (
-                  <>
-                    <Loader2 className="w-4 h-4 animate-spin" /> Uploading Cropped Photo...
-                  </>
-                ) : (
-                  <>
-                    <Crop className="w-4 h-4" /> Save & Set Profile Photo
-                  </>
-                )}
-              </button>
+            <div className="p-6 bg-white border-t border-slate-100 space-y-6">
+              <div className="space-y-4">
+                <div className="flex items-center gap-4">
+                  <span className="text-xs font-bold text-slate-500 uppercase tracking-wider w-16">
+                    Scale
+                  </span>
+                  <input
+                    type="range"
+                    min="0.1"
+                    max="3"
+                    step="0.05"
+                    value={cropZoom}
+                    onChange={(e) => setCropZoom(parseFloat(e.target.value))}
+                    className="flex-1 h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-orange-600"
+                  />
+                  <span className="text-xs font-mono font-medium text-slate-400 w-8 text-right">
+                    {Math.round(cropZoom * 100)}%
+                  </span>
+                </div>
+                
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="flex items-center gap-3 bg-slate-50 p-2 rounded-xl border border-slate-100">
+                    <button onClick={() => setCropOffsetX(prev => prev - 10)} className="p-2 hover:bg-white rounded-lg shadow-sm border border-slate-200">&larr;</button>
+                    <span className="text-xs font-bold text-slate-500 text-center flex-1">X: {cropOffsetX}</span>
+                    <button onClick={() => setCropOffsetX(prev => prev + 10)} className="p-2 hover:bg-white rounded-lg shadow-sm border border-slate-200">&rarr;</button>
+                  </div>
+                  <div className="flex items-center gap-3 bg-slate-50 p-2 rounded-xl border border-slate-100">
+                    <button onClick={() => setCropOffsetY(prev => prev - 10)} className="p-2 hover:bg-white rounded-lg shadow-sm border border-slate-200">&uarr;</button>
+                    <span className="text-xs font-bold text-slate-500 text-center flex-1">Y: {cropOffsetY}</span>
+                    <button onClick={() => setCropOffsetY(prev => prev + 10)} className="p-2 hover:bg-white rounded-lg shadow-sm border border-slate-200">&darr;</button>
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-100">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setCropModalOpen(false);
+                    setRawImageSrc(null);
+                  }}
+                  className="px-6 py-2.5 text-sm font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition-colors"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="button"
+                  disabled={isUploadingAvatar}
+                  onClick={handleApplyCropAndUpload}
+                  className="px-8 py-2.5 text-sm font-bold text-white bg-orange-600 hover:bg-orange-700 rounded-xl shadow-md shadow-orange-600/20 flex items-center gap-2 transition-all disabled:opacity-50"
+                >
+                  {isUploadingAvatar ? "Uploading..." : "Save Photo"}
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -1654,7 +1098,10 @@ const PanditDashboard = () => {
           reasonMessage="Add money to your Pandit wallet."
         />
       )}
-    </div>
+
+
+      <Toaster position="top-right" />
+    </>
   );
 };
 

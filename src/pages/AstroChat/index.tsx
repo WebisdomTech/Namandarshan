@@ -591,11 +591,6 @@ const AstroChat = () => {
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
   }, [messages]);
 
-  useEffect(() => {
-    return () => {
-      void finalizeSession();
-    };
-  }, [finalizeSession]);
 
   const sendMessage = (textOverride?: string) => {
     if (isStartingSession || !roomId) {
@@ -747,6 +742,14 @@ const AstroChat = () => {
         <div className="mx-auto flex min-h-0 w-full max-w-5xl flex-1 flex-col">
           <div className="flex shrink-0 flex-col gap-3 rounded-t-xl border bg-white p-3 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-4">
             <div className="flex min-w-0 items-center gap-3">
+              <button
+                type="button"
+                onClick={() => navigate(isPandit ? "/pandit-dashboard" : "/devotee-dashboard", { replace: true })}
+                className="shrink-0 p-2 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded-full transition-colors mr-1"
+                title="Back to Dashboard"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+              </button>
               <img
                 src={chatHeaderPerson.avatar}
                 alt={chatHeaderPerson.name}

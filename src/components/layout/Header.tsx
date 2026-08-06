@@ -89,7 +89,7 @@ const Header = () => {
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16 md:h-20">
           {/* Logo */}
-          <Link to="/" className="flex flex-col items-center leading-none">
+          <Link to={user?.role === "pandit" || user?.role === "astrologer" ? "/pandit-dashboard" : "/"} className="flex flex-col items-center leading-none">
             <img src={namanLogo} alt="Naman" className="h-10 md:h-14 w-auto object-contain" />
             <span className="text-[5.5px] md:text-[7.5px] font-bold text-primary uppercase tracking-[0.05em] mt-0.5 whitespace-nowrap opacity-80 scale-95 origin-center">
               Seva • Suvidha • Samarpan

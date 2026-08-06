@@ -157,7 +157,10 @@ const SEO = ({
             <meta property="twitter:description" content={metaDescription} />
             <meta property="twitter:image" content={image} />
 
-            {/* Server-side canonical is handled by Vercel Edge Middleware to ensure compliance with strict crawling rules */}
+            {/* Canonical Tag for SEO Tools */}
+            {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+
+            {/* Server-side canonical is also handled by Vercel Edge Middleware */}
 
             {/* Global Organization Schema */}
             <script type="application/ld+json">
