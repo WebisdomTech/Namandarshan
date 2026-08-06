@@ -336,7 +336,13 @@ const PanditDashboard = () => {
   const { socket, isConnected } = useSocket();
   const { balance, refreshBalance } = useWallet();
   const [showRecharge, setShowRecharge] = useState(false);
-  const [activeTab, setActiveTab] = useState("dashboard");
+  const activeTab = searchParams.get("tab") || "dashboard";
+  const setActiveTab = (tab: string) => {
+    setSearchParams((prev) => {
+      prev.set("tab", tab);
+      return prev;
+    }, { replace: true });
+  };
 
   // Profile Image Crop State
   const [cropModalOpen, setCropModalOpen] = useState(false);
@@ -641,7 +647,7 @@ const PanditDashboard = () => {
       });
 
       if (hasNew) {
-        setTimeout(playNotificationSound, 0);
+        // Only play sound on direct socket events to avoid ringing on page load/refresh
       }
 
       return next;
@@ -1099,8 +1105,6 @@ const PanditDashboard = () => {
         />
       )}
 
-
-      <Toaster position="top-right" />
     </>
   );
 };
