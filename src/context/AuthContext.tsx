@@ -280,6 +280,19 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     };
 
     const logoutUser = () => {
+        const token = localStorage.getItem('userToken');
+        if (token && user && ['pandit', 'astrologer'].includes(user.role || '')) {
+            // Optimistically set the availability status to offline on the server
+            fetch(getApiUrl("/api/pandit-dashboard/status"), {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json",
+                    Authorization: `Bearer ${token}`
+                },
+                body: JSON.stringify({ status: "offline" })
+            }).catch(e => console.error("Failed to set offline status on logout", e));
+        }
+
         setIsUserAuthenticated(false);
         setUser(null);
         localStorage.removeItem('userToken');

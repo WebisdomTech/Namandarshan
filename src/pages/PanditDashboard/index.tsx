@@ -568,10 +568,10 @@ const PanditDashboard = () => {
   const currentPanditId = String(profile?.id || user?._id || data?.scope.panditId || "").trim();
 
   useEffect(() => {
-    if (socket && currentPanditId) {
+    if (socket && currentPanditId && user) {
       socket.emit("pandit:register_online", { panditId: currentPanditId, email: user?.email });
     }
-  }, [socket, currentPanditId, user?.email]);
+  }, [socket, currentPanditId, user]);
 
   const updateAvailabilityStatus = async (nextStatus: "online" | "busy" | "offline") => {
     const token = localStorage.getItem("userToken");
