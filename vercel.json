@@ -439,7 +439,8 @@
     },
     {
       "source": "/tour/badrinath-temple",
-      "destination": "/"
+      "destination": "/temples/badrinath-temple",
+      "permanent": true
     },
     {
       "source": "/tour/kalighat-kali-temple",
@@ -493,7 +494,8 @@
     },
     {
       "source": "/tour/kamakhyay-temple",
-      "destination": "/"
+      "destination": "/temples",
+      "permanent": true
     },
     {
       "source": "/tour/tara-temple-tarapith",
@@ -561,8 +563,9 @@
       "permanent": true
     },
     {
-      "source": "/product",
-      "destination": "/"
+      "source": "/product/(.*)",
+      "destination": "/temples",
+      "permanent": true
     },
     {
       "source": "/airavatesvara-temple",
