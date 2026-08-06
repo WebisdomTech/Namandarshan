@@ -561,8 +561,9 @@
       "permanent": true
     },
     {
-      "source": "/product",
-      "destination": "/"
+      "source": "/product/:match*",
+      "destination": "/temples",
+      "permanent": true
     },
     {
       "source": "/airavatesvara-temple",
@@ -1929,6 +1930,12 @@
     {
       "source": "/travel-category/swaminarayan-akshardham-mandir/feed/",
       "destination": "/api/gone"
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
     }
   ]
 }
