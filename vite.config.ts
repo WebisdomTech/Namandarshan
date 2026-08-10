@@ -48,7 +48,7 @@ export default defineConfig(({ mode }) => ({
           'vendor-react': ['react', 'react-dom', 'react-router-dom', 'react-helmet-async'],
           'vendor-ui': ['framer-motion', 'lucide-react', 'tailwindcss-animate', 'sonner'],
           'vendor-utils': ['date-fns', 'zod', 'clsx', 'tailwind-merge'],
-          'vendor-services': ['@tanstack/react-query', 'axios', 'socket.io-client', '@react-oauth/google']
+          'vendor-services': ['@tanstack/react-query', 'socket.io-client', '@react-oauth/google']
         }
       }
     }
