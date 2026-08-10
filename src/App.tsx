@@ -60,6 +60,7 @@ const AiYatraPlanner = React.lazy(() => import("./pages/AiYatraPlanner"));
 const Login = React.lazy(() => import("./pages/Login"));
 const ThankYou = React.lazy(() => import("./pages/ThankYou"));
 const NotFound = React.lazy(() => import("./pages/NotFound"));
+const EarlyAccess = React.lazy(() => import("./pages/EarlyAccess"));
 const TempleDetails = React.lazy(() => import("./pages/Temples/TempleDetails"));
 const SuggestTemple = React.lazy(() => import("./pages/Temples/SuggestTemple"));
 const NewTemplesPage = React.lazy(
@@ -359,6 +360,7 @@ const App = () => {
                         <Route path="/kanwar-yatra-2026/stays/city/:city" element={<KanwarYatraStays />} />
                         <Route path="/kanwar-yatra-2026/stays/:slug" element={<KanwarYatraStayDetails />} />
                         <Route path="/" element={<Index />} />
+                        <Route path="/app-early-access" element={<EarlyAccess />} />
                         <Route
                           path="/exclusive-temple-darshan-packeges"
                           element={<ExclusivePackages />}

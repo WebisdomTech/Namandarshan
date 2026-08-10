@@ -252,7 +252,6 @@ const Header = () => {
               </div>
             </div>
 
-            {/* Devotee Wall Link */}
             <Link
               to="/devotee-wall"
               className={`font-medium transition-colors ${location.pathname === "/devotee-wall"
@@ -263,6 +262,19 @@ const Header = () => {
                 }`}
             >
               Sanatan Wall
+            </Link>
+            
+            {/* App Link */}
+            <Link
+              to="/app-early-access"
+              className={`font-medium transition-colors ${location.pathname === "/app-early-access"
+                ? "text-divine-blue font-semibold"
+                : isAtTop
+                  ? "text-primary-foreground hover:text-divine-blue"
+                  : "text-primary-foreground/90 hover:text-primary-foreground"
+                }`}
+            >
+              App
             </Link>
           </div>
         </div>
@@ -399,13 +411,23 @@ const Header = () => {
               {/* Mobile Devotee Wall Link */}
               <Link
                 to="/devotee-wall"
-                className={`px-4 py-3 rounded-lg transition-colors font-medium ${location.pathname === "/devotee-wall"
-                  ? "bg-secondary text-primary font-bold"
-                  : "text-foreground hover:bg-secondary"
+                className={`text-lg font-medium py-2 px-4 ${location.pathname === "/devotee-wall"
+                  ? "text-divine-blue bg-secondary"
+                  : "text-slate-800 hover:bg-secondary"
                   }`}
                 onClick={() => setIsMenuOpen(false)}
               >
                 Sanatan Wall
+              </Link>
+              <Link
+                to="/app-early-access"
+                className={`text-lg font-medium py-2 px-4 ${location.pathname === "/app-early-access"
+                  ? "text-divine-blue bg-secondary"
+                  : "text-slate-800 hover:bg-secondary"
+                  }`}
+                onClick={() => setIsMenuOpen(false)}
+              >
+                App
               </Link>
 
               <hr className="my-2 border-border" />
