@@ -1,4 +1,4 @@
-import { createRoot } from "react-dom/client";
+import { createRoot, hydrateRoot } from "react-dom/client";
 import App from "./App.tsx";
 import "./index.css";
 import { initializeNativeApp } from "./services/native";
@@ -6,6 +6,11 @@ import { initializeNativeApp } from "./services/native";
 // Initialize native Capacitor plugins (Status bar, Splash screen)
 initializeNativeApp();
 
-createRoot(document.getElementById("root")!).render(
-  <App />
-);
+const rootElement = document.getElementById("root")!;
+const AppProvider = <App />;
+
+if (rootElement.hasChildNodes()) {
+  hydrateRoot(rootElement, AppProvider);
+} else {
+  createRoot(rootElement).render(AppProvider);
+}

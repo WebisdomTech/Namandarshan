@@ -45,6 +45,8 @@ const DarshanBookingPage = () => {
             navigate("/darshan/padmanabhaswamy-temple-vipdarshan", { replace: true });
         } else if (slug === "sabarimala-temple-vipdarshan") {
             navigate("/darshan/sabarimala-sastha-temple-pathanamthitta-vipdarshan", { replace: true });
+        } else if (slug === "dwarkadhish-darshan-vipdarshan") {
+            navigate("/darshan/dwarkadhish-darshan-assistance", { replace: true });
         }
     }, [slug, navigate]);
 

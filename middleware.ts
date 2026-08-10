@@ -224,7 +224,7 @@ export const config = {
   ],
 };
 
-export default function middleware(request: Request) {
+export default async function middleware(request: Request) {
   const url = new URL(request.url);
   let path = url.pathname;
 
@@ -266,6 +266,157 @@ export default function middleware(request: Request) {
 
   // Construct the absolute canonical URL using HTTPS
   const canonicalUrl = `https://namandarshan.com${path === '' ? '/' : path}`;
+
+  // Check if request is from a bot
+  const userAgent = request.headers.get('user-agent') || '';
+  const isBot = /googlebot|bingbot|yandexbot|duckduckbot|slurp|baiduspider|twitterbot|facebookexternalhit|linkedinbot|embedly|quora link preview|showyoubot|outbrain|pinterest\/0\.|pinterestbot|slackbot|vkShare|W3C_Validator|whatsapp/i.test(userAgent);
+
+  if (isBot) {
+    // Static Routes Map for root listing pages
+    const staticSeoMap: Record<string, any> = {
+      '/darshan': {
+        title: 'Book VIP Temple Darshan Passes & Tours | Naman Darshan',
+        description: 'Explore our exclusive VIP darshan packages for major temples across India. Fast-track entry, guided tours, and premium spiritual experiences.',
+        h1: 'VIP Temple Darshan Packages',
+        content: '<h2>Our Premium Darshan Services</h2><p>Discover our comprehensive VIP temple darshan services, offering priority access, guided assistance, and seamless spiritual journeys across India\'s most revered pilgrimage sites.</p>'
+      },
+      '/temples': {
+        title: 'Explore Major Hindu Temples in India | Naman Darshan',
+        description: 'Discover the history, timings, and significance of India\'s most revered Hindu temples. Plan your pilgrimage with Naman Darshan.',
+        h1: 'Discover Sacred Temples of India',
+        content: '<h2>Explore Top Pilgrimage Destinations</h2><p>Explore an extensive directory of sacred Hindu temples across India. Learn about temple history, architecture, opening timings, and spiritual significance before your visit.</p>'
+      },
+      '/puja': {
+        title: 'Online Puja Booking & Pandit Services | Naman Darshan',
+        description: 'Book authentic online pujas, yagnas, and rituals performed by expert pandits at holy sites across India. Live streaming available.',
+        h1: 'Book Authentic Online Pujas',
+        content: '<h2>Professional Pandit Services</h2><p>Perform sacred Hindu rituals, pujas, and yagnas remotely with our verified pandits. Receive divine blessings and recorded videos of your personalized online puja ceremonies.</p>'
+      }
+    };
+
+    let seoData = null;
+    
+    // Check if it's an exact match for a static listing route
+    if (staticSeoMap[path]) {
+      seoData = {
+        title: staticSeoMap[path].title,
+        description: staticSeoMap[path].description,
+        h1: staticSeoMap[path].h1,
+        content: staticSeoMap[path].content
+      };
+    } else {
+      // Dynamic Routes Handling
+      let apiUrl = null;
+      let type = null;
+      
+      if (path.startsWith('/darshan/') && path.split('/').length > 2) {
+        const slug = path.split('/')[2];
+        if (slug) {
+          apiUrl = `https://api.namandarshan.com/api/darshan/${slug}`;
+          type = 'darshan';
+        }
+      } else if (path.startsWith('/temples/') && path.split('/').length > 2) {
+        const slug = path.split('/')[2];
+        if (slug) {
+          apiUrl = `https://api.namandarshan.com/api/temples/${slug}`;
+          type = 'temple';
+        }
+      } else if (path.startsWith('/puja/') && path.split('/').length > 2) {
+        const slug = path.split('/')[2];
+        if (slug) {
+          apiUrl = `https://api.namandarshan.com/api/pujas/${slug}`;
+          type = 'puja';
+        }
+      }
+
+      if (apiUrl) {
+        try {
+          const apiRes = await fetch(apiUrl);
+          if (apiRes.ok) {
+            let data = await apiRes.json();
+            if (data && data.data && !data.name && !data.title) {
+              data = data.data;
+            }
+
+            if (data && (data.name || data.title)) {
+              const title = data.seoTitle || data.name || data.title || "Naman Darshan";
+              const description = data.seoDescription || data.description || "Book your divine experience.";
+              
+              let structuredDataHtml = '';
+              if (data.structuredData) {
+                 const sd = typeof data.structuredData === 'string' ? data.structuredData : JSON.stringify(data.structuredData);
+                 if (!sd.includes('<script')) {
+                   structuredDataHtml = `<script type="application/ld+json">${sd}</script>`;
+                 } else {
+                   structuredDataHtml = sd;
+                 }
+              }
+
+              seoData = {
+                title,
+                description,
+                h1: title,
+                content: `
+                  <p>${description}</p>
+                  ${data.historyArchitectureDesc ? `<p>${data.historyArchitectureDesc}</p>` : ''}
+                  ${data.services?.description ? `<p>${data.services.description}</p>` : ''}
+                `,
+                image: data.image || "https://namandarshan.com/assets/logo.png",
+                keywords: data.seoKeywords || "temple, darshan, puja",
+                structuredDataHtml
+              };
+            }
+          }
+        } catch (e) {
+          console.error("Bot API fetch failed:", e);
+        }
+      }
+    }
+
+    // Render HTML if seoData was populated
+    if (seoData) {
+      const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>${seoData.title}</title>
+    <meta name="description" content="${seoData.description}" />
+    <meta name="keywords" content="${seoData.keywords || 'naman darshan, temple, puja'}" />
+    <meta property="og:title" content="${seoData.title}" />
+    <meta property="og:description" content="${seoData.description}" />
+    <meta property="og:image" content="${seoData.image || 'https://namandarshan.com/assets/logo.png'}" />
+    <meta property="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="${canonicalUrl}" />
+    ${seoData.structuredDataHtml || ''}
+</head>
+<body>
+    <div id="root">
+        <div class="seo-ssr-content">
+            <h1>${seoData.h1}</h1>
+            ${seoData.content}
+            <div class="legal-disclaimer">
+                <p>Disclaimer: Naman Darshan is an independent facilitator and does NOT provide direct VIP Darshan from temple boards. We organize travel, guided assistance, and related services for devotees.</p>
+            </div>
+            <nav class="internal-links">
+                <a href="/">Home</a>
+                <a href="/darshan">VIP Darshan</a>
+                <a href="/temples">Temples</a>
+                <a href="/puja">Online Puja</a>
+            </nav>
+        </div>
+    </div>
+</body>
+</html>`;
+      return new Response(html, {
+        status: 200,
+        headers: {
+          'Content-Type': 'text/html; charset=utf-8',
+          'Cache-Control': 's-maxage=86400, stale-while-revalidate'
+        }
+      });
+    }
+  }
 
   // Use next() from @vercel/edge to forward the request and modify response headers
   const response = next();

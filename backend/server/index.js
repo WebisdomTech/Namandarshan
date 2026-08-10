@@ -546,6 +546,25 @@ const initializeRoutes = () => {
             ${structuredData}
         `;
 
+    // SEO Body injection for bots
+    if (data) {
+      let faqsHtml = "";
+      if (data.faqs && Array.isArray(data.faqs)) {
+        faqsHtml = "<h2>FAQs</h2>" + data.faqs.map((f) => `<h3>${f.question}</h3><p>${f.answer}</p>`).join("");
+      }
+      
+      const seoBody = `
+        <div id="seo-content" style="display:none; visibility:hidden;">
+          <h1>${data.name || title}</h1>
+          <h2>About</h2>
+          <p>${data.description || description}</p>
+          ${data.scheduleDescription ? `<h2>Timings</h2><p>${data.scheduleDescription}</p>` : ""}
+          ${faqsHtml}
+        </div>
+      `;
+      cleanHtml = cleanHtml.replace('<div id="root"></div>', `${seoBody}<div id="root"></div>`);
+    }
+
     return cleanHtml.replace("</head>", `${metaTags}</head>`);
   };
 

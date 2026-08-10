@@ -318,7 +318,7 @@ const HeroSection = () => {
           rel="preload"
           as="image"
           href="https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/9bc5ace563c3889cc2fac0d9b8a2acb2c769ef8a7896b3dfa03d0bcbad30adb4_v2svcw.png"
-          fetchPriority="high"
+          fetchpriority="high"
         />
         {/* Preload second slide image to ensure smooth transition */}
         <link
@@ -356,7 +356,7 @@ const HeroSection = () => {
                 className={`absolute inset-0 w-full h-full ${slide.imageClassName || "object-cover object-[center_35%]"}`}
                 style={slide.style || {}}
                 loading={index === 0 ? "eager" : "lazy"}
-                fetchPriority={index === 0 ? "high" : "low"}
+                fetchpriority={index === 0 ? "high" : "low"}
                 width={1920}
                 height={1080}
               />
