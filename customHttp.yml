@@ -1,0 +1,1282 @@
+customRules:
+  - source: "/news-and-events"
+    target: "/news-events"
+    status: 301
+  - source: "/blog/chhadimar-holi-gokul-guide"
+    target: "/blog/chhadimar-holi-gokul-2026-darshan-guide-tips"
+    status: 301
+  - source: "/blog/phalen-gaon-fire-holi-guide"
+    target: "/blog/phalen-gaon-ki-holi-2026-fire-ritual-travel-guide-tips"
+    status: 301
+  - source: "/blog/dauji-huranga-baldeo-guide"
+    target: "/blog/dauji-huranga-2026-baldeo-darshan-guide-tips"
+    status: 301
+  - source: "/blog/barsana-lathmar-holi-guide"
+    target: "/blog/lathmar-holi-barsana-2026-darshan-guide"
+    status: 301
+  - source: "/pandit-in-varanasi"
+    target: "/vedic-consultants"
+    status: 301
+  - source: "/shodashopachar-puja-kedarnath"
+    target: "/puja/shodashopachar-puja"
+    status: 301
+  - source: "/kashi-vishwanath-temple-varanasi"
+    target: "/temples/kashi-vishwanath-temple"
+    status: 301
+  - source: "/trimbakeshwar-jyotirlinga-nashik-maharashtra"
+    target: "/temples/trimbakeshwar-jyotirlinga-temple"
+    status: 301
+  - source: "/ranganathaswamy-temple"
+    target: "/temples/sri-ranganathaswamy-temple"
+    status: 301
+  - source: "/chamundeshwari-temple"
+    target: "/temples/chamundeshwari-temple"
+    status: 301
+  - source: "/dakshineswar-kali-temple"
+    target: "/temples/dakshineswar-kali-temple"
+    status: 301
+  - source: "/shree-somnath-jyotirling-temple"
+    target: "/temples/shree-somnath-jyotirling-temple"
+    status: 301
+  - source: "/kedarnath-temple"
+    target: "/temples/kedarnath-temple"
+    status: 301
+  - source: "/kashi-vishwanath-temple"
+    target: "/temples/kashi-vishwanath-temple"
+    status: 301
+  - source: "/the-golden-temple"
+    target: "/temples/golden-temple-amritsar"
+    status: 301
+  - source: "/mehandipur-balaji-temple/"
+    target: "/temples/mehandipur-balaji-temple"
+    status: 301
+  - source: "/lingaraj-temple-bhubaneswar-odisha/"
+    target: "/temples/lingaraj-temple"
+    status: 301
+  - source: "/vindhyachal-temple-mirzapur/"
+    target: "/temples/vindhyachal-temple"
+    status: 301
+  - source: "/temples/sri-malyadri-lakshmi-narasimha-swamy/"
+    target: "/temples/sri-malyadri-lakshmi-narasimha-swamy-temple"
+    status: 301
+  - source: "/temples/sri-malyadri-lakshmi-narasimha-swamy"
+    target: "/temples/sri-malyadri-lakshmi-narasimha-swamy-temple"
+    status: 301
+  - source: "/prasadam/mata-vaishno-devi-prasad-prasadam/"
+    target: "/prasadam/mata-vaishno-devi"
+    status: 301
+  - source: "/prasadam/mata-vaishno-devi-prasad-prasadam"
+    target: "/prasadam/mata-vaishno-devi"
+    status: 301
+  - source: "/darshan/mahakaleshwar-vipdarshan/"
+    target: "/darshan/mahakaleshwar-jyotirlinga-ujjain-vipdarshan"
+    status: 301
+  - source: "/darshan/mahakaleshwar-vipdarshan"
+    target: "/darshan/mahakaleshwar-jyotirlinga-ujjain-vipdarshan"
+    status: 301
+  - source: "/darshan/baidyanath-dham-temple-vipdarshan/"
+    target: "/darshan/baidyanath-dham-temple-darshan-vipdarshan"
+    status: 301
+  - source: "/darshan/baidyanath-dham-temple-vipdarshan"
+    target: "/darshan/baidyanath-dham-temple-darshan-vipdarshan"
+    status: 301
+  - source: "/darshan/baidyanath-dham-temple-darshan/"
+    target: "/darshan/baidyanath-dham-temple-darshan-vipdarshan"
+    status: 301
+  - source: "/darshan/baidyanath-dham-temple-darshan"
+    target: "/darshan/baidyanath-dham-temple-darshan-vipdarshan"
+    status: 301
+  - source: "/darshan/ram-mandir-darshan/"
+    target: "/darshan/ram-mandir-vipdarshan"
+    status: 301
+  - source: "/darshan/ram-mandir-darshan"
+    target: "/darshan/ram-mandir-vipdarshan"
+    status: 301
+  - source: "/darshan/mansa-devi-temple-vip-vipdarshan/"
+    target: "/darshan/mansa-devi-temple-vipdarshan"
+    status: 301
+  - source: "/darshan/mansa-devi-temple-vip-vipdarshan"
+    target: "/darshan/mansa-devi-temple-vipdarshan"
+    status: 301
+  - source: "/temples/khatu-shyam-ji-temple-rajasthan---complete-guide-for-devotees-temple"
+    target: "/temples/khatu-shyam-ji-temple-rajasthan-complete-guide-for-devotees-temple"
+    status: 301
+  - source: "/temples/sri-lakshmi-narasimha-swamy-devasthanam"
+    target: "/temples/sri-lakshmi-narasimha-swamy-temple"
+    status: 301
+  - source: "/temples/shri-ram-janmabhoomi-teerth-kshetra"
+    target: "/temples/ram-janmabhoomi-temple"
+    status: 301
+  - source: "/temples/sri-koteswara-siddeshwara-swamy"
+    target: "/temples/kotilingala-temple"
+    status: 301
+  - source: "/prasadam/the-most-traditional-and-sacred-offering-is-the-neelkanth-maha-prasad-dry-fruit-mishri--panchamrit-and-bael-patra-wood-apple-leaves-prasadam"
+    target: "/prasadam/shree-neelkanth-mahadev-temple-bhang-prasad"
+    status: 301
+  - source: "/darshan/sri-potuluri-veera-brahmendra-swamy-vipdarshan"
+    target: "/darshan/sri-potuluri-veera-brahmendra-swamy-matam-vipdarshan"
+    status: 301
+  - source: "/darshan/padmanabha-swamy-temple-vipdarshan"
+    target: "/darshan/padmanabhaswamy-temple-vipdarshan"
+    status: 301
+  - source: "/darshan/sabarimala-temple-vipdarshan"
+    target: "/darshan/sabarimala-sastha-temple-pathanamthitta-vipdarshan"
+    status: 301
+  - source: "/temples/shri-kshetra-dharmasthala-manjunatha-swamy"
+    target: "/temples/shri-kshetra-dharmasthala-temple"
+    status: 301
+  - source: "/temples/mahakaleshwar-darshan"
+    target: "/temples/mahakaleshwar-jyotirlinga-temple"
+    status: 301
+  - source: "/temples/shree-neelkanth-mahadev"
+    target: "/temples/neelkanth-mahadev-temple"
+    status: 301
+  - source: "/shree-neelkanth-mahadev"
+    target: "/temples/neelkanth-mahadev-temple"
+    status: 301
+  - source: "/temples/jhandewalan-mandir-delhi"
+    target: "/temples/jhandewalan-temple"
+    status: 301
+  - source: "/jhandewalan-mandir-delhi"
+    target: "/temples/jhandewalan-temple"
+    status: 301
+  - source: "/temples/shree-somnath-jyotirlinga"
+    target: "/temples/shree-somnath-jyotirling-temple"
+    status: 301
+  - source: "/shree-somnath-jyotirlinga"
+    target: "/temples/shree-somnath-jyotirling-temple"
+    status: 301
+  - source: "/temples/shri-nageshwar-jyotirlinga"
+    target: "/temples/nageshwar-jyotirlinga-temple"
+    status: 301
+  - source: "/shri-nageshwar-jyotirlinga"
+    target: "/temples/nageshwar-jyotirlinga-temple"
+    status: 301
+  - source: "/media/aarti/maa-saraswati-aarti-om-jai-veene-wali"
+    target: "/bhajan-aarti/maa-saraswati-aarti-hindi-lyrics"
+    status: 301
+  - source: "/bhajan-aarti/maa-saraswati-aarti-om-jai-veene-wali"
+    target: "/bhajan-aarti/maa-saraswati-aarti-hindi-lyrics"
+    status: 301
+  - source: "/media/aarti/solah-shukrawar-vidhi-anusar-lyrics"
+    target: "/bhajan-aarti"
+    status: 301
+  - source: "/bhajan-aarti/solah-shukrawar-vidhi-anusar-lyrics"
+    target: "/bhajan-aarti"
+    status: 301
+  - source: "/media/aarti/:slug"
+    target: "/bhajan-aarti/:slug"
+    status: 301
+  - source: "/media/aarti"
+    target: "/bhajan-aarti"
+    status: 301
+  - source: "/accommodation/hotel/detail/:dharamshala_name"
+    target: "/yatra/hotels/detail/:dharamshala_name"
+    status: 301
+  - source: "/accommodation/hotel/:temple_name/:dharamshala_name"
+    target: "/yatra/hotels/:temple_name/:dharamshala_name"
+    status: 301
+  - source: "/accommodation/hotel/:slug"
+    target: "/yatra/hotels/:slug"
+    status: 301
+  - source: "/accommodation/hotel"
+    target: "/yatra/hotels"
+    status: 301
+  - source: "/accommodation/ashram/detail/:dharamshala_name"
+    target: "/yatra/ashrams/detail/:dharamshala_name"
+    status: 301
+  - source: "/accommodation/ashram/:temple_name/:dharamshala_name"
+    target: "/yatra/ashrams/:temple_name/:dharamshala_name"
+    status: 301
+  - source: "/accommodation/ashram/:slug"
+    target: "/yatra/ashrams/:slug"
+    status: 301
+  - source: "/accommodation/ashram"
+    target: "/yatra/ashrams"
+    status: 301
+  - source: "/accommodation/dharamshala/detail/:dharamshala_name"
+    target: "/yatra/dharamshalas/detail/:dharamshala_name"
+    status: 301
+  - source: "/accommodation/dharamshala/:temple_name/:dharamshala_name"
+    target: "/yatra/dharamshalas/:temple_name/:dharamshala_name"
+    status: 301
+  - source: "/accommodation/dharamshala/:slug"
+    target: "/yatra/dharamshalas/:slug"
+    status: 301
+  - source: "/accommodation/dharamshala"
+    target: "/yatra/dharamshalas"
+    status: 301
+  - source: "/dharamshala"
+    target: "/yatra/dharamshalas"
+    status: 301
+  - source: "/accommodation"
+    target: "/yatra/dharamshalas"
+    status: 301
+  - source: "/sitemap_index.xml"
+    target: "/sitemap.xml"
+    status: 301
+  - source: "/pandit-in-somnath"
+    target: "/vedic-consultants"
+    status: 301
+  - source: "/pandit-in-bhimashankar"
+    target: "/vedic-consultants"
+    status: 301
+  - source: "/tour/kedarnath-platinum-yatra-package"
+    target: "/exclusive-temple-darshan-packeges"
+    status: 301
+  - source: "/tour/airavatesvara-temple"
+    target: "/temples/airavatesvara-temple"
+    status: 301
+  - source: "/tour/kashi-vishwanath-temple"
+    target: "/temples/kashi-vishwanath-temple"
+    status: 301
+  - source: "/travel/parasnath-digambar-jain-temple"
+    target: "/temples/parasnath-digambar-jain-temple"
+    status: 301
+  - source: "/package/vrindavan-yatra"
+    target: "/vrindavan-yatra"
+    status: 301
+  - source: "/tour/parasnath-digambar-jain-temple"
+    target: "/temples/parasnath-digambar-jain-temple"
+    status: 301
+  - source: "/tour/badrinath-temple"
+    target: "/"
+    status: 302
+  - source: "/tour/kalighat-kali-temple"
+    target: "/temples/kalighat-kali-temple"
+    status: 301
+  - source: "/travel/mahakaleshwar-jyotirlinga"
+    target: "/temples/mahakaleshwar-jyotirlinga-temple"
+    status: 301
+  - source: "/travel/vindhyachal-temple"
+    target: "/temples/vindhyachal-temple"
+    status: 301
+  - source: "/travel-category/neelkanth-mahadev-temple"
+    target: "/temples/neelkanth-mahadev-temple"
+    status: 301
+  - source: "/tour/siddhivinayak-temple"
+    target: "/temples/siddhivinayak-temple"
+    status: 301
+  - source: "/travel-category/tara-temple"
+    target: "/temples/tara-temple"
+    status: 301
+  - source: "/tour/ranganathaswamy-temple"
+    target: "/temples/ranganathaswamy-temple"
+    status: 301
+  - source: "/tour/shree-somnath-jyotirling-temple"
+    target: "/temples/shree-somnath-jyotirling-temple"
+    status: 301
+  - source: "/tour/thillai-nataraja-temple-chidambaram-tamil-nadu"
+    target: "/temples/thillai-nataraja-temple"
+    status: 301
+  - source: "/tour/dwarkadhish-temple"
+    target: "/temples/dwarkadhish-temple"
+    status: 301
+  - source: "/tour/kamakhyay-temple"
+    target: "/"
+    status: 302
+  - source: "/tour/tara-temple-tarapith"
+    target: "/temples/tara-temple"
+    status: 301
+  - source: "/tour/dakshineswar-kali-temple"
+    target: "/temples/dakshineswar-kali-temple"
+    status: 301
+  - source: "/tour/vindhyachal-temple"
+    target: "/temples/vindhyachal-temple"
+    status: 301
+  - source: "/travel-category/swaminarayan-akshardham-mandir"
+    target: "/temples/swaminarayan-akshardham-mandir-temple"
+    status: 301
+  - source: "/tour/gangotri-temple"
+    target: "/temples/gangotri-temple"
+    status: 301
+  - source: "/travel/bhimashankar-temple"
+    target: "/temples/bhimashankar-jyotirlinga-temple"
+    status: 301
+  - source: "/travel-category/padmanabhaswamy-temple"
+    target: "/temples/padmanabhaswamy-temple"
+    status: 301
+  - source: "/tour/chamundeshwari-temple"
+    target: "/temples/chamundeshwari-temple"
+    status: 301
+  - source: "/tour/sabarimala-sastha-temple"
+    target: "/temples/sabarimala-temple"
+    status: 301
+  - source: "/tour/naina-devi-temple"
+    target: "/temples/naina-devi-temple"
+    status: 301
+  - source: "/tour/mahakaleshwar-jyotirlinga"
+    target: "/temples/mahakaleshwar-jyotirlinga-temple"
+    status: 301
+  - source: "/tour/banke-bihari-temple"
+    target: "/temples/banke-bihari-temple"
+    status: 301
+  - source: "/tour/neelkanth-mahadev-temple"
+    target: "/temples/neelkanth-mahadev-temple"
+    status: 301
+  - source: "/product/:match*"
+    target: "/temples"
+    status: 301
+  - source: "/airavatesvara-temple"
+    target: "/temples/airavatesvara-temple"
+    status: 301
+  - source: "/mahakaleshwar-darshan"
+    target: "/temples/mahakaleshwar-jyotirlinga-temple"
+    status: 301
+  - source: "/vindhyachal-temple-mirzapur"
+    target: "/temples/vindhyachal-temple-mirzapur"
+    status: 301
+  - source: "/thillai-nataraja-temple"
+    target: "/temples/thillai-nataraja-temple"
+    status: 301
+  - source: "/kanyakumari-bhagavathy-amman-temple"
+    target: "/temples/kanyakumari-bhagavathy-amman-temple"
+    status: 301
+  - source: "/palani-murugan-temple"
+    target: "/temples/palani-murugan-temple"
+    status: 301
+  - source: "/jagannath-temple"
+    target: "/temples/jagannath-temple"
+    status: 301
+  - source: "/dwarkadhish-temple"
+    target: "/temples/dwarkadhish-temple"
+    status: 301
+  - source: "/buy-mata-vaishno-devi-prasadam-online"
+    target: "/temples/buy-mata-vaishno-devi-prasadam-online"
+    status: 301
+  - source: "/penchalakona-lakshmi-narasimha-swamy-temple-puja"
+    target: "/puja/Penchalakona-Lakshmi-Narasimha-swamy-Nithyakalyanotsavam"
+    status: 301
+  - source: "/sabarimala-sastha-temple"
+    target: "/temples/sabarimala-sastha-temple"
+    status: 301
+  - source: "/vaishno-devi-temple"
+    target: "/temples/vaishno-devi-temple"
+    status: 301
+  - source: "/live-darshan-ram-mandir"
+    target: "/temples/live-darshan-ram-mandir"
+    status: 301
+  - source: "/kalighat-kali-temple"
+    target: "/temples/kalighat-kali-temple"
+    status: 301
+  - source: "/live-darshan-mahakaleshwar"
+    target: "/temples/live-darshan-mahakaleshwar"
+    status: 301
+  - source: "/badrinath-temple"
+    target: "/temples/badrinath-temple"
+    status: 301
+  - source: "/mahapuja-at-bhimashankar"
+    target: "/puja"
+    status: 301
+  - source: "/tara-temple-tarapith"
+    target: "/temples/tara-temple-tarapith"
+    status: 301
+  - source: "/temple/sri-potuluri-veera-brahmendra-swamy-matam-vipdarshan"
+    target: "/darshan/sri-potuluri-veera-brahmendra-swamy-matam-vipdarshan"
+    status: 301
+  - source: "/palitana-jain-tirth-temple"
+    target: "/temples/palitana-jain-tirth-temple"
+    status: 301
+  - source: "/bhimashankar-jyotirlinga"
+    target: "/temples/bhimashankar-jyotirlinga"
+    status: 301
+  - source: "/live-darshan-golden-temple"
+    target: "/live-darshan/golden-temple"
+    status: 301
+  - source: "/vip-darshan-package"
+    target: "/darshan"
+    status: 301
+  - source: "/live-darshan-kedarnath"
+    target: "/live-darshan/kedarnath-temple"
+    status: 301
+  - source: "/gangotri-temple"
+    target: "/temples/gangotri-temple"
+    status: 301
+  - source: "/virupaksha-temple"
+    target: "/temples/virupaksha-temple"
+    status: 301
+  - source: "/parasnath-digambar-jain-temple"
+    target: "/temples/parasnath-digambar-jain-temple"
+    status: 301
+  - source: "/sri-venkateswara-swami-temple"
+    target: "/temples/sri-venkateswara-swami-temple"
+    status: 301
+  - source: "/dwarkadhish-darshan"
+    target: "/temples/dwarkadhish-darshan"
+    status: 301
+  - source: "/banke-bihari-temple"
+    target: "/temples/banke-bihari-temple"
+    status: 301
+  - source: "/adiyogi-shiva-temple"
+    target: "/temples/adiyogi-shiva-temple"
+    status: 301
+  - source: "/puja-rituals"
+    target: "/puja"
+    status: 301
+  - source: "/panditji"
+    target: "/vedic-consultants"
+    status: 301
+  - source: "/sri-venkateswara-swami-temple-tirumala"
+    target: "/temples/sri-venkateswara-swami-temple"
+    status: 301
+  - source: "/puja/%20/linga-bhairavi-devi-abhishekam-puja"
+    target: "/puja/linga-bhairavi-devi-abhishekam-puja"
+    status: 301
+  - source: "/prasadam/malyadri-lakshmi-narasimha-swamy-temple-prasadam"
+    target: "/prasadam/sri-malyadri-lakshmi-narasimha-swamy-temple-prasadam"
+    status: 301
+  - source: "/badrinath-seva-maha-abhishek-shringar-vip-darshan"
+    target: "/darshan/badrinath-temple-darshan-vipdarshan"
+    status: 301
+  - source: "/travel/laxhminarayan-temple-birla-mandir"
+    target: "/temples/laxhminarayan-temple-birla-mandir-temple"
+    status: 301
+  - source: "/jyotirlinga"
+    target: "/temples"
+    status: 301
+  - source: "/pandit-in-dwarka"
+    target: "/vedic-consultants"
+    status: 301
+  - source: "/bhimashankar-panchopchar-puja"
+    target: "/puja"
+    status: 301
+  - source: "/bhimashankar-rudrabhishek-puja"
+    target: "/puja/shiv-rudrabhishek"
+    status: 301
+  - source: "/temples/gangotri-temple"
+    target: "/temples/gangotri-temple"
+    status: 301
+  - source: "/varadharaja-perumal-temple"
+    target: "/temples/varadharaja-perumal-temple"
+    status: 301
+  - source: "/naina-devi-temple"
+    target: "/temples/naina-devi-temple"
+    status: 301
+  - source: "/lingaraj-temple-bhubaneswar-odisha"
+    target: "/temples/lingaraj-temple"
+    status: 301
+  - source: "/darshan/kalighat-kali-temple-vipdarshan"
+    target: "/darshan/kalighat-kali-temple-darshan-vipdarshan"
+    status: 301
+  - source: "/mehandipur-balaji-temple"
+    target: "/temples/mehandipur-balaji-temple"
+    status: 301
+  - source: "/temples/belur-math"
+    target: "/temples/belur-math-temple"
+    status: 301
+  - source: "/pitra-dosh-nivaran-puja-in-haridwar"
+    target: "/puja"
+    status: 301
+  - source: "/siddhivinayak-temple-mumbai"
+    target: "/temples/siddhivinayak-temple"
+    status: 301
+  - source: "/temples/nand-bhavan-temple--huranga-holi-temple"
+    target: "/temples/nand-bhavan-temple-huranga-holi-temple"
+    status: 301
+  - source: "/kedarnath-yatra-package"
+    target: "/ayodhya-yatra"
+    status: 301
+  - source: "/darshan/omkareshwar-temple-vipdarshan"
+    target: "/darshan/omkareshwar-jyotirlinga-darshan-vipdarshan"
+    status: 301
+  - source: "/ramanathaswamy-temple"
+    target: "/temples/ramanathaswamy-temple"
+    status: 301
+  - source: "/darshan/omkareshwar-jyotirlinga-vipdarshan"
+    target: "/darshan/omkareshwar-jyotirlinga-darshan-vipdarshan"
+    status: 301
+  - source: "/panchamrut-abhishek-at-bhimashankar-temple"
+    target: "/puja/shiv-rudrabhishek"
+    status: 301
+  - source: "/mahakaleshwar-jyotirlinga"
+    target: "/temples/mahakaleshwar-jyotirlinga-temple"
+    status: 301
+  - source: "/temple"
+    target: "/temples"
+    status: 301
+  - source: "/kedarnath_blog"
+    target: "/blog/chardham-yatra-medical-tips-packing-guide"
+    status: 301
+  - source: "/swaminarayan-akshardham-mandir"
+    target: "/temples/swaminarayan-akshardham-mandir-temple"
+    status: 301
+  - source: "/buy-tirupati-prasadam-online"
+    target: "/prasadam/tirupati-balaji-laddu-prasadam"
+    status: 301
+  - source: "/travel/kashi-vishwanath-temple"
+    target: "/temples/kashi-vishwanath-temple"
+    status: 301
+  - source: "/temples/47"
+    target: "/temples"
+    status: 301
+  - source: "/travel/ram-janmabhoomi-2-2-2"
+    target: "/temples/ram-janmabhoomi-temple"
+    status: 301
+  - source: "/travel-category/kashi-vishwanath-temple"
+    target: "/temples/kashi-vishwanath-temple"
+    status: 301
+  - source: "/packages01"
+    target: "/yatra"
+    status: 301
+  - source: "/ayodhya-yatra-package"
+    target: "/ayodhya-yatra"
+    status: 301
+  - source: "/ram-mandir-darshan"
+    target: "/darshan/ram-mandir-darshan-vipdarshan"
+    status: 301
+  - source: "/buy-ram-mandir-prasad-online"
+    target: "/prasadam/ram-mandir-prasad-prasadam"
+    status: 301
+  - source: "/travel/varadharaja-perumal"
+    target: "/temples/varadharaja-perumal-temple"
+    status: 301
+  - source: "/buy-jagannath-puri-mahaprasad-online"
+    target: "/prasadam/jagannath-puri-khaja-temple"
+    status: 301
+  - source: "/travel/birla-mandir-hyderabad-telangana"
+    target: "/temples/birla-mandir-temple"
+    status: 301
+  - source: "/baidyanath-dham-temple-darshan"
+    target: "/darshan/baidyanath-dham-temple-darshan-vipdarshan"
+    status: 301
+  - source: "/the-golden-temple-2"
+    target: "/temples/the-golden-temple"
+    status: 301
+  - source: "/yamunotri-temple"
+    target: "/temples/yamunotri-temple"
+    status: 301
+  - source: "/guruvayur-temple"
+    target: "/temples/guruvayur-temple"
+    status: 301
+  - source: "/sai-baba-mandir"
+    target: "/temples/sai-baba-mandir-temple"
+    status: 301
+  - source: "/buy-mahakaleshwar-ujjain-prasadam-online"
+    target: "/prasadam/mahakaleshwar-prasad-prasadam"
+    status: 301
+  - source: "/travel/gangotri-temple"
+    target: "/temples/gangotri-temple"
+    status: 301
+  - source: "/darshan-booking"
+    target: "/darshan"
+    status: 301
+  - source: "/travel/ram-janmabhoomi"
+    target: "/temples/ram-janmabhoomi-temple"
+    status: 301
+  - source: "/pujas_/shri-maha-laxhmi-mata-puja"
+    target: "/puja/shri-maha-laxhmi-mata-puja"
+    status: 301
+  - source: "/pujas_/maha-shakti-tridevi-puja"
+    target: "/puja/maha-shakti-tridevi-puja"
+    status: 301
+  - source: "/pujas_/sunderkand-path"
+    target: "/puja/sunderkand-paath-ayodhya-booking"
+    status: 301
+  - source: "/sai_baba_blog"
+    target: "/blog/shirdi-sai-baba-11-vachan-promises-meaning"
+    status: 301
+  - source: "/travel/shree-somnath-jyotirling-temple/"
+    target: /404
+    status: 404
+  - source: "/travel-category/platinum-yatra-package"
+    target: /404
+    status: 404
+  - source: "/travel-category/platinum-yatra-package/"
+    target: /404
+    status: 404
+  - source: "/elementor-hf/kashi-vishwanath-temple"
+    target: /404
+    status: 404
+  - source: "/elementor-hf/kashi-vishwanath-temple/"
+    target: /404
+    status: 404
+  - source: "/travel/shree-kashi-vishwanath-darshan-tour"
+    target: /404
+    status: 404
+  - source: "/travel/shree-kashi-vishwanath-darshan-tour/"
+    target: /404
+    status: 404
+  - source: "/yatra/ashrams/ram-mandir"
+    target: /404
+    status: 404
+  - source: "/travel/sabarimala-sastha-temple"
+    target: /404
+    status: 404
+  - source: "/travel/sabarimala-sastha-temple/"
+    target: /404
+    status: 404
+  - source: "/travel/shree-somnath-jyotirling-temple"
+    target: /404
+    status: 404
+  - source: "/darshan/mahakaleshwar-jyotirlinga"
+    target: /404
+    status: 404
+  - source: "/yatra/dharamshalas/kedarnath"
+    target: /404
+    status: 404
+  - source: "/contact"
+    target: /404
+    status: 404
+  - source: "/the-golden-temple/"
+    target: /404
+    status: 404
+  - source: "/pages"
+    target: /404
+    status: 404
+  - source: "/pages/"
+    target: /404
+    status: 404
+  - source: "/find-2/"
+    target: /404
+    status: 404
+  - source: "/elementor-hf/home1"
+    target: /404
+    status: 404
+  - source: "/travel-category/baidyanath-temple/feed/"
+    target: /404
+    status: 404
+  - source: "/travel-category/guruvayur-temple/feed"
+    target: /404
+    status: 404
+  - source: "/travel-category/guruvayur-temple/feed/"
+    target: /404
+    status: 404
+  - source: "/travel-category/udupi-sri-krishna-matha"
+    target: /404
+    status: 404
+  - source: "/travel-category/udupi-sri-krishna-matha/"
+    target: /404
+    status: 404
+  - source: "/yatra/dharamshalas/tirupati-balaji"
+    target: /404
+    status: 404
+  - source: "/travel/kamakhyay-temple"
+    target: /404
+    status: 404
+  - source: "/elementor-hf/home1/"
+    target: /404
+    status: 404
+  - source: "/tour/shodashopachar-puja-kedarnath"
+    target: /404
+    status: 404
+  - source: "/tour/shodashopachar-puja-kedarnath/"
+    target: /404
+    status: 404
+  - source: "/kashi-vishwanath-temple"
+    target: /404
+    status: 404
+  - source: "/travel/airavatesvara-temple/"
+    target: /404
+    status: 404
+  - source: "/shodashopachar-puja-kedarnath"
+    target: /404
+    status: 404
+  - source: "/kedarnath-temple"
+    target: /404
+    status: 404
+  - source: "/kedarnath-temple/"
+    target: /404
+    status: 404
+  - source: "/shodashopachar-puja-kedarnath/"
+    target: /404
+    status: 404
+  - source: "/travel-category/kalighat-kali-temple"
+    target: /404
+    status: 404
+  - source: "/travel-category/kalighat-kali-temple/"
+    target: /404
+    status: 404
+  - source: "/travel/neelkanth-mahadev-temple"
+    target: /404
+    status: 404
+  - source: "/travel/neelkanth-mahadev-temple/"
+    target: /404
+    status: 404
+  - source: "/travel-category/adiyogi-shiva-temple"
+    target: /404
+    status: 404
+  - source: "/travel-category/adiyogi-shiva-temple/"
+    target: /404
+    status: 404
+  - source: "/travel/guruvayur-temple-guruvayur-kerala"
+    target: /404
+    status: 404
+  - source: "/travel/guruvayur-temple-guruvayur-kerala/"
+    target: /404
+    status: 404
+  - source: "/the-kamakhya-temple-3"
+    target: /404
+    status: 404
+  - source: "/the-kamakhya-temple-3/"
+    target: /404
+    status: 404
+  - source: "/tour/trimbakeshwar-jyotirlinga/"
+    target: /404
+    status: 404
+  - source: "/shree-somnath-jyotirling-temple"
+    target: /404
+    status: 404
+  - source: "/wp-includes/js/tinymce"
+    target: /404
+    status: 404
+  - source: "/dakshineswar-kali-temple/"
+    target: /404
+    status: 404
+  - source: "/shree-somnath-jyotirling-temple/"
+    target: /404
+    status: 404
+  - source: "/chamundeshwari-temple"
+    target: /404
+    status: 404
+  - source: "/chamundeshwari-temple/"
+    target: /404
+    status: 404
+  - source: "/birla-mandir/"
+    target: /404
+    status: 404
+  - source: "/wp-json/elementskit/v1/"
+    target: /404
+    status: 404
+  - source: "/wp-admin/admin-ajax.php"
+    target: /404
+    status: 404
+  - source: "/meenakshi-temple/"
+    target: /404
+    status: 404
+  - source: "/baidyanath-temple/"
+    target: /404
+    status: 404
+  - source: "/belur-math-howrah/"
+    target: /404
+    status: 404
+  - source: "/trinetra_ganesh_temple/"
+    target: /404
+    status: 404
+  - source: "/live-darshan-jagannath/"
+    target: /404
+    status: 404
+  - source: "/travel-category/iskcon-mayapur"
+    target: /404
+    status: 404
+  - source: "/travel-category/iskcon-mayapur/"
+    target: /404
+    status: 404
+  - source: "/penchalakona-lakshmi-narasimha-swamy-temple-prasadam"
+    target: /404
+    status: 404
+  - source: "/ttbm_guide/shamim"
+    target: /404
+    status: 404
+  - source: "/kanipakam-varasiddhi-vinayaka-swamy-temple-puja"
+    target: /404
+    status: 404
+  - source: "/uttarakhand-prasadam"
+    target: /404
+    status: 404
+  - source: "/neelkanth-mahadev-prasadam-online"
+    target: /404
+    status: 404
+  - source: "/travel-category/chamundeshwari-temple"
+    target: /404
+    status: 404
+  - source: "/travel-category/chamundeshwari-temple/"
+    target: /404
+    status: 404
+  - source: "/travel/ramanathaswamy-temple"
+    target: /404
+    status: 404
+  - source: "/travel/ramanathaswamy-temple/"
+    target: /404
+    status: 404
+  - source: "/travel/meenakshi-temple"
+    target: /404
+    status: 404
+  - source: "/malyadri-lakshmi-narasimha-swamy-temple-prasadam"
+    target: /404
+    status: 404
+  - source: "/pandit-in-haridwar"
+    target: /404
+    status: 404
+  - source: "/ram-bhakti-utsav-at-ram-mandir-ayodhya-winter-darshan"
+    target: /404
+    status: 404
+  - source: "/ram-bhakti-utsav-at-ram-mandir-ayodhya-winter-darshan/"
+    target: /404
+    status: 404
+  - source: "/linga-bhairavi-temple-coimbatore-darshan"
+    target: /404
+    status: 404
+  - source: "/travel/adiyogi-shiva-temple/"
+    target: /404
+    status: 404
+  - source: "/temples/vaishno-devi-temple/-"
+    target: /404
+    status: 404
+  - source: "/tirupati-balaji-temple-devotional-darshan-experience-winter-season/"
+    target: /404
+    status: 404
+  - source: "/travel/jagannath-yatra-packages/"
+    target: /404
+    status: 404
+  - source: "/chandi-devi-temple-vip-darshan-haridwar"
+    target: /404
+    status: 404
+  - source: "/Effortless"
+    target: /404
+    status: 404
+  - source: "/kanipakam-varasiddhi-vinayaka-swamy-temple-prasadam"
+    target: /404
+    status: 404
+  - source: "/malyadri-lakshmi-narasimha-swamy-temple-puja"
+    target: /404
+    status: 404
+  - source: "/bhitargaon-temple-vip-darshan-kanpur"
+    target: /404
+    status: 404
+  - source: "/uttarakhand-temple"
+    target: /404
+    status: 404
+  - source: "/add-ons/"
+    target: /404
+    status: 404
+  - source: "/vaishno-devi-temple/-"
+    target: /404
+    status: 404
+  - source: "/5-lingaraj-temple-bhubaneswar-odisha/"
+    target: /404
+    status: 404
+  - source: "/uttar-pradesh-temple"
+    target: /404
+    status: 404
+  - source: "/orchid-grid-2/"
+    target: /404
+    status: 404
+  - source: "/lotus-grid-2/"
+    target: /404
+    status: 404
+  - source: "/my-trips-login/"
+    target: /404
+    status: 404
+  - source: "/blog/barsana-lathmar-holi-guide"
+    target: /404
+    status: 404
+  - source: "/badrinath-temple-darshan-2026-timings-vip-pass"
+    target: /404
+    status: 404
+  - source: "/travel-organizer/jagannath-yatra-packages/"
+    target: /404
+    status: 404
+  - source: "/travel/sai-baba-mandir/"
+    target: /404
+    status: 404
+  - source: "/ttbm_places/alexanderplatz-alexa/"
+    target: /404
+    status: 404
+  - source: "/ttbm_places/rotes-rathaus-neptune-fountain/"
+    target: /404
+    status: 404
+  - source: "/travel-category/thillai-nataraja-temple/"
+    target: /404
+    status: 404
+  - source: "/our-accommodations/"
+    target: /404
+    status: 404
+  - source: "/ttbm_guide/sumon/"
+    target: /404
+    status: 404
+  - source: "/travel/jagannath-temple/"
+    target: /404
+    status: 404
+  - source: "/travel/virupaksha-temple-hampi-karnataka/"
+    target: /404
+    status: 404
+  - source: "/mahakal_blog/"
+    target: /404
+    status: 404
+  - source: "/category/news1/"
+    target: /404
+    status: 404
+  - source: "/pandit-in-trimbakeshwar/"
+    target: /404
+    status: 404
+  - source: "/mata-vaishno-devi-2/"
+    target: /404
+    status: 404
+  - source: "/travel/lingaraj-temple/"
+    target: /404
+    status: 404
+  - source: "/travel/naina-devi-temple/"
+    target: /404
+    status: 404
+  - source: "/ranganathaswamy-temple/"
+    target: /404
+    status: 404
+  - source: "/iskon-mayapur/"
+    target: /404
+    status: 404
+  - source: "/travel/badrinath-temple/"
+    target: /404
+    status: 404
+  - source: "/trimbakeshwar-jyotirlinga-nashik-maharashtra/"
+    target: /404
+    status: 404
+  - source: "/uttarakhand-temples"
+    target: /404
+    status: 404
+  - source: "/neelkanth-mahadev-temple-vip-darshan-rishikesh"
+    target: /404
+    status: 404
+  - source: "/travel/virupaksha-temple/"
+    target: /404
+    status: 404
+  - source: "/travel-category/guruvayur-temple/"
+    target: /404
+    status: 404
+  - source: "/travel/kedarnath-yatra-package/"
+    target: /404
+    status: 404
+  - source: "/crm-login/"
+    target: /404
+    status: 404
+  - source: "/travel/swaminarayan-akshardham-mandir/"
+    target: /404
+    status: 404
+  - source: "/travel-category/lingaraj-temple/"
+    target: /404
+    status: 404
+  - source: "/puja-booking-online/"
+    target: /404
+    status: 404
+  - source: "/travel/pandit-mayur-ratnakar-kodilkar/"
+    target: /404
+    status: 404
+  - source: "/pandit-in-omkareshwar/"
+    target: /404
+    status: 404
+  - source: "/kashi-darshan/"
+    target: /404
+    status: 404
+  - source: "/travel-category/airavatesvara-temple/"
+    target: /404
+    status: 404
+  - source: "/travel-category/parasnath-digambar-jain-temple/feed/"
+    target: /404
+    status: 404
+  - source: "/travel-category/vindhyachal-temple/"
+    target: /404
+    status: 404
+  - source: "/category/uncategorized/"
+    target: /404
+    status: 404
+  - source: "/travel-category/sri-venkateswara-swami-temple/"
+    target: /404
+    status: 404
+  - source: "/news-and-events/"
+    target: /404
+    status: 404
+  - source: "/travel/birla-mandir/"
+    target: /404
+    status: 404
+  - source: "/pages-2/"
+    target: /404
+    status: 404
+  - source: "/ttbm_tour_tag/bhimashankar-rudrabhishek-puja/"
+    target: /404
+    status: 404
+  - source: "/travel/shirdi-yatra-packages/"
+    target: /404
+    status: 404
+  - source: "/pandit-in-ujjain/"
+    target: /404
+    status: 404
+  - source: "/elementor-hf/home1-2/"
+    target: /404
+    status: 404
+  - source: "/ttbm_places/brandenburger-tor/"
+    target: /404
+    status: 404
+  - source: "/crm-logout/"
+    target: /404
+    status: 404
+  - source: "/penchalakona-lakshmi-narasimha-swamy-temple-darshan"
+    target: /404
+    status: 404
+  - source: "/book-panditji/"
+    target: /404
+    status: 404
+  - source: "/travel-category/dakshineswar-kali-temple/"
+    target: /404
+    status: 404
+  - source: "/pandit-in-deoghar/"
+    target: /404
+    status: 404
+  - source: "/travel/ayodhya-yatra-packages/"
+    target: /404
+    status: 404
+  - source: "/travel-category/palani-murugan-temple/"
+    target: /404
+    status: 404
+  - source: "/travel-category/ramanathaswamy-temple/"
+    target: /404
+    status: 404
+  - source: "/live-darshan-badrinath/"
+    target: /404
+    status: 404
+  - source: "/travel/kanyakumari-amman-temple/"
+    target: /404
+    status: 404
+  - source: "/travel-category/trimbakeshwar-jyotirlinga/"
+    target: /404
+    status: 404
+  - source: "/wp-content/plugins/:path*"
+    target: /404
+    status: 404
+  - source: "/malyadri-lakshmi-narasimha-swamy-temple-darshan"
+    target: /404
+    status: 404
+  - source: "/kanipakam-varasiddhi-vinayaka-swamy-temple-darshan"
+    target: /404
+    status: 404
+  - source: "/travel/padmanabhaswamy-temple/"
+    target: /404
+    status: 404
+  - source: "/blog/golden-temple-yatra/feed/"
+    target: /404
+    status: 404
+  - source: "/travel/mehandipur-balaji-temple/"
+    target: /404
+    status: 404
+  - source: "/travel-category/varadharaja-perumal-temple/"
+    target: /404
+    status: 404
+  - source: "/pandit-in-haridwar/"
+    target: /404
+    status: 404
+  - source: "/2024/02/14/golden-temple-yatra/"
+    target: /404
+    status: 404
+  - source: "/blog/golden-temple-yatra/"
+    target: /404
+    status: 404
+  - source: "/erp-subscription/"
+    target: /404
+    status: 404
+  - source: "/ayodhya"
+    target: /404
+    status: 404
+  - source: "/tour/kedarnath-yatra-package/"
+    target: /404
+    status: 404
+  - source: "/yatra_testing/"
+    target: /404
+    status: 404
+  - source: "/travel-category/baidyanath-temple/"
+    target: /404
+    status: 404
+  - source: "/tour/"
+    target: /404
+    status: 404
+  - source: "/tour/yamunotri-temple/"
+    target: /404
+    status: 404
+  - source: "/tour/kedarnath-temple/"
+    target: /404
+    status: 404
+  - source: "/testing/"
+    target: /404
+    status: 404
+  - source: "/travel/banke-bihari-temple/"
+    target: /404
+    status: 404
+  - source: "/travel-category/parasnath-digambar-jain-temple/"
+    target: /404
+    status: 404
+  - source: "/travel/tara-temple-tarapith/"
+    target: /404
+    status: 404
+  - source: "/crm-dashboard/"
+    target: /404
+    status: 404
+  - source: "/travel/yamunotri-temple/"
+    target: /404
+    status: 404
+  - source: "/travel/belur-math/"
+    target: /404
+    status: 404
+  - source: "/travel-category/kanyakumari-bhagavathy-amman/"
+    target: /404
+    status: 404
+  - source: "/puja-booking/"
+    target: /404
+    status: 404
+  - source: "/tour/ayodhya-yatra-packages/"
+    target: /404
+    status: 404
+  - source: "/kashi-vishwanath-temple-varanasi/"
+    target: /404
+    status: 404
+  - source: "/tour/sri-venkateswara-swami-temple/"
+    target: /404
+    status: 404
+  - source: "/pandit-in-rameswaram/"
+    target: /404
+    status: 404
+  - source: "/package/ayodhya-yatra/"
+    target: /404
+    status: 404
+  - source: "/blog/dauji-huranga-baldeo-guide"
+    target: /404
+    status: 404
+  - source: "/blog/phalen-gaon-fire-holi-guide"
+    target: /404
+    status: 404
+  - source: "/blog/chhadimar-holi-gokul-guide"
+    target: /404
+    status: 404
+  - source: "/travel/kedarnath-platinum-yatra-package/"
+    target: /404
+    status: 404
+  - source: "/register/"
+    target: /404
+    status: 404
+  - source: "/tour/yamunotri-temple"
+    target: /404
+    status: 404
+  - source: "/admin-panel/"
+    target: /404
+    status: 404
+  - source: "/mahakaleshwar-temple-ujjain-shiva-bhakti-agni-rituals-winter-darshan/"
+    target: /404
+    status: 404
+  - source: "/your-booking-detail/"
+    target: /404
+    status: 404
+  - source: "/travel/laxminarayan-temple-birla-mandir/"
+    target: /404
+    status: 404
+  - source: "/travel-category/kashi-vishwanath-temple/feed/"
+    target: /404
+    status: 404
+  - source: "/jagannath_blog/"
+    target: /404
+    status: 404
+  - source: "/travel/dakshineswar-kali-temple/"
+    target: /404
+    status: 404
+  - source: "/travel-organizer/vrindavan-yatra-package/"
+    target: /404
+    status: 404
+  - source: "/travel-category/mehandipur-balaji-temple/"
+    target: /404
+    status: 404
+  - source: "/travel/chardham-yatra-packages/"
+    target: /404
+    status: 404
+  - source: "/travel-category/meenakshi-temple/"
+    target: /404
+    status: 404
+  - source: "/tour/the-golden-temple/"
+    target: /404
+    status: 404
+  - source: "/pandit-in-varanasi/"
+    target: /404
+    status: 404
+  - source: "/travel/baidyanath-temple/"
+    target: /404
+    status: 404
+  - source: "/travel-category/jagannath-temple/"
+    target: /404
+    status: 404
+  - source: "/packages-2/"
+    target: /404
+    status: 404
+  - source: "/travel/thillai-nataraja-temple-chidambaram-tamil-nadu/"
+    target: /404
+    status: 404
+  - source: "/live-darshan-golden/"
+    target: /404
+    status: 404
+  - source: "/travel/udupi-sri-krishna/"
+    target: /404
+    status: 404
+  - source: "/pandit-in-nashik/"
+    target: /404
+    status: 404
+  - source: "/pandit-in-rishikesh/"
+    target: /404
+    status: 404
+  - source: "/blog/padmanabhaswamy-temple-yatra/"
+    target: /404
+    status: 404
+  - source: "/travel/trimbakeshwar-jyotirlinga/"
+    target: /404
+    status: 404
+  - source: "/puja-booking"
+    target: /404
+    status: 404
+  - source: "/pandit-in-yamunotri/"
+    target: /404
+    status: 404
+  - source: "/ttbm_places/gendarmenmarkt-taubenstr/"
+    target: /404
+    status: 404
+  - source: "/travel-organizer/jagannath-yatra-packages/feed/"
+    target: /404
+    status: 404
+  - source: "/elementor-hf/home-duplicate-147/"
+    target: /404
+    status: 404
+  - source: "/puja_/"
+    target: /404
+    status: 404
+  - source: "/travel-category/iskcon-mayapur/feed/"
+    target: /404
+    status: 404
+  - source: "/crm-login"
+    target: /404
+    status: 404
+  - source: "/blog/mysteries-of-jagannath-puri"
+    target: /404
+    status: 404
+  - source: "/travel-category/platinum-yatra-package/feed/"
+    target: /404
+    status: 404
+  - source: "/travel-category/varadharaja-perumal-temple/feed/"
+    target: /404
+    status: 404
+  - source: "/travel/siddhivinayak-temple/"
+    target: /404
+    status: 404
+  - source: "/travel-category/udupi-sri-krishna-matha/feed/"
+    target: /404
+    status: 404
+  - source: "/travel/kalighat-kali-temple/"
+    target: /404
+    status: 404
+  - source: "/wp-admin/admin.php"
+    target: /404
+    status: 404
+  - source: "/travel-category/mahakaleshwar-jyotirlinga/feed/"
+    target: /404
+    status: 404
+  - source: "/tour/varadharaja-perumal/"
+    target: /404
+    status: 404
+  - source: "/tour/vaishno-devi-temple/"
+    target: /404
+    status: 404
+  - source: "/tour/chardham-yatra-packages/"
+    target: /404
+    status: 404
+  - source: "/travel-category/chamundeshwari-temple/feed/"
+    target: /404
+    status: 404
+  - source: "/product/68e36caf94276/feed/"
+    target: /404
+    status: 404
+  - source: "/travel-category/swaminarayan-akshardham-mandir/feed/"
+    target: /404
+    status: 404
+  - source: </^[^.]+$/>
+    target: /index.html
+    status: 200

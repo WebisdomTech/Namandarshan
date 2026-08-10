@@ -15,9 +15,9 @@ const fetchLinks = async (): Promise<AppLink[]> => {
     if (fetchPromise) return fetchPromise;
 
     fetchPromise = Promise.all([
-        fetch(getApiUrl('/api/darshan')).then(res => res.json()).catch(() => []),
-        fetch(getApiUrl('/api/pujas')).then(res => res.json()).catch(() => []),
-        fetch(getApiUrl('/api/blogs')).then(res => res.json()).catch(() => [])
+        fetch(getApiUrl('/api/darshan?fields=name,slug')).then(res => res.json()).catch(() => []),
+        fetch(getApiUrl('/api/pujas?fields=title,slug')).then(res => res.json()).catch(() => []),
+        fetch(getApiUrl('/api/blogs?fields=title,slug&limit=100')).then(res => res.json()).then(data => data.data || []).catch(() => [])
     ]).then(([darshans, pujas, blogs]) => {
         const links: AppLink[] = [];
 

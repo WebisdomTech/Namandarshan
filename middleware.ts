@@ -224,7 +224,7 @@ export const config = {
   ],
 };
 
-export default function middleware(request: Request) {
+export default async function middleware(request: Request) {
   const url = new URL(request.url);
   let path = url.pathname;
 
@@ -266,6 +266,103 @@ export default function middleware(request: Request) {
 
   // Construct the absolute canonical URL using HTTPS
   const canonicalUrl = `https://namandarshan.com${path === '' ? '/' : path}`;
+
+  // Check if request is from a bot
+  const userAgent = request.headers.get('user-agent') || '';
+  const isBot = /googlebot|bingbot|yandexbot|duckduckbot|slurp|baiduspider|twitterbot|facebookexternalhit|linkedinbot|embedly|quora link preview|showyoubot|outbrain|pinterest\/0\.|pinterestbot|slackbot|vkShare|W3C_Validator|whatsapp/i.test(userAgent);
+
+  if (isBot) {
+    let apiUrl = null;
+    let type = null;
+    
+    if (path.startsWith('/darshan/')) {
+      const slug = path.replace('/darshan/', '').split('/')[0];
+      if (slug) {
+        apiUrl = `https://api.namandarshan.com/api/darshan/${slug}`;
+        type = 'darshan';
+      }
+    } else if (path.startsWith('/temples/')) {
+      const slug = path.replace('/temples/', '').split('/')[0];
+      if (slug) {
+        // Handle logic for checking multiple slug variations on backend
+        apiUrl = `https://api.namandarshan.com/api/temples/${slug}`;
+        type = 'temple';
+      }
+    } else if (path.startsWith('/puja/')) {
+      const slug = path.replace('/puja/', '').split('/')[0];
+      if (slug) {
+        apiUrl = `https://api.namandarshan.com/api/pujas/${slug}`;
+        type = 'puja';
+      }
+    }
+
+    if (apiUrl) {
+      try {
+        const apiRes = await fetch(apiUrl);
+        if (apiRes.ok) {
+          let data = await apiRes.json();
+          // The API sometimes returns data under a .data property or root
+          if (data && data.data && !data.name && !data.title) {
+            data = data.data;
+          }
+
+          if (data && (data.name || data.title)) {
+            const title = data.seoTitle || data.name || data.title || "Naman Darshan";
+            const description = data.seoDescription || data.description || "Book your divine experience.";
+            const image = data.image || "https://namandarshan.com/assets/logo.png";
+            const keywords = data.seoKeywords || "temple, darshan, puja";
+            
+            let structuredDataHtml = '';
+            if (data.structuredData) {
+               const sd = typeof data.structuredData === 'string' ? data.structuredData : JSON.stringify(data.structuredData);
+               if (!sd.includes('<script')) {
+                 structuredDataHtml = `<script type="application/ld+json">${sd}</script>`;
+               } else {
+                 structuredDataHtml = sd;
+               }
+            }
+
+            const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>${title}</title>
+    <meta name="description" content="${description}" />
+    <meta name="keywords" content="${keywords}" />
+    <meta property="og:title" content="${title}" />
+    <meta property="og:description" content="${description}" />
+    <meta property="og:image" content="${image}" />
+    <meta property="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="${canonicalUrl}" />
+    ${structuredDataHtml}
+</head>
+<body>
+    <div id="root">
+        <div class="seo-ssr-content">
+            <h1>${title}</h1>
+            <p>${description}</p>
+            ${data.historyArchitectureDesc ? `<p>${data.historyArchitectureDesc}</p>` : ''}
+            ${data.services?.description ? `<p>${data.services.description}</p>` : ''}
+        </div>
+    </div>
+</body>
+</html>`;
+            return new Response(html, {
+              status: 200,
+              headers: {
+                'Content-Type': 'text/html; charset=utf-8',
+                'Cache-Control': 's-maxage=86400, stale-while-revalidate'
+              }
+            });
+          }
+        }
+      } catch (e) {
+        console.error("Bot rendering failed:", e);
+        // Fall back to normal next() response
+      }
+    }
+  }
 
   // Use next() from @vercel/edge to forward the request and modify response headers
   const response = next();
