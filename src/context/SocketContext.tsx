@@ -41,17 +41,23 @@ export const SocketProvider = ({ children }: { children: ReactNode }) => {
 
         socketInstance.on("connect", () => {
             setIsConnected(true);
-            console.log("[SocketContext] Connected to server:", socketInstance.id);
+            if (import.meta.env.DEV) {
+                console.log("[SocketContext] Connected to server:", socketInstance.id);
+            }
         });
 
         socketInstance.on("connect_error", (error) => {
-            console.error("[SocketContext] Connection Error:", error.message);
+            if (import.meta.env.DEV) {
+                console.error("[SocketContext] Connection Error:", error.message);
+            }
             setIsConnected(false);
         });
 
         socketInstance.on("disconnect", () => {
             setIsConnected(false);
-            console.log("[SocketContext] Disconnected from server.");
+            if (import.meta.env.DEV) {
+                console.log("[SocketContext] Disconnected from server.");
+            }
         });
 
         setSocket(socketInstance);

@@ -41,4 +41,28 @@ export default defineConfig(({ mode }) => ({
       "@": path.resolve(__dirname, "./src"),
     },
   },
+
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes('node_modules')) {
+            if (id.includes('react') || id.includes('react-dom') || id.includes('react-router')) {
+              return 'vendor-react';
+            }
+            if (id.includes('framer-motion') || id.includes('lucide-react') || id.includes('tailwind')) {
+              return 'vendor-ui';
+            }
+            if (id.includes('@tanstack/react-query') || id.includes('axios')) {
+              return 'vendor-data';
+            }
+            if (id.includes('@react-oauth/google') || id.includes('socket.io-client')) {
+              return 'vendor-services';
+            }
+            return 'vendor'; // All other node_modules
+          }
+        }
+      }
+    }
+  }
 }));

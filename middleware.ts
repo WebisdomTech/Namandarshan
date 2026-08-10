@@ -278,19 +278,19 @@ export default async function middleware(request: Request) {
         title: 'Book VIP Temple Darshan Passes & Tours | Naman Darshan',
         description: 'Explore our exclusive VIP darshan packages for major temples across India. Fast-track entry, guided tours, and premium spiritual experiences.',
         h1: 'VIP Temple Darshan Packages',
-        content: 'Discover our comprehensive VIP temple darshan services, offering priority access, guided assistance, and seamless spiritual journeys across India\'s most revered pilgrimage sites.'
+        content: '<h2>Our Premium Darshan Services</h2><p>Discover our comprehensive VIP temple darshan services, offering priority access, guided assistance, and seamless spiritual journeys across India\'s most revered pilgrimage sites.</p>'
       },
       '/temples': {
         title: 'Explore Major Hindu Temples in India | Naman Darshan',
         description: 'Discover the history, timings, and significance of India\'s most revered Hindu temples. Plan your pilgrimage with Naman Darshan.',
         h1: 'Discover Sacred Temples of India',
-        content: 'Explore an extensive directory of sacred Hindu temples across India. Learn about temple history, architecture, opening timings, and spiritual significance before your visit.'
+        content: '<h2>Explore Top Pilgrimage Destinations</h2><p>Explore an extensive directory of sacred Hindu temples across India. Learn about temple history, architecture, opening timings, and spiritual significance before your visit.</p>'
       },
       '/puja': {
         title: 'Online Puja Booking & Pandit Services | Naman Darshan',
         description: 'Book authentic online pujas, yagnas, and rituals performed by expert pandits at holy sites across India. Live streaming available.',
         h1: 'Book Authentic Online Pujas',
-        content: 'Perform sacred Hindu rituals, pujas, and yagnas remotely with our verified pandits. Receive divine blessings and recorded videos of your personalized online puja ceremonies.'
+        content: '<h2>Professional Pandit Services</h2><p>Perform sacred Hindu rituals, pujas, and yagnas remotely with our verified pandits. Receive divine blessings and recorded videos of your personalized online puja ceremonies.</p>'
       }
     };
 
@@ -302,7 +302,7 @@ export default async function middleware(request: Request) {
         title: staticSeoMap[path].title,
         description: staticSeoMap[path].description,
         h1: staticSeoMap[path].h1,
-        content: `<p>${staticSeoMap[path].content}</p>`
+        content: staticSeoMap[path].content
       };
     } else {
       // Dynamic Routes Handling
