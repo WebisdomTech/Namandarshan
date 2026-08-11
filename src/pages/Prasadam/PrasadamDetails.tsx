@@ -33,11 +33,7 @@ import { Helmet } from "react-helmet-async";
 import { useAuth } from "@/context/AuthContext";
 import { useFormAbandonmentTracker } from "@/hooks/useFormAbandonmentTracker";
 
-declare global {
-  interface Window {
-    Razorpay: any;
-  }
-}
+
 
 const PrasadamDetails = () => {
   const { slug: rawSlug } = useParams();
