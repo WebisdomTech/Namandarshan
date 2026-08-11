@@ -781,11 +781,6 @@
       "permanent": true
     },
     {
-      "source": "/temples/gangotri-temple",
-      "destination": "/temples/gangotri-temple",
-      "permanent": true
-    },
-    {
       "source": "/varadharaja-perumal-temple",
       "destination": "/temples/varadharaja-perumal-temple",
       "permanent": true
