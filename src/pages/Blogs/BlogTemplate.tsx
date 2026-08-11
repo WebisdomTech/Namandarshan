@@ -422,6 +422,7 @@ const BlogTemplate = () => {
                                         }
                                     `}</style>
                                     <div 
+                                        className="prose max-w-none"
                                         dangerouslySetInnerHTML={{ __html: processedContent }}
                                     />
                                 </div>

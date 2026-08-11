@@ -291,6 +291,18 @@ export default async function middleware(request: Request) {
         description: 'Book authentic online pujas, yagnas, and rituals performed by expert pandits at holy sites across India. Live streaming available.',
         h1: 'Book Authentic Online Pujas',
         content: '<h2>Professional Pandit Services</h2><p>Perform sacred Hindu rituals, pujas, and yagnas remotely with our verified pandits. Receive divine blessings and recorded videos of your personalized online puja ceremonies.</p>'
+      },
+      '/aaj-ki-tithi': {
+        title: 'Naman Calendar — Hindu Panchang Today',
+        description: 'Your daily Hindu Panchang with Tithi, Nakshatra, Yoga, Karana, Sunrise/Sunset, Rahu Kalam, Shubh Muhurat and upcoming festivals.',
+        h1: 'Hindu Panchang Today',
+        content: "<h2>Today's Panchang & Auspicious Timings</h2><p>Check the daily Hindu Panchang including Tithi, Nakshatra, Shubh Muhurat, Rahu Kalam, and daily astrology predictions to plan your spiritual activities.</p>"
+      },
+      '/blog/krishna-janmashtami-2026-date-puja-rituals': {
+        title: 'Krishna Janmashtami 2026: Date, Puja Vidhi, Significance, Rituals',
+        description: 'Celebrate Krishna Janmashtami 2026 with our complete guide. Find dates, Nishita puja muhurat, fasting rules, Dahi Handi rituals, and Krishna birth stories.',
+        h1: 'Krishna Janmashtami 2026 – Date, Puja Vidhi, Significance, Rituals',
+        content: "<h2>Krishna Janmashtami 2026 Guide</h2><p>Krishna Janmashtami is one of the most widely celebrated and spiritually significant festivals in Hinduism. The festival commemorates the birth anniversary of Lord Krishna, who is revered as the eighth incarnation of Lord Vishnu. Janmashtami is known by several names in different regions of India, including Krishnashtami, Gokulashtami, and Dahi Handi. Regardless of the name, the essence of the celebration remains the same—honoring the divine birth of Lord Krishna and remembering his teachings of love, righteousness, and devotion.</p>"
       }
     };
 
