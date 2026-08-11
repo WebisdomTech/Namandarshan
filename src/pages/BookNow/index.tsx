@@ -55,14 +55,14 @@ const BookNow = () => {
     fetchBookingDetails();
   }, []);
 
-  useEffect(() => {
-    if (!user || !orderDetail) return;
+  // useEffect(() => {
+  //   if (!user || !orderDetail) return;
 
-    if (user._id !== orderDetail.userId) {
-      toast.error("You are not authorized to view this booking.");
-      navigate("/", { replace: true });
-    }
-  }, [user, orderDetail, navigate]);
+  //   if (user._id !== orderDetail.userId) {
+  //     toast.error("You are not authorized to view this booking.");
+  //     navigate("/", { replace: true });
+  //   }
+  // }, [user, orderDetail, navigate]);
 
   const exploreServices = [
     {
@@ -242,8 +242,8 @@ const BookNow = () => {
               body: JSON.stringify({
                 orderId: id,
                 error: response.error,
-                razorpay_order_id: response.error.metadata.order_id,
-                razorpay_payment_id: response.error.metadata.payment_id,
+                razorpay_order_id: (response.error as any).metadata?.order_id,
+                razorpay_payment_id: (response.error as any).metadata?.payment_id,
               }),
             });
 
