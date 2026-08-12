@@ -23,6 +23,7 @@ import {
 import { toast } from "sonner";
 
 import { useAuth } from "@/context/AuthContext";
+import { getLoginUrl } from "@/utils/authRouting";
 import { useWallet } from "@/context/WalletContext";
 import { canStartConsultation } from "@/utils/consultationAccess";
 import {
@@ -142,7 +143,7 @@ const VedicConsultants = () => {
 
   const requireAccess = (pandit: PanditProfile) => {
     if (!isUserAuthenticated) {
-      navigate("/login?redirect=" + encodeURIComponent(location.pathname + location.search));
+      navigate(getLoginUrl(location), { replace: true });
       return false;
     }
 

@@ -110,8 +110,8 @@ const EarlyAccess = () => {
         description="Join the NamanDarshan App early-access list and be among the first to experience a better way to discover and connect with temples, spiritual experiences, and devotional services." 
       />
       
-      <div className="min-h-screen bg-gradient-to-br from-orange-50 to-white flex flex-col pt-16 sm:pt-20">
-        <div className="flex-grow flex items-center justify-center p-4 sm:p-6 md:p-8">
+      <div className="min-h-[90vh] bg-gradient-to-br from-orange-50 to-white flex flex-col pt-8 sm:pt-10">
+        <div className="flex-grow flex items-start justify-center p-4 sm:p-6 md:p-8">
           
           <div className="w-full max-w-6xl bg-white rounded-3xl shadow-2xl overflow-hidden flex flex-col-reverse lg:flex-row border border-orange-100">
             

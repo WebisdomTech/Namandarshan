@@ -6,6 +6,7 @@ import AstrologerCard from "@/components/astrologer/AstrologerCard";
 import AstroCallHeader from "@/components/layout/AstroCallHeader";
 import Footer from "@/components/layout/Footer";
 import { useAuth } from "@/context/AuthContext";
+import { getLoginUrl } from "@/utils/authRouting";
 import { useWallet } from "@/context/WalletContext";
 import { canStartConsultation } from "@/utils/consultationAccess";
 import {
@@ -78,7 +79,7 @@ export default function AstroCall() {
 
   const requireAccess = (pandit: PanditProfile, action: "chat" | "call") => {
     if (!isUserAuthenticated) {
-      navigate("/login?redirect=" + encodeURIComponent(location.pathname + location.search));
+      navigate(getLoginUrl(location), { replace: true });
       return false;
     }
 
@@ -155,7 +156,7 @@ export default function AstroCall() {
         onCallClick={() => {
           if (filteredPandits[0]) void startSession(filteredPandits[0], "call");
         }}
-        onLoginClick={() => navigate("/login?redirect=" + encodeURIComponent(location.pathname + location.search))}
+        onLoginClick={() => navigate(getLoginUrl(location), { replace: true })}
       />
 
       <div className="container mx-auto px-4 pb-20 pt-8">

@@ -12,12 +12,13 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "@/components/ui/use-toast";
 import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import { Offering } from "../data";
 import { X, Lock } from "lucide-react";
 import { getApiUrl } from "@/utils/api";
 
 import { useAuth } from "@/context/AuthContext";
+import { getLoginUrl } from "@/utils/authRouting";
 import { useFormAbandonmentTracker } from "@/hooks/useFormAbandonmentTracker";
 
 interface BookingModalProps {
@@ -33,6 +34,7 @@ const BookingModal = ({
 }: BookingModalProps) => {
   const { user } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
   const [formData, setFormData] = useState({
     name: "",
     whatsapp: "",
@@ -328,13 +330,10 @@ const BookingModal = ({
             </Button>
 
             <Button
-              onClick={() =>
-                navigate(
-                  `/login?redirect=${encodeURIComponent(
-                    window.location.pathname,
-                  )}`,
-                )
-              }
+              onClick={() => {
+                setLoginPopUp(false);
+                navigate(getLoginUrl(location), { replace: true });
+              }}
             >
               Login
             </Button>

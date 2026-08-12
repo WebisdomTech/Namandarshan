@@ -1,5 +1,6 @@
 import { Navigate, Outlet, useLocation } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext";
+import { getLoginUrl } from "@/utils/authRouting";
 
 const ProtectedRoute = ({
     redirectPath = "/login",
@@ -26,7 +27,8 @@ const ProtectedRoute = ({
     }
 
     if (!isAuthenticated) {
-        return <Navigate to={redirectPath} state={{ from: location }} replace />;
+        const targetPath = redirectPath === "/login" ? getLoginUrl(location) : redirectPath;
+        return <Navigate to={targetPath} state={{ from: location.pathname + location.search + location.hash }} replace />;
     }
 
     return <Outlet />;

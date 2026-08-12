@@ -3,6 +3,7 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import { useAuth } from "@/context/AuthContext";
+import { getLoginUrl } from "@/utils/authRouting";
 import { Button } from "@/components/ui/button";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import {
@@ -33,7 +34,7 @@ const MyTrips = () => {
     if (isLoading) return; // Wait for auth check to complete
 
     if (!isUserAuthenticated) {
-      navigate("/login");
+      navigate(getLoginUrl(location), { replace: true });
       return;
     }
 

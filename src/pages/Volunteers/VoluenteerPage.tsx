@@ -4,8 +4,9 @@ import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import Volunteerimg from "../../assets/Volunteerimg.png";
 import { Heart, Users, Sparkles, HelpingHand, Globe, Search, MessageSquare, Send, MapPin, Mail, User, Phone, Map, Flag, Calendar as CalendarIcon, ChevronRight, Lock } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext";
+import { getLoginUrl } from "@/utils/authRouting";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
@@ -33,6 +34,7 @@ const countries = [
 
 const VolunteerPage = () => {
     const { isUserAuthenticated, user } = useAuth();
+    const location = useLocation();
     const [selectedCountry, setSelectedCountry] = React.useState("India");
     const [selectedState, setSelectedState] = React.useState("");
     const [isSubmitting, setIsSubmitting] = React.useState(false);
@@ -361,13 +363,13 @@ const VolunteerPage = () => {
                                 <p className="text-gray-600 text-lg mb-12 max-w-xl mx-auto leading-relaxed">
                                     To maintain the sanctity of our divine mission, volunteer registrations are exclusive to our community members. Please sign in to continue.
                                 </p>
-                                <Link to="/login">
+                                <Link to={getLoginUrl(location)}>
                                     <Button className="bg-sacred-orange hover:bg-sacred-orange/90 text-white px-12 py-8 rounded-2xl text-sm sm:text-xl font-black shadow-xl shadow-sacred-orange/30 transition-all hover:-translate-y-1 active:scale-95">
                                         Sign In to Volunteer <ChevronRight className="ml-2 w-6 h-6" />
                                     </Button>
                                 </Link>
                                 <p className="mt-10 text-gray-400 font-medium">
-                                    Not a member yet? <Link to="/login" className="text-sacred-orange hover:underline font-bold">Join the Parivaar</Link>
+                                    Not a member yet? <Link to={getLoginUrl(location)} className="text-sacred-orange hover:underline font-bold">Join the Parivaar</Link>
                                 </p>
                             </div>
                         ) : (

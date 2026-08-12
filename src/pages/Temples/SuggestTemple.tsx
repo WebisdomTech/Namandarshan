@@ -10,6 +10,7 @@ import { Label } from "@/components/ui/label";
 import { Card } from "@/components/ui/card";
 import { toast } from "sonner";
 import { useAuth } from "@/context/AuthContext";
+import { getLoginUrl } from "@/utils/authRouting";
 import { getApiUrl } from "@/utils/api";
 import { 
     Dialog,
@@ -108,7 +109,7 @@ const SuggestTemple = () => {
                 setCountdown(prev => prev - 1);
             }, 1000);
         } else if (showLoginModal && countdown === 0) {
-            navigate("/login", { state: { from: location.pathname } });
+            navigate(getLoginUrl(location), { replace: true });
         }
         return () => clearInterval(timer);
     }, [showLoginModal, countdown, navigate, location.pathname]);
@@ -522,7 +523,7 @@ const SuggestTemple = () => {
 
                         <div className="flex flex-col gap-3">
                             <Button 
-                                onClick={() => navigate("/login", { state: { from: location.pathname } })}
+                                onClick={() => { setLoginPopUp(false); navigate(getLoginUrl(location), { replace: true }); }}
                                 className="w-full h-14 rounded-2xl bg-[#E8530A] hover:bg-[#D44A09] text-white font-black uppercase tracking-widest text-sm shadow-lg shadow-orange-200/50 group transition-all"
                             >
                                 <span className="flex items-center gap-2 group-hover:gap-4 transition-all">

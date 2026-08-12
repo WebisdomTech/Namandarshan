@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext";
+import { getLoginUrl } from "@/utils/authRouting";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
@@ -287,7 +288,7 @@ const DevoteeWallPage: React.FC = () => {
     const handleLike = async (postId: string) => {
         if (!user) {
             toast.error("Please login to share your blessings 🙏");
-            navigate("/login", { state: { from: location.pathname } });
+            navigate(getLoginUrl(location), { replace: true });
             return;
         }
 

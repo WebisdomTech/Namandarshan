@@ -1,4 +1,4 @@
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams, useNavigate, useLocation } from "react-router-dom";
 import { toast } from "sonner";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
@@ -31,6 +31,7 @@ import { ShareGuide } from "@/components/common/ShareGuide";
 
 import { Helmet } from "react-helmet-async";
 import { useAuth } from "@/context/AuthContext";
+import { getLoginUrl } from "@/utils/authRouting";
 import { useFormAbandonmentTracker } from "@/hooks/useFormAbandonmentTracker";
 
 
@@ -39,6 +40,7 @@ const PrasadamDetails = () => {
   const { slug: rawSlug } = useParams();
   const slug = rawSlug ? rawSlug.replace(/\/+$/, "") : "";
   const navigate = useNavigate();
+  const location = useLocation();
   const { user } = useAuth();
   const [agreed, setAgreed] = useState(false);   
   const [prasadam, setPrasadam] = useState<any>(null);
@@ -890,13 +892,10 @@ const PrasadamDetails = () => {
                 </Button>
 
                 <Button
-                  onClick={() =>
-                    navigate(
-                      `/login?redirect=${encodeURIComponent(
-                        window.location.pathname,
-                      )}`,
-                    )
-                  }
+                  onClick={() => {
+                    setLoginPopUp(false);
+                    navigate(getLoginUrl(location), { replace: true });
+                  }}
                 >
                   Login
                 </Button>

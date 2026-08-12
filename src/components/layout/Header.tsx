@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Search, Menu, X, User, CreditCard, LogOut, ChevronDown } from "lucide-react";
 import namanLogo from "@/assets/naman.webp";
 import { useAuth } from "@/context/AuthContext";
+import { getLoginUrl } from "@/utils/authRouting";
 
 import TopBar from "./TopBar";
 import GlobalSearch from "@/components/common/GlobalSearch";
@@ -145,7 +146,7 @@ const Header = () => {
                   </Button>
                 </>
               ) : (
-                <Link to="/login">
+                <Link to={getLoginUrl(location)}>
                   <Button variant="outline" size="sm" className="rounded-full gap-2">
                     <User className="w-4 h-4" />
                     Login
@@ -450,7 +451,7 @@ const Header = () => {
                 </>
               ) : (
                 <Link
-                  to="/login"
+                  to={getLoginUrl(location)}
                   className="px-4 py-3 rounded-lg border border-border text-center font-medium hover:bg-secondary transition-colors"
                   onClick={() => setIsMenuOpen(false)}
                 >

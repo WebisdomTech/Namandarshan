@@ -4,18 +4,26 @@ import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { toast } from "sonner";
 import { useAuth } from "@/context/AuthContext";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import { set } from "date-fns";
 import debounce from "lodash/debounce";
 import { useCallback } from "react";
 import { getApiUrl } from "@/utils/api";
+import { getLoginUrl } from "@/utils/authRouting";
 
 const BookNow = () => {
   const { id } = useParams();
   const [isLoading, setIsLoading] = useState(false);
   const [orderDetail, setOrderDetail] = useState(null);
-  const { user } = useAuth();
+  const { user, isLoading: isAuthLoading } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+
+  useEffect(() => {
+    if (!isAuthLoading && !user) {
+      navigate(getLoginUrl(location), { replace: true });
+    }
+  }, [user, isAuthLoading, navigate, location]);
 
   const debouncedUpdate = useCallback(
     debounce((orderId, itemId, serviceId, quantity) => {
