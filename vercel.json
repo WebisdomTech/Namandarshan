@@ -30,6 +30,7 @@
       "destination": "/darshan/dwarkadhish-darshan-vipdarshan",
       "permanent": true
     },
+     
     {
       "source": "/news-and-events",
       "destination": "/news-events",
