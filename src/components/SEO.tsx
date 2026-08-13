@@ -8,6 +8,7 @@ interface SEOProps {
     url?: string;
     schemas?: any[];
     structuredData?: any;
+    canonical?: string;
 }
 
 const SEO = ({
@@ -17,7 +18,8 @@ const SEO = ({
     image = '/og-image.png',
     url,
     schemas,
-    structuredData
+    structuredData,
+    canonical
 }: SEOProps) => {
     const siteTitle = "Namandarshan - Your Gateway to Divine India";
     const defaultDescription = "Book verified online darshan, puja, and offerings at India's most sacred temples. Experience spiritual journeys with ease and trust.";
@@ -33,8 +35,7 @@ const SEO = ({
         let path = typeof window !== 'undefined' ? window.location.pathname : '';
         if (!path) return 'https://namandarshan.com/';
 
-        // Clean path of multiple dashes and leading/trailing dashes in segments
-        path = path.replace(/-+/g, '-');
+        // Clean leading/trailing dashes from path segments only (not within slug)
         path = path.split('/').map(segment => {
             return segment.replace(/^-+/, '').replace(/-+$/, '');
         }).join('/');
@@ -53,8 +54,8 @@ const SEO = ({
         return `https://namandarshan.com${cleanPath === '' ? '/' : cleanPath}`;
     };
 
-    // Ignore the `url` prop and always enforce self-canonicalization
-    let canonicalUrl = getCanonicalUrl();
+    // Ignore the `url` prop and always enforce self-canonicalization unless `canonical` is explicitly provided
+    let canonicalUrl = canonical || getCanonicalUrl();
     if (canonicalUrl) {
         if (!canonicalUrl.startsWith('http')) {
             canonicalUrl = `https://namandarshan.com${canonicalUrl.startsWith('/') ? '' : '/'}${canonicalUrl}`;
@@ -116,6 +117,7 @@ const SEO = ({
             <title>{fullTitle}</title>
             <meta name="description" content={metaDescription} />
             <meta name="keywords" content={metaKeywords} />
+            {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
 
             {/* Performance Optimizations */}
             <link rel="preconnect" href="https://fonts.googleapis.com" />

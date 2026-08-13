@@ -12,12 +12,14 @@ import { Link } from "react-router-dom";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { getApiUrl } from "@/utils/api";
 import { ShareGuide } from "@/components/common/ShareGuide";
+import NotFound from "@/pages/NotFound";
 
 const ChadhavaDetails = () => {
     const { slug } = useParams();
     const navigate = useNavigate();
     const [offering, setOffering] = useState<Offering | null>(null);
     const [isLoading, setIsLoading] = useState(true);
+    const [isNotFound, setIsNotFound] = useState(false);
     const [allOfferings, setAllOfferings] = useState<Offering[]>([]);
 
     const [searchParams, setSearchParams] = useSearchParams();
@@ -53,10 +55,11 @@ const ChadhavaDetails = () => {
                     const data = await response.json();
                     setOffering(data);
                 } else {
-                    navigate("/chadhava");
+                    setIsNotFound(true);
                 }
             } catch (error) {
                 console.error("Failed to fetch chadhava details:", error);
+                setIsNotFound(true);
             } finally {
                 setIsLoading(false);
             }
@@ -84,6 +87,10 @@ const ChadhavaDetails = () => {
                 <Loader2 className="w-10 h-10 animate-spin text-orange-500" />
             </div>
         );
+    }
+
+    if (isNotFound) {
+        return <NotFound />;
     }
 
     if (!offering) return null;

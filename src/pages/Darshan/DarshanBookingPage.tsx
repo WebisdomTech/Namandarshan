@@ -24,6 +24,7 @@ import BookingModal from "@/components/booking/BookingModal";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
+import NotFound from "@/pages/NotFound";
 import LinkifiedText from "@/components/common/LinkifiedText";
 import { ShareGuide } from "@/components/common/ShareGuide";
 import { liveChannels } from "@/data/liveDarshanData";
@@ -46,12 +47,13 @@ const DarshanBookingPage = () => {
         } else if (slug === "sabarimala-temple-vipdarshan") {
             navigate("/darshan/sabarimala-sastha-temple-pathanamthitta-vipdarshan", { replace: true });
         } else if (slug === "dwarkadhish-darshan-vipdarshan") {
-            navigate("/darshan/dwarkadhish-darshan-assistance", { replace: true });
-        }
+                navigate(`/darshan/${slug}`, { replace: true });
+            }
     }, [slug, navigate]);
 
     const [temple, setTemple] = useState<any>(null);
     const [loading, setLoading] = useState(true);
+    const [isNotFound, setIsNotFound] = useState(false);
     const hasScrolledRef = useRef(false);
     const scrollTimerRef = useRef<any>(null);
 
@@ -147,11 +149,17 @@ const DarshanBookingPage = () => {
     useEffect(() => {
         if (!slug) return;
         fetch(getApiUrl(`/api/darshan/${slug}`))
-            .then(res => res.json())
+            .then(res => {
+                if (!res.ok) {
+                    setIsNotFound(true);
+                }
+                return res.json();
+            })
             .then(data => {
                 if (data.message || !data.name) {
                     console.error("Temple not found:", data);
                     setTemple(null);
+                    setIsNotFound(true);
                     setLoading(false);
                     return;
                 }
@@ -160,6 +168,7 @@ const DarshanBookingPage = () => {
             })
             .catch(err => {
                 console.error("Failed to fetch temple:", err);
+                setIsNotFound(true);
                 setLoading(false);
             });
     }, [slug]);
@@ -192,7 +201,12 @@ const DarshanBookingPage = () => {
     }, []);
 
     if (loading) return <div className="min-h-screen flex items-center justify-center">Loading...</div>;
-    if (!temple) return <div className="min-h-screen flex items-center justify-center">Temple not found</div>;
+    
+    if (isNotFound) {
+        return <NotFound />;
+    }
+    
+    if (!temple) return null;
 
     // Check for International Temple
     const isInternational = temple.seoKeywords?.toLowerCase().includes("international") ||

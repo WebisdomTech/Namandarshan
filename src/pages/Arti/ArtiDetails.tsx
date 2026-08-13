@@ -637,12 +637,12 @@ const AartiDetailPage = () => {
                 {isHindi ? aarti.deity?.hindi : aarti.deity?.english}
               </div>
 
-              {/* H2 Title */}
-              <h2 className="text-2xl md:text-4xl lg:text-5xl font-black tracking-tight leading-tight mb-4">
+              {/* H1 Title */}
+              <h1 className="text-2xl md:text-4xl lg:text-5xl font-black tracking-tight leading-tight mb-4">
                 {isHindi
                   ? `${aarti.title.hindi || aarti.title.english} अर्थ, लाभ और आध्यात्मिक महत्व`
                   : `${aarti.title.english} Meaning, Benefits & Spiritual Significance`}
-              </h2>
+              </h1>
 
               <p className="text-orange-100 text-lg max-w-2xl mb-8">
                 {isHindi

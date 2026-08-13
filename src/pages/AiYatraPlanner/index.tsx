@@ -13,6 +13,7 @@ import { Send, Sparkles, Bot, User, Map, Loader2, CheckCircle2, ArrowRight } fro
 import { toast } from "sonner";
 import BookingModal from "@/components/booking/BookingModal";
 import { ShareGuide } from "@/components/common/ShareGuide";
+import SEO from "@/components/SEO";
 
 interface Message {
     role: "user" | "assistant";
@@ -129,6 +130,12 @@ const AiYatraPlanner = () => {
 
     return (
         <div className="min-h-screen flex flex-col bg-stone-50">
+            <SEO 
+                title="AI Yatra Planner - Namandarshan"
+                description="Plan your perfect divine journey across India with our AI Yatra Assistant. Get personalized itineraries, temple timings, and spiritual travel tips."
+                keywords={["AI Yatra Planner", "Pilgrimage Planning", "Spiritual Journey", "Temple Itinerary", "Namandarshan", "Hindu Temples"]}
+                canonical="https://namandarshan.com/ai-yatra-planner"
+            />
             <Header />
 
             {/* Changed pt-20 to pt-36 for Header Collision Fix */}

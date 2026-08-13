@@ -435,7 +435,7 @@ const VedicConsultants = () => {
             </aside>
 
             {/* Main Consultants Grid */}
-            <main className="min-w-0">
+            <div className="min-w-0">
               <div className="mb-4 flex items-center justify-between gap-3">
                 <div>
                   <h2 className="text-2xl font-bold font-display text-stone-900">Available Vedic Consultants</h2>
@@ -576,7 +576,7 @@ const VedicConsultants = () => {
                   <p className="mt-2 text-sm text-stone-500">No pandits match your search criteria.</p>
                 </div>
               )}
-            </main>
+            </div>
           </div>
         </div>
       </main>

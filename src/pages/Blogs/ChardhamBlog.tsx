@@ -5,6 +5,7 @@ import { ChevronRight, Thermometer, Mountain } from "lucide-react";
 import BlogBreadcrumb from "@/components/common/BlogBreadcrumb";
 import { Button } from "@/components/ui/button";
 import CommentSection from "@/components/common/CommentSection";
+import SEO from "@/components/SEO";
 
 const ChardhamBlog = () => {
     const tableOfContents = [
@@ -30,6 +31,11 @@ const ChardhamBlog = () => {
 
     return (
         <div className="min-h-screen bg-slate-50">
+            <SEO
+                title="Chardham Yatra Medical Tips & Packing Guide | Naman Darshan"
+                description="Complete medical preparation and packing guide for Chardham Yatra. Essential tips for Kedarnath, Badrinath, Gangotri, and Yamunotri pilgrimage."
+                canonical="https://namandarshan.com/blog/chardham-yatra-medical-tips-packing-guide"
+            />
             <Header />
             <main className="pt-36 md:pt-48 lg:pt-52 pb-12">
                 <div className="container mx-auto px-4">
