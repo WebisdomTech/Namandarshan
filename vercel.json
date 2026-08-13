@@ -26,8 +26,9 @@
   ],
   "redirects": [
     {
-      "source": "/darshan/dwarkadhish-darshan-vipdarshan",
-      "destination": "/darshan/dwarkadhish-darshan-assistance",
+      
+      "source": "/darshan/dwarkadhish-darshan-assistance",
+      "destination": "/darshan/dwarkadhish-darshan-vipdarshan",
       "permanent": true
     },
      
