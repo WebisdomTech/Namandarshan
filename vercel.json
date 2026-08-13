@@ -26,8 +26,28 @@
   ],
   "redirects": [
     {
+      "source": "/darshan/dwarkadhish-vipdarshan",
+      "destination": "/darshan/dwarkadhish-darshan-vipdarshan",
+      "permanent": true
+    },
+    {
       "source": "/darshan/dwarkadhish-darshan-assistance",
       "destination": "/darshan/dwarkadhish-darshan-vipdarshan",
+      "permanent": true
+    },
+    {
+      "source": "/darshan/mansa-devi-temple-vip-vipdarshan",
+      "destination": "/darshan/mansa-devi-temple-vipdarshan",
+      "permanent": true
+    },
+    {
+      "source": "/darshan/pura-ulun-danu-bratan--the-floating-temple-of-bali-vipdarshan",
+      "destination": "/darshan/pura-ulun-danu-bratan-the-floating-temple-of-bali-vipdarshan",
+      "permanent": true
+    },
+    {
+      "source": "/darshan/goa-gajah--the-mystical-elephant-cave-of-bali-vipdarshan",
+      "destination": "/darshan/goa-gajah-the-mystical-elephant-cave-of-bali-vipdarshan",
       "permanent": true
     },
      
