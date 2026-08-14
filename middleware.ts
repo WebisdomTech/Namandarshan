@@ -474,9 +474,7 @@ export default async function middleware(request: Request) {
 
             <main class="flex-grow container mx-auto px-6 md:px-16 pt-2 md:pt-4 pb-8 md:pb-16 space-y-12 md:space-y-24">
                 <section id="About" class="scroll-mt-32">
-                    <h2 class="font-display text-2xl md:text-3xl font-bold text-orange-500 mb-6 flex items-center gap-3">
-                        <span>🕉</span> About ${darshanName}
-                    </h2>
+                    <h2 class="font-display text-2xl md:text-3xl font-bold text-orange-500 mb-6 flex items-center gap-3"><span>🕉</span>About ${darshanName}</h2>
                     <div class="space-y-6 text-lg text-gray-700 leading-relaxed">
                         ${data.historyArchitectureDesc ? `<p>${parseMarkdownLinks(data.historyArchitectureDesc)}</p>` : `<p>${parseMarkdownLinks(data.description || config.defaultData.description)}</p>`}
                     </div>
@@ -484,7 +482,7 @@ export default async function middleware(request: Request) {
 
                 <section id="Timings" class="scroll-mt-32">
                     <h2 class="font-display text-2xl md:text-3xl font-bold text-orange-500 mb-8 flex items-center gap-2">
-                        <span>🕒</span> Darshan & Seva Timings
+                        Darshan & Seva Timings
                     </h2>
                     ${data.scheduleDescription ? `<div class="text-lg text-gray-700 mb-8 max-w-4xl leading-relaxed">${parseMarkdownLinks(data.scheduleDescription)}</div>` : ''}
                     <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
@@ -544,7 +542,7 @@ export default async function middleware(request: Request) {
                 ${data.darshanOptions && data.darshanOptions.length > 0 ? `
                     <section id="Types of Darshan" class="scroll-mt-32">
                         <h2 class="font-display text-2xl md:text-3xl font-bold text-orange-500 mb-8 flex items-center gap-3">
-                            <span>⭐</span> Types of Darshan
+                            Types of Darshan
                         </h2>
                         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                             ${data.darshanOptions.map((opt: any) => `
@@ -560,7 +558,7 @@ export default async function middleware(request: Request) {
 
                 <section id="Why Us" class="scroll-mt-32">
                     <h2 class="font-display text-2xl md:text-3xl font-bold text-orange-500 mb-8 flex items-center gap-3">
-                        <span>❤️</span> Why Devotees Trust Naman Darshan?
+                        Why Devotees Trust Naman Darshan?
                     </h2>
                     <ul class="space-y-4">
                         <li class="flex items-center gap-4 text-lg font-bold text-gray-800">✓ Guided entry assistance</li>
@@ -573,7 +571,7 @@ export default async function middleware(request: Request) {
 
                 <section id="What Naman Darshan Provides" class="scroll-mt-32">
                     <h2 class="font-display text-2xl md:text-3xl font-bold text-orange-500 mb-4 flex items-center gap-3">
-                        <span>🤲</span> What Naman Darshan Provides
+                        What Naman Darshan Provides
                     </h2>
                     ${data.services?.description ? `<p class="text-lg text-gray-700 mb-8 w-full">${data.services.description}</p>` : ''}
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
