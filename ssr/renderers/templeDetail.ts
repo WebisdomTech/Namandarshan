@@ -1,0 +1,441 @@
+// SSR for /temples/:slug.
+//
+// Source of truth: src/pages/Temples/TempleDetails.tsx
+// API: GET /api/temples/:slug, plus GET /api/darshan/:mappedSlug — the component
+// makes that second call to decide whether the "View Detailed Darshan Timing"
+// control is a link or a disabled button, so the server has to resolve it too or
+// the link sets would differ.
+//
+// BOOKING_GLOBALLY_DISABLED is true in the component, so every booking CTA and
+// both modals are absent from the rendered output.
+
+import { attr, esc, mapJoin } from '../html';
+import { icon } from '../icons';
+import { button } from '../ui';
+import { renderShareGuide } from '../components/shareGuide';
+import { renderFooter, renderHeader } from '../shell';
+import { fetchApi, unwrap } from '../data';
+import { accordionItem, structuredDataScript } from './shared';
+import type { RenderResult } from '../types';
+
+/** Copied from TempleDetails.tsx — maps a temple slug to its darshan page slug. */
+const TEMPLE_TO_DARSHAN_SLUG_MAP: Record<string, string> = {
+  'badrinath-temple': 'badrinath-temple-darshan-vipdarshan',
+  'mahakaleshwar-jyotirlinga-temple': 'mahakaleshwar-jyotirlinga-ujjain-vipdarshan',
+  'dwarkadhish-temple': 'dwarkadhish-darshan-vipdarshan',
+  'swaminarayan-akshardham-mandir-temple': 'swaminarayan-akshardham-vipdarshan',
+  'shree-somnath-jyotirling-temple': 'somnath-jyotirlinga-darshan-vipdarshan',
+  'jagannath-temple': 'jagannath-temple-darshan-vipdarshan',
+  'kalighat-kali-temple': 'kalighat-kali-temple-darshan-vipdarshan',
+  'kedarnath-temple': 'kedarnath-dham-vipdarshan',
+  'banke-bihari-temple': 'banke-bihari-temple-vrindavan-vipdarshan',
+  'vaishno-devi-temple': 'mata-vaishno-devi-vipdarshan',
+  'the-kamakhya-temple': 'kamakhya-temple-vipdarshan',
+  'sai-baba-mandir-temple': 'shirdi-sai-baba-temple-vipdarshan',
+  'meenakshi-temple': 'meenakshi-amman-darshan-vipdarshan',
+  'siddhivinayak-temple': 'shri-siddhivinayak-ganapati-temple-vipdarshan',
+  'omkareshwar-temple': 'omkareshwar-jyotirlinga-darshan-vipdarshan',
+  'sabarimala-temple': 'sabarimala-sastha-temple-pathanamthitta-vipdarshan',
+  'trinetra-ganesh-temple': 'trinetra-ganesha-temple-vipdarshan',
+  'iskcon-temple': 'iskcon-temple-bangalore-vipdarshan',
+  'bhimashankar-jyotirlinga-temple': 'bhimashankar-temple-vipdarshan',
+  'dakshineswar-kali-temple': 'dakshineswar-kali-temple-darshan-vipdarshan',
+  'sri-lakshmi-narasimha-swamy-temple': 'sri-lakshmi-narasimha-swamy-devasthanam-vipdarshan',
+  'salasar-dham-temple': 'salasar-dham-mandir-vipdarshan',
+  'besakih-great-temple-the-mother-temple-of-bali-temple': 'besakih-great-temple-vipdarshan',
+  'brihadeswara-temple-the-great-living-chola-marvel-temple': 'brihadeswara-temple-vipdarshan',
+  'khatu-shyam-ji-temple-rajasthan-complete-guide-for-devotees-temple': 'khatu-shyam-ji-temple-vipdarshan',
+  'sri-peddamma-thalli-temple': 'divine-darshan-at-sri-peddamma-thalli-temple-vipdarshan',
+  'chilkur-balaji-temple-visa-balaji-temple': 'chilkur-balaji-temple-visa-balaji-vipdarshan',
+  'nathdwara-shrinathji-temple': 'divine-darshan-at-nathdwara-shrinathji-temple-vipdarshan',
+  'shree-krishna-janmabhoomi-temple': 'divine-darshan-at-shree-krishna-janmabhoomi-vipdarshan',
+  'trimbakeshwar-jyotirlinga-temple': 'trimbakeshwar-jyotirlinga-vipdarshan',
+  'ram-janmabhoomi-temple': 'ram-mandir-darshan-vipdarshan',
+  'the-golden-temple': 'golden-temple-amritsar-vipdarshan',
+  'sri-sita-ramachandraswamy-temple': 'sri-sita-ramachandraswamy-temple-vipdarshan',
+  'sita-ramachandraswamy-temple-telangana-temple': 'sri-sita-ramachandraswamy-temple-vipdarshan',
+  'vontimitta-ram-mandir-a-sacred-abode-of-lord-rama-in-andhra-pradesh-temple':
+    'vontimitta-kodandarama-swamy-temple-vipdarshan',
+  'vontimitta-ram-mandir': 'vontimitta-kodandarama-swamy-temple-vipdarshan',
+  'sri-male-mahadeshwara-swamy-temple': 'male-mahadeshwara-hills-vipdarshan',
+  'male-mahadeshwara-hills-temple': 'male-mahadeshwara-hills-vipdarshan',
+  'naina-devi-temple': 'shri-naina-devi-temple-vipdarshan',
+  'sri-venkateswara-swami-temple': 'tirupati-balaji-temple-vipdarshan',
+};
+
+const getNormalizedRoute = (url?: string): string => {
+  if (!url) return '';
+  if (url.startsWith('http://') || url.startsWith('https://')) {
+    try {
+      const parsed = new URL(url);
+      return parsed.pathname + parsed.search + parsed.hash;
+    } catch {
+      const match = url.match(/^https?:\/\/[^/]+(\/.*)/);
+      if (match && match[1]) return match[1];
+    }
+  }
+  return url;
+};
+
+const infoBlock = (svg: string, label: string, value: string): string =>
+  `<div class="flex items-start gap-4 p-3 rounded-lg bg-orange-50 dark:bg-orange-950/20">
+                    ${svg}
+                    <div>
+                      <p class="font-semibold">${esc(label)}</p>
+                      <p class="text-sm text-muted-foreground">
+                        ${esc(value)}
+                      </p>
+                    </div>
+                  </div>`;
+
+/** Renders newline-separated copy the way the component does: one <p> per non-blank line. */
+const linesToParagraphs = (text: string): string =>
+  (text || '')
+    .split('\n')
+    .filter((line) => line.trim())
+    .map((line) => `<p>${esc(line)}</p>`)
+    .join('');
+
+export const renderTempleDetail = async (
+  pathname: string,
+  search: string,
+  canonical: string
+): Promise<RenderResult | null> => {
+  const slug = pathname.split('/')[2]?.replace(/\/+$/, '');
+  if (!slug) return null;
+
+  const temple = unwrap<any>(await fetchApi(`/api/temples/${encodeURIComponent(slug)}`));
+  if (!temple || !temple.name) return null;
+
+  const mappedSlug = temple.slug ? TEMPLE_TO_DARSHAN_SLUG_MAP[temple.slug] || temple.slug : slug;
+  const ctaUrl = temple.darshan_cta_url ? getNormalizedRoute(temple.darshan_cta_url) : '';
+  const baseRoute = ctaUrl || `/darshan/${mappedSlug}`;
+  const [routeWithoutHash, hashPart] = baseRoute.split('#');
+  const targetSection = hashPart || 'Timings';
+  const cleanBookingRoute = routeWithoutHash.includes('?')
+    ? `${routeWithoutHash}&tab=${targetSection}`
+    : `${routeWithoutHash}?tab=${targetSection}`;
+
+  // Mirrors the component's darshan-page existence probe.
+  let hasDarshanPage = true;
+  const darshanMatch = baseRoute.match(/^\/darshan\/([^?#]+)/);
+  if (darshanMatch) {
+    const darshanData = unwrap<any>(await fetchApi(`/api/darshan/${darshanMatch[1]}`));
+    hasDarshanPage = !!(darshanData && !darshanData.message && darshanData.name);
+  }
+
+  const apiCalls = darshanMatch ? 2 : 1;
+
+  const title = temple.seoTitle || `${temple.name} | Namandarshan`;
+  const description =
+    temple.seoDescription ||
+    `Complete guide to ${temple.name}, ${temple.location}. Timings, History, and Online Darshan Booking.`;
+  const keywords = Array.isArray(temple.seoKeywords)
+    ? temple.seoKeywords.join(', ')
+    : temple.seoKeywords || [temple.name, 'Temple Darshan', 'Online Booking', temple.location].join(', ');
+
+  const body = `<div class="min-h-screen flex flex-col bg-background">
+      ${renderHeader(pathname, search)}
+      <div class="relative h-[60vh] w-full mt-40 md:mt-44 lg:mt-48">
+        <img src="${attr(temple.image)}" alt="${attr(temple.name)}" class="w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-black/40 flex items-center justify-center">
+          <div class="text-center text-white p-4 animate-fade-up">
+            <div class="flex items-center justify-center gap-2 mb-4 text-sm md:text-base bg-white/20 backdrop-blur-sm w-fit mx-auto px-4 py-1 rounded-full border border-white/30">
+              ${icon.mapPin('w-4 h-4')}
+              ${esc(temple.location)}
+            </div>
+            <h1 class="font-display text-5xl md:text-7xl font-bold mb-4 drop-shadow-lg">
+              ${esc(temple.name)}
+            </h1>
+            <p class="font-display text-xl md:text-2xl italic opacity-90">
+              Experience the Divine
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="bg-muted py-4 border-b">
+        <div class="container mx-auto px-4">
+          <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+            <div class="flex items-center gap-2 text-sm text-muted-foreground">
+              <a class="hover:text-primary transition-colors" href="/">
+                Home
+              </a>
+              ${icon.chevronRight('w-4 h-4')}
+              <a class="hover:text-primary transition-colors" href="/temples">
+                Temples
+              </a>
+              ${icon.chevronRight('w-4 h-4')}
+              <span class="text-foreground font-medium">
+                ${esc(temple.name)}
+              </span>
+            </div>
+            ${renderShareGuide()}
+          </div>
+        </div>
+      </div>
+      <main class="flex-grow container mx-auto px-4 py-12">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+          <div class="lg:col-span-2 space-y-8">
+            <div class="prose prose-lg max-w-none">
+              <h2 class="font-display text-3xl font-bold text-primary mb-6">
+                About ${esc(temple.name)}
+              </h2>
+              <p class="text-lg leading-relaxed text-muted-foreground mb-6">
+                ${esc(temple.description)}
+              </p>
+              <div class="mt-8 bg-amber-50/60 p-6 rounded-2xl border border-amber-100 not-prose">
+                <h3 class="font-display text-2xl font-bold text-amber-900 mb-4">
+                  Looking for VIP Darshan at ${esc(temple.name)}?
+                </h3>
+                <p class="text-lg leading-relaxed text-gray-700 mb-4">
+                  Many devotees search for VIP Darshan or Special Darshan at ${esc(temple.name)}. Please note that queue management is strictly handled by temple authorities, and skip-the-line access is not permitted. Instead, we elevate your visit with our Guided Darshan Assistance, ensuring you have a Pandit Ji by your side to navigate the complex and explain its rich history.
+                </p>
+                <p class="text-lg leading-relaxed text-gray-700">
+                  <strong>Understanding the difference between a VIP Darshan and our Guided Assistance:</strong> While a VIP Darshan (which we do not offer) focuses solely on bypassing the crowd, our Guided Darshan Assistance focuses on spiritual enrichment. You will proceed through standard queues, but with the dedicated support of a local Pandit Ji who knows the temple's daily rituals intimately.
+                </p>
+              </div>
+              ${
+                temple.historyArchitectureDesc
+                  ? `<div class="mt-12 bg-orange-50/50 p-6 rounded-2xl border border-orange-100">
+                  <h2 class="font-display text-3xl font-bold text-center mb-8 text-orange-600 italic">
+                    The Story of ${esc(temple.name)} and Its Notable Features
+                  </h2>
+                  <div class="clearfix">
+                    ${
+                      temple.historyArchitectureImage && temple.historyArchitectureImage.trim() !== ''
+                        ? `<div class="md:float-right md:w-1/3 w-full md:ml-8 mb-6">
+                          <img src="${attr(temple.historyArchitectureImage)}" alt="Historical Architecture" class="w-full h-auto rounded-xl shadow-lg hover:scale-105 transition-transform duration-500" />
+                        </div>`
+                        : ''
+                    }
+                    <div class="text-lg leading-relaxed text-muted-foreground">
+                      ${esc(temple.historyArchitectureDesc)}
+                    </div>
+                  </div>
+                </div>`
+                  : ''
+              }
+              ${
+                temple.religiousSignificanceDesc
+                  ? `<div class="mt-12 bg-blue-50/50 p-6 rounded-2xl border border-blue-100">
+                  <h2 class="font-display text-3xl font-bold text-center mb-8 text-orange-600 italic">
+                    What Makes ${esc(temple.name)} Sacred for Devotees
+                  </h2>
+                  <div class="clearfix">
+                    ${
+                      temple.religiousSignificanceImage && temple.religiousSignificanceImage.trim() !== ''
+                        ? `<div class="md:float-right md:w-1/3 w-full md:ml-8 mb-6">
+                          <img src="${attr(temple.religiousSignificanceImage)}" alt="${attr(`What Makes ${temple.name} Sacred for Devotees`)}" class="w-full h-auto rounded-xl shadow-lg hover:scale-105 transition-transform duration-500" />
+                        </div>`
+                        : ''
+                    }
+                    <div class="text-lg leading-relaxed text-muted-foreground">
+                      ${esc(temple.religiousSignificanceDesc)}
+                    </div>
+                  </div>
+                </div>`
+                  : ''
+              }
+              ${
+                temple.festivalCelebrationsDesc
+                  ? `<div class="mt-12 bg-green-50/50 p-6 rounded-2xl border border-green-100">
+                  <h2 class="font-display text-3xl font-bold text-center mb-8 text-orange-600 italic">
+                    Festivals Celebrated at ${esc(temple.name)}
+                  </h2>
+                  <div class="flex flex-col md:flex-row-reverse gap-8 items-start">
+                    <div class="flex-1 text-lg leading-relaxed text-muted-foreground space-y-6">
+                      ${String(temple.festivalCelebrationsDesc)
+                        .split('\n')
+                        .map((line: string) => {
+                          const parts = line.split(':');
+                          if (parts.length > 1) {
+                            const festivalName = parts[0].trim();
+                            const festivalDesc = parts.slice(1).join(':').trim();
+                            return `<div class="mb-4">
+                                  <h3 class="text-xl font-bold text-black mb-2">
+                                    ${esc(festivalName)} Celebrations at the Temple
+                                  </h3>
+                                  <p>${esc(festivalDesc)}</p>
+                                </div>`;
+                          }
+                          return `<p class="mb-2">${esc(line)}</p>`;
+                        })
+                        .join('')}
+                    </div>
+                    ${
+                      temple.festivalCelebrationsImage
+                        ? `<div class="md:w-1/3 w-full shrink-0">
+                        <img src="${attr(temple.festivalCelebrationsImage)}" alt="${attr(`Festivals Celebrated at ${temple.name}`)}" class="w-full h-auto rounded-xl shadow-lg hover:scale-105 transition-transform duration-500" />
+                      </div>`
+                        : ''
+                    }
+                  </div>
+                </div>`
+                  : ''
+              }
+              ${
+                temple.surroundingsDesc
+                  ? `<div class="mt-12 mb-12">
+                  <h2 class="font-display text-3xl font-bold text-left mb-8 text-orange-600 italic">
+                    Sacred Places to Visit Near ${esc(temple.name)}
+                  </h2>
+                  <div class="space-y-6">
+                    ${String(temple.surroundingsDesc)
+                      .split('\n')
+                      .map((line: string) => {
+                        const parts = line.split(':');
+                        if (parts.length > 1) {
+                          const heading = parts[0];
+                          const content = parts.slice(1).join(':');
+                          return `<p class="text-lg text-muted-foreground">
+                              <span class="font-bold text-gray-900">
+                                ${esc(heading)} :
+                              </span>${esc(content)}
+                            </p>`;
+                        }
+                        return `<p class="text-lg text-muted-foreground">
+                            ${esc(line)}
+                          </p>`;
+                      })
+                      .join('')}
+                  </div>
+                </div>`
+                  : ''
+              }
+              ${
+                temple.faqs && temple.faqs.length > 0
+                  ? `<div class="mt-12 mb-12">
+                  <div class="flex items-center gap-4 mb-8">
+                    <div class="w-1.5 h-10 bg-orange-500 rounded-full"></div>
+                    <h2 class="font-display text-3xl font-bold uppercase text-gray-900">
+                      Common Questions About Visiting ${esc(temple.name)}
+                    </h2>
+                  </div>
+                  <div data-orientation="vertical" class="w-full">
+                    ${mapJoin(temple.faqs, (faq: any, index: number) =>
+                      accordionItem(`${index + 1}. ${faq.question}`, faq.answer, {
+                        itemClass: 'border-b-0 mb-4 rounded-lg bg-blue-50/50 px-4',
+                        triggerClass:
+                          'text-left font-semibold text-blue-600 hover:text-blue-700 hover:no-underline',
+                        contentClass: 'text-muted-foreground text-base leading-relaxed pb-4',
+                      })
+                    )}
+                  </div>
+                </div>`
+                  : ''
+              }
+            </div>
+          </div>
+          <div class="space-y-6">
+            <div class="bg-card border rounded-xl p-6 shadow-sm sticky top-36">
+              <div class="flex justify-between items-start gap-4 mb-6">
+                <h3 class="font-display text-2xl font-bold">
+                  Visitor Information
+                </h3>
+              </div>
+              ${
+                temple.liveDarshanUrl
+                  ? `<a href="${attr(temple.liveDarshanUrl)}" target="_blank" rel="noopener noreferrer" class="block w-full mb-6">
+                  ${button('OFFICIAL LIVE DARSHAN PORTAL - Watch Live', {
+                    size: 'lg',
+                    variant: 'outline',
+                    className:
+                      'w-full text-lg font-bold shadow-lg hover:shadow-xl transition-all border-red-500 text-red-500 hover:bg-red-50 hover:text-red-600 animate-pulse',
+                  })}
+                </a>`
+                  : ''
+              }
+              <div class="space-y-4 mb-8">
+                ${temple.entryFee ? `<div class="flex items-start gap-4 p-3 rounded-lg bg-orange-50 dark:bg-orange-950/20">
+                    <div class="w-5 h-5 mt-1 text-primary font-bold text-center">
+                      ₹
+                    </div>
+                    <div>
+                      <p class="font-semibold">Entry Fee:</p>
+                      <p class="text-sm text-muted-foreground">
+                        ${esc(temple.entryFee)}
+                      </p>
+                    </div>
+                  </div>` : ''}
+                ${
+                  (temple.darshanSchedule && temple.darshanSchedule.length > 0) || temple.darshanTimings
+                    ? `<div class="flex items-start gap-4 p-3 rounded-lg bg-orange-50 dark:bg-orange-950/20">
+                      ${icon.clock('w-5 h-5 text-primary mt-1')}
+                      <div class="w-full">
+                        <p class="font-semibold mb-1">Darshan Timings:</p>
+                        ${
+                          temple.darshanSchedule && temple.darshanSchedule.length > 0
+                            ? `<div class="space-y-3 mt-1">
+                            ${mapJoin(
+                              temple.darshanSchedule,
+                              (slot: any) => `<div class="text-sm">
+                                  <span class="font-medium text-gray-900 block">
+                                    ${esc(slot.label)}
+                                  </span>
+                                  <span class="text-muted-foreground">
+                                    ${esc(slot.time)}
+                                  </span>
+                                </div>`
+                            )}
+                          </div>`
+                            : `<div class="text-sm text-muted-foreground space-y-1">
+                            ${linesToParagraphs(temple.darshanTimings)}
+                          </div>`
+                        }
+                      </div>
+                    </div>`
+                    : ''
+                }
+                <div class="mt-4">
+                  ${
+                    hasDarshanPage
+                      ? `<a class="block w-full" href="${attr(cleanBookingRoute)}">
+                      ${button('View Detailed Darshan Timing', {
+                        size: 'lg',
+                        className:
+                          'w-full bg-orange-600 text-white rounded-3xl py-4 font-semibold shadow-xl hover:bg-orange-700 transition-all',
+                      })}
+                    </a>`
+                      : `<button class="${attr(
+                          [
+                            'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-medium ring-offset-background transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 bg-primary text-primary-foreground hover:bg-primary/90 shadow-md hover:shadow-lg h-12 rounded-xl px-8 text-base w-full bg-gray-300 text-gray-500 rounded-3xl py-4 font-semibold cursor-not-allowed border border-gray-200',
+                          ].join(' ')
+                        )}" disabled>View Detailed Darshan Timing</button>`
+                  }
+                </div>
+                ${temple.address ? infoBlock(icon.mapPin('w-5 h-5 text-primary mt-1'), 'Address:', temple.address) : ''}
+                ${temple.notableEvents ? infoBlock(icon.calendar('w-5 h-5 text-primary mt-1'), 'Notable Events And Incidents:', temple.notableEvents) : ''}
+                ${
+                  temple.connectivity
+                    ? `<div class="flex items-start gap-4 p-3 rounded-lg bg-orange-50 dark:bg-orange-950/20">
+                    ${icon.mapPin('w-5 h-5 text-primary mt-1')}
+                    <div class="w-full">
+                      <h3 class="font-semibold mb-1">How to reach the temple</h3>
+                      <div class="text-sm text-muted-foreground space-y-2">
+                        ${linesToParagraphs(temple.connectivity)}
+                      </div>
+                    </div>
+                  </div>`
+                    : ''
+                }
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+      ${renderFooter()}
+    </div>`;
+
+  return {
+    head: {
+      title,
+      description,
+      keywords,
+      canonical,
+      image: temple.image,
+      structuredData: structuredDataScript(temple.structuredData),
+    },
+    body,
+    debug: { apiCalls, hasDarshanPage: String(hasDarshanPage) },
+  };
+};

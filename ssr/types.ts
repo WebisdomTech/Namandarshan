@@ -1,0 +1,17 @@
+import type { DocumentHead } from './shell';
+
+export interface RenderResult {
+  head: DocumentHead;
+  /** Markup for the inside of #root. */
+  body: string;
+  /** Optional `window.__INITIAL_*__` assignments injected before the markup. */
+  bootstrap?: string;
+  /** Non-rendered diagnostics, surfaced by the verification harness. */
+  debug?: Record<string, number | string>;
+}
+
+export type SsrRenderer = (
+  pathname: string,
+  search: string,
+  canonical: string
+) => Promise<RenderResult | null>;
