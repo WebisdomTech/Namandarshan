@@ -30,7 +30,7 @@ const SPIRITUAL_QUOTES = [
 ];
 
 const WhatsAppIcon = ({ className }: { className?: string }) => (
-    <svg viewBox="0 0 24 24" className={className} fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+    <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
         <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
     </svg>
 );
@@ -132,10 +132,12 @@ const FloatingActionButtons = () => {
                         <div className="relative bg-white rounded-2xl p-5 shadow-2xl border border-orange-100 flex flex-col gap-2">
                             {/* Close Button */}
                             <button
+                                type="button"
                                 onClick={() => setShowQuote(false)}
+                                aria-label="Close quote"
                                 className="absolute -top-2 -right-2 w-6 h-6 bg-red-500 text-white rounded-full flex items-center justify-center text-xs hover:bg-red-600 transition-colors shadow-lg"
                             >
-                                <X size={14} />
+                                <X size={14} aria-hidden="true" />
                             </button>
 
                             <div className="flex items-start gap-3 min-h-[60px]">
@@ -177,6 +179,7 @@ const FloatingActionButtons = () => {
                             <Button
                                 onClick={handlePanditClick}
                                 size="icon"
+                                aria-label="Show a blessing from Pandit Ji"
                                 className="h-14 w-14 rounded-full bg-white border-2 border-orange-100 p-0 overflow-hidden shadow-xl hover:shadow-glow hover:scale-110 transition-all duration-300 group"
                             >
                                 <div className="relative w-full h-full">
@@ -196,14 +199,18 @@ const FloatingActionButtons = () => {
                 {/* Referral Button */}
                 <Tooltip>
                     <TooltipTrigger asChild>
-                        <Link to="/referral">
-                            <Button
-                                size="icon"
-                                className="h-14 w-14 rounded-full bg-gradient-sacred hover:shadow-glow hover:scale-110 transition-all duration-300 shadow-xl"
-                            >
-                                <Gift className="h-7 w-7 text-white animate-pulse" />
-                            </Button>
-                        </Link>
+                        {/* asChild so this renders a single <a>. Nesting a <button>
+                            inside the <a> gives two focusable controls, neither of
+                            which has an accessible name. */}
+                        <Button
+                            asChild
+                            size="icon"
+                            className="h-14 w-14 rounded-full bg-gradient-sacred hover:shadow-glow hover:scale-110 transition-all duration-300 shadow-xl"
+                        >
+                            <Link to="/referral" aria-label="Refer a friend and spread Sanatan Dharma">
+                                <Gift className="h-7 w-7 text-white animate-pulse" aria-hidden="true" />
+                            </Link>
+                        </Button>
                     </TooltipTrigger>
                     <TooltipContent side="left" className="bg-white text-primary border-primary/20">
                         <p className="font-semibold">Spread Sanatan Dharma 🕉️</p>
@@ -215,18 +222,20 @@ const FloatingActionButtons = () => {
                 <div className="relative flex items-center justify-end">
                     <Tooltip>
                         <TooltipTrigger asChild>
-                            <a
-                                href={whatsappUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
+                            <Button
+                                asChild
+                                size="icon"
+                                className="h-14 w-14 rounded-full bg-[#25D366] hover:bg-[#128C7E] hover:shadow-xl hover:scale-110 transition-all duration-300 shadow-xl"
                             >
-                                <Button
-                                    size="icon"
-                                    className="h-14 w-14 rounded-full bg-[#25D366] hover:bg-[#128C7E] hover:shadow-xl hover:scale-110 transition-all duration-300 shadow-xl"
+                                <a
+                                    href={whatsappUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    aria-label="Chat with Naman Darshan on WhatsApp (opens in a new tab)"
                                 >
                                     <WhatsAppIcon className="h-7 w-7 text-white" />
-                                </Button>
-                            </a>
+                                </a>
+                            </Button>
                         </TooltipTrigger>
                         <TooltipContent side="left" className="bg-white text-[#25D366] border-[#25D366]/20">
                             <p className="font-semibold">Chat with us</p>

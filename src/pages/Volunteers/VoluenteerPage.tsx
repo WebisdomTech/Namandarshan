@@ -7,6 +7,7 @@ import { Heart, Users, Sparkles, HelpingHand, Globe, Search, MessageSquare, Send
 import { Link, useLocation } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext";
 import { getLoginUrl } from "@/utils/authRouting";
+import { getApiUrl } from "@/utils/api";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
@@ -84,7 +85,7 @@ const VolunteerPage = () => {
 
         setIsSubmitting(true);
         try {
-            const response = await fetch(`${import.meta.env.VITE_BACKEND_URL || 'http://localhost:5001'}/api/form-dumps`, {
+            const response = await fetch(getApiUrl('/api/form-dumps'), {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',

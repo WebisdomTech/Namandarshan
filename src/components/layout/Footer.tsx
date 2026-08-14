@@ -50,7 +50,7 @@ const Footer = () => {
           {/* Brand Column */}
           <div className="space-y-6">
             <Link to="/" className="flex flex-col items-start leading-none">
-              <img src={namanLogo} alt="Naman" className="h-20 w-auto object-contain" />
+              <img src={namanLogo} alt="Naman" width={600} height={433} loading="lazy" className="h-20 w-auto object-contain" />
               <span className="text-[7px] font-bold text-primary uppercase tracking-[0.05em] mt-1 whitespace-nowrap opacity-80">
                 Seva • Suvidha • Samarpan
               </span>
@@ -75,7 +75,7 @@ const Footer = () => {
           </div>
           {/* Contact Info / Company Links */}
           <div className="lg:pl-12">
-            <h4 className="font-display text-xl font-semibold mb-6">Quick Links</h4>
+            <h3 className="font-display text-xl font-semibold mb-6">Quick Links</h3>
             <ul className="space-y-3">
               {support.map((link) => (
                 <li key={link.name}>
@@ -92,7 +92,7 @@ const Footer = () => {
 
           {/* Quick Links */}
           <div className="lg:pl-12">
-            <h4 className="font-display text-xl font-semibold mb-6">Popular Yatras</h4>
+            <h3 className="font-display text-xl font-semibold mb-6">Popular Yatras</h3>
             <ul className="space-y-3">
               {quickLinks.map((link) => (
                 <li key={link.name}>
@@ -109,7 +109,7 @@ const Footer = () => {
 
           {/* Services */}
           <div className="lg:pl-12">
-            <h4 className="font-display text-xl font-semibold mb-6">Our Services</h4>
+            <h3 className="font-display text-xl font-semibold mb-6">Our Services</h3>
             <ul className="space-y-3">
               {services.map((link) => (
                 <li key={link.name}>

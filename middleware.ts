@@ -1,5 +1,13 @@
 import { next } from '@vercel/edge';
 
+// JSON embedded in an inline <script> must not be able to close the tag or open
+// an HTML comment, otherwise API-controlled strings can break out into markup.
+function serializeForScript(value: unknown): string {
+  return JSON.stringify(value)
+    .replace(/</g, '\\u003c')
+    .replace(/>/g, '\\u003e');
+}
+
 // A Set of legacy URLs that must return 410 Gone strictly.
 // Paths are stored without trailing slashes for easier matching.
 const goneUrls = new Set([
@@ -381,13 +389,19 @@ export default async function middleware(request: Request) {
     <link rel="icon" type="image/webp" href="/naman.webp" />
     <link rel="stylesheet" crossorigin href="/assets/index.css" />
     ${structuredDataHtml}
+    <script>
+        window.__INITIAL_TEMPLE_DATA__ = ${serializeForScript(data)};
+    </script>
 </head>
 <body>
     <div id="google_translate_element"></div>
     <div id="root">
-        <script>
-            window.__INITIAL_TEMPLE_DATA__ = ${JSON.stringify(data)};
-        </script>
+        <!--
+          Hand-written SEO markup, not a React render. main.tsx discards
+          #seo-fallback and client-renders instead of hydrating, otherwise
+          every one of these pages throws React #418 on load.
+        -->
+        <div id="seo-fallback">
         <div class="min-h-screen flex flex-col bg-background">
             <header class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md shadow-sm safe-area-top">
                 <div class="container mx-auto px-4">
@@ -732,6 +746,7 @@ export default async function middleware(request: Request) {
                 </div>
             </footer>
         </div>
+        </div>
     </div>
     <script type="module" crossorigin src="/assets/index.js"></script>
 </body>
@@ -886,7 +901,7 @@ export default async function middleware(request: Request) {
 </head>
 <body>
     <div id="root">
-        <div class="seo-ssr-content">
+        <div id="seo-fallback" class="seo-ssr-content">
             <h1>${seoData.h1}</h1>
             ${seoData.content}
             <div class="legal-disclaimer">

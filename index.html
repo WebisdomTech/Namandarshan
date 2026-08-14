@@ -13,13 +13,10 @@
     <title data-rh="true">Temple Darshan Assistance & Online Puja | Naman Darshan</title>
     <meta data-rh="true" name="description" content="Book VIP temple darshan, online puja booking, prasad delivery and priority entry passes for major temples in India." />
     <link rel="icon" type="image/webp" href="/naman.webp" />
-    <!-- Preload Critical Banner Image -->
-    <link
-      rel="preload"
-      as="image"
-      href="https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/Textless_xjhkt4.jpg"
-      fetchpriority="high"
-    />
+    <!-- No global image preload here. A preload in index.html applies to EVERY
+         route, so it competes with each page's real LCP image and triggers
+         "preloaded but not used" warnings. Pages that need one declare it
+         themselves via Helmet (see HeroSection.tsx). -->
 
     <!-- Font loading is now deferred entirely to SEO.tsx to avoid render-blocking the initial HTML parse -->
 
@@ -129,8 +126,11 @@
     <!-- Meta Pixel (noscript) -->
     <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1521518549663943&ev=PageView&noscript=1"/></noscript>
     <!-- End Meta Pixel (noscript) -->
-    <!-- Razorpay Checkout Script -->
-    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <!-- Razorpay Checkout Script.
+         `defer` so it no longer blocks the parser on every page view. Deferred
+         classic scripts run before the module entry below, so window.Razorpay is
+         still available by the time React mounts. -->
+    <script defer src="https://checkout.razorpay.com/v1/checkout.js"></script>
     
     <!-- Google Tag Manager (noscript) -->
     <noscript
@@ -144,12 +144,18 @@
     <!-- End Google Tag Manager (noscript) -->
     <div id="google_translate_element"></div>
     <div id="root">
-      <main style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;">
-        <h1>Temple Darshan Assistance & Online Puja | Naman Darshan</h1>
-        <p>Book VIP temple darshan, online puja booking, prasad delivery and priority entry passes for major temples in India. We provide dedicated guided tours and premium services to enhance your spiritual journey.</p>
-        <a href="/darshan">View All Darshans</a>
-        <a href="/temples">View All Temples</a>
-      </main>
+      <!--
+        Hand-written SEO fallback for crawlers / no-JS. It is NOT a React render,
+        so main.tsx must discard it instead of hydrating it (see #seo-fallback).
+      -->
+      <div id="seo-fallback">
+        <main style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;">
+          <h1>Temple Darshan Assistance &amp; Online Puja | Naman Darshan</h1>
+          <p>Book VIP temple darshan, online puja booking, prasad delivery and priority entry passes for major temples in India. We provide dedicated guided tours and premium services to enhance your spiritual journey.</p>
+          <a href="/darshan">View All Darshans</a>
+          <a href="/temples">View All Temples</a>
+        </main>
+      </div>
     </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
