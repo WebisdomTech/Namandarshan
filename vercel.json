@@ -304,6 +304,12 @@
       "permanent": true
     },
     {
+      "source":"/darshan/dwarkadhish-darshan",
+      "destination":"/darshan/dwarkadhish-darshan-vipdarshan",
+      "statusCode":301
+      
+    }
+    {
       "source": "/temples/jhandewalan-mandir-delhi",
       "destination": "/temples/jhandewalan-temple",
       "permanent": true
