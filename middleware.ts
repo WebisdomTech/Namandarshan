@@ -344,12 +344,10 @@ export default async function middleware(request: Request) {
         data = config.defaultData;
       }
 
-      const safeTitle = (data.seoTitle || `${data.name} Darshan Assistance | Guide`).replace(/"/g, '&quot;').replace(/\n/g, ' ');
-      const safeDescription = (data.seoDescription || data.description || `Book your divine ${data.name} darshan experience.`).replace(/"/g, '&quot;').replace(/\n/g, ' ');
-      const h1 = data.name || config.defaultData.name;
-      const deity = config.defaultData.deity || "Lord Shiva / Sacred Deity";
-      const state = config.defaultData.state || "India";
-      const keyFeature = config.defaultData.keyFeature || "Sacred Temple Shrine";
+      const darshanName = data.name ? (data.name.toLowerCase().includes('darshan') ? data.name : `${data.name} Darshan`) : config.defaultData.name;
+      const safeTitle = (data.seoTitle || `${darshanName} Assistance`).replace(/"/g, '&quot;').replace(/\n/g, ' ');
+      const safeDescription = (data.seoDescription || data.description || `Book your divine ${darshanName} experience.`).replace(/"/g, '&quot;').replace(/\n/g, ' ');
+      const location = data.location || config.defaultData.location;
 
       let structuredDataHtml = '';
       if (data.structuredData) {
@@ -368,7 +366,7 @@ export default async function middleware(request: Request) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>${safeTitle}</title>
     <meta name="description" content="${safeDescription}" />
-    <meta name="keywords" content="${data.seoKeywords || `${data.name.toLowerCase()} darshan, temple timings`}" />
+    <meta name="keywords" content="${data.seoKeywords || `${darshanName.toLowerCase()}, temple timings`}" />
     <meta property="og:title" content="${safeTitle}" />
     <meta property="og:description" content="${safeDescription}" />
     <meta property="og:image" content="${data.image || 'https://namandarshan.com/assets/logo.png'}" />
@@ -385,55 +383,253 @@ export default async function middleware(request: Request) {
         <script>
             window.__INITIAL_TEMPLE_DATA__ = ${JSON.stringify(data)};
         </script>
-        <div class="ssr-page-content bg-slate-50 min-h-screen">
-            <header class="bg-amber-700 text-white p-6 shadow-md">
-                <div class="max-w-6xl mx-auto">
-                    <nav class="text-xs text-amber-200 mb-2">
-                        <a href="/" class="hover:underline">Home</a> &gt; 
-                        <a href="/darshan" class="hover:underline">VIP Darshan</a> &gt; 
-                        <span>${h1}</span>
-                    </nav>
-                    <h1 class="text-3xl font-bold font-serif mb-2">${h1}</h1>
-                    <p class="text-amber-100 text-sm font-medium">Location: ${data.location || config.defaultData.location}</p>
+        <div class="min-h-screen flex flex-col bg-background">
+            <div class="container mx-auto px-6 md:px-16 pb-8" style="padding-top: calc(var(--header-height, 140px) + 24px)">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
+                    <div class="flex items-center gap-2 text-sm text-muted-foreground">
+                        <a href="/" class="hover:text-primary transition-colors">Home</a> &gt; 
+                        <a href="/darshan" class="hover:text-primary transition-colors">Darshan</a> &gt; 
+                        <span class="text-foreground font-medium">${darshanName}</span>
+                    </div>
                 </div>
-            </header>
-            
-            <main class="max-w-6xl mx-auto p-6 grid grid-cols-1 md:grid-cols-3 gap-8 my-6">
-                <div class="md:col-span-2 space-y-6">
-                    <section class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
-                        <h2 class="text-xl font-bold text-slate-800 mb-3 border-b pb-2">About ${h1}</h2>
-                        <div class="text-slate-600 leading-relaxed space-y-4">
-                            <p>${data.description || config.defaultData.description}</p>
-                            ${data.historyArchitectureDesc ? `<p>${data.historyArchitectureDesc}</p>` : ''}
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                    <div class="relative h-[300px] md:h-[500px] w-full rounded-3xl overflow-hidden shadow-2xl">
+                        <img src="${data.image || '/assets/hero-aarti.jpg'}" alt="${darshanName}" class="w-full h-full object-cover" />
+                    </div>
+                    <div class="space-y-6">
+                        <div class="flex items-center gap-2 text-orange-600 font-medium">
+                            <span>📍 ${location}</span>
+                        </div>
+                        <div>
+                            <h1 class="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 leading-tight">${darshanName}</h1>
+                        </div>
+                        ${data.subtitle ? `<p class="text-xl text-orange-600 font-medium">${data.subtitle}</p>` : ''}
+                        <p class="text-lg text-muted-foreground leading-relaxed">${data.description || config.defaultData.description}</p>
+                        <div class="flex items-center gap-4 py-2">
+                            <div class="flex items-center gap-1 text-orange-500 font-bold text-lg">
+                                <span>⭐ 4.7</span>
+                                <span class="text-muted-foreground font-normal text-base ml-1">(10k+ Successful Temple Darshan)</span>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 italic">Plan your darshan in advance.</p>
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <button class="w-full md:w-auto px-6 py-4 text-lg font-bold bg-orange-500 text-white rounded-xl">Book Guided Darshan</button>
+                            <button class="w-full md:w-auto px-6 py-4 text-lg font-bold bg-orange-500 text-white rounded-xl">Book Full Package</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sticky z-40 bg-white/95 backdrop-blur-md border-b border-stone-200 shadow-sm mb-4" style="top: var(--header-height, 140px)">
+                <div class="container mx-auto px-4 max-w-7xl">
+                    <div class="flex justify-between items-center text-sm font-bold text-stone-500 overflow-x-auto whitespace-nowrap gap-6 no-scrollbar pt-3 pb-3">
+                        <span class="text-saffron border-saffron font-extrabold pb-3 border-b-2">About</span>
+                        <span>Timings</span>
+                        <span>Types of Darshan</span>
+                        <span>Why Us</span>
+                        <span>What Naman Darshan Provides</span>
+                        <span>Reviews</span>
+                        <span>Info & FAQs</span>
+                    </div>
+                </div>
+            </div>
+
+            <main class="flex-grow container mx-auto px-6 md:px-16 pt-2 md:pt-4 pb-8 md:pb-16 space-y-12 md:space-y-24">
+                <section id="About" class="scroll-mt-32">
+                    <h2 class="font-display text-2xl md:text-3xl font-bold text-orange-500 mb-6 flex items-center gap-3">
+                        <span>🕉</span> About ${darshanName}
+                    </h2>
+                    <div class="space-y-6 text-lg text-gray-700 leading-relaxed">
+                        ${data.historyArchitectureDesc ? `<p>${data.historyArchitectureDesc}</p>` : `<p>${data.description || config.defaultData.description}</p>`}
+                    </div>
+                </section>
+
+                <section id="Timings" class="scroll-mt-32">
+                    <h2 class="font-display text-2xl md:text-3xl font-bold text-orange-500 mb-8 flex items-center gap-2">
+                        <span>🕒</span> Darshan & Seva Timings
+                    </h2>
+                    ${data.scheduleDescription ? `<p class="text-lg text-gray-700 mb-8 max-w-4xl leading-relaxed">${data.scheduleDescription}</p>` : ''}
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                        <div>
+                            ${(!data.scheduleSummer?.length && !data.scheduleWinter?.length) ? `
+                                <h3 class="font-bold text-xl text-gray-800 mb-6">${darshanName} Timing</h3>
+                                <div class="space-y-4 text-gray-700">
+                                    ${data.schedule && data.schedule.length > 0 ? data.schedule.map((slot: any) => `
+                                        <div class="flex justify-between py-2 border-b border-dashed border-gray-200">
+                                            <span class="font-medium">${slot.label ? slot.label.replace(/:+$/, '') + ':' : ''}</span>
+                                            <span>${slot.time}</span>
+                                        </div>
+                                    `).join('') : '<p class="text-gray-500 italic py-4">General Temple Timings: 5:30 AM to 9:30 PM (Daily Schedule)</p>'}
+                                </div>
+                            ` : ''}
+
+                            ${data.scheduleSummer && data.scheduleSummer.length > 0 ? `
+                                <div class="mt-6 border-t pt-4">
+                                    <h4 class="font-semibold text-gray-800 mb-3 text-lg">Summer Schedule</h4>
+                                    <div class="space-y-4 text-gray-700">
+                                        ${data.scheduleSummer.map((slot: any) => `
+                                            <div class="flex justify-between py-2 border-b border-dashed border-gray-200">
+                                                <span class="font-medium">${slot.label ? slot.label.replace(/:+$/, '') + ':' : ''}</span>
+                                                <span>${slot.time}</span>
+                                            </div>
+                                        `).join('')}
+                                    </div>
+                                </div>
+                            ` : ''}
+
+                            ${data.scheduleWinter && data.scheduleWinter.length > 0 ? `
+                                <div class="mt-6 border-t pt-4">
+                                    <h4 class="font-semibold text-gray-800 mb-3 text-lg">Winter Schedule</h4>
+                                    <div class="space-y-4 text-gray-700">
+                                        ${data.scheduleWinter.map((slot: any) => `
+                                            <div class="flex justify-between py-2 border-b border-dashed border-gray-200">
+                                                <span class="font-medium">${slot.label ? slot.label.replace(/:+$/, '') + ':' : ''}</span>
+                                                <span>${slot.time}</span>
+                                            </div>
+                                        `).join('')}
+                                    </div>
+                                </div>
+                            ` : ''}
+
+                            ${data.scheduleNote ? `<p class="flex items-start gap-2 mt-6 text-gray-700 text-lg italic">${data.scheduleNote}</p>` : ''}
+                        </div>
+
+                        <div class="flex flex-col items-center">
+                            <div class="w-full aspect-video bg-amber-50/50 rounded-xl overflow-hidden flex items-center justify-center relative p-2">
+                                <img src="${data.mapImage || 'https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=800&q=80'}" alt="${darshanName} Map" class="w-auto h-auto max-w-full max-h-full object-contain rounded-lg border-4 border-double border-amber-200 shadow-md" />
+                            </div>
+                            <a href="${data.googleMapLink || 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(data.name + ' ' + location)}" target="_blank" rel="noopener noreferrer" class="mt-4 text-orange-500 font-bold hover:underline">View on Google Maps</a>
+                        </div>
+                    </div>
+                </section>
+
+                ${data.darshanOptions && data.darshanOptions.length > 0 ? `
+                    <section id="Types of Darshan" class="scroll-mt-32">
+                        <h2 class="font-display text-2xl md:text-3xl font-bold text-orange-500 mb-8 flex items-center gap-3">
+                            <span>⭐</span> Types of Darshan
+                        </h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                            ${data.darshanOptions.map((opt: any) => `
+                                <div class="bg-white p-6 rounded-xl border border-orange-100 shadow-sm">
+                                    <h3 class="font-bold text-xl text-gray-900 mb-3">${opt.title}</h3>
+                                    <p class="text-gray-600 mb-4">${opt.description}</p>
+                                    ${opt.price ? `<div class="inline-block bg-orange-100/50 text-orange-700 px-3 py-1 rounded-full text-sm font-semibold">${opt.price}</div>` : ''}
+                                </div>
+                            `).join('')}
                         </div>
                     </section>
+                ` : ''}
 
-                    <section class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
-                        <h2 class="text-xl font-bold text-slate-800 mb-3 border-b pb-2">Temple Timings & Schedule</h2>
-                        <p class="text-slate-600 mb-2">General Temple Timings: 5:30 AM to 9:30 PM (Daily Schedule)</p>
-                        ${data.scheduleSummer ? `<p class="text-slate-700 font-medium">Summer Schedule: ${data.scheduleSummer}</p>` : ''}
-                        ${data.scheduleWinter ? `<p class="text-slate-700 font-medium">Winter Schedule: ${data.scheduleWinter}</p>` : ''}
-                    </section>
+                <section id="Why Us" class="scroll-mt-32">
+                    <h2 class="font-display text-2xl md:text-3xl font-bold text-orange-500 mb-8 flex items-center gap-3">
+                        <span>❤️</span> Why Devotees Trust Naman Darshan?
+                    </h2>
+                    <ul class="space-y-4">
+                        <li class="flex items-center gap-4 text-lg font-bold text-gray-800">✓ Guided entry assistance</li>
+                        <li class="flex items-center gap-4 text-lg font-bold text-gray-800">✓ Experienced spiritual coordinators</li>
+                        <li class="flex items-center gap-4 text-lg font-bold text-gray-800">✓ Senior & special care help</li>
+                        <li class="flex items-center gap-4 text-lg font-bold text-gray-800">✓ Devotee-first service approach</li>
+                        <li class="flex items-center gap-4 text-lg font-bold text-gray-800">✓ Complete yatra coordination</li>
+                    </ul>
+                </section>
 
-                    <section class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
-                        <h2 class="text-xl font-bold text-slate-800 mb-3 border-b pb-2">Pilgrimage Assistance & Services</h2>
-                        <p class="text-slate-600 leading-relaxed">
-                            Naman Darshan assists devotees with guided Darshan support, temple entry information, and visit coordination for ${h1} to ensure an organized and spiritually fulfilling pilgrimage.
-                        </p>
-                    </section>
-                </div>
-
-                <aside class="space-y-6">
-                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
-                        <h3 class="text-lg font-bold text-slate-800 mb-3">Quick Temple Info</h3>
-                        <ul class="text-sm space-y-2 text-slate-600">
-                            <li><strong>Deity:</strong> ${deity}</li>
-                            <li><strong>State:</strong> ${state}</li>
-                            <li><strong>Location:</strong> ${data.location || config.defaultData.location}</li>
-                            <li><strong>Key Feature:</strong> ${keyFeature}</li>
-                        </ul>
+                <section id="What Naman Darshan Provides" class="scroll-mt-32">
+                    <h2 class="font-display text-2xl md:text-3xl font-bold text-orange-500 mb-4 flex items-center gap-3">
+                        <span>🤲</span> What Naman Darshan Provides
+                    </h2>
+                    ${data.services?.description ? `<p class="text-lg text-gray-700 mb-8 w-full">${data.services.description}</p>` : ''}
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="bg-orange-50/50 p-8 rounded-xl border border-orange-100/50">
+                            <h3 class="font-bold text-lg text-gray-900 mb-2">Personal Pickup Assistance</h3>
+                            <p class="text-gray-600 leading-relaxed text-sm">Pickup from nearby temple points or pre-decided locations.</p>
+                        </div>
+                        <div class="bg-orange-50/50 p-8 rounded-xl border border-orange-100/50">
+                            <h3 class="font-bold text-lg text-gray-900 mb-2">Crowd Management</h3>
+                            <p class="text-gray-600 leading-relaxed text-sm">Guidance through the optimal entry gates to reduce waiting time.</p>
+                        </div>
+                        <div class="bg-orange-50/50 p-8 rounded-xl border border-orange-100/50">
+                            <h3 class="font-bold text-lg text-gray-900 mb-2">Logistical Support</h3>
+                            <p class="text-gray-600 leading-relaxed text-sm">Help with locker facilities for belongings where items are restricted.</p>
+                        </div>
+                        <div class="bg-orange-50/50 p-8 rounded-xl border border-orange-100/50">
+                            <h3 class="font-bold text-lg text-gray-900 mb-2">Senior-Friendly Care</h3>
+                            <p class="text-gray-600 leading-relaxed text-sm">Priority support ensuring elders reach comfortably with minimal strain.</p>
+                        </div>
+                        <div class="bg-orange-50/50 p-8 rounded-xl border border-orange-100/50">
+                            <h3 class="font-bold text-lg text-gray-900 mb-2">Holistic Itinerary Guidance</h3>
+                            <p class="text-gray-600 leading-relaxed text-sm">Assistance planning visits to nearby sacred sites and temples.</p>
+                        </div>
+                        <div class="bg-orange-50/50 p-8 rounded-xl border border-orange-100/50">
+                            <h3 class="font-bold text-lg text-gray-900 mb-2">Dedicated Darshan Assistance</h3>
+                            <p class="text-gray-600 leading-relaxed text-sm">End-to-end coordination from arrival to successful darshan.</p>
+                        </div>
                     </div>
-                </aside>
+                </section>
+
+                <section id="Reviews" class="scroll-mt-32">
+                    <h2 class="font-display text-2xl md:text-3xl font-bold text-orange-500 mb-8 flex items-center gap-2">
+                        Pilgrim Reviews
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 flex flex-col">
+                            <div class="flex items-center gap-1 text-yellow-400 mb-4">★★★★★</div>
+                            <p class="text-gray-600 mb-6 italic flex-grow">"Exceptional darshan guidance and seamless organization during our temple visit."</p>
+                            <div>
+                                <p class="font-bold text-sm text-gray-900">Ramesh Sharma</p>
+                                <p class="text-xs text-gray-500">Delhi, India</p>
+                            </div>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 flex flex-col">
+                            <div class="flex items-center gap-1 text-yellow-400 mb-4">★★★★★</div>
+                            <p class="text-gray-600 mb-6 italic flex-grow">"The guided assistance made our family's pilgrimage peaceful and memorable."</p>
+                            <div>
+                                <p class="font-bold text-sm text-gray-900">Sunita Patel</p>
+                                <p class="text-xs text-gray-500">Ahmedabad, India</p>
+                            </div>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 flex flex-col">
+                            <div class="flex items-center gap-1 text-yellow-400 mb-4">★★★★★</div>
+                            <p class="text-gray-600 mb-6 italic flex-grow">"Highly recommend Naman Darshan for elderly care and guided temple coordination."</p>
+                            <div>
+                                <p class="font-bold text-sm text-gray-900">Venkatesh Rao</p>
+                                <p class="text-xs text-gray-500">Bengaluru, India</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="Info & FAQs" class="scroll-mt-32">
+                    <h2 class="font-display text-3xl font-bold text-gray-900 mb-8 flex items-center gap-2">
+                        Info & FAQs
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="md:col-span-2">
+                            ${data.faqs && data.faqs.length > 0 ? `
+                                <div class="space-y-4">
+                                    ${data.faqs.map((faq: any) => `
+                                        <div class="border-b-0 mb-4 rounded-xl bg-gray-50 p-4">
+                                            <h3 class="font-semibold text-gray-900 mb-2">${faq.question}</h3>
+                                            <p class="text-muted-foreground text-base leading-relaxed">${faq.answer}</p>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            ` : '<p class="text-muted-foreground">No FAQs available.</p>'}
+                        </div>
+                    </div>
+                </section>
+
+                <div class="mt-8 bg-amber-50/60 p-6 rounded-2xl border border-amber-100">
+                    <h3 class="font-display text-2xl font-bold text-amber-900 mb-4">
+                        Looking for VIP Darshan at ${data.name || config.defaultData.name}?
+                    </h3>
+                    <p class="mb-4">
+                        Many devotees search for VIP Darshan or Special Darshan at ${data.name || config.defaultData.name}. Please note that queue management is strictly handled by temple authorities, and skip-the-line access is not permitted. Instead, we elevate your visit with our Guided Darshan Assistance, ensuring you have a Pandit Ji by your side to navigate the complex and explain its rich history.
+                    </p>
+                    <p>
+                        <strong>Understanding the difference between a VIP Darshan and our Guided Assistance:</strong> While a VIP Darshan (which we do not offer) focuses solely on bypassing the crowd, our Guided Darshan Assistance focuses on spiritual enrichment. You will proceed through standard queues, but with the dedicated support of a local Pandit Ji who knows the temple's daily rituals intimately.
+                    </p>
+                </div>
             </main>
 
             <footer class="bg-slate-900 text-slate-400 p-6 mt-12 text-center text-sm">
