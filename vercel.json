@@ -26,6 +26,21 @@
   ],
   "redirects": [
     {
+      "source": "/puja/shoroshi-tripura-sundari-shringar--akhanda-deep-puja",
+      "destination": "/puja/shoroshi-tripura-sundari-shringar-akhanda-deep-puja",
+      "permanent": true
+    },
+    {
+      "source": "/puja/dwadasa-jyotirlinga-abhishekam--vip-darshan",
+      "destination": "/puja/dwadasa-jyotirlinga-abhishekam-vip-darshan",
+      "permanent": true
+    },
+    {
+      "source": "/puja/sri-jogulamba-chandi-homam--vip-darshan",
+      "destination": "/puja/sri-jogulamba-chandi-homam-vip-darshan",
+      "permanent": true
+    },
+    {
       "source": "/darshan/dwarkadhish-vipdarshan",
       "destination": "/darshan/dwarkadhish-darshan-vipdarshan",
       "permanent": true
