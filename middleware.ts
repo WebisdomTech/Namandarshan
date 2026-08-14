@@ -2963,6 +2963,7 @@ export default async function middleware(request: Request) {
       }
 
       const darshanName = data.name ? (data.name.toLowerCase().includes('darshan') ? data.name : `${data.name} Darshan`) : config.defaultData.name;
+      const baseTempleName = data.name ? data.name.replace(/\s+darshan$/i, '').trim() : (config.defaultData.name ? config.defaultData.name.replace(/\s+darshan$/i, '').trim() : '');
       const safeTitle = (data.seoTitle || `${darshanName} Assistance`).replace(/"/g, '&quot;').replace(/\n/g, ' ');
       const safeDescription = (data.seoDescription || data.description || `Book your divine ${darshanName} experience.`).replace(/"/g, '&quot;').replace(/\n/g, ' ');
       const location = data.location || config.defaultData.location;
@@ -3100,7 +3101,7 @@ export default async function middleware(request: Request) {
 
                 <section id="Timings" class="scroll-mt-32">
                     <h2 class="font-display text-2xl md:text-3xl font-bold text-orange-500 mb-8 flex items-center gap-2">
-                        Darshan & Seva Timings
+                        ${baseTempleName} Darshan & Seva Timings
                     </h2>
                     ${data.scheduleDescription ? `<div class="text-lg text-gray-700 mb-8 max-w-4xl leading-relaxed">${parseMarkdownLinks(data.scheduleDescription)}</div>` : ''}
                     <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
@@ -3160,7 +3161,7 @@ export default async function middleware(request: Request) {
                 ${data.darshanOptions && data.darshanOptions.length > 0 ? `
                     <section id="Types of Darshan" class="scroll-mt-32">
                         <h2 class="font-display text-2xl md:text-3xl font-bold text-orange-500 mb-8 flex items-center gap-3">
-                            Types of Darshan
+                            Types of Darshan at ${baseTempleName}
                         </h2>
                         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                             ${data.darshanOptions.map((opt: any) => `
@@ -3222,7 +3223,7 @@ export default async function middleware(request: Request) {
 
                 <section id="Reviews" class="scroll-mt-32">
                     <h2 class="font-display text-2xl md:text-3xl font-bold text-orange-500 mb-8 flex items-center gap-2">
-                        Pilgrim Reviews
+                        ${baseTempleName} Pilgrim Reviews
                     </h2>
                     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                         <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 flex flex-col">
@@ -3254,7 +3255,7 @@ export default async function middleware(request: Request) {
 
                 <section id="Info & FAQs" class="scroll-mt-32">
                     <h2 class="font-display text-3xl font-bold text-gray-900 mb-8 flex items-center gap-2">
-                        Info & FAQs
+                        ${baseTempleName} Info & FAQs
                     </h2>
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                         <div class="md:col-span-2">
