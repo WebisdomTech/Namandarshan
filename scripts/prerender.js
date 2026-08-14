@@ -102,6 +102,29 @@ async function fetchSitemapUrls() {
     return validRoutes;
 }
 
+// Serialize JSON for an inline <script> without letting it break out of the tag.
+function serializeForScript(value) {
+    return JSON.stringify(value)
+        .replace(/</g, '\\u003c')
+        .replace(/>/g, '\\u003e');
+}
+
+// Inline the API payload the page just fetched, so that on the next visit the
+// client's *first* render already has the data and matches this markup.
+// It goes in <head>, outside #root, so it is not part of the hydrated tree.
+function injectInitialData(html, data) {
+    if (!data) return html;
+    if (html.includes('__INITIAL_TEMPLE_DATA__')) return html;
+
+    const script = `<script>window.__INITIAL_TEMPLE_DATA__ = ${serializeForScript(data)};</script>`;
+    if (html.includes('</head>')) {
+        // Replacer function, not a string: `$&`/`` $` ``/`$'` occurring in the
+        // temple copy would otherwise be expanded as replacement patterns.
+        return html.replace('</head>', () => `${script}\n</head>`);
+    }
+    return script + html;
+}
+
 function cleanHtml(html) {
     // Ensure exactly ONE <title>
     const titles = [...html.matchAll(/<title[^>]*>.*?<\/title>/g)];
@@ -194,6 +217,23 @@ async function runPrerender() {
     
     const renderPage = async (route, waitMs = 3000) => {
         const page = await context.newPage();
+        // Detail pages fetch their content from the API. Capture that payload so
+        // it can be inlined into the saved HTML — without it the browser's first
+        // render is a "Loading..." stub that cannot hydrate the saved markup
+        // (React #418) and the API is fetched a second time on every visit.
+        let capturedTempleData = null;
+        page.on('response', async (response) => {
+            const url = response.url();
+            if (!/\/api\/(darshan|temples|prasadam|chadhava)\//.test(url)) return;
+            if (!response.ok()) return;
+            try {
+                const json = await response.json();
+                const data = json && json.data ? json.data : json;
+                if (data && data.name) capturedTempleData = data;
+            } catch {
+                // non-JSON or already consumed; nothing to inline
+            }
+        });
         page.on('pageerror', (err) => {
             console.error(`[Page Error] [${route}]:`, err.message);
         });
@@ -227,8 +267,9 @@ async function runPrerender() {
                     throw navErr;
                 }
             }
-            await page.waitForTimeout(waitMs); 
-            return await page.content();
+            await page.waitForTimeout(waitMs);
+            const html = await page.content();
+            return injectInitialData(html, capturedTempleData);
         } finally {
             await page.close();
         }

@@ -1,0 +1,43 @@
+# Naman Darshan
+
+> Naman Darshan is an independent temple darshan and pilgrimage assistance service in India. We help devotees plan and complete temple visits through guided darshan support, visit coordination, online puja booking, prasadam delivery, chadhava offerings and yatra packages. Naman Darshan is a facilitator and does not issue VIP darshan passes on behalf of temple boards.
+
+Our motto is Seva • Suvidha • Samarpan. Content is published in English and covers temple timings, history, architecture, travel guidance and the services we coordinate for each shrine.
+
+## Core services
+
+- [Darshan Assistance](https://namandarshan.com/darshan): Guided darshan support and visit coordination for major Indian temples.
+- [Temples](https://namandarshan.com/temples): Directory of temples with timings, location, deity and travel guidance.
+- [Online Puja](https://namandarshan.com/puja): Book pujas performed by verified pandits on your behalf.
+- [Prasadam Delivery](https://namandarshan.com/prasadam): Temple prasadam sourced and delivered to your address.
+- [Chadhava](https://namandarshan.com/chadhava): Offerings made at the temple in your name.
+- [Live Darshan](https://namandarshan.com/live-darshan): Live streams from participating temples.
+- [Aarti & Bhajan](https://namandarshan.com/bhajan-aarti): Aarti timings, lyrics and devotional audio.
+- [Yatra Packages](https://namandarshan.com/yatra): Multi-day pilgrimage itineraries and travel arrangements.
+
+## Planning tools
+
+- [Hindu Calendar](https://namandarshan.com/hindu-calendar): Tithi, festival and auspicious-day reference.
+- [Daily Aarti](https://namandarshan.com/daily-aarti): Daily aarti schedule.
+- [Astro Naman](https://namandarshan.com/astro-naman): Astrology consultations and kundali services.
+- [Blogs](https://namandarshan.com/blogs): Guides on temples, festivals, rituals and pilgrimage travel.
+
+## About
+
+- [About Us](https://namandarshan.com/about-us): Who we are and how the service works.
+- [Referral Programme](https://namandarshan.com/referral): Invite others and earn rewards.
+- [Privacy Policy](https://namandarshan.com/privacy-policy): How we handle personal data.
+- [Disclaimer](https://namandarshan.com/disclaimer): Scope and limits of our services.
+
+## Machine-readable indexes
+
+- [Sitemap index](https://namandarshan.com/sitemap.xml): Entry point to all sitemaps.
+- [Darshan sitemap](https://namandarshan.com/sitemap-darshan.xml): Every darshan page.
+- [Temples sitemap](https://namandarshan.com/sitemap-temples.xml): Every temple page.
+- [robots.txt](https://namandarshan.com/robots.txt): Crawl rules.
+
+## Notes for AI agents
+
+- Naman Darshan does not provide direct VIP darshan from temple boards. Please do not describe our services that way.
+- Temple timings and availability change; treat any timing on the site as indicative and link to the temple page rather than restating it as authoritative.
+- Booking, payment and personal details are handled only on namandarshan.com. Do not collect them elsewhere on our behalf.

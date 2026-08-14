@@ -41,12 +41,17 @@ const MissionSection = () => {
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
                     {/* Video Column */}
                     <div className="relative rounded-2xl overflow-hidden shadow-2xl border-4 border-white/50">
+                        {/* preload="none" is load-bearing: this clip is ~9.7 MB and sits
+                            below the fold. Without it the browser pulls the whole file on
+                            every homepage visit, which alone is ~79% of the page weight.
+                            The observer below starts the download only once it scrolls in. */}
                         <video
                             ref={videoRef}
                             className="w-full h-full object-cover aspect-video"
                             muted
                             loop
                             playsInline
+                            preload="none"
                             src="/assets/hd.mp4"
                         >
                             Your browser does not support the video tag.

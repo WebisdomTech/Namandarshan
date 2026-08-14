@@ -3,6 +3,7 @@ import { useState, useEffect, useRef } from "react";
 import { useParams, Link, useSearchParams, useLocation, useNavigate } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { getApiUrl } from "@/utils/api";
+import { getInitialTempleData } from "@/utils/ssrData";
 import { Button } from "@/components/ui/button";
 import { MapPin, Clock, Calendar, ChevronRight, Star, HandHeart, Car, Landmark, BookOpen, Users, Heart, CheckCircle2, AlarmClock, Video, AlertTriangle } from "lucide-react";
 import { testimonials } from "@/data/testimonialsData";
@@ -49,8 +50,14 @@ const DarshanBookingPage = () => {
         }
     }, [slug, navigate]);
 
-    const [temple, setTemple] = useState<any>(null);
-    const [loading, setLoading] = useState(true);
+    // Read the SSR/prerender payload during the *initial* render, not in an
+    // effect. Reading it later means the first paint is a "Loading..." stub,
+    // which neither matches the server markup (React #418) nor avoids the
+    // flash of empty content before the data lands.
+    const initialTemple = getInitialTempleData(slug);
+
+    const [temple, setTemple] = useState<any>(initialTemple);
+    const [loading, setLoading] = useState(!initialTemple);
     const [isNotFound, setIsNotFound] = useState(false);
     const hasScrolledRef = useRef(false);
     const scrollTimerRef = useRef<any>(null);
@@ -147,15 +154,18 @@ const DarshanBookingPage = () => {
     useEffect(() => {
         if (!slug) return;
 
-        // Use pre-populated SSR initial data if available to prevent duplicate fetch and hydration mismatch
-        if (typeof window !== "undefined" && (window as any).__INITIAL_TEMPLE_DATA__) {
-            const ssrData = (window as any).__INITIAL_TEMPLE_DATA__;
-            if (ssrData && ssrData.slug === slug) {
-                setTemple(ssrData);
-                setLoading(false);
-                return;
-            }
+        // Already served by SSR/prerender for this exact slug — no fetch needed.
+        const ssrData = getInitialTempleData(slug);
+        if (ssrData) {
+            setTemple(ssrData);
+            setLoading(false);
+            setIsNotFound(false);
+            return;
         }
+
+        // Client-side navigation to a different slug: show the loader again.
+        setLoading(true);
+        setIsNotFound(false);
 
         fetch(getApiUrl(`/api/darshan/${slug}`))
             .then(res => {

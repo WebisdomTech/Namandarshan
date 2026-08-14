@@ -16,19 +16,18 @@ export default defineConfig(({ mode }) => ({
       overlay: false,
     },
     proxy: {
+      // Dev proxy points at the deployed API. Swap to http://127.0.0.1:5001
+      // when running the backend locally.
       "/api": {
-        // live
-        // target: "http://52.66.103.126:5001",
-        // local
-        target: "http://127.0.0.1:5001",
+        target: "https://api.namandarshan.com",
         changeOrigin: true,
       },
       "/sitemap.xml": {
-        target: "http://127.0.0.1:5001",
+        target: "https://api.namandarshan.com",
         changeOrigin: true,
       },
       "/sitemap-": {
-        target: "http://127.0.0.1:5001",
+        target: "https://api.namandarshan.com",
         changeOrigin: true,
       },
     },
@@ -44,6 +43,12 @@ export default defineConfig(({ mode }) => ({
   build: {
     rollupOptions: {
       output: {
+        // The entry and stylesheet names are intentionally stable (no content
+        // hash): middleware.ts hand-writes <script src="/assets/index.js"> and
+        // <link href="/assets/index.css"> and the edge runtime cannot look up a
+        // build manifest. Because the names never change, these two files must
+        // NOT be served `immutable` — see the per-file Cache-Control overrides
+        // in vercel.json. Every other chunk is hashed and safe to pin for a year.
         entryFileNames: 'assets/index.js',
         assetFileNames: (assetInfo) => {
           if (assetInfo.name && assetInfo.name.endsWith('.css')) {

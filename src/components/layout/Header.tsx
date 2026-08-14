@@ -91,7 +91,9 @@ const Header = () => {
         <div className="flex items-center justify-between h-16 md:h-20">
           {/* Logo */}
           <Link to={user?.role === "pandit" || user?.role === "astrologer" ? "/pandit-dashboard" : "/"} className="flex flex-col items-center leading-none">
-            <img src={namanLogo} alt="Naman" className="h-10 md:h-14 w-auto object-contain" />
+            {/* Intrinsic size (600x433) lets the browser reserve the box before the
+                image decodes. The height/w-auto classes still control rendered size. */}
+            <img src={namanLogo} alt="Naman" width={600} height={433} className="h-10 md:h-14 w-auto object-contain" />
             <span className="text-[5.5px] md:text-[7.5px] font-bold text-primary uppercase tracking-[0.05em] mt-0.5 whitespace-nowrap opacity-80 scale-95 origin-center">
               Seva • Suvidha • Samarpan
             </span>
@@ -157,10 +159,13 @@ const Header = () => {
 
             {/* Mobile Menu Toggle */}
             <button
+              type="button"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
+              aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={isMenuOpen}
               className="lg:hidden p-2 rounded-full hover:bg-secondary transition-colors"
             >
-              {isMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              {isMenuOpen ? <X className="w-5 h-5" aria-hidden="true" /> : <Menu className="w-5 h-5" aria-hidden="true" />}
             </button>
           </div>
         </div>
