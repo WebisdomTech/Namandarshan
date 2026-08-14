@@ -1,12 +1,26 @@
-// Server-side equivalents of the shadcn primitives the server-rendered pages use.
-// These reuse the real `clsx` + `tailwind-merge` pipeline (the same `cn` helper the
-// components use) so the emitted class attribute is byte-identical to React's.
-
-import { clsx, type ClassValue } from 'clsx';
-import { twMerge } from 'tailwind-merge';
 import { attr, esc } from './html';
 
-export const cn = (...inputs: ClassValue[]): string => twMerge(clsx(inputs));
+export type ClassValue = string | number | boolean | undefined | null | { [key: string]: any } | ClassValue[];
+
+export const cn = (...inputs: ClassValue[]): string => {
+  const classes: string[] = [];
+
+  const process = (val: ClassValue) => {
+    if (!val) return;
+    if (typeof val === 'string' || typeof val === 'number') {
+      classes.push(String(val));
+    } else if (Array.isArray(val)) {
+      val.forEach(process);
+    } else if (typeof val === 'object') {
+      for (const key in val) {
+        if (val[key]) classes.push(key);
+      }
+    }
+  };
+
+  inputs.forEach(process);
+  return classes.filter(Boolean).join(' ');
+};
 
 type ButtonVariant =
   | 'default'
