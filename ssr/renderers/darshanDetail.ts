@@ -9,12 +9,14 @@ import { button } from '../ui';
 import { renderFooter, renderHeader } from '../shell';
 import { fetchApi, unwrap } from '../data';
 import { accordionItem, structuredDataScript } from './shared';
-import { formatDarshanName } from '../slug';
+import {
+  formatDarshanName,
+  getBaseTempleName,
+  getDarshanSeoDescription,
+  getDarshanSeoTitle,
+} from '../slug';
 import { ssrDarshans } from '../data/darshanFallbacks';
 import type { RenderResult } from '../types';
-
-const fixCase = (text?: string): string =>
-  text ? text.replace(/jyotirlinga/gi, 'Jyotirlinga') : '';
 
 const TESTIMONIALS_SAMPLE = [
   {
@@ -65,9 +67,7 @@ export const renderDarshanDetail = async (
   }
 
   const darshanName = formatDarshanName(temple.name || temple.title);
-  const baseTempleName = temple?.name
-    ? temple.name.replace(/\s+darshan$/i, '').trim()
-    : darshanName;
+  const baseTempleName = getBaseTempleName(temple?.name) || darshanName;
   const locationText = temple.location || 'India';
   const descriptionText = temple.description || '';
   const historyText = temple.historyArchitectureDesc || temple.history || '';
@@ -77,20 +77,10 @@ export const renderDarshanDetail = async (
     : [];
   const imageUrl = temple.image || 'https://namandarshan.com/assets/logo.png';
 
-  // Dynamic Title Logic matching DarshanBookingPage.tsx
-  let pageTitle = temple.seoTitle;
-  if (!pageTitle) {
-    pageTitle = `${darshanName} Assistance`;
-    if (slug.includes('ram-mandir')) {
-      pageTitle = 'Ayodhya Ram Mandir Darshan Assistance';
-    } else if (slug.includes('somnath-jyotirlinga')) {
-      pageTitle = 'Somnath Temple Darshan Assistance Jyotirlinga';
-    }
-  }
-
-  const seoDescription =
-    fixCase(temple.seoDescription) ||
-    `${fixCase(descriptionText).substring(0, 150)}...`;
+  // Uniform SEO title / description across every darshan page, built from the
+  // same base temple name the section H2s use. Matches DarshanBookingPage.tsx.
+  const pageTitle = getDarshanSeoTitle(temple.name || temple.title);
+  const seoDescription = getDarshanSeoDescription(temple.name || temple.title);
 
   const keywords = Array.isArray(temple.seoKeywords)
     ? temple.seoKeywords.join(', ')

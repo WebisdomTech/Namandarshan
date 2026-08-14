@@ -29,7 +29,7 @@ import NotFound from "@/pages/NotFound";
 import LinkifiedText from "@/components/common/LinkifiedText";
 import { ShareGuide } from "@/components/common/ShareGuide";
 import { liveChannels } from "@/data/liveDarshanData";
-import { formatDarshanName } from "@/utils/slugUtils";
+import { formatDarshanName, getBaseTempleName, getDarshanSeoDescription, getDarshanSeoTitle } from "@/utils/slugUtils";
 
 import InternationalTemple from "../InternationalTemple";
 
@@ -236,27 +236,21 @@ const DarshanBookingPage = () => {
     }
 
     const darshanName = formatDarshanName(temple?.name);
-    const baseTempleName = temple?.name ? temple.name.replace(/\s+darshan$/i, '').trim() : darshanName;
+    const baseTempleName = getBaseTempleName(temple?.name) || darshanName;
 
     // Helper to enforce Jyotirlinga capitalization (Case-insensitive catch)
     const fixCase = (text: string) => text ? text.replace(/jyotirlinga/gi, 'Jyotirlinga') : text;
 
-    // Dynamic Title Logic based on user request (Prioritizes DB seoTitle, falls back to strict default format)
-    let pageTitle = temple?.seoTitle;
-    if (!pageTitle) {
-        pageTitle = `${darshanName} Assistance`;
-        if (slug?.includes('ram-mandir')) {
-            pageTitle = "Ayodhya Ram Mandir Darshan Assistance";
-        } else if (slug?.includes('somnath-jyotirlinga')) {
-            pageTitle = "Somnath Temple Darshan Assistance Jyotirlinga";
-        }
-    }
+    // Uniform SEO title / description across every darshan page, built from the
+    // same base temple name the section H2s use.
+    const pageTitle = getDarshanSeoTitle(temple?.name);
+    const pageDescription = getDarshanSeoDescription(temple?.name);
 
     return (
         <div className="min-h-screen flex flex-col bg-background">
             <SEO
                 title={pageTitle}
-                description={fixCase(temple?.seoDescription) || `${(fixCase(temple?.description) || "").substring(0, 150)}...`}
+                description={pageDescription}
                 keywords={temple?.seoKeywords || ["Darshan Assistance", temple?.name || "Temple", temple?.location || "India", "Temple Darshan Guide", "Online Assistance"]}
                 image={temple?.image || ""}
             />

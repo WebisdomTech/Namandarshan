@@ -23,3 +23,24 @@ export const formatDarshanName = (name: string): string => {
   if (!/darshan/i.test(trimmed)) return `${trimmed} Darshan`;
   return trimmed;
 };
+
+// Strips the trailing "Darshan" / "VIP Darshan" wording off an API temple name.
+// "Vontimitta Kodandarama Swamy Temple Darshan" -> "Vontimitta Kodandarama Swamy Temple".
+// This is the base name the section H2s already render.
+export const getBaseTempleName = (name?: string): string =>
+  name ? name.trim().replace(/\s+(vip\s+)?darshan$/i, '').trim() : '';
+
+// Base name guaranteed to read as "<Temple Name> Temple", without doubling the
+// word when the record already carries it.
+export const getTempleSeoName = (name?: string): string => {
+  const base = getBaseTempleName(name);
+  if (!base) return 'Temple';
+  return /\btemples?\b/i.test(base) ? base : `${base} Temple`;
+};
+
+// Uniform SEO title / meta description for every darshan detail page.
+export const getDarshanSeoTitle = (name?: string): string =>
+  `${getTempleSeoName(name)} VIP Darshan Assistance | Namandarshan`;
+
+export const getDarshanSeoDescription = (name?: string): string =>
+  `Get ${getTempleSeoName(name)} Vip Darshan support and guidance with yatra planning, temple timings, pujas, sevas and local coordination.`;
