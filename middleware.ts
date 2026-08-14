@@ -267,39 +267,89 @@ export default async function middleware(request: Request) {
   // Construct the absolute canonical URL using HTTPS
   const canonicalUrl = `https://namandarshan.com${path === '' ? '/' : path}`;
 
-  // Dedicated SSR Migration for Mahanandi Temple VIP Darshan page
-  if (path === '/darshan/mahanandi-temple-vipdarshan') {
+  // Dedicated SSR Migration for Mahanandi, Dwarkadhish, and Somnath Darshan pages
+  const ssrDarshans: Record<string, { slug: string; defaultData: any }> = {
+    '/darshan/mahanandi-temple-vipdarshan': {
+      slug: 'mahanandi-temple-vipdarshan',
+      defaultData: {
+        id: 39,
+        name: "Mahanandi Temple",
+        slug: "mahanandi-temple-vipdarshan",
+        location: "Nallamala Hills, Andhra Pradesh",
+        description: "Mahanandi Temple is one of the most revered Lord Shiva temples in Andhra Pradesh, located amidst the scenic Nallamala Hills near Nandyal. Dating back to the 7th century, the temple is famous for its self-manifested (Swayambhu) Shiva Lingam and the crystal-clear perennial spring that fills its sacred temple tank throughout the year. As the principal shrine among the Nava Nandis, it attracts thousands of devotees seeking blessings, spiritual peace, and a holy dip in its sacred waters. The temple is generally open from 5:30 AM to 9:30 PM (with a brief afternoon break on some days). Namandarshan does not provide VIP Darshan. Instead, we assist devotees with guided Darshan support and complete visit coordination to help ensure an organized, hassle-free, and spiritually fulfilling pilgrimage experience in accordance with temple guidelines.",
+        seoTitle: "Mahanandi Temple Darshan Assistance | Sacred Nandi & Springs Guide",
+        seoDescription: "Get guided Mahanandi Temple Darshan with temple timings, pilgrimage planning and visit support. Namandarshan does not provide VIP Darshan.",
+        seoKeywords: "mahanandi temple darshan, mahanandi temple timings, nandyal shiva temple, swayambhu lingam, rudra kunda springs",
+        historyArchitectureDesc: "Dating back to the 7th century, the temple is famous for its self-manifested (Swayambhu) Shiva Lingam and the crystal-clear perennial spring that fills its sacred temple tank throughout the year.",
+        image: "/assets/hero-aarti.jpg",
+        deity: "Lord Shiva (Swayambhu Lingam)",
+        state: "Andhra Pradesh",
+        keyFeature: "Sacred Perennial Water Springs (Rudra Kunda)"
+      }
+    },
+    '/darshan/dwarkadhish-darshan-vipdarshan': {
+      slug: 'dwarkadhish-darshan-vipdarshan',
+      defaultData: {
+        id: 8,
+        name: "Dwarkadhish Darshan",
+        slug: "dwarkadhish-darshan-vipdarshan",
+        location: "Dwarka city, Devbhumi Dwarka district, Gujarat",
+        description: "Plan your Dwarkadhish Temple visit with trusted darshan guidance, temple timings, local support, and a smooth spiritual experience.",
+        seoTitle: "Dwarkadhish Darshan",
+        seoDescription: "Plan your Dwarkadhish Temple visit with trusted darshan guidance, temple timings, local support, and a smooth spiritual experience.",
+        seoKeywords: "dwarkadhish darshan, dwarka temple timings, jagat mandir, lord krishna dwarka, gujarat pilgrimage",
+        historyArchitectureDesc: "Dating back over 2,200 years, the five-story Jagat Mandir is constructed of limestone and sand, featuring exquisite carvings and a sacred flag (Dhwaja) changed five times daily.",
+        image: "/assets/vrindavan.jpg",
+        deity: "Lord Krishna (Dwarkadhish)",
+        state: "Gujarat",
+        keyFeature: "Jagat Mandir Architecture & Dhwaja Arohan"
+      }
+    },
+    '/darshan/somnath-jyotirlinga-darshan-vipdarshan': {
+      slug: 'somnath-jyotirlinga-darshan-vipdarshan',
+      defaultData: {
+        id: 14,
+        name: "Somnath Temple",
+        slug: "somnath-jyotirlinga-darshan-vipdarshan",
+        location: "Prabhas Patan, Veraval, Gujarat",
+        description: "Somnath Temple Darshan offers devotees the opportunity to seek the blessings of Lord Shiva at the first of the twelve sacred Aadi Jyotirlingas of India, located on the Arabian Sea coast in Prabhas Patan, Gujarat. Known as 'The Shrine Eternal', the temple stands as a symbol of resilience and faith. Namandarshan provides guided visit coordination, temple timings guidance, and pilgrimage support.",
+        seoTitle: "Somnath Jyotirlinga Temple Darshan Assistance",
+        seoDescription: "Get guided Somnath Temple Darshan support with visit planning, temple guidance, and local coordination. Namandarshan does not provide VIP Darshan.",
+        seoKeywords: "somnath temple darshan, somnath jyotirlinga timings, prabhas patan shiva temple, aadi jyotirlinga, gujarat pilgrimage",
+        historyArchitectureDesc: "Rebuilt in the Chalukya (Kailash Mahameru Prasad) architectural style, the temple stands right on the shore of the Arabian Sea and features the famous Baan Stambh (Arrow Pillar).",
+        image: "/assets/hero-aarti.jpg",
+        deity: "Lord Shiva (First Aadi Jyotirlinga)",
+        state: "Gujarat",
+        keyFeature: "Sacred Aadi Jyotirlinga & Arabian Sea Shore"
+      }
+    }
+  };
+
+  if (ssrDarshans[path]) {
+    const config = ssrDarshans[path];
     try {
       let data: any = null;
       try {
-        const apiRes = await fetch('https://api.namandarshan.com/api/darshan/mahanandi-temple-vipdarshan', { headers: { 'Accept': 'application/json' } });
+        const apiRes = await fetch(`https://api.namandarshan.com/api/darshan/${config.slug}`, { headers: { 'Accept': 'application/json' } });
         if (apiRes.ok) {
           const json = await apiRes.json();
           data = json.data || json;
         }
       } catch (e) {
-        console.warn("Mahanandi API fetch error in middleware:", e);
+        console.warn(`API fetch error in middleware for ${config.slug}:`, e);
       }
 
       // Fallback data structure from DB if API fetch fails or is slow
       if (!data || !data.name) {
-        data = {
-          id: 39,
-          name: "Mahanandi Temple",
-          slug: "mahanandi-temple-vipdarshan",
-          location: "Nallamala Hills, Andhra Pradesh",
-          description: "Mahanandi Temple is one of the most revered Lord Shiva temples in Andhra Pradesh, located amidst the scenic Nallamala Hills near Nandyal. Dating back to the 7th century, the temple is famous for its self-manifested (Swayambhu) Shiva Lingam and the crystal-clear perennial spring that fills its sacred temple tank throughout the year. As the principal shrine among the Nava Nandis, it attracts thousands of devotees seeking blessings, spiritual peace, and a holy dip in its sacred waters. The temple is generally open from 5:30 AM to 9:30 PM (with a brief afternoon break on some days). Namandarshan does not provide VIP Darshan. Instead, we assist devotees with guided Darshan support and complete visit coordination to help ensure an organized, hassle-free, and spiritually fulfilling pilgrimage experience in accordance with temple guidelines.",
-          seoTitle: "Mahanandi Temple Darshan Assistance | Sacred Nandi & Springs Guide",
-          seoDescription: "Get guided Mahanandi Temple Darshan with temple timings, pilgrimage planning and visit support. Namandarshan does not provide VIP Darshan.",
-          seoKeywords: "mahanandi temple darshan, mahanandi temple timings, nandyal shiva temple, swayambhu lingam, rudra kunda springs",
-          historyArchitectureDesc: "Dating back to the 7th century, the temple is famous for its self-manifested (Swayambhu) Shiva Lingam and the crystal-clear perennial spring that fills its sacred temple tank throughout the year.",
-          image: "/assets/hero-aarti.jpg"
-        };
+        data = config.defaultData;
       }
 
-      const safeTitle = (data.seoTitle || `${data.name} Darshan Assistance | Sacred Nandi & Springs Guide`).replace(/"/g, '&quot;').replace(/\n/g, ' ');
-      const safeDescription = (data.seoDescription || data.description || "Book your divine Mahanandi Temple darshan experience.").replace(/"/g, '&quot;').replace(/\n/g, ' ');
-      const h1 = data.name || "Mahanandi Temple";
+      const safeTitle = (data.seoTitle || `${data.name} Darshan Assistance | Guide`).replace(/"/g, '&quot;').replace(/\n/g, ' ');
+      const safeDescription = (data.seoDescription || data.description || `Book your divine ${data.name} darshan experience.`).replace(/"/g, '&quot;').replace(/\n/g, ' ');
+      const h1 = data.name || config.defaultData.name;
+      const deity = config.defaultData.deity || "Lord Shiva / Sacred Deity";
+      const state = config.defaultData.state || "India";
+      const keyFeature = config.defaultData.keyFeature || "Sacred Temple Shrine";
 
       let structuredDataHtml = '';
       if (data.structuredData) {
@@ -318,13 +368,13 @@ export default async function middleware(request: Request) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>${safeTitle}</title>
     <meta name="description" content="${safeDescription}" />
-    <meta name="keywords" content="${data.seoKeywords || 'mahanandi temple darshan, mahanandi temple timings, nandyal shiva temple'}" />
+    <meta name="keywords" content="${data.seoKeywords || `${data.name.toLowerCase()} darshan, temple timings`}" />
     <meta property="og:title" content="${safeTitle}" />
     <meta property="og:description" content="${safeDescription}" />
     <meta property="og:image" content="${data.image || 'https://namandarshan.com/assets/logo.png'}" />
-    <meta property="og:url" content="https://namandarshan.com/darshan/mahanandi-temple-vipdarshan" />
+    <meta property="og:url" content="${canonicalUrl}" />
     <meta property="twitter:card" content="summary_large_image" />
-    <link rel="canonical" href="https://namandarshan.com/darshan/mahanandi-temple-vipdarshan" />
+    <link rel="canonical" href="${canonicalUrl}" />
     <link rel="icon" type="image/webp" href="/naman.webp" />
     <link rel="stylesheet" crossorigin href="/assets/index.css" />
     ${structuredDataHtml}
@@ -335,25 +385,25 @@ export default async function middleware(request: Request) {
         <script>
             window.__INITIAL_TEMPLE_DATA__ = ${JSON.stringify(data)};
         </script>
-        <div class="mahanandi-ssr-content bg-slate-50 min-h-screen">
+        <div class="ssr-page-content bg-slate-50 min-h-screen">
             <header class="bg-amber-700 text-white p-6 shadow-md">
                 <div class="max-w-6xl mx-auto">
                     <nav class="text-xs text-amber-200 mb-2">
                         <a href="/" class="hover:underline">Home</a> &gt; 
                         <a href="/darshan" class="hover:underline">VIP Darshan</a> &gt; 
-                        <span>Mahanandi Temple</span>
+                        <span>${h1}</span>
                     </nav>
                     <h1 class="text-3xl font-bold font-serif mb-2">${h1}</h1>
-                    <p class="text-amber-100 text-sm font-medium">Location: ${data.location || 'Nallamala Hills, Andhra Pradesh'}</p>
+                    <p class="text-amber-100 text-sm font-medium">Location: ${data.location || config.defaultData.location}</p>
                 </div>
             </header>
             
             <main class="max-w-6xl mx-auto p-6 grid grid-cols-1 md:grid-cols-3 gap-8 my-6">
                 <div class="md:col-span-2 space-y-6">
                     <section class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
-                        <h2 class="text-xl font-bold text-slate-800 mb-3 border-b pb-2">About Mahanandi Temple</h2>
+                        <h2 class="text-xl font-bold text-slate-800 mb-3 border-b pb-2">About ${h1}</h2>
                         <div class="text-slate-600 leading-relaxed space-y-4">
-                            <p>${data.description || 'Mahanandi Temple is one of the most revered Lord Shiva temples in Andhra Pradesh, located amidst the scenic Nallamala Hills near Nandyal.'}</p>
+                            <p>${data.description || config.defaultData.description}</p>
                             ${data.historyArchitectureDesc ? `<p>${data.historyArchitectureDesc}</p>` : ''}
                         </div>
                     </section>
@@ -368,7 +418,7 @@ export default async function middleware(request: Request) {
                     <section class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
                         <h2 class="text-xl font-bold text-slate-800 mb-3 border-b pb-2">Pilgrimage Assistance & Services</h2>
                         <p class="text-slate-600 leading-relaxed">
-                            Naman Darshan assists devotees with guided Darshan support, temple entry information, and visit coordination for Mahanandi Temple to ensure an organized and spiritually fulfilling pilgrimage.
+                            Naman Darshan assists devotees with guided Darshan support, temple entry information, and visit coordination for ${h1} to ensure an organized and spiritually fulfilling pilgrimage.
                         </p>
                     </section>
                 </div>
@@ -377,10 +427,10 @@ export default async function middleware(request: Request) {
                     <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
                         <h3 class="text-lg font-bold text-slate-800 mb-3">Quick Temple Info</h3>
                         <ul class="text-sm space-y-2 text-slate-600">
-                            <li><strong>Deity:</strong> Lord Shiva (Swayambhu Lingam)</li>
-                            <li><strong>State:</strong> Andhra Pradesh</li>
-                            <li><strong>Location:</strong> Nallamala Hills, Nandyal</li>
-                            <li><strong>Key Feature:</strong> Sacred Perennial Water Springs (Rudra Kunda)</li>
+                            <li><strong>Deity:</strong> ${deity}</li>
+                            <li><strong>State:</strong> ${state}</li>
+                            <li><strong>Location:</strong> ${data.location || config.defaultData.location}</li>
+                            <li><strong>Key Feature:</strong> ${keyFeature}</li>
                         </ul>
                     </div>
                 </aside>
@@ -406,7 +456,7 @@ export default async function middleware(request: Request) {
         }
       });
     } catch (e) {
-      console.error("Mahanandi SSR error:", e);
+      console.error(`SSR error for ${config.slug}:`, e);
     }
   }
 
