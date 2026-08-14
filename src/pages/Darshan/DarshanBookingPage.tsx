@@ -236,6 +236,7 @@ const DarshanBookingPage = () => {
     }
 
     const darshanName = formatDarshanName(temple?.name);
+    const baseTempleName = temple?.name ? temple.name.replace(/\s+darshan$/i, '').trim() : darshanName;
 
     // Helper to enforce Jyotirlinga capitalization (Case-insensitive catch)
     const fixCase = (text: string) => text ? text.replace(/jyotirlinga/gi, 'Jyotirlinga') : text;
@@ -449,7 +450,7 @@ const DarshanBookingPage = () => {
                 <section id="Timings" className="scroll-mt-32">
                     <h2 className="font-display text-2xl md:text-3xl font-bold text-orange-500 mb-8 flex items-center gap-2">
                         <Clock className="w-8 h-8" />
-                        Darshan & Seva Timings
+                        {baseTempleName} Darshan & Seva Timings
                     </h2>
 
                     {temple.scheduleDescription && (
@@ -552,7 +553,7 @@ const DarshanBookingPage = () => {
                     <section id="Types of Darshan" className="scroll-mt-32">
                         <h2 className="font-display text-2xl md:text-3xl font-bold text-orange-500 mb-8 flex items-center gap-3">
                             <Star className="w-8 h-8" />
-                            Types of Darshan
+                            Types of Darshan at {baseTempleName}
                         </h2>
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                             {temple.darshanOptions.map((option: any, idx: number) => (
@@ -779,7 +780,7 @@ const DarshanBookingPage = () => {
                 <section id="Reviews" className="scroll-mt-32">
                     <h2 className="font-display text-2xl md:text-3xl font-bold text-orange-500 mb-8 flex items-center gap-2">
                         <span className="w-1.5 h-8 bg-orange-500 rounded-full"></span>
-                        Pilgrim Reviews
+                        {baseTempleName} Pilgrim Reviews
                     </h2>
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                         {testimonials.slice(0, 3).map((testimonial) => (
@@ -810,7 +811,7 @@ const DarshanBookingPage = () => {
                 <section id="Info & FAQs" className="scroll-mt-32">
                     <h2 className="font-display text-3xl font-bold text-gray-900 mb-8 flex items-center gap-2">
                         <span className="w-1.5 h-8 bg-orange-500 rounded-full"></span>
-                        Info & FAQs
+                        {baseTempleName} Info & FAQs
                     </h2>
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                         <div className="md:col-span-2">
