@@ -359,6 +359,11 @@ export default async function middleware(request: Request) {
         }
       }
 
+      const parseMarkdownLinks = (text: string) => {
+        if (!text) return '';
+        return text.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" class="text-orange-600 hover:underline">$1</a>');
+      };
+
       const html = `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -384,6 +389,38 @@ export default async function middleware(request: Request) {
             window.__INITIAL_TEMPLE_DATA__ = ${JSON.stringify(data)};
         </script>
         <div class="min-h-screen flex flex-col bg-background">
+            <header class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md shadow-sm safe-area-top">
+                <div class="container mx-auto px-4">
+                    <div class="flex items-center justify-between h-16 md:h-20">
+                        <a href="/" class="flex flex-col items-center leading-none">
+                            <img src="/naman.webp" alt="Naman" class="h-10 md:h-14 w-auto object-contain" />
+                            <span class="text-[5.5px] md:text-[7.5px] font-bold text-orange-600 uppercase tracking-[0.05em] mt-0.5 whitespace-nowrap opacity-80 scale-95 origin-center">
+                                Seva • Suvidha • Samarpan
+                            </span>
+                        </a>
+                        <div class="hidden md:flex items-center gap-2">
+                            <a href="/referral" class="bg-green-600 hover:bg-green-700 text-white font-extrabold py-2 px-6 rounded-full mr-4 transition-all shadow-md">
+                                Spread Sanatan Dharma
+                            </a>
+                            <a href="/login" class="px-4 py-2 text-sm border rounded-full font-medium">Login</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="hidden lg:block bg-orange-600 text-white">
+                    <div class="container mx-auto px-4">
+                        <div class="flex items-center justify-center gap-8 h-12 text-sm font-medium">
+                            <a href="/temples" class="hover:text-amber-200">Temples</a>
+                            <a href="/darshan" class="hover:text-amber-200">Darshan</a>
+                            <a href="/puja" class="hover:text-amber-200">Puja</a>
+                            <a href="/yatra" class="hover:text-amber-200">Yatra Packages</a>
+                            <a href="/prasadam" class="hover:text-amber-200">Prasadam</a>
+                            <a href="/chadhava" class="hover:text-amber-200">Chadhava</a>
+                            <a href="/astro-naman" class="hover:text-amber-200">Astro</a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
             <div class="container mx-auto px-6 md:px-16 pb-8" style="padding-top: calc(var(--header-height, 140px) + 24px)">
                 <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
                     <div class="flex items-center gap-2 text-sm text-muted-foreground">
@@ -405,7 +442,7 @@ export default async function middleware(request: Request) {
                             <h1 class="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 leading-tight">${darshanName}</h1>
                         </div>
                         ${data.subtitle ? `<p class="text-xl text-orange-600 font-medium">${data.subtitle}</p>` : ''}
-                        <p class="text-lg text-muted-foreground leading-relaxed">${data.description || config.defaultData.description}</p>
+                        <div class="text-lg text-muted-foreground leading-relaxed">${parseMarkdownLinks(data.description || config.defaultData.description)}</div>
                         <div class="flex items-center gap-4 py-2">
                             <div class="flex items-center gap-1 text-orange-500 font-bold text-lg">
                                 <span>⭐ 4.7</span>
@@ -441,7 +478,7 @@ export default async function middleware(request: Request) {
                         <span>🕉</span> About ${darshanName}
                     </h2>
                     <div class="space-y-6 text-lg text-gray-700 leading-relaxed">
-                        ${data.historyArchitectureDesc ? `<p>${data.historyArchitectureDesc}</p>` : `<p>${data.description || config.defaultData.description}</p>`}
+                        ${data.historyArchitectureDesc ? `<p>${parseMarkdownLinks(data.historyArchitectureDesc)}</p>` : `<p>${parseMarkdownLinks(data.description || config.defaultData.description)}</p>`}
                     </div>
                 </section>
 
@@ -449,7 +486,7 @@ export default async function middleware(request: Request) {
                     <h2 class="font-display text-2xl md:text-3xl font-bold text-orange-500 mb-8 flex items-center gap-2">
                         <span>🕒</span> Darshan & Seva Timings
                     </h2>
-                    ${data.scheduleDescription ? `<p class="text-lg text-gray-700 mb-8 max-w-4xl leading-relaxed">${data.scheduleDescription}</p>` : ''}
+                    ${data.scheduleDescription ? `<div class="text-lg text-gray-700 mb-8 max-w-4xl leading-relaxed">${parseMarkdownLinks(data.scheduleDescription)}</div>` : ''}
                     <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
                         <div>
                             ${(!data.scheduleSummer?.length && !data.scheduleWinter?.length) ? `
@@ -513,7 +550,7 @@ export default async function middleware(request: Request) {
                             ${data.darshanOptions.map((opt: any) => `
                                 <div class="bg-white p-6 rounded-xl border border-orange-100 shadow-sm">
                                     <h3 class="font-bold text-xl text-gray-900 mb-3">${opt.title}</h3>
-                                    <p class="text-gray-600 mb-4">${opt.description}</p>
+                                    <div class="text-gray-600 mb-4">${parseMarkdownLinks(opt.description)}</div>
                                     ${opt.price ? `<div class="inline-block bg-orange-100/50 text-orange-700 px-3 py-1 rounded-full text-sm font-semibold">${opt.price}</div>` : ''}
                                 </div>
                             `).join('')}
@@ -610,7 +647,7 @@ export default async function middleware(request: Request) {
                                     ${data.faqs.map((faq: any) => `
                                         <div class="border-b-0 mb-4 rounded-xl bg-gray-50 p-4">
                                             <h3 class="font-semibold text-gray-900 mb-2">${faq.question}</h3>
-                                            <p class="text-muted-foreground text-base leading-relaxed">${faq.answer}</p>
+                                            <div class="text-muted-foreground text-base leading-relaxed">${parseMarkdownLinks(faq.answer)}</div>
                                         </div>
                                     `).join('')}
                                 </div>
@@ -632,10 +669,68 @@ export default async function middleware(request: Request) {
                 </div>
             </main>
 
-            <footer class="bg-slate-900 text-slate-400 p-6 mt-12 text-center text-sm">
-                <p>Naman Darshan — Dedicated Temple Darshan & Pilgrimage Assistance</p>
-                <div class="legal-disclaimer mt-2 text-xs text-slate-500">
-                    <p>Disclaimer: Naman Darshan is an independent facilitator and does NOT provide direct VIP Darshan from temple boards. We organize travel, guided assistance, and related services for devotees.</p>
+            <footer class="bg-slate-900 text-white mt-16">
+                <div class="container mx-auto px-4 py-12 md:py-16">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:gap-12 gap-8 grid-cols-1 md:grid-cols-2 lg:grid-cols-4">
+                        <div class="space-y-6">
+                            <a href="/" class="flex flex-col items-start leading-none">
+                                <img src="/naman.webp" alt="Naman" class="h-20 w-auto object-contain" />
+                                <span class="text-[7px] font-bold text-orange-500 uppercase tracking-[0.05em] mt-1 whitespace-nowrap opacity-80">
+                                    Seva • Suvidha • Samarpan
+                                </span>
+                            </a>
+                            <p class="text-white/70 leading-relaxed text-sm">
+                                Experience divine ease with Guided Darshan Assistance from Naman Darshan. A knowledgeable Pandit Ji will accompany you, guide you through the temple, and share insights about the temple's history and significance, prioritizing tranquility and reverence.
+                            </p>
+                            <div class="flex gap-4">
+                                <a href="https://www.facebook.com/people/Naman-Darshan/61562897897801/" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-orange-500 transition-colors">Facebook</a>
+                                <a href="https://www.instagram.com/namandarshanofficial/" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-orange-500 transition-colors">Instagram</a>
+                                <a href="https://www.youtube.com/@Naman.Darshan?themeRefresh=1" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-orange-500 transition-colors">YouTube</a>
+                                <a href="https://www.linkedin.com/company/naman-darshan/" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-orange-500 transition-colors">LinkedIn</a>
+                            </div>
+                        </div>
+
+                        <div class="lg:pl-12">
+                            <h4 class="font-display text-xl font-semibold mb-6">Quick Links</h4>
+                            <ul class="space-y-3 text-sm text-white/70">
+                                <li><a href="/about-us" class="hover:text-orange-500">About Us</a></li>
+                                <li><a href="/news-events" class="hover:text-orange-500">News & Events</a></li>
+                                <li><a href="/blogs" class="hover:text-orange-500">Blogs</a></li>
+                                <li><a href="/gallery" class="hover:text-orange-500">Gallery</a></li>
+                                <li><a href="/media/aarti" class="hover:text-orange-500">Media</a></li>
+                                <li><a href="/volunteer" class="hover:text-orange-500">Volunteer</a></li>
+                                <li><a href="/privacy-policy" class="hover:text-orange-500">Privacy Policy</a></li>
+                                <li><a href="/terms-conditions" class="hover:text-orange-500">Terms & Conditions</a></li>
+                                <li><a href="/disclaimer" class="hover:text-orange-500">Disclaimer</a></li>
+                            </ul>
+                        </div>
+
+                        <div class="lg:pl-12">
+                            <h4 class="font-display text-xl font-semibold mb-6">Popular Yatras</h4>
+                            <ul class="space-y-3 text-sm text-white/70">
+                                <li><a href="/kedarnath-yatra" class="hover:text-orange-500">Kedarnath Yatra</a></li>
+                                <li><a href="/vrindavan-yatra" class="hover:text-orange-500">Vrindavan Yatra</a></li>
+                                <li><a href="/ayodhya-yatra" class="hover:text-orange-500">Ayodhya Ram Mandir</a></li>
+                                <li><a href="/live-darshan" class="hover:text-orange-500">Live Darshan</a></li>
+                            </ul>
+                        </div>
+
+                        <div class="lg:pl-12">
+                            <h4 class="font-display text-xl font-semibold mb-6">Our Services</h4>
+                            <ul class="space-y-3 text-sm text-white/70">
+                                <li><a href="/temples" class="hover:text-orange-500">Temple Darshan</a></li>
+                                <li><a href="/puja" class="hover:text-orange-500">Puja Services</a></li>
+                                <li><a href="/chadhava" class="hover:text-orange-500">Chadhava Seva</a></li>
+                                <li><a href="/prasadam" class="hover:text-orange-500">Prasadam Seva</a></li>
+                                <li><a href="/astro-naman" class="hover:text-orange-500">Astro Services</a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="border-t border-white/10 mt-12 pt-8 text-center text-xs text-white/50">
+                        <p>Naman Darshan — Dedicated Temple Darshan & Pilgrimage Assistance</p>
+                        <p class="mt-2">Disclaimer: Naman Darshan is an independent facilitator and does NOT provide direct VIP Darshan from temple boards.</p>
+                    </div>
                 </div>
             </footer>
         </div>
