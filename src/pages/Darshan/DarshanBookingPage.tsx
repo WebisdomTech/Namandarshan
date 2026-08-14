@@ -146,6 +146,17 @@ const DarshanBookingPage = () => {
 
     useEffect(() => {
         if (!slug) return;
+
+        // Use pre-populated SSR initial data if available to prevent duplicate fetch and hydration mismatch
+        if (typeof window !== "undefined" && (window as any).__INITIAL_TEMPLE_DATA__) {
+            const ssrData = (window as any).__INITIAL_TEMPLE_DATA__;
+            if (ssrData && ssrData.slug === slug) {
+                setTemple(ssrData);
+                setLoading(false);
+                return;
+            }
+        }
+
         fetch(getApiUrl(`/api/darshan/${slug}`))
             .then(res => {
                 if (!res.ok) {

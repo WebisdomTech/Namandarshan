@@ -267,6 +267,148 @@ export default async function middleware(request: Request) {
   // Construct the absolute canonical URL using HTTPS
   const canonicalUrl = `https://namandarshan.com${path === '' ? '/' : path}`;
 
+  // Dedicated SSR Migration for Mahanandi Temple VIP Darshan page
+  if (path === '/darshan/mahanandi-temple-vipdarshan') {
+    try {
+      let data: any = null;
+      try {
+        const apiRes = await fetch('https://api.namandarshan.com/api/darshan/mahanandi-temple-vipdarshan', { headers: { 'Accept': 'application/json' } });
+        if (apiRes.ok) {
+          const json = await apiRes.json();
+          data = json.data || json;
+        }
+      } catch (e) {
+        console.warn("Mahanandi API fetch error in middleware:", e);
+      }
+
+      // Fallback data structure from DB if API fetch fails or is slow
+      if (!data || !data.name) {
+        data = {
+          id: 39,
+          name: "Mahanandi Temple",
+          slug: "mahanandi-temple-vipdarshan",
+          location: "Nallamala Hills, Andhra Pradesh",
+          description: "Mahanandi Temple is one of the most revered Lord Shiva temples in Andhra Pradesh, located amidst the scenic Nallamala Hills near Nandyal. Dating back to the 7th century, the temple is famous for its self-manifested (Swayambhu) Shiva Lingam and the crystal-clear perennial spring that fills its sacred temple tank throughout the year. As the principal shrine among the Nava Nandis, it attracts thousands of devotees seeking blessings, spiritual peace, and a holy dip in its sacred waters. The temple is generally open from 5:30 AM to 9:30 PM (with a brief afternoon break on some days). Namandarshan does not provide VIP Darshan. Instead, we assist devotees with guided Darshan support and complete visit coordination to help ensure an organized, hassle-free, and spiritually fulfilling pilgrimage experience in accordance with temple guidelines.",
+          seoTitle: "Mahanandi Temple Darshan Assistance | Sacred Nandi & Springs Guide",
+          seoDescription: "Get guided Mahanandi Temple Darshan with temple timings, pilgrimage planning and visit support. Namandarshan does not provide VIP Darshan.",
+          seoKeywords: "mahanandi temple darshan, mahanandi temple timings, nandyal shiva temple, swayambhu lingam, rudra kunda springs",
+          historyArchitectureDesc: "Dating back to the 7th century, the temple is famous for its self-manifested (Swayambhu) Shiva Lingam and the crystal-clear perennial spring that fills its sacred temple tank throughout the year.",
+          image: "/assets/hero-aarti.jpg"
+        };
+      }
+
+      const safeTitle = (data.seoTitle || `${data.name} Darshan Assistance | Sacred Nandi & Springs Guide`).replace(/"/g, '&quot;').replace(/\n/g, ' ');
+      const safeDescription = (data.seoDescription || data.description || "Book your divine Mahanandi Temple darshan experience.").replace(/"/g, '&quot;').replace(/\n/g, ' ');
+      const h1 = data.name || "Mahanandi Temple";
+
+      let structuredDataHtml = '';
+      if (data.structuredData) {
+        const sd = typeof data.structuredData === 'string' ? data.structuredData : JSON.stringify(data.structuredData);
+        if (!sd.includes('<script')) {
+          structuredDataHtml = `<script type="application/ld+json">${sd}</script>`;
+        } else {
+          structuredDataHtml = sd;
+        }
+      }
+
+      const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>${safeTitle}</title>
+    <meta name="description" content="${safeDescription}" />
+    <meta name="keywords" content="${data.seoKeywords || 'mahanandi temple darshan, mahanandi temple timings, nandyal shiva temple'}" />
+    <meta property="og:title" content="${safeTitle}" />
+    <meta property="og:description" content="${safeDescription}" />
+    <meta property="og:image" content="${data.image || 'https://namandarshan.com/assets/logo.png'}" />
+    <meta property="og:url" content="https://namandarshan.com/darshan/mahanandi-temple-vipdarshan" />
+    <meta property="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://namandarshan.com/darshan/mahanandi-temple-vipdarshan" />
+    <link rel="icon" type="image/webp" href="/naman.webp" />
+    ${structuredDataHtml}
+</head>
+<body>
+    <div id="google_translate_element"></div>
+    <div id="root">
+        <script>
+            window.__INITIAL_TEMPLE_DATA__ = ${JSON.stringify(data)};
+        </script>
+        <div class="mahanandi-ssr-container bg-slate-50 min-h-screen">
+            <header class="bg-amber-700 text-white p-6 shadow-md">
+                <div class="max-w-6xl mx-auto">
+                    <nav class="text-xs text-amber-200 mb-2">
+                        <a href="/" class="hover:underline">Home</a> &gt; 
+                        <a href="/darshan" class="hover:underline">VIP Darshan</a> &gt; 
+                        <span>Mahanandi Temple</span>
+                    </nav>
+                    <h1 class="text-3xl font-bold font-serif mb-2">${h1}</h1>
+                    <p class="text-amber-100 text-sm font-medium">Location: ${data.location || 'Nallamala Hills, Andhra Pradesh'}</p>
+                </div>
+            </header>
+            
+            <main class="max-w-6xl mx-auto p-6 grid grid-cols-1 md:grid-cols-3 gap-8 my-6">
+                <div class="md:col-span-2 space-y-6">
+                    <section class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
+                        <h2 class="text-xl font-bold text-slate-800 mb-3 border-b pb-2">About Mahanandi Temple</h2>
+                        <div class="text-slate-600 leading-relaxed space-y-4">
+                            <p>${data.description || 'Mahanandi Temple is one of the most revered Lord Shiva temples in Andhra Pradesh, located amidst the scenic Nallamala Hills near Nandyal.'}</p>
+                            ${data.historyArchitectureDesc ? `<p>${data.historyArchitectureDesc}</p>` : ''}
+                        </div>
+                    </section>
+
+                    <section class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
+                        <h2 class="text-xl font-bold text-slate-800 mb-3 border-b pb-2">Temple Timings & Schedule</h2>
+                        <p class="text-slate-600 mb-2">General Temple Timings: 5:30 AM to 9:30 PM (Daily Schedule)</p>
+                        ${data.scheduleSummer ? `<p class="text-slate-700 font-medium">Summer Schedule: ${data.scheduleSummer}</p>` : ''}
+                        ${data.scheduleWinter ? `<p class="text-slate-700 font-medium">Winter Schedule: ${data.scheduleWinter}</p>` : ''}
+                    </section>
+
+                    <section class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
+                        <h2 class="text-xl font-bold text-slate-800 mb-3 border-b pb-2">Pilgrimage Assistance & Services</h2>
+                        <p class="text-slate-600 leading-relaxed">
+                            Naman Darshan assists devotees with guided Darshan support, temple entry information, and visit coordination for Mahanandi Temple to ensure an organized and spiritually fulfilling pilgrimage.
+                        </p>
+                    </section>
+                </div>
+
+                <aside class="space-y-6">
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
+                        <h3 class="text-lg font-bold text-slate-800 mb-3">Quick Temple Info</h3>
+                        <ul class="text-sm space-y-2 text-slate-600">
+                            <li><strong>Deity:</strong> Lord Shiva (Swayambhu Lingam)</li>
+                            <li><strong>State:</strong> Andhra Pradesh</li>
+                            <li><strong>Location:</strong> Nallamala Hills, Nandyal</li>
+                            <li><strong>Key Feature:</strong> Sacred Perennial Water Springs (Rudra Kunda)</li>
+                        </ul>
+                    </div>
+                </aside>
+            </main>
+
+            <footer class="bg-slate-900 text-slate-400 p-6 mt-12 text-center text-sm">
+                <p>Naman Darshan — Dedicated Temple Darshan & Pilgrimage Assistance</p>
+                <div class="legal-disclaimer mt-2 text-xs text-slate-500">
+                    <p>Disclaimer: Naman Darshan is an independent facilitator and does NOT provide direct VIP Darshan from temple boards. We organize travel, guided assistance, and related services for devotees.</p>
+                </div>
+            </footer>
+        </div>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+</body>
+</html>`;
+
+      return new Response(html, {
+        status: 200,
+        headers: {
+          'Content-Type': 'text/html; charset=utf-8',
+          'Cache-Control': 's-maxage=86400, stale-while-revalidate'
+        }
+      });
+    } catch (e) {
+      console.error("Mahanandi SSR error:", e);
+    }
+  }
+
   // Check if request is from a bot
   const userAgent = request.headers.get('user-agent') || '';
   const isBot = /googlebot|bingbot|yandexbot|duckduckbot|slurp|baiduspider|twitterbot|facebookexternalhit|linkedinbot|embedly|quora link preview|showyoubot|outbrain|pinterest\/0\.|pinterestbot|slackbot|vkShare|W3C_Validator|whatsapp/i.test(userAgent);
