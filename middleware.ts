@@ -2651,9 +2651,12 @@ export default async function middleware(request: Request) {
 <body>
     <div id="google_translate_element"></div>
     <div id="root">
-        <script>
-            window.__INITIAL_CHADHAVA_DATA__ = ${JSON.stringify(data)};
-        </script>
+        <!--
+          Hand-written SEO markup, not a React render. main.tsx discards
+          #seo-fallback and client-renders instead of hydrating, otherwise
+          every one of these pages throws React #418 on load.
+        -->
+        <div id="seo-fallback">
         <div class="min-h-screen flex flex-col bg-background">
             <header class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md shadow-sm safe-area-top">
                 <div class="bg-primary text-primary-foreground py-1 border-b border-primary-foreground/10 text-xs md:text-sm font-medium">
@@ -2933,6 +2936,7 @@ export default async function middleware(request: Request) {
                     </div>
                 </div>
             </footer>
+        </div>
         </div>
     </div>
     <script type="module" crossorigin src="/assets/index.js"></script>

@@ -334,7 +334,7 @@ const App = () => {
                 {/* The only splat route is the top-level `path="*"` NotFound, whose
                     links are absolute, so v7 relative-splat resolution changes nothing
                     here. Opting in now silences the warning and de-risks the v7 upgrade. */}
-                <BrowserRouter future={{ v7_relativeSplatPath: true }}>
+                <BrowserRouter future={{ v7_relativeSplatPath: true, v7_startTransition: true }}>
                 <MetaPixelTracker />
                 <UserActivityTracker />
                 <ReferralTracker />
