@@ -26,6 +26,16 @@
   ],
   "redirects": [
     {
+      "source": "/darshan/dwarkadhish-darshan",
+      "destination": "/darshan/dwarkadhish-darshan-vipdarshan",
+      "statusCode": 301
+    },
+    {
+      "source": "/darshan/somnath-jyotirlinga-vipdarshan",
+      "destination": "/darshan/somnath-jyotirlinga-darshan-vipdarshan",
+      "statusCode": 301
+    },
+    {
       "source": "/darshan/dwarkadhish-vipdarshan",
       "destination": "/darshan/dwarkadhish-darshan-vipdarshan",
       "statusCode": 301
