@@ -326,6 +326,7 @@ export default async function middleware(request: Request) {
     <meta property="twitter:card" content="summary_large_image" />
     <link rel="canonical" href="https://namandarshan.com/darshan/mahanandi-temple-vipdarshan" />
     <link rel="icon" type="image/webp" href="/naman.webp" />
+    <link rel="stylesheet" crossorigin href="/assets/index.css" />
     ${structuredDataHtml}
 </head>
 <body>
@@ -334,7 +335,7 @@ export default async function middleware(request: Request) {
         <script>
             window.__INITIAL_TEMPLE_DATA__ = ${JSON.stringify(data)};
         </script>
-        <div class="mahanandi-ssr-container bg-slate-50 min-h-screen">
+        <div class="mahanandi-ssr-content bg-slate-50 min-h-screen">
             <header class="bg-amber-700 text-white p-6 shadow-md">
                 <div class="max-w-6xl mx-auto">
                     <nav class="text-xs text-amber-200 mb-2">
@@ -393,7 +394,7 @@ export default async function middleware(request: Request) {
             </footer>
         </div>
     </div>
-    <script type="module" src="/src/main.tsx"></script>
+    <script type="module" crossorigin src="/assets/index.js"></script>
 </body>
 </html>`;
 
