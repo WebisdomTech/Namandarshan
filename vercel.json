@@ -26,210 +26,284 @@
   ],
   "redirects": [
     {
-      "source": "/puja/shoroshi-tripura-sundari-shringar--akhanda-deep-puja",
-      "destination": "/puja/shoroshi-tripura-sundari-shringar-akhanda-deep-puja",
-      "permanent": true
-    },
-    {
-      "source": "/puja/dwadasa-jyotirlinga-abhishekam--vip-darshan",
-      "destination": "/puja/dwadasa-jyotirlinga-abhishekam-vip-darshan",
-      "permanent": true
-    },
-    {
-      "source": "/puja/sri-jogulamba-chandi-homam--vip-darshan",
-      "destination": "/puja/sri-jogulamba-chandi-homam-vip-darshan",
-      "permanent": true
-    },
-    {
       "source": "/darshan/dwarkadhish-vipdarshan",
       "destination": "/darshan/dwarkadhish-darshan-vipdarshan",
-      "permanent": true
-    },
-    {
-      "source": "/darshan/dwarkadhish-darshan-assistance",
-      "destination": "/darshan/dwarkadhish-darshan-vipdarshan",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/darshan/mansa-devi-temple-vip-vipdarshan",
       "destination": "/darshan/mansa-devi-temple-vipdarshan",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/darshan/pura-ulun-danu-bratan--the-floating-temple-of-bali-vipdarshan",
       "destination": "/darshan/pura-ulun-danu-bratan-the-floating-temple-of-bali-vipdarshan",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/darshan/goa-gajah--the-mystical-elephant-cave-of-bali-vipdarshan",
       "destination": "/darshan/goa-gajah-the-mystical-elephant-cave-of-bali-vipdarshan",
-      "permanent": true
-    },
-     
-    {
-      "source": "/news-and-events",
-      "destination": "/news-events",
-      "permanent": true
+      "statusCode": 301
     },
     {
-      "source": "/blog/chhadimar-holi-gokul-guide",
-      "destination": "/blog/chhadimar-holi-gokul-2026-darshan-guide-tips",
-      "permanent": true
+      "source": "/yatra/ashrams/ram-mandir",
+      "destination": "/yatra/ashrams/ram-janmabhoomi-temple",
+      "statusCode": 301
     },
     {
-      "source": "/blog/phalen-gaon-fire-holi-guide",
-      "destination": "/blog/phalen-gaon-ki-holi-2026-fire-ritual-travel-guide-tips",
-      "permanent": true
+      "source": "/darshan/mahakaleshwar-jyotirlinga",
+      "destination": "/darshan/mahakaleshwar-jyotirlinga-ujjain-vipdarshan",
+      "statusCode": 301
     },
     {
-      "source": "/blog/dauji-huranga-baldeo-guide",
-      "destination": "/blog/dauji-huranga-2026-baldeo-darshan-guide-tips",
-      "permanent": true
+      "source": "/yatra/dharamshalas/kedarnath",
+      "destination": "/yatra/dharamshalas/kedarnath-temple",
+      "statusCode": 301
     },
     {
-      "source": "/blog/barsana-lathmar-holi-guide",
-      "destination": "/blog/lathmar-holi-barsana-2026-darshan-guide",
-      "permanent": true
+      "source": "/contact",
+      "destination": "/about-us",
+      "statusCode": 301
     },
     {
-      "source": "/pandit-in-varanasi",
-      "destination": "/vedic-consultants",
-      "permanent": true
+      "source": "/the-golden-temple",
+      "destination": "/temples/the-golden-temple",
+      "statusCode": 301
     },
     {
-      "source": "/shodashopachar-puja-kedarnath",
-      "destination": "/puja/shodashopachar-puja",
-      "permanent": true
-    },
-    {
-      "source": "/kashi-vishwanath-temple-varanasi",
-      "destination": "/temples/kashi-vishwanath-temple",
-      "permanent": true
-    },
-    {
-      "source": "/trimbakeshwar-jyotirlinga-nashik-maharashtra",
-      "destination": "/temples/trimbakeshwar-jyotirlinga-temple",
-      "permanent": true
-    },
-    {
-      "source": "/ranganathaswamy-temple",
-      "destination": "/temples/sri-ranganathaswamy-temple",
-      "permanent": true
-    },
-    {
-      "source": "/chamundeshwari-temple",
-      "destination": "/temples/chamundeshwari-temple",
-      "permanent": true
-    },
-    {
-      "source": "/dakshineswar-kali-temple",
-      "destination": "/temples/dakshineswar-kali-temple",
-      "permanent": true
-    },
-    {
-      "source": "/shree-somnath-jyotirling-temple",
-      "destination": "/temples/shree-somnath-jyotirling-temple",
-      "permanent": true
-    },
-    {
-      "source": "/kedarnath-temple",
-      "destination": "/temples/kedarnath-temple",
-      "permanent": true
+      "source": "/yatra/dharamshalas/tirupati-balaji",
+      "destination": "/yatra/dharamshalas/sri-venkateswara-swami-temple",
+      "statusCode": 301
     },
     {
       "source": "/kashi-vishwanath-temple",
       "destination": "/temples/kashi-vishwanath-temple",
-      "permanent": true
+      "statusCode": 301
     },
     {
-      "source": "/the-golden-temple",
-      "destination": "/temples/golden-temple-amritsar",
-      "permanent": true
+      "source": "/shodashopachar-puja-kedarnath",
+      "destination": "/puja/shodashopachar-puja",
+      "statusCode": 301
     },
     {
-      "source": "/mehandipur-balaji-temple/",
-      "destination": "/temples/mehandipur-balaji-temple",
-      "permanent": true
+      "source": "/kedarnath-temple",
+      "destination": "/temples/kedarnath-temple",
+      "statusCode": 301
     },
     {
-      "source": "/lingaraj-temple-bhubaneswar-odisha/",
+      "source": "/the-kamakhya-temple-3",
+      "destination": "/temples/the-kamakhya-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/shree-somnath-jyotirling-temple",
+      "destination": "/temples/shree-somnath-jyotirling-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/dakshineswar-kali-temple",
+      "destination": "/temples/dakshineswar-kali-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/chamundeshwari-temple",
+      "destination": "/temples/chamundeshwari-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/birla-mandir",
+      "destination": "/temples/birla-mandir-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/meenakshi-temple",
+      "destination": "/temples/meenakshi-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/belur-math-howrah",
+      "destination": "/temples/belur-math-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/trinetra_ganesh_temple",
+      "destination": "/temples/trinetra-ganesh-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/live-darshan-jagannath",
+      "destination": "/live-darshan/jagannath-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/penchalakona-lakshmi-narasimha-swamy-temple-prasadam",
+      "destination": "/prasadam/penchalakona-lakshmi-narasimha-swamy-temple-prasadam",
+      "statusCode": 301
+    },
+    {
+      "source": "/kanipakam-varasiddhi-vinayaka-swamy-temple-puja",
+      "destination": "/puja/Sathya-Pramanam-Oath-of-Truth",
+      "statusCode": 301
+    },
+    {
+      "source": "/neelkanth-mahadev-prasadam-online",
+      "destination": "/prasadam/shree-neelkanth-mahadev-temple-bhang-prasad",
+      "statusCode": 301
+    },
+    {
+      "source": "/puja/%20/linga-bhairavi-devi-abhishekam-puja",
       "destination": "/temples/lingaraj-temple",
-      "permanent": true
+      "statusCode": 301
     },
     {
-      "source": "/vindhyachal-temple-mirzapur/",
-      "destination": "/temples/vindhyachal-temple",
-      "permanent": true
+      "source": "/malyadri-lakshmi-narasimha-swamy-temple-prasadam",
+      "destination": "/prasadam/sacred-laddu-and-pulihora-tamarind-rice-note-devotees-also-traditionally-prepare-sweet-pongal-chakkara-pongali-as-a-personal-offering-at-the-temple-premises-prasadam",
+      "statusCode": 301
     },
     {
-      "source": "/temples/sri-malyadri-lakshmi-narasimha-swamy/",
+      "source": "/ram-bhakti-utsav-at-ram-mandir-ayodhya-winter-darshan",
+      "destination": "/darshan/ram-mandir-darshan-vipdarshan",
+      "statusCode": 301
+    },
+    {
+      "source": "/kashi%20darshan",
+      "destination": "/temples/kashi-vishwanath-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/temples/vaishno-devi-temple",
+      "destination": "temples/vaishno-devi-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/tirupati-balaji-temple-devotional-darshan-experience-winter-season",
+      "destination": "/darshan/tirupati-balaji-temple-vipdarshan",
+      "statusCode": 301
+    },
+    {
+      "source": "/kanipakam-varasiddhi-vinayaka-swamy-temple-prasadam",
+      "destination": "/prasadam/the-primary-and-most-sought-after-prasadam-is-the-kanipakam-laddu-additionally-the-temple-is-famous-for-its-chakkara-pongali-sweet-pongal-and-the-sacred-theertham-holy-water-from-the-perennial-well-prasadam",
+      "statusCode": 301
+    },
+    {
+      "source": "/vaishno-devi-temple/-",
+      "destination": "/temples/vaishno-devi-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/5-lingaraj-temple-bhubaneswar-odisha",
+      "destination": "/temples/lingaraj-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/mahakal_blog",
+      "destination": "/blog/mahakaleshwar-ujjain-jyotirlinga-bhasma-aarti",
+      "statusCode": 301
+    },
+    {
+      "source": "/mata-vaishno-devi-2",
+      "destination": "/temples/vaishno-devi-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/ranganathaswamy-temple",
+      "destination": "/temples/ranganathaswamy-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/iskon-mayapur",
+      "destination": "/temples/iskcon-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/kashi-darshan",
+      "destination": "/darshan/kashi-vishwanath-temple-vipdarshan",
+      "statusCode": 301
+    },
+    {
+      "source": "/penchalakona-lakshmi-narasimha-swamy-temple-darshan",
+      "destination": "/temples/penchalakona-lakshmi-narasimha-swamy-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/live-darshan-badrinath",
+      "destination": "/live-darshan/badrinath-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/malyadri-lakshmi-narasimha-swamy-temple-darshan",
       "destination": "/temples/sri-malyadri-lakshmi-narasimha-swamy-temple",
-      "permanent": true
+      "statusCode": 301
+    },
+    {
+      "source": "/kanipakam-varasiddhi-vinayaka-swamy-temple-darshan",
+      "destination": "/temples/sri-varasiddhi-vinayaka-swamy-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/kashi-vishwanath-temple-varanasi",
+      "destination": "/temples/kashi-vishwanath-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/live-darshan-golden",
+      "destination": "/live-darshan/golden-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/mysteries-of-jagannath-puri",
+      "destination": "/blogs/mysteries-of-jagannath-puri",
+      "statusCode": 301
+    },
+    {
+      "source": "/darshan/dwarkadhish-darshan-assistance",
+      "destination": "/darshan/dwarkadhish-darshan-vipdarshan",
+      "statusCode": 301
+    },
+    {
+      "source": "/mehandipur-balaji-temple",
+      "destination": "/temples/mehandipur-balaji-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/lingaraj-temple-bhubaneswar-odisha",
+      "destination": "/temples/lingaraj-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/vindhyachal-temple-mirzapur",
+      "destination": "/temples/vindhyachal-temple",
+      "statusCode": 301
     },
     {
       "source": "/temples/sri-malyadri-lakshmi-narasimha-swamy",
       "destination": "/temples/sri-malyadri-lakshmi-narasimha-swamy-temple",
-      "permanent": true
-    },
-    {
-      "source": "/prasadam/mata-vaishno-devi-prasad-prasadam/",
-      "destination": "/prasadam/mata-vaishno-devi",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/prasadam/mata-vaishno-devi-prasad-prasadam",
       "destination": "/prasadam/mata-vaishno-devi",
-      "permanent": true
-    },
-    {
-      "source": "/darshan/mahakaleshwar-vipdarshan/",
-      "destination": "/darshan/mahakaleshwar-jyotirlinga-ujjain-vipdarshan",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/darshan/mahakaleshwar-vipdarshan",
       "destination": "/darshan/mahakaleshwar-jyotirlinga-ujjain-vipdarshan",
-      "permanent": true
-    },
-    {
-      "source": "/darshan/baidyanath-dham-temple-vipdarshan/",
-      "destination": "/darshan/baidyanath-dham-temple-darshan-vipdarshan",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/darshan/baidyanath-dham-temple-vipdarshan",
       "destination": "/darshan/baidyanath-dham-temple-darshan-vipdarshan",
-      "permanent": true
-    },
-    {
-      "source": "/darshan/baidyanath-dham-temple-darshan/",
-      "destination": "/darshan/baidyanath-dham-temple-darshan-vipdarshan",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/darshan/baidyanath-dham-temple-darshan",
       "destination": "/darshan/baidyanath-dham-temple-darshan-vipdarshan",
-      "permanent": true
-    },
-    {
-      "source": "/darshan/ram-mandir-darshan/",
-      "destination": "/darshan/ram-mandir-vipdarshan",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/darshan/ram-mandir-darshan",
       "destination": "/darshan/ram-mandir-vipdarshan",
-      "permanent": true
-    },
-    {
-      "source": "/darshan/mansa-devi-temple-vip-vipdarshan/",
-      "destination": "/darshan/mansa-devi-temple-vipdarshan",
-      "permanent": true
-    },
-    {
-      "source": "/darshan/mansa-devi-temple-vip-vipdarshan",
-      "destination": "/darshan/mansa-devi-temple-vipdarshan",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/:path*",
@@ -241,1052 +315,1293 @@
         }
       ],
       "destination": "/404?blocked=true",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/temples/khatu-shyam-ji-temple-rajasthan---complete-guide-for-devotees-temple",
       "destination": "/temples/khatu-shyam-ji-temple-rajasthan-complete-guide-for-devotees-temple",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/temples/sri-lakshmi-narasimha-swamy-devasthanam",
       "destination": "/temples/sri-lakshmi-narasimha-swamy-temple",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/temples/shri-ram-janmabhoomi-teerth-kshetra",
       "destination": "/temples/ram-janmabhoomi-temple",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/temples/sri-koteswara-siddeshwara-swamy",
       "destination": "/temples/kotilingala-temple",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/prasadam/the-most-traditional-and-sacred-offering-is-the-neelkanth-maha-prasad-dry-fruit-mishri--panchamrit-and-bael-patra-wood-apple-leaves-prasadam",
       "destination": "/prasadam/shree-neelkanth-mahadev-temple-bhang-prasad",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/darshan/sri-potuluri-veera-brahmendra-swamy-vipdarshan",
       "destination": "/darshan/sri-potuluri-veera-brahmendra-swamy-matam-vipdarshan",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/darshan/padmanabha-swamy-temple-vipdarshan",
       "destination": "/darshan/padmanabhaswamy-temple-vipdarshan",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/darshan/sabarimala-temple-vipdarshan",
       "destination": "/darshan/sabarimala-sastha-temple-pathanamthitta-vipdarshan",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/temples/shri-kshetra-dharmasthala-manjunatha-swamy",
       "destination": "/temples/shri-kshetra-dharmasthala-temple",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/temples/mahakaleshwar-darshan",
       "destination": "/temples/mahakaleshwar-jyotirlinga-temple",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/temples/shree-neelkanth-mahadev",
       "destination": "/temples/neelkanth-mahadev-temple",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/shree-neelkanth-mahadev",
       "destination": "/temples/neelkanth-mahadev-temple",
-      "permanent": true
+      "statusCode": 301
     },
-    {
-      "source":"/darshan/dwarkadhish-darshan",
-      "destination":"/darshan/dwarkadhish-darshan-vipdarshan",
-      "statusCode":301
-      
-    }
     {
       "source": "/temples/jhandewalan-mandir-delhi",
       "destination": "/temples/jhandewalan-temple",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/jhandewalan-mandir-delhi",
       "destination": "/temples/jhandewalan-temple",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/temples/shree-somnath-jyotirlinga",
       "destination": "/temples/shree-somnath-jyotirling-temple",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/shree-somnath-jyotirlinga",
       "destination": "/temples/shree-somnath-jyotirling-temple",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/temples/shri-nageshwar-jyotirlinga",
       "destination": "/temples/nageshwar-jyotirlinga-temple",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/shri-nageshwar-jyotirlinga",
       "destination": "/temples/nageshwar-jyotirlinga-temple",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/media/aarti/maa-saraswati-aarti-om-jai-veene-wali",
       "destination": "/bhajan-aarti/maa-saraswati-aarti-hindi-lyrics",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/bhajan-aarti/maa-saraswati-aarti-om-jai-veene-wali",
       "destination": "/bhajan-aarti/maa-saraswati-aarti-hindi-lyrics",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/media/aarti/solah-shukrawar-vidhi-anusar-lyrics",
       "destination": "/bhajan-aarti",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/bhajan-aarti/solah-shukrawar-vidhi-anusar-lyrics",
       "destination": "/bhajan-aarti",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/media/aarti/:slug",
-      "destination": "/bhajan-aarti/:slug",
-      "permanent": true
+      "destination": "/bhajan-aarti",
+      "statusCode": 301
     },
     {
       "source": "/media/aarti",
       "destination": "/bhajan-aarti",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/accommodation/hotel/detail/:dharamshala_name",
-      "destination": "/yatra/hotels/detail/:dharamshala_name",
-      "permanent": true
+      "destination": "/yatra/hotels",
+      "statusCode": 301
     },
     {
       "source": "/accommodation/hotel/:temple_name/:dharamshala_name",
-      "destination": "/yatra/hotels/:temple_name/:dharamshala_name",
-      "permanent": true
+      "destination": "/yatra/hotels",
+      "statusCode": 301
     },
     {
       "source": "/accommodation/hotel/:slug",
-      "destination": "/yatra/hotels/:slug",
-      "permanent": true
+      "destination": "/yatra/hotels",
+      "statusCode": 301
     },
     {
       "source": "/accommodation/hotel",
       "destination": "/yatra/hotels",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/accommodation/ashram/detail/:dharamshala_name",
-      "destination": "/yatra/ashrams/detail/:dharamshala_name",
-      "permanent": true
+      "destination": "/yatra/ashrams",
+      "statusCode": 301
     },
     {
       "source": "/accommodation/ashram/:temple_name/:dharamshala_name",
-      "destination": "/yatra/ashrams/:temple_name/:dharamshala_name",
-      "permanent": true
+      "destination": "/yatra/ashrams",
+      "statusCode": 301
     },
     {
       "source": "/accommodation/ashram/:slug",
-      "destination": "/yatra/ashrams/:slug",
-      "permanent": true
+      "destination": "/yatra/ashrams  ",
+      "statusCode": 301
     },
     {
       "source": "/accommodation/ashram",
       "destination": "/yatra/ashrams",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/accommodation/dharamshala/detail/:dharamshala_name",
-      "destination": "/yatra/dharamshalas/detail/:dharamshala_name",
-      "permanent": true
+      "destination": "/yatra/dharamshalas",
+      "statusCode": 301
     },
     {
       "source": "/accommodation/dharamshala/:temple_name/:dharamshala_name",
-      "destination": "/yatra/dharamshalas/:temple_name/:dharamshala_name",
-      "permanent": true
+      "destination": "/yatra/dharamshalas",
+      "statusCode": 301
     },
     {
       "source": "/accommodation/dharamshala/:slug",
-      "destination": "/yatra/dharamshalas/:slug",
-      "permanent": true
+      "destination": "/yatra/dharamshalas",
+      "statusCode": 301
     },
     {
       "source": "/accommodation/dharamshala",
       "destination": "/yatra/dharamshalas",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/dharamshala",
       "destination": "/yatra/dharamshalas",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/accommodation",
       "destination": "/yatra/dharamshalas",
-      "permanent": true
-    },
-    {
-      "source": "/sitemap_index.xml",
-      "destination": "/sitemap.xml",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/pandit-in-somnath",
       "destination": "/vedic-consultants",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/pandit-in-bhimashankar",
       "destination": "/vedic-consultants",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/tour/kedarnath-platinum-yatra-package",
       "destination": "/exclusive-temple-darshan-packeges",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/tour/airavatesvara-temple",
       "destination": "/temples/airavatesvara-temple",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/tour/kashi-vishwanath-temple",
       "destination": "/temples/kashi-vishwanath-temple",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/travel/parasnath-digambar-jain-temple",
       "destination": "/temples/parasnath-digambar-jain-temple",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/package/vrindavan-yatra",
       "destination": "/vrindavan-yatra",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/tour/parasnath-digambar-jain-temple",
       "destination": "/temples/parasnath-digambar-jain-temple",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/tour/badrinath-temple",
-      "destination": "/"
+      "destination": "/temples/badrinath-temple",
+      "statusCode": 301
     },
     {
       "source": "/tour/kalighat-kali-temple",
       "destination": "/temples/kalighat-kali-temple",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/travel/mahakaleshwar-jyotirlinga",
       "destination": "/temples/mahakaleshwar-jyotirlinga-temple",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/travel/vindhyachal-temple",
       "destination": "/temples/vindhyachal-temple",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/travel-category/neelkanth-mahadev-temple",
       "destination": "/temples/neelkanth-mahadev-temple",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/tour/siddhivinayak-temple",
       "destination": "/temples/siddhivinayak-temple",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/travel-category/tara-temple",
       "destination": "/temples/tara-temple",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/tour/ranganathaswamy-temple",
       "destination": "/temples/ranganathaswamy-temple",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/tour/shree-somnath-jyotirling-temple",
       "destination": "/temples/shree-somnath-jyotirling-temple",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/tour/thillai-nataraja-temple-chidambaram-tamil-nadu",
       "destination": "/temples/thillai-nataraja-temple",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/tour/dwarkadhish-temple",
       "destination": "/temples/dwarkadhish-temple",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/tour/kamakhyay-temple",
-      "destination": "/"
+      "destination": "/temples/the-kamakhya-temple",
+      "statusCode": 301
     },
     {
       "source": "/tour/tara-temple-tarapith",
       "destination": "/temples/tara-temple",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/tour/dakshineswar-kali-temple",
       "destination": "/temples/dakshineswar-kali-temple",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/tour/vindhyachal-temple",
       "destination": "/temples/vindhyachal-temple",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/travel-category/swaminarayan-akshardham-mandir",
       "destination": "/temples/swaminarayan-akshardham-mandir-temple",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/tour/gangotri-temple",
       "destination": "/temples/gangotri-temple",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/travel/bhimashankar-temple",
       "destination": "/temples/bhimashankar-jyotirlinga-temple",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/travel-category/padmanabhaswamy-temple",
       "destination": "/temples/padmanabhaswamy-temple",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/tour/chamundeshwari-temple",
       "destination": "/temples/chamundeshwari-temple",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/tour/sabarimala-sastha-temple",
       "destination": "/temples/sabarimala-temple",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/tour/naina-devi-temple",
       "destination": "/temples/naina-devi-temple",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/tour/mahakaleshwar-jyotirlinga",
       "destination": "/temples/mahakaleshwar-jyotirlinga-temple",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/tour/banke-bihari-temple",
       "destination": "/temples/banke-bihari-temple",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/tour/neelkanth-mahadev-temple",
       "destination": "/temples/neelkanth-mahadev-temple",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/product/:match*",
       "destination": "/temples",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/airavatesvara-temple",
       "destination": "/temples/airavatesvara-temple",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/mahakaleshwar-darshan",
       "destination": "/temples/mahakaleshwar-jyotirlinga-temple",
-      "permanent": true
-    },
-    {
-      "source": "/vindhyachal-temple-mirzapur",
-      "destination": "/temples/vindhyachal-temple-mirzapur",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/thillai-nataraja-temple",
       "destination": "/temples/thillai-nataraja-temple",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/kanyakumari-bhagavathy-amman-temple",
       "destination": "/temples/kanyakumari-bhagavathy-amman-temple",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/palani-murugan-temple",
       "destination": "/temples/palani-murugan-temple",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/jagannath-temple",
       "destination": "/temples/jagannath-temple",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/dwarkadhish-temple",
       "destination": "/temples/dwarkadhish-temple",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/buy-mata-vaishno-devi-prasadam-online",
-      "destination": "/temples/buy-mata-vaishno-devi-prasadam-online",
-      "permanent": true
+      "destination": "/temples/mata-vaishno-devi-prasad-prasadam",
+      "statusCode": 301
     },
     {
       "source": "/penchalakona-lakshmi-narasimha-swamy-temple-puja",
       "destination": "/puja/Penchalakona-Lakshmi-Narasimha-swamy-Nithyakalyanotsavam",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/sabarimala-sastha-temple",
-      "destination": "/temples/sabarimala-sastha-temple",
-      "permanent": true
+      "destination": "/temples/sabarimala-temple",
+      "statusCode": 301
     },
     {
       "source": "/vaishno-devi-temple",
       "destination": "/temples/vaishno-devi-temple",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/live-darshan-ram-mandir",
-      "destination": "/temples/live-darshan-ram-mandir",
-      "permanent": true
+      "destination": "/temples/live-darshan/ram-mandir",
+      "statusCode": 301
     },
     {
       "source": "/kalighat-kali-temple",
       "destination": "/temples/kalighat-kali-temple",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/live-darshan-mahakaleshwar",
-      "destination": "/temples/live-darshan-mahakaleshwar",
-      "permanent": true
+      "destination": "/temples/live-darshan/mahakaleshwar",
+      "statusCode": 301
     },
     {
       "source": "/badrinath-temple",
       "destination": "/temples/badrinath-temple",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/mahapuja-at-bhimashankar",
       "destination": "/puja",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/tara-temple-tarapith",
-      "destination": "/temples/tara-temple-tarapith",
-      "permanent": true
+      "destination": "/temples/tara-temple",
+      "statusCode": 301
     },
     {
       "source": "/temple/sri-potuluri-veera-brahmendra-swamy-matam-vipdarshan",
       "destination": "/darshan/sri-potuluri-veera-brahmendra-swamy-matam-vipdarshan",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/palitana-jain-tirth-temple",
       "destination": "/temples/palitana-jain-tirth-temple",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/bhimashankar-jyotirlinga",
       "destination": "/temples/bhimashankar-jyotirlinga",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/live-darshan-golden-temple",
       "destination": "/live-darshan/golden-temple",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/vip-darshan-package",
       "destination": "/darshan",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/live-darshan-kedarnath",
       "destination": "/live-darshan/kedarnath-temple",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/gangotri-temple",
       "destination": "/temples/gangotri-temple",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/virupaksha-temple",
       "destination": "/temples/virupaksha-temple",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/parasnath-digambar-jain-temple",
       "destination": "/temples/parasnath-digambar-jain-temple",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/sri-venkateswara-swami-temple",
       "destination": "/temples/sri-venkateswara-swami-temple",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/dwarkadhish-darshan",
-      "destination": "/temples/dwarkadhish-darshan",
-      "permanent": true
+      "destination": "/temples/dwarkadhish-darshan-vipdarshan",
+      "statusCode": 301
     },
     {
       "source": "/banke-bihari-temple",
       "destination": "/temples/banke-bihari-temple",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/adiyogi-shiva-temple",
       "destination": "/temples/adiyogi-shiva-temple",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/puja-rituals",
       "destination": "/puja",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/panditji",
       "destination": "/vedic-consultants",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/sri-venkateswara-swami-temple-tirumala",
       "destination": "/temples/sri-venkateswara-swami-temple",
-      "permanent": true
-    },
-    {
-      "source": "/puja/%20/linga-bhairavi-devi-abhishekam-puja",
-      "destination": "/puja/linga-bhairavi-devi-abhishekam-puja",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/prasadam/malyadri-lakshmi-narasimha-swamy-temple-prasadam",
-      "destination": "/prasadam/sri-malyadri-lakshmi-narasimha-swamy-temple-prasadam",
-      "permanent": true
+      "destination": "/prasadam/sacred-laddu-and-pulihora-tamarind-rice-note-devotees-also-traditionally-prepare-sweet-pongal-chakkara-pongali-as-a-personal-offering-at-the-temple-premises-prasadam",
+      "statusCode": 301
     },
     {
       "source": "/badrinath-seva-maha-abhishek-shringar-vip-darshan",
       "destination": "/darshan/badrinath-temple-darshan-vipdarshan",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/travel/laxhminarayan-temple-birla-mandir",
       "destination": "/temples/laxhminarayan-temple-birla-mandir-temple",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/jyotirlinga",
       "destination": "/temples",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/pandit-in-dwarka",
       "destination": "/vedic-consultants",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/bhimashankar-panchopchar-puja",
       "destination": "/puja",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/bhimashankar-rudrabhishek-puja",
       "destination": "/puja/shiv-rudrabhishek",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/varadharaja-perumal-temple",
       "destination": "/temples/varadharaja-perumal-temple",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/naina-devi-temple",
       "destination": "/temples/naina-devi-temple",
-      "permanent": true
-    },
-    {
-      "source": "/lingaraj-temple-bhubaneswar-odisha",
-      "destination": "/temples/lingaraj-temple",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/darshan/kalighat-kali-temple-vipdarshan",
       "destination": "/darshan/kalighat-kali-temple-darshan-vipdarshan",
-      "permanent": true
-    },
-    {
-      "source": "/mehandipur-balaji-temple",
-      "destination": "/temples/mehandipur-balaji-temple",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/temples/belur-math",
       "destination": "/temples/belur-math-temple",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/pitra-dosh-nivaran-puja-in-haridwar",
       "destination": "/puja",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/siddhivinayak-temple-mumbai",
       "destination": "/temples/siddhivinayak-temple",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/temples/nand-bhavan-temple--huranga-holi-temple",
       "destination": "/temples/nand-bhavan-temple-huranga-holi-temple",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/kedarnath-yatra-package",
-      "destination": "/ayodhya-yatra",
-      "permanent": true
+      "destination": "/kedarnath-yatra",
+      "statusCode": 301
     },
     {
       "source": "/darshan/omkareshwar-temple-vipdarshan",
       "destination": "/darshan/omkareshwar-jyotirlinga-darshan-vipdarshan",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/ramanathaswamy-temple",
       "destination": "/temples/ramanathaswamy-temple",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/darshan/omkareshwar-jyotirlinga-vipdarshan",
       "destination": "/darshan/omkareshwar-jyotirlinga-darshan-vipdarshan",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/panchamrut-abhishek-at-bhimashankar-temple",
       "destination": "/puja/shiv-rudrabhishek",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/mahakaleshwar-jyotirlinga",
       "destination": "/temples/mahakaleshwar-jyotirlinga-temple",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/temple",
       "destination": "/temples",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/kedarnath_blog",
       "destination": "/blog/chardham-yatra-medical-tips-packing-guide",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/swaminarayan-akshardham-mandir",
       "destination": "/temples/swaminarayan-akshardham-mandir-temple",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/buy-tirupati-prasadam-online",
       "destination": "/prasadam/tirupati-balaji-laddu-prasadam",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/travel/kashi-vishwanath-temple",
       "destination": "/temples/kashi-vishwanath-temple",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/temples/47",
       "destination": "/temples",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/travel/ram-janmabhoomi-2-2-2",
       "destination": "/temples/ram-janmabhoomi-temple",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/travel-category/kashi-vishwanath-temple",
       "destination": "/temples/kashi-vishwanath-temple",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/packages01",
       "destination": "/yatra",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/ayodhya-yatra-package",
       "destination": "/ayodhya-yatra",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/ram-mandir-darshan",
       "destination": "/darshan/ram-mandir-darshan-vipdarshan",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/buy-ram-mandir-prasad-online",
       "destination": "/prasadam/ram-mandir-prasad-prasadam",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/travel/varadharaja-perumal",
       "destination": "/temples/varadharaja-perumal-temple",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/buy-jagannath-puri-mahaprasad-online",
       "destination": "/prasadam/jagannath-puri-khaja-temple",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/travel/birla-mandir-hyderabad-telangana",
       "destination": "/temples/birla-mandir-temple",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/baidyanath-dham-temple-darshan",
       "destination": "/darshan/baidyanath-dham-temple-darshan-vipdarshan",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/the-golden-temple-2",
       "destination": "/temples/the-golden-temple",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/yamunotri-temple",
       "destination": "/temples/yamunotri-temple",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/guruvayur-temple",
       "destination": "/temples/guruvayur-temple",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/sai-baba-mandir",
       "destination": "/temples/sai-baba-mandir-temple",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/buy-mahakaleshwar-ujjain-prasadam-online",
       "destination": "/prasadam/mahakaleshwar-prasad-prasadam",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/travel/gangotri-temple",
       "destination": "/temples/gangotri-temple",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/darshan-booking",
       "destination": "/darshan",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/travel/ram-janmabhoomi",
       "destination": "/temples/ram-janmabhoomi-temple",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/pujas_/shri-maha-laxhmi-mata-puja",
       "destination": "/puja/shri-maha-laxhmi-mata-puja",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/pujas_/maha-shakti-tridevi-puja",
       "destination": "/puja/maha-shakti-tridevi-puja",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/pujas_/sunderkand-path",
       "destination": "/puja/sunderkand-paath-ayodhya-booking",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/sai_baba_blog",
       "destination": "/blog/shirdi-sai-baba-11-vachan-promises-meaning",
-      "permanent": true
-    },
-    {
-      "source": "/travel/shree-somnath-jyotirling-temple/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/travel-category/platinum-yatra-package",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/travel-category/platinum-yatra-package/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/elementor-hf/kashi-vishwanath-temple",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/elementor-hf/kashi-vishwanath-temple/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/travel/shree-kashi-vishwanath-darshan-tour",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/travel/shree-kashi-vishwanath-darshan-tour/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/yatra/ashrams/ram-mandir",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/travel/sabarimala-sastha-temple",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/travel/sabarimala-sastha-temple/",
-      "destination": "/api/gone"
+      "statusCode": 301
     },
     {
       "source": "/travel/shree-somnath-jyotirling-temple",
-      "destination": "/api/gone"
+      "destination": "/temples/shree-somnath-jyotirling-temple",
+      "statusCode": 301
     },
     {
-      "source": "/darshan/mahakaleshwar-jyotirlinga",
-      "destination": "/api/gone"
+      "source": "/travel-category/platinum-yatra-package",
+      "destination": "/yatra/platinum-yatra",
+      "statusCode": 301
     },
     {
-      "source": "/yatra/dharamshalas/kedarnath",
-      "destination": "/api/gone"
+      "source": "/elementor-hf/kashi-vishwanath-temple",
+      "destination": "/temples/kashi-vishwanath-temple",
+      "statusCode": 301
     },
     {
-      "source": "/contact",
-      "destination": "/api/gone"
+      "source": "/travel/shree-kashi-vishwanath-darshan-tour",
+      "destination": "/darshan/kashi-vishwanath-temple-vipdarshan",
+      "statusCode": 301
     },
     {
-      "source": "/the-golden-temple/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/pages",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/pages/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/find-2/",
-      "destination": "/api/gone"
+      "source": "/travel/sabarimala-sastha-temple",
+      "destination": "/temples/sabarimala-temple",
+      "statusCode": 301
     },
     {
       "source": "/elementor-hf/home1",
-      "destination": "/api/gone"
+      "destination": "/temples/home1",
+      "statusCode": 301
     },
     {
-      "source": "/travel-category/baidyanath-temple/feed/",
-      "destination": "/api/gone"
+      "source": "/travel-category/baidyanath-temple/feed",
+      "destination": "/temples/baidyanath-temple",
+      "statusCode": 301
     },
     {
       "source": "/travel-category/guruvayur-temple/feed",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/travel-category/guruvayur-temple/feed/",
-      "destination": "/api/gone"
+      "destination": "/temples/guruvayur-temple",
+      "statusCode": 301
     },
     {
       "source": "/travel-category/udupi-sri-krishna-matha",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/travel-category/udupi-sri-krishna-matha/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/yatra/dharamshalas/tirupati-balaji",
-      "destination": "/api/gone"
+      "destination": "/temples/udupi-sri-krishna-matha",
+      "statusCode": 301
     },
     {
       "source": "/travel/kamakhyay-temple",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/elementor-hf/home1/",
-      "destination": "/api/gone"
+      "destination": "/temples/the-kamakhya-temple",
+      "statusCode": 301
     },
     {
       "source": "/tour/shodashopachar-puja-kedarnath",
-      "destination": "/api/gone"
+      "destination": "/puja/shodashopachar-puja",
+      "statusCode": 301
     },
     {
-      "source": "/tour/shodashopachar-puja-kedarnath/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/kashi-vishwanath-temple",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/travel/airavatesvara-temple/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/shodashopachar-puja-kedarnath",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/kedarnath-temple",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/kedarnath-temple/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/shodashopachar-puja-kedarnath/",
-      "destination": "/api/gone"
+      "source": "/travel/airavatesvara-temple",
+      "destination": "/temples/airavatesvara-temple",
+      "statusCode": 301
     },
     {
       "source": "/travel-category/kalighat-kali-temple",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/travel-category/kalighat-kali-temple/",
-      "destination": "/api/gone"
+      "destination": "/temples/kalighat-kali-temple",
+      "statusCode": 301
     },
     {
       "source": "/travel/neelkanth-mahadev-temple",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/travel/neelkanth-mahadev-temple/",
-      "destination": "/api/gone"
+      "destination": "/temples/neelkanth-mahadev-temple",
+      "statusCode": 301
     },
     {
       "source": "/travel-category/adiyogi-shiva-temple",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/travel-category/adiyogi-shiva-temple/",
-      "destination": "/api/gone"
+      "destination": "/temples/adiyogi-shiva-temple",
+      "statusCode": 301
     },
     {
       "source": "/travel/guruvayur-temple-guruvayur-kerala",
-      "destination": "/api/gone"
+      "destination": "/temples/guruvayur-temple",
+      "statusCode": 301
     },
     {
-      "source": "/travel/guruvayur-temple-guruvayur-kerala/",
-      "destination": "/api/gone"
+      "source": "/tour/trimbakeshwar-jyotirlinga",
+      "destination": "/temples/trimbakeshwar-jyotirlinga",
+      "statusCode": 301
     },
     {
-      "source": "/the-kamakhya-temple-3",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/the-kamakhya-temple-3/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/tour/trimbakeshwar-jyotirlinga/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/shree-somnath-jyotirling-temple",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/wp-includes/js/tinymce",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/dakshineswar-kali-temple/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/shree-somnath-jyotirling-temple/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/chamundeshwari-temple",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/chamundeshwari-temple/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/birla-mandir/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/wp-json/elementskit/v1/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/wp-admin/admin-ajax.php",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/meenakshi-temple/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/baidyanath-temple/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/belur-math-howrah/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/trinetra_ganesh_temple/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/live-darshan-jagannath/",
-      "destination": "/api/gone"
+      "source": "/baidyanath-temple",
+      "destination": "/darshan/baidyanath-dham-temple-darshan-vipdarshan"
     },
     {
       "source": "/travel-category/iskcon-mayapur",
+      "destination": "/temples/iskcon-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/travel-category/chamundeshwari-temple",
+      "destination": "/temples/chamundeshwari-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/travel/ramanathaswamy-temple",
+      "destination": "/temples/ramanathaswamy-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/travel/meenakshi-temple",
+      "destination": "/temples/meenakshi-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/travel/adiyogi-shiva-temple",
+      "destination": "/temples/adiyogi-shiva-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/travel/jagannath-yatra-packages",
+      "destination": "/yatra/jagannath-yatra",
+      "statusCode": 301
+    },
+    {
+      "source": "/travel-organizer/jagannath-yatra-packages",
+      "destination": "/yatra/jagannath-yatra",
+      "statusCode": 301
+    },
+    {
+      "source": "/travel/sai-baba-mandir",
+      "destination": "/temples/sai-baba-mandir",
+      "statusCode": 301
+    },
+    {
+      "source": "/travel-category/thillai-nataraja-temple",
+      "destination": "/temples/thillai-nataraja-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/travel/jagannath-temple",
+      "destination": "/temples/jagannath-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/travel/virupaksha-temple-hampi-karnataka",
+      "destination": "/temples/virupaksha-temple-hampi-karnataka",
+      "statusCode": 301
+    },
+    {
+      "source": "/travel/lingaraj-temple",
+      "destination": "/temples/lingaraj-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/travel/naina-devi-temple",
+      "destination": "/temples/naina-devi-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/travel/badrinath-temple",
+      "destination": "/temples/badrinath-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/travel/virupaksha-temple",
+      "destination": "/temples/virupaksha-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/travel-category/guruvayur-temple",
+      "destination": "/temples/guruvayur-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/travel/kedarnath-yatra-package",
+      "destination": "/yatra/kedarnath-yatra",
+      "statusCode": 301
+    },
+    {
+      "source": "/travel/swaminarayan-akshardham-mandir",
+      "destination": "/temples/swaminarayan-akshardham-mandir",
+      "statusCode": 301
+    },
+    {
+      "source": "/travel-category/lingaraj-temple",
+      "destination": "/temples/lingaraj-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/travel/pandit-mayur-ratnakar-kodilkar",
+      "destination": "/temples/pandit-mayur-ratnakar-kodilkar",
+      "statusCode": 301
+    },
+    {
+      "source": "/travel-category/airavatesvara-temple",
+      "destination": "/temples/airavatesvara-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/travel-category/parasnath-digambar-jain-temple/feed",
+      "destination": "/temples/parasnath-digambar-jain-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/travel-category/vindhyachal-temple",
+      "destination": "/temples/vindhyachal-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/travel-category/sri-venkateswara-swami-temple",
+      "destination": "/temples/sri-venkateswara-swami-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/travel/birla-mandir",
+      "destination": "/temples/birla-mandir",
+      "statusCode": 301
+    },
+    {
+      "source": "/travel/shirdi-yatra-packages",
+      "destination": "/yatra/shirdi-yatra",
+      "statusCode": 301
+    },
+    {
+      "source": "/elementor-hf/home1-2",
+      "destination": "/temples/home1-2",
+      "statusCode": 301
+    },
+    {
+      "source": "/travel-category/dakshineswar-kali-temple",
+      "destination": "/temples/dakshineswar-kali-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/travel/ayodhya-yatra-packages",
+      "destination": "/yatra/ayodhya-yatra",
+      "statusCode": 301
+    },
+    {
+      "source": "/travel-category/palani-murugan-temple",
+      "destination": "/temples/palani-murugan-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/travel-category/ramanathaswamy-temple",
+      "destination": "/temples/ramanathaswamy-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/travel/kanyakumari-amman-temple",
+      "destination": "/temples/kanyakumari-amman-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/travel-category/trimbakeshwar-jyotirlinga",
+      "destination": "/temples/trimbakeshwar-jyotirlinga",
+      "statusCode": 301
+    },
+    {
+      "source": "/travel/padmanabhaswamy-temple",
+      "destination": "/temples/padmanabhaswamy-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/golden-temple-yatra/feed",
+      "destination": "/temples/the-golden-temple"
+    },
+    {
+      "source": "/travel/mehandipur-balaji-temple",
+      "destination": "/temples/mehandipur-balaji-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/travel-category/varadharaja-perumal-temple",
+      "destination": "/temples/varadharaja-perumal-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/2024/02/14/golden-temple-yatra",
+      "destination": "/temples/the-golden-temple"
+    },
+    {
+      "source": "/blog/golden-temple-yatra",
+      "destination": "/temples/the-golden-temple"
+    },
+    {
+      "source": "/tour/kedarnath-yatra-package",
+      "destination": "/yatra/kedarnath-yatra",
+      "statusCode": 301
+    },
+    {
+      "source": "/travel-category/baidyanath-temple",
+      "destination": "/temples/baidyanath-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/tour/yamunotri-temple",
+      "destination": "/temples/yamunotri-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/tour/kedarnath-temple",
+      "destination": "/temples/kedarnath-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/travel/banke-bihari-temple",
+      "destination": "/temples/banke-bihari-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/travel-category/parasnath-digambar-jain-temple",
+      "destination": "/temples/parasnath-digambar-jain-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/travel/tara-temple-tarapith",
+      "destination": "/temples/tara-temple-tarapith",
+      "statusCode": 301
+    },
+    {
+      "source": "/travel/yamunotri-temple",
+      "destination": "/temples/yamunotri-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/travel/belur-math",
+      "destination": "/temples/belur-math",
+      "statusCode": 301
+    },
+    {
+      "source": "/travel-category/kanyakumari-bhagavathy-amman",
+      "destination": "/temples/kanyakumari-bhagavathy-amman",
+      "statusCode": 301
+    },
+    {
+      "source": "/tour/ayodhya-yatra-packages",
+      "destination": "/yatra/ayodhya-yatra",
+      "statusCode": 301
+    },
+    {
+      "source": "/tour/sri-venkateswara-swami-temple",
+      "destination": "/temples/sri-venkateswara-swami-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/package/ayodhya-yatra",
+      "destination": "/ayodhya-yatra",
+      "statusCode": 301
+    },
+    {
+      "source": "/travel/kedarnath-platinum-yatra-package",
+      "destination": "/yatra/kedarnath-platinum-yatra",
+      "statusCode": 301
+    },
+    {
+      "source": "/mahakaleshwar-temple-ujjain-shiva-bhakti-agni-rituals-winter-darshan",
+      "destination": "/darshan/mahakaleshwar-jyotirlinga-ujjain-vipdarshan",
+      "statusCode": 301
+    },
+    {
+      "source": "/travel/laxminarayan-temple-birla-mandir",
+      "destination": "/temples/laxminarayan-temple-birla-mandir",
+      "statusCode": 301
+    },
+    {
+      "source": "/travel-category/kashi-vishwanath-temple/feed",
+      "destination": "/temples/kashi-vishwanath-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/jagannath_blog",
+      "destination": "/blog/jagannath-rath-yatra-chariots",
+      "statusCode": 301
+    },
+    {
+      "source": "/travel/dakshineswar-kali-temple",
+      "destination": "/temples/dakshineswar-kali-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/travel-organizer/vrindavan-yatra-package",
+      "destination": "/yatra/vrindavan-yatra",
+      "statusCode": 301
+    },
+    {
+      "source": "/travel-category/mehandipur-balaji-temple",
+      "destination": "/temples/mehandipur-balaji-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/travel/chardham-yatra-packages",
+      "destination": "/yatra/chardham-yatra",
+      "statusCode": 301
+    },
+    {
+      "source": "/travel-category/meenakshi-temple",
+      "destination": "/temples/meenakshi-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/tour/the-golden-temple",
+      "destination": "/temples/the-golden-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/travel/baidyanath-temple",
+      "destination": "/temples/baidyanath-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/travel-category/jagannath-temple",
+      "destination": "/temples/jagannath-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/travel/thillai-nataraja-temple-chidambaram-tamil-nadu",
+      "destination": "/temples/thillai-nataraja-temple-chidambaram-tamil-nadu",
+      "statusCode": 301
+    },
+    {
+      "source": "/travel/udupi-sri-krishna",
+      "destination": "/temples/udupi-sri-krishna",
+      "statusCode": 301
+    },
+    {
+      "source": "/travel/trimbakeshwar-jyotirlinga",
+      "destination": "/temples/trimbakeshwar-jyotirlinga",
+      "statusCode": 301
+    },
+    {
+      "source": "/travel-organizer/jagannath-yatra-packages/feed",
+      "destination": "/yatra/jagannath-yatra",
+      "statusCode": 301
+    },
+    {
+      "source": "/elementor-hf/home-duplicate-147",
       "destination": "/api/gone"
     },
     {
-      "source": "/travel-category/iskcon-mayapur/",
+      "source": "/pujas",
+      "destination": "/puja"
+    },
+    {
+      "source": "/travel-category/iskcon-mayapur/feed",
+      "destination": "/temples/iskcon-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/travel-category/platinum-yatra-package/feed",
+      "destination": "/yatra",
+      "statusCode": 301
+    },
+    {
+      "source": "/travel-category/varadharaja-perumal-temple/feed",
+      "destination": "/temples/varadharaja-perumal-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/travel/siddhivinayak-temple",
+      "destination": "/temples/siddhivinayak-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/travel-category/udupi-sri-krishna-matha/feed",
+      "destination": "/temples/udupi-sri-krishna-matha",
+      "statusCode": 301
+    },
+    {
+      "source": "/travel/kalighat-kali-temple",
+      "destination": "/temples/kalighat-kali-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/travel-category/mahakaleshwar-jyotirlinga/feed",
+      "destination": "/temples/mahakaleshwar-jyotirlinga",
+      "statusCode": 301
+    },
+    {
+      "source": "/tour/varadharaja-perumal",
+      "destination": "/temples/varadharaja-perumal",
+      "statusCode": 301
+    },
+    {
+      "source": "/tour/vaishno-devi-temple",
+      "destination": "/temples/vaishno-devi-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/tour/chardham-yatra-packages",
+      "destination": "/yatra/chardham-yatra",
+      "statusCode": 301
+    },
+    {
+      "source": "/travel-category/chamundeshwari-temple/feed",
+      "destination": "/temples/chamundeshwari-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/travel-category/swaminarayan-akshardham-mandir/feed",
+      "destination": "/temples/swaminarayan-akshardham-mandir",
+      "statusCode": 301
+    },
+    {
+      "source": "/yatra_testing",
+      "destination": "/yatra",
+      "statusCode": 301
+    },
+    {
+      "source": "/puja-booking",
+      "destination": "puja",
+      "statusCode": 301
+    },
+    {
+      "source": "/trimbakeshwar-jyotirlinga-nashik-maharashtra",
+      "destination": "/temples/trimbakeshwar-jyotirlinga-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/news1",
       "destination": "/api/gone"
     },
     {
-      "source": "/penchalakona-lakshmi-narasimha-swamy-temple-prasadam",
+      "source": "/news-and-events",
       "destination": "/api/gone"
     },
     {
@@ -1294,83 +1609,26 @@
       "destination": "/api/gone"
     },
     {
-      "source": "/kanipakam-varasiddhi-vinayaka-swamy-temple-puja",
-      "destination": "/api/gone"
-    },
-    {
       "source": "/uttarakhand-prasadam",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/neelkanth-mahadev-prasadam-online",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/travel-category/chamundeshwari-temple",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/travel-category/chamundeshwari-temple/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/travel/ramanathaswamy-temple",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/travel/ramanathaswamy-temple/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/travel/meenakshi-temple",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/malyadri-lakshmi-narasimha-swamy-temple-prasadam",
-      "destination": "/api/gone"
+      "destination": "/prasadam",
+      "statusCode": 301
     },
     {
       "source": "/pandit-in-haridwar",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/ram-bhakti-utsav-at-ram-mandir-ayodhya-winter-darshan",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/ram-bhakti-utsav-at-ram-mandir-ayodhya-winter-darshan/",
-      "destination": "/api/gone"
+      "destination": "/puja",
+      "statusCode": 301
     },
     {
       "source": "/linga-bhairavi-temple-coimbatore-darshan",
-      "destination": "/api/gone"
+      "destination": "/temples/lingaraj-temple",
+      "statusCode": 301
     },
     {
-      "source": "/travel/adiyogi-shiva-temple/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/temples/vaishno-devi-temple/-",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/tirupati-balaji-temple-devotional-darshan-experience-winter-season/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/travel/jagannath-yatra-packages/",
+      "source": "/search/%7Bsearch_term_string%7D/feed/rss2",
       "destination": "/api/gone"
     },
     {
       "source": "/chandi-devi-temple-vip-darshan-haridwar",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/Effortless",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/kanipakam-varasiddhi-vinayaka-swamy-temple-prasadam",
       "destination": "/api/gone"
     },
     {
@@ -1386,31 +1644,19 @@
       "destination": "/api/gone"
     },
     {
-      "source": "/add-ons/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/vaishno-devi-temple/-",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/5-lingaraj-temple-bhubaneswar-odisha/",
-      "destination": "/api/gone"
-    },
-    {
       "source": "/uttar-pradesh-temple",
       "destination": "/api/gone"
     },
     {
-      "source": "/orchid-grid-2/",
+      "source": "/orchid-grid-2",
       "destination": "/api/gone"
     },
     {
-      "source": "/lotus-grid-2/",
+      "source": "/lotus-grid-2",
       "destination": "/api/gone"
     },
     {
-      "source": "/my-trips-login/",
+      "source": "/my-trips-login",
       "destination": "/api/gone"
     },
     {
@@ -1422,79 +1668,27 @@
       "destination": "/api/gone"
     },
     {
-      "source": "/travel-organizer/jagannath-yatra-packages/",
+      "source": "/search",
       "destination": "/api/gone"
     },
     {
-      "source": "/travel/sai-baba-mandir/",
+      "source": "/ttbm_places/alexanderplatz-alexa",
       "destination": "/api/gone"
     },
     {
-      "source": "/ttbm_places/alexanderplatz-alexa/",
+      "source": "/ttbm_places/rotes-rathaus-neptune-fountain",
       "destination": "/api/gone"
     },
     {
-      "source": "/ttbm_places/rotes-rathaus-neptune-fountain/",
+      "source": "/our-accommodations",
       "destination": "/api/gone"
     },
     {
-      "source": "/travel-category/thillai-nataraja-temple/",
+      "source": "/ttbm_guide/sumon",
       "destination": "/api/gone"
     },
     {
-      "source": "/our-accommodations/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/ttbm_guide/sumon/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/travel/jagannath-temple/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/travel/virupaksha-temple-hampi-karnataka/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/mahakal_blog/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/category/news1/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/pandit-in-trimbakeshwar/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/mata-vaishno-devi-2/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/travel/lingaraj-temple/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/travel/naina-devi-temple/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/ranganathaswamy-temple/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/iskon-mayapur/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/travel/badrinath-temple/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/trimbakeshwar-jyotirlinga-nashik-maharashtra/",
+      "source": "/pandit-in-trimbakeshwar",
       "destination": "/api/gone"
     },
     {
@@ -1506,267 +1700,48 @@
       "destination": "/api/gone"
     },
     {
-      "source": "/travel/virupaksha-temple/",
+      "source": "/puja-booking-online",
       "destination": "/api/gone"
     },
     {
-      "source": "/travel-category/guruvayur-temple/",
+      "source": "/pandit-in-omkareshwar",
       "destination": "/api/gone"
     },
     {
-      "source": "/travel/kedarnath-yatra-package/",
+      "source": "/category/uncategorized",
       "destination": "/api/gone"
     },
     {
-      "source": "/crm-login/",
+      "source": "/pandit-in-ujjain",
       "destination": "/api/gone"
     },
     {
-      "source": "/travel/swaminarayan-akshardham-mandir/",
+      "source": "/ttbm_places/brandenburger-tor",
       "destination": "/api/gone"
     },
     {
-      "source": "/travel-category/lingaraj-temple/",
+      "source": "/book-panditji",
       "destination": "/api/gone"
     },
     {
-      "source": "/puja-booking-online/",
+      "source": "/pandit-in-deoghar",
       "destination": "/api/gone"
     },
     {
-      "source": "/travel/pandit-mayur-ratnakar-kodilkar/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/pandit-in-omkareshwar/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/kashi-darshan/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/travel-category/airavatesvara-temple/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/travel-category/parasnath-digambar-jain-temple/feed/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/travel-category/vindhyachal-temple/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/category/uncategorized/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/travel-category/sri-venkateswara-swami-temple/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/news-and-events/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/travel/birla-mandir/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/pages-2/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/ttbm_tour_tag/bhimashankar-rudrabhishek-puja/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/travel/shirdi-yatra-packages/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/pandit-in-ujjain/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/elementor-hf/home1-2/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/ttbm_places/brandenburger-tor/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/crm-logout/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/penchalakona-lakshmi-narasimha-swamy-temple-darshan",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/book-panditji/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/travel-category/dakshineswar-kali-temple/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/pandit-in-deoghar/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/travel/ayodhya-yatra-packages/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/travel-category/palani-murugan-temple/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/travel-category/ramanathaswamy-temple/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/live-darshan-badrinath/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/travel/kanyakumari-amman-temple/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/travel-category/trimbakeshwar-jyotirlinga/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/wp-content/plugins/:path*",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/malyadri-lakshmi-narasimha-swamy-temple-darshan",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/kanipakam-varasiddhi-vinayaka-swamy-temple-darshan",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/travel/padmanabhaswamy-temple/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/blog/golden-temple-yatra/feed/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/travel/mehandipur-balaji-temple/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/travel-category/varadharaja-perumal-temple/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/pandit-in-haridwar/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/2024/02/14/golden-temple-yatra/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/blog/golden-temple-yatra/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/erp-subscription/",
+      "source": "/erp-subscription",
       "destination": "/api/gone"
     },
     {
       "source": "/ayodhya",
+      "destination": "/ayodhya-yatra",
+      "statusCode": 301
+    },
+    {
+      "source": "/testing",
       "destination": "/api/gone"
     },
     {
-      "source": "/tour/kedarnath-yatra-package/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/yatra_testing/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/travel-category/baidyanath-temple/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/tour/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/tour/yamunotri-temple/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/tour/kedarnath-temple/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/testing/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/travel/banke-bihari-temple/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/travel-category/parasnath-digambar-jain-temple/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/travel/tara-temple-tarapith/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/crm-dashboard/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/travel/yamunotri-temple/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/travel/belur-math/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/travel-category/kanyakumari-bhagavathy-amman/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/puja-booking/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/tour/ayodhya-yatra-packages/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/kashi-vishwanath-temple-varanasi/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/tour/sri-venkateswara-swami-temple/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/pandit-in-rameswaram/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/package/ayodhya-yatra/",
+      "source": "/pandit-in-rameswaram",
       "destination": "/api/gone"
     },
     {
@@ -1782,135 +1757,79 @@
       "destination": "/api/gone"
     },
     {
-      "source": "/travel/kedarnath-platinum-yatra-package/",
+      "source": "/register",
       "destination": "/api/gone"
     },
     {
-      "source": "/register/",
+      "source": "/admin-panel",
       "destination": "/api/gone"
     },
     {
-      "source": "/tour/yamunotri-temple",
+      "source": "/your-booking-detail",
       "destination": "/api/gone"
     },
     {
-      "source": "/admin-panel/",
+      "source": "/pandit-in-varanasi",
       "destination": "/api/gone"
     },
     {
-      "source": "/mahakaleshwar-temple-ujjain-shiva-bhakti-agni-rituals-winter-darshan/",
+      "source": "/packages-2",
       "destination": "/api/gone"
     },
     {
-      "source": "/your-booking-detail/",
+      "source": "/pandit-in-nashik",
       "destination": "/api/gone"
     },
     {
-      "source": "/travel/laxminarayan-temple-birla-mandir/",
+      "source": "/pandit-in-rishikesh",
       "destination": "/api/gone"
     },
     {
-      "source": "/travel-category/kashi-vishwanath-temple/feed/",
+      "source": "/blog/padmanabhaswamy-temple-yatra",
       "destination": "/api/gone"
     },
     {
-      "source": "/jagannath_blog/",
+      "source": "/pandit-in-yamunotri",
       "destination": "/api/gone"
     },
     {
-      "source": "/travel/dakshineswar-kali-temple/",
+      "source": "/ttbm_places/gendarmenmarkt-taubenstr",
       "destination": "/api/gone"
     },
     {
-      "source": "/travel-organizer/vrindavan-yatra-package/",
+      "source": "/puja_",
       "destination": "/api/gone"
     },
     {
-      "source": "/travel-category/mehandipur-balaji-temple/",
+      "source": "/product/68e36caf94276/feed",
       "destination": "/api/gone"
     },
     {
-      "source": "/travel/chardham-yatra-packages/",
+      "source": "/pages",
       "destination": "/api/gone"
     },
     {
-      "source": "/travel-category/meenakshi-temple/",
+      "source": "/find-2",
       "destination": "/api/gone"
     },
     {
-      "source": "/tour/the-golden-temple/",
+      "source": "/wp-includes/js/tinymce",
       "destination": "/api/gone"
     },
     {
-      "source": "/pandit-in-varanasi/",
+      "source": "/wp-json/elementskit/v1",
       "destination": "/api/gone"
     },
     {
-      "source": "/travel/baidyanath-temple/",
+      "source": "/wp-admin/admin-ajax.php",
       "destination": "/api/gone"
     },
     {
-      "source": "/travel-category/jagannath-temple/",
+      "source": "/Effortless",
       "destination": "/api/gone"
     },
     {
-      "source": "/packages-2/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/travel/thillai-nataraja-temple-chidambaram-tamil-nadu/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/live-darshan-golden/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/travel/udupi-sri-krishna/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/pandit-in-nashik/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/pandit-in-rishikesh/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/blog/padmanabhaswamy-temple-yatra/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/travel/trimbakeshwar-jyotirlinga/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/puja-booking",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/pandit-in-yamunotri/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/ttbm_places/gendarmenmarkt-taubenstr/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/travel-organizer/jagannath-yatra-packages/feed/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/elementor-hf/home-duplicate-147/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/puja_/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/travel-category/iskcon-mayapur/feed/",
+      "source": "/add-ons",
       "destination": "/api/gone"
     },
     {
@@ -1918,59 +1837,31 @@
       "destination": "/api/gone"
     },
     {
-      "source": "/blog/mysteries-of-jagannath-puri",
+      "source": "/pages-2",
       "destination": "/api/gone"
     },
     {
-      "source": "/travel-category/platinum-yatra-package/feed/",
+      "source": "/ttbm_tour_tag/bhimashankar-rudrabhishek-puja",
       "destination": "/api/gone"
     },
     {
-      "source": "/travel-category/varadharaja-perumal-temple/feed/",
+      "source": "/crm-logout",
       "destination": "/api/gone"
     },
     {
-      "source": "/travel/siddhivinayak-temple/",
+      "source": "/wp-content/plugins/:path*",
       "destination": "/api/gone"
     },
     {
-      "source": "/travel-category/udupi-sri-krishna-matha/feed/",
+      "source": "/tour",
       "destination": "/api/gone"
     },
     {
-      "source": "/travel/kalighat-kali-temple/",
+      "source": "/crm-dashboard",
       "destination": "/api/gone"
     },
     {
       "source": "/wp-admin/admin.php",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/travel-category/mahakaleshwar-jyotirlinga/feed/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/tour/varadharaja-perumal/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/tour/vaishno-devi-temple/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/tour/chardham-yatra-packages/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/travel-category/chamundeshwari-temple/feed/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/product/68e36caf94276/feed/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/travel-category/swaminarayan-akshardham-mandir/feed/",
       "destination": "/api/gone"
     }
   ],
