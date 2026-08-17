@@ -3,6 +3,7 @@ import { matchSsrRoute } from './ssr/registry';
 import { renderDocument } from './ssr/shell';
 import { SSR_CACHE_HEADERS } from './ssr/data';
 import { ssrDarshans } from './ssr/data/darshanFallbacks';
+import { getBaseTempleName, getDarshanSeoDescription, getDarshanSeoTitle } from './ssr/slug';
 
 // A Set of legacy URLs that must return 410 Gone strictly.
 // Paths are stored without trailing slashes for easier matching.
@@ -158,9 +159,11 @@ export default async function middleware(request: Request) {
             }
 
             const darshanName = data.name ? (data.name.toLowerCase().includes('darshan') ? data.name : `${data.name} Darshan`) : config.defaultData.name;
-            const baseTempleName = data.name ? data.name.replace(/\s+darshan$/i, '').trim() : (config.defaultData.name ? config.defaultData.name.replace(/\s+darshan$/i, '').trim() : '');
-            const safeTitle = (data.seoTitle || `${darshanName} Assistance`).replace(/"/g, '&quot;').replace(/\n/g, ' ');
-            const safeDescription = (data.seoDescription || data.description || `Book your divine ${darshanName} experience.`).replace(/"/g, '&quot;').replace(/\n/g, ' ');
+            const baseTempleName = getBaseTempleName(data.name) || getBaseTempleName(config.defaultData.name);
+            // Uniform SEO title / description across every darshan page, built from
+            // the same base temple name the section H2s use.
+            const safeTitle = getDarshanSeoTitle(data.name || config.defaultData.name).replace(/"/g, '&quot;');
+            const safeDescription = getDarshanSeoDescription(data.name || config.defaultData.name).replace(/"/g, '&quot;');
             const location = data.location || config.defaultData.location;
 
             let structuredDataHtml = '';
