@@ -49,9 +49,17 @@ const sidebarLinks = [
 
 const Blogs = () => {
     const [isBookingModalOpen, setIsBookingModalOpen] = useState(false);
-    const [dynamicBlogs, setDynamicBlogs] = useState<any[]>([]);
+    const [dynamicBlogs, setDynamicBlogs] = useState<any[]>(() => {
+        if (typeof window !== 'undefined' && (window as any).__INITIAL_BLOGS_LIST__) {
+            return (window as any).__INITIAL_BLOGS_LIST__;
+        }
+        return [];
+    });
 
     useEffect(() => {
+        if (typeof window !== 'undefined' && (window as any).__INITIAL_BLOGS_LIST__ && (window as any).__INITIAL_BLOGS_LIST__.length > 0) {
+            return;
+        }
         fetch(getApiUrl('/api/blogs?limit=1000'))
             .then(res => res.json())
             .then(data => {

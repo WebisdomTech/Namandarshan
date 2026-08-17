@@ -17,6 +17,9 @@ import { renderPujaDetail } from './renderers/pujaDetail';
 import { renderPrasadamDetail } from './renderers/prasadamDetail';
 import { renderDarshanDetail } from './renderers/darshanDetail';
 
+import { renderBlogsListing } from './renderers/blogs';
+import { renderBlogDetail } from './renderers/blogDetail';
+
 interface RouteEntry {
   /** Exact path, or a prefix with `:slug` for a single dynamic segment. */
   pattern: string;
@@ -43,11 +46,15 @@ const ROUTES: RouteEntry[] = [
   { pattern: '/chadhava', render: renderChadhavaListing },
   { pattern: '/puja', render: renderPujaListing },
   { pattern: '/yatra', render: renderYatraListing },
+  { pattern: '/blogs', render: renderBlogsListing },
+  { pattern: '/blog', render: renderBlogsListing },
   { pattern: '/chadhava/:slug', render: renderChadhavaDetail },
   { pattern: '/temples/:slug', render: renderTempleDetail },
   { pattern: '/puja/:slug', render: renderPujaDetail },
   { pattern: '/prasadam/:slug', render: renderPrasadamDetail },
   { pattern: '/darshan/:slug', render: renderDarshanDetail },
+  { pattern: '/blogs/:slug', render: renderBlogDetail },
+  { pattern: '/blog/:slug', render: renderBlogDetail },
 ];
 
 export interface MatchedRoute {

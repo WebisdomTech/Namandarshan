@@ -49,39 +49,60 @@ interface BlogData {
 
 const BlogTemplate = () => {
     const { slug } = useParams();
-    const [blog, setBlog] = useState<BlogData | null>(null);
-    const [loading, setLoading] = useState(true);
-    const [toc, setToc] = useState<{ id: string; text: string; }[]>([]);
+    const [blog, setBlog] = useState<BlogData | null>(() => {
+        if (typeof window !== 'undefined' && (window as any).__INITIAL_BLOG_DATA__ && (window as any).__INITIAL_BLOG_DATA__.slug === slug) {
+            return (window as any).__INITIAL_BLOG_DATA__;
+        }
+        return null;
+    });
+    const [loading, setLoading] = useState(() => !blog);
+    const [toc, setToc] = useState<{ id: string; text: string; }[]>(() => {
+        if (typeof window !== 'undefined' && (window as any).__INITIAL_BLOG_DATA__ && (window as any).__INITIAL_BLOG_DATA__.slug === slug) {
+            const initialContent = (window as any).__INITIAL_BLOG_DATA__.content || '';
+            const div = document.createElement('div');
+            div.innerHTML = initialContent;
+            const headings = div.querySelectorAll('h2');
+            return Array.from(headings).map((h, index) => {
+                const id = `heading-${index}`;
+                return { id, text: h.innerText };
+            });
+        }
+        return [];
+    });
     const [recentBlogs, setRecentBlogs] = useState<BlogData[]>([]);
     const [copied, setCopied] = useState(false);
 
     useEffect(() => {
         if (!slug) return;
-        setLoading(true);
         
-        // Fetch current blog
-        fetch(getApiUrl(`/api/blogs/${slug}`))
-            .then(res => res.json())
-            .then(data => {
-                if (data.success) {
-                    setBlog(data.data);
-                    // Extract headings for TOC
-                    const div = document.createElement('div');
-                    div.innerHTML = data.data.content;
-                    const headings = div.querySelectorAll('h2');
-                    const tocItems = Array.from(headings).map((h, index) => {
-                        const id = `heading-${index}`;
-                        h.id = id; 
-                        return { id, text: h.innerText };
-                    });
-                    setToc(tocItems);
-                }
-                setLoading(false);
-            })
-            .catch(err => {
-                console.error("Failed to fetch blog:", err);
-                setLoading(false);
-            });
+        // If blog was already initialized from SSR, only fetch if slug changed
+        if (!blog || blog.slug !== slug) {
+            setLoading(true);
+            
+            // Fetch current blog
+            fetch(getApiUrl(`/api/blogs/${slug}`))
+                .then(res => res.json())
+                .then(data => {
+                    if (data.success) {
+                        setBlog(data.data);
+                        // Extract headings for TOC
+                        const div = document.createElement('div');
+                        div.innerHTML = data.data.content;
+                        const headings = div.querySelectorAll('h2');
+                        const tocItems = Array.from(headings).map((h, index) => {
+                            const id = `heading-${index}`;
+                            h.id = id; 
+                            return { id, text: h.innerText };
+                        });
+                        setToc(tocItems);
+                    }
+                    setLoading(false);
+                })
+                .catch(err => {
+                    console.error("Failed to fetch blog:", err);
+                    setLoading(false);
+                });
+        }
 
         // Fetch recent blogs for sidebar
         fetch(getApiUrl('/api/blogs?limit=3'))
