@@ -11,7 +11,7 @@ export const staticBlogsSsr: BlogItem[] = [
   {
     title: "Vastu Shastra: Complete Guide to Balance, Energy & Prosperity",
     excerpt: "Explore Vastu Shastra for home with directions, tips, colours & remedies. Improve energy, prosperity, and harmony with simple Vastu principles.",
-    image: "/assets/VS8.webp",
+    image: "/assets/VS8-B7dxqrwn.webp",
     date: "16 May 2026",
     link: "/blog/vastu-shastra-guide-home",
     readTime: "10 min read",
@@ -19,7 +19,7 @@ export const staticBlogsSsr: BlogItem[] = [
   {
     title: "Buddha Purnima 2026: Date, Spiritual Meaning, Rituals & Powerful Observances",
     excerpt: "Buddha Purnima is one of the most sacred festivals honoring the life and divine journey of Gautama Buddha. In 2026, devotees gather to reflect upon his timeless teachings of wisdom, compassion, and inner awakening.",
-    image: "/assets/blogs/buddha-purnima-front-new.jpg",
+    image: "/assets/buddha-purnima-front-new-CpCiKdAE.jpg",
     date: "22 April 2026",
     link: "/blog/buddha-purnima-2026-guide",
     readTime: "10 min read",
@@ -211,7 +211,7 @@ export const staticBlogsSsr: BlogItem[] = [
   {
     title: "Mysteries of Jagannath Puri: Where Science Bows to Divinity",
     excerpt: "The Jagannath Temple in Puri is a place where physical laws seem to suspend. From the flag flying against the wind to the cooking miracles, explore the divine mysteries.",
-    image: "/assets/blogs/jagannath.jpg",
+    image: "/assets/jagannath-qeQ18Kl3.jpg",
     date: "20 January 2026",
     link: "/blogs/mysteries-of-jagannath-puri",
     readTime: "12 min read",
@@ -275,7 +275,7 @@ export const staticBlogsSsr: BlogItem[] = [
   {
     title: "Everything You Should Know About the 12 Jyotirlingas of Lord Shiva and Their Spiritual Significance",
     excerpt: "The Complete Spiritual Guide to the 12 Jyotirlingas",
-    image: "/assets/blogs/The12Jyotirling.png",
+    image: "/assets/The12Jyotirling-B8m7yoTU.png",
     date: "12 May 2026",
     link: "/blog/Everything-You-Should-Know-About-the-12-Jyotirlingas-of-Lord-Shiva-and-Their-Spiritual-Significance",
     readTime: "10 min read",

@@ -351,10 +351,7 @@ export const renderBlogDetail = async (
                       <div class="bg-white p-2 rounded-lg shadow-sm group-hover:scale-110 transition-transform">
                         ${item.iconSvg}
                       </div>
-                      <div class="flex flex-col">
-                        <span class="font-bold text-stone-900 group-hover:text-stone-700 transition-colors">${esc(item.title)}</span>
-                        <span class="text-xs text-stone-600">${esc(item.description)}</span>
-                      </div>
+                      <div class="flex flex-col"><span class="font-bold text-stone-900 group-hover:text-stone-700 transition-colors">${esc(item.title)}</span><span class="text-xs text-stone-600">${esc(item.description)}</span></div>
                       ${icon.chevronRight('w-4 h-4 ml-auto text-stone-400 group-hover:translate-x-1 transition-transform')}
                     </a>`
                   ).join('')}

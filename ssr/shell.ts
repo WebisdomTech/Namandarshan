@@ -258,19 +258,19 @@ export const renderFooter = (): string => `<footer class="bg-foreground text-whi
             </div>
           </div>
           <div class="lg:pl-12">
-            <h4 class="font-display text-xl font-semibold mb-6">Quick Links</h4>
+            <h3 class="font-display text-xl font-semibold mb-6">Quick Links</h3>
             <ul class="space-y-3">
               ${footerList(FOOTER_SUPPORT)}
             </ul>
           </div>
           <div class="lg:pl-12">
-            <h4 class="font-display text-xl font-semibold mb-6">Popular Yatras</h4>
+            <h3 class="font-display text-xl font-semibold mb-6">Popular Yatras</h3>
             <ul class="space-y-3">
               ${footerList(FOOTER_YATRAS)}
             </ul>
           </div>
           <div class="lg:pl-12">
-            <h4 class="font-display text-xl font-semibold mb-6">Our Services</h4>
+            <h3 class="font-display text-xl font-semibold mb-6">Our Services</h3>
             <ul class="space-y-3">
               ${FOOTER_SERVICES.map((link) =>
                 link.name === 'International Temple'
@@ -337,7 +337,31 @@ export interface DocumentHead {
   robots?: string;
   /** Raw <script type="application/ld+json"> blocks. */
   structuredData?: string;
+  /**
+   * src/components/SEO.tsx emits a global Organization schema on every page that
+   * renders <SEO>. Set false only for the handful of pages that render no <SEO>
+   * at all, so the server output keeps matching them.
+   */
+  organizationSchema?: boolean;
 }
+
+/**
+ * The "Global Organization Schema" block from src/components/SEO.tsx. Every page
+ * using that component ships it, so server-rendered pages have to as well.
+ */
+const organizationJsonLd = (canonical: string): string =>
+  `<script type="application/ld+json">${JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: 'Namandarshan',
+    url: canonical || 'https://namandarshan.com/',
+    logo: 'https://namandarshan.com/logo.png',
+    parentOrganization: {
+      '@type': 'Organization',
+      name: 'Traininglobe Consultancy Private Limited',
+      url: 'https://namandarshan.com/',
+    },
+  })}</script>`;
 
 export interface DocumentOptions {
   head: DocumentHead;
@@ -375,7 +399,8 @@ export const renderDocument = ({ head, body, bootstrap }: DocumentOptions): stri
     <link rel="stylesheet" crossorigin href="/assets/index.css" />
     ${GTM_SNIPPET}
     ${META_PIXEL_SNIPPET}
-    ${SITE_JSON_LD}${head.structuredData ? `
+    ${SITE_JSON_LD}${head.organizationSchema === false ? '' : `
+    ${organizationJsonLd(head.canonical)}`}${head.structuredData ? `
     ${head.structuredData}` : ''}
 </head>
 <body>
