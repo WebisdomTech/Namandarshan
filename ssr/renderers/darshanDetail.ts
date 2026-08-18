@@ -7,6 +7,7 @@ import { attr, esc, jsonForScript, mapJoin } from '../html';
 import { icon } from '../icons';
 import { button } from '../ui';
 import { renderFooter, renderHeader } from '../shell';
+import { renderShareGuide } from '../components/shareGuide';
 import { fetchApi, unwrap } from '../data';
 import { accordionItem, structuredDataScript } from './shared';
 import {
@@ -86,9 +87,35 @@ export const renderDarshanDetail = async (
     ? temple.seoKeywords.join(', ')
     : temple.seoKeywords || `Darshan Assistance, ${darshanName}, ${locationText}, Temple Darshan Guide`;
 
+  // Map column, mirroring DarshanBookingPage.tsx. The bhimashankar slug uses a
+  // bundled image; everything else falls back to the same Unsplash placeholder
+  // the page uses when a record has no mapImage.
+  const MAP_FALLBACK =
+    'https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=800&q=80';
+  const mapImageUrl = slug.includes('bhimashankar')
+    ? '/images/bhimashankar_map.png'
+    : temple.mapImage || MAP_FALLBACK;
+  const googleMapHref =
+    temple.googleMapLink ||
+    `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+      `${temple.name} ${temple.location}`
+    )}`;
+
   const body = `<div class="min-h-screen flex flex-col bg-background">
     ${renderHeader(pathname, search)}
     <main class="flex-grow container mx-auto px-6 md:px-16 pt-2 md:pt-4 pb-8 md:pb-16 space-y-12 md:space-y-24" style="padding-top: calc(var(--header-height, 140px) + 24px)">
+        <!-- Breadcrumb and Share -->
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
+            <div class="flex items-center gap-2 text-sm text-muted-foreground">
+                <a href="/" class="hover:text-primary transition-colors">Home</a>
+                ${icon.chevronRight('w-4 h-4')}
+                <a href="/darshan" class="hover:text-primary transition-colors">Darshan</a>
+                ${icon.chevronRight('w-4 h-4')}
+                <span class="text-foreground font-medium">${esc(darshanName)}</span>
+            </div>
+            ${renderShareGuide()}
+        </div>
+
         <!-- Hero Section -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
             <div class="relative h-[300px] md:h-[500px] w-full rounded-3xl overflow-hidden shadow-2xl">
@@ -108,6 +135,24 @@ export const renderDarshanDetail = async (
                 <div class="prose prose-stone max-w-none text-muted-foreground text-base leading-relaxed">
                     <p>${esc(descriptionText)}</p>
                 </div>
+
+                <!-- Social Proof -->
+                <div class="flex items-center gap-4 py-2">
+                    <div class="flex -space-x-3">
+                        ${[1, 2, 3, 4, 5].map((i) => `<div class="w-10 h-10 rounded-full border-2 border-white overflow-hidden bg-gray-200">
+                                        <img src="https://i.pravatar.cc/100?img=${i + 10}" alt="Devotee sharing their darshan experience at the temple" class="w-full h-full object-cover" />
+                                    </div>`).join('')}
+                    </div>
+                    <div class="flex items-center gap-1 text-orange-500 font-bold text-lg">
+                        ${icon.star('w-5 h-5 fill-current')}
+                        <span>4.7</span>
+                        <span class="text-muted-foreground font-normal text-base ml-1">(10k+ Successful Temple Darshan)</span>
+                    </div>
+                </div>
+
+                <p class="text-gray-600 italic">
+                    Plan your darshan in advance.
+                </p>
                 <div class="space-y-3 pt-4">
                     ${button('Book Guided Darshan', { size: 'lg', className: 'w-full bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-600 hover:to-red-700 text-white shadow-md font-semibold text-lg py-6' })}
                 </div>
@@ -117,8 +162,7 @@ export const renderDarshanDetail = async (
         <!-- About Section -->
         <section id="About" class="scroll-mt-32">
             <h2 class="font-display text-2xl md:text-3xl font-bold text-orange-500 mb-6 flex items-center gap-3">
-                <span class="text-3xl">🕉</span>
-                About ${esc(darshanName)}
+                <span class="text-3xl">🕉</span>About ${esc(darshanName)}
             </h2>
             <div class="space-y-6 text-lg text-gray-700 leading-relaxed">
                 ${historyText ? `<p class="whitespace-pre-line">${esc(historyText)}</p>` : (descriptionText ? `<p class="whitespace-pre-line">${esc(descriptionText)}</p>` : '')}
@@ -145,6 +189,19 @@ export const renderDarshanDetail = async (
                             `) : `<div class="text-gray-500 italic py-4">Timings will be updated soon.</div>`}
                         </div>
                     ` : ''}
+                </div>
+
+                <!-- Right Column - Map/Image -->
+                <div class="flex flex-col items-center">
+                    <div class="w-full aspect-video bg-amber-50/50 rounded-xl overflow-hidden flex items-center justify-center relative p-2">
+                        <img src="${attr(mapImageUrl)}" alt="${attr(darshanName + ' Map')}" class="w-auto h-auto max-w-full max-h-full object-contain rounded-lg border-4 border-double border-amber-200 shadow-md hover:scale-105 transition-all duration-500" />
+                        <div class="absolute top-2 right-2 pointer-events-none">
+                            <span class="bg-white/90 px-2 py-0.5 rounded text-[10px] font-bold text-amber-900 shadow-sm border border-amber-200">Map</span>
+                        </div>
+                    </div>
+                    <a href="${attr(googleMapHref)}" target="_blank" rel="noopener noreferrer" class="mt-4 text-orange-500 font-bold hover:underline">
+                        View on Google Maps
+                    </a>
                 </div>
             </div>
         </section>
@@ -289,7 +346,7 @@ export const renderDarshanDetail = async (
                         <p class="text-gray-600 mb-6 italic flex-grow">"${esc(t.text)}"</p>
                         <div class="flex items-center gap-3">
                             <div class="w-10 h-10 rounded-full bg-gray-200 overflow-hidden">
-                                <img src="${attr(t.image)}" alt="${attr(t.name + ' sharing their darshan experience')}" class="w-full h-full object-cover" />
+                                <img src="${attr(t.image)}" alt="${attr(t.name + ' sharing their darshan experience at the temple')}" class="w-full h-full object-cover" />
                             </div>
                             <div>
                                 <p class="font-bold text-sm text-gray-900">${esc(t.name)}</p>
@@ -327,6 +384,18 @@ export const renderDarshanDetail = async (
                 </div>
             </section>
         ` : ''}
+        <!-- SEO "Smart Play" Strategy Section for VIP Darshan Search Intent -->
+        <div class="mt-8 bg-amber-50/60 p-6 rounded-2xl border border-amber-100">
+            <h3 class="font-display text-2xl font-bold text-amber-900 mb-4">
+                Looking for VIP Darshan at ${esc(temple.name)}?
+            </h3>
+            <p class="mb-4">
+                Many devotees search for VIP Darshan or Special Darshan at ${esc(temple.name)}. Please note that queue management is strictly handled by temple authorities, and skip-the-line access is not permitted. Instead, we elevate your visit with our Guided Darshan Assistance, ensuring you have a Pandit Ji by your side to navigate the complex and explain its rich history.
+            </p>
+            <p>
+                <strong>Understanding the difference between a VIP Darshan and our Guided Assistance:</strong> While a VIP Darshan (which we do not offer) focuses solely on bypassing the crowd, our Guided Darshan Assistance focuses on spiritual enrichment. You will proceed through standard queues, but with the dedicated support of a local Pandit Ji who knows the temple's daily rituals intimately.
+            </p>
+        </div>
     </main>
     ${renderFooter()}
 </div>`;

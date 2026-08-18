@@ -95,22 +95,7 @@ export const renderBlogsListing = async (
             <div class="h-48 md:h-full w-full overflow-hidden ${containerBgClass}">
               <img src="${attr(blog.image)}" alt="${attr(blog.title)}" class="w-full h-full transform group-hover:scale-105 transition-transform duration-500 rounded-xl ${imgObjClass}" />
             </div>
-            <div class="p-6 md:p-8 md:col-span-2 flex flex-col justify-center">
-              <div class="flex items-center gap-3 text-xs md:text-sm text-stone-500 mb-3">
-                <span>${esc(blog.date)}</span>
-                <span class="w-1 h-1 bg-stone-300 rounded-full"></span>
-                <span>${esc(blog.readTime)}</span>
-              </div>
-              <h2 class="font-display text-2xl font-bold text-stone-900 mb-3 group-hover:text-orange-600 transition-colors">
-                ${esc(blog.title)}
-              </h2>
-              <p class="text-stone-600 mb-4 line-clamp-2 md:line-clamp-3 leading-relaxed">
-                ${esc(blog.excerpt)}
-              </p>
-              <div class="mt-auto pt-4 flex items-center text-orange-600 font-medium">
-                Read Full Story ${icon.arrowRight('w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform')}
-              </div>
-            </div>
+            <div class="p-6 md:p-8 md:col-span-2 flex flex-col justify-center"><div class="flex items-center gap-3 text-xs md:text-sm text-stone-500 mb-3"><span>${esc(blog.date)}</span><span class="w-1 h-1 bg-stone-300 rounded-full"></span><span>${esc(blog.readTime)}</span></div><h2 class="font-display text-2xl font-bold text-stone-900 mb-3 group-hover:text-orange-600 transition-colors">${esc(blog.title)}</h2><p class="text-stone-600 mb-4 line-clamp-2 md:line-clamp-3 leading-relaxed">${esc(blog.excerpt)}</p><div class="mt-auto pt-4 flex items-center text-orange-600 font-medium">Read Full Story ${icon.arrowRight('w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform')}</div></div>
           </div>
         </a>`;
   };
@@ -145,10 +130,7 @@ export const renderBlogsListing = async (
                     <div class="bg-white p-2 rounded-lg shadow-sm group-hover:scale-110 transition-transform">
                       ${item.iconSvg}
                     </div>
-                    <div class="flex flex-col">
-                      <span class="font-bold text-stone-900 group-hover:text-stone-700 transition-colors">${esc(item.title)}</span>
-                      <span class="text-xs text-stone-600">${esc(item.description)}</span>
-                    </div>
+                    <div class="flex flex-col"><span class="font-bold text-stone-900 group-hover:text-stone-700 transition-colors">${esc(item.title)}</span><span class="text-xs text-stone-600">${esc(item.description)}</span></div>
                     ${icon.chevronRight('w-4 h-4 ml-auto text-stone-400 group-hover:translate-x-1 transition-transform')}
                   </a>`
                 ).join('')}

@@ -42,6 +42,10 @@ export async function startSsrServer(port = 4178) {
 
   const registry = await vite.ssrLoadModule('/ssr/registry.ts');
   const shell = await vite.ssrLoadModule('/ssr/shell.ts');
+  // The edge rewrites the request path before matching. Load the same module it
+  // uses, so a path the middleware would mangle is mangled here too — otherwise
+  // the harness passes on URLs that fail in production.
+  const routePath = await vite.ssrLoadModule('/ssr/path.ts');
 
   const server = http.createServer(async (req, res) => {
     const url = new URL(req.url, `http://localhost:${port}`);
@@ -59,13 +63,15 @@ export async function startSsrServer(port = 4178) {
     }
 
     if (!forceCsr) {
-      const match = registry.matchSsrRoute(pathname);
+      // Same normalisation the edge applies before it looks a route up.
+      const routedPath = routePath.normalizeRequestPath(pathname);
+      const match = registry.matchSsrRoute(routedPath);
       if (match) {
         const search = url.search || '';
-        const canonical = `https://namandarshan.com${pathname}`;
+        const canonical = routePath.canonicalUrlFor(routedPath);
         try {
           const started = Date.now();
-          const result = await match.render(pathname, search, canonical);
+          const result = await match.render(routedPath, search, canonical);
           if (result) {
             const html = shell.renderDocument(result);
             res.writeHead(200, {

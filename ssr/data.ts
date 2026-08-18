@@ -9,11 +9,26 @@ export const API_BASE = 'https://api.namandarshan.com';
 // responses are cached, so this cost is paid on a revalidation, not on every hit.
 const DEFAULT_TIMEOUT_MS = 5000;
 
-/** Fetch JSON from the app API. Returns null on any failure — callers fall back to CSR. */
-export const fetchApi = async <T = any>(
-  path: string,
-  timeoutMs: number = DEFAULT_TIMEOUT_MS
-): Promise<T | null> => {
+/**
+ * One retry after a failed attempt, with a wider budget on the retry.
+ *
+ * The budget above is sized for the common case: /api/temples has a median
+ * around 1.6s. Its tail is much longer — measured spikes near 7s — and a cold
+ * render additionally pays TCP + TLS setup. A single 5s attempt therefore clips
+ * the tail often enough to matter.
+ *
+ * The consequence is not a clean CSR fallback. A renderer whose primary dataset
+ * arrives but whose secondary one does not still emits a page, just a degraded
+ * one: /prasadam falls back to name-derived temple slugs and links to different
+ * URLs than the client does, with an identical link count, which is easy to miss.
+ *
+ * So: try once on the normal budget to keep the fast path fast, then once more
+ * on a doubled budget to cover the tail. Worst case is 3x the base budget, paid
+ * only on a cache revalidation, and still inside the edge execution limit.
+ */
+const RETRY_TIMEOUT_MULTIPLIER = 2;
+
+const fetchOnce = async <T>(path: string, timeoutMs: number): Promise<T | null> => {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
@@ -29,6 +44,16 @@ export const fetchApi = async <T = any>(
   } finally {
     clearTimeout(timer);
   }
+};
+
+/** Fetch JSON from the app API. Returns null on any failure — callers fall back to CSR. */
+export const fetchApi = async <T = any>(
+  path: string,
+  timeoutMs: number = DEFAULT_TIMEOUT_MS
+): Promise<T | null> => {
+  const first = await fetchOnce<T>(path, timeoutMs);
+  if (first !== null) return first;
+  return fetchOnce<T>(path, timeoutMs * RETRY_TIMEOUT_MULTIPLIER);
 };
 
 /** Listing endpoints return a bare array; detail endpoints sometimes wrap in { data }. */

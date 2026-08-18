@@ -67,6 +67,43 @@ async function gotoSettled(page, url) {
   await page.waitForTimeout(2500);
 }
 
+/**
+ * Opt-in (SSR_VERIFY_SCROLL=1). Pages that wrap sections in <RevealOnScroll>
+ * render `{isVisible ? children : null}`, so below-fold content is absent from
+ * the client DOM until an IntersectionObserver fires. Scrolling first lets those
+ * sections mount, so the diff covers the whole page instead of reporting every
+ * below-fold section as "extra in SSR". Off by default, and it can only ever
+ * reveal more content to compare — never less.
+ */
+async function revealAll(page) {
+  if (process.env.SSR_VERIFY_SCROLL !== '1') return;
+  await page.evaluate(async () => {
+    const step = Math.max(200, window.innerHeight * 0.8);
+    // Revealing a section makes the document taller, so the end of the page is
+    // re-read every iteration rather than captured once up front.
+    let y = 0;
+    for (let guard = 0; guard < 400; guard += 1) {
+      window.scrollTo(0, y);
+      await new Promise((r) => setTimeout(r, 120));
+      const end = document.documentElement.scrollHeight;
+      if (y >= end) break;
+      y += step;
+    }
+    // Each reveal makes the document taller and pushes the next section down,
+    // so settle at the bottom until the height stops changing.
+    let previous = -1;
+    for (let guard = 0; guard < 40; guard += 1) {
+      const end = document.documentElement.scrollHeight;
+      window.scrollTo(0, end);
+      await new Promise((r) => setTimeout(r, 400));
+      if (document.documentElement.scrollHeight === previous) break;
+      previous = end;
+    }
+    window.scrollTo(0, 0);
+  });
+  await page.waitForTimeout(800);
+}
+
 const norm = (s) => (s || '').replace(/\s+/g, ' ').trim();
 
 function extractFromDocument(doc) {
@@ -164,6 +201,7 @@ async function run() {
       csrPage.on('console', (m) => m.type() === 'error' && csrErrors.push(m.text()));
       await allowApi(csrPage);
       await gotoSettled(csrPage, `${BASE}${route}`);
+      await revealAll(csrPage);
       const reactHtml = await csrPage.content();
       await csrPage.close();
       const react = extractFromDocument(new JSDOM(reactHtml).window.document);
@@ -175,6 +213,7 @@ async function run() {
       hydPage.on('pageerror', (e) => hydErrors.push(String(e)));
       await allowApi(hydPage);
       await gotoSettled(hydPage, `${BASE}${route}`);
+      await revealAll(hydPage);
       const hydratedHtml = await hydPage.content();
       await hydPage.close();
       const hydrated = extractFromDocument(new JSDOM(hydratedHtml).window.document);
