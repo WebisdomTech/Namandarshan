@@ -23,6 +23,7 @@ import PujaTestimonials from "./components/PujaTestimonials";
 import PujaGlory from "./components/PujaGlory";
 import RelatedPujas from "./components/RelatedPujas";
 import StickyBookingCTA from "./components/StickyBookingCTA";
+import { getCorePujaName } from "@/utils/pujaUtils";
 
 const sectionLabels: Record<string, string> = {
     about: "About Puja",
@@ -47,6 +48,8 @@ const PujaDetails = () => {
     const [isBookingModalOpen, setIsBookingModalOpen] = useState(searchParams.get("form") === formId);
     const [suggestedTemples, setSuggestedTemples] = useState<any[]>([]);
     const [templesLoading, setTemplesLoading] = useState(true);
+
+    const corePujaName = getCorePujaName(puja?.title || '');
 
     useEffect(() => {
         setTemplesLoading(true);
@@ -358,10 +361,10 @@ const PujaDetails = () => {
                         <div className="w-full lg:w-[65%] space-y-12 min-h-[450px]">
                             {/* 1. About section */}
                             <div id="about" className="scroll-mt-60 bg-white p-6 md:p-8 rounded-2xl border border-stone-200 shadow-sm space-y-6">
-                                <h3 className="font-display text-2xl font-bold text-stone-900 flex items-center gap-3">
+                                <h2 className="font-display text-2xl font-bold text-stone-900 flex items-center gap-3">
                                     <Sparkles className="w-6 h-6 text-saffron" />
-                                    About {puja.title}
-                                </h3>
+                                    ABOUT {corePujaName.toUpperCase()}
+                                </h2>
                                 <div 
                                     className="text-stone-600 leading-relaxed text-lg prose prose-stone max-w-none"
                                     dangerouslySetInnerHTML={{ __html: puja.about || puja.description }}
@@ -390,7 +393,9 @@ const PujaDetails = () => {
                                 <PujaWhoShouldDo puja={puja} />
                             </div>
 
-
+                            <div id="glory" className="scroll-mt-60">
+                                <PujaGlory puja={puja} />
+                            </div>
 
                             <div id="muhurat" className="scroll-mt-60">
                                 <PujaMuhurat puja={puja} />
@@ -457,7 +462,7 @@ const PujaDetails = () => {
 
                             {puja.faqs && puja.faqs.length > 0 && (
                                 <div id="faqs" className="scroll-mt-80 bg-white p-6 md:p-8 rounded-2xl border border-stone-200 shadow-sm">
-                                    <h3 className="font-display text-2xl font-bold text-stone-900 mb-6">{puja.title} – Common Questions</h3>
+                                    <h2 className="font-display text-2xl font-bold text-stone-900 mb-6">Common Questions About {corePujaName}</h2>
                                     <Accordion type="single" collapsible className="w-full space-y-4">
                                         {puja.faqs.map((faq: any, idx: number) => (
                                             <AccordionItem key={idx} value={`item-${idx}`} className="bg-stone-50 border border-stone-100 px-6 rounded-xl">

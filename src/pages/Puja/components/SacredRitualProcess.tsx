@@ -1,5 +1,6 @@
 import React from 'react';
 import { Video, MapPin, Home } from 'lucide-react';
+import { getCorePujaName } from "@/utils/pujaUtils";
 
 interface SacredRitualProcessProps {
     puja: any;
@@ -9,11 +10,12 @@ const SacredRitualProcess: React.FC<SacredRitualProcessProps> = ({ puja }) => {
     if (!puja?.process) return null;
 
     const processData = puja.process;
+    const corePujaName = getCorePujaName(puja.title);
 
     return (
         <div className="bg-white p-6 md:p-8 rounded-2xl border border-stone-200 shadow-sm">
             <h2 className="font-display text-2xl font-bold text-stone-900 mb-6">
-                {puja.title} – How the Process Works
+                {corePujaName} – How the Process Works
             </h2>
             
             {/* Delivery Badges */}

@@ -17,6 +17,7 @@ import {
   getDarshanSeoTitle,
 } from '../slug';
 import { ssrDarshans } from '../data/darshanFallbacks';
+import { liveChannels } from '../../src/data/liveDarshanData';
 import type { RenderResult } from '../types';
 
 const TESTIMONIALS_SAMPLE = [
@@ -251,6 +252,26 @@ export const renderDarshanDetail = async (
                             ${mapJoin(temple.significance.points, p => `<li>${esc(p)}</li>`)}
                         </ul>
                     ` : ''}
+                </div>
+            </section>
+        ` : ''}
+
+        <!-- Live Darshan Section -->
+        ${liveChannels.find(channel => slug?.includes(channel.slug)) ? `
+            <section id="LiveDarshan" class="scroll-mt-32">
+                <div class="bg-orange-50/50 p-8 rounded-2xl border border-orange-100 flex flex-col md:flex-row items-center justify-between gap-6">
+                    <div class="space-y-2">
+                        <h2 class="font-display text-2xl md:text-3xl font-bold text-orange-500 flex items-center gap-3">
+                            ${icon.video('w-8 h-8')}
+                            Watch Live Darshan
+                        </h2>
+                        <p class="text-lg text-gray-700">
+                            Can't visit in person? Experience the divine presence from anywhere.
+                        </p>
+                    </div>
+                    <a href="/live-darshan/${liveChannels.find(channel => slug?.includes(channel.slug))?.slug}">
+                        ${button('Watch Now', { className: 'bg-orange-500 hover:bg-orange-600 text-white font-bold text-lg px-8 py-6 rounded-lg shadow-lg hover:shadow-xl transition-all h-auto' })}
+                    </a>
                 </div>
             </section>
         ` : ''}

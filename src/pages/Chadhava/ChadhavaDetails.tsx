@@ -231,7 +231,7 @@ const ChadhavaDetails = () => {
                         {/* Chadhava Service Disclaimer */}
 <div className="border border-dashed border-gray-300 rounded-xl p-6 md:p-8 bg-gray-50 mt-8">
     <h2 className="font-display text-xl font-bold text-gray-900 mb-4">
-        Chadhava (Offering) Service Disclaimer
+        {offering.name} – Service Disclaimer
     </h2>
     <div className="space-y-4">
         <div>
