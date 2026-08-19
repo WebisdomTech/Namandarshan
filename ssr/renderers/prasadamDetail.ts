@@ -40,8 +40,11 @@ export const renderPrasadamDetail = async (
   search: string,
   canonical: string
 ): Promise<RenderResult | null> => {
-  const slug = pathname.split('/')[2]?.replace(/\/+$/, '');
-  if (!slug) return null;
+  // The path arrives percent-encoded (as the edge sees it); one record's slug
+  // carries non-ASCII characters, so decode before re-encoding for the API.
+  const rawSegment = pathname.split('/')[2]?.replace(/\/+$/, '');
+  if (!rawSegment) return null;
+  const slug = decodeURIComponent(rawSegment);
 
   const [detailRaw, allRaw] = await Promise.all([
     fetchApi(`/api/prasadams/${encodeURIComponent(slug)}`),
@@ -101,7 +104,7 @@ export const renderPrasadamDetail = async (
               <div class="bg-white rounded-3xl p-8 shadow-sm border border-stone-100">
                 <div>
                   <h1 class="font-display text-3xl md:text-4xl font-bold text-stone-900 mb-2">
-                    ${esc(displayTempleName)} Prasadam Online – ${esc(displayPrasadamName)}
+                    ${esc(displayPrasadamName)}
                   </h1>
                 </div>
                 <p class="text-lg text-orange-600 font-medium mb-6">
@@ -173,7 +176,7 @@ export const renderPrasadamDetail = async (
               <div class="bg-white rounded-3xl shadow-xl border border-stone-100 overflow-hidden">
                 <div class="bg-orange-50 p-6 border-b border-orange-100">
                   <h2 class="font-display text-2xl font-bold text-stone-900 mb-1">
-                    Order ${esc(prasadam.title)} Online 🛍️
+                    Order ${esc(prasadam.title)} 🛍️
                   </h2>
                   <p class="text-stone-600">
                     Get divine blessings delivered home.

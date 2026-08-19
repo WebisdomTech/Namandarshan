@@ -74,6 +74,12 @@ async function gotoSettled(page, url) {
  * sections mount, so the diff covers the whole page instead of reporting every
  * below-fold section as "extra in SSR". Off by default, and it can only ever
  * reveal more content to compare — never less.
+ *
+ * Use it only on pages that actually use <RevealOnScroll> (/referral,
+ * /mahashivratari, /international-temples). On pages carrying a scroll-triggered
+ * floating widget it reports a false positive: /temples mounts FeedbackFloating
+ * only past 300px of scroll, and that widget is correctly absent from the server
+ * render, so scrolling the client makes SSR look like it is missing content.
  */
 async function revealAll(page) {
   if (process.env.SSR_VERIFY_SCROLL !== '1') return;

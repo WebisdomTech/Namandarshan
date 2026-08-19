@@ -49,7 +49,11 @@ export async function startSsrServer(port = 4178) {
 
   const server = http.createServer(async (req, res) => {
     const url = new URL(req.url, `http://localhost:${port}`);
-    const pathname = decodeURIComponent(url.pathname);
+    // middleware.ts matches and canonicalises `url.pathname` as-is, so the
+    // harness must not decode it either: a percent-encoded slug has to reach the
+    // renderer in exactly the form production hands it, or canonical URLs and
+    // login-redirect links silently diverge from the client render.
+    const pathname = url.pathname;
     // Header rather than a query param, so the request URL the renderers see is
     // identical to production (a param would leak into canonical/login redirects).
     const forceCsr = req.headers['x-force-csr'] === '1';
@@ -78,7 +82,14 @@ export async function startSsrServer(port = 4178) {
               'Content-Type': 'text/html; charset=utf-8',
               'X-SSR': '1',
               'X-SSR-Ms': String(Date.now() - started),
-              'X-SSR-Debug': JSON.stringify(result.debug || {}),
+              // Debug values can contain non-Latin-1 text (Devanagari slugs, for
+              // one). Node rejects those outright in a header value, which used
+              // to throw and drop the whole response to the SPA fallback — an
+              // artefact of the harness, not of the render. Escape it instead.
+              'X-SSR-Debug': JSON.stringify(result.debug || {}).replace(
+                /[^\x20-\x7E]/g,
+                (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, '0')}`
+              ),
             });
             res.end(html);
             return;

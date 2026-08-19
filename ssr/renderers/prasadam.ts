@@ -187,7 +187,12 @@ const getTempleSlug = (name: string, templeSlug: string | undefined, temples: Te
 export const renderPrasadamCard = (item: Prasadam, temples: TempleRef[]): string => {
   const displayPrasadamName = cleanPrasadamName(item.title, item.templeName);
   const displayTempleName = cleanTempleName(item.templeName);
-  const fullHeading = `${displayTempleName} Prasadam Online – ${displayPrasadamName}`;
+  let fullHeading = `${displayTempleName} Prasadam Online – ${displayPrasadamName}`;
+  if (displayPrasadamName.toLowerCase().includes("prasadam online") || displayPrasadamName.toLowerCase() === displayTempleName.toLowerCase()) {
+      fullHeading = displayPrasadamName.toLowerCase() === displayTempleName.toLowerCase() 
+          ? `${displayTempleName} Prasadam Online` 
+          : displayPrasadamName;
+  }
   const templeHref = `/temples/${getTempleSlug(item.templeName, item.templeSlug, temples)}`;
 
   return `<div class="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-stone-100 flex flex-col h-full group">

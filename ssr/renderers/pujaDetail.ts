@@ -297,7 +297,7 @@ export const renderPujaDetail = async (
                                                 ${icon.sparkles('w-6 h-6 text-orange-500')}
                                             </div>
                                             <div>
-                                                <h3 class="font-display text-2xl font-bold text-stone-900 mb-3">Benefits of This Puja</h3>
+                                                <h3 class="font-display text-2xl font-bold text-stone-900 mb-3">${esc(puja.title)} – Benefits of This Puja</h3>
                                                 <div class="text-stone-700 leading-relaxed text-lg prose prose-stone prose-orange max-w-none">${
                                                   rawHtml(puja.benefits) ||
                                                   'Experience divine blessings, spiritual growth, and peace of mind by performing this sacred ritual with complete devotion.'
@@ -329,7 +329,7 @@ export const renderPujaDetail = async (
                                     ? `<div class="bg-white p-6 md:p-8 rounded-2xl border border-stone-200 shadow-sm">
                                 <div class="flex items-center gap-3 mb-6">
                                     ${icon.users('w-6 h-6 text-stone-700')}
-                                    <h3 class="font-display text-2xl font-bold text-stone-900">Who Should Do This Puja?</h3>
+                                    <h3 class="font-display text-2xl font-bold text-stone-900">${esc(puja.title)} – Who Should Do This Puja?</h3>
                                 </div>
                                 <ul class="space-y-4">
                                     ${mapJoin(
@@ -346,7 +346,7 @@ export const renderPujaDetail = async (
                                     : `<div class="bg-white p-6 md:p-8 rounded-2xl border border-stone-200 shadow-sm">
                                 <div class="flex items-center gap-3 mb-6">
                                     ${icon.users('w-6 h-6 text-stone-700')}
-                                    <h3 class="font-display text-2xl font-bold text-stone-900">Who Should Do This Puja?</h3>
+                                    <h3 class="font-display text-2xl font-bold text-stone-900">${esc(puja.title)} – Who Should Do This Puja?</h3>
                                 </div>
                                 <div class="text-stone-700 text-lg leading-relaxed prose prose-stone max-w-none">${
                                   typeof puja.whoShouldDo === 'string' && puja.whoShouldDo.trim()
@@ -374,7 +374,7 @@ export const renderPujaDetail = async (
                                   puja.process
                                     ? `<div class="bg-white p-6 md:p-8 rounded-2xl border border-stone-200 shadow-sm">
                                 <h2 class="font-display text-2xl font-bold text-stone-900 mb-6">
-                                    How the Process Works
+                                    ${esc(puja.title)} – How the Process Works
                                 </h2>
                                 <div class="flex flex-wrap gap-3 mb-8">
                                     ${
@@ -499,7 +499,7 @@ export const renderPujaDetail = async (
                             ${
                               puja.faqs && puja.faqs.length > 0
                                 ? `<div id="faqs" class="scroll-mt-80 bg-white p-6 md:p-8 rounded-2xl border border-stone-200 shadow-sm">
-                                    <h3 class="font-display text-2xl font-bold text-stone-900 mb-6">Common Questions</h3>
+                                    <h3 class="font-display text-2xl font-bold text-stone-900 mb-6">${esc(puja.title)} – Common Questions</h3>
                                     <div data-orientation="vertical" class="w-full space-y-4">
                                         ${mapJoin(puja.faqs, (faq: any) =>
                                           accordionItem(faq.question, faq.answer, {
