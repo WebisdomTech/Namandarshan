@@ -23,7 +23,7 @@ import PujaTestimonials from "./components/PujaTestimonials";
 import PujaGlory from "./components/PujaGlory";
 import RelatedPujas from "./components/RelatedPujas";
 import StickyBookingCTA from "./components/StickyBookingCTA";
-import { getCorePujaName } from "@/utils/pujaUtils";
+import { getCorePujaName, processPujaHtml } from "@/utils/pujaUtils";
 
 const sectionLabels: Record<string, string> = {
     about: "About Puja",
@@ -367,7 +367,7 @@ const PujaDetails = () => {
                                 </h2>
                                 <div 
                                     className="text-stone-600 leading-relaxed text-lg prose prose-stone max-w-none"
-                                    dangerouslySetInnerHTML={{ __html: puja.about || puja.description }}
+                                    dangerouslySetInnerHTML={{ __html: processPujaHtml(puja.about || puja.description, puja.title, corePujaName) }}
                                 />
                                 <div className="border-t border-stone-100 pt-6 space-y-4">
                                     <div className="flex items-center gap-3 text-stone-700">

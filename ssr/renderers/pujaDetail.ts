@@ -22,6 +22,7 @@ import { renderTempleCard, type Temple } from './temples';
 import { asArray, fetchApi, unwrap } from '../data';
 import { accordionItem, structuredDataScript } from './shared';
 import type { RenderResult } from '../types';
+import { getCorePujaName, processPujaHtml } from '../../src/utils/pujaUtils';
 
 const RELATED_IMAGE_MAP: Record<string, string> = {
   'shiv-rudrabhishek-puja':
@@ -275,7 +276,7 @@ export const renderPujaDetail = async (
                                     ${icon.sparkles('w-6 h-6 text-saffron')}
                                     ABOUT ${esc(corePujaName.toUpperCase())}
                                 </h2>
-                                <div class="text-stone-600 leading-relaxed text-lg prose prose-stone max-w-none">${rawHtml(puja.about) || esc(puja.description)}</div>
+                                <div class="text-stone-600 leading-relaxed text-lg prose prose-stone max-w-none">${processPujaHtml(rawHtml(puja.about || puja.description), puja.title, corePujaName)}</div>
                                 <div class="border-t border-stone-100 pt-6 space-y-4">
                                     <div class="flex items-center gap-3 text-stone-700">
                                         ${icon.clock('w-5 h-5 text-saffron')}
@@ -436,7 +437,7 @@ export const renderPujaDetail = async (
                                     <div class="flex items-center gap-3 mb-6">
                                         ${icon.building('w-6 h-6 text-stone-700')}
                                         <h3 class="font-display text-2xl font-bold text-stone-900">
-                                            ${esc(puja.templeDetailsTitle || 'Temple Details')}
+                                            Spiritual Significance of ${esc(corePujaName)}
                                         </h3>
                                     </div>
                                     <div class="flex flex-col gap-4">

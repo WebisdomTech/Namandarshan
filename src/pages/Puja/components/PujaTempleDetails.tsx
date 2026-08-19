@@ -1,15 +1,19 @@
 import { MapPin, Building } from "lucide-react";
 
+import { getCorePujaName } from "@/utils/pujaUtils";
+
 export default function PujaTempleDetails({ puja }: { puja: any }) {
     // Dynamic data from backend, fallback if empty
     const templeDesc = puja.templeDetails || "This sacred temple is renowned for its powerful deity manifestations and strict adherence to Vedic rituals. Pujas performed here are believed to yield 100x results compared to regular shrines.";
     
+    const corePujaName = getCorePujaName(puja.title);
+
     return (
         <div className="bg-white p-6 md:p-8 rounded-2xl border border-stone-200 shadow-sm">
             <div className="flex items-center gap-3 mb-6">
                 <Building className="w-6 h-6 text-stone-700" />
                 <h3 className="font-display text-2xl font-bold text-stone-900">
-                    {puja.templeDetailsTitle || "Temple Details"}
+                    Spiritual Significance of {corePujaName}
                 </h3>
             </div>
             
