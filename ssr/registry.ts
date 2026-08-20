@@ -55,6 +55,17 @@ import {
   renderShirdiYatra,
   renderVrindavanYatra,
 } from './renderers/yatraLandings';
+import { renderAiYatraPlanner } from './renderers/aiYatraPlanner';
+import { renderDevoteeWall } from './renderers/devoteeWall';
+import { renderVolunteer } from './renderers/volunteer';
+import { renderAstro } from './renderers/astro';
+import { renderAstroCall } from './renderers/astroCall';
+import { renderAstroChat } from './renderers/astroChat';
+import { renderVedicConsultants } from './renderers/vedicConsultants';
+import { renderAiKundali } from './renderers/aiKundali';
+import { renderKundaliReport } from './renderers/kundaliReport';
+import { renderHinduCalendar } from './renderers/hinduCalendar';
+import { renderGame } from './renderers/game';
 
 interface RouteEntry {
   /** Exact path, or a prefix with `:slug` for a single dynamic segment. */
@@ -152,6 +163,24 @@ const ROUTES: RouteEntry[] = [
   { pattern: '/kanwar-yatra-2026/stays/:slug', render: renderKanwarStayDetail },
   { pattern: '/kanwar-yatra', render: renderKanwarYatra },
   { pattern: '/kanwar-yatra-2026/routes', render: renderKanwarRoutes },
+
+  // Recently Migrated Public CSR Routes
+  { pattern: '/ai-yatra-planner', render: renderAiYatraPlanner },
+  { pattern: '/devotee-wall', render: renderDevoteeWall },
+  { pattern: '/volunteer', render: renderVolunteer },
+  { pattern: '/vedic-consultants', render: renderVedicConsultants },
+  { pattern: '/astro-naman', render: renderAstro },
+  { pattern: '/astro-call', render: renderAstroCall },
+  { pattern: '/astro-chat', render: renderAstroChat },
+  { pattern: '/astro/:slug', render: renderAstro },
+  { pattern: '/ai-kundali', render: renderAiKundali },
+  { pattern: '/ai-kundli', render: renderAiKundali },
+  { pattern: '/AIkundali', render: renderAiKundali },
+  { pattern: '/ai-kundali/report', render: renderKundaliReport },
+  { pattern: '/aaj-ki-tithi', render: renderHinduCalendar },
+  { pattern: '/hindu-calendar', render: renderHinduCalendar },
+  { pattern: '/naman-calendar', render: renderHinduCalendar },
+  { pattern: '/game', render: renderGame },
 ];
 
 export interface MatchedRoute {

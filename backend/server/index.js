@@ -525,7 +525,10 @@ const initializeRoutes = () => {
     }
 
     // Compute clean self-canonical URL (HTTPS, no trailing slash for non-root)
-    let cleanPath = (reqPath || "/").split("?")[0].replace(/-+/g, "-");
+    let cleanPath = (reqPath || "/").split("?")[0]
+      .split("/")
+      .map(segment => segment.replace(/^-+/, "").replace(/-+$/, ""))
+      .join("/");
     if (cleanPath !== "/" && cleanPath.endsWith("/")) {
       cleanPath = cleanPath.slice(0, -1);
     }

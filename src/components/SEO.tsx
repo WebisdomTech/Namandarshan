@@ -1,4 +1,5 @@
 import { Helmet } from 'react-helmet-async';
+import { useLocation } from 'react-router-dom';
 
 interface SEOProps {
     title?: string;
@@ -29,10 +30,12 @@ const SEO = ({
     const metaDescription = description || defaultDescription;
     const metaKeywords = Array.isArray(keywords) ? keywords.join(', ') : (keywords || defaultKeywords);
 
+    const location = useLocation();
+
     // Enforce strict self-canonicalization for Open Graph and Twitter tags
     // The actual <link rel="canonical"> is now injected via Vercel Edge Middleware
     const getCanonicalUrl = (): string | null => {
-        let path = typeof window !== 'undefined' ? window.location.pathname : '';
+        let path = location.pathname;
         if (!path) return 'https://namandarshan.com/';
 
         // Clean leading/trailing dashes from path segments only (not within slug)
@@ -117,7 +120,6 @@ const SEO = ({
             <title>{fullTitle}</title>
             <meta name="description" content={metaDescription} />
             <meta name="keywords" content={metaKeywords} />
-            {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
 
             {/* Performance Optimizations */}
             <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -159,8 +161,8 @@ const SEO = ({
             <meta property="twitter:description" content={metaDescription} />
             <meta property="twitter:image" content={image} />
 
-            {/* Canonical Tag for SEO Tools */}
-            {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+            {/* Canonical Tag for Client-Side Transitions */}
+            {typeof window !== 'undefined' && canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
 
             {/* Server-side canonical is also handled by Vercel Edge Middleware */}
 
@@ -170,7 +172,7 @@ const SEO = ({
                     "@context": "https://schema.org",
                     "@type": "Organization",
                     "name": "Namandarshan",
-                    "url": canonicalUrl || "https://namandarshan.com/",
+                    "url": "https://namandarshan.com/",
                     "logo": "https://namandarshan.com/logo.png",
                     "parentOrganization": {
                         "@type": "Organization",
