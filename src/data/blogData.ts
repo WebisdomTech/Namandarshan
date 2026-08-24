@@ -121,6 +121,15 @@ export const blogs: Blog[] = [
     readTime: "15 min read",
   },
   {
+    title: "Krishna Janmashtami 2026: Date, Puja Vidhi, Significance, Rituals & Dahi Handi Guide",
+    excerpt:
+      "Comprehensive guide to Krishna Janmashtami 2026. Find important dates, midnight puja muhurat, fasting rules, Dahi Handi rituals, and Krishna's birth story.",
+    image: "/assets/KrishnaJanmashtami2026.png",
+    date: "13 March 2026",
+    link: "/blog/krishna-janmashtami-2026-date-puja-rituals",
+    readTime: "12 min read",
+  },
+  {
     title:
       "Hanuman Jayanti 2026: Date, Puja Timings, Rituals & Temple Celebrations",
     excerpt:

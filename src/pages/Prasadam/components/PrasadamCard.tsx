@@ -1,8 +1,10 @@
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { MapPin } from "lucide-react";
+import { MapPin, ShoppingCart } from "lucide-react";
 import { PrasadamData } from "../data";
 import { useNavigate, Link } from "react-router-dom";
+import { useCart } from "@/context/CartContext";
+import { toast } from "sonner";
 
 interface PrasadamCardProps extends PrasadamData {
     temples?: any[];
@@ -10,6 +12,7 @@ interface PrasadamCardProps extends PrasadamData {
 
 const PrasadamCard = ({ id, slug, title, image, description, templeName, location, templeSlug, temples }: PrasadamCardProps) => {
     const navigate = useNavigate();
+    const { addToCart } = useCart();
 
     const cleanTempleName = (name: string) => {
         if (!name) return "";

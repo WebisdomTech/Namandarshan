@@ -1,9 +1,10 @@
 import { useState, useEffect, useRef } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Search, Menu, X, User, CreditCard, LogOut, ChevronDown } from "lucide-react";
+import { Search, Menu, X, User, CreditCard, LogOut, ChevronDown, ShoppingCart } from "lucide-react";
 import namanLogo from "@/assets/naman.webp";
 import { useAuth } from "@/context/AuthContext";
+import { useCart } from "@/context/CartContext";
 import { getLoginUrl } from "@/utils/authRouting";
 
 import TopBar from "./TopBar";
@@ -11,6 +12,7 @@ import GlobalSearch from "@/components/common/GlobalSearch";
 
 const Header = () => {
   const { isUserAuthenticated, isLoading, logoutUser, user } = useAuth();
+  const { cartTotalCount, clearCart } = useCart();
   const location = useLocation();
   const navigate = useNavigate();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -80,6 +82,7 @@ const Header = () => {
 
   const handleLogout = () => {
     logoutUser();
+    clearCart();
     setIsMenuOpen(false);
     navigate("/", { replace: true });
   };
@@ -116,6 +119,15 @@ const Header = () => {
             >
               <Search className="w-5 h-5" />
             </button>
+            {/* Cart Icon */}
+            <Link to="/cart" id="header-cart-icon" className="relative p-2 rounded-full hover:bg-secondary transition-colors mr-2">
+              <ShoppingCart className="w-5 h-5 text-stone-700" />
+              {cartTotalCount > 0 && (
+                <span className="absolute -top-1 -right-1 bg-orange-600 text-white text-[10px] font-bold w-5 h-5 flex items-center justify-center rounded-full">
+                  {cartTotalCount}
+                </span>
+              )}
+            </Link>
 
             {/* Auth Links */}
             <div className="hidden md:flex items-center gap-2">

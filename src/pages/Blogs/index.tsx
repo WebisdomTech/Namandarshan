@@ -3,7 +3,7 @@ import { Container } from "@/components/ui/container";
 import { Link } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
-import { ChevronRight, ArrowRight, UserCheck, Flower2, Gift, HandHeart } from "lucide-react";
+import { ChevronRight, ArrowRight, UserCheck, Flower2, Gift, HandHeart, Search } from "lucide-react";
 import BookingModal from "@/components/booking/BookingModal";
 import SEO from "@/components/SEO";
 import { blogs } from "@/data/blogData";
@@ -49,6 +49,7 @@ const sidebarLinks = [
 
 const Blogs = () => {
     const [isBookingModalOpen, setIsBookingModalOpen] = useState(false);
+    const [searchQuery, setSearchQuery] = useState("");
     const [dynamicBlogs, setDynamicBlogs] = useState<any[]>(() => {
         if (typeof window !== 'undefined' && (window as any).__INITIAL_BLOGS_LIST__) {
             return (window as any).__INITIAL_BLOGS_LIST__;
@@ -66,26 +67,41 @@ const Blogs = () => {
                 if (data.success && Array.isArray(data.data)) {
                     const mapped = data.data
                         .filter((b: any) => b && b.title && b.slug)
-                        .map((b: any) => ({
-                            title: b.title,
-                            excerpt: b.excerpt,
-                            image: b.featuredImage,
-                            date: new Date(b.publishDate || b.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }),
-                            link: `/blog/${b.slug}`,
-                            readTime: b.readTime
-                        }));
+                        .map((b: any) => {
+                            const dateObj = new Date(b.publishDate || b.createdAt || Date.now());
+                            return {
+                                title: b.title,
+                                excerpt: b.excerpt || "",
+                                image: b.featuredImage || "",
+                                date: dateObj.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }),
+                                timestamp: dateObj.getTime(),
+                                link: `/blog/${b.slug}`,
+                                readTime: b.readTime || "5 min read"
+                            };
+                        });
                     setDynamicBlogs(mapped);
                 }
             })
             .catch(err => console.error("Failed to fetch dynamic blogs:", err));
     }, []);
 
-    const allBlogs = [...dynamicBlogs, ...blogs];
-
-    // Sort blogs by date (latest first)
-    const sortedBlogs = [...allBlogs].sort((a, b) => {
-        return new Date(b.date).getTime() - new Date(a.date).getTime();
+    const allBlogs = [...dynamicBlogs, ...blogs].map(b => {
+        let ts = b.timestamp;
+        if (!ts) {
+            const parsed = new Date(b.date).getTime();
+            ts = isNaN(parsed) ? 0 : parsed;
+        }
+        return { ...b, timestamp: ts };
     });
+
+    // Sort blogs by timestamp (latest first)
+    const sortedBlogs = allBlogs.sort((a, b) => b.timestamp - a.timestamp);
+
+    // Filter blogs by search query
+    const filteredBlogs = sortedBlogs.filter(blog => 
+        blog.title.toLowerCase().includes(searchQuery.toLowerCase()) || 
+        (blog.excerpt && blog.excerpt.toLowerCase().includes(searchQuery.toLowerCase()))
+    );
 
     return (
         <Layout>
@@ -106,10 +122,24 @@ const Blogs = () => {
                     <div className="h-1 w-24 bg-gradient-to-r from-orange-400 to-red-500 mx-auto mt-6 rounded-full" />
                 </div>
 
+                {/* Search Bar */}
+                <div className="max-w-2xl mx-auto mb-12 relative">
+                    <div className="absolute inset-y-0 left-4 flex items-center pointer-events-none">
+                        <Search className="h-5 w-5 text-stone-400" />
+                    </div>
+                    <input
+                        type="text"
+                        placeholder="Search for a temple, festival, or spiritual guide..."
+                        value={searchQuery}
+                        onChange={(e) => setSearchQuery(e.target.value)}
+                        className="w-full pl-12 pr-4 py-4 bg-white border border-stone-200 rounded-full shadow-sm focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent text-stone-700 transition-all"
+                    />
+                </div>
+
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
                     {/* Main Content - Blog List */}
                     <div className="lg:col-span-8 flex flex-col gap-8">
-                        {sortedBlogs.map((blog, index) => (
+                        {filteredBlogs.length > 0 ? filteredBlogs.map((blog, index) => (
                             <Link
                                 to={blog.link}
                                 key={index}
@@ -141,7 +171,18 @@ const Blogs = () => {
                                     </div>
                                 </div>
                             </Link>
-                        ))}
+                        )) : (
+                            <div className="text-center py-12 bg-white rounded-2xl border border-stone-100">
+                                <h3 className="text-xl font-bold text-stone-800 mb-2">No blogs found</h3>
+                                <p className="text-stone-500">We couldn't find any articles matching "{searchQuery}"</p>
+                                <Button 
+                                    onClick={() => setSearchQuery("")} 
+                                    className="mt-6 bg-orange-100 text-orange-700 hover:bg-orange-200"
+                                >
+                                    Clear Search
+                                </Button>
+                            </div>
+                        )}
                     </div>
 
                     {/* Sidebar */}

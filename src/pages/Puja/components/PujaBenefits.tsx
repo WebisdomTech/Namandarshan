@@ -14,7 +14,7 @@ export default function PujaBenefits({ puja }: { puja: any }) {
                         <Sparkles className="w-6 h-6 text-orange-500" />
                     </div>
                     <div>
-                        <h2 className="font-display text-2xl font-bold text-stone-900 mb-3">Benefits of this {corePujaName}</h2>
+                        <h2 className="font-display text-2xl font-bold text-stone-900 mb-3">Benefits of {corePujaName}</h2>
                         <div 
                             className="text-stone-700 leading-relaxed text-lg prose prose-stone prose-orange max-w-none"
                             dangerouslySetInnerHTML={{ 

@@ -10,6 +10,7 @@ import FloatingActionButtons from "./components/layout/FloatingActionButtons";
 import { AuthProvider } from "./context/AuthContext";
 import { SocketProvider } from "./context/SocketContext";
 import { WalletProvider } from "./context/WalletContext";
+import { CartProvider } from "./context/CartContext";
 import { GOOGLE_PROVIDER_CLIENT_ID } from "./utils/googleAuth";
 import ProtectedRoute from "./components/common/ProtectedRoute";
 import { GoogleOAuthProvider } from "@react-oauth/google";
@@ -39,10 +40,13 @@ const Prasadam = React.lazy(() => import("./pages/Prasadam"));
 const PrasadamDetails = React.lazy(
   () => import("./pages/Prasadam/PrasadamDetails"),
 );
+const Cart = React.lazy(() => import("./pages/Cart"));
+const Checkout = React.lazy(() => import("./pages/Checkout"));
 const Chadhava = React.lazy(() => import("./pages/Chadhava"));
 const ChadhavaDetails = React.lazy(
   () => import("./pages/Chadhava/ChadhavaDetails"),
 );
+const OrderConfirmation = React.lazy(() => import("./pages/OrderConfirmation"));
 const Mahashivratri = React.lazy(() => import("./pages/Mahashivratari"));
 const InternationalTemple = React.lazy(
   () => import("./pages/InternationalTemple"),
@@ -331,15 +335,16 @@ const App = () => {
           <AuthProvider>
             <SocketProvider>
               <WalletProvider>
-                {/* The only splat route is the top-level `path="*"` NotFound, whose
-                    links are absolute, so v7 relative-splat resolution changes nothing
-                    here. Opting in now silences the warning and de-risks the v7 upgrade. */}
-                <BrowserRouter future={{ v7_relativeSplatPath: true, v7_startTransition: true }}>
-                <MetaPixelTracker />
-                <UserActivityTracker />
-                <ReferralTracker />
-                <ThemeProvider defaultTheme="smart" storageKey="vite-ui-theme">
-                  <TooltipProvider>
+                <CartProvider>
+                  {/* The only splat route is the top-level `path="*"` NotFound, whose
+                      links are absolute, so v7 relative-splat resolution changes nothing
+                      here. Opting in now silences the warning and de-risks the v7 upgrade. */}
+                  <BrowserRouter future={{ v7_relativeSplatPath: true, v7_startTransition: true }}>
+                  <MetaPixelTracker />
+                  <UserActivityTracker />
+                  <ReferralTracker />
+                  <ThemeProvider defaultTheme="smart" storageKey="vite-ui-theme">
+                    <TooltipProvider>
                     <Toaster />
                     <Sonner />
                     <ScrollToTop />
@@ -482,6 +487,12 @@ const App = () => {
                         <Route
                           path="/prasadam/:slug"
                           element={<PrasadamDetails />}
+                        />
+                        <Route path="/cart" element={<Cart />} />
+                        <Route path="/checkout" element={<Checkout />} />
+                        <Route
+                          path="/order-confirmation"
+                          element={<OrderConfirmation />}
                         />
                         <Route path="/chadhava" element={<Chadhava />} />
                         <Route
@@ -941,6 +952,7 @@ const App = () => {
                   </TooltipProvider>
                 </ThemeProvider>
                 </BrowserRouter>
+                </CartProvider>
               </WalletProvider>
             </SocketProvider>
           </AuthProvider>
