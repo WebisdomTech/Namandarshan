@@ -9,7 +9,8 @@ import { Button } from "@/components/ui/button";
 import { useState, useEffect } from "react";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
-import { Loader2, Home, ChevronRight } from "lucide-react";
+import { Textarea } from "@/components/ui/textarea";
+import { Loader2, Home, ChevronRight, Trash2 } from "lucide-react";
 import { Link } from "react-router-dom";
 import PrasadamCard from "./components/PrasadamCard";
 import {
@@ -26,13 +27,16 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 
-import { getApiUrl } from "@/utils/api";
+import { getApiUrl, getApiBaseUrl } from "@/utils/api";
 import { ShareGuide } from "@/components/common/ShareGuide";
 
 import { Helmet } from "react-helmet-async";
 import { useAuth } from "@/context/AuthContext";
 import { getLoginUrl } from "@/utils/authRouting";
 import { useFormAbandonmentTracker } from "@/hooks/useFormAbandonmentTracker";
+import { indianStates } from "@/utils/indianStates";
+import { useCart } from "@/context/CartContext";
+import { ShoppingCart, Plus, Minus } from "lucide-react";
 
 
 
@@ -42,6 +46,7 @@ const PrasadamDetails = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const { user } = useAuth();
+  const { addToCart } = useCart();
   const [agreed, setAgreed] = useState(false);   
   const [prasadam, setPrasadam] = useState<any>(null);
   const [isLoading, setIsLoading] = useState(false);
@@ -59,6 +64,111 @@ const PrasadamDetails = () => {
   });
 
   const [loginPopUp, setLoginPopUp] = useState(false);
+  const [sameAsMobile, setSameAsMobile] = useState(false);
+  const [isFetchingLocation, setIsFetchingLocation] = useState(false);
+  const [pincodeError, setPincodeError] = useState("");
+  const [citySuggestions, setCitySuggestions] = useState<string[]>([]);
+  const [isCityDropdownOpen, setIsCityDropdownOpen] = useState(false);
+  const [stateSearchQuery, setStateSearchQuery] = useState("");
+  const [isStateDropdownOpen, setIsStateDropdownOpen] = useState(false);
+  const [showAddressFields, setShowAddressFields] = useState(false);
+
+  // Checkout flow state
+  const [checkoutStep, setCheckoutStep] = useState(1);
+  const [savedAddresses, setSavedAddresses] = useState<any[]>([]);
+  const [saveAddress, setSaveAddress] = useState(false);
+
+  // Load saved addresses from localStorage on mount
+  useEffect(() => {
+    const saved = localStorage.getItem("namandarshan_saved_addresses");
+    if (saved) {
+      try {
+        setSavedAddresses(JSON.parse(saved));
+      } catch (e) {
+        console.error("Failed to parse saved addresses", e);
+      }
+    }
+
+    // Restore pending order data if user was redirected to login and came back
+    const pendingOrderStr = sessionStorage.getItem("namandarshan_pending_prasadam_order");
+    if (pendingOrderStr) {
+      try {
+        const pendingOrder = JSON.parse(pendingOrderStr);
+        if (pendingOrder.formData) setFormData(pendingOrder.formData);
+        if (pendingOrder.quantity) setQuantity(pendingOrder.quantity);
+        if (pendingOrder.agreed) setAgreed(pendingOrder.agreed);
+        if (pendingOrder.saveAddress) setSaveAddress(pendingOrder.saveAddress);
+        
+        // They were sent to login during checkout/add-to-cart, so open the address fields when they return!
+        if (pendingOrder.action === "addToCart" || pendingOrder.action === "buyNow" || pendingOrder.showAddressFields) {
+          setShowAddressFields(true);
+        }
+        
+        // Remove it immediately so it doesn't persist forever
+        sessionStorage.removeItem("namandarshan_pending_prasadam_order");
+      } catch (e) {
+        console.error("Failed to parse pending order", e);
+      }
+    }
+  }, []);
+  
+  useEffect(() => {
+    if (sameAsMobile) {
+      setFormData((prev) => ({ ...prev, whatsapp: prev.mobile }));
+    }
+  }, [formData.mobile, sameAsMobile]);
+
+  useEffect(() => {
+    const fetchPincodeDetails = async () => {
+      if (formData.pincode.length === 6) {
+        setIsFetchingLocation(true);
+        setPincodeError("");
+        try {
+          const baseUrl = import.meta.env.DEV ? "http://localhost:5001" : getApiBaseUrl();
+          const res = await fetch(`${baseUrl}/api/pincode/${formData.pincode}`);
+          const data = await res.json();
+          if (data && data[0] && data[0].Status === "Success") {
+            const postOffices = data[0].PostOffice;
+            const state = postOffices[0].State;
+            
+            if (formData.state && formData.state.toLowerCase() !== state.toLowerCase()) {
+              setPincodeError(`This pincode does not belong to ${formData.state}. Please check your pincode or state.`);
+              setCitySuggestions([]);
+            } else {
+              const cities = Array.from(new Set(postOffices.map((po: any) => po.Block || po.District || po.Name)));
+              setCitySuggestions(cities as string[]);
+              setFormData((prev) => ({ ...prev, state: state, city: cities.length === 1 ? (cities[0] as string) : prev.city }));
+              if (cities.length > 1 && !formData.city) {
+                setIsCityDropdownOpen(true);
+              }
+            }
+          } else {
+            setPincodeError("Pincode not found. Please verify it or enter your City and State manually.");
+            setCitySuggestions([]);
+          }
+        } catch (error) {
+          setPincodeError("Unable to fetch location details. Please enter your city manually.");
+          setCitySuggestions([]);
+        } finally {
+          setIsFetchingLocation(false);
+        }
+      } else if (formData.pincode.length > 0 && formData.pincode.length < 6) {
+        setPincodeError("Please enter a valid 6-digit pincode.");
+        setFormData((prev) => ({ ...prev, city: "", state: "" }));
+        setCitySuggestions([]);
+      } else {
+        setPincodeError("");
+        setFormData((prev) => ({ ...prev, city: "", state: "" }));
+        setCitySuggestions([]);
+      }
+    };
+
+    const debounceTimer = setTimeout(() => {
+      fetchPincodeDetails();
+    }, 500);
+
+    return () => clearTimeout(debounceTimer);
+  }, [formData.pincode, formData.state]);
 
   useEffect(() => {
     if (user) {
@@ -220,30 +330,14 @@ const PrasadamDetails = () => {
           const packageResult = await packageRes.json();
 
           toast.success(
-            `Order for ${quantity} packs of ${prasadam.title} placed successfully!`,
+            `Order confirmed! Initializing payment...`,
           );
-          markConverted();
-          navigate(`/booking`);
-          setFormData({
-            name: "",
-            mobile: "",
-            email: "",
-            whatsapp: "",
-            pincode: "",
-            state: "",
-            city: "",
-            address: "",
-          });
-          setQuantity(1);
+          // Call handlePayment to open Razorpay
+          await handlePayment();
+        } else {
+          console.error("Failed to add to package");
+          toast.error("Failed to process order package.");
         }
-
-        // const message = `Namaste 🙏\n\nI want to order Prasadam.\n\n*Name:* ${formData.name}\n*Prasadam:* ${prasadam.title}\n*Quantity:* ${quantity}\n*Address:* ${formData.address}\n\nPlease process my order.`;
-        // const whatsappLink = `https://api.whatsapp.com/send/?phone=918796973199&text=${encodeURIComponent(message)}&type=phone_number&app_absent=0`;
-
-        // navigate("/thank-you", {
-        //     state: { whatsappLink, returnUrl: window.location.pathname },
-        //     replace: true
-        // });
       } else {
         const errorData = await res.json();
         console.error("Order failed:", errorData);
@@ -258,6 +352,92 @@ const PrasadamDetails = () => {
       setIsLoading(false);
     }
   };
+
+  const handlePayment = async () => {
+    setIsLoading(true);
+    try {
+      let phoneNumber = formData.mobile;
+      const res = await fetch(getApiUrl(`/api/package/${phoneNumber}/create-payment`), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+      });
+
+      if (res.ok) {
+        const data = await res.json();
+        const options = {
+          key: import.meta.env.VITE_RZP_KEY_ID,
+          amount: data.amount,
+          currency: data.currency,
+          name: "Namandarshan",
+          description: `Booking for ${prasadam.title}`,
+          order_id: data.razorpayOrderId,
+          prefill: {
+            name: formData.name,
+            email: formData.email,
+            contact: formData.mobile,
+          },
+          theme: { color: "#ea580c" },
+          handler: function (response: any) {
+            fetch(getApiUrl("/api/package/verify-payment"), {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                packageId: data.packageId,
+                razorpay_order_id: response.razorpay_order_id,
+                razorpay_payment_id: response.razorpay_payment_id,
+                razorpay_signature: response.razorpay_signature,
+              }),
+            })
+              .then((res) => res.json())
+              .then((verifyData) => {
+                if (verifyData.success) {
+                  // Save address to localStorage on successful order
+                  const newSavedAddress = {
+                    name: formData.name,
+                    mobile: formData.mobile,
+                    whatsapp: formData.whatsapp,
+                    address: formData.address,
+                    city: formData.city,
+                    state: formData.state,
+                    pincode: formData.pincode
+                  };
+                  const existingAddresses = JSON.parse(localStorage.getItem("namandarshan_saved_addresses") || "[]");
+                  // Only add if it's new (simple check based on address text)
+                  if (!existingAddresses.find((a: any) => a.address === newSavedAddress.address)) {
+                      localStorage.setItem("namandarshan_saved_addresses", JSON.stringify([...existingAddresses, newSavedAddress]));
+                  }
+                  
+                  navigate("/order-confirmation", {
+                    state: { order: verifyData.order, address: newSavedAddress, prasadam },
+                    replace: true,
+                  });
+                } else {
+                  toast.error("Payment verification failed");
+                }
+              })
+              .catch((error) => {
+                console.error("Error:", error);
+                toast.error("Error verifying payment");
+              });
+          },
+        };
+        const rzp = new (window as any).Razorpay(options);
+        rzp.on("payment.failed", async function (response: any) {
+          console.log("Payment Failed:", response);
+          toast.error("Payment failed. Please try again.");
+        });
+        rzp.open();
+      } else {
+        toast.error("Failed to initialize payment");
+      }
+    } catch (error) {
+      console.error(error);
+      toast.error("An error occurred during payment");
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
 
   const cleanTempleName = (name: string) => {
     if (!name) return "";
@@ -534,241 +714,211 @@ const PrasadamDetails = () => {
               )}
             </div>
 
-            {/* Right Column: Order Form */}
+            {/* Right Column: Add to Cart / Buy Now */}
             <div className="lg:sticky lg:top-32 h-fit">
-              <div className="bg-white rounded-3xl shadow-xl border border-stone-100 overflow-hidden">
-                <div className="bg-orange-50 p-6 border-b border-orange-100">
-                  <h2 className="font-display text-2xl font-bold text-stone-900 mb-1">
-                    Order {prasadam.title} 🛍️
-                  </h2>
-                  <p className="text-stone-600">
-                    Get divine blessings delivered home.
-                  </p>
+              <div className="bg-orange-50/30 rounded-3xl border border-orange-100 overflow-hidden shadow-xl">
+                {/* Header */}
+                <div className="bg-orange-50/60 p-6 md:p-8 border-b border-orange-100">
+                  <h3 className="font-display text-2xl font-bold text-stone-900 mb-1">
+                    Order {displayPrasadamName} 🛍️
+                  </h3>
+                  <p className="text-stone-600">Get divine blessings delivered home.</p>
                 </div>
-
-                <div className="p-8">
-                  <form onSubmit={handleSubmit} className="space-y-5">
-                    {/* Quantity Counter */}
-                    <div className="space-y-2">
-                      <Label className="text-stone-600 uppercase text-xs font-bold tracking-wider">
-                        Number of Boxes
-                      </Label>
-                      <div className="flex items-center gap-4">
-                        <Button
-                          type="button"
-                          variant="outline"
-                          className="h-12 w-12 rounded-xl border-stone-200"
-                          onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                        >
-                          -
-                        </Button>
-                        <div className="h-12 flex-1 flex items-center justify-center font-bold text-xl bg-stone-50 rounded-xl border border-stone-200">
-                          {quantity}
-                        </div>
-                        <Button
-                          type="button"
-                          variant="outline"
-                          className="h-12 w-12 rounded-xl border-stone-200"
-                          onClick={() => setQuantity(quantity + 1)}
-                        >
-                          +
-                        </Button>
+                
+                <div className="p-6 md:p-8 space-y-6 bg-white">
+                  {/* Number of Boxes */}
+                  <div>
+                    <Label className="text-stone-700 font-bold text-xs uppercase tracking-wider mb-3 block">Number of Boxes</Label>
+                    <div className="flex items-center gap-4">
+                      <button type="button" onClick={() => setQuantity(Math.max(1, quantity - 1))} className="w-12 h-12 flex items-center justify-center rounded-xl border border-stone-200 text-stone-600 hover:bg-stone-50 transition-colors">
+                        <Minus className="w-4 h-4" />
+                      </button>
+                      <div className="flex-1 h-12 flex items-center justify-center rounded-xl border border-stone-200 bg-stone-50/50 font-bold text-stone-900">
+                        {quantity}
                       </div>
+                      <button type="button" onClick={() => setQuantity(quantity + 1)} className="w-12 h-12 flex items-center justify-center rounded-xl border border-stone-200 text-stone-600 hover:bg-stone-50 transition-colors">
+                        <Plus className="w-4 h-4" />
+                      </button>
                     </div>
+                  </div>
 
-                    <div className="space-y-2">
-                      <Label
-                        htmlFor="name"
-                        className="text-stone-600 uppercase text-xs font-bold tracking-wider"
-                      >
-                        Full Name *
-                      </Label>
-                      <Input
-                        id="name"
-                        required
-                        className="h-12 rounded-xl bg-stone-50 border-stone-200"
-                        placeholder="Enter your full name"
-                        value={formData.name}
-                        onChange={handleInputChange}
-                      />
-                    </div>
+                  {/* Full Name */}
+                  <div className="space-y-2">
+                    <Label htmlFor="name" className="text-stone-700 font-bold text-xs uppercase tracking-wider">Full Name *</Label>
+                    <Input id="name" value={formData.name} onChange={handleInputChange} className="h-12 rounded-xl bg-stone-50/50 border-stone-200 focus-visible:ring-orange-500 focus-visible:border-orange-500" placeholder="Enter your full name" />
+                  </div>
 
-                    <div className="space-y-2">
-                      <Label
-                        htmlFor="mobile"
-                        className="text-stone-600 uppercase text-xs font-bold tracking-wider"
-                      >
-                        Mobile Number *
-                      </Label>
-                      <Input
-                        id="mobile"
-                        type="tel"
-                        required
-                        className="h-12 rounded-xl bg-stone-50 border-stone-200"
-                        placeholder="Your Calling Number"
-                        value={formData.mobile}
-                        onChange={handleInputChange}
-                      />
-                    </div>
+                  {/* Email Address */}
+                  <div className="space-y-2">
+                    <Label htmlFor="email" className="text-stone-700 font-bold text-xs uppercase tracking-wider">Email Address *</Label>
+                    <Input id="email" type="email" value={formData.email} onChange={handleInputChange} className="h-12 rounded-xl bg-stone-50/50 border-stone-200 focus-visible:ring-orange-500 focus-visible:border-orange-500" placeholder="Enter your email address" />
+                  </div>
 
-                    <div className="space-y-2">
-                      <Label
-                        htmlFor="email"
-                        className="text-stone-600 uppercase text-xs font-bold tracking-wider"
-                      >
-                        Email Address *
-                      </Label>
-                      <Input
-                        id="email"
-                        type="email"
-                        required
-                        className="h-12 rounded-xl bg-stone-50 border-stone-200"
-                        placeholder="Email Address"
-                        value={formData.email}
-                        onChange={handleInputChange}
-                      />
-                    </div>
+                  {/* Mobile Number */}
+                  <div className="space-y-2">
+                    <Label htmlFor="mobile" className="text-stone-700 font-bold text-xs uppercase tracking-wider">Mobile Number *</Label>
+                    <Input id="mobile" value={formData.mobile} onChange={handleInputChange} className="h-12 rounded-xl bg-stone-50/50 border-stone-200 focus-visible:ring-orange-500 focus-visible:border-orange-500" placeholder="Enter your mobile number" maxLength={10} />
+                  </div>
 
-                    <div className="space-y-2">
-                      <Label
-                        htmlFor="whatsapp"
-                        className="text-stone-600 uppercase text-xs font-bold tracking-wider"
-                      >
-                        WhatsApp Number *
-                      </Label>
-                      <Input
-                        id="whatsapp"
-                        type="tel"
-                        required
-                        className="h-12 rounded-xl bg-stone-50 border-stone-200"
-                        placeholder="For updates & photos"
-                        value={formData.whatsapp}
-                        onChange={handleInputChange}
-                      />
-                    </div>
-                    <div className="grid grid-cols-2 gap-4">
-                    <div className="space-y-2">
-                         <Label
-                          htmlFor="pincode"
-                          className="text-stone-600 uppercase text-xs font-bold tracking-wider"
-    >
-      Pincode *
-    </Label>
-    <Input
-      id="pincode"
-      type="text"
-      inputMode="numeric"
-      pattern="[0-9]{6}"
-      maxLength={6}
-      required
-      className="h-12 rounded-xl bg-stone-50 border-stone-200"
-      placeholder="e.g. 110001"
-      value={formData.pincode}
-      onChange={handleInputChange}
-    />
-  </div>
 
-  <div className="space-y-2">
-    <Label
-      htmlFor="city"
-      className="text-stone-600 uppercase text-xs font-bold tracking-wider"
-    >
-      City *
-    </Label>
-    <Input
-      id="city"
-      type="text"
-      required
-      className="h-12 rounded-xl bg-stone-50 border-stone-200"
-      placeholder="e.g. New Delhi"
-      value={formData.city}
-      onChange={handleInputChange}
-    />
-  </div>
-          
-</div>
-<div className="space-y-2">
-            <Label
-             htmlFor="state"
-            className="text-stone-600 uppercase text-xs font-bold tracking-wider"
-            >
-              State *
-            </Label>
-            <Input
-             id="state"
-             type="text"
-             required
-             className="h-12 rounded-xl bg-stone-50 border-stone-200"
-             placeholder="e.g. Delhi"
-             value={formData.state}
-             onChange={handleInputChange}
-            />
-         </div>
+                  
+                  {/* Terms and Conditions Checkbox */}
+                  <div className="flex items-start gap-3 pt-2">
+                    <input
+                      type="checkbox"
+                      id="terms"
+                      checked={agreed}
+                      onChange={(e) => setAgreed(e.target.checked)}
+                      className="mt-1 rounded text-orange-600 focus:ring-orange-500 w-4 h-4 cursor-pointer"
+                    />
+                    <label htmlFor="terms" className="text-sm font-medium text-stone-700 cursor-pointer leading-tight">
+                      By ticking, you are confirming that you have read, understood, and agree to our <Link to="/termsandconditionprasadam" target="_blank" className="text-blue-600 hover:underline">Terms and Conditions</Link>.
+                    </label>
+                  </div>
+                  
+                  <div className="pt-2 grid grid-cols-2 gap-4">
+                    <Button type="button" onClick={async () => {
+                        if (!agreed) {
+                          toast.error("Please agree to the Terms and Conditions to proceed");
+                          return;
+                        }
+                        
+                        if (!user) {
+                          // Add to cart first so they don't lose it
+                          addToCart({
+                            id: prasadam.id || prasadam._id,
+                            title: prasadam.title,
+                            templeName: prasadam.templeName,
+                            image: prasadam.image,
+                            price: 501,
+                            quantity,
+                          });
+                          
+                          if (formData.name && (formData.mobile || formData.email)) {
+                            try {
+                              await fetch(getApiUrl("/api/crm/leads/public"), {
+                                method: "POST",
+                              headers: { "Content-Type": "application/json" },
+                              body: JSON.stringify({
+                                leadInformation: {
+                                  name: formData.name,
+                                  email: formData.email,
+                                  source: 'website'
+                                },
+                                contactDetails: {
+                                  mobile: formData.mobile
+                                },
+                                templeAndDate: {
+                                  serviceType: 'prasadam',
+                                  temple: prasadam.templeName || 'N/A'
+                                },
+                                currentStage: 'new lead',
+                                status: 'active',
+                                notes: [{ text: `Prasadam Add to Cart intent for ${prasadam.title} - User needs to login.`, addedBy: "system", addedByName: "System" }]
+                              })
+                              })
+                            } catch (e) {
+                              console.error(e);
+                            }
+                          }
+                          
+                          sessionStorage.setItem("namandarshan_pending_prasadam_order", JSON.stringify({ formData, quantity, agreed, showAddressFields, saveAddress, action: "addToCart" }));
+                          navigate(getLoginUrl(location), { replace: true });
+                          return;
+                        }
 
-                    <div className="space-y-2">
-                      <Label
-                        htmlFor="address"
-                        className="text-stone-600 uppercase text-xs font-bold tracking-wider"
-                      >
-                        Delivery Address *
-                      </Label>
-                      <textarea
-                        id="address"
-                        required
-                        className="flex min-h-[100px] w-full rounded-xl border border-stone-200 bg-stone-50 px-3 py-2 text-sm ring-offset-white placeholder:text-stone-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-950 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-                        placeholder="Full address with Pincode"
-                        value={formData.address}
-                        onChange={handleInputChange}
-                      />
-
-                    </div>
-                    <label>
-  <input
-    type="checkbox"
-    checked={agreed}
-    className="mr-2"
-    onChange={(e) => setAgreed(e.target.checked)}
-    required
-  />
-  By ticking, you are confirming that you have read, understood, and agree to our{" "}
-  <Link to="/termsandconditionprasadam" style={{ color: "blue", textDecoration: "underline" }} target="_blank" rel="noopener noreferrer">
-    Terms and Conditions
-  </Link>.
-</label>
-
-                    <Button
-                      type="submit"
-                      className="w-full bg-orange-600 hover:bg-orange-700 text-white font-bold py-7 text-xl rounded-full shadow-lg shadow-orange-200 mt-4 transition-all hover:scale-[1.02]"
-                      disabled={isLoading}
+                        if (!showAddressFields) {
+                          setShowAddressFields(true);
+                          return;
+                        }
+                        
+                        // Add to cart first!
+                        addToCart({
+                          id: prasadam.id || prasadam._id,
+                          title: prasadam.title,
+                          templeName: prasadam.templeName,
+                          image: prasadam.image,
+                          price: 501,
+                          quantity,
+                        });
+                        
+                        toast.success("✓ Prasadam added to cart", {
+                          icon: <ShoppingCart className="w-4 h-4 text-orange-600" />
+                        });
+                      }} 
+                      className="h-14 rounded-xl font-bold bg-white text-orange-600 border-2 border-orange-200 hover:bg-orange-50 transition-colors w-full"
                     >
-                      {isLoading ? (
-                        <Loader2 className="w-5 h-5 animate-spin mr-2" />
-                      ) : (
-                        "Place Order Now"
-                      )}
+                      Add to Cart
                     </Button>
-                      <p className="text-center text-xs text-stone-500 mt-4 flex items-center justify-center gap-2">
-                        Our service assists you in procuring Prasadam from the temple or vendors. As an independent platform, we simply manage the logistics of your request."
-                      </p>
-                    {/* <p className="text-center text-xs text-stone-500 mt-4 flex items-center justify-center gap-2">
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="24"
-                        height="24"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        className="lucide lucide-shield-check w-4 h-4 text-green-600"
-                      >
-                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" />
-                        <path d="m9 12 2 2 4-4" />
-                      </svg>
-                      100% Secure & Authentic
-                    </p> */}
-                  </form>
+                    <Button type="button" onClick={async () => {
+                        if (!agreed) {
+                          toast.error("Please agree to the Terms and Conditions to proceed");
+                          return;
+                        }
+                        
+                        if (!user) {
+                          if (formData.name && (formData.mobile || formData.email)) {
+                            try {
+                              await fetch(getApiUrl("/api/crm/leads/public"), {
+                                method: "POST",
+                              headers: { "Content-Type": "application/json" },
+                              body: JSON.stringify({
+                                leadInformation: {
+                                  name: formData.name,
+                                  email: formData.email,
+                                  source: 'website'
+                                },
+                                contactDetails: {
+                                  mobile: formData.mobile
+                                },
+                                templeAndDate: {
+                                  serviceType: 'prasadam',
+                                  temple: prasadam.templeName || 'N/A'
+                                },
+                                currentStage: 'new lead',
+                                status: 'active',
+                                notes: [{ text: `Prasadam Buy Now intent for ${prasadam.title} - User needs to login.`, addedBy: "system", addedByName: "System" }]
+                              })
+                              })
+                            } catch (e) {
+                              console.error(e);
+                            }
+                          }
+                          sessionStorage.setItem("namandarshan_pending_prasadam_order", JSON.stringify({ formData, quantity, agreed, showAddressFields, saveAddress, action: "buyNow" }));
+                          navigate(getLoginUrl(location), { replace: true });
+                          return;
+                        }
+                        
+                        if (!showAddressFields) {
+                          setShowAddressFields(true);
+                          return;
+                        }
+                        
+                        navigate("/checkout", {
+                          state: {
+                            buyNowItem: {
+                              id: prasadam.id || prasadam._id,
+                              title: prasadam.title,
+                              templeName: prasadam.templeName,
+                              image: prasadam.image,
+                              price: 501,
+                              quantity,
+                            },
+                            formData: formData
+                          }
+                        });
+                      }} 
+                      className="h-14 rounded-xl font-bold bg-orange-600 text-white hover:bg-orange-700 transition-colors shadow-lg shadow-orange-200 w-full flex justify-center items-center"
+                    >
+                      Buy Now
+                    </Button>
+                  </div>
+
+                  <div className="mt-6 bg-orange-50 p-4 rounded-xl border border-orange-100">
+                    <p className="text-sm text-orange-800 text-center font-medium">
+                      Need help? <a href="mailto:support@namandarshan.com" className="font-bold hover:underline">Contact Support</a>
+                    </p>
+                  </div>
                 </div>
               </div>
             </div>
