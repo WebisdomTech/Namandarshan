@@ -213,11 +213,7 @@
       "destination": "/temples/kashi-vishwanath-temple",
       "statusCode": 301
     },
-    {
-      "source": "/temples/vaishno-devi-temple",
-      "destination": "temples/vaishno-devi-temple",
-      "statusCode": 301
-    },
+   
     {
       "source": "/tirupati-balaji-temple-devotional-darshan-experience-winter-season",
       "destination": "/darshan/tirupati-balaji-temple-vipdarshan",
