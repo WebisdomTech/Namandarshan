@@ -572,35 +572,6 @@ export default async function middleware(request: Request) {
 
 
 
-    const validClientPrefixes = [
-        '/kanwar-yatra', '/kanwar-yatra-2026', '/app-early-access', '/referral', '/termsandconditionprasadam',
-        '/daily-aarti', '/ai-kundali', '/ai-kundli', '/AIkundali', '/yatra', '/shirdi-yatra',
-        '/temples', '/profile', '/volunteer', '/darshan', '/nested', '/bhajan-aarti',
-        '/media/aarti', '/puja', '/prasadam', '/cart', '/checkout', '/chadhava',
-        '/astro-naman', '/astro-call', '/astro-chat', '/devotee-dashboard', '/pandit-dashboard',
-        '/wallet', '/thank-you', '/live-darshan', '/my-trips', '/login', '/blogs', '/blog',
-        '/zodiac-signs', '/game', '/about-us', '/news-events', '/gallery', '/404',
-        '/crm-login', '/crm-dashboard', '/testing', '/admin-panel'
-    ];
-
-    const isClientRoute = path === '/' || validClientPrefixes.some(prefix => path === prefix || path.startsWith(`${prefix}/`));
-
-    if (!isClientRoute) {
-        try {
-            const fallbackResponse = await fetch(new URL('/index.html', request.url));
-            if (fallbackResponse.ok) {
-                const fallbackHtml = await fallbackResponse.text();
-                return new Response(fallbackHtml, {
-                    status: 404,
-                    headers: { 'Content-Type': 'text/html; charset=utf-8' }
-                });
-            }
-        } catch (e) {
-            console.error("Failed to fetch index.html for 404", e);
-        }
-        return new Response("404 Not Found", { status: 404 });
-    }
-
     // Use next() from @vercel/edge to forward the request and modify response headers
     const response = next();
 
