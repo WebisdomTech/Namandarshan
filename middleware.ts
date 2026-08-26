@@ -10,6 +10,7 @@ import {
     stripTrailingSlash,
     trimSegmentDashes,
 } from './ssr/path';
+import validClientPrefixes from './ssr/data/validRoutes.json';
 
 // A Set of legacy URLs that must return 410 Gone strictly.
 // Paths are stored without trailing slashes for easier matching.
@@ -571,6 +572,24 @@ export default async function middleware(request: Request) {
     }
 
 
+
+    const isClientRoute = path === '/' || validClientPrefixes.some((prefix: string) => path === prefix || path.startsWith(`${prefix}/`));
+
+    if (!isClientRoute) {
+        try {
+            const fallbackResponse = await fetch(new URL('/index.html', request.url));
+            if (fallbackResponse.ok) {
+                const fallbackHtml = await fallbackResponse.text();
+                return new Response(fallbackHtml, {
+                    status: 404,
+                    headers: { 'Content-Type': 'text/html; charset=utf-8' }
+                });
+            }
+        } catch (e) {
+            console.error("Failed to fetch index.html for 404", e);
+        }
+        return new Response("404 Not Found", { status: 404 });
+    }
 
     // Use next() from @vercel/edge to forward the request and modify response headers
     const response = next();

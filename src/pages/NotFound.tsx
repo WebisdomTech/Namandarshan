@@ -20,9 +20,6 @@ const NotFound = () => {
                 title="Page Not Found | Naman Darshan"
                 description="The page you are looking for does not exist. Return to Naman Darshan home for spiritual journeys and temple darshan."
             />
-            <Helmet>
-                <meta name="robots" content="noindex, nofollow" />
-            </Helmet>
             <div className="text-center p-8 bg-white rounded-lg shadow-md max-w-md w-full">
                 <h1 className="text-6xl font-bold text-orange-500 mb-4">404</h1>
                 <h2 className="text-2xl font-bold text-gray-800 mb-4">Page Not Found</h2>

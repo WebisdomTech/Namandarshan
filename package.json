@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "node scripts/generate-routes.js && vite build",
     "prerender": "node scripts/prerender.js",
     "build:ssg": "vite build && npm run prerender",
     "build:dev": "vite build --mode development",
