@@ -17,11 +17,15 @@ import {
 import { getApiUrl, getApiBaseUrl } from "@/utils/api";
 import { indianStates } from "@/utils/indianStates";
 import { useCart, CartItem } from "@/context/CartContext";
+import { useAuth } from "@/context/AuthContext";
+import { LoginModal } from "@/components/auth/LoginModal";
 
 const Checkout = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const { cartItems, clearCart, addToCart } = useCart();
+  const { user } = useAuth();
+  const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
   
   const isBuyNowRef = !!location.state?.buyNowItem;
   
@@ -36,6 +40,21 @@ const Checkout = () => {
     }
   }, [cartItems, location.state?.buyNowItem]);
 
+  // Restore pending checkout if redirected back from login
+  useEffect(() => {
+    const pending = sessionStorage.getItem("namandarshan_pending_checkout");
+    if (pending && user) {
+      try {
+        const parsed = JSON.parse(pending);
+        if (parsed.checkoutItems) setCheckoutItems(parsed.checkoutItems);
+        if (parsed.formData) setFormData(prev => ({ ...prev, ...parsed.formData }));
+        sessionStorage.removeItem("namandarshan_pending_checkout");
+      } catch (e) {
+        console.error("Failed to parse pending checkout", e);
+      }
+    }
+  }, [user]);
+
   const totalQuantity = checkoutItems.reduce((acc, item) => acc + (item.quantity || 1), 0);
   const subtotal = checkoutItems.reduce((acc, item) => acc + (item.price * (item.quantity || 1)), 0);
   
@@ -45,7 +64,7 @@ const Checkout = () => {
 
   const [checkoutStep, setCheckoutStep] = useState(1);
   const [isLoading, setIsLoading] = useState(false);
-  const [agreed, setAgreed] = useState(false);
+  const [agreed, setAgreed] = useState(true);
   const [savedAddresses, setSavedAddresses] = useState<any[]>([]);
   const [suggestedPrasadams, setSuggestedPrasadams] = useState<any[]>([]);
 
@@ -275,17 +294,8 @@ const Checkout = () => {
     }
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const processOrder = async () => {
     setIsLoading(true);
-
-    // For multiple items, we might need to change how /api/bookings handles it, 
-    // but right now /api/bookings typically handles one prasadam. 
-    // We will send a single order payload wrapping all items if backend supports it,
-    // OR create an order for the first item for now to not break existing backend.
-    // Assuming backend only expects one prasadamId in bookingDetails.
-    // For a cart with multiple Prasadams, creating multiple bookings or a single package is needed.
-    // Here we wrap them in a package just like original code.
 
     const orderData = {
       type: "prasadam",
@@ -305,8 +315,7 @@ const Checkout = () => {
       },
       bookingDetails: {
         prasadamId: checkoutItems[0].id,
-        quantity: totalQuantity, // sum of quantities
-        // Ideally we pass all items array if backend supports it: cartItems: checkoutItems
+        quantity: totalQuantity, 
       },
     };
     localStorage.setItem("phoneNumber", formData.mobile);
@@ -321,8 +330,6 @@ const Checkout = () => {
       if (res.ok) {
         const prasadamRes = await res.json();
         
-        // Iteratively add items to package if multiple? 
-        // For now, we will add one primary item to package to generate payment.
         const packageData = {
           name: prasadamRes.userDetails.name,
           phoneNumber: prasadamRes.userDetails.mobile,
@@ -332,7 +339,7 @@ const Checkout = () => {
             serviceId: prasadamRes._id,
             serviceType: "prasadam",
             quantity: totalQuantity,
-            pricing: { ...prasadamRes.pricing, totalAmount }, // Override with our calculated total
+            pricing: { ...prasadamRes.pricing, totalAmount }, 
             serviceName: prasadamRes.serviceName,
           },
         };
@@ -373,6 +380,16 @@ const Checkout = () => {
     } finally {
       setIsLoading(false);
     }
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!user) {
+      setIsLoginModalOpen(true);
+      return;
+    }
+    
+    processOrder();
   };
 
   return (
@@ -701,17 +718,16 @@ const Checkout = () => {
                           <span className="font-bold text-stone-900 text-xl">Total Payable</span>
                           <span className="font-extrabold text-3xl text-transparent bg-clip-text bg-gradient-to-r from-orange-600 to-red-600">₹{totalAmount}</span>
                         </div>
-                      </div>
-
-                      <div className="bg-orange-50/50 border border-orange-200/60 rounded-2xl p-5 flex gap-4 text-orange-900 text-sm items-start">
-                        <input type="checkbox" id="terms" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} className="mt-1 w-5 h-5 rounded text-orange-600 focus:ring-orange-500 transition-transform hover:scale-110 cursor-pointer" />
-                        <label htmlFor="terms" className="leading-relaxed cursor-pointer font-medium">
-                          I agree to the <Link to="/termsandconditionprasadam" target="_blank" className="underline font-bold text-orange-700 hover:text-orange-900 transition-colors">Terms & Conditions</Link> for Prasadam delivery.
-                        </label>
+                        <div className="bg-orange-50/50 border border-orange-200/60 rounded-2xl p-5 flex gap-4 text-orange-900 text-sm items-start">
+                          <input type="checkbox" id="terms-confirm" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} className="mt-1 w-5 h-5 rounded text-orange-600 focus:ring-orange-500 transition-transform hover:scale-110 cursor-pointer" />
+                          <label htmlFor="terms-confirm" className="leading-relaxed cursor-pointer font-medium">
+                            By ticking, you are confirming that you have read, understood, and agree to our <Link to="/termsandconditionprasadam" target="_blank" className="underline font-bold text-orange-700 hover:text-orange-900 transition-colors">Terms and Conditions</Link>.
+                          </label>
+                        </div>
                       </div>
 
                       <Button type="submit" disabled={isLoading || !agreed} className="w-full h-16 rounded-2xl text-xl font-bold bg-gradient-to-r from-orange-600 to-red-600 hover:from-orange-700 hover:to-red-700 text-white shadow-xl shadow-orange-500/30 transition-all hover:-translate-y-1 hover:shadow-2xl hover:shadow-orange-500/40 disabled:opacity-50 disabled:shadow-none disabled:transform-none">
-                        {isLoading ? <><Loader2 className="mr-3 h-6 w-6 animate-spin" /> Processing...</> : "Pay Now"}
+                        {isLoading ? <><Loader2 className="mr-3 h-6 w-6 animate-spin" /> Processing...</> : "Proceed to buy"}
                       </Button>
                     </form>
                   </div>
@@ -724,6 +740,11 @@ const Checkout = () => {
         </div>
       </main>
       <Footer />
+      <LoginModal 
+        isOpen={isLoginModalOpen} 
+        onClose={() => setIsLoginModalOpen(false)} 
+        onSuccess={() => processOrder()} 
+      />
     </div>
   );
 };
