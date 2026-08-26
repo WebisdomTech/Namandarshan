@@ -761,70 +761,28 @@ const PrasadamDetails = () => {
                   </div>
 
 
-                  
-                  {/* Terms and Conditions Checkbox */}
-                  <div className="flex items-start gap-3 pt-2">
-                    <input
-                      type="checkbox"
-                      id="terms"
-                      checked={agreed}
-                      onChange={(e) => setAgreed(e.target.checked)}
-                      className="mt-1 rounded text-orange-600 focus:ring-orange-500 w-4 h-4 cursor-pointer"
-                    />
-                    <label htmlFor="terms" className="text-sm font-medium text-stone-700 cursor-pointer leading-tight">
-                      By ticking, you are confirming that you have read, understood, and agree to our <Link to="/termsandconditionprasadam" target="_blank" className="text-blue-600 hover:underline">Terms and Conditions</Link>.
-                    </label>
-                  </div>
-                  
-                  <div className="pt-2 grid grid-cols-2 gap-4">
+                    <div className="pt-2 grid grid-cols-2 gap-4">
                     <Button type="button" onClick={async () => {
-                        if (!agreed) {
-                          toast.error("Please agree to the Terms and Conditions to proceed");
-                          return;
-                        }
-                        
-                        if (!user) {
-                          // Add to cart first so they don't lose it
-                          addToCart({
-                            id: prasadam.id || prasadam._id,
-                            title: prasadam.title,
-                            templeName: prasadam.templeName,
-                            image: prasadam.image,
-                            price: 501,
-                            quantity,
-                          });
-                          
-                          if (formData.name && (formData.mobile || formData.email)) {
-                            try {
-                              await fetch(getApiUrl("/api/crm/leads/public"), {
-                                method: "POST",
-                              headers: { "Content-Type": "application/json" },
-                              body: JSON.stringify({
-                                leadInformation: {
-                                  name: formData.name,
-                                  email: formData.email,
-                                  source: 'website'
-                                },
-                                contactDetails: {
-                                  mobile: formData.mobile
-                                },
-                                templeAndDate: {
-                                  serviceType: 'prasadam',
-                                  temple: prasadam.templeName || 'N/A'
-                                },
-                                currentStage: 'new lead',
-                                status: 'active',
-                                notes: [{ text: `Prasadam Add to Cart intent for ${prasadam.title} - User needs to login.`, addedBy: "system", addedByName: "System" }]
-                              })
-                              })
-                            } catch (e) {
-                              console.error(e);
-                            }
-                          }
-                          
-                          sessionStorage.setItem("namandarshan_pending_prasadam_order", JSON.stringify({ formData, quantity, agreed, showAddressFields, saveAddress, action: "addToCart" }));
-                          navigate(getLoginUrl(location), { replace: true });
-                          return;
+                        if (formData.name || formData.email || formData.mobile) {
+                          fetch(getApiUrl("/api/crm/leads/public"), {
+                            method: "POST",
+                            headers: { "Content-Type": "application/json" },
+                            body: JSON.stringify({
+                              leadInformation: {
+                                name: formData.name || "Unknown",
+                                email: formData.email,
+                                source: "website"
+                              },
+                              contactDetails: {
+                                mobile: formData.mobile || "Unknown",
+                              },
+                              templeAndDate: {
+                                temple: prasadam?.templeName || "Unknown",
+                                serviceType: "prasadam"
+                              },
+                              intent: "add_to_cart"
+                            })
+                          }).catch(err => console.error("Lead submission failed", err));
                         }
 
                         if (!showAddressFields) {
@@ -851,44 +809,28 @@ const PrasadamDetails = () => {
                       Add to Cart
                     </Button>
                     <Button type="button" onClick={async () => {
-                        if (!agreed) {
-                          toast.error("Please agree to the Terms and Conditions to proceed");
-                          return;
+                        if (formData.name || formData.email || formData.mobile) {
+                          fetch(getApiUrl("/api/crm/leads/public"), {
+                            method: "POST",
+                            headers: { "Content-Type": "application/json" },
+                            body: JSON.stringify({
+                              leadInformation: {
+                                name: formData.name || "Unknown",
+                                email: formData.email,
+                                source: "website"
+                              },
+                              contactDetails: {
+                                mobile: formData.mobile || "Unknown",
+                              },
+                              templeAndDate: {
+                                temple: prasadam?.templeName || "Unknown",
+                                serviceType: "prasadam"
+                              },
+                              intent: "buy_now"
+                            })
+                          }).catch(err => console.error("Lead submission failed", err));
                         }
-                        
-                        if (!user) {
-                          if (formData.name && (formData.mobile || formData.email)) {
-                            try {
-                              await fetch(getApiUrl("/api/crm/leads/public"), {
-                                method: "POST",
-                              headers: { "Content-Type": "application/json" },
-                              body: JSON.stringify({
-                                leadInformation: {
-                                  name: formData.name,
-                                  email: formData.email,
-                                  source: 'website'
-                                },
-                                contactDetails: {
-                                  mobile: formData.mobile
-                                },
-                                templeAndDate: {
-                                  serviceType: 'prasadam',
-                                  temple: prasadam.templeName || 'N/A'
-                                },
-                                currentStage: 'new lead',
-                                status: 'active',
-                                notes: [{ text: `Prasadam Buy Now intent for ${prasadam.title} - User needs to login.`, addedBy: "system", addedByName: "System" }]
-                              })
-                              })
-                            } catch (e) {
-                              console.error(e);
-                            }
-                          }
-                          sessionStorage.setItem("namandarshan_pending_prasadam_order", JSON.stringify({ formData, quantity, agreed, showAddressFields, saveAddress, action: "buyNow" }));
-                          navigate(getLoginUrl(location), { replace: true });
-                          return;
-                        }
-                        
+
                         if (!showAddressFields) {
                           setShowAddressFields(true);
                           return;
