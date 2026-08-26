@@ -138,9 +138,26 @@ export default async function middleware(request: Request) {
             const result = await ssrRoute.render(path, url.search, canonicalUrl);
             if (result) {
                 return new Response(renderDocument(result), { status: 200, headers: SSR_CACHE_HEADERS });
+            } else {
+                // If the SSR renderer explicitly returns null, it means the dynamic route (e.g. /puja/:slug)
+                // was not found in the database. We must return a strict 404.
+                try {
+                    const fallbackResponse = await fetch(new URL('/index.html', request.url));
+                    if (fallbackResponse.ok) {
+                        const fallbackHtml = await fallbackResponse.text();
+                        return new Response(fallbackHtml, {
+                            status: 404,
+                            headers: { 'Content-Type': 'text/html; charset=utf-8' }
+                        });
+                    }
+                } catch (e) {
+                    console.error("Failed to fetch index.html for SSR 404", e);
+                }
+                return new Response("404 Not Found", { status: 404 });
             }
         } catch (e) {
             console.error(`SSR error for ${path}:`, e);
+            // On error, let it fall through to SPA for client-side handling
         }
     }
 

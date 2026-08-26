@@ -85,7 +85,12 @@ const PujaDetails = () => {
                 return res.json();
             })
             .then(data => {
-                setPuja(data);
+                // Guard against error objects
+                if (data && data.message && !data.title) {
+                    setPuja(null);
+                } else {
+                    setPuja(data);
+                }
                 setLoading(false);
             })
             .catch(err => {
@@ -94,9 +99,16 @@ const PujaDetails = () => {
                 // Final fallback check with -puja suffix just in case the backend exact match fails, 
                 // though the backend should handle this ideally
                 fetch(getApiUrl(`/api/pujas/${slug}-puja`))
-                    .then(res2 => res2.json())
+                    .then(res2 => {
+                        if (!res2.ok) throw new Error("Not found");
+                        return res2.json();
+                    })
                     .then(data2 => {
-                        setPuja(data2);
+                        if (data2 && data2.message && !data2.title) {
+                            setPuja(null);
+                        } else {
+                            setPuja(data2);
+                        }
                         setLoading(false);
                     })
                     .catch(() => {
@@ -237,7 +249,7 @@ const PujaDetails = () => {
         return (
             <div className="min-h-screen flex flex-col items-center justify-center bg-stone-50">
                 <Header />
-                <div className="flex-grow flex flex-col items-center justify-center">
+                <div className="flex-grow flex flex-col items-center justify-center w-full" style={{ paddingTop: "var(--header-height, 164px)" }}>
                     <p className="text-xl text-stone-600">Loading Puja Details...</p>
                 </div>
                 <Footer />
@@ -249,9 +261,10 @@ const PujaDetails = () => {
         return (
             <div className="min-h-screen flex flex-col items-center justify-center bg-stone-50">
                 <Header />
-                <div className="flex-grow flex flex-col items-center justify-center">
-                    <h1 className="text-2xl font-bold text-stone-600 mb-4">Puja Not Found</h1>
-                    <Button onClick={() => navigate("/puja")}>Back to Pujas</Button>
+                <div className="flex-grow flex flex-col items-center justify-center w-full" style={{ paddingTop: "var(--header-height, 164px)" }}>
+                    <h1 className="text-3xl font-bold text-stone-800 mb-4">Puja Not Found</h1>
+                    <p className="text-lg text-stone-600 mb-6">The puja you are looking for does not exist.</p>
+                    <Button onClick={() => navigate("/puja")}>Browse Pujas</Button>
                 </div>
                 <Footer />
             </div>
