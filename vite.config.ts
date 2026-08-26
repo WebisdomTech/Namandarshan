@@ -27,7 +27,7 @@ export default defineConfig(({ mode }) => ({
         changeOrigin: true,
       },
       "/sitemap-": {
-        target: "https://api.namandarshan.com",
+        target: "http://127.0.0.1:5001",
         changeOrigin: true,
       },
     },
