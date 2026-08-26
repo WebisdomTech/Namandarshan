@@ -23,6 +23,8 @@ export const getPostAuthPath = ({
   redirectUrl?: string | null;
   from?: string | null;
 }) => {
+  if (role === 'pandit' || role === 'astrologer') return '/pandit-dashboard';
+
   // redirectUrl is assumed to be retrieved via URLSearchParams.get() which already decodes it, so no double decoding.
   const targetPath = redirectUrl || (from !== '/' ? from : null);
 
@@ -31,8 +33,6 @@ export const getPostAuthPath = ({
     return targetPath as string;
   }
 
-  // Fallbacks
-  if (role === 'pandit' || role === 'astrologer') return '/pandit-dashboard';
   return '/devotee-dashboard';
 };
 

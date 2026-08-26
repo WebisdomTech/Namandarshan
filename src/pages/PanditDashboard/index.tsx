@@ -26,6 +26,7 @@ import {
   Star,
   type LucideIcon,
 } from "lucide-react";
+import Cropper from "react-easy-crop";
 import { toast, Toaster } from "sonner";
 import { getApiUrl, readJsonResponse } from "@/utils/api";
 import { useAuth } from "@/context/AuthContext";
@@ -348,9 +349,8 @@ const PanditDashboard = () => {
   const [cropModalOpen, setCropModalOpen] = useState(false);
   const [rawImageSrc, setRawImageSrc] = useState<string | null>(null);
   const [cropZoom, setCropZoom] = useState(1);
-  const [cropRotation, setCropRotation] = useState(0);
-  const [cropOffsetX, setCropOffsetX] = useState(0);
-  const [cropOffsetY, setCropOffsetY] = useState(0);
+  const [crop, setCrop] = useState({ x: 0, y: 0 });
+  const [croppedAreaPixels, setCroppedAreaPixels] = useState<any>(null);
   const [isUploadingAvatar, setIsUploadingAvatar] = useState(false);
 
   const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -360,9 +360,8 @@ const PanditDashboard = () => {
     reader.onload = () => {
       setRawImageSrc(reader.result as string);
       setCropZoom(1);
-      setCropRotation(0);
-      setCropOffsetX(0);
-      setCropOffsetY(0);
+      setCrop({ x: 0, y: 0 });
+      setCroppedAreaPixels(null);
       setCropModalOpen(true);
     };
     reader.readAsDataURL(file);
@@ -370,7 +369,7 @@ const PanditDashboard = () => {
   };
 
   const handleApplyCropAndUpload = async () => {
-    if (!rawImageSrc) return;
+    if (!rawImageSrc || !croppedAreaPixels) return;
     setIsUploadingAvatar(true);
 
     try {
@@ -383,37 +382,23 @@ const PanditDashboard = () => {
       });
 
       const canvas = document.createElement("canvas");
-      const size = 400;
-      canvas.width = size;
-      canvas.height = size;
       const ctx = canvas.getContext("2d");
-
       if (!ctx) throw new Error("Could not initialize canvas context");
 
-      ctx.save();
-      ctx.translate(size / 2, size / 2);
-      ctx.rotate((cropRotation * Math.PI) / 180);
-      ctx.scale(cropZoom, cropZoom);
-
-      const aspect = img.width / img.height;
-      let drawW = size;
-      let drawH = size;
-      if (aspect > 1) {
-        drawH = size;
-        drawW = size * aspect;
-      } else {
-        drawW = size;
-        drawH = size / aspect;
-      }
+      canvas.width = croppedAreaPixels.width;
+      canvas.height = croppedAreaPixels.height;
 
       ctx.drawImage(
         img,
-        -drawW / 2 + cropOffsetX,
-        -drawH / 2 + cropOffsetY,
-        drawW,
-        drawH
+        croppedAreaPixels.x,
+        croppedAreaPixels.y,
+        croppedAreaPixels.width,
+        croppedAreaPixels.height,
+        0,
+        0,
+        croppedAreaPixels.width,
+        croppedAreaPixels.height
       );
-      ctx.restore();
 
       const blob = await new Promise<Blob | null>((resolve) =>
         canvas.toBlob(resolve, "image/jpeg", 0.9)
@@ -586,7 +571,7 @@ const PanditDashboard = () => {
 
     try {
       const res = await fetch(getApiUrl("/api/pandit-dashboard/status"), {
-        method: "PUT",
+        method: "POST",
         headers: {
           "Content-Type": "application/json",
           Authorization: `Bearer ${token}`
@@ -748,7 +733,7 @@ const PanditDashboard = () => {
 
     try {
       const response = await fetch(getApiUrl("/api/pandit-dashboard/profile"), {
-        method: "PUT",
+        method: "POST",
         headers: {
           "Content-Type": "application/json",
           Authorization: `Bearer ${token}`,
@@ -1017,23 +1002,18 @@ const PanditDashboard = () => {
               </button>
             </div>
 
-            <div className="flex-1 bg-slate-900 relative overflow-hidden min-h-[350px] sm:min-h-[450px] flex items-center justify-center p-6">
-              <div
-                className="relative border-2 border-white/20 rounded-full overflow-hidden shadow-2xl"
-                style={{ width: "300px", height: "300px" }}
-              >
-                <div className="absolute inset-0 border-4 border-dashed border-white/40 rounded-full z-10 pointer-events-none" />
-                <img
-                  src={rawImageSrc}
-                  alt="Crop preview"
-                  className="max-w-none origin-center"
-                  style={{
-                    transform: `translate(${cropOffsetX}px, ${cropOffsetY}px) scale(${cropZoom}) rotate(${cropRotation}deg)`,
-                    transition: "transform 0.1s ease-out",
-                  }}
-                  draggable={false}
-                />
-              </div>
+            <div className="flex-1 bg-slate-900 relative overflow-hidden min-h-[350px] sm:min-h-[450px]">
+              <Cropper
+                image={rawImageSrc}
+                crop={crop}
+                zoom={cropZoom}
+                aspect={1}
+                cropShape="round"
+                showGrid={false}
+                onCropChange={setCrop}
+                onZoomChange={setCropZoom}
+                onCropComplete={(_croppedArea, croppedAreaPixels) => setCroppedAreaPixels(croppedAreaPixels)}
+              />
             </div>
 
             <div className="p-6 bg-white border-t border-slate-100 space-y-6">
@@ -1044,7 +1024,7 @@ const PanditDashboard = () => {
                   </span>
                   <input
                     type="range"
-                    min="0.1"
+                    min="1"
                     max="3"
                     step="0.05"
                     value={cropZoom}
@@ -1054,19 +1034,6 @@ const PanditDashboard = () => {
                   <span className="text-xs font-mono font-medium text-slate-400 w-8 text-right">
                     {Math.round(cropZoom * 100)}%
                   </span>
-                </div>
-                
-                <div className="grid grid-cols-2 gap-4">
-                  <div className="flex items-center gap-3 bg-slate-50 p-2 rounded-xl border border-slate-100">
-                    <button onClick={() => setCropOffsetX(prev => prev - 10)} className="p-2 hover:bg-white rounded-lg shadow-sm border border-slate-200">&larr;</button>
-                    <span className="text-xs font-bold text-slate-500 text-center flex-1">X: {cropOffsetX}</span>
-                    <button onClick={() => setCropOffsetX(prev => prev + 10)} className="p-2 hover:bg-white rounded-lg shadow-sm border border-slate-200">&rarr;</button>
-                  </div>
-                  <div className="flex items-center gap-3 bg-slate-50 p-2 rounded-xl border border-slate-100">
-                    <button onClick={() => setCropOffsetY(prev => prev - 10)} className="p-2 hover:bg-white rounded-lg shadow-sm border border-slate-200">&uarr;</button>
-                    <span className="text-xs font-bold text-slate-500 text-center flex-1">Y: {cropOffsetY}</span>
-                    <button onClick={() => setCropOffsetY(prev => prev + 10)} className="p-2 hover:bg-white rounded-lg shadow-sm border border-slate-200">&darr;</button>
-                  </div>
                 </div>
               </div>
 
