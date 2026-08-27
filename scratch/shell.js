@@ -1,0 +1,365 @@
+"use strict";
+// Server-rendered equivalent of the shared app chrome.
+//
+// This mirrors, element for element, what these components render on first paint
+// for an anonymous visitor:
+//   src/components/layout/TopBar.tsx
+//   src/components/layout/Header.tsx   (isMenuOpen=false, isSearchOpen=false, isAtTop=true, logged out)
+//   src/components/layout/Footer.tsx
+//
+// Anything conditional on client state (mobile menu, mobile search, auth-dependent
+// links, Radix portals) is rendered in its initial/closed form, exactly as React does.
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.renderDocument = exports.renderAppChrome = exports.renderFloatingActionButtons = exports.renderFooter = exports.renderHeader = exports.renderGlobalSearch = exports.renderTopBar = exports.NAV_LINKS = exports.loginHref = void 0;
+const html_1 = require("./html");
+const icons_1 = require("./icons");
+const indexSnippets_1 = require("./indexSnippets");
+const LOGO_SRC = '/assets/naman-3UcdtI2V.webp';
+/** Mirrors getLoginUrl() from src/utils/authRouting.ts for the logged-out header link. */
+const loginHref = (pathname, search = '') => {
+    if (pathname === '/login')
+        return '/login';
+    return `/login?redirect=${encodeURIComponent(pathname + search)}`;
+};
+exports.loginHref = loginHref;
+exports.NAV_LINKS = [
+    { name: 'Temples', href: '/temples' },
+    { name: 'Darshan', href: '/darshan' },
+    { name: 'Puja', href: '/puja' },
+    { name: 'Yatra Packages', href: '/yatra' },
+    { name: 'Prasadam', href: '/prasadam' },
+    { name: 'Chadhava', href: '/chadhava' },
+];
+const LANGUAGES = ['English', 'Hindi', 'Marathi', 'Gujarati', 'Tamil', 'Telugu', 'Kannada', 'Bengali'];
+const WHATSAPP_SVG = '<svg viewBox="0 0 24 24" class="w-3.5 h-3.5 md:w-4 md:h-4 fill-current text-white group-hover:scale-110 transition-transform" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.414 0 .004 5.412 0 12.048c0 2.12.554 4.189 1.605 6.006L0 24l6.117-1.605a11.803 11.803 0 005.925 1.585h.005c6.637 0 12.046-5.412 12.05-12.048a11.82 11.82 0 00-3.414-8.52z" /></svg>';
+/** src/components/layout/TopBar.tsx */
+const renderTopBar = () => `<div class="bg-primary text-primary-foreground py-1 border-b border-primary-foreground/10">
+                <div class="container mx-auto px-2 md:px-4">
+                    <div class="flex flex-col md:flex-row justify-between items-center gap-2 py-1 md:py-1 text-xs md:text-sm font-medium">
+                    <div class="flex flex-wrap justify-center items-center gap-x-4 gap-y-1 lg:gap-x-6">
+                        <a href="tel:+919311973199" class="flex items-center gap-1.5 hover:text-white/80 transition-colors whitespace-nowrap group">
+                            ${icons_1.icon.phone('w-3.5 h-3.5 md:w-4 md:h-4 text-white group-hover:scale-110 transition-transform')}
+                            <span class="tabular-nums font-semibold tracking-tight">+91 93119 73199</span>
+                        </a>
+                        <div class="hidden xs:block w-[1px] h-3 bg-primary-foreground/20"></div>
+                        <a href="https://wa.me/918796973199" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 hover:text-white/80 transition-colors whitespace-nowrap group">
+                            ${WHATSAPP_SVG}
+                            <span class="tabular-nums font-semibold tracking-tight">+91 87969 73199</span>
+                        </a>
+                        <div class="hidden lg:block w-[1px] h-3 bg-primary-foreground/20"></div>
+                        <a href="mailto:support@namandarshan.com" class="flex items-center gap-1.5 hover:text-white/80 transition-colors group">
+                        ${icons_1.icon.mail('w-3.5 h-3.5 md:w-4 md:h-4 group-hover:scale-110 transition-transform')}
+                        <span class="font-semibold">
+                            For Grievance: support@namandarshan.com
+                        </span>
+                        </a>
+                        <div class="hidden lg:block w-[1px] h-3 bg-primary-foreground/20"></div>
+                        <a href="mailto:sales@namandarshan.com" class="flex items-center gap-1.5 hover:text-white/80 transition-colors group">
+                            ${icons_1.icon.mail('w-3.5 h-3.5 md:w-4 md:h-4 group-hover:scale-110 transition-transform')}
+                            <span class="font-semibold">
+                                For Sales: sales@namandarshan.com
+                            </span>
+                        </a>
+                    </div>
+                    <div class="flex items-center gap-4 border-t border-white/10 md:border-t-0 pt-1.5 md:pt-0 w-full md:w-auto justify-center">
+                        <button type="button" aria-haspopup="menu" aria-expanded="false" data-state="closed" class="flex items-center gap-1 hover:text-white/80 transition-colors focus:outline-none bg-white/10 px-2 py-0.5 rounded-full">
+                            <span class="text-[10px] md:text-xs">${LANGUAGES[0]}</span>
+                            ${icons_1.icon.chevronDown('w-3 h-3 md:w-4 md:h-4')}
+                        </button>
+                        <div class="w-[1px] h-4 bg-primary-foreground/20"></div>
+                        <div class="flex items-center gap-3">
+                            <a href="https://www.linkedin.com/company/naman-darshan/" target="_blank" rel="noopener noreferrer" class="hover:text-white/80 transition-colors p-1 hover:bg-white/10 rounded-full" aria-label="LinkedIn">${icons_1.icon.linkedin('w-3.5 h-3.5 md:w-4 md:h-4')}</a>
+                            <a href="https://www.instagram.com/namandarshanofficial/" target="_blank" rel="noopener noreferrer" class="hover:text-white/80 transition-colors p-1 hover:bg-white/10 rounded-full" aria-label="Instagram">${icons_1.icon.instagram('w-3.5 h-3.5 md:w-4 md:h-4')}</a>
+                            <a href="https://www.facebook.com/people/Naman-Darshan/61562897897801/" target="_blank" rel="noopener noreferrer" class="hover:text-white/80 transition-colors p-1 hover:bg-white/10 rounded-full" aria-label="Facebook">${icons_1.icon.facebook('w-3.5 h-3.5 md:w-4 md:h-4')}</a>
+                            <a href="https://www.youtube.com/@Naman.Darshan?themeRefresh=1" target="_blank" rel="noopener noreferrer" class="hover:text-white/80 transition-colors p-1 hover:bg-white/10 rounded-full" aria-label="YouTube">${icons_1.icon.youtube('w-3.5 h-3.5 md:w-4 md:h-4')}</a>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+            </div>`;
+exports.renderTopBar = renderTopBar;
+/** src/components/common/GlobalSearch.tsx, closed with an empty query. */
+const renderGlobalSearch = (placeholder) => `<div class="relative ">
+                <div class="relative w-full">
+                    <input type="text" placeholder="${(0, html_1.attr)(placeholder)}" class="w-full h-11 pl-4 pr-12 rounded-full border border-border bg-secondary/50 focus:bg-white focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all" value="" />
+                    <button class="absolute right-1 top-1/2 -translate-y-1/2 h-9 w-9 rounded-full bg-primary text-primary-foreground flex items-center justify-center hover:bg-primary/90 transition-colors pointer-events-none">
+                        ${icons_1.icon.search('w-4 h-4')}
+                    </button>
+                </div>
+            </div>`;
+exports.renderGlobalSearch = renderGlobalSearch;
+const marqueeSet = () => `<div class="flex items-center gap-2 pr-12">
+              ${icons_1.icon.creditCard('w-4 h-4')}
+            </div>
+            <div class="flex items-center gap-2 pr-12">
+              ${icons_1.icon.creditCard('w-4 h-4')}
+              <span class="text-xs font-medium whitespace-nowrap">100% Darshan Guaranteed</span>
+            </div>
+            <div class="flex items-center gap-2 pr-12">
+              ${icons_1.icon.creditCard('w-4 h-4')}
+              <span class="text-xs font-medium whitespace-nowrap">India’s Largest Community for Devotees</span>
+            </div>`;
+/** src/components/layout/Header.tsx, in its anonymous / first-paint state. */
+const renderHeader = (pathname, search = '') => {
+    const navItems = exports.NAV_LINKS.map((link) => {
+        const isActive = pathname === link.href;
+        const cls = isActive
+            ? 'text-divine-blue font-semibold'
+            : 'text-primary-foreground hover:text-divine-blue';
+        return `<a class="font-medium transition-colors ${cls}" href="${(0, html_1.attr)(link.href)}">${(0, html_1.esc)(link.name)}</a>`;
+    }).join('\n            ');
+    const astroActive = pathname === '/astro-naman' || pathname.startsWith('/astro-naman/');
+    const astroCls = astroActive
+        ? 'text-divine-blue font-semibold'
+        : 'text-primary-foreground hover:text-divine-blue';
+    const simpleCls = (href) => pathname === href ? 'text-divine-blue font-semibold' : 'text-primary-foreground hover:text-divine-blue';
+    return `<header class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md shadow-sm safe-area-top">
+      ${(0, exports.renderTopBar)()}
+      <div class="container mx-auto px-4">
+        <div class="flex items-center justify-between h-16 md:h-20">
+          <a class="flex flex-col items-center leading-none" href="/">
+            <img src="${LOGO_SRC}" alt="Naman" class="h-10 md:h-14 w-auto object-contain" />
+            <span class="text-[5.5px] md:text-[7.5px] font-bold text-primary uppercase tracking-[0.05em] mt-0.5 whitespace-nowrap opacity-80 scale-95 origin-center">
+              Seva • Suvidha • Samarpan
+            </span>
+          </a>
+          <div class="hidden lg:flex flex-1 justify-center px-8">
+            <div class="w-full max-w-2xl">
+              ${(0, exports.renderGlobalSearch)('Search city, package, and pooja...')}
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <button class="lg:hidden p-2 rounded-full hover:bg-secondary transition-colors">
+              ${icons_1.icon.search('w-5 h-5')}
+            </button>
+            <div class="hidden md:flex items-center gap-2">
+              <a class="bg-green-600 hover:bg-green-700 text-white font-extrabold py-2 px-6 rounded-full mr-4 transition-all shadow-md hover:shadow-lg animate-pulse" href="/referral">
+                 Spread Sanatan Dharma
+              </a>
+              <a href="${(0, html_1.attr)((0, exports.loginHref)(pathname, search))}">
+                <button class="inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 border border-input bg-background hover:bg-accent hover:text-accent-foreground h-9 rounded-md px-3 rounded-full gap-2 font-medium">
+                  ${icons_1.icon.user('w-4 h-4')}
+                  Login
+                </button>
+              </a>
+            </div>
+            <button class="lg:hidden p-2 rounded-full hover:bg-secondary transition-colors">
+              ${icons_1.icon.menu('w-5 h-5')}
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="hidden lg:block bg-primary text-primary-foreground">
+        <div class="container mx-auto px-4">
+          <div class="flex items-center justify-center gap-8 h-12">
+            ${navItems}
+            <div class="relative group">
+              <a class="font-medium transition-colors flex items-center gap-1 ${astroCls}" href="/astro-naman">
+                Astro
+                ${icons_1.icon.chevronDown('w-4 h-4')}
+              </a>
+              <div class="absolute z-50 top-full left-1/2 -translate-x-1/2 pt-2 w-48 transition-all origin-top flex flex-col opacity-0 scale-95 invisible">
+                <div class="bg-white rounded-xl shadow-xl border border-border py-2 px-1">
+                  <a class="block px-4 py-2.5 text-sm font-medium text-slate-700 hover:text-primary hover:bg-slate-50 rounded-lg transition-colors" href="/ai-kundli">AI Kundli</a>
+                  <a class="block px-4 py-2.5 text-sm font-medium text-slate-700 hover:text-primary hover:bg-slate-50 rounded-lg transition-colors" href="/vedic-consultants">Vedic Consultant</a>
+                  <a class="block px-4 py-2.5 text-sm font-medium text-slate-700 hover:text-primary hover:bg-slate-50 rounded-lg transition-colors" href="/zodiac-signs">Zodiac Signs</a>
+                </div>
+              </div>
+            </div>
+            <a class="font-medium transition-colors ${simpleCls('/devotee-wall')}" href="/devotee-wall">Sanatan Wall</a>
+            <a class="font-medium transition-colors ${simpleCls('/app-early-access')}" href="/app-early-access">App</a>
+          </div>
+        </div>
+      </div>
+      <div class="hidden lg:block bg-primary/10 border-t border-primary/20">
+        <div class="container mx-auto px-4 overflow-hidden">
+          <div class="flex items-center h-8 text-primary animate-marquee-continuous w-max">
+            ${marqueeSet()}
+            ${marqueeSet()}
+            ${marqueeSet()}
+            ${marqueeSet()}
+          </div>
+        </div>
+      </div>
+    </header>`;
+};
+exports.renderHeader = renderHeader;
+const FOOTER_SUPPORT = [
+    { name: 'About Us', href: '/about-us' },
+    { name: 'News & Events', href: '/news-events' },
+    { name: 'Blogs', href: '/blogs' },
+    { name: 'Gallery', href: '/gallery' },
+    { name: 'Media', href: '/media/aarti' },
+    { name: 'Volunteer', href: '/volunteer' },
+    { name: 'Privacy Policy', href: '/privacy-policy' },
+    { name: 'Terms & Conditions', href: '/terms-conditions' },
+    { name: 'Disclaimer', href: '/disclaimer' },
+];
+const FOOTER_YATRAS = [
+    { name: 'Kedarnath Yatra', href: '/kedarnath-yatra' },
+    { name: 'Vrindavan Yatra', href: '/vrindavan-yatra' },
+    { name: 'Ayodhya Ram Mandir', href: '/ayodhya-yatra' },
+    { name: 'Live Darshan', href: '/live-darshan' },
+];
+// "International Temple" is a <button> in Footer.tsx (it navigates imperatively),
+// so it must NOT become an <a> here or the link sets stop matching.
+const FOOTER_SERVICES = [
+    { name: 'Temple Darshan', href: '/temples' },
+    { name: 'Puja Services', href: '/puja' },
+    { name: 'Chadhava Seva', href: '/chadhava' },
+    { name: 'Prasadam Seva', href: '/prasadam' },
+    { name: 'Astro Services', href: '/astro-naman' },
+    { name: 'International Temple', href: 'international_temple_action' },
+];
+const footerList = (items) => items
+    .map((link) => `<li><a class="text-white/70 hover:text-primary transition-colors" href="${(0, html_1.attr)(link.href)}">${(0, html_1.esc)(link.name)}</a></li>`)
+    .join('\n              ');
+/** src/components/layout/Footer.tsx */
+const renderFooter = () => `<footer class="bg-foreground text-white">
+      <div class="container mx-auto px-4 py-12 md:py-16">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
+          <div class="space-y-6">
+            <a class="flex flex-col items-start leading-none" href="/">
+              <img src="${LOGO_SRC}" alt="Naman" class="h-20 w-auto object-contain" />
+              <span class="text-[7px] font-bold text-primary uppercase tracking-[0.05em] mt-1 whitespace-nowrap opacity-80">
+                Seva • Suvidha • Samarpan
+              </span>
+            </a>
+            <p class="text-white/70 leading-relaxed">
+              Experience divine ease with Guided Darshan Assistance from Naman Darshan. A knowledgeable Pandit Ji will accompany you, guide you through the temple, and share insights about the temple's history and significance, prioritizing tranquility and reverence.
+            </p>
+            <div class="flex gap-4">
+              <a href="https://www.facebook.com/people/Naman-Darshan/61562897897801/" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary transition-colors">${icons_1.icon.facebook('w-5 h-5')}</a>
+              <a href="https://www.instagram.com/namandarshanofficial/" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary transition-colors">${icons_1.icon.instagram('w-5 h-5')}</a>
+              <a href="https://www.youtube.com/@Naman.Darshan?themeRefresh=1" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary transition-colors">${icons_1.icon.youtube('w-5 h-5')}</a>
+              <a href="https://www.linkedin.com/company/naman-darshan/" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary transition-colors">${icons_1.icon.linkedin('w-5 h-5')}</a>
+            </div>
+          </div>
+          <div class="lg:pl-12">
+            <h3 class="font-display text-xl font-semibold mb-6">Quick Links</h3>
+            <ul class="space-y-3">
+              ${footerList(FOOTER_SUPPORT)}
+            </ul>
+          </div>
+          <div class="lg:pl-12">
+            <h3 class="font-display text-xl font-semibold mb-6">Popular Yatras</h3>
+            <ul class="space-y-3">
+              ${footerList(FOOTER_YATRAS)}
+            </ul>
+          </div>
+          <div class="lg:pl-12">
+            <h3 class="font-display text-xl font-semibold mb-6">Our Services</h3>
+            <ul class="space-y-3">
+              ${FOOTER_SERVICES.map((link) => link.name === 'International Temple'
+    ? `<li><button class="text-white/70 hover:text-primary transition-colors text-left">${(0, html_1.esc)(link.name)}</button></li>`
+    : `<li><a class="text-white/70 hover:text-primary transition-colors" href="${(0, html_1.attr)(link.href)}">${(0, html_1.esc)(link.name)}</a></li>`).join('\n              ')}
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="border-t border-white/10">
+        <div class="container mx-auto px-4 py-6">
+          <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+            <p class="text-white/50 text-sm text-center">
+              Copyright 2026 by NAMANDARSHAN (Namandarshan is an alliance of Traininglobe Consultancy Private Limited)
+            </p>
+            <p class="text-white/50 text-xs text-center max-w-xl">
+              Guided Darshan Assistance is designed to provide dedicated guide and accompaniment services from local Pandit Jis for temple visits.
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>`;
+exports.renderFooter = renderFooter;
+const FAB_WHATSAPP_URL = 'https://api.whatsapp.com/send/?phone=918796973199&text=Namaste+%EF%BF%BD++%0D%0AI+want+to+know+more+about+your+NamanDarshan+service.+Please+guide+me.&type=phone_number&app_absent=0';
+const FAB_WHATSAPP_ICON = '<svg viewBox="0 0 24 24" class="h-7 w-7 text-white" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" /></svg>';
+/**
+ * src/components/layout/FloatingActionButtons.tsx — rendered by App.tsx on every
+ * page outside /crm, /ops, /admin, /astro-chat and /astro-call. The Pandit button
+ * and quote bubbles are /astro-naman only, so they are absent here.
+ */
+const renderFloatingActionButtons = () => `<div class="fixed bottom-6 right-6 z-50 flex flex-col gap-4 items-center md:items-center">
+      <a data-state="closed" href="/referral">
+        <button class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-medium ring-offset-background transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 bg-primary text-primary-foreground hover:bg-primary/90 shadow-md hover:shadow-lg h-14 w-14 rounded-full bg-gradient-sacred hover:shadow-glow hover:scale-110 transition-all duration-300 shadow-xl">
+          ${icons_1.icon.gift('h-7 w-7 text-white animate-pulse')}
+        </button>
+      </a>
+      <div class="relative flex items-center justify-end">
+        <a href="${(0, html_1.attr)(FAB_WHATSAPP_URL)}" target="_blank" rel="noopener noreferrer" data-state="closed">
+          <button class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-medium ring-offset-background transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 bg-primary text-primary-foreground hover:bg-primary/90 shadow-md hover:shadow-lg h-14 w-14 rounded-full bg-[#25D366] hover:bg-[#128C7E] hover:shadow-xl hover:scale-110 transition-all duration-300 shadow-xl">
+            ${FAB_WHATSAPP_ICON}
+          </button>
+        </a>
+      </div>
+    </div>`;
+exports.renderFloatingActionButtons = renderFloatingActionButtons;
+/**
+ * App-level siblings that App.tsx renders alongside the routed page:
+ * the toast viewport and the floating action buttons.
+ */
+const renderAppChrome = () => `<ol tabindex="-1" class="fixed top-0 z-[100] flex max-h-screen w-full flex-col-reverse p-4 sm:bottom-0 sm:right-0 sm:top-auto sm:flex-col md:max-w-[420px]"></ol>
+    ${(0, exports.renderFloatingActionButtons)()}`;
+exports.renderAppChrome = renderAppChrome;
+/**
+ * The "Global Organization Schema" block from src/components/SEO.tsx. Every page
+ * using that component ships it, so server-rendered pages have to as well.
+ */
+const organizationJsonLd = (canonical) => `<script type="application/ld+json">${JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: 'Namandarshan',
+    url: canonical || 'https://namandarshan.com/',
+    logo: 'https://namandarshan.com/logo.png',
+    parentOrganization: {
+        '@type': 'Organization',
+        name: 'Traininglobe Consultancy Private Limited',
+        url: 'https://namandarshan.com/',
+    },
+})}</script>`;
+/**
+ * Wraps rendered markup in the same document shell the SPA ships (index.html):
+ * same charset/viewport, same stylesheet and entry bundle, same #root container,
+ * so React hydrates the server markup instead of booting a fresh client render.
+ */
+const renderDocument = ({ head, body, bootstrap }) => `<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta http-equiv="Content-Security-Policy" content="${indexSnippets_1.CSP}" />
+    <title data-rh="true">${(0, html_1.esc)(head.title)}</title>
+    <meta data-rh="true" name="description" content="${(0, html_1.attr)(head.description)}" />${head.keywords ? `
+    <meta data-rh="true" name="keywords" content="${(0, html_1.attr)(head.keywords)}" />` : ''}${head.robots ? `
+    <meta data-rh="true" name="robots" content="${(0, html_1.attr)(head.robots)}" />` : ''}
+    <meta data-rh="true" property="og:type" content="website" />
+    <meta data-rh="true" property="og:title" content="${(0, html_1.attr)(head.title)}" />
+    <meta data-rh="true" property="og:description" content="${(0, html_1.attr)(head.description)}" />
+    <meta data-rh="true" property="og:url" content="${(0, html_1.attr)(head.canonical)}" />${head.image ? `
+    <meta data-rh="true" property="og:image" content="${(0, html_1.attr)(head.image)}" />` : ''}
+    <meta data-rh="true" name="twitter:card" content="summary_large_image" />
+    <meta data-rh="true" name="twitter:title" content="${(0, html_1.attr)(head.title)}" />
+    <meta data-rh="true" name="twitter:description" content="${(0, html_1.attr)(head.description)}" />${head.image ? `
+    <meta data-rh="true" name="twitter:image" content="${(0, html_1.attr)(head.image)}" />` : ''}
+    <link data-rh="true" rel="canonical" href="${(0, html_1.attr)(head.canonical)}" />
+    <link rel="icon" type="image/webp" href="/naman.webp" />
+    <link rel="stylesheet" crossorigin href="/assets/index.css" />
+    ${indexSnippets_1.GTM_SNIPPET}
+    ${indexSnippets_1.META_PIXEL_SNIPPET}
+    ${indexSnippets_1.SITE_JSON_LD}${head.organizationSchema === false ? '' : `
+    ${organizationJsonLd(head.canonical)}`}${head.structuredData ? `
+    ${head.structuredData}` : ''}
+</head>
+<body>
+    ${indexSnippets_1.META_PIXEL_NOSCRIPT}
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    ${indexSnippets_1.GTM_NOSCRIPT}
+    <div id="google_translate_element"></div>
+    <div id="root">${bootstrap ? `
+        <script>${bootstrap}</script>` : ''}
+    ${(0, exports.renderAppChrome)()}
+${body}
+    </div>
+    <script type="module" crossorigin src="/assets/index.js"></script>
+</body>
+</html>`;
+exports.renderDocument = renderDocument;

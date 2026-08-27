@@ -26,16 +26,40 @@ const INDIAN_STATES = [
     "Uttar Pradesh", "Uttarakhand", "West Bengal", "Delhi", "Jammu and Kashmir"
 ];
 
+const STATE_KEYWORDS: Record<string, string[]> = {
+    "Uttarakhand": ["uttarakhand", "kedarnath", "badrinath", "haridwar", "rishikesh", "dehradun", "garhwal", "rudraprayag", "yamunotri", "gangotri"],
+    "Uttar Pradesh": ["uttar pradesh", "up", "ayodhya", "vrindavan", "mathura", "varanasi", "kashi", "prayagraj", "vindhyachal"],
+    "Gujarat": ["gujarat", "somnath", "dwarka", "ambaji", "pavagadh"],
+    "Maharashtra": ["maharashtra", "shirdi", "mumbai", "pune", "nashik", "trimbakeshwar", "ellora", "pandharpur"],
+    "Odisha": ["odisha", "puri", "bhubaneswar", "konark"],
+    "Andhra Pradesh": ["andhra pradesh", "tirupati", "tirumala", "srisailam"],
+    "Tamil Nadu": ["tamil nadu", "madurai", "chennai", "rameswaram", "kanchipuram", "thanjavur", "chidambaram"],
+    "Jammu and Kashmir": ["jammu", "kashmir", "katra", "vaishno devi", "amarnath"],
+    "Madhya Pradesh": ["madhya pradesh", "mp", "ujjain", "omkareshwar", "mahakaleshwar", "khajuraho"],
+    "Kerala": ["kerala", "sabarimala", "guruvayur", "trivandrum", "padmanabhaswamy"],
+    "Karnataka": ["karnataka", "udupi", "murdeshwar", "hampi", "gokarna", "sringeri"],
+    "Rajasthan": ["rajasthan", "pushkar", "nathdwara", "khatu", "salasar"],
+    "Bihar": ["bihar", "gaya", "bodh gaya", "patna"],
+    "Assam": ["assam", "kamakhya", "guwahati"],
+    "Jharkhand": ["jharkhand", "deoghar", "baidyanath"],
+    "West Bengal": ["west bengal", "kolkata", "dakshineswar", "kalighat", "belur"],
+    "Delhi": ["delhi", "new delhi", "akshardham", "lotus temple"]
+};
+
 const StateDestinationMap = ({ temples }: StateDestinationMapProps) => {
     const [selectedState, setSelectedState] = useState<string>("Uttarakhand");
     const [stateSearch, setStateSearch] = useState("");
     const navigate = useNavigate();
 
-    // Filter temples based on selected state
+    // Filter temples based on selected state using smart keywords
     const filteredTemples = useMemo(() => {
-        return temples.filter(temple =>
-            temple.location.toLowerCase().includes(selectedState.toLowerCase())
-        );
+        const keywords = STATE_KEYWORDS[selectedState] || [selectedState.toLowerCase()];
+        
+        return temples.filter(temple => {
+            const loc = temple.location?.toLowerCase() || "";
+            const name = temple.name?.toLowerCase() || "";
+            return keywords.some(kw => loc.includes(kw) || name.includes(kw));
+        });
     }, [selectedState, temples]);
 
     // Filter states based on search input

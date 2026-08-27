@@ -213,7 +213,6 @@
       "destination": "/temples/kashi-vishwanath-temple",
       "statusCode": 301
     },
-   
     {
       "source": "/tirupati-balaji-temple-devotional-darshan-experience-winter-season",
       "destination": "/darshan/tirupati-balaji-temple-vipdarshan",
@@ -1906,7 +1905,431 @@
   ],
   "rewrites": [
     {
-      "source": "/(.*)",
+      "source": "/sitemap-astro.xml",
+      "destination": "https://api.namandarshan.com/sitemap-astro.xml"
+    },
+    {
+      "source": "/kanwar-yatra",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/kanwar-yatra-2026/routes",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/kanwar-yatra-2026/dates",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/kanwar-yatra-2026/samagri",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/kanwar-yatra-2026/at-home-jalabhishek",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/kanwar-yatra-2026/stays",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/kanwar-yatra-2026/stays/haridwar",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/kanwar-yatra-2026/stays/deoghar",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/kanwar-yatra-2026/stays/city/:slug",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/kanwar-yatra-2026/stays/:slug",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/app-early-access",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/exclusive-temple-darshan-packeges",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/referral",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/termsandconditionprasadam",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/ai-yatra-planner",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/daily-aarti",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/aaj-ki-tithi",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/hindu-calendar",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/naman-calendar",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/ai-kundali",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/ai-kundli",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/AIkundali",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/ai-kundali/report",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/yatra",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/shirdi-yatra",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/char-dham-yatra",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/kedarnath-yatra",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/ayodhya-yatra",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/vrindavan-yatra",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/jagannath-yatra",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/char-dham-yatra-helicopter-dehradun",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/booking",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/temples",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/temples/:slug",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/suggest-temple",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/devotee-wall",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/profile",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/volunteer",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/darshan",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/darshan/:slug",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/nested",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/temple",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/puja",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/chadwa",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/prasadam",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/media/aarti",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/media/aarti/:slug",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/bhajan-aarti",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/bhajan-aarti/:slug",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/puja/:slug",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/prasadam/:slug",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/cart",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/checkout",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/order-confirmation",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/chadhava",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/chadhava/:slug",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/dharamshala",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/astro-naman",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/astro-call",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/astro-chat",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/devotee-dashboard",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/pandit-dashboard",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/wallet",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/pandit-portal",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/pandit-portal/login",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/astro/:slug",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/astro",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/vedic-consultants",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/thank-you",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/live-darshan",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/live-darshan/:slug",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/my-trips",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/login",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/reset-password/:slug",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blogs",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/consultation",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/:slug",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/zodiac-signs",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/zodiac-signs/:slug",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/game",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/mahashivratari",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/international-temples",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/international-temples/:slug",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/about-us",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/news-events",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/news-events/:slug",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/gallery",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/terms-conditions",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/privacy-policy",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/disclaimer",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/delete-account",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/crm",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/admin",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/admin/login",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/pandit-portal-admin",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/404",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/410",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/yatra/:a",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/yatra/:a/:b",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/yatra/:a/:b/:c",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/accommodation/:a",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/accommodation/:a/:b",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/accommodation/:a/:b/:c",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/nested/(.*)",
       "destination": "/index.html"
     }
   ]

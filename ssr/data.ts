@@ -56,6 +56,35 @@ export const fetchApi = async <T = any>(
   return fetchOnce<T>(path, timeoutMs * RETRY_TIMEOUT_MULTIPLIER);
 };
 
+export const fetchApiDetailed = async <T = any>(
+  path: string,
+  timeoutMs: number = DEFAULT_TIMEOUT_MS
+): Promise<{ data: T | null; status: number }> => {
+  const fetchOnceDetailed = async (timeout: number): Promise<{ data: T | null; status: number }> => {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeout);
+    try {
+      const res = await fetch(`${API_BASE}${path}`, {
+        headers: { Accept: 'application/json' },
+        signal: controller.signal,
+      });
+      if (!res.ok) {
+        return { data: null, status: res.status };
+      }
+      return { data: (await res.json()) as T, status: res.status };
+    } catch (error) {
+      console.warn(`[ssr] API fetchDetailed failed for ${path}:`, error);
+      return { data: null, status: 0 };
+    } finally {
+      clearTimeout(timer);
+    }
+  };
+
+  const first = await fetchOnceDetailed(timeoutMs);
+  if (first.data !== null || first.status === 404) return first;
+  return fetchOnceDetailed(timeoutMs * RETRY_TIMEOUT_MULTIPLIER);
+};
+
 /** Listing endpoints return a bare array; detail endpoints sometimes wrap in { data }. */
 export const unwrap = <T = any>(payload: any): T | null => {
   if (!payload) return null;

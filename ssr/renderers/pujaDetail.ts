@@ -19,7 +19,7 @@ import { button } from '../ui';
 import { renderShareGuide } from '../components/shareGuide';
 import { renderFooter, renderHeader } from '../shell';
 import { renderTempleCard, type Temple } from './temples';
-import { asArray, fetchApi, unwrap } from '../data';
+import { fetchApi, fetchApiDetailed, unwrap, asArray } from '../data';
 import { accordionItem, structuredDataScript } from './shared';
 import type { RenderResult } from '../types';
 import { getCorePujaName, processPujaHtml } from '../../src/utils/pujaUtils';
@@ -162,24 +162,30 @@ const getEmbedUrl = (url: string): string => {
   return url;
 };
 
-import { getCorePujaName } from '../../src/utils/pujaUtils';
-
 export const renderPujaDetail = async (
   pathname: string,
   search: string,
   canonical: string
-): Promise<RenderResult | null> => {
+): Promise<RenderResult | { status: 404 } | null> => {
   const slug = pathname.split('/')[2]?.replace(/\/+$/, '');
   if (!slug) return null;
 
   const [detailRaw, allRaw, templesRaw] = await Promise.all([
-    fetchApi(`/api/pujas/${encodeURIComponent(slug)}`),
+    fetchApiDetailed(`/api/pujas/${encodeURIComponent(slug)}`),
     fetchApi('/api/pujas'),
     fetchApi('/api/temples'),
   ]);
 
-  const puja = unwrap<any>(detailRaw);
-  if (!puja || !puja.title) return null;
+  const puja = unwrap<any>(detailRaw.data);
+  let apiConfirmedNotFound = false;
+  if (detailRaw.status === 404 || (detailRaw.data && detailRaw.data.success === false && detailRaw.data.message?.toLowerCase().includes('not found'))) {
+    apiConfirmedNotFound = true;
+  }
+
+  if (!puja || !puja.title) {
+    if (apiConfirmedNotFound) return { status: 404 };
+    return null;
+  }
 
   const allPujas = asArray<any>(allRaw);
   const related = relatedFor(allPujas, slug);

@@ -24,25 +24,38 @@ function generateRoutes() {
             // Ignore wildcard routes
             if (routePath === '*' || routePath === '') continue;
             
-            // For nested dynamic routes, we want to extract the static prefix 
-            // e.g., '/puja/:slug' becomes '/puja'
-            if (routePath.includes(':')) {
-                routePath = routePath.split('/:')[0];
+            // Format nested paths like path="darshan" to /darshan if needed, 
+            // but for simplicity, we'll prefix with a slash if missing
+            if (!routePath.startsWith('/')) {
+                routePath = '/' + routePath;
             }
+
+            // Convert to a regular expression string for strict matching
+            let regexStr = '^' + routePath
+                // Handle optional params like /astro/:tab?
+                .replace(/:[^\s/]+\?/g, '(?:/[^/]+)?')
+                // Handle regular params like /darshan/:slug
+                .replace(/:[^\s/]+/g, '[^/]+')
+                // Handle splats/asterisks
+                .replace(/\*/g, '.*')
+                + '$';
             
-            // For deeply nested static routes (like /nested/temple) handled in App.tsx layout
-            // Let's just keep the full string, middleware startsWith will cover it.
-            
-            routes.add(routePath);
+            routes.add(regexStr);
         }
         
         // Hardcode a few known static assets/routes if they aren't in App.tsx
-        routes.add('/410'); // Just in case
+        routes.add('^/410$'); 
         
-        const validPrefixes = Array.from(routes);
+        // Ensure index route is matched if empty string was skipped
+        routes.add('^/$');
+
+        // Allow any sub-routes of /nested/ since they are built dynamically in DarshanNestedLayout
+        routes.add('^/nested/.*$');
+
+        const validRegexes = Array.from(routes);
         
-        fs.writeFileSync(OUTPUT_PATH, JSON.stringify(validPrefixes, null, 2), 'utf-8');
-        console.log(`[Auto-Generate] Successfully extracted ${validPrefixes.length} route prefixes to validRoutes.json`);
+        fs.writeFileSync(OUTPUT_PATH, JSON.stringify(validRegexes, null, 2), 'utf-8');
+        console.log(`[Auto-Generate] Successfully extracted ${validRegexes.length} route regexes to validRoutes.json`);
         
     } catch (error) {
         console.error("[Auto-Generate] Failed to extract routes:", error);

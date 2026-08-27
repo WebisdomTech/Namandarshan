@@ -13,7 +13,7 @@ import { icon } from '../icons';
 import { button, cn } from '../ui';
 import { renderShareGuide } from '../components/shareGuide';
 import { renderFooter, renderHeader } from '../shell';
-import { fetchApi, asArray, unwrap } from '../data';
+import { asArray, fetchApiDetailed, fetchApi, unwrap } from '../data';
 import { accordionItem, structuredDataScript } from './shared';
 import type { RenderResult } from '../types';
 
@@ -73,16 +73,19 @@ export const renderChadhavaDetail = async (
   pathname: string,
   search: string,
   canonical: string
-): Promise<RenderResult | null> => {
-  const slug = pathname.split('/')[2];
-  if (!slug) return null;
+): Promise<RenderResult | { status: 404 } | null> => {
+  const rawSegment = pathname.split('/')[2]?.replace(/\/+$/, '');
+  if (!rawSegment) return null;
+  const slug = decodeURIComponent(rawSegment);
 
   const [detailRaw, allRaw] = await Promise.all([
-    fetchApi(`/api/chadhava/${encodeURIComponent(slug)}`),
+    fetchApiDetailed(`/api/chadhava/${encodeURIComponent(slug)}`),
     fetchApi('/api/chadhava'),
   ]);
 
-  const offering = unwrap<Offering>(detailRaw);
+  if (detailRaw.status === 404) return { status: 404 };
+
+  const offering = unwrap<Offering>(detailRaw.data);
   if (!offering || !offering.name) return null;
   const allOfferings = asArray<Offering>(allRaw).filter((o) => o.id !== offering.id);
 

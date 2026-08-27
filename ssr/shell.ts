@@ -381,20 +381,20 @@ export const renderDocument = ({ head, body, bootstrap }: DocumentOptions): stri
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta http-equiv="Content-Security-Policy" content="${CSP}" />
-    <title>${esc(head.title)}</title>
-    <meta name="description" content="${attr(head.description)}" />${head.keywords ? `
-    <meta name="keywords" content="${attr(head.keywords)}" />` : ''}${head.robots ? `
-    <meta name="robots" content="${attr(head.robots)}" />` : ''}
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="${attr(head.title)}" />
-    <meta property="og:description" content="${attr(head.description)}" />
-    <meta property="og:url" content="${attr(head.canonical)}" />${head.image ? `
-    <meta property="og:image" content="${attr(head.image)}" />` : ''}
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="${attr(head.title)}" />
-    <meta name="twitter:description" content="${attr(head.description)}" />${head.image ? `
-    <meta name="twitter:image" content="${attr(head.image)}" />` : ''}
-    <link rel="canonical" href="${attr(head.canonical)}" />
+    <title data-rh="true">${esc(head.title)}</title>
+    <meta data-rh="true" name="description" content="${attr(head.description)}" />${head.keywords ? `
+    <meta data-rh="true" name="keywords" content="${attr(head.keywords)}" />` : ''}${head.robots ? `
+    <meta data-rh="true" name="robots" content="${attr(head.robots)}" />` : ''}
+    <meta data-rh="true" property="og:type" content="website" />
+    <meta data-rh="true" property="og:title" content="${attr(head.title)}" />
+    <meta data-rh="true" property="og:description" content="${attr(head.description)}" />
+    <meta data-rh="true" property="og:url" content="${attr(head.canonical)}" />${head.image ? `
+    <meta data-rh="true" property="og:image" content="${attr(head.image)}" />` : ''}
+    <meta data-rh="true" name="twitter:card" content="summary_large_image" />
+    <meta data-rh="true" name="twitter:title" content="${attr(head.title)}" />
+    <meta data-rh="true" name="twitter:description" content="${attr(head.description)}" />${head.image ? `
+    <meta data-rh="true" name="twitter:image" content="${attr(head.image)}" />` : ''}
+    <link data-rh="true" rel="canonical" href="${attr(head.canonical)}" />
     <link rel="icon" type="image/webp" href="/naman.webp" />
     <link rel="stylesheet" crossorigin href="/assets/index.css" />
     ${GTM_SNIPPET}

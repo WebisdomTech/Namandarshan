@@ -7,7 +7,7 @@
 import { attr, esc } from '../html';
 import { icon } from '../icons';
 import { renderFooter, renderHeader } from '../shell';
-import { fetchApi } from '../data';
+import { fetchApi, fetchApiDetailed } from '../data';
 import type { RenderResult } from '../types';
 
 interface BlogData {
@@ -94,20 +94,23 @@ export const renderBlogDetail = async (
   pathname: string,
   search: string,
   canonical: string
-): Promise<RenderResult | null> => {
+): Promise<RenderResult | { status: 404 } | null> => {
   const match = pathname.match(/^\/(?:blog|blogs)\/([^/]+)/);
   if (!match) return null;
   const slug = match[1];
 
   let blog: BlogData | null = null;
   let isDynamic = false;
+  let apiConfirmedNotFound = false;
 
   // 1. Try fetching dynamic blog from API
   try {
-    const rawData = await fetchApi<any>(`/api/blogs/${slug}`);
-    if (rawData && rawData.success && rawData.data && rawData.data.title) {
-      blog = rawData.data;
+    const rawData = await fetchApiDetailed<any>(`/api/blogs/${slug}`);
+    if (rawData.data && rawData.data.success && rawData.data.data && rawData.data.data.title) {
+      blog = rawData.data.data;
       isDynamic = true;
+    } else if (rawData.status === 404 || (rawData.data && rawData.data.success === false)) {
+      apiConfirmedNotFound = true;
     }
   } catch (err) {
     console.warn(`API fetch error in blog detail SSR for ${slug}:`, err);
@@ -140,8 +143,11 @@ export const renderBlogDetail = async (
     // optional sidebar data
   }
 
-  // 3. Return null if record is not found (falls through to standard CSR/404 handling)
+  // 3. Return 404 if API confirmed not found, or null on network error (falls back to CSR)
   if (!blog) {
+    if (apiConfirmedNotFound && !(staticBlogContents as any)[slug]) {
+      return { status: 404 };
+    }
     return null;
   }
 

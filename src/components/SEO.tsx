@@ -161,8 +161,8 @@ const SEO = ({
             <meta property="twitter:description" content={metaDescription} />
             <meta property="twitter:image" content={image} />
 
-            {/* Canonical Tag for Client-Side Transitions */}
-            {typeof window !== 'undefined' && canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+            {/* Canonical Tag for all environments */}
+            {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
 
             {/* Server-side canonical is also handled by Vercel Edge Middleware */}
 

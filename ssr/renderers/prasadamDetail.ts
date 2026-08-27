@@ -15,7 +15,7 @@ import { badge, button, input } from '../ui';
 import { renderShareGuide } from '../components/shareGuide';
 import { renderFooter, renderHeader } from '../shell';
 import { renderPrasadamCard, cleanPrasadamName, cleanTempleName } from './prasadam';
-import { asArray, fetchApi, unwrap } from '../data';
+import { asArray, fetchApiDetailed, fetchApi, unwrap } from '../data';
 import { accordionItem, structuredDataScript } from './shared';
 import type { RenderResult } from '../types';
 
@@ -39,7 +39,7 @@ export const renderPrasadamDetail = async (
   pathname: string,
   search: string,
   canonical: string
-): Promise<RenderResult | null> => {
+): Promise<RenderResult | { status: 404 } | null> => {
   // The path arrives percent-encoded (as the edge sees it); one record's slug
   // carries non-ASCII characters, so decode before re-encoding for the API.
   const rawSegment = pathname.split('/')[2]?.replace(/\/+$/, '');
@@ -47,11 +47,13 @@ export const renderPrasadamDetail = async (
   const slug = decodeURIComponent(rawSegment);
 
   const [detailRaw, allRaw] = await Promise.all([
-    fetchApi(`/api/prasadams/${encodeURIComponent(slug)}`),
+    fetchApiDetailed(`/api/prasadams/${encodeURIComponent(slug)}`),
     fetchApi('/api/prasadams'),
   ]);
 
-  const prasadam = unwrap<any>(detailRaw);
+  if (detailRaw.status === 404) return { status: 404 };
+
+  const prasadam = unwrap<any>(detailRaw.data);
   if (!prasadam || !prasadam.title) return null;
 
   const others = asArray<any>(allRaw).filter(

@@ -10,7 +10,6 @@ import {
     stripTrailingSlash,
     trimSegmentDashes,
 } from './ssr/path';
-import validClientPrefixes from './ssr/data/validRoutes.json';
 
 // A Set of legacy URLs that must return 410 Gone strictly.
 // Paths are stored without trailing slashes for easier matching.
@@ -136,13 +135,13 @@ export default async function middleware(request: Request) {
     if (ssrRoute) {
         try {
             const result = await ssrRoute.render(path, url.search, canonicalUrl);
-            if (result) {
-                return new Response(renderDocument(result), { status: 200, headers: SSR_CACHE_HEADERS });
-            } else {
-                // If the SSR renderer explicitly returns null, it means the dynamic route (e.g. /puja/:slug)
-                // was not found in the database. We must return a strict 404.
+            if (result && !('status' in result)) {
+                return new Response(renderDocument(result as any), { status: 200, headers: SSR_CACHE_HEADERS });
+            } else if (result && 'status' in result && result.status === 404) {
+                // If the SSR renderer explicitly returns a 404 status, the dynamic route
+                // was confirmed not found by the API. We must return a strict 404.
                 try {
-                    const fallbackResponse = await fetch(new URL('/index.html', request.url));
+                    const fallbackResponse = await fetch(new URL('/404.html', request.url));
                     if (fallbackResponse.ok) {
                         const fallbackHtml = await fallbackResponse.text();
                         return new Response(fallbackHtml, {
@@ -151,10 +150,11 @@ export default async function middleware(request: Request) {
                         });
                     }
                 } catch (e) {
-                    console.error("Failed to fetch index.html for SSR 404", e);
+                    console.error("Failed to fetch 404.html for SSR 404", e);
                 }
-                return new Response("404 Not Found", { status: 404 });
+                return new Response("404 Not Found", { status: 404, headers: { 'Content-Type': 'text/html; charset=utf-8' } });
             }
+            // If result is null (API failure / timeout), we fall through to next() which hits the SPA rewrite.
         } catch (e) {
             console.error(`SSR error for ${path}:`, e);
             // On error, let it fall through to SPA for client-side handling
@@ -589,26 +589,8 @@ export default async function middleware(request: Request) {
     }
 
 
-
-    const isClientRoute = path === '/' || validClientPrefixes.some((prefix: string) => path === prefix || path.startsWith(`${prefix}/`));
-
-    if (!isClientRoute) {
-        try {
-            const fallbackResponse = await fetch(new URL('/index.html', request.url));
-            if (fallbackResponse.ok) {
-                const fallbackHtml = await fallbackResponse.text();
-                return new Response(fallbackHtml, {
-                    status: 404,
-                    headers: { 'Content-Type': 'text/html; charset=utf-8' }
-                });
-            }
-        } catch (e) {
-            console.error("Failed to fetch index.html for 404", e);
-        }
-        return new Response("404 Not Found", { status: 404 });
-    }
-
-    // Use next() from @vercel/edge to forward the request and modify response headers
+    // Use next() from @vercel/edge to forward the request and let Vercel's native routing handle it
+    // Explicit rewrites in vercel.json will handle valid routes, and 404.html will natively handle invalid ones.
     const response = next();
 
     // Inject the Link header for server-side canonicalization

@@ -8,7 +8,7 @@ import { icon } from '../icons';
 import { button } from '../ui';
 import { renderFooter, renderHeader } from '../shell';
 import { renderShareGuide } from '../components/shareGuide';
-import { fetchApi, unwrap } from '../data';
+import { fetchApi, fetchApiDetailed, unwrap } from '../data';
 import { accordionItem, structuredDataScript } from './shared';
 import {
   formatDarshanName,
@@ -45,14 +45,20 @@ export const renderDarshanDetail = async (
   pathname: string,
   search: string,
   canonical: string
-): Promise<RenderResult | null> => {
+): Promise<RenderResult | { status: 404 } | null> => {
   const match = pathname.match(/^\/darshan\/([^/]+)/);
   if (!match) return null;
   const slug = match[1];
 
+  let apiConfirmedNotFound = false;
+
   // 1. Try fetching live API data
-  let rawData = await fetchApi<any>(`/api/darshan/${slug}`);
-  let temple = unwrap(rawData);
+  let rawData = await fetchApiDetailed<any>(`/api/darshan/${slug}`);
+  let temple = unwrap(rawData.data);
+
+  if (rawData.status === 404 || (rawData.data && rawData.data.success === false && rawData.data.message?.toLowerCase().includes('not found'))) {
+    apiConfirmedNotFound = true;
+  }
 
   // 2. Fallback to ssrDarshans if live API returned empty
   if (!temple || (!temple.name && !temple.title)) {
@@ -63,8 +69,13 @@ export const renderDarshanDetail = async (
     }
   }
 
-  // 3. Return null if record is not found (falls through to standard handling)
+  // 3. Return 404 if API confirmed not found, or null on network error (falls back to CSR)
   if (!temple || (!temple.name && !temple.title)) {
+    const fullPathKey = `/darshan/${slug}`;
+    const fallbackObj = ssrDarshans[fullPathKey] || ssrDarshans[slug];
+    if (apiConfirmedNotFound && !fallbackObj) {
+      return { status: 404 };
+    }
     return null;
   }
 

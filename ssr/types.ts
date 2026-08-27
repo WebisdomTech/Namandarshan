@@ -14,4 +14,4 @@ export type SsrRenderer = (
   pathname: string,
   search: string,
   canonical: string
-) => Promise<RenderResult | null>;
+) => Promise<RenderResult | { status: 404 } | null>;

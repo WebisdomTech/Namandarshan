@@ -13,6 +13,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import PujaBookingModal from "@/components/booking/PujaBookingModal";
 import { ShareGuide } from "@/components/common/ShareGuide";
 import TempleCard from "@/pages/Temples/components/TempleCard";
+import NotFound from "../NotFound";
 
 import PujaPricingTiers from "./components/PujaPricingTiers";
 import PujaBenefits from "./components/PujaBenefits";
@@ -258,17 +259,7 @@ const PujaDetails = () => {
     }
 
     if (!puja) {
-        return (
-            <div className="min-h-screen flex flex-col items-center justify-center bg-stone-50">
-                <Header />
-                <div className="flex-grow flex flex-col items-center justify-center w-full" style={{ paddingTop: "var(--header-height, 164px)" }}>
-                    <h1 className="text-3xl font-bold text-stone-800 mb-4">Puja Not Found</h1>
-                    <p className="text-lg text-stone-600 mb-6">The puja you are looking for does not exist.</p>
-                    <Button onClick={() => navigate("/puja")}>Browse Pujas</Button>
-                </div>
-                <Footer />
-            </div>
-        );
+        return <NotFound />;
     }
 
     return (
