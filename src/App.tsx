@@ -19,6 +19,7 @@ import BackButtonListener from "./components/BackButtonListener";
 import UserActivityTracker from "./components/common/UserActivityTracker";
 import ReferralTracker from "./components/common/ReferralTracker";
 import MetaPixelTracker from "./components/common/MetaPixelTracker";
+import UtmTracker from "./components/common/UtmTracker";
 
 // Lazy 
 const KanwarYatra = React.lazy(() => import("./pages/Yatra/Kanwar Yatra/KanwarYatra"));
@@ -343,6 +344,7 @@ const App = () => {
                   <MetaPixelTracker />
                   <UserActivityTracker />
                   <ReferralTracker />
+                  <UtmTracker />
                   <ThemeProvider defaultTheme="smart" storageKey="vite-ui-theme">
                     <TooltipProvider>
                     <Toaster />
