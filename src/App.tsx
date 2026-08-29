@@ -370,7 +370,8 @@ const App = () => {
                         <Route path="/kanwar-yatra-2026/stays/city/:city" element={<KanwarYatraStays />} />
                         <Route path="/kanwar-yatra-2026/stays/:slug" element={<KanwarYatraStayDetails />} />
                         <Route path="/" element={<Index />} />
-                        <Route path="/app-early-access" element={<EarlyAccess />} />
+                        <Route path="/namandarshan-app" element={<EarlyAccess />} />
+                        <Route path="/app-early-access" element={<Navigate to="/namandarshan-app" replace />} />
                         <Route
                           path="/exclusive-temple-darshan-packeges"
                           element={<ExclusivePackages />}
@@ -895,6 +896,16 @@ const App = () => {
                         <Route
                           path="/disclaimer"
                           element={<Disclaimer />}
+                        />
+                        {/* Fallback generic thank you */}
+                        <Route
+                          path="/thank-you"
+                          element={<ThankYou />}
+                        />
+                        {/* Dynamic Temple-Specific thank you */}
+                        <Route
+                          path="/:category/:slug/thank-you"
+                          element={<ThankYou />}
                         />
                         <Route
                           path="/delete-account"

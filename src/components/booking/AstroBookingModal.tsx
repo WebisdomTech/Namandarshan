@@ -123,7 +123,11 @@ const AstroBookingModal = ({ isOpen, onClose }: AstroBookingModalProps) => {
 
                 onClose();
 
-                navigate("/thank-you", {
+                const currentPath = window.location.pathname;
+                const targetUrl = (currentPath !== "/" && currentPath !== "")
+                    ? `${currentPath}/thank-you`
+                    : "/thank-you";
+                navigate(targetUrl, {
                     state: { whatsappLink, returnUrl: window.location.pathname },
                     replace: true
                 });

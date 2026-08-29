@@ -1905,6 +1905,10 @@
   ],
   "rewrites": [
     {
+      "source": "/:category/:slug/thank-you",
+      "destination": "/index.html"
+    },
+    {
       "source": "/sitemap-astro.xml",
       "destination": "https://api.namandarshan.com/sitemap-astro.xml"
     },
@@ -2305,27 +2309,99 @@
       "destination": "/index.html"
     },
     {
-      "source": "/yatra/:a",
+      "source": "/accommodation/ashram/detail/:a",
       "destination": "/index.html"
     },
     {
-      "source": "/yatra/:a/:b",
+      "source": "/accommodation/hotel/detail/:a",
       "destination": "/index.html"
     },
     {
-      "source": "/yatra/:a/:b/:c",
+      "source": "/accommodation/dharamshala/detail/:a",
       "destination": "/index.html"
     },
     {
-      "source": "/accommodation/:a",
+      "source": "/accommodation/ashram/:a/:b",
       "destination": "/index.html"
     },
     {
-      "source": "/accommodation/:a/:b",
+      "source": "/accommodation/hotel/:a/:b",
       "destination": "/index.html"
     },
     {
-      "source": "/accommodation/:a/:b/:c",
+      "source": "/accommodation/dharamshala/:a/:b",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/accommodation/ashram/:a",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/accommodation/hotel/:a",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/accommodation/dharamshala/:a",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/accommodation/ashram",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/accommodation/hotel",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/accommodation/dharamshala",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/yatra/ashrams/detail/:a",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/yatra/hotels/detail/:a",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/yatra/dharamshalas/detail/:a",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/yatra/ashrams/:a/:b",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/yatra/hotels/:a/:b",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/yatra/dharamshalas/:a/:b",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/yatra/ashrams/:a",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/yatra/hotels/:a",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/yatra/dharamshalas/:a",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/yatra/ashrams",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/yatra/hotels",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/yatra/dharamshalas",
       "destination": "/index.html"
     },
     {

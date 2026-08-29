@@ -66,15 +66,15 @@ const EarlyAccess = () => {
     }
   }, []);
 
-  const shareUrl = window.location.href;
-  const shareTitle = "Get Early Access to the NamanDarshan App! 🙏✨";
+  const shareUrl = "https://play.google.com/store/apps/details?id=com.webisdom.namandarshan&hl=en_IN";
+  const shareTitle = "Experience the NamanDarshan App! 🙏✨ Download now on Google Play.";
 
   const handleShare = async () => {
     if (navigator.share) {
       try {
         await navigator.share({
           title: shareTitle,
-          text: "Be among the first to experience the future of digital spirituality.",
+          text: "Download the NamanDarshan app now and connect with the divine like never before.",
           url: shareUrl,
         });
       } catch (err) {
@@ -119,20 +119,20 @@ const EarlyAccess = () => {
             <div className="w-full lg:w-1/2 p-6 sm:p-10 md:p-12 lg:p-16 flex flex-col justify-center bg-white relative z-10">
               
               <div className="space-y-6 max-w-lg mx-auto w-full animate-fade-in-up">
-                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-orange-100/80 text-orange-800 text-sm font-bold tracking-wide border border-orange-200 shadow-sm">
+                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-green-100/80 text-green-800 text-sm font-bold tracking-wide border border-green-200 shadow-sm">
                   <span className="relative flex h-3 w-3">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-orange-400 opacity-75"></span>
-                    <span className="relative inline-flex rounded-full h-3 w-3 bg-orange-500"></span>
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                    <span className="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
                   </span>
-                  COMING SOON
+                  NOW AVAILABLE
                 </div>
                 
                 <h1 className="font-display text-4xl sm:text-5xl font-extrabold text-gray-900 leading-[1.15] tracking-tight">
-                  Be Among the <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-600 to-amber-500">First to Experience</span> NamanDarshan
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-600 to-amber-500">Experience NamanDarshan</span> Today
                 </h1>
                 
                 <p className="text-base sm:text-lg text-gray-600 leading-relaxed font-medium">
-                  We are building the future of digital spirituality. Get exclusive early access to the NamanDarshan app before anyone else.
+                  The future of digital spirituality is here. Download the NamanDarshan app now and connect with the divine like never before.
                 </p>
 
                 <div className="flex flex-col gap-3 py-2">
@@ -150,55 +150,21 @@ const EarlyAccess = () => {
                   </div>
                 </div>
 
-                <div className="pt-2">
-                  {success ? (
-                    <div className="bg-green-50 rounded-2xl p-6 border border-green-100 text-center space-y-4 animate-fade-in">
-                      <div className="mx-auto w-14 h-14 bg-green-100 rounded-full flex items-center justify-center shadow-inner">
-                        <CheckCircle2 className="w-8 h-8 text-green-600" />
-                      </div>
-                      <h2 className="text-xl sm:text-2xl font-bold text-gray-900">{successMessage}</h2>
-                      <p className="text-green-800 font-medium text-sm sm:text-base">
-                        Thank you for joining. We'll notify you the moment the app is ready for you!
-                      </p>
-                      <Link to="/">
-                        <Button variant="outline" className="mt-4 w-full rounded-xl py-6 font-bold border-green-200 hover:bg-green-100 text-green-800">
-                          Explore NamanDarshan
-                        </Button>
-                      </Link>
+                <div className="pt-6">
+                  <a 
+                    href="https://play.google.com/store/apps/details?id=com.webisdom.namandarshan&hl=en_IN"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex w-full sm:w-auto items-center justify-center gap-4 bg-gray-900 hover:bg-black text-white px-8 py-5 rounded-2xl shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all group"
+                  >
+                    <svg viewBox="0 0 512 512" className="w-8 h-8 group-hover:scale-110 transition-transform" fill="currentColor">
+                        <path d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0zm425.2 225.6l-58.9-34.1-65.7 64.5 65.7 64.5 60.1-34.1c18-14.3 18-46.5-1.2-60.8zM104.6 499l280.8-161.2-60.1-60.1L104.6 499z"/>
+                    </svg>
+                    <div className="text-left flex flex-col justify-center">
+                        <span className="text-[10px] uppercase font-bold tracking-wider opacity-80 leading-none mb-1">Get it on</span>
+                        <span className="text-xl font-bold leading-none">Google Play</span>
                     </div>
-                  ) : (
-                    <form onSubmit={handleSubmit} className="space-y-4 relative z-20">
-                      <div className="relative group">
-                        <Input 
-                          id="email"
-                          type="email" 
-                          placeholder="Enter your email address" 
-                          value={email}
-                          onChange={(e) => setEmail(e.target.value)}
-                          required
-                          className="w-full text-base sm:text-lg py-6 sm:py-7 pl-5 sm:pl-6 pr-24 sm:pr-32 rounded-2xl border-2 border-gray-200 focus:border-orange-500 focus:ring-orange-500/20 shadow-sm transition-all bg-gray-50/50 hover:bg-white focus:bg-white"
-                          disabled={loading}
-                        />
-                        <Button 
-                          type="submit" 
-                          disabled={loading || !email}
-                          className="absolute right-2 top-2 bottom-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold px-4 sm:px-6 shadow-md shadow-orange-600/20 transition-all flex items-center justify-center"
-                        >
-                          {loading ? (
-                            <Loader2 className="w-5 h-5 animate-spin" />
-                          ) : (
-                            <>
-                              <span className="hidden sm:inline mr-2">Join</span>
-                              <ArrowRight className="w-5 h-5" />
-                            </>
-                          )}
-                        </Button>
-                      </div>
-                      <p className="text-xs text-gray-400 pl-2 font-medium">
-                        * No spam. Just important launch updates.
-                      </p>
-                    </form>
-                  )}
+                  </a>
                 </div>
 
                 {/* Share Section */}

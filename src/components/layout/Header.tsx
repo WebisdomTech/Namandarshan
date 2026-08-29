@@ -284,8 +284,8 @@ const Header = () => {
             
             {/* App Link */}
             <Link
-              to="/app-early-access"
-              className={`font-medium transition-colors ${location.pathname === "/app-early-access"
+              to="/namandarshan-app"
+              className={`font-medium transition-colors ${location.pathname === "/namandarshan-app"
                 ? "text-divine-blue font-semibold"
                 : isAtTop
                   ? "text-primary-foreground hover:text-divine-blue"
@@ -438,8 +438,8 @@ const Header = () => {
                 Sanatan Wall
               </Link>
               <Link
-                to="/app-early-access"
-                className={`text-lg font-medium py-2 px-4 ${location.pathname === "/app-early-access"
+                to="/namandarshan-app"
+                className={`text-lg font-medium py-2 px-4 ${location.pathname === "/namandarshan-app"
                   ? "text-divine-blue bg-secondary"
                   : "text-slate-800 hover:bg-secondary"
                   }`}

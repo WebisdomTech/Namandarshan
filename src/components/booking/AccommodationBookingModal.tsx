@@ -121,7 +121,11 @@ const AccommodationBookingModal = ({
                 const whatsappLink = `https://api.whatsapp.com/send/?phone=918796973199&text=${encodeURIComponent(waMessage)}&type=phone_number&app_absent=0`;
 
                 onClose();
-                navigate("/thank-you", {
+                const currentPath = window.location.pathname;
+                const targetUrl = (currentPath !== "/" && currentPath !== "")
+                    ? `${currentPath}/thank-you`
+                    : "/thank-you";
+                navigate(targetUrl, {
                     state: { whatsappLink, returnUrl: window.location.pathname },
                     replace: true
                 });
