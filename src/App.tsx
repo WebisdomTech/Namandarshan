@@ -904,6 +904,35 @@ const App = () => {
                           path="/thank-you"
                           element={<ThankYou />}
                         />
+                        {/* Explicit Category specific thank you routes to outrank /:category/:slug */}
+                        <Route
+                          path="/temples/thank-you"
+                          element={<ThankYou />}
+                        />
+                        <Route
+                          path="/yatra/thank-you"
+                          element={<ThankYou />}
+                        />
+                        <Route
+                          path="/puja/thank-you"
+                          element={<ThankYou />}
+                        />
+                        <Route
+                          path="/darshan/thank-you"
+                          element={<ThankYou />}
+                        />
+                        <Route
+                          path="/prasadam/thank-you"
+                          element={<ThankYou />}
+                        />
+                        <Route
+                          path="/accommodation/thank-you"
+                          element={<ThankYou />}
+                        />
+                        <Route
+                          path="/:category/thank-you"
+                          element={<ThankYou />}
+                        />
                         {/* Dynamic Temple-Specific thank you */}
                         <Route
                           path="/:category/:slug/thank-you"

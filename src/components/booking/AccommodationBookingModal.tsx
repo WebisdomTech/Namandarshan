@@ -122,9 +122,23 @@ const AccommodationBookingModal = ({
 
                 onClose();
                 const currentPath = window.location.pathname;
-                const targetUrl = (currentPath !== "/" && currentPath !== "")
-                    ? `${currentPath}/thank-you`
-                    : "/thank-you";
+                let targetUrl = "/thank-you";
+                
+                // If we have a specific service ID/slug, and we are not already on its page, append it
+                const specificSlug = typeof serviceId !== 'undefined' ? serviceId : (typeof slug !== 'undefined' ? slug : null);
+                
+                if (currentPath !== "/" && currentPath !== "") {
+                    if (specificSlug && !currentPath.includes(specificSlug)) {
+                        targetUrl = `${currentPath}/${specificSlug}/thank-you`;
+                    } else {
+                        targetUrl = `${currentPath}/thank-you`;
+                    }
+                } else if (specificSlug) {
+                    targetUrl = `/${specificSlug}/thank-you`;
+                }
+                
+                // Clean up double slashes just in case
+                targetUrl = targetUrl.replace(/\/\//g, '/');
                 navigate(targetUrl, {
                     state: { whatsappLink, returnUrl: window.location.pathname },
                     replace: true
