@@ -11,73 +11,6 @@ import {
     trimSegmentDashes,
 } from './ssr/path';
 
-// A Set of legacy URLs that must return 410 Gone strictly.
-// Paths are stored without trailing slashes for easier matching.
-const goneUrls = new Set([
-    "/category/news1",
-    "/news-and-events",
-    "/ttbm_guide/shamim",
-    "/search/%7Bsearch_term_string%7D/feed/rss2",
-    "/chandi-devi-temple-vip-darshan-haridwar",
-    "/malyadri-lakshmi-narasimha-swamy-temple-puja",
-    "/bhitargaon-temple-vip-darshan-kanpur",
-    "/uttarakhand-temple",
-    "/uttar-pradesh-temple",
-    "/orchid-grid-2",
-    "/lotus-grid-2",
-    "/my-trips-login",
-    "/blog/barsana-lathmar-holi-guide",
-    "/badrinath-temple-darshan-2026-timings-vip-pass",
-    "/search",
-    "/ttbm_places/alexanderplatz-alexa",
-    "/ttbm_places/rotes-rathaus-neptune-fountain",
-    "/our-accommodations",
-    "/ttbm_guide/sumon",
-    "/pandit-in-trimbakeshwar",
-    "/uttarakhand-temples",
-    "/neelkanth-mahadev-temple-vip-darshan-rishikesh",
-    "/puja-booking-online",
-    "/pandit-in-omkareshwar",
-    "/category/uncategorized",
-    "/pandit-in-ujjain",
-    "/ttbm_places/brandenburger-tor",
-    "/book-panditji",
-    "/pandit-in-deoghar",
-    "/erp-subscription",
-    "/testing",
-    "/pandit-in-rameswaram",
-    "/blog/dauji-huranga-baldeo-guide",
-    "/blog/phalen-gaon-fire-holi-guide",
-    "/blog/chhadimar-holi-gokul-guide",
-    "/register",
-    "/admin-panel",
-    "/your-booking-detail",
-    "/pandit-in-varanasi",
-    "/packages-2",
-    "/pandit-in-nashik",
-    "/pandit-in-rishikesh",
-    "/blog/padmanabhaswamy-temple-yatra",
-    "/pandit-in-yamunotri",
-    "/ttbm_places/gendarmenmarkt-taubenstr",
-    "/puja_",
-    "/product/68e36caf94276/feed",
-    "/pages",
-    "/find-2",
-    "/wp-includes/js/tinymce",
-    "/wp-json/elementskit/v1",
-    "/wp-admin/admin-ajax.php",
-    "/Effortless",
-    "/add-ons",
-    "/crm-login",
-    "/pages-2",
-    "/ttbm_tour_tag/bhimashankar-rudrabhishek-puja",
-    "/crm-logout",
-    "/wp-content/plugins/:path*",
-    "/tour",
-    "/crm-dashboard",
-    "/wp-admin/admin.php"
-]);
-
 export const config = {
     // Use a simple catch-all matcher that path-to-regexp won't choke on.
     // We'll filter out API and static assets inside the function body instead.
@@ -88,28 +21,18 @@ export const config = {
 
 export default async function middleware(request: Request) {
     const url = new URL(request.url);
+    
+    // Redirect www to non-www
+    if (url.hostname === 'www.namandarshan.com') {
+        url.hostname = 'namandarshan.com';
+        return Response.redirect(url.toString(), 301);
+    }
+
     let path = url.pathname;
 
     // Filter out internal routes, API, and static assets with extensions manually
     if (path.startsWith('/api/') || path.startsWith('/_vercel/') || path.startsWith('/assets/') || /\.[a-zA-Z0-9]+$/.test(path)) {
         return next();
-    }
-
-    // Check for 410 Gone Match
-    let cleanMatchPath = path;
-    if (cleanMatchPath !== '/' && cleanMatchPath.endsWith('/')) {
-        cleanMatchPath = cleanMatchPath.slice(0, -1);
-    }
-
-    if (goneUrls.has(cleanMatchPath)) {
-        return new Response('410 Gone - This resource has been permanently removed.', {
-            status: 410,
-            headers: {
-                'Cache-Control': 'no-store, no-cache, must-revalidate, proxy-revalidate',
-                'Pragma': 'no-cache',
-                'Expires': '0'
-            }
-        });
     }
 
     // Trim stray hyphens at the edges of each path segment. Hyphens *inside* a

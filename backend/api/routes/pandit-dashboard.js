@@ -207,6 +207,35 @@ router.put("/profile", async (req, res, next) => {
   }
 });
 
+router.post("/status", async (req, res, next) => {
+  try {
+    const session = requirePanditSession(req, res);
+    if (!session) return;
+
+    const status = ["online", "busy", "offline"].includes(req.body.status)
+      ? req.body.status
+      : "online";
+
+    const profile = await PanditProfile.findOneAndUpdate(
+      { userId: session.id },
+      { $set: { status } },
+      { new: true }
+    );
+
+    if (!profile) {
+      return res.status(404).json({ success: false, message: "Pandit profile not found." });
+    }
+
+    res.json({
+      success: true,
+      message: "Status updated.",
+      status: profile.status,
+    });
+  } catch (error) {
+    next(error);
+  }
+});
+
 function getRangeStart(range) {
   const days = RANGE_DAYS[range];
   if (!days) return null;
