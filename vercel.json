@@ -2407,6 +2407,14 @@
     {
       "source": "/nested/(.*)",
       "destination": "/index.html"
+    },
+    {
+      "source": "/namandarshan-app",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/app-early-access",
+      "destination": "/index.html"
     }
   ]
 }

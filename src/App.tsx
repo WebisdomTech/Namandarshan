@@ -124,7 +124,7 @@ const AboutUs = React.lazy(() => import("./pages/AboutUs"));
 const NewsEvents = React.lazy(() => import("./pages/NewsEvents"));
 const NewsDetail = React.lazy(() => import("./pages/NewsEvents/NewsDetail"));
 const Gallery = React.lazy(() => import("./pages/Gallery"));
-const TermsConditionsPrasadam  = React.lazy(()=> import("./pages/Prasadam/components/Terms&ConditonsPrasadam"))
+const TermsConditionsPrasadam = React.lazy(() => import("./pages/Prasadam/components/Terms&ConditonsPrasadam"))
 const TermsConditions = React.lazy(() => import("./pages/TermsConditions"));
 const PrivacyPolicy = React.lazy(() => import("./pages/PrivacyPolicy"));
 const Disclaimer = React.lazy(() => import("./pages/Disclaimer"));
@@ -284,7 +284,7 @@ const VaidyanathJyotirlinga = React.lazy(
   () => import("./pages/Blogs/TwelveJyotirlingas/VaidyanathJyotirlinga"),
 );
 
-const OmkareshwarJyotirling = React.lazy(()=>import("./pages/Blogs/TwelveJyotirlingas/OmkareshwarJyotirling"))
+const OmkareshwarJyotirling = React.lazy(() => import("./pages/Blogs/TwelveJyotirlingas/OmkareshwarJyotirling"))
 const Accommodation = React.lazy(() => import("./pages/Accommodation"));
 const AccommodationLanding = React.lazy(() => import("./pages/Accommodation/AccommodationLanding"));
 const AccommodationDetails = React.lazy(() => import("./pages/Accommodation/AccommodationDetails"));
@@ -341,659 +341,659 @@ const App = () => {
                       links are absolute, so v7 relative-splat resolution changes nothing
                       here. Opting in now silences the warning and de-risks the v7 upgrade. */}
                   <BrowserRouter future={{ v7_relativeSplatPath: true, v7_startTransition: true }}>
-                  <MetaPixelTracker />
-                  <UserActivityTracker />
-                  <ReferralTracker />
-                  <UtmTracker />
-                  <ThemeProvider defaultTheme="smart" storageKey="vite-ui-theme">
-                    <TooltipProvider>
-                    <Toaster />
-                    <Sonner />
-                    <ScrollToTop />
-                    <BackButtonListener />
-                    <FloatingActionButtons />
-                    <Suspense
-                      fallback={
-                        <div className="flex h-screen w-screen items-center justify-center">
-                          Loading...
-                        </div>
-                      }
-                    >
-                      <BookOpenBlocker>
-                        <Routes>
-                        <Route path="/kanwar-yatra" element={<KanwarYatra />} />
-                        <Route path="/kanwar-yatra-2026/routes" element={<KanwarYatraRoutes />} />
-                        <Route path="/kanwar-yatra-2026/dates" element={<KanwarYatraDates />} />
-                        <Route path="/kanwar-yatra-2026/samagri" element={<KanwarYatraSamagri />} />
-                        <Route path="/kanwar-yatra-2026/at-home-jalabhishek" element={<AtHomeJalabhishek />} />
-                        <Route path="/kanwar-yatra-2026/stays" element={<KanwarYatraStays />} />
-                        <Route path="/kanwar-yatra-2026/stays/haridwar" element={<KanwarYatraStays initialCity="Haridwar" />} />
-                        <Route path="/kanwar-yatra-2026/stays/deoghar" element={<KanwarYatraStays initialCity="Deoghar" />} />
-                        <Route path="/kanwar-yatra-2026/stays/city/:city" element={<KanwarYatraStays />} />
-                        <Route path="/kanwar-yatra-2026/stays/:slug" element={<KanwarYatraStayDetails />} />
-                        <Route path="/" element={<Index />} />
-                        <Route path="/namandarshan-app" element={<EarlyAccess />} />
-                        <Route path="/app-early-access" element={<Navigate to="/namandarshan-app" replace />} />
-                        <Route
-                          path="/exclusive-temple-darshan-packeges"
-                          element={<ExclusivePackages />}
-                        />
-                        <Route path="/referral" element={<Referral />} />
-                        <Route path="/termsandconditionprasadam" element={<TermsConditionsPrasadam />} />
-                        <Route
-                          path="/ai-yatra-planner"
-                          element={<AiYatraPlanner />}
-                        />
-                        <Route path="/daily-aarti" element={<DailyAarti />} />
-                        <Route
-                          path="/aaj-ki-tithi"
-                          element={<HinduCalendar />}
-                        />
-                        <Route
-                          path="/hindu-calendar"
-                          element={<HinduCalendar />}
-                        />
-                        <Route
-                          path="/naman-calendar"
-                          element={<HinduCalendar />}
-                        />
-                        <Route path="/ai-kundali" element={<AiKundali />} />
-                        <Route path="/ai-kundli" element={<AiKundali />} />
-                        <Route path="/AIkundali" element={<AiKundali />} />
-                        <Route
-                          path="/ai-kundali/report"
-                          element={<KundaliReport />}
-                        />
-                        <Route path="/yatra" element={<Yatra />} />
-                        <Route path="/shirdi-yatra" element={<ShirdiYatra />} />
-                        <Route
-                          path="/char-dham-yatra"
-                          element={<CharDhamYatra />}
-                        />
-                        <Route
-                          path="/kedarnath-yatra"
-                          element={<KedarnathYatra />}
-                        />
-                        <Route
-                          path="/ayodhya-yatra"
-                          element={<AyodhyaYatra />}
-                        />
-                        <Route
-                          path="/vrindavan-yatra"
-                          element={<VrindavanYatra />}
-                        />
-                        <Route
-                          path="/jagannath-yatra"
-                          element={<JagannathYatra />}
-                        />
-                        <Route
-                          path="/char-dham-yatra-helicopter-dehradun"
-                          element={<HelicopterCharDham />}
-                        />
-                          <Route
-                            path="/booking"
-                            element={<BookNowPage />}
-                          />
-                        <Route path="/temples" element={<Temples />} />
-                        <Route
-                          path="/temples/:slug"
-                          element={<TempleDetails />}
-                        />
-                        <Route
-                          path="/suggest-temple"
-                          element={<SuggestTemple />}
-                        />
-                        <Route
-                          path="/temples/new"
-                          element={<NewTemplesPage />}
-                        />
-                        <Route
-                          path="/devotee-wall"
-                          element={<DevoteeWallPage />}
-                        />
-                        <Route path="/profile" element={<ProfilePage />} />
-                        <Route path="/volunteer" element={<VolunteerPage />} />
-                        <Route path="/darshan" element={<Darshan />} />
-                        <Route
-                          path="/darshan/:slug"
-                          element={<DarshanBookingPage />}
-                        />
-                        <Route path="/nested" element={<DarshanNestedLayout />}>
-                          <Route
-                            index
-                            element={<Navigate to="temple" replace />}
-                          />
-                          <Route path="temple" element={<TempleSection />} />
-                          <Route path="darshan" element={<DarshanSection />} />
-                          <Route path="puja" element={<PujaSection />} />
-                          <Route path="chadwa" element={<ChadhavaSection />} />
-                          <Route
-                            path="prasadam"
-                            element={<PrasadamSection />}
-                          />
-                        </Route>
-
-                        <Route path="/media/aarti" element={<Navigate to="/bhajan-aarti" replace />} />
-                        <Route
-                          path="/media/aarti/:slug"
-                          element={<ParamsRedirect targetPattern="/bhajan-aarti/:slug" />}
-                        />
-                        <Route path="/bhajan-aarti" element={<Arti />}></Route>
-                        <Route
-                          path="/bhajan-aarti/:slug"
-                          element={<AartiDetails />}
-                        ></Route>
-                        <Route path="/puja" element={<Puja />} />
-                        <Route path="/puja/:slug" element={<PujaDetails />} />
-                        <Route path="/puja/booking" element={<PujaBooking />} />
-                        <Route path="/prasadam" element={<Prasadam />} />
-                        <Route
-                          path="/prasadam/:slug"
-                          element={<PrasadamDetails />}
-                        />
-                        <Route path="/cart" element={<Cart />} />
-                        <Route path="/checkout" element={<Checkout />} />
-                        <Route
-                          path="/order-confirmation"
-                          element={<OrderConfirmation />}
-                        />
-                        <Route path="/chadhava" element={<Chadhava />} />
-                        <Route
-                          path="/chadhava/:slug"
-                          element={<ChadhavaDetails />}
-                        />
-                        {/* Standalone detail pages */}
-                        <Route
-                          path="/accommodation/dharamshala/:temple_name/:dharamshala_name"
-                          element={<ParamsRedirect targetPattern="/yatra/dharamshalas/:temple_name/:dharamshala_name" />}
-                        />
-                        <Route
-                          path="/yatra/dharamshalas/:temple_name/:dharamshala_name"
-                          element={<AccommodationDetails />}
-                        />
-                        <Route
-                          path="/accommodation/hotel/:temple_name/:dharamshala_name"
-                          element={<ParamsRedirect targetPattern="/yatra/hotels/:temple_name/:dharamshala_name" />}
-                        />
-                        <Route
-                          path="/yatra/hotels/:temple_name/:dharamshala_name"
-                          element={<AccommodationDetails />}
-                        />
-                        <Route
-                          path="/accommodation/ashram/:temple_name/:dharamshala_name"
-                          element={<ParamsRedirect targetPattern="/yatra/ashrams/:temple_name/:dharamshala_name" />}
-                        />
-                        <Route
-                          path="/yatra/ashrams/:temple_name/:dharamshala_name"
-                          element={<AccommodationDetails />}
-                        />
-
-                        <Route
-                          path="/accommodation/:category/detail/:dharamshala_name"
-                          element={<AccommodationDetails />}
-                        />
-                        <Route
-                          path="/accommodation/hotel/detail/:dharamshala_name"
-                          element={<ParamsRedirect targetPattern="/yatra/hotels/detail/:dharamshala_name" />}
-                        />
-                        <Route
-                          path="/yatra/hotels/detail/:dharamshala_name"
-                          element={<AccommodationDetails />}
-                        />
-                        <Route
-                          path="/accommodation/ashram/detail/:dharamshala_name"
-                          element={<ParamsRedirect targetPattern="/yatra/ashrams/detail/:dharamshala_name" />}
-                        />
-                        <Route
-                          path="/yatra/ashrams/detail/:dharamshala_name"
-                          element={<AccommodationDetails />}
-                        />
-                        <Route
-                          path="/accommodation/dharamshala/detail/:dharamshala_name"
-                          element={<ParamsRedirect targetPattern="/yatra/dharamshalas/detail/:dharamshala_name" />}
-                        />
-                        <Route
-                          path="/yatra/dharamshalas/detail/:dharamshala_name"
-                          element={<AccommodationDetails />}
-                        />
-
-                        {/* Stays listing by city/temple pages */}
-                        <Route
-                          path="/accommodation/dharamshala/:slug"
-                          element={<ParamsRedirect targetPattern="/yatra/dharamshalas/:slug" />}
-                        />
-                        <Route
-                          path="/yatra/dharamshalas/:slug"
-                          element={<Accommodation />}
-                        />
-                        <Route
-                          path="/accommodation/hotel/:slug"
-                          element={<ParamsRedirect targetPattern="/yatra/hotels/:slug" />}
-                        />
-                        <Route
-                          path="/yatra/hotels/:slug"
-                          element={<Accommodation />}
-                        />
-                        <Route
-                          path="/accommodation/ashram/:slug"
-                          element={<ParamsRedirect targetPattern="/yatra/ashrams/:slug" />}
-                        />
-                        <Route
-                          path="/yatra/ashrams/:slug"
-                          element={<Accommodation />}
-                        />
-
-                        {/* Stays category landing pages */}
-                        <Route
-                          path="/accommodation/dharamshala"
-                          element={<Navigate to="/yatra/dharamshalas" replace />}
-                        />
-                        <Route
-                          path="/yatra/dharamshalas"
-                          element={<AccommodationLanding />}
-                        />
-                        <Route
-                          path="/accommodation/hotel"
-                          element={<Navigate to="/yatra/hotels" replace />}
-                        />
-                        <Route
-                          path="/yatra/hotels"
-                          element={<AccommodationLanding />}
-                        />
-                        <Route
-                          path="/accommodation/ashram"
-                          element={<Navigate to="/yatra/ashrams" replace />}
-                        />
-                        <Route
-                          path="/yatra/ashrams"
-                          element={<AccommodationLanding />}
-                        />
-                        <Route
-                          path="/accommodation"
-                          element={<Navigate to="/yatra/dharamshalas" replace />}
-                        />
-                        <Route
-                          path="/dharamshala"
-                          element={<Navigate to="/yatra/dharamshalas" replace />}
-                        />
-                        <Route path="/astro-naman" element={<Astro />} />
-                        <Route path="/astro-call" element={<AstroCall />} />
-                        <Route path="/astro-chat" element={<AstroChat />} />
-                        <Route path="/devotee-dashboard" element={<DevoteeDashboard />} />
-                        <Route path="/pandit-dashboard" element={<PanditDashboard />} />
-                        <Route path="/wallet" element={<Wallet />} />
-                        <Route
-                          path="/pandit-portal"
-                          element={<Navigate to="/login?mode=login&role=pandit&redirect=%2Fpandit-dashboard" replace />}
-                        />
-                        <Route
-                          path="/pandit-portal/login"
-                          element={<Navigate to="/login?mode=login&role=pandit&redirect=%2Fpandit-dashboard" replace />}
-                        />
-                        <Route
-                          path="/astro/:tab?"
-                          element={<VedicConsultants />}
-                        />
-                        <Route
-                          path="/vedic-consultants"
-                          element={<VedicConsultants />}
-                        />
-                        <Route path="/thank-you" element={<ThankYou />} />
-                        <Route path="/live-darshan" element={<LiveDarshan />} />
-                        <Route
-                          path="/live-darshan/:slug"
-                          element={<LiveDarshanDetail />}
-                        />
-                        <Route path="/my-trips" element={<MyTrips />} />
-                        <Route path="/login" element={<Login />} />
-                        <Route
-                          path="/reset-password/:token"
-                          element={<ResetPassword />}
-                        />
-
-                        {/* Blog Routes */}
-                        <Route path="/blogs" element={<Blogs />} />
-                        <Route path="/blog" element={<Blogs />} />
-                        <Route
-                          path="/consultation"
-                          element={<Consultation />}
-                        />
-                        <Route
-                          path="/blog/shirdi-yatra"
-                          element={<ShirdiYatra />}
-                        />
-                        <Route
-                          path="/blogs/legend-of-kedarnath"
-                          element={<KedarnathLegend />}
-                        />
-                        <Route
-                          path="/blogs/mysteries-of-jagannath-puri"
-                          element={<JagannathMystery />}
-                        />
-                        <Route
-                          path="/blog/kedarnath-temple-yatra-history-legend"
-                          element={<KedarnathBlog />}
-                        />
-                        <Route
-                          path="/blog/ram-mandir-ayodhya-history-darshan-guide"
-                          element={<RamMandirBlog />}
-                        />
-                        <Route
-                          path="/blog/tirupati-balaji-darshan-booking-laddu-mystery"
-                          element={<TirupatiBlog />}
-                        />
-                        <Route
-                          path="/blog/golden-temple-amritsar-history-langar-guide"
-                          element={<GoldenTempleBlog />}
-                        />
-                        <Route
-                          path="/blog/chardham-yatra-medical-tips-packing-guide"
-                          element={<ChardhamBlog />}
-                        />
-                        <Route
-                          path="/blog/kashi-vishwanath-moksha-ganga-aarti-guide"
-                          element={<KashiBlog />}
-                        />
-                        <Route
-                          path="/blog/mahakaleshwar-ujjain-jyotirlinga-bhasma-aarti"
-                          element={<MahakaleshwarBlog />}
-                        />
-                        <Route
-                          path="/blog/shirdi-sai-baba-11-vachan-promises-meaning"
-                          element={<ShirdiPromisesBlog />}
-                        />
-                        <Route
-                          path="/blog/vedic-astrology-temple-remedies"
-                          element={<VedicAstrologyBlog />}
-                        />
-                        <Route
-                          path="/blog/holi-2026-history-significance-rituals"
-                          element={<Holi2026Blog />}
-                        />
-                        <Route
-                          path="/blog/hanuman-jayanti-2026-date-puja-rituals"
-                          element={<HanumanJayanti2026Blog />}
-                        />
-                        <Route
-                          path="/blog/chaitra-navratri-2026-dates-muhurat-rituals"
-                          element={<ChaitraNavratri2026Blog />}
-                        />
-                        <Route
-                          path="/blog/krishna-janmashtami-2026-date-puja-rituals"
-                          element={<KrishnaJanmashtami2026Blog />}
-                        />
-                        <Route
-                          path="/blog/april-full-moon-2026-pink-moon-guide"
-                          element={<PinkMoon2026Blog />}
-                        />
-                        <Route
-                          path="/blog/satyanarayan-pooja-peace-positivity-guide"
-                          element={<SatyanarayanPoojaBlog />}
-                        />
-                        <Route
-                          path="/blog/vastu-shanti-puja-new-home-guide"
-                          element={<VastuShantiPujaBlog />}
-                        />
-                        <Route
-                          path="/blog/vastu-shastra-guide-home"
-                          element={<VastuShastraBlog />}
-                        />
-                        <Route
-                          path="/blog/graha-shanti-puja-planetary-balance-guide"
-                          element={<GrahaShantiPujaBlog />}
-                        />
-                        <Route
-                          path="/blog/sabarimala-case-explained-complete-story-legal-battle"
-                          element={<SabarimalaCaseBlog />}
-                        />
-                        <Route
-                          path="/blog/Everything-You-Should-Know-About-the-12-Jyotirlingas-of-Lord-Shiva-and-Their-Spiritual-Significance"
-                          element={<JyotirLing />}
-                        />
-                        <Route
-                          path="/blog/mallikarjuna-jyotirlinga"
-                          element={<MallikarjunaJyotirlinga />}
-                        ></Route>
-
-                        <Route
-                          path="/blog/omkareshwar-jyotirlinga"
-                          element={<OmkareshwarJyotirling />}
-                        ></Route>
-                        <Route
-                          path="/blog/grishneshwar-jyotirlinga"
-                          element={<GrishneshwarJyotirling />}
-                        ></Route>
-                        <Route
-                          path="/blog/rameshwaram-jyotirlinga"
-                          element={<RameshwaramJyotirlinga />}
-                        ></Route>
-                        <Route
-                          path="/blog/kashiVishwanath-jyotirlinga"
-                          element={<KashiVishwanathJyotirlinga />}
-                        ></Route>
-
-                        <Route
-                          path="/blog/phag-nimantran-barsana-holi-guide"
-                          element={<PhagNimantranBlog />}
-                        />
-                        <Route
-                          path="/blog/laddu-mar-holi-barsana-guide"
-                          element={<LadduMarHoliBlog />}
-                        />
-                        <Route
-                          path="/blog/lathmar-holi-barsana-2026-darshan-guide"
-                          element={<LathmarHoliBlog />}
-                        />
-                        <Route
-                          path="/blog/nandgaon-lathmar-holi-2026-darshan-guide"
-                          element={<NandgaonLathmarHoliBlog />}
-                        />
-                        <Route
-                          path="/blog/rangbharni-ekadashi-vrindavan-2026-darshan-guide"
-                          element={<RangbharniEkadashiBlog />}
-                        />
-                        <Route
-                          path="/blog/mathura-janmabhoomi-huranga-2026-darshan-guide"
-                          element={<MathuraJanmabhoomiBlog />}
-                        />
-                        <Route
-                          path="/blog/chhadimar-holi-gokul-2026-darshan-guide-tips"
-                          element={<GokulChhadimarHoliBlog />}
-                        />
-                        <Route
-                          path="/blog/phalen-gaon-ki-holi-2026-fire-ritual-travel-guide-tips"
-                          element={<PhalenGaonHoliBlog />}
-                        />
-                        <Route
-                          path="/blog/dauji-huranga-2026-baldeo-darshan-guide-tips"
-                          element={<DaujiHurangaBlog />}
-                        />
-                        <Route
-                          path="/blog/sun-sign-vs-moon-sign-difference"
-                          element={<SunMoonSignBlog />}
-                        />
-                        <Route
-                          path="/blog/vedic-vs-western-astrology-difference"
-                          element={<AstrologyComparisonBlog />}
-                        />
-                        <Route
-                          path="/blog/vedic-astrology-predictions-global-tensions-2026"
-                          element={<GlobalTensions2026Blog />}
-                        />
-                        <Route
-                          path="/blog/shukra-gochar-april-2026-venus-in-taurus"
-                          element={<ShukraGocharApril2026Blog />}
-                        />
-                        <Route
-                          path="/blog/bankey-bihari-temple-darshan-update-2026-reforms"
-                          element={<BankeyBihariDarshan2026Blog />}
-                        />
-                        <Route
-                          path="/blog/buddha-purnima-2026-guide"
-                          element={<BuddhaPurnima2026Blog />}
-                        />
-                        <Route
-                          path="/blog/mahakaleshwar-jyotirlinga-ujjain-guide"
-                          element={<MahakaleshwarJyotirlinga />}
-                        />
-                        <Route
-                          path="/blog/somnath-jyotirlinga-gujarat-guide"
-                          element={<SomnathJyotrilinga />}
-                        />
-                        <Route
-                          path="/blog/trimbakeshwar-jyotirlinga-nashik-guide"
-                          element={<TrimbakeshwarJyotirlinga />}
-                        />
-                        <Route
-                          path="/blog/bhimashankar-jyotirlinga-guide"
-                          element={<BhimashankarJyotirlinga />}
-                        />
-                        <Route
-                          path="/blog/kedarnath-jyotirlinga-guide"
-                          element={<KedarnathJyotirlinga />}
-                        />
-                        <Route
-                          path="/blog/nageshwar-jyotirlinga-guide"
-                          element={<NageshwarJyotirlinga />}
-                        />
-                        <Route
-                          path="/blog/vaidyanath-jyotirlinga-guide"
-                          element={<VaidyanathJyotirlinga />}
-                        />
-                        <Route path="/blog/:slug" element={<BlogTemplate />} />
-                        <Route path="/zodiac-signs" element={<ZodiacSigns />} />
-                        <Route
-                          path="/zodiac-signs/:slug"
-                          element={<ZodiacSignDetail />}
-                        />
-
-                        <Route path="/game" element={<Game />} />
-                        <Route
-                          path="/mahashivratari"
-                          element={<Mahashivratri />}
-                        />
-                        <Route
-                          path="/international-temples"
-                          element={<InternationalTemple />}
-                        />
-                        <Route
-                          path="/international-temples/:slug"
-                          element={<InternationalTemple />}
-                        />
-                        <Route path="/about-us" element={<AboutUs />} />
-                        <Route path="/news-events" element={<NewsEvents />} />
-                        <Route
-                          path="/news-events/:slug"
-                          element={<NewsDetail />}
-                        />
-                        <Route path="/gallery" element={<Gallery />} />
-                        <Route
-                          path="/terms-conditions"
-                          element={<TermsConditions />}
-                        />
-                        <Route
-                          path="/privacy-policy"
-                          element={<PrivacyPolicy />}
-                        />
-                        <Route
-                          path="/disclaimer"
-                          element={<Disclaimer />}
-                        />
-                        {/* Fallback generic thank you */}
-                        <Route
-                          path="/thank-you"
-                          element={<ThankYou />}
-                        />
-                        {/* Explicit Category specific thank you routes to outrank /:category/:slug */}
-                        <Route
-                          path="/temples/thank-you"
-                          element={<ThankYou />}
-                        />
-                        <Route
-                          path="/yatra/thank-you"
-                          element={<ThankYou />}
-                        />
-                        <Route
-                          path="/puja/thank-you"
-                          element={<ThankYou />}
-                        />
-                        <Route
-                          path="/darshan/thank-you"
-                          element={<ThankYou />}
-                        />
-                        <Route
-                          path="/prasadam/thank-you"
-                          element={<ThankYou />}
-                        />
-                        <Route
-                          path="/accommodation/thank-you"
-                          element={<ThankYou />}
-                        />
-                        <Route
-                          path="/:category/thank-you"
-                          element={<ThankYou />}
-                        />
-                        {/* Dynamic Temple-Specific thank you */}
-                        <Route
-                          path="/:category/:slug/thank-you"
-                          element={<ThankYou />}
-                        />
-                        <Route
-                          path="/delete-account"
-                          element={<DeleteAccount />}
-                        />
-                        <Route
-                          path="/crm"
-                          element={
-                            <ExternalRedirect url={`${AMPLIFY_URL}/crm`} />
+                    <MetaPixelTracker />
+                    <UserActivityTracker />
+                    <ReferralTracker />
+                    <UtmTracker />
+                    <ThemeProvider defaultTheme="smart" storageKey="vite-ui-theme">
+                      <TooltipProvider>
+                        <Toaster />
+                        <Sonner />
+                        <ScrollToTop />
+                        <BackButtonListener />
+                        <FloatingActionButtons />
+                        <Suspense
+                          fallback={
+                            <div className="flex h-screen w-screen items-center justify-center">
+                              Loading...
+                            </div>
                           }
-                        />
-                        <Route
-                          path="/admin"
-                          element={
-                            <ExternalRedirect url={`${AMPLIFY_URL}/admin`} />
-                          }
-                        />
-                        <Route
-                          path="/admin/login"
-                          element={
-                            <ExternalRedirect
-                              url={`${AMPLIFY_URL}/admin/login`}
-                            />
-                          }
-                        />
-                        <Route
-                          path="/pandit-portal"
-                          element={
-                            <ExternalRedirect
-                              url={`${AMPLIFY_URL}/pandit-portal`}
-                            />
-                          }
-                        />
-                        <Route
-                          path="/pandit-portal/login"
-                          element={
-                            <ExternalRedirect
-                              url={`${AMPLIFY_URL}/pandit-portal/login`}
-                            />
-                          }
-                        />
-                        <Route
-                          path="/pandit-portal-admin"
-                          element={
-                            <ExternalRedirect
-                              url={`${AMPLIFY_URL}/pandit-portal-admin`}
-                            />
-                          }
-                        />
-                         <Route path="/404" element={<NotFound />} />
-                         <Route path="*" element={<NotFound />} />
-                        </Routes>
-                      </BookOpenBlocker>
-                    </Suspense>
-                  </TooltipProvider>
-                </ThemeProvider>
-                </BrowserRouter>
+                        >
+                          <BookOpenBlocker>
+                            <Routes>
+                              <Route path="/kanwar-yatra" element={<KanwarYatra />} />
+                              <Route path="/kanwar-yatra-2026/routes" element={<KanwarYatraRoutes />} />
+                              <Route path="/kanwar-yatra-2026/dates" element={<KanwarYatraDates />} />
+                              <Route path="/kanwar-yatra-2026/samagri" element={<KanwarYatraSamagri />} />
+                              <Route path="/kanwar-yatra-2026/at-home-jalabhishek" element={<AtHomeJalabhishek />} />
+                              <Route path="/kanwar-yatra-2026/stays" element={<KanwarYatraStays />} />
+                              <Route path="/kanwar-yatra-2026/stays/haridwar" element={<KanwarYatraStays initialCity="Haridwar" />} />
+                              <Route path="/kanwar-yatra-2026/stays/deoghar" element={<KanwarYatraStays initialCity="Deoghar" />} />
+                              <Route path="/kanwar-yatra-2026/stays/city/:city" element={<KanwarYatraStays />} />
+                              <Route path="/kanwar-yatra-2026/stays/:slug" element={<KanwarYatraStayDetails />} />
+                              <Route path="/" element={<Index />} />
+                              <Route path="/namandarshan-app" element={<EarlyAccess />} />
+                              <Route path="/app-early-access" element={<Navigate to="/namandarshan-app" replace />} />
+                              <Route
+                                path="/exclusive-temple-darshan-packeges"
+                                element={<ExclusivePackages />}
+                              />
+                              <Route path="/referral" element={<Referral />} />
+                              <Route path="/termsandconditionprasadam" element={<TermsConditionsPrasadam />} />
+                              <Route
+                                path="/ai-yatra-planner"
+                                element={<AiYatraPlanner />}
+                              />
+                              <Route path="/daily-aarti" element={<DailyAarti />} />
+                              <Route
+                                path="/aaj-ki-tithi"
+                                element={<HinduCalendar />}
+                              />
+                              <Route
+                                path="/hindu-calendar"
+                                element={<HinduCalendar />}
+                              />
+                              <Route
+                                path="/naman-calendar"
+                                element={<HinduCalendar />}
+                              />
+                              <Route path="/ai-kundali" element={<AiKundali />} />
+                              <Route path="/ai-kundli" element={<AiKundali />} />
+                              <Route path="/AIkundali" element={<AiKundali />} />
+                              <Route
+                                path="/ai-kundali/report"
+                                element={<KundaliReport />}
+                              />
+                              <Route path="/yatra" element={<Yatra />} />
+                              <Route path="/shirdi-yatra" element={<ShirdiYatra />} />
+                              <Route
+                                path="/char-dham-yatra"
+                                element={<CharDhamYatra />}
+                              />
+                              <Route
+                                path="/kedarnath-yatra"
+                                element={<KedarnathYatra />}
+                              />
+                              <Route
+                                path="/ayodhya-yatra"
+                                element={<AyodhyaYatra />}
+                              />
+                              <Route
+                                path="/vrindavan-yatra"
+                                element={<VrindavanYatra />}
+                              />
+                              <Route
+                                path="/jagannath-yatra"
+                                element={<JagannathYatra />}
+                              />
+                              <Route
+                                path="/char-dham-yatra-helicopter-dehradun"
+                                element={<HelicopterCharDham />}
+                              />
+                              <Route
+                                path="/booking"
+                                element={<BookNowPage />}
+                              />
+                              <Route path="/temples" element={<Temples />} />
+                              <Route
+                                path="/temples/:slug"
+                                element={<TempleDetails />}
+                              />
+                              <Route
+                                path="/suggest-temple"
+                                element={<SuggestTemple />}
+                              />
+                              <Route
+                                path="/temples/new"
+                                element={<NewTemplesPage />}
+                              />
+                              <Route
+                                path="/devotee-wall"
+                                element={<DevoteeWallPage />}
+                              />
+                              <Route path="/profile" element={<ProfilePage />} />
+                              <Route path="/volunteer" element={<VolunteerPage />} />
+                              <Route path="/darshan" element={<Darshan />} />
+                              <Route
+                                path="/darshan/:slug"
+                                element={<DarshanBookingPage />}
+                              />
+                              <Route path="/nested" element={<DarshanNestedLayout />}>
+                                <Route
+                                  index
+                                  element={<Navigate to="temple" replace />}
+                                />
+                                <Route path="temple" element={<TempleSection />} />
+                                <Route path="darshan" element={<DarshanSection />} />
+                                <Route path="puja" element={<PujaSection />} />
+                                <Route path="chadwa" element={<ChadhavaSection />} />
+                                <Route
+                                  path="prasadam"
+                                  element={<PrasadamSection />}
+                                />
+                              </Route>
+
+                              <Route path="/media/aarti" element={<Navigate to="/bhajan-aarti" replace />} />
+                              <Route
+                                path="/media/aarti/:slug"
+                                element={<ParamsRedirect targetPattern="/bhajan-aarti/:slug" />}
+                              />
+                              <Route path="/bhajan-aarti" element={<Arti />}></Route>
+                              <Route
+                                path="/bhajan-aarti/:slug"
+                                element={<AartiDetails />}
+                              ></Route>
+                              <Route path="/puja" element={<Puja />} />
+                              <Route path="/puja/:slug" element={<PujaDetails />} />
+                              <Route path="/puja/booking" element={<PujaBooking />} />
+                              <Route path="/prasadam" element={<Prasadam />} />
+                              <Route
+                                path="/prasadam/:slug"
+                                element={<PrasadamDetails />}
+                              />
+                              <Route path="/cart" element={<Cart />} />
+                              <Route path="/checkout" element={<Checkout />} />
+                              <Route
+                                path="/order-confirmation"
+                                element={<OrderConfirmation />}
+                              />
+                              <Route path="/chadhava" element={<Chadhava />} />
+                              <Route
+                                path="/chadhava/:slug"
+                                element={<ChadhavaDetails />}
+                              />
+                              {/* Standalone detail pages */}
+                              <Route
+                                path="/accommodation/dharamshala/:temple_name/:dharamshala_name"
+                                element={<ParamsRedirect targetPattern="/yatra/dharamshalas/:temple_name/:dharamshala_name" />}
+                              />
+                              <Route
+                                path="/yatra/dharamshalas/:temple_name/:dharamshala_name"
+                                element={<AccommodationDetails />}
+                              />
+                              <Route
+                                path="/accommodation/hotel/:temple_name/:dharamshala_name"
+                                element={<ParamsRedirect targetPattern="/yatra/hotels/:temple_name/:dharamshala_name" />}
+                              />
+                              <Route
+                                path="/yatra/hotels/:temple_name/:dharamshala_name"
+                                element={<AccommodationDetails />}
+                              />
+                              <Route
+                                path="/accommodation/ashram/:temple_name/:dharamshala_name"
+                                element={<ParamsRedirect targetPattern="/yatra/ashrams/:temple_name/:dharamshala_name" />}
+                              />
+                              <Route
+                                path="/yatra/ashrams/:temple_name/:dharamshala_name"
+                                element={<AccommodationDetails />}
+                              />
+
+                              <Route
+                                path="/accommodation/:category/detail/:dharamshala_name"
+                                element={<AccommodationDetails />}
+                              />
+                              <Route
+                                path="/accommodation/hotel/detail/:dharamshala_name"
+                                element={<ParamsRedirect targetPattern="/yatra/hotels/detail/:dharamshala_name" />}
+                              />
+                              <Route
+                                path="/yatra/hotels/detail/:dharamshala_name"
+                                element={<AccommodationDetails />}
+                              />
+                              <Route
+                                path="/accommodation/ashram/detail/:dharamshala_name"
+                                element={<ParamsRedirect targetPattern="/yatra/ashrams/detail/:dharamshala_name" />}
+                              />
+                              <Route
+                                path="/yatra/ashrams/detail/:dharamshala_name"
+                                element={<AccommodationDetails />}
+                              />
+                              <Route
+                                path="/accommodation/dharamshala/detail/:dharamshala_name"
+                                element={<ParamsRedirect targetPattern="/yatra/dharamshalas/detail/:dharamshala_name" />}
+                              />
+                              <Route
+                                path="/yatra/dharamshalas/detail/:dharamshala_name"
+                                element={<AccommodationDetails />}
+                              />
+
+                              {/* Stays listing by city/temple pages */}
+                              <Route
+                                path="/accommodation/dharamshala/:slug"
+                                element={<ParamsRedirect targetPattern="/yatra/dharamshalas/:slug" />}
+                              />
+                              <Route
+                                path="/yatra/dharamshalas/:slug"
+                                element={<Accommodation />}
+                              />
+                              <Route
+                                path="/accommodation/hotel/:slug"
+                                element={<ParamsRedirect targetPattern="/yatra/hotels/:slug" />}
+                              />
+                              <Route
+                                path="/yatra/hotels/:slug"
+                                element={<Accommodation />}
+                              />
+                              <Route
+                                path="/accommodation/ashram/:slug"
+                                element={<ParamsRedirect targetPattern="/yatra/ashrams/:slug" />}
+                              />
+                              <Route
+                                path="/yatra/ashrams/:slug"
+                                element={<Accommodation />}
+                              />
+
+                              {/* Stays category landing pages */}
+                              <Route
+                                path="/accommodation/dharamshala"
+                                element={<Navigate to="/yatra/dharamshalas" replace />}
+                              />
+                              <Route
+                                path="/yatra/dharamshalas"
+                                element={<AccommodationLanding />}
+                              />
+                              <Route
+                                path="/accommodation/hotel"
+                                element={<Navigate to="/yatra/hotels" replace />}
+                              />
+                              <Route
+                                path="/yatra/hotels"
+                                element={<AccommodationLanding />}
+                              />
+                              <Route
+                                path="/accommodation/ashram"
+                                element={<Navigate to="/yatra/ashrams" replace />}
+                              />
+                              <Route
+                                path="/yatra/ashrams"
+                                element={<AccommodationLanding />}
+                              />
+                              <Route
+                                path="/accommodation"
+                                element={<Navigate to="/yatra/dharamshalas" replace />}
+                              />
+                              <Route
+                                path="/dharamshala"
+                                element={<Navigate to="/yatra/dharamshalas" replace />}
+                              />
+                              <Route path="/astro-naman" element={<Astro />} />
+                              <Route path="/astro-call" element={<AstroCall />} />
+                              <Route path="/astro-chat" element={<AstroChat />} />
+                              <Route path="/devotee-dashboard" element={<DevoteeDashboard />} />
+                              <Route path="/pandit-dashboard" element={<PanditDashboard />} />
+                              <Route path="/wallet" element={<Wallet />} />
+                              <Route
+                                path="/pandit-portal"
+                                element={<Navigate to="/login?mode=login&role=pandit&redirect=%2Fpandit-dashboard" replace />}
+                              />
+                              <Route
+                                path="/pandit-portal/login"
+                                element={<Navigate to="/login?mode=login&role=pandit&redirect=%2Fpandit-dashboard" replace />}
+                              />
+                              <Route
+                                path="/astro/:tab?"
+                                element={<VedicConsultants />}
+                              />
+                              <Route
+                                path="/vedic-consultants"
+                                element={<VedicConsultants />}
+                              />
+                              <Route path="/thank-you" element={<ThankYou />} />
+                              <Route path="/live-darshan" element={<LiveDarshan />} />
+                              <Route
+                                path="/live-darshan/:slug"
+                                element={<LiveDarshanDetail />}
+                              />
+                              <Route path="/my-trips" element={<MyTrips />} />
+                              <Route path="/login" element={<Login />} />
+                              <Route
+                                path="/reset-password/:token"
+                                element={<ResetPassword />}
+                              />
+
+                              {/* Blog Routes */}
+                              <Route path="/blogs" element={<Blogs />} />
+                              <Route path="/blog" element={<Blogs />} />
+                              <Route
+                                path="/consultation"
+                                element={<Consultation />}
+                              />
+                              <Route
+                                path="/blog/shirdi-yatra"
+                                element={<ShirdiYatra />}
+                              />
+                              <Route
+                                path="/blogs/legend-of-kedarnath"
+                                element={<KedarnathLegend />}
+                              />
+                              <Route
+                                path="/blogs/mysteries-of-jagannath-puri"
+                                element={<JagannathMystery />}
+                              />
+                              <Route
+                                path="/blog/kedarnath-temple-yatra-history-legend"
+                                element={<KedarnathBlog />}
+                              />
+                              <Route
+                                path="/blog/ram-mandir-ayodhya-history-darshan-guide"
+                                element={<RamMandirBlog />}
+                              />
+                              <Route
+                                path="/blog/tirupati-balaji-darshan-booking-laddu-mystery"
+                                element={<TirupatiBlog />}
+                              />
+                              <Route
+                                path="/blog/golden-temple-amritsar-history-langar-guide"
+                                element={<GoldenTempleBlog />}
+                              />
+                              <Route
+                                path="/blog/chardham-yatra-medical-tips-packing-guide"
+                                element={<ChardhamBlog />}
+                              />
+                              <Route
+                                path="/blog/kashi-vishwanath-moksha-ganga-aarti-guide"
+                                element={<KashiBlog />}
+                              />
+                              <Route
+                                path="/blog/mahakaleshwar-ujjain-jyotirlinga-bhasma-aarti"
+                                element={<MahakaleshwarBlog />}
+                              />
+                              <Route
+                                path="/blog/shirdi-sai-baba-11-vachan-promises-meaning"
+                                element={<ShirdiPromisesBlog />}
+                              />
+                              <Route
+                                path="/blog/vedic-astrology-temple-remedies"
+                                element={<VedicAstrologyBlog />}
+                              />
+                              <Route
+                                path="/blog/holi-2026-history-significance-rituals"
+                                element={<Holi2026Blog />}
+                              />
+                              <Route
+                                path="/blog/hanuman-jayanti-2026-date-puja-rituals"
+                                element={<HanumanJayanti2026Blog />}
+                              />
+                              <Route
+                                path="/blog/chaitra-navratri-2026-dates-muhurat-rituals"
+                                element={<ChaitraNavratri2026Blog />}
+                              />
+                              <Route
+                                path="/blog/krishna-janmashtami-2026-date-puja-rituals"
+                                element={<KrishnaJanmashtami2026Blog />}
+                              />
+                              <Route
+                                path="/blog/april-full-moon-2026-pink-moon-guide"
+                                element={<PinkMoon2026Blog />}
+                              />
+                              <Route
+                                path="/blog/satyanarayan-pooja-peace-positivity-guide"
+                                element={<SatyanarayanPoojaBlog />}
+                              />
+                              <Route
+                                path="/blog/vastu-shanti-puja-new-home-guide"
+                                element={<VastuShantiPujaBlog />}
+                              />
+                              <Route
+                                path="/blog/vastu-shastra-guide-home"
+                                element={<VastuShastraBlog />}
+                              />
+                              <Route
+                                path="/blog/graha-shanti-puja-planetary-balance-guide"
+                                element={<GrahaShantiPujaBlog />}
+                              />
+                              <Route
+                                path="/blog/sabarimala-case-explained-complete-story-legal-battle"
+                                element={<SabarimalaCaseBlog />}
+                              />
+                              <Route
+                                path="/blog/Everything-You-Should-Know-About-the-12-Jyotirlingas-of-Lord-Shiva-and-Their-Spiritual-Significance"
+                                element={<JyotirLing />}
+                              />
+                              <Route
+                                path="/blog/mallikarjuna-jyotirlinga"
+                                element={<MallikarjunaJyotirlinga />}
+                              ></Route>
+
+                              <Route
+                                path="/blog/omkareshwar-jyotirlinga"
+                                element={<OmkareshwarJyotirling />}
+                              ></Route>
+                              <Route
+                                path="/blog/grishneshwar-jyotirlinga"
+                                element={<GrishneshwarJyotirling />}
+                              ></Route>
+                              <Route
+                                path="/blog/rameshwaram-jyotirlinga"
+                                element={<RameshwaramJyotirlinga />}
+                              ></Route>
+                              <Route
+                                path="/blog/kashiVishwanath-jyotirlinga"
+                                element={<KashiVishwanathJyotirlinga />}
+                              ></Route>
+
+                              <Route
+                                path="/blog/phag-nimantran-barsana-holi-guide"
+                                element={<PhagNimantranBlog />}
+                              />
+                              <Route
+                                path="/blog/laddu-mar-holi-barsana-guide"
+                                element={<LadduMarHoliBlog />}
+                              />
+                              <Route
+                                path="/blog/lathmar-holi-barsana-2026-darshan-guide"
+                                element={<LathmarHoliBlog />}
+                              />
+                              <Route
+                                path="/blog/nandgaon-lathmar-holi-2026-darshan-guide"
+                                element={<NandgaonLathmarHoliBlog />}
+                              />
+                              <Route
+                                path="/blog/rangbharni-ekadashi-vrindavan-2026-darshan-guide"
+                                element={<RangbharniEkadashiBlog />}
+                              />
+                              <Route
+                                path="/blog/mathura-janmabhoomi-huranga-2026-darshan-guide"
+                                element={<MathuraJanmabhoomiBlog />}
+                              />
+                              <Route
+                                path="/blog/chhadimar-holi-gokul-2026-darshan-guide-tips"
+                                element={<GokulChhadimarHoliBlog />}
+                              />
+                              <Route
+                                path="/blog/phalen-gaon-ki-holi-2026-fire-ritual-travel-guide-tips"
+                                element={<PhalenGaonHoliBlog />}
+                              />
+                              <Route
+                                path="/blog/dauji-huranga-2026-baldeo-darshan-guide-tips"
+                                element={<DaujiHurangaBlog />}
+                              />
+                              <Route
+                                path="/blog/sun-sign-vs-moon-sign-difference"
+                                element={<SunMoonSignBlog />}
+                              />
+                              <Route
+                                path="/blog/vedic-vs-western-astrology-difference"
+                                element={<AstrologyComparisonBlog />}
+                              />
+                              <Route
+                                path="/blog/vedic-astrology-predictions-global-tensions-2026"
+                                element={<GlobalTensions2026Blog />}
+                              />
+                              <Route
+                                path="/blog/shukra-gochar-april-2026-venus-in-taurus"
+                                element={<ShukraGocharApril2026Blog />}
+                              />
+                              <Route
+                                path="/blog/bankey-bihari-temple-darshan-update-2026-reforms"
+                                element={<BankeyBihariDarshan2026Blog />}
+                              />
+                              <Route
+                                path="/blog/buddha-purnima-2026-guide"
+                                element={<BuddhaPurnima2026Blog />}
+                              />
+                              <Route
+                                path="/blog/mahakaleshwar-jyotirlinga-ujjain-guide"
+                                element={<MahakaleshwarJyotirlinga />}
+                              />
+                              <Route
+                                path="/blog/somnath-jyotirlinga-gujarat-guide"
+                                element={<SomnathJyotrilinga />}
+                              />
+                              <Route
+                                path="/blog/trimbakeshwar-jyotirlinga-nashik-guide"
+                                element={<TrimbakeshwarJyotirlinga />}
+                              />
+                              <Route
+                                path="/blog/bhimashankar-jyotirlinga-guide"
+                                element={<BhimashankarJyotirlinga />}
+                              />
+                              <Route
+                                path="/blog/kedarnath-jyotirlinga-guide"
+                                element={<KedarnathJyotirlinga />}
+                              />
+                              <Route
+                                path="/blog/nageshwar-jyotirlinga-guide"
+                                element={<NageshwarJyotirlinga />}
+                              />
+                              <Route
+                                path="/blog/vaidyanath-jyotirlinga-guide"
+                                element={<VaidyanathJyotirlinga />}
+                              />
+                              <Route path="/blog/:slug" element={<BlogTemplate />} />
+                              <Route path="/zodiac-signs" element={<ZodiacSigns />} />
+                              <Route
+                                path="/zodiac-signs/:slug"
+                                element={<ZodiacSignDetail />}
+                              />
+
+                              <Route path="/game" element={<Game />} />
+                              <Route
+                                path="/mahashivratari"
+                                element={<Mahashivratri />}
+                              />
+                              <Route
+                                path="/international-temples"
+                                element={<InternationalTemple />}
+                              />
+                              <Route
+                                path="/international-temples/:slug"
+                                element={<InternationalTemple />}
+                              />
+                              <Route path="/about-us" element={<AboutUs />} />
+                              <Route path="/news-events" element={<NewsEvents />} />
+                              <Route
+                                path="/news-events/:slug"
+                                element={<NewsDetail />}
+                              />
+                              <Route path="/gallery" element={<Gallery />} />
+                              <Route
+                                path="/terms-conditions"
+                                element={<TermsConditions />}
+                              />
+                              <Route
+                                path="/privacy-policy"
+                                element={<PrivacyPolicy />}
+                              />
+                              <Route
+                                path="/disclaimer"
+                                element={<Disclaimer />}
+                              />
+                              {/* Fallback generic thank you */}
+                              <Route
+                                path="/thank-you"
+                                element={<ThankYou />}
+                              />
+                              {/* Explicit Category specific thank you routes to outrank /:category/:slug */}
+                              <Route
+                                path="/temples/thank-you"
+                                element={<ThankYou />}
+                              />
+                              <Route
+                                path="/yatra/thank-you"
+                                element={<ThankYou />}
+                              />
+                              <Route
+                                path="/puja/thank-you"
+                                element={<ThankYou />}
+                              />
+                              <Route
+                                path="/darshan/thank-you"
+                                element={<ThankYou />}
+                              />
+                              <Route
+                                path="/prasadam/thank-you"
+                                element={<ThankYou />}
+                              />
+                              <Route
+                                path="/accommodation/thank-you"
+                                element={<ThankYou />}
+                              />
+                              <Route
+                                path="/:category/thank-you"
+                                element={<ThankYou />}
+                              />
+                              {/* Dynamic Temple-Specific thank you */}
+                              <Route
+                                path="/:category/:slug/thank-you"
+                                element={<ThankYou />}
+                              />
+                              <Route
+                                path="/delete-account"
+                                element={<DeleteAccount />}
+                              />
+                              <Route
+                                path="/crm"
+                                element={
+                                  <ExternalRedirect url={`${AMPLIFY_URL}/crm`} />
+                                }
+                              />
+                              <Route
+                                path="/admin"
+                                element={
+                                  <ExternalRedirect url={`${AMPLIFY_URL}/admin`} />
+                                }
+                              />
+                              <Route
+                                path="/admin/login"
+                                element={
+                                  <ExternalRedirect
+                                    url={`${AMPLIFY_URL}/admin/login`}
+                                  />
+                                }
+                              />
+                              <Route
+                                path="/pandit-portal"
+                                element={
+                                  <ExternalRedirect
+                                    url={`${AMPLIFY_URL}/pandit-portal`}
+                                  />
+                                }
+                              />
+                              <Route
+                                path="/pandit-portal/login"
+                                element={
+                                  <ExternalRedirect
+                                    url={`${AMPLIFY_URL}/pandit-portal/login`}
+                                  />
+                                }
+                              />
+                              <Route
+                                path="/pandit-portal-admin"
+                                element={
+                                  <ExternalRedirect
+                                    url={`${AMPLIFY_URL}/pandit-portal-admin`}
+                                  />
+                                }
+                              />
+                              <Route path="/404" element={<NotFound />} />
+                              <Route path="*" element={<NotFound />} />
+                            </Routes>
+                          </BookOpenBlocker>
+                        </Suspense>
+                      </TooltipProvider>
+                    </ThemeProvider>
+                  </BrowserRouter>
                 </CartProvider>
               </WalletProvider>
             </SocketProvider>
