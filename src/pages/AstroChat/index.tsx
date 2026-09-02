@@ -94,18 +94,25 @@ const getFinalizedDebitAmount = (result?: FinalizeWalletSessionResponse | null) 
 const getErrorMessage = (error: unknown, fallback: string) =>
   error instanceof Error ? error.message : fallback;
 
-const AstroChat = () => {
+export interface AstroChatProps {
+  initialState?: any;
+  embedded?: boolean;
+  onExit?: () => void;
+}
+
+const AstroChat = ({ initialState, embedded = false, onExit }: AstroChatProps = {}) => {
   const navigate = useNavigate();
   const location = useLocation();
+  const state = initialState || location.state || {};
   const { socket, isConnected } = useSocket();
   const { user } = useAuth();
   const { balance, isLoading: isWalletLoading, refreshBalance } = useWallet();
   const hasWalletBalance = canStartConsultation(balance, user);
   const isPandit = ["pandit", "astrologer"].includes(user?.role || "");
-  const isFirstChat = location.state?.isFreeSession || (!user || (user as any).hasUsedFreeChat !== true);
+  const isFirstChat = state?.isFreeSession || (!user || (user as any).hasUsedFreeChat !== true);
 
   const astrologer = useMemo(() => {
-    const stateAstrologer = location.state?.astrologer || {};
+    const stateAstrologer = state?.astrologer || {};
     return {
       id: String(stateAstrologer.id || stateAstrologer.userId || ""),
       name: stateAstrologer.name || stateAstrologer.displayName || "Pandit",
@@ -113,19 +120,19 @@ const AstroChat = () => {
       image: stateAstrologer.image || stateAstrologer.avatar || DEFAULT_AVATAR,
       price: stateAstrologer.price || stateAstrologer.pricePerMinute || 0,
     };
-  }, [location.state?.astrologer]);
+  }, [state?.astrologer]);
 
   const devotee = useMemo(() => {
-    const stateDevotee = location.state?.devotee || {};
+    const stateDevotee = state?.devotee || {};
     return {
-      name: stateDevotee.name || stateDevotee.displayName || location.state?.customerName || "Devotee",
+      name: stateDevotee.name || stateDevotee.displayName || state?.customerName || "Devotee",
       avatar: stateDevotee.avatar || stateDevotee.image || DEFAULT_AVATAR,
       image: stateDevotee.image || stateDevotee.avatar || DEFAULT_AVATAR,
     };
-  }, [location.state?.customerName, location.state?.devotee]);
+  }, [state?.customerName, state?.devotee]);
 
-  const routeBookingId = String(location.state?.bookingId || "");
-  const initialSessionSeconds = Number(location.state?.durationSeconds || DEFAULT_SESSION_SECONDS);
+  const routeBookingId = String(state?.bookingId || "");
+  const initialSessionSeconds = Number(state?.durationSeconds || DEFAULT_SESSION_SECONDS);
   const [resolvedDevotee, setResolvedDevotee] = useState(devotee);
   const [activeBookingId, setActiveBookingId] = useState(routeBookingId);
   const [effectiveSessionSeconds, setEffectiveSessionSeconds] = useState(initialSessionSeconds);
@@ -139,8 +146,8 @@ const AstroChat = () => {
     },
   ]);
   const [message, setMessage] = useState("");
-  const [isFreeSession, setIsFreeSession] = useState(Boolean(location.state?.isFreeSession));
-  const [isSessionLoaded, setIsSessionLoaded] = useState(isPandit || Boolean(location.state?.isFreeSession));
+  const [isFreeSession, setIsFreeSession] = useState(Boolean(state?.isFreeSession));
+  const [isSessionLoaded, setIsSessionLoaded] = useState(isPandit || Boolean(state?.isFreeSession));
   const [sessionEnded, setSessionEnded] = useState(false);
   const [showRecharge, setShowRecharge] = useState(false);
   const [isFreeChatExpired, setIsFreeChatExpired] = useState(false);
@@ -161,11 +168,16 @@ const AstroChat = () => {
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
 
   const roomId =
-    location.state?.roomId ||
+    state?.roomId ||
     activeBookingId ||
     `room-${astrologer.id || "pandit"}-${user?._id || "guest"}`;
   const senderRole: "user" | "astro" = isPandit ? "astro" : "user";
   const chatHeaderPerson = isPandit ? resolvedDevotee : astrologer;
+
+  const handleExitNav = useCallback(() => {
+    if (embedded && onExit) onExit();
+    else navigate(isPandit ? "/pandit-dashboard" : "/devotee-dashboard", { replace: true });
+  }, [embedded, onExit, navigate, isPandit]);
 
   useEffect(() => {
     setResolvedDevotee(devotee);
@@ -284,7 +296,7 @@ const AstroChat = () => {
         console.error("[AstroChat] Failed to load booking devotee:", error);
         if (!cancelled) {
           toast.error(error instanceof Error ? error.message : "Unable to join this chat.");
-          navigate("/pandit-dashboard", { replace: true });
+          handleExitNav();
         }
       } finally {
         if (!cancelled) setIsSessionLoaded(true);
@@ -296,7 +308,7 @@ const AstroChat = () => {
     return () => {
       cancelled = true;
     };
-  }, [activeBookingId, isPandit, navigate]);
+  }, [activeBookingId, isPandit]);
 
   const finalizeSession = useCallback(async ({ showToast = false }: { showToast?: boolean } = {}) => {
     if (hasFinalizedRef.current) return null;
@@ -505,7 +517,8 @@ const AstroChat = () => {
       toast.error(payload.message || "Pandit did not join within 1 minute. This chat has ended.");
 
       if (isPandit) {
-        navigate("/pandit-dashboard", { replace: true });
+        if (embedded && onExit) onExit();
+        else navigate("/pandit-dashboard", { replace: true });
       }
     };
 
@@ -543,7 +556,8 @@ const AstroChat = () => {
       toast.message(payload.message || "This consultation has ended.");
 
       if (isPandit) {
-        navigate("/pandit-dashboard", { replace: true });
+        if (embedded && onExit) onExit();
+        else navigate("/pandit-dashboard", { replace: true });
       }
     };
 
@@ -698,7 +712,8 @@ const AstroChat = () => {
     if (result) {
       setSessionEnded(true);
       if (isPandit) {
-        navigate("/pandit-dashboard", { replace: true });
+        if (embedded && onExit) onExit();
+        else navigate("/pandit-dashboard", { replace: true });
       }
     }
     setIsEndingSession(false);
@@ -734,17 +749,79 @@ const AstroChat = () => {
     }
   };
 
-  return (
-    <div className="flex h-screen flex-col overflow-hidden bg-gray-100">
-      <Header />
+  const handleContinueChat = async () => {
+    if (isPandit) return;
 
-      <main className="container mx-auto flex min-h-0 flex-1 flex-col px-3 pb-3 pt-[calc(var(--header-height,176px)+0.5rem)] sm:px-5">
-        <div className="mx-auto flex min-h-0 w-full max-w-5xl flex-1 flex-col">
-          <div className="flex shrink-0 flex-col gap-3 rounded-t-xl border bg-white p-3 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-4">
-            <div className="flex min-w-0 items-center gap-3">
+    if (!astrologer.id) {
+      toast.error("Select a pandit to start a consultation.");
+      return;
+    }
+
+    setIsStartingSession(true);
+    setSessionEnded(false);
+    setIsFeedbackHidden(false);
+
+    try {
+      const astrologerPrice = astrologer.price || 13;
+      const maxSeconds = balance > 0 && astrologerPrice > 0 ? Math.floor(balance / astrologerPrice) * 60 : DEFAULT_SESSION_SECONDS;
+
+      const started = await startWalletConsultationSession({
+        pandit: { id: astrologer.id, name: astrologer.name },
+        mode: "chat",
+        durationSeconds: maxSeconds,
+      });
+
+      const isFree = Boolean((started.booking as any)?.isFreeSession || (started.session as any)?.isFreeSession);
+      setIsFreeSession(isFree);
+
+      activeBookingIdRef.current = started.bookingId;
+      setActiveBookingId(started.bookingId);
+      setEffectiveSessionSeconds(started.durationSeconds);
+
+      navigate("/astro-chat", {
+        replace: true,
+        state: {
+          ...location.state,
+          bookingId: started.bookingId,
+          roomId: started.bookingId,
+          isFreeSession: isFree,
+        }
+      });
+
+      if (socket) {
+        socket.emit("chat:join", {
+          roomId: started.bookingId,
+          userId: user?._id || "guest",
+          userRole: "user",
+          userName: user?.name || "Guest User"
+        });
+      }
+    } catch (error: unknown) {
+      const msg = getErrorMessage(error, "Unable to start consultation.");
+      if (msg.toLowerCase().includes("wallet") || msg.toLowerCase().includes("add money") || msg.toLowerCase().includes("recharge")) {
+        setShowRecharge(true);
+      } else {
+        toast.error(msg);
+      }
+      setSessionEnded(true);
+    } finally {
+      setIsStartingSession(false);
+    }
+  };
+
+  return (
+    <div className={`flex flex-col overflow-hidden bg-gray-100 ${embedded ? "h-full rounded-xl border shadow-sm relative z-0" : "h-screen"}`}>
+      {!embedded && <Header />}
+      
+      {/* Rest of UI */}
+
+      <main className={`flex min-h-0 flex-1 flex-col pb-3 ${embedded ? "px-0 pt-0" : "container mx-auto px-3 sm:px-5 pt-[calc(var(--header-height,176px)+0.5rem)]"}`}>
+        <div className={`flex min-h-0 w-full flex-1 flex-col ${embedded ? "" : "mx-auto max-w-5xl"}`}>
+          <div className="flex shrink-0 flex-col gap-3 rounded-t-xl border bg-white p-3 shadow-sm sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:p-4">
+            <div className="flex min-w-0 flex-1 items-center gap-3">
               <button
                 type="button"
-                onClick={() => navigate(isPandit ? "/pandit-dashboard" : "/devotee-dashboard", { replace: true })}
+                onClick={handleExitNav}
                 className="shrink-0 p-2 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded-full transition-colors mr-1"
                 title="Back to Dashboard"
               >
@@ -795,12 +872,15 @@ const AstroChat = () => {
                     <p className="font-bold">Starting...</p>
                   </div>
                 ) : (
-                  <SessionTimer
-                    astrologerId={astrologer.id}
-                    initialSeconds={effectiveSessionSeconds}
-                    onExpire={handleExpire}
-                    onRequestContinue={() => setShowRecharge(true)}
-                  />
+                  !isPandit && effectiveSessionSeconds > 0 && (
+                    <SessionTimer
+                      astrologerId={astrologer.id}
+                      isFreeSession={isFreeSession}
+                      initialSeconds={effectiveSessionSeconds}
+                      onExpire={handleExpire}
+                      onRequestContinue={() => setShowRecharge(true)}
+                    />
+                  )
                 )
               )}
 
@@ -823,14 +903,18 @@ const AstroChat = () => {
           </div>
 
           <div ref={scrollRef} className="relative min-h-0 flex-1 space-y-4 overflow-y-auto border-x bg-white p-3 sm:p-5">
-            {!isPandit && isFreeSession && !sessionEnded && (
-              <div className="sticky top-0 z-10 mx-auto mb-4 flex w-full max-w-lg items-center gap-3 rounded-2xl border border-emerald-200 bg-emerald-50/95 p-3 shadow-sm backdrop-blur-sm sm:p-4">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-xl shadow-inner">
-                  🎁
+            {!isPandit && !sessionEnded && (
+              <div className={`sticky top-0 z-10 mx-auto mb-4 flex w-full max-w-lg items-center gap-3 rounded-2xl border p-3 shadow-sm backdrop-blur-sm sm:p-4 ${isFreeSession ? "border-emerald-200 bg-emerald-50/95" : "border-blue-200 bg-blue-50/95"}`}>
+                <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-xl shadow-inner ${isFreeSession ? "bg-emerald-100" : "bg-blue-100"}`}>
+                  {isFreeSession ? "🎁" : "💎"}
                 </div>
                 <div className="flex-1">
-                  <h3 className="text-sm font-bold text-emerald-900 sm:text-base">First Chat is Free!</h3>
-                  <p className="text-xs font-medium text-emerald-700 sm:text-sm">New users get their first 5 minutes completely free.</p>
+                  <h3 className={`text-sm font-bold sm:text-base ${isFreeSession ? "text-emerald-900" : "text-blue-900"}`}>
+                    {isFreeSession ? "First Chat is Free!" : "Premium Chat"}
+                  </h3>
+                  <p className={`text-xs font-medium sm:text-sm ${isFreeSession ? "text-emerald-700" : "text-blue-700"}`}>
+                    {isFreeSession ? "New users get their first 5 minutes completely free." : `You are being charged Rs. ${astrologer.price || 13}/min for this session.`}
+                  </p>
                 </div>
               </div>
             )}
@@ -935,7 +1019,7 @@ const AstroChat = () => {
                 {hasSubmittedFeedback ? (
                   <button
                     type="button"
-                    onClick={() => navigate("/devotee-dashboard", { replace: true })}
+                    onClick={handleExitNav}
                     className="mt-3 w-full rounded-lg bg-orange-500 py-3 font-medium text-white hover:bg-orange-600"
                   >
                     Back to Dashboard
@@ -965,7 +1049,7 @@ const AstroChat = () => {
               <p className="font-semibold text-gray-700">This consultation has ended.</p>
               <button
                 type="button"
-                onClick={() => navigate("/pandit-dashboard", { replace: true })}
+                onClick={handleExitNav}
                 className="rounded-xl bg-orange-500 px-6 py-3 font-medium text-white hover:bg-orange-600"
               >
                 Back to Dashboard
@@ -974,13 +1058,25 @@ const AstroChat = () => {
           ) : sessionEnded && isFeedbackHidden ? (
             <div className="shrink-0 rounded-b-xl border bg-white p-3 sm:p-4 text-center flex justify-between items-center">
               <p className="text-sm font-medium text-gray-500">Session Ended</p>
-              <button
-                type="button"
-                onClick={() => navigate(isPandit ? "/pandit-dashboard" : "/devotee-dashboard", { replace: true })}
-                className="rounded-lg bg-orange-500 px-4 py-2 text-sm font-medium text-white hover:bg-orange-600"
-              >
-                Back to Dashboard
-              </button>
+              <div className="flex gap-2">
+                {!isPandit && (
+                  <button
+                    type="button"
+                    onClick={handleContinueChat}
+                    disabled={isStartingSession}
+                    className="rounded-lg border border-orange-500 text-orange-500 px-4 py-2 text-sm font-medium hover:bg-orange-50 disabled:opacity-50"
+                  >
+                    {isStartingSession ? "Connecting..." : "Continue Chat"}
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={handleExitNav}
+                  className="rounded-lg bg-orange-500 px-4 py-2 text-sm font-medium text-white hover:bg-orange-600"
+                >
+                  Back to Dashboard
+                </button>
+              </div>
             </div>
           ) : (
             <div className="shrink-0 rounded-b-xl border bg-white p-3 sm:p-4">

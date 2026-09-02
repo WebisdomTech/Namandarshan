@@ -15,11 +15,12 @@ export interface BookingNotification {
 interface NotificationsSectionProps {
   notifications: BookingNotification[];
   onMarkAllRead?: () => void;
+  onClearAll?: () => void;
   onAccept?: (notification: BookingNotification) => void;
   onDecline?: (notification: BookingNotification) => void;
 }
 
-export const NotificationsSection = ({ notifications, onMarkAllRead, onAccept, onDecline }: NotificationsSectionProps) => {
+export const NotificationsSection = ({ notifications, onMarkAllRead, onClearAll, onAccept, onDecline }: NotificationsSectionProps) => {
 
   const getIcon = (mode: string) => {
     switch(mode) {
@@ -45,12 +46,20 @@ export const NotificationsSection = ({ notifications, onMarkAllRead, onAccept, o
           <h2 className="text-2xl font-bold text-slate-900 tracking-tight">Notifications</h2>
           <p className="text-slate-500 mt-1 font-medium">Stay updated with your bookings and platform news.</p>
         </div>
-        <button 
-          onClick={onMarkAllRead}
-          className="text-sm font-bold text-orange-600 hover:text-orange-700 transition-colors"
-        >
-          Mark all as read
-        </button>
+        <div className="flex gap-4">
+          <button 
+            onClick={onMarkAllRead}
+            className="text-sm font-bold text-orange-600 hover:text-orange-700 transition-colors"
+          >
+            Mark all as read
+          </button>
+          <button 
+            onClick={onClearAll}
+            className="text-sm font-bold text-slate-400 hover:text-slate-600 transition-colors"
+          >
+            Clear all
+          </button>
+        </div>
       </div>
 
       <div className="space-y-4 mt-8">
