@@ -62,6 +62,10 @@
       "source": "/darshan/dwarkadhish-darshan",
       "destination": "/darshan/dwarkadhish-darshan-vipdarshan",
       "statusCode": 301
+    },  {
+      "source": "/kashi-vishwanath-temple/",
+      "destination": "/temples/kashi-vishwanath-temple",
+      "statusCode": 301
     },
     {
       "source": "/darshan/somnath-jyotirlinga-vipdarshan",
