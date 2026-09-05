@@ -6,6 +6,11 @@ import SEO from "@/components/SEO";
 
 const GALLERY_IMAGES = [
     { 
+        url: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/WhatsApp+Image+2026-09-05+at+18.42.15.jpeg", 
+        alt: "Pilgrims and devotees taking part in evening rituals along the banks of Shipra River",
+        caption: "Devotees participating in the serene evening rituals at Shipra River" 
+    },
+    { 
         url: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/WhatsApp+Image+2026-09-05+at+18.42.14.jpeg", 
         alt: "Devotees gathered along the riverbank steps at Ram Ghat during Shipra Aarti",
         caption: "Devotees gathering for the evening Shipra Aarti at Ram Ghat" 
@@ -20,6 +25,11 @@ const GALLERY_IMAGES = [
         alt: "Close-up of a glowing multi-tiered sacred ritual lamp during Shipra Aarti",
         caption: "The radiant flames of the ceremonial Shipra Aarti lamp" 
     },
+    { 
+        url: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/WhatsApp+Image+2026-09-05+at+18.42.14.jpeg", 
+        alt: "Illuminated evening view of Ram Ghat steps along the Shipra River during Aarti",
+        caption: "Evening devotion and spiritual gathering along the Shipra River" 
+    },
     { url: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/neelkanth-3_gg9djt.jpg", alt: "Neelkanth Mahadev" },
     { url: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/o_yux8jp.jpg", alt: "Temple Darshan" },
     { url: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/n_c16tqe.jpg", alt: "Pilgrimage Site" },
@@ -33,7 +43,6 @@ const GALLERY_IMAGES = [
     { url: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/mn_tyawm2.jpg", alt: "Divine Blessings" },
     { url: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/nl_zytrga.jpg", alt: "Yatra Experience" },
 ];
-
 const Gallery = () => {
     return (
         <Layout>
