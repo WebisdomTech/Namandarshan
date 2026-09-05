@@ -104,6 +104,18 @@ const GALLERY_IMAGES = [
         alt: "Devotees participating in the evening Shipra Aarti",
         caption: "Evening Shipra Aarti at Ram Ghat",
     },
+    {
+    type: "video",
+    url: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/VID-20260905-WA0029.mp4",
+    alt: "Yamuna Ghat Aarti",
+    caption: "Devotees participating in the evening Aarti at the Yamuna Ghat",
+},
+{
+    type: "video",
+    url: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/VID-20260905-WA0020.mp4",
+    alt: "Aarti at Yamuna Ghat",
+    caption: "Spiritual Aarti ceremony at the Yamuna Ghat",
+},
 ];
 
 const Gallery = () => {
