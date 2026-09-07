@@ -47,6 +47,7 @@ import { ScheduleSection } from "./components/ScheduleSection";
 import { NotificationsSection } from "./components/NotificationsSection";
 import { HelpSection } from "./components/HelpSection";
 import { BookingsSection } from "./components/BookingsSection";
+import { IncomingRequestPopup } from "./components/IncomingRequestPopup";
 
 type RangeOption = "7d" | "30d" | "90d" | "all";
 
@@ -330,6 +331,14 @@ const PanditDashboard = () => {
   const [error, setError] = useState<string | null>(null);
   const [profileError, setProfileError] = useState<string | null>(null);
   const [notifications, setNotifications] = useState<PanditBookingNotification[]>([]);
+  const [clearedBookingIds, setClearedBookingIds] = useState<Set<string>>(() => {
+    try {
+      const stored = localStorage.getItem("panditClearedNotifications");
+      return new Set(stored ? JSON.parse(stored) : []);
+    } catch {
+      return new Set();
+    }
+  });
   const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
   const [joiningBookingId, setJoiningBookingId] = useState<string | null>(null);
   const navigate = useNavigate();
@@ -584,8 +593,8 @@ const PanditDashboard = () => {
       } else {
         throw new Error(payload.message || "Failed to update status");
       }
-    } catch (e) {
-      toast.error("Failed to update status.");
+    } catch (e: any) {
+      toast.error(e.message || "Failed to update status.");
       // Rollback on failure
       setProfileForm((prev) => ({ ...prev, availabilityStatus: previousStatus }));
       setProfile((prev: any) => ({ ...prev, status: previousStatus, availabilityStatus: previousStatus }));
@@ -597,8 +606,8 @@ const PanditDashboard = () => {
     totals.totalBookings > 0 ? Math.round((totals.completedBookings / totals.totalBookings) * 100) : 0;
 
   useEffect(() => {
-    const activeRequests = (data?.recentBookings || [])
-      .filter((booking) => isOpenRequestStatus(booking.status))
+    const allBookings = (data?.recentBookings || [])
+      .filter((booking) => !clearedBookingIds.has(booking.bookingId))
       .map<PanditBookingNotification>((booking) => ({
         bookingId: booking.bookingId,
         roomId: booking.bookingId,
@@ -612,14 +621,14 @@ const PanditDashboard = () => {
         status: booking.status,
         bookedAt: booking.bookedAt,
         receivedAt: booking.bookedAt || new Date().toISOString(),
-        unread: true,
+        unread: isOpenRequestStatus(booking.status),
       }));
 
     setNotifications((prev) => {
       const previousById = new Map(prev.map((item) => [item.bookingId, item]));
       let hasNew = false;
 
-      const next = activeRequests.map((request) => {
+      const next = allBookings.map((request) => {
         const previous = previousById.get(request.bookingId);
         if (!previous) hasNew = true;
         return previous
@@ -637,7 +646,7 @@ const PanditDashboard = () => {
 
       return next;
     });
-  }, [dashboardLabel, data?.recentBookings]);
+  }, [dashboardLabel, data?.recentBookings, clearedBookingIds]);
 
   useEffect(() => {
     if (!currentPanditId || authLoading || !isUserAuthenticated) return;
@@ -868,6 +877,8 @@ const PanditDashboard = () => {
         onLogout={logoutUser}
         panditName={profile?.displayName || profile?.name || "Pandit Ji"}
         isVerified={profile?.isActive}
+        activeRange={range}
+        onRangeChange={(val) => updateParams({ range: val as RangeOption })}
       >
         {activeTab === "dashboard" && data && (
           <DashboardHero 
@@ -929,6 +940,13 @@ const PanditDashboard = () => {
           <NotificationsSection 
             notifications={notifications as any} 
             onMarkAllRead={() => setNotifications(items => items.map(item => ({ ...item, unread: false })))}
+            onClearAll={() => {
+              const newCleared = new Set(clearedBookingIds);
+              notifications.forEach(n => newCleared.add(n.bookingId));
+              setClearedBookingIds(newCleared);
+              localStorage.setItem("panditClearedNotifications", JSON.stringify(Array.from(newCleared)));
+              setNotifications([]);
+            }}
             onAccept={(n) => {
               setNotifications(items => items.map(item => item.bookingId === n.bookingId ? { ...item, unread: false } : item));
               
@@ -1072,6 +1090,33 @@ const PanditDashboard = () => {
         />
       )}
 
+      <IncomingRequestPopup
+        request={notifications.find(n => n.unread && (n.status === "active" || n.status === "pending")) || null}
+        onAccept={(n) => {
+          setNotifications(items => items.map(item => item.bookingId === n.bookingId ? { ...item, unread: false } : item));
+          const matchingBooking = data?.recentBookings?.find(b => b.bookingId === n.bookingId);
+          if (matchingBooking) {
+            void joinBooking(matchingBooking as RecentBooking);
+          } else {
+            void joinBooking({
+              bookingId: n.bookingId,
+              astrologerId: (n as any).astrologerId || currentPanditId || "",
+              astrologerName: (n as any).astrologerName || dashboardLabel,
+              customerName: n.customerName,
+              mode: n.mode as "chat" | "call",
+              durationMinutes: n.durationMinutes,
+              status: n.status || "active",
+              earnings: 0,
+              paymentStatus: "paid",
+              bookedAt: (n as any).bookedAt || n.receivedAt
+            } as RecentBooking);
+          }
+        }}
+        onDecline={(n) => {
+          setNotifications(items => items.map(item => item.bookingId === n.bookingId ? { ...item, unread: false } : item));
+          toast.success("Request declined.");
+        }}
+      />
     </>
   );
 };

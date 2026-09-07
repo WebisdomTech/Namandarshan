@@ -454,23 +454,23 @@ const DevoteeDashboard = () => {
                         <img src={image} alt={pandit.name} className="h-full w-full object-cover" />
                         <div
                           className={`absolute left-3 top-3 rounded-full px-3 py-1 text-xs font-bold text-white capitalize shadow-sm flex items-center gap-1.5 ${
-                            (pandit.status || pandit.availabilityStatus) === "busy"
+                            (pandit.availabilityStatus || pandit.status) === "busy"
                               ? "bg-red-500"
-                              : (pandit.status || pandit.availabilityStatus) === "offline"
+                              : (pandit.availabilityStatus || pandit.status) === "offline"
                               ? "bg-slate-400"
                               : "bg-emerald-600"
                           }`}
                         >
                           <span
                             className={`w-2 h-2 rounded-full ${
-                              (pandit.status || pandit.availabilityStatus) === "busy"
+                              (pandit.availabilityStatus || pandit.status) === "busy"
                                 ? "bg-white animate-ping"
-                                : (pandit.status || pandit.availabilityStatus) === "offline"
+                                : (pandit.availabilityStatus || pandit.status) === "offline"
                                 ? "bg-slate-200"
                                 : "bg-emerald-200 animate-pulse"
                             }`}
                           />
-                          <span>{(pandit.status || pandit.availabilityStatus) === "busy" ? "Busy" : (pandit.status || pandit.availabilityStatus) === "offline" ? "Offline" : "Online"}</span>
+                          <span>{(pandit.availabilityStatus || pandit.status) === "busy" ? "Busy" : (pandit.availabilityStatus || pandit.status) === "offline" ? "Offline" : "Online"}</span>
                         </div>
                         {/* Free Chat Badge */}
                         <div className="absolute top-3 right-3 z-20 bg-gradient-to-r from-green-600 to-emerald-500 text-white px-3 py-1 text-xs font-bold rounded-full shadow-lg flex items-center gap-1.5 border border-green-400/50 backdrop-blur-sm">

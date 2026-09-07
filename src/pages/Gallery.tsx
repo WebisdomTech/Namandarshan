@@ -1,63 +1,402 @@
-import React from "react";
+
+import React, { useEffect, useState } from "react";
 import Layout from "../components/layout/Layout";
 import { Container } from "../components/ui/container";
 import { ShareGuide } from "@/components/common/ShareGuide";
 import SEO from "@/components/SEO";
 
 const GALLERY_IMAGES = [
-    { url: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/neelkanth-3_gg9djt.jpg", alt: "Neelkanth Mahadev" },
-    { url: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/o_yux8jp.jpg", alt: "Temple Darshan" },
-    { url: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/n_c16tqe.jpg", alt: "Pilgrimage Site" },
-    { url: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/m_l3axkh.jpg", alt: "Devotees" },
-    { url: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/l_syn8d5.jpg", alt: "Holy Shrine" },
-    { url: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/j_o3tyts.jpg", alt: "Ganga Aarti" },
-    { url: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/k_o5a6cu.jpg", alt: "Mountain Temple" },
-    { url: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/ste_atxo2b.jpg", alt: "Spiritual Journey" },
-    { url: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/lmn_rjlith.jpg", alt: "Sacred Rituals" },
-    { url: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/bd_xphbyb.jpg", alt: "Temple Architecture" },
-    { url: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/mn_tyawm2.jpg", alt: "Divine Blessings" },
-    { url: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/nl_zytrga.jpg", alt: "Yatra Experience" },
+    {
+        type: "image",
+        url: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/WhatsApp+Image+2026-09-05+at+18.42.15.jpeg",
+        alt: "Pilgrims and devotees taking part in evening rituals along the banks of Shipra River",
+        caption: "Devotees participating in the serene evening rituals at Shipra River",
+    },
+    {
+        type: "image",
+        url: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/WhatsApp+Image+2026-09-05+at+18.42.14.jpeg",
+        alt: "Devotees gathered along the riverbank steps at Ram Ghat during Shipra Aarti",
+        caption: "Devotees gathering for the evening Shipra Aarti at Ram Ghat",
+    },
+    {
+        type: "image",
+        url: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/WhatsApp+Image+2026-09-05+at+18.42.15+(2).jpeg",
+        alt: "Priests holding elevated multi-tiered brass lamps during Shipra Aarti",
+        caption: "Priests offering illuminated worship with brass deepaks",
+    },
+    {
+        type: "image",
+        url: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/WhatsApp+Image+2026-09-05+at+18.42.15+(1).jpeg",
+        alt: "Close-up of a glowing multi-tiered sacred ritual lamp during Shipra Aarti",
+        caption: "The radiant flames of the ceremonial Shipra Aarti lamp",
+    },
+    {
+        type: "image",
+        url: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/WhatsApp+Image+2026-09-05+at+18.42.14.jpeg",
+        alt: "Illuminated evening view of Ram Ghat steps along the Shipra River during Aarti",
+        caption: "Evening devotion and spiritual gathering along the Shipra River",
+    },
+    {
+        type: "image",
+        url: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/neelkanth-3_gg9djt.jpg",
+        alt: "Neelkanth Mahadev",
+    },
+    {
+        type: "image",
+        url: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/o_yux8jp.jpg",
+        alt: "Temple Darshan",
+    },
+    {
+        type: "image",
+        url: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/n_c16tqe.jpg",
+        alt: "Pilgrimage Site",
+    },
+    {
+        type: "image",
+        url: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/m_l3axkh.jpg",
+        alt: "Devotees",
+    },
+    {
+        type: "image",
+        url: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/l_syn8d5.jpg",
+        alt: "Holy Shrine",
+    },
+    {
+        type: "image",
+        url: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/j_o3tyts.jpg",
+        alt: "Ganga Aarti",
+    },
+    {
+        type: "image",
+        url: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/k_o5a6cu.jpg",
+        alt: "Mountain Temple",
+    },
+    {
+        type: "image",
+        url: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/ste_atxo2b.jpg",
+        alt: "Spiritual Journey",
+    },
+    {
+        type: "image",
+        url: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/lmn_rjlith.jpg",
+        alt: "Sacred Rituals",
+    },
+    {
+        type: "image",
+        url: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/bd_xphbyb.jpg",
+        alt: "Temple Architecture",
+    },
+    {
+        type: "image",
+        url: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/mn_tyawm2.jpg",
+        alt: "Divine Blessings",
+    },
+    {
+        type: "image",
+        url: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/nl_zytrga.jpg",
+        alt: "Yatra Experience",
+    },
+
+    // Video
+    {
+        type: "video",
+        url: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/WhatsApp+Video+2026-09-05+at+18.42.16.mp4",
+        alt: "Devotees participating in the evening Shipra Aarti",
+        caption: "Evening Shipra Aarti at Ram Ghat",
+    },
+    {
+    type: "video",
+    url: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/VID-20260905-WA0029.mp4",
+    alt: "Yamuna Ghat Aarti",
+    caption: "Devotees participating in the evening Aarti at the Yamuna Ghat",
+},
+{
+    type: "video",
+    url: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/VID-20260905-WA0020.mp4",
+    alt: "Aarti at Yamuna Ghat",
+    caption: "Spiritual Aarti ceremony at the Yamuna Ghat",
+},
 ];
 
 const Gallery = () => {
+    const [selectedIndex, setSelectedIndex] = useState(null);
+
+    const selectedItem =
+        selectedIndex !== null ? GALLERY_IMAGES[selectedIndex] : null;
+
+    // Close modal with Escape key
+    useEffect(() => {
+        const handleKeyDown = (event) => {
+            if (event.key === "Escape") {
+                setSelectedIndex(null);
+            }
+
+            if (event.key === "ArrowRight") {
+                setSelectedIndex((current) => {
+                    if (current === null) return current;
+                    return (current + 1) % GALLERY_IMAGES.length;
+                });
+            }
+
+            if (event.key === "ArrowLeft") {
+                setSelectedIndex((current) => {
+                    if (current === null) return current;
+                    return (
+                        (current - 1 + GALLERY_IMAGES.length) %
+                        GALLERY_IMAGES.length
+                    );
+                });
+            }
+        };
+
+        if (selectedIndex !== null) {
+            document.addEventListener("keydown", handleKeyDown);
+
+            // Prevent background page scrolling
+            document.body.style.overflow = "hidden";
+        }
+
+        return () => {
+            document.removeEventListener("keydown", handleKeyDown);
+            document.body.style.overflow = "";
+        };
+    }, [selectedIndex]);
+
+    const openModal = (index) => {
+        setSelectedIndex(index);
+    };
+
+    const closeModal = () => {
+        setSelectedIndex(null);
+    };
+
+    const goToPrevious = (event) => {
+        event.stopPropagation();
+
+        setSelectedIndex((current) => {
+            if (current === null) return current;
+
+            return (
+                (current - 1 + GALLERY_IMAGES.length) %
+                GALLERY_IMAGES.length
+            );
+        });
+    };
+
+    const goToNext = (event) => {
+        event.stopPropagation();
+
+        setSelectedIndex((current) => {
+            if (current === null) return current;
+
+            return (current + 1) % GALLERY_IMAGES.length;
+        });
+    };
+
     return (
         <Layout>
             <SEO />
+
             <Container className="py-12 md:py-20">
                 {/* Breadcrumbs and Share */}
                 <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-white p-4 rounded-2xl shadow-sm border border-stone-100 mb-12">
                     <nav className="flex items-center space-x-2 text-sm text-stone-500">
-                        <a href="/" className="hover:text-primary transition-colors">Home</a>
+                        <a
+                            href="/"
+                            className="hover:text-primary transition-colors"
+                        >
+                            Home
+                        </a>
+
                         <span>/</span>
-                        <span className="text-primary font-medium">Gallery</span>
+
+                        <span className="text-primary font-medium">
+                            Gallery
+                        </span>
                     </nav>
+
                     <ShareGuide />
                 </div>
+
+                {/* Heading */}
                 <div className="text-center mb-12">
-                    <h1 className="font-display text-4xl md:text-5xl font-bold text-stone-900 mb-4">Gallery</h1>
-                    <p className="text-xl text-stone-600">Glimpses of spiritual journeys with Naman</p>
+                    <h1 className="font-display text-4xl md:text-5xl font-bold text-stone-900 mb-4">
+                        Gallery
+                    </h1>
+
+                    <p className="text-xl text-stone-600">
+                        Glimpses of spiritual journeys with Naman
+                    </p>
                 </div>
 
+                {/* Gallery Grid */}
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-                    {GALLERY_IMAGES.map((image, index) => (
-                        <div key={index} className="relative group overflow-hidden rounded-xl aspect-[4/3] cursor-pointer">
-                            <img
-                                src={image.url}
-                                alt={image.alt}
-                                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                            />
+                    {GALLERY_IMAGES.map((item, index) => (
+                        <div
+                            key={index}
+                            onClick={() => openModal(index)}
+                            className="relative group overflow-hidden rounded-xl aspect-[4/3] cursor-pointer bg-stone-900"
+                        >
+                            {item.type === "video" ? (
+                                <>
+                                    <video
+                                        src={item.url}
+                                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                                        muted
+                                        playsInline
+                                        preload="metadata"
+                                    />
+
+                                    {/* Video Play Icon */}
+                                    <div className="absolute inset-0 flex items-center justify-center">
+                                        <div className="w-14 h-14 rounded-full bg-black/60 backdrop-blur-sm flex items-center justify-center text-white transition-transform duration-300 group-hover:scale-110">
+                                            <svg
+                                                className="w-7 h-7 ml-1"
+                                                fill="currentColor"
+                                                viewBox="0 0 24 24"
+                                            >
+                                                <path d="M8 5v14l11-7z" />
+                                            </svg>
+                                        </div>
+                                    </div>
+                                </>
+                            ) : (
+                                <img
+                                    src={item.url}
+                                    alt={item.alt}
+                                    loading="lazy"
+                                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                                />
+                            )}
+
+                            {/* Hover Overlay */}
                             <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                                <span className="text-white font-medium text-lg transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
-                                    {image.alt}
+                                <span className="text-white font-medium text-lg text-center px-4">
+                                    {item.caption || item.alt}
                                 </span>
                             </div>
                         </div>
                     ))}
                 </div>
-
             </Container>
+
+            {/* Fullscreen Media Modal */}
+            {selectedItem && (
+                <div
+                    className="fixed inset-0 z-[9999] bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 md:p-8"
+                    onClick={closeModal}
+                    role="dialog"
+                    aria-modal="true"
+                    aria-label={selectedItem.alt}
+                >
+                    {/* Close Button */}
+                    <button
+                        type="button"
+                        onClick={closeModal}
+                        className="absolute top-4 right-4 md:top-6 md:right-6 z-20 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors"
+                        aria-label="Close gallery"
+                    >
+                        <svg
+                            className="w-6 h-6"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            viewBox="0 0 24 24"
+                        >
+                            <path
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                d="M6 18L18 6M6 6l12 12"
+                            />
+                        </svg>
+                    </button>
+
+                    {/* Previous Button */}
+                    <button
+                        type="button"
+                        onClick={goToPrevious}
+                        className="absolute left-3 md:left-6 z-20 w-11 h-11 md:w-12 md:h-12 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors"
+                        aria-label="Previous item"
+                    >
+                        <svg
+                            className="w-6 h-6"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            viewBox="0 0 24 24"
+                        >
+                            <path
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                d="M15 18l-6-6 6-6"
+                            />
+                        </svg>
+                    </button>
+
+                    {/* Next Button */}
+                    <button
+                        type="button"
+                        onClick={goToNext}
+                        className="absolute right-3 md:right-6 z-20 w-11 h-11 md:w-12 md:h-12 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors"
+                        aria-label="Next item"
+                    >
+                        <svg
+                            className="w-6 h-6"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            viewBox="0 0 24 24"
+                        >
+                            <path
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                d="M9 18l6-6-6-6"
+                            />
+                        </svg>
+                    </button>
+
+                    {/* Media Container */}
+                    <div
+                        className="relative max-w-7xl w-full max-h-[90vh] flex flex-col items-center justify-center"
+                        onClick={(event) => event.stopPropagation()}
+                    >
+                        {selectedItem.type === "video" ? (
+                            <video
+                                key={selectedItem.url}
+                                src={selectedItem.url}
+                                controls
+                                autoPlay
+                                playsInline
+                                className="max-w-full max-h-[78vh] rounded-lg shadow-2xl object-contain"
+                            />
+                        ) : (
+                            <img
+                                key={selectedItem.url}
+                                src={selectedItem.url}
+                                alt={selectedItem.alt}
+                                className="max-w-full max-h-[78vh] rounded-lg shadow-2xl object-contain"
+                            />
+                        )}
+
+                        {/* Caption */}
+                        {(selectedItem.caption || selectedItem.alt) && (
+                            <div className="mt-4 text-center max-w-3xl px-4">
+                                <p className="text-white text-base md:text-lg font-medium">
+                                    {selectedItem.caption || selectedItem.alt}
+                                </p>
+                            </div>
+                        )}
+
+                        {/* Counter */}
+                        <div className="mt-2 text-white/60 text-sm">
+                            {selectedIndex + 1} / {GALLERY_IMAGES.length}
+                        </div>
+                    </div>
+                </div>
+            )}
         </Layout>
     );
 };
 
 export default Gallery;
+

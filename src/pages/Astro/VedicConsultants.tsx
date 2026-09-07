@@ -161,10 +161,16 @@ const VedicConsultants = () => {
     setIsStartingId(`${pandit.id}-chat`);
 
     try {
+      const astrologerPrice = pandit.pricePerMinute || pandit.price || 13;
+      const isFree = isFreeEligible;
+      const maxSeconds = isFree 
+        ? DEFAULT_DURATION_SECONDS 
+        : (balance > 0 && astrologerPrice > 0 ? Math.floor(balance / astrologerPrice) * 60 : DEFAULT_DURATION_SECONDS);
+
       const started = await startWalletConsultationSession({
         pandit,
         mode: "chat",
-        durationSeconds: DEFAULT_DURATION_SECONDS,
+        durationSeconds: maxSeconds,
       });
       const astrologer = {
         ...pandit,
@@ -460,7 +466,7 @@ const VedicConsultants = () => {
                     const price = pandit.pricePerMinute || pandit.price || 0;
                     const canChat = !pandit.modes || pandit.modes.includes("chat");
                     const experience = pandit.experience || `${pandit.experienceYears || 0} Years`;
-                    const status = pandit.status || "online";
+                    const status = pandit.availabilityStatus || ((pandit.status as string) === "Approved" ? "online" : pandit.status) || "online";
                     const ratingCount = Number(pandit.ratingCount || 0);
                     const ratingValue = Number(pandit.rating || 0);
                     const ratingLabel = ratingCount > 0 ? ratingValue.toFixed(1) : "New";

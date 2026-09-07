@@ -166,10 +166,10 @@ async function startWalletSession(req, res) {
         }
 
         const duration = normalizeDuration(durationMinutes);
-        const pricePerMinute = Number(profile.pricePerMinute || 0);
+        const pricePerMinute = isFreeSession ? 0 : Number(profile.pricePerMinute || profile.price || 0);
         const bookingFee = pricePerMinute * duration;
 
-        if (bookingFee <= 0) {
+        if (!isFreeSession && bookingFee <= 0) {
             return res.status(400).json({ success: false, message: 'Unable to calculate consultation fees.' });
         }
 

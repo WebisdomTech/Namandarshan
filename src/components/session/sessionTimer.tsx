@@ -34,6 +34,7 @@ export type TimerColor = "green" | "orange" | "red" | "red-blink";
 interface SessionTimerProps {
   astrologerId: string;
   initialSeconds: number;
+  isFreeSession?: boolean;
   onExpire: () => void;
   onRequestContinue?: () => void;
   className?: string;
@@ -47,6 +48,7 @@ const NOTIFY_EVERY_SHORT = 50; // 50 seconds
 export default function SessionTimer({
   astrologerId,
   initialSeconds,
+  isFreeSession = false,
   onExpire,
   onRequestContinue,
   className = "",
@@ -165,12 +167,13 @@ export default function SessionTimer({
     "red-blink": "bg-red-100 text-red-700 border-red-300 animate-pulse",
   };
 
-  const minutes = Math.floor(timeLeft / 60);
-  const seconds = timeLeft % 60;
+  const displaySeconds = isFreeSession ? timeLeft : elapsedRef.current;
+  const minutes = Math.floor(displaySeconds / 60);
+  const seconds = displaySeconds % 60;
 
   return (
     <div className={`px-4 py-2 rounded-lg border ${colorClasses[color]} ${className}`}>
-      <p className="text-xs text-gray-500">Time Left</p>
+      <p className="text-xs text-gray-500">{isFreeSession ? "Time Left" : "Elapsed Time"}</p>
       <p className="font-bold">
         {minutes}:{seconds.toString().padStart(2, "0")}
       </p>

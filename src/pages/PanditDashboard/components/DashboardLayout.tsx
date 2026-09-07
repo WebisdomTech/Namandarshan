@@ -47,6 +47,8 @@ interface DashboardLayoutProps {
   onLogout: () => void;
   panditName: string;
   isVerified?: boolean;
+  activeRange?: string;
+  onRangeChange?: (range: string) => void;
 }
 
 export const DashboardLayout = ({
@@ -57,7 +59,9 @@ export const DashboardLayout = ({
   unreadNotifications,
   onLogout,
   panditName,
-  isVerified = true
+  isVerified = true,
+  activeRange = '30d',
+  onRangeChange
 }: DashboardLayoutProps) => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
@@ -111,7 +115,7 @@ export const DashboardLayout = ({
       </aside>
 
       {/* Main Content Area */}
-      <main className="flex-1 lg:ml-72 flex flex-col min-h-screen">
+      <main className="flex-1 lg:ml-72 flex flex-col min-h-screen w-full lg:w-[calc(100%-18rem)] max-w-full">
         
         {/* Header */}
         <header className="sticky top-0 z-20 bg-white/80 backdrop-blur-md border-b border-slate-200 px-4 sm:px-8 h-20 flex items-center justify-between">
@@ -139,11 +143,19 @@ export const DashboardLayout = ({
           <div className="flex items-center gap-3 sm:gap-6">
             
             <div className="hidden sm:flex items-center gap-1 bg-slate-100 p-1 rounded-lg">
-              {['7D', '30D', '90D', 'All'].map(filter => (
-                <button key={filter} className={`px-3 py-1 text-xs font-semibold rounded-md ${filter === '30D' ? 'bg-white shadow-sm text-slate-900' : 'text-slate-500 hover:text-slate-900'}`}>
-                  {filter}
-                </button>
-              ))}
+              {['7D', '30D', '90D', 'All'].map(filter => {
+                const value = filter.toLowerCase();
+                const isActive = activeRange === value;
+                return (
+                  <button 
+                    key={filter} 
+                    onClick={() => onRangeChange?.(value)}
+                    className={`px-3 py-1 text-xs font-semibold rounded-md transition-colors ${isActive ? 'bg-white shadow-sm text-slate-900' : 'text-slate-500 hover:text-slate-900'}`}
+                  >
+                    {filter}
+                  </button>
+                );
+              })}
             </div>
 
             <button 
