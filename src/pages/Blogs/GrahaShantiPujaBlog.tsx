@@ -4,6 +4,7 @@ import SEO from "@/components/SEO";
 import { Link } from "react-router-dom";
 import { ChevronRight, Calendar, Clock, BookOpen, HelpCircle, Sun, Info, Flower2, Moon, Stars, CheckCircle2, Heart, Sparkles, Home, ShieldCheck, MapPin, Zap, Search, ClipboardList, Flame, Gift } from "lucide-react";
 import BlogBreadcrumb from "@/components/common/BlogBreadcrumb";
+import { usePageSchema } from "@/seo/schema/PageSchemaContext";
 
 const GrahaShantiPujaBlog = () => {
     const tableOfContents = [
@@ -18,52 +19,24 @@ const GrahaShantiPujaBlog = () => {
         { id: "faqs", title: "Frequently Asked Questions" }
     ];
 
-    const schemas = [
-        {
-            "@context": "https://schema.org",
-            "@type": "BlogPosting",
-            "headline": "Graha Shanti Puja: Balance Planetary Energies & Bring Peace, Prosperity into Your Life",
-            "description": "Complete guide to Graha Shanti Puja. Learn about the rituals, timing, benefits, and how to book online Graha Shanti puja for planetary balance.",
-            "keywords": [
-                "graha shanti puja",
-                "navagraha puja",
-                "graha shanti puja benefits",
-                "graha dosh puja",
-                "online graha shanti puja booking"
-            ],
-            "datePublished": "2026-03-30",
-            "author": {
-                "@type": "Organization",
-                "name": "Naman Darshan"
+    // Feeds the shared route graph — matches the visible headline, date and FAQ.
+    usePageSchema({
+        pageType: "article",
+        title: "Graha Shanti Puja: Balance Planetary Energies & Bring Peace, Prosperity into Your Life",
+        datePublished: "2026-03-30",
+        author: { type: "Organization", name: "Naman Darshan" },
+        faqsVisible: true,
+        faqs: [
+            {
+                question: "What is Graha Shanti Puja?",
+                answer: "Graha Shanti Puja is a Vedic ritual performed to balance the influence of the nine planets (Navagraha) in an individual's horoscope.",
             },
-            "publisher": {
-                "@type": "Organization",
-                "name": "Naman Darshan"
-            }
-        },
-        {
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            "mainEntity": [
-                {
-                    "@type": "Question",
-                    "name": "What is Graha Shanti Puja?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Graha Shanti Puja is a Vedic ritual performed to balance the influence of the nine planets (Navagraha) in an individual's horoscope."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "Why is Graha Shanti Puja important?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "It helps in neutralizing negative planetary influences and strengthening positive energies, leading to peace, success, and harmony."
-                    }
-                }
-            ]
-        }
-    ];
+            {
+                question: "Why is Graha Shanti Puja important?",
+                answer: "It helps in neutralizing negative planetary influences and strengthening positive energies, leading to peace, success, and harmony.",
+            },
+        ],
+    });
 
     const scrollToSection = (id: string) => {
         const element = document.getElementById(id);
@@ -93,7 +66,6 @@ const GrahaShantiPujaBlog = () => {
                     "navagraha shanti puja vidhi",
                     "astrological remedies india"
                 ]}
-                schemas={schemas}
             />
             <Header />
             <main className="pt-36 md:pt-48 lg:pt-52 pb-12 font-display">

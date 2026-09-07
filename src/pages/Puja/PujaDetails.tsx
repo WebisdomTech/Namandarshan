@@ -25,6 +25,7 @@ import PujaGlory from "./components/PujaGlory";
 import RelatedPujas from "./components/RelatedPujas";
 import StickyBookingCTA from "./components/StickyBookingCTA";
 import { getCorePujaName, processPujaHtml } from "@/utils/pujaUtils";
+import { usePageSchema } from "@/seo/schema/PageSchemaContext";
 
 const sectionLabels: Record<string, string> = {
     about: "About Puja",
@@ -43,6 +44,22 @@ const PujaDetails = () => {
     const slug = rawSlug ? rawSlug.replace(/\/+$/, "") : "";
     const navigate = useNavigate();
     const [puja, setPuja] = useState<any | null>(null);
+
+    // Feeds the shared route graph with the service this page actually describes.
+    usePageSchema(
+        puja
+            ? {
+                  pageType: "pujaDetail" as const,
+                  title: puja.title,
+                  service: {
+                      name: puja.title,
+                      description: puja.shortDescription || puja.description || undefined,
+                  },
+                  faqsVisible: Boolean(puja.faqs?.length),
+                  faqs: puja.faqs,
+              }
+            : null
+    );
     const [loading, setLoading] = useState(true);
     const [searchParams, setSearchParams] = useSearchParams();
     const formId = "puja-booking";

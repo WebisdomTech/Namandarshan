@@ -1,7 +1,7 @@
 // Local dev talks to the deployed API by default — the API's CORS allowlist
 // includes localhost origins. Point this back at http://localhost:5001 (or set
 // VITE_API_URL) when running the backend locally.
-const DEFAULT_DEV_API_BASE_URL = "http://localhost:5001";
+const DEFAULT_DEV_API_BASE_URL = "https://api.namandarshan.com";
 const DEFAULT_PROD_API_BASE_URL = "https://api.namandarshan.com";
 const LEGACY_PROD_API_BASE_URL = "http://52.66.103.126:5001";
 

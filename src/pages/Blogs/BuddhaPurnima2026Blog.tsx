@@ -4,6 +4,7 @@ import SEO from "@/components/SEO";
 import { Link } from "react-router-dom";
 import { ChevronRight, Calendar, Clock, BookOpen, HelpCircle, Sun, Info, Flower2, Moon, Stars, CheckCircle2, Heart, Sparkles, MapPin } from "lucide-react";
 import BlogBreadcrumb from "@/components/common/BlogBreadcrumb";
+import { usePageSchema } from "@/seo/schema/PageSchemaContext";
 
 // Image Imports
 import buddhaMainImg from "@/assets/blogs/buddha-purnima-front-new.jpg";
@@ -25,35 +26,13 @@ const BuddhaPurnima2026Blog = () => {
         { id: "bodhgaya-celebrations", title: "Celebrations at Bodhgaya" }
     ];
 
-    const schemas = [
-        {
-            "@context": "https://schema.org",
-            "@type": "BlogPosting",
-            "headline": "Buddha Purnima 2026: Date, Spiritual Meaning, Rituals & Powerful Observances",
-            "description": "Complete guide to Buddha Purnima 2026 including exact date, lunar timing, spiritual significance, rituals, and the life journey of Lord Buddha.",
-            "keywords": [
-                "Buddha Purnima 2026 date",
-                "Vesak 2026 rituals",
-                "Lord Buddha birth anniversary 2588",
-                "spiritual meaning of Buddha Purnima",
-                "Noble Eightfold Path explained",
-                "Bodh Gaya celebrations Buddha Purnima",
-                "Buddham Sharanam Gacchami mantra"
-            ],
-            "datePublished": "2026-04-22",
-            "author": {
-                "@type": "Organization",
-                "name": "Naman Darshan"
-            },
-            "publisher": {
-                "@type": "Organization",
-                "name": "Naman Darshan"
-            },
-            "mainEntityOfPage": {
-                "@type": "WebPage"
-            }
-        }
-    ];
+    // Feeds the shared route graph — matches the visible headline and date.
+    usePageSchema({
+        pageType: "article",
+        title: "Buddha Purnima 2026: Date, Spiritual Meaning, Rituals & Powerful Observances",
+        datePublished: "2026-04-22",
+        author: { type: "Organization", name: "Naman Darshan" },
+    });
 
     const scrollToSection = (id: string) => {
         const element = document.getElementById(id);
@@ -85,7 +64,6 @@ const BuddhaPurnima2026Blog = () => {
                     "Prince Siddhartha story",
                     "Full moon meditation 2026"
                 ]}
-                schemas={schemas}
             />
             <Header />
             <main className="pt-36 md:pt-48 lg:pt-52 pb-12">

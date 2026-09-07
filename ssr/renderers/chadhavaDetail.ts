@@ -14,7 +14,7 @@ import { button, cn } from '../ui';
 import { renderShareGuide } from '../components/shareGuide';
 import { renderFooter, renderHeader } from '../shell';
 import { asArray, fetchApiDetailed, fetchApi, unwrap } from '../data';
-import { accordionItem, structuredDataScript } from './shared';
+import { accordionItem } from './shared';
 import type { RenderResult } from '../types';
 
 interface Offering {
@@ -275,7 +275,11 @@ export const renderChadhavaDetail = async (
       keywords,
       canonical,
       image: offering.image,
-      structuredData: structuredDataScript(offering.structuredData),
+      page: {
+        pageType: 'pujaDetail',
+        title: offering.title,
+        service: { name: offering.title, description: offering.description || undefined },
+      },
     },
     body,
     bootstrap: `window.__INITIAL_CHADHAVA_DATA__ = ${jsonForScript(offering)};`,

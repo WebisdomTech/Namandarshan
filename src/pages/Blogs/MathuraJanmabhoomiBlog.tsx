@@ -4,6 +4,7 @@ import SEO from "@/components/SEO";
 import { Link } from "react-router-dom";
 import { ChevronRight } from "lucide-react";
 import BlogBreadcrumb from "@/components/common/BlogBreadcrumb";
+import { usePageSchema } from "@/seo/schema/PageSchemaContext";
 
 
 const MathuraJanmabhoomiBlog = () => {
@@ -18,48 +19,13 @@ const MathuraJanmabhoomiBlog = () => {
         { id: "faqs", title: "Frequently Asked Questions" }
     ];
 
-    const schemas = [
-        {
-            "@context": "https://schema.org",
-            "@type": "BlogPosting",
-            "headline": "Mathura Janmabhoomi Huranga 2026 Darshan Travel Guide",
-            "description": "Complete guide for Mathura Janmabhoomi Huranga including temple darshan tips, travel planning, entry rules, timing, and crowd advice for a smooth Braj Holi experience.",
-            "keywords": [
-                "Mathura Janmabhoomi Huranga",
-                "Mathura Holi 2026",
-                "Shri Krishna Janmabhoomi darshan",
-                "Braj Holi festival",
-                "Holi in Mathura",
-                "Janmabhoomi Holi guide",
-                "Krishna birthplace festival",
-                "Braj pilgrimage planning"
-            ],
-            "datePublished": "2026-01-01",
-            "eventDate": "2026-02-28",
-            "author": {
-                "@type": "Organization",
-                "name": "Naman Darshan"
-            },
-            "publisher": {
-                "@type": "Organization",
-                "name": "Naman Darshan"
-            },
-            "mainEntityOfPage": {
-                "@type": "WebPage"
-            },
-            "articleSection": "Festival Travel Guide",
-            "inLanguage": "en",
-            "about": {
-                "@type": "Event",
-                "name": "Mathura Janmabhoomi Huranga 2026",
-                "startDate": "2026-02-28",
-                "location": {
-                    "@type": "Place",
-                    "name": "Mathura, Uttar Pradesh, India"
-                }
-            }
-        }
-    ];
+    // Feeds the shared route graph — matches the visible headline and date.
+    usePageSchema({
+        pageType: "article",
+        title: "Mathura Janmabhoomi Huranga 2026 Darshan Travel Guide",
+        datePublished: "2026-01-01",
+        author: { type: "Organization", name: "Naman Darshan" },
+    });
 
     const scrollToSection = (id: string) => {
         const element = document.getElementById(id);
@@ -83,7 +49,6 @@ const MathuraJanmabhoomiBlog = () => {
                     "Krishna birthplace festival",
                     "Braj pilgrimage planning"
                 ]}
-                schemas={schemas}
             />
             <Header />
             <main className="pt-36 md:pt-48 lg:pt-52 pb-12">

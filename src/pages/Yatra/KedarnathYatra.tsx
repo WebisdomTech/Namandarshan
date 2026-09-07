@@ -7,6 +7,7 @@ import { useState } from "react";
 import { useSearchParams, Link } from "react-router-dom";
 import BookingModal from "@/components/booking/BookingModal";
 import { ShareGuide } from "@/components/common/ShareGuide";
+import { usePageSchema } from "@/seo/schema/PageSchemaContext";
 
 const KedarnathYatra = () => {
     const packages = [
@@ -69,60 +70,16 @@ const KedarnathYatra = () => {
         }, { replace: true });
     };
 
-    const advisorySchema = {
-        "@context": "https://schema.org",
-        "@graph": [
-            {
-                "@type": "WebPage",
-                "@id": "https://namandarshan.com/kedarnath-yatra#webpage",
-                "url": "https://namandarshan.com/kedarnath-yatra",
-                "name": "Kedarnath Yatra — Advisory",
-                "description": "Comprehensive travel advisory and route planning for Kedarnath Yatra by Naman Darshan, covering permits, trek/pony/helicopter routes, weather readiness, altitude acclimatization, and crowd windows.",
-                "publisher": {
-                    "@type": "Organization",
-                    "name": "Naman Darshan",
-                    "url": "https://namandarshan.com"
-                },
-                "mainEntity": {
-                    "@type": "Service",
-                    "name": "Kedarnath Yatra Assistance and Advisory",
-                    "provider": {
-                        "@type": "Organization",
-                        "name": "Naman Darshan"
-                    },
-                    "description": "Planning and on-ground guidance including permit verification, route maps, altitude acclimatization tips, weather packing checklists, and crowd control cues."
-                }
-            },
-            {
-                "@type": "HowTo",
-                "@id": "https://namandarshan.com/kedarnath-yatra#howto",
-                "name": "How to Prepare and Travel for Kedarnath Yatra",
-                "description": "Essential guidance and steps for planning a safe Kedarnath Yatra pilgrimage.",
-                "step": [
-                    {
-                        "@type": "HowToStep",
-                        "name": "Entry, Permits, and Registration",
-                        "text": "Complete mandatory Char Dham/Kedarnath registration and keep your e-acknowledgement and a valid ID handy. Verify slot and permit status before travel."
-                    },
-                    {
-                        "@type": "HowToStep",
-                        "name": "Select Route Options",
-                        "text": "Choose between trekking (Gaurikund to Kedarnath), pre-booked pony or palki through authorized operators, or weather-dependent helicopter slots with a ground backup plan."
-                    },
-                    {
-                        "@type": "HowToStep",
-                        "name": "Prepare for Weather, Altitude, and Health",
-                        "text": "Pack layered clothing and rain gear. Allow one night for acclimatization (in Rudraprayag, Guptkashi, or Sonprayag belt), maintain a slow ascent, and hydrate."
-                    },
-                    {
-                        "@type": "HowToStep",
-                        "name": "Pack Essential Baggage",
-                        "text": "Pack light with a rain shell, warm layer, cap, gloves, 1–2 L water, ORS, dry snacks, ID copies, power bank, and cash."
-                    }
-                ]
-            }
-        ]
-    };
+    // Feeds the shared route graph. The HowTo steps this page also shows are not
+    // representable by the registry yet, so only the WebPage + Service carry over.
+    usePageSchema({
+        pageType: "darshanAssistance",
+        title: "Kedarnath Yatra — Advisory",
+        service: {
+            name: "Kedarnath Yatra Assistance and Advisory",
+            description: "Planning and on-ground guidance including permit verification, route maps, altitude acclimatization tips, weather packing checklists, and crowd control cues.",
+        },
+    });
 
     return (
         <div className="min-h-screen flex flex-col bg-stone-50">
@@ -145,7 +102,6 @@ const KedarnathYatra = () => {
                     "Kedarnath stay coordination"
                 ]}
                 url="https://namandarshan.com/kedarnath-yatra"
-                schemas={[advisorySchema]}
             />
             <Header />
             <main className="flex-grow pt-40 md:pt-48 lg:pt-52">

@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import BlogBreadcrumb from "@/components/common/BlogBreadcrumb";
 import { motion } from "framer-motion";
+import { usePageSchema } from "@/seo/schema/PageSchemaContext";
 
 // Import Vastu Shastra images
 import vs1 from "@/assets/VS1.png";
@@ -34,26 +35,13 @@ const VastuShastraBlog = () => {
         { id: "faqs", title: "Frequently Asked Questions" }
     ];
 
-    const schemas = [
-        {
-            "@context": "https://schema.org",
-            "@type": "BlogPosting",
-            "headline": "Vastu Shastra: Complete Guide to Balance, Energy & Prosperity",
-            "description": "Comprehensive guide to Vastu Shastra for home. Learn tips, directions, colours, and remedies to improve prosperity and harmony.",
-            "keywords": [
-                "Vastu Shastra guide",
-                "Vastu tips for home",
-                "Vastu directions chart",
-                "Vastu colours for living room",
-                "Vastu dosha remedies"
-            ],
-            "datePublished": "2026-05-16",
-            "author": {
-                "@type": "Organization",
-                "name": "Naman Darshan"
-            }
-        }
-    ];
+    // Feeds the shared route graph — matches the visible headline and date.
+    usePageSchema({
+        pageType: "article",
+        title: "Vastu Shastra: Complete Guide to Balance, Energy & Prosperity",
+        datePublished: "2026-05-16",
+        author: { type: "Organization", name: "Naman Darshan" },
+    });
 
     const scrollToSection = (id: string) => {
         const element = document.getElementById(id);
@@ -82,7 +70,6 @@ const VastuShastraBlog = () => {
                     "Vastu dosha remedies",
                     "spiritual home design"
                 ]}
-                schemas={schemas}
             />
             <Header />
             <main className="pt-36 md:pt-48 lg:pt-52 pb-12 font-display">

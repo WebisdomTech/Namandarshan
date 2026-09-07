@@ -1906,7 +1906,7 @@
   "rewrites": [
     {
       "source": "/:category/:slug/thank-you",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/sitemap-astro.xml",
@@ -1914,507 +1914,507 @@
     },
     {
       "source": "/kanwar-yatra",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/kanwar-yatra-2026/routes",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/kanwar-yatra-2026/dates",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/kanwar-yatra-2026/samagri",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/kanwar-yatra-2026/at-home-jalabhishek",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/kanwar-yatra-2026/stays",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/kanwar-yatra-2026/stays/haridwar",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/kanwar-yatra-2026/stays/deoghar",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/kanwar-yatra-2026/stays/city/:slug",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/kanwar-yatra-2026/stays/:slug",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/app-early-access",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/exclusive-temple-darshan-packeges",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/referral",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/termsandconditionprasadam",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/ai-yatra-planner",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/daily-aarti",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/aaj-ki-tithi",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/hindu-calendar",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/naman-calendar",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/ai-kundali",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/ai-kundli",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/AIkundali",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/ai-kundali/report",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/yatra",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/shirdi-yatra",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/char-dham-yatra",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/kedarnath-yatra",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/ayodhya-yatra",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/vrindavan-yatra",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/jagannath-yatra",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/char-dham-yatra-helicopter-dehradun",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/booking",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/temples",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/temples/:slug",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/suggest-temple",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/devotee-wall",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/profile",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/volunteer",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/darshan",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/darshan/:slug",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/nested",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/temple",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/puja",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/chadwa",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/prasadam",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/media/aarti",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/media/aarti/:slug",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/bhajan-aarti",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/bhajan-aarti/:slug",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/puja/:slug",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/prasadam/:slug",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/cart",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/checkout",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/order-confirmation",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/chadhava",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/chadhava/:slug",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/dharamshala",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/astro-naman",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/astro-call",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/astro-chat",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/devotee-dashboard",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/pandit-dashboard",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/wallet",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/pandit-portal",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/pandit-portal/login",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/astro/:slug",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/astro",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/vedic-consultants",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/thank-you",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/live-darshan",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/live-darshan/:slug",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/my-trips",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/login",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/reset-password/:slug",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/blogs",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/blog",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/consultation",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/blog/:slug",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/zodiac-signs",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/zodiac-signs/:slug",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/game",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/mahashivratari",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/international-temples",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/international-temples/:slug",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/about-us",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/news-events",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/news-events/:slug",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/gallery",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/terms-conditions",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/privacy-policy",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/disclaimer",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/delete-account",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/crm",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/admin",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/admin/login",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/pandit-portal-admin",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/404",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/410",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/accommodation/ashram/detail/:a",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/accommodation/hotel/detail/:a",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/accommodation/dharamshala/detail/:a",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/accommodation/ashram/:a/:b",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/accommodation/hotel/:a/:b",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/accommodation/dharamshala/:a/:b",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/accommodation/ashram/:a",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/accommodation/hotel/:a",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/accommodation/dharamshala/:a",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/accommodation/ashram",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/accommodation/hotel",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/accommodation/dharamshala",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/yatra/ashrams/detail/:a",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/yatra/hotels/detail/:a",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/yatra/dharamshalas/detail/:a",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/yatra/ashrams/:a/:b",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/yatra/hotels/:a/:b",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/yatra/dharamshalas/:a/:b",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/yatra/ashrams/:a",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/yatra/hotels/:a",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/yatra/dharamshalas/:a",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/yatra/ashrams",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/yatra/hotels",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/yatra/dharamshalas",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/nested/(.*)",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/namandarshan-app",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     },
     {
       "source": "/app-early-access",
-      "destination": "/index.html"
+      "destination": "/fallback.html"
     }
   ]
 }

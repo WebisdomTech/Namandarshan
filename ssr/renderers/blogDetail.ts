@@ -168,39 +168,6 @@ export const renderBlogDetail = async (
       })
     : 'Recently Published';
 
-  // Structured Data Script
-  let jsonLdScript = '';
-  if (blog.structuredData) {
-    const sdStr = typeof blog.structuredData === 'string' ? blog.structuredData : JSON.stringify(blog.structuredData);
-    jsonLdScript = sdStr.includes('<script') ? sdStr : `<script type="application/ld+json">${sdStr}</script>`;
-  } else {
-    const defaultSchema = {
-      '@context': 'https://schema.org',
-      '@type': 'BlogPosting',
-      headline: blog.title,
-      description: pageDescription,
-      image: [featuredImg],
-      datePublished: blog.publishDate || new Date().toISOString(),
-      author: {
-        '@type': 'Person',
-        name: blog.author || 'Naman Darshan Team',
-      },
-      publisher: {
-        '@type': 'Organization',
-        name: 'Naman Darshan',
-        logo: {
-          '@type': 'ImageObject',
-          url: 'https://namandarshan.com/naman.webp',
-        },
-      },
-      mainEntityOfPage: {
-        '@type': 'WebPage',
-        '@id': canonical,
-      },
-    };
-    jsonLdScript = `<script type="application/ld+json">${JSON.stringify(defaultSchema)}</script>`;
-  }
-
   const body = `<div class="min-h-screen flex flex-col bg-background">
     ${renderHeader(pathname, search)}
     <main class="flex-grow pt-36 md:pt-48 lg:pt-52 pb-16">
@@ -408,7 +375,15 @@ export const renderBlogDetail = async (
       canonical,
       keywords,
       image: featuredImg,
-      structuredData: jsonLdScript,
+      page: {
+        pageType: 'article',
+        // The article headline must match the visible H1, not the SEO title.
+        title: blog.title,
+        datePublished: blog.publishDate || undefined,
+        author: { type: 'Person', name: blog.author || 'Naman Darshan Team' },
+        faqsVisible: Boolean(blog.faqs && blog.faqs.length),
+        faqs: blog.faqs,
+      },
     },
     body,
     bootstrap: isDynamic ? `window.__INITIAL_BLOG_DATA__ = ${JSON.stringify(blog)};` : undefined,

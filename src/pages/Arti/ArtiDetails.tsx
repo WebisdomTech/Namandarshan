@@ -4,6 +4,7 @@ import { useParams, useNavigate } from "react-router-dom";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
+import { usePageSchema } from "@/seo/schema/PageSchemaContext";
 
 import { Flame, BookOpen, Languages, Sparkles, Play, Pause, Music, Volume2, HelpCircle, ArrowRight, Video, Heart, Clock, Calendar, Award, ChevronDown, ChevronUp } from "lucide-react";
 import { getApiUrl } from "@/utils/api";
@@ -440,6 +441,23 @@ const AartiDetailPage = () => {
 
   const aarti = getTranslatedAarti(rawAarti, isHindi);
 
+  // Feeds the shared route graph. Must run before the loading/not-found
+  // returns below so the hook order never changes between renders.
+  usePageSchema(
+    aarti
+      ? {
+            pageType: "article" as const,
+            title: isHindi ? aarti.title.hindi : aarti.title.english,
+            image: aarti.thumbnail,
+            datePublished: aarti.createdAt || undefined,
+            dateModified: aarti.updatedAt || undefined,
+            author: { type: "Organization", name: "Namandarshan", url: "https://namandarshan.com" },
+            faqsVisible: Boolean(aarti.faqs?.length),
+            faqs: aarti.faqs,
+        }
+      : null
+  );
+
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-stone-50">
@@ -496,102 +514,6 @@ const AartiDetailPage = () => {
       .join(" ");
   };
 
-  // SEO Schema Definitions
-  const buildSchemas = () => {
-    if (!aarti) return [];
-
-    const breadcrumbSchema = {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://namandarshan.com"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Bhajans & Aartis",
-          "item": "https://namandarshan.com/bhajan-aarti"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": isHindi ? aarti.title.hindi : aarti.title.english,
-          "item": `https://namandarshan.com/bhajan-aarti/${aarti.slug}`
-        }
-      ]
-    };
-
-    const articleSchema = {
-      "@context": "https://schema.org",
-      "@type": "Article",
-      "headline": isHindi ? aarti.title.hindi : aarti.title.english,
-      "image": [aarti.thumbnail],
-      "datePublished": aarti.createdAt || new Date().toISOString(),
-      "dateModified": aarti.updatedAt || new Date().toISOString(),
-      "author": {
-        "@type": "Organization",
-        "name": "Namandarshan",
-        "url": "https://namandarshan.com"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "Namandarshan",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://namandarshan.com/logo.png"
-        }
-      },
-      "description": isHindi
-        ? `${aarti.title.hindi} के लिरिक्स, हिंदी और अंग्रेजी में, अंग्रेजी अर्थ, लाभ और आध्यात्मिक महत्व।`
-        : `Read ${aarti.title.english} lyrics in Hindi & English along with English meaning, spiritual significance, benefits, and FAQ.`
-    };
-
-    const faqSchema = aarti.faqs && aarti.faqs.length > 0 ? {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": aarti.faqs.map((faq: any) => ({
-        "@type": "Question",
-        "name": faq.question,
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": faq.answer
-        }
-      }))
-    } : null;
-
-    const audioSchema = aarti.audioUrl ? {
-      "@context": "https://schema.org",
-      "@type": "AudioObject",
-      "name": isHindi ? `${aarti.title.hindi} ऑडियो` : `${aarti.title.english} Audio`,
-      "contentUrl": aarti.audioUrl,
-      "description": isHindi ? `${aarti.title.hindi} सुनने के लिए ऑडियो ट्रैक` : `Audio track to listen to ${aarti.title.english}`,
-      "encodingFormat": "audio/mpeg"
-    } : null;
-
-    const videoSchema = aarti.videoUrl ? {
-      "@context": "https://schema.org",
-      "@type": "VideoObject",
-      "name": isHindi ? `${aarti.title.hindi} वीडियो` : `${aarti.title.english} Video`,
-      "description": isHindi ? `${aarti.title.hindi} वीडियो ट्रैक` : `Video player to watch ${aarti.title.english}`,
-      "thumbnailUrl": [aarti.thumbnail],
-      "uploadDate": aarti.createdAt || new Date().toISOString(),
-      "contentUrl": aarti.videoUrl,
-      "embedUrl": getEmbedUrl(aarti.videoUrl)
-    } : null;
-
-    return [
-      breadcrumbSchema,
-      articleSchema,
-      ...(faqSchema ? [faqSchema] : []),
-      ...(audioSchema ? [audioSchema] : []),
-      ...(videoSchema ? [videoSchema] : [])
-    ];
-  };
-
   const hasSidebarContent = !!(
     (suggestedAartis && suggestedAartis.length > 0) ||
     (suggestedBhajans && suggestedBhajans.length > 0) ||
@@ -612,8 +534,6 @@ const AartiDetailPage = () => {
         title={aarti.seoTitle || (isHindi ? aarti.title.hindi : aarti.title.english)}
         description={aarti.seoDescription || (isHindi ? aarti.deity.hindi : aarti.deity.english)}
         keywords={aarti.seoKeywords}
-        schemas={buildSchemas()}
-        structuredData={aarti.structuredData}
       />
 
       <Header />

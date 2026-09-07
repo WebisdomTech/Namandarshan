@@ -4,6 +4,7 @@ import SEO from "@/components/SEO";
 import { Link } from "react-router-dom";
 import { ChevronRight, Calendar, Clock, BookOpen, HelpCircle, Sun, Info, Flower2, Moon, Stars, CheckCircle2, Heart, Sparkles, Home, ShieldCheck, MapPin, Search, ClipboardList, Flame, Gift } from "lucide-react";
 import BlogBreadcrumb from "@/components/common/BlogBreadcrumb";
+import { usePageSchema } from "@/seo/schema/PageSchemaContext";
 
 const VastuShantiPujaBlog = () => {
     const tableOfContents = [
@@ -19,52 +20,24 @@ const VastuShantiPujaBlog = () => {
         { id: "faqs", title: "Frequently Asked Questions" }
     ];
 
-    const schemas = [
-        {
-            "@context": "https://schema.org",
-            "@type": "BlogPosting",
-            "headline": "Vastu Shanti Puja: Why It’s Essential Before Entering a New Home & How to Book It Online",
-            "description": "Complete guide to Vastu Shanti Puja. Learn about the benefits, timing, vidhi, and how to book online Vastu Shanti puja for home energy correction.",
-            "keywords": [
-                "vastu shanti puja",
-                "vastu shanti puja benefits",
-                "vastu shanti puja vidhi",
-                "vastu pooja for new house",
-                "online vastu shanti puja booking"
-            ],
-            "datePublished": "2026-03-30",
-            "author": {
-                "@type": "Organization",
-                "name": "Naman Darshan"
+    // Feeds the shared route graph — matches the visible headline, date and FAQ.
+    usePageSchema({
+        pageType: "article",
+        title: "Vastu Shanti Puja: Why It’s Essential Before Entering a New Home & How to Book It Online",
+        datePublished: "2026-03-30",
+        author: { type: "Organization", name: "Naman Darshan" },
+        faqsVisible: true,
+        faqs: [
+            {
+                question: "What is the importance of Vastu Shanti Puja?",
+                answer: "It corrects Vastu dosh and purifies the home, bringing peace and harmony to the occupants.",
             },
-            "publisher": {
-                "@type": "Organization",
-                "name": "Naman Darshan"
-            }
-        },
-        {
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            "mainEntity": [
-                {
-                    "@type": "Question",
-                    "name": "What is the importance of Vastu Shanti Puja?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "It corrects Vastu dosh and purifies the home, bringing peace and harmony to the occupants."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "When should we do Vastu Shanti Puja?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "It should be done before shifting to a new house, after major renovations, or if facing constant problems at home."
-                    }
-                }
-            ]
-        }
-    ];
+            {
+                question: "When should we do Vastu Shanti Puja?",
+                answer: "It should be done before shifting to a new house, after major renovations, or if facing constant problems at home.",
+            },
+        ],
+    });
 
     const scrollToSection = (id: string) => {
         const element = document.getElementById(id);
@@ -94,7 +67,6 @@ const VastuShantiPujaBlog = () => {
                     "griha pravesh vastu puja",
                     "online pooja services india"
                 ]}
-                schemas={schemas}
             />
             <Header />
             <main className="pt-36 md:pt-48 lg:pt-52 pb-12 font-display">

@@ -5,7 +5,8 @@
 //   showFullAdvisory — the advisory modal
 //   ?form=yatra-booking — the <BookingModal>, a Radix dialog that renders nothing
 //                         while closed
-// The advisory JSON-LD passed to <SEO schemas={[...]}> is emitted verbatim.
+// Structured data comes from the shared registry via `page`, matching the
+// advisory copy this section actually shows.
 
 import { attr, esc } from '../html';
 import { icon } from '../icons';
@@ -48,60 +49,6 @@ const PACKAGES = [
     ],
   },
 ];
-
-const ADVISORY_SCHEMA = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'WebPage',
-      '@id': 'https://namandarshan.com/kedarnath-yatra#webpage',
-      url: 'https://namandarshan.com/kedarnath-yatra',
-      name: 'Kedarnath Yatra — Advisory',
-      description:
-        'Comprehensive travel advisory and route planning for Kedarnath Yatra by Naman Darshan, covering permits, trek/pony/helicopter routes, weather readiness, altitude acclimatization, and crowd windows.',
-      publisher: {
-        '@type': 'Organization',
-        name: 'Naman Darshan',
-        url: 'https://namandarshan.com',
-      },
-      mainEntity: {
-        '@type': 'Service',
-        name: 'Kedarnath Yatra Assistance and Advisory',
-        provider: { '@type': 'Organization', name: 'Naman Darshan' },
-        description:
-          'Planning and on-ground guidance including permit verification, route maps, altitude acclimatization tips, weather packing checklists, and crowd control cues.',
-      },
-    },
-    {
-      '@type': 'HowTo',
-      '@id': 'https://namandarshan.com/kedarnath-yatra#howto',
-      name: 'How to Prepare and Travel for Kedarnath Yatra',
-      description: 'Essential guidance and steps for planning a safe Kedarnath Yatra pilgrimage.',
-      step: [
-        {
-          '@type': 'HowToStep',
-          name: 'Entry, Permits, and Registration',
-          text: 'Complete mandatory Char Dham/Kedarnath registration and keep your e-acknowledgement and a valid ID handy. Verify slot and permit status before travel.',
-        },
-        {
-          '@type': 'HowToStep',
-          name: 'Select Route Options',
-          text: 'Choose between trekking (Gaurikund to Kedarnath), pre-booked pony or palki through authorized operators, or weather-dependent helicopter slots with a ground backup plan.',
-        },
-        {
-          '@type': 'HowToStep',
-          name: 'Prepare for Weather, Altitude, and Health',
-          text: 'Pack layered clothing and rain gear. Allow one night for acclimatization (in Rudraprayag, Guptkashi, or Sonprayag belt), maintain a slow ascent, and hydrate.',
-        },
-        {
-          '@type': 'HowToStep',
-          name: 'Pack Essential Baggage',
-          text: 'Pack light with a rain shell, warm layer, cap, gloves, 1–2 L water, ORS, dry snacks, ID copies, power bank, and cash.',
-        },
-      ],
-    },
-  ],
-};
 
 const packageCard = (pkg: (typeof PACKAGES)[number]): string =>
   `<div class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all hover:-translate-y-1 flex flex-col border border-stone-200">
@@ -325,7 +272,17 @@ export const renderKedarnathYatra = async (
       canonical,
       keywords:
         'Kedarnath Yatra advisory, Kedarnath permit registration, Kedarnath trek route Gaurikund, Kedarnath helicopter booking backup, Kedarnath altitude health safety, Kedarnath stay coordination',
-      structuredData: `<script type="application/ld+json">${JSON.stringify(ADVISORY_SCHEMA)}</script>`,
+      // The HowTo steps this page also shows are not representable by the
+      // registry yet, so only the WebPage + Service carry over.
+      page: {
+        pageType: 'darshanAssistance',
+        title: 'Kedarnath Yatra — Advisory',
+        service: {
+          name: 'Kedarnath Yatra Assistance and Advisory',
+          description:
+            'Planning and on-ground guidance including permit verification, route maps, altitude acclimatization tips, weather packing checklists, and crowd control cues.',
+        },
+      },
     },
     body,
   };

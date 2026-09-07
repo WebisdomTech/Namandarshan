@@ -4,6 +4,7 @@ import SEO from "@/components/SEO";
 import { Link } from "react-router-dom";
 import { ChevronRight } from "lucide-react";
 import BlogBreadcrumb from "@/components/common/BlogBreadcrumb";
+import { usePageSchema } from "@/seo/schema/PageSchemaContext";
 
 
 const GokulChhadimarHoliBlog = () => {
@@ -19,48 +20,13 @@ const GokulChhadimarHoliBlog = () => {
         { id: "completing-yatra", title: "Completing Braj Holi with Peace" }
     ];
 
-    const schemas = [
-        {
-            "@context": "https://schema.org",
-            "@type": "BlogPosting",
-            "headline": "Chhadimar Holi Gokul 2026 Darshan Travel Guide",
-            "description": "Complete guide for Chhadimar Holi in Gokul including temple darshan tips, travel planning, routes, timing, and crowd advice for a peaceful Braj Holi experience.",
-            "keywords": [
-                "Chhadimar Holi Gokul",
-                "Gokul Holi 2026",
-                "Bal Krishna Holi",
-                "Gokul temple darshan",
-                "Braj Holi festival",
-                "Holi in Gokul",
-                "Mathura Holi celebration",
-                "Braj pilgrimage guide"
-            ],
-            "datePublished": "2026-01-01",
-            "eventDate": "2026-03-01",
-            "author": {
-                "@type": "Organization",
-                "name": "Naman Darshan"
-            },
-            "publisher": {
-                "@type": "Organization",
-                "name": "Naman Darshan"
-            },
-            "mainEntityOfPage": {
-                "@type": "WebPage"
-            },
-            "articleSection": "Festival Travel Guide",
-            "inLanguage": "en",
-            "about": {
-                "@type": "Event",
-                "name": "Chhadimar Holi Gokul 2026",
-                "startDate": "2026-03-01",
-                "location": {
-                    "@type": "Place",
-                    "name": "Gokul, Mathura, Uttar Pradesh, India"
-                }
-            }
-        }
-    ];
+    // Feeds the shared route graph — matches the visible headline and date.
+    usePageSchema({
+        pageType: "article",
+        title: "Chhadimar Holi Gokul 2026 Darshan Travel Guide",
+        datePublished: "2026-01-01",
+        author: { type: "Organization", name: "Naman Darshan" },
+    });
 
     const scrollToSection = (id: string) => {
         const element = document.getElementById(id);
@@ -85,7 +51,6 @@ const GokulChhadimarHoliBlog = () => {
                     "Mathura Holi celebration",
                     "Braj pilgrimage guide"
                 ]}
-                schemas={schemas}
             />
             <Header />
             <main className="pt-36 md:pt-48 lg:pt-52 pb-12">

@@ -7,6 +7,7 @@ import { useState } from "react";
 import { useSearchParams, Link } from "react-router-dom";
 import BookingModal from "@/components/booking/BookingModal";
 import { ShareGuide } from "@/components/common/ShareGuide";
+import { usePageSchema } from "@/seo/schema/PageSchemaContext";
 
 const JagannathYatra = () => {
     const packages = [
@@ -56,65 +57,17 @@ const JagannathYatra = () => {
         }, { replace: true });
     };
 
-    const advisorySchema = {
-        "@context": "https://schema.org",
-        "@graph": [
-            {
-                "@type": "WebPage",
-                "@id": "https://namandarshan.com/jagannath-yatra#webpage",
-                "url": "https://namandarshan.com/jagannath-yatra",
-                "name": "Jagannath Puri Darshan — Quick, Respectful, and Supported by Naman Darshan",
-                "description": "Advisory and planning guide for Jagannath Puri Darshan and Rath Yatra viewing, including timing, safety tips, Mahaprasad guidance, and microplans.",
-                "publisher": {
-                    "@type": "Organization",
-                    "name": "Naman Darshan",
-                    "url": "https://namandarshan.com",
-                    "sameAs": [
-                        "https://www.facebook.com/share/r/19DTG3r947/?mibextid=wwXIfr"
-                    ]
-                },
-                "mainEntity": {
-                    "@type": "Service",
-                    "name": "Jagannath Puri Darshan & Rath Yatra Assistance",
-                    "provider": {
-                        "@type": "Organization",
-                        "name": "Naman Darshan"
-                    },
-                    "description": "Planning, real-time crowd prompts, and on-ground assistance for a respectful Jagannath Puri Darshan experience."
-                }
-            },
-            {
-                "@type": "FAQPage",
-                "@id": "https://namandarshan.com/jagannath-yatra#faq",
-                "mainEntity": [
-                    {
-                        "@type": "Question",
-                        "name": "Best Time Today?",
-                        "acceptedAnswer": {
-                            "@type": "Answer",
-                            "text": "Generally, early morning just after opening or the afternoon lull. We confirm timings on the day of visit."
-                        }
-                    },
-                    {
-                        "@type": "Question",
-                        "name": "VIP / Skip-the-Queue Access?",
-                        "acceptedAnswer": {
-                            "@type": "Answer",
-                            "text": "No guaranteed skip-the-queue anywhere. We provide planning and on-ground assistance only; temple rules apply."
-                        }
-                    },
-                    {
-                        "@type": "Question",
-                        "name": "Where to Stand for Rath Yatra?",
-                        "acceptedAnswer": {
-                            "@type": "Answer",
-                            "text": "Recommended barriered segments on Bada Danda; a safe-zone map and regroup point will be shared."
-                        }
-                    }
-                ]
-            }
-        ]
-    };
+    // Feeds the shared route graph. The FAQ block further down this page sits
+    // behind `showFullAdvisory` (false on first paint), so it is not genuinely
+    // visible here — only the WebPage + Service carry over.
+    usePageSchema({
+        pageType: "darshanAssistance",
+        title: "Jagannath Puri Darshan — Quick, Respectful, and Supported by Naman Darshan",
+        service: {
+            name: "Jagannath Puri Darshan & Rath Yatra Assistance",
+            description: "Planning, real-time crowd prompts, and on-ground assistance for a respectful Jagannath Puri Darshan experience.",
+        },
+    });
 
     return (
         <div className="min-h-screen flex flex-col bg-stone-50">
@@ -137,7 +90,6 @@ const JagannathYatra = () => {
                     "Jagannath Yatra crowd guide"
                 ]}
                 url="https://namandarshan.com/jagannath-yatra"
-                schemas={[advisorySchema]}
             />
             <Header />
             <main className="flex-grow pt-40 md:pt-48 lg:pt-52">

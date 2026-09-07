@@ -4,6 +4,7 @@ import SEO from "@/components/SEO";
 import { Link } from "react-router-dom";
 import { ChevronRight, Calendar, Clock, MapPin, BookOpen, CheckCircle2, HelpCircle, Sun, Info } from "lucide-react";
 import BlogBreadcrumb from "@/components/common/BlogBreadcrumb";
+import { usePageSchema } from "@/seo/schema/PageSchemaContext";
 
 const HanumanJayanti2026Blog = () => {
     const tableOfContents = [
@@ -21,66 +22,28 @@ const HanumanJayanti2026Blog = () => {
         { id: "faqs", title: "Frequently Asked Questions" }
     ];
 
-    const schemas = [
-        {
-            "@context": "https://schema.org",
-            "@type": "BlogPosting",
-            "headline": "Hanuman Jayanti 2026: Date, Puja Timings, Rituals & Temple Celebrations",
-            "description": "Complete guide to Hanuman Jayanti 2026 including puja timings, rituals, fasting rules, significance, and famous temples in Mathura and Vrindavan.",
-            "keywords": [
-                "Hanuman Jayanti 2026 date",
-                "Hanuman Jayanti puja timings",
-                "Hanuman Jayanti rituals",
-                "Hanuman Jayanti fasting rules",
-                "Hanuman Chalisa benefits",
-                "Hanuman temples Mathura Vrindavan"
-            ],
-            "datePublished": "2026-03-13",
-            "author": {
-                "@type": "Organization",
-                "name": "Naman Darshan"
+    // Feeds the shared route graph — matches the visible headline, date and FAQ.
+    usePageSchema({
+        pageType: "article",
+        title: "Hanuman Jayanti 2026: Date, Puja Timings, Rituals & Temple Celebrations",
+        datePublished: "2026-03-13",
+        author: { type: "Organization", name: "Naman Darshan" },
+        faqsVisible: true,
+        faqs: [
+            {
+                question: "When is Hanuman Jayanti in 2026?",
+                answer: "Hanuman Jayanti in North India will be celebrated on Thursday, 2 April 2026.",
             },
-            "publisher": {
-                "@type": "Organization",
-                "name": "Naman Darshan"
+            {
+                question: "What are the fasting rules for Hanuman Jayanti?",
+                answer: "Devotees may observe a full or partial fast and consume fruits, milk, and sattvic food while avoiding grains, onion, garlic, and non-vegetarian food.",
             },
-            "mainEntityOfPage": {
-                "@type": "WebPage"
+            {
+                question: "Can women visit Hanuman temples on Hanuman Jayanti?",
+                answer: "Yes, women can visit Hanuman temples and observe the fast with devotion. There is no restriction when the fast is observed with sincerity and faith.",
             },
-            "articleSection": "Festival Travel Guide",
-            "inLanguage": "en"
-        },
-        {
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            "mainEntity": [
-                {
-                    "@type": "Question",
-                    "name": "When is Hanuman Jayanti in 2026?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Hanuman Jayanti in North India will be celebrated on Thursday, 2 April 2026."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "What are the fasting rules for Hanuman Jayanti?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Devotees may observe a full or partial fast and consume fruits, milk, and sattvic food while avoiding grains, onion, garlic, and non-vegetarian food."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "Can women visit Hanuman temples on Hanuman Jayanti?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Yes, women can visit Hanuman temples and observe the fast with devotion. There is no restriction when the fast is observed with sincerity and faith."
-                    }
-                }
-            ]
-        }
-    ];
+        ],
+    });
 
     const scrollToSection = (id: string) => {
         const element = document.getElementById(id);
@@ -111,7 +74,6 @@ const HanumanJayanti2026Blog = () => {
                     "Mathura Hanuman temples",
                     "Vrindavan Hanuman Jayanti"
                 ]}
-                schemas={schemas}
             />
             <Header />
             <main className="pt-36 md:pt-48 lg:pt-52 pb-12">

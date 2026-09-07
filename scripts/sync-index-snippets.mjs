@@ -11,9 +11,15 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 
-const grab = (startRe, endToken) => {
+// `optional` blocks are ones index.html may legitimately no longer carry — the
+// Meta Pixel was removed from the shell, and its snippets are empty strings on the
+// server side to match. A required block that goes missing is still a hard error.
+const grab = (startRe, endToken, { optional = false } = {}) => {
   const start = html.search(startRe);
-  if (start === -1) throw new Error(`index.html: could not find ${startRe}`);
+  if (start === -1) {
+    if (optional) return '';
+    throw new Error(`index.html: could not find ${startRe}`);
+  }
   const end = html.indexOf(endToken, start);
   if (end === -1) throw new Error(`index.html: unterminated block for ${startRe}`);
   return html.slice(start, end + endToken.length);
@@ -25,9 +31,9 @@ if (!cspMatch) throw new Error('index.html: could not find the CSP meta tag');
 const blocks = {
   CSP: cspMatch[1],
   GTM_SNIPPET: grab(/<script defer>\s*\(function \(w, d, s, l, i\)/, '</script>'),
-  META_PIXEL_SNIPPET: grab(/<script>\s*!function\(f,b,e,v,n,t,s\)/, '</script>'),
+  META_PIXEL_SNIPPET: grab(/<script>\s*!function\(f,b,e,v,n,t,s\)/, '</script>', { optional: true }),
   SITE_JSON_LD: grab(/<script type="application\/ld\+json">/, '</script>'),
-  META_PIXEL_NOSCRIPT: grab(/<noscript><img height="1"/, '</noscript>'),
+  META_PIXEL_NOSCRIPT: grab(/<noscript><img height="1"/, '</noscript>', { optional: true }),
   GTM_NOSCRIPT: grab(/<noscript\s*\n?\s*><iframe/, '</noscript>'),
 };
 

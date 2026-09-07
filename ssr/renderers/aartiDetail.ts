@@ -5,7 +5,7 @@ import { icon } from '../icons';
 import { renderShareGuide } from '../components/shareGuide';
 import { renderFooter, renderHeader } from '../shell';
 import { fetchApi } from '../data';
-import { accordionItem, structuredDataScript } from './shared';
+import { accordionItem } from './shared';
 import type { RenderResult } from '../types';
 
 export const renderAartiDetail = async (
@@ -30,31 +30,6 @@ export const renderAartiDetail = async (
       : (aarti.title?.english || aarti.title?.hindi || '');
 
   const aboutText = isHindi ? (aarti.about?.hindi || '') : (aarti.about?.english || '');
-
-  const schemas = [
-    {
-      "@context": "https://schema.org",
-      "@type": "Article",
-      "headline": titleText,
-      "description": aarti.seoDescription || aboutText,
-      "image": aarti.thumbnail || "https://namandarshan.com/default-share.jpg",
-      "author": { "@type": "Organization", "name": "Naman Darshan" },
-      "publisher": { "@type": "Organization", "name": "Naman Darshan" },
-      "datePublished": "2026-01-01"
-    }
-  ];
-
-  if (aarti.faqs && aarti.faqs.length > 0) {
-    schemas.push({
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": aarti.faqs.map((faq: any) => ({
-        "@type": "Question",
-        "name": faq.question?.hindi || faq.question?.english || "",
-        "acceptedAnswer": { "@type": "Answer", "text": faq.answer?.hindi || faq.answer?.english || "" }
-      }))
-    } as any);
-  }
 
   const pageTitle = aarti.seoTitle || titleText;
   const pageDescription = aarti.seoDescription || aboutText;
@@ -118,7 +93,20 @@ export const renderAartiDetail = async (
       title: pageTitle,
       description: pageDescription,
       canonical,
-      structuredData: schemas.map(structuredDataScript).join('\n'),
+      page: {
+        pageType: 'article',
+        title: titleText,
+        image: aarti.thumbnail,
+        // Omitted when unknown — never defaulted to a placeholder date.
+        datePublished: aarti.createdAt || undefined,
+        dateModified: aarti.updatedAt || undefined,
+        author: { type: 'Organization', name: 'Naman Darshan' },
+        faqsVisible: Boolean(aarti.faqs && aarti.faqs.length),
+        faqs: aarti.faqs?.map((faq: any) => ({
+          question: faq.question?.hindi || faq.question?.english || '',
+          answer: faq.answer?.hindi || faq.answer?.english || '',
+        })),
+      },
     },
     body,
   };

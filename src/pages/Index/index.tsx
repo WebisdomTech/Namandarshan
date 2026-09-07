@@ -21,128 +21,8 @@ const FAQSection = lazy(() => import("./components/FAQSection"));
 const AiKundaliSection = lazy(() => import("./components/AiKundaliSection"));
 const AccommodationSection = lazy(() => import("./components/AccommodationSection"));
 
-const schemas = [
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "name": "Naman Darshan",
-        "url": "https://namandarshan.com/",
-        "logo": "https://namandarshan.com/assets/naman-3UcdtI2V.webp",
-        "description": "Naman Darshan is India's trusted platform for Guided Darshan Assistance, online puja services, prasadam delivery, and spiritual travel packages.",
-        "telephone": "+9187969 73199",
-        "email": "sales_naman@namandarshan.com",
-        "sameAs": [
-          "https://www.facebook.com/people/Naman-Darshan/61562897897801/",
-          "https://www.instagram.com/namandarshanofficial/",
-          "https://www.youtube.com/@Naman.Darshan?themeRefresh=1",
-          "https://www.linkedin.com/company/naman-darshan/"
-        ]
-      },
-      {
-        "@type": "WebSite",
-        "name": "Naman Darshan",
-        "url": "https://namandarshan.com/",
-        "potentialAction": {
-          "@type": "SearchAction",
-          "target": "https://namandarshan.com/search?q={search_term_string}",
-          "query-input": "required name=search_term_string"
-        }
-      },
-      {
-        "@type": "Service",
-        "name": "Guided Darshan Assistance",
-        "provider": {
-          "@type": "Organization",
-          "name": "Naman Darshan",
-          "url": "https://namandarshan.com/"
-        },
-        "description": "Experience Guided Darshan Assistance at India's most sacred temples including Kashi Vishwanath, Ram Mandir Ayodhya, Tirupati Balaji, Somnath and Mahakaleshwar with Guided Darshan Assistance services.",
-        "areaServed": {
-          "@type": "Country",
-          "name": "India"
-        },
-        "serviceType": [
-          "Guided Darshan Assistance",
-          "Online Puja Booking",
-          "Prasadam Delivery",
-          "Pilgrimage Travel Packages"
-        ]
-      }
-    ]
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "What is Guided Darshan Assistance?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Guided Darshan Assistance allows devotees to experience Guided Darshan Assistance at major temples across India with a seamless, personalized, and guided spiritual experience led by a knowledgeable Pandit Ji."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Why should I choose Namandarshan for my temple visit?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Namandarshan provides verified services, Guided Darshan Assistance, online puja services, prasadam delivery, and dedicated support to make your spiritual journey smooth and comfortable."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Is the Guided Darshan Assistance service suitable for senior citizens?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes, Guided Darshan Assistance services are especially helpful for senior citizens as they provide personalized guidance from a Pandit Ji and ensure comfortable access during temple visits."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How do I request Guided Darshan Assistance?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "You can easily request Guided Darshan Assistance through the Namandarshan website by selecting the temple, choosing a suitable date, and completing the online request process."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Can I receive Prasadam if I cannot visit the temple?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes, Namandarshan offers prasadam delivery services where sacred offerings from temples can be delivered directly to your home."
-        }
-      }
-    ]
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": "https://namandarshan.com/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Temples",
-        "item": "https://namandarshan.com/temples"
-      },
-      {
-        "@type": "ListItem",
-        "position": 3,
-        "name": "Ayodhya Ram Mandir",
-        "item": "https://namandarshan.com/temples/ayodhya"
-      }
-    ]
-  }
-];
+// The homepage graph comes from the shared RoutePageSchema in App, like every
+// other route. It declares no SearchAction: the site has no /search?q= page.
 
 const Index = () => {
   return (
@@ -162,7 +42,6 @@ const Index = () => {
           "Guided Darshan",
           "temple entry pass"
         ]}
-        schemas={schemas}
       />
 
       <Header />

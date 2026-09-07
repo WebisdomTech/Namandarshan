@@ -24,6 +24,7 @@ import SEO from "@/components/SEO";
 import NotFound from "../NotFound";
 import { getApiUrl } from "@/utils/api";
 import { ShareGuide } from "@/components/common/ShareGuide";
+import { usePageSchema } from "@/seo/schema/PageSchemaContext";
 
 const getNormalizedRoute = (url?: string) => {
   if (!url) return "";
@@ -90,6 +91,19 @@ const TempleDetails = () => {
   const slug = rawSlug ? rawSlug.replace(/\/+$/, "") : "";
   const navigate = useNavigate();
   const [temple, setTemple] = useState<any>(null);
+
+  // Feeds the shared route graph. A temple guide is informational: it carries its
+  // visible FAQs and nothing commercial, however many booking CTAs sit in the layout.
+  usePageSchema(
+    temple
+      ? {
+          pageType: "templeGuide" as const,
+          title: temple.name,
+          faqsVisible: Boolean(temple.faqs?.length),
+          faqs: temple.faqs,
+        }
+      : null
+  );
   const [loading, setLoading] = useState(true);
   const [hasDarshanPage, setHasDarshanPage] = useState(true);
 
@@ -275,7 +289,6 @@ const TempleDetails = () => {
           ]
         }
         image={temple.image}
-        structuredData={temple.structuredData}
       />
       <Header />
       {!BOOKING_GLOBALLY_DISABLED && temple.bookingEnabled !== false && (

@@ -4,6 +4,7 @@ import SEO from "@/components/SEO";
 import { Link } from "react-router-dom";
 import { ChevronRight, Calendar, Clock, MapPin, BookOpen, CheckCircle2, HelpCircle, Sun, Info, Flower } from "lucide-react";
 import BlogBreadcrumb from "@/components/common/BlogBreadcrumb";
+import { usePageSchema } from "@/seo/schema/PageSchemaContext";
 
 const KrishnaJanmashtami2026Blog = () => {
     const tableOfContents = [
@@ -22,65 +23,28 @@ const KrishnaJanmashtami2026Blog = () => {
         { id: "faqs", title: "Frequently Asked Questions" }
     ];
 
-    const schemas = [
-        {
-            "@context": "https://schema.org",
-            "@type": "BlogPosting",
-            "headline": "Krishna Janmashtami 2026: Date, Puja Vidhi, Significance, Rituals & Dahi Handi Guide",
-            "description": "Comprehensive guide to Krishna Janmashtami 2026. Find important dates, midnight puja muhurat, fasting rules, Dahi Handi rituals, and Krishna's birth story.",
-            "keywords": [
-                "krishna janmashtami 2026",
-                "janmashtami 2026 date",
-                "krishna janmashtami puja vidhi",
-                "janmashtami fasting rules",
-                "dahi handi 2026",
-                "krishna birth story"
-            ],
-            "datePublished": "2026-03-13",
-            "author": {
-                "@type": "Organization",
-                "name": "Naman Darshan"
+    // Feeds the shared route graph — matches the visible headline, date and FAQ.
+    usePageSchema({
+        pageType: "article",
+        title: "Krishna Janmashtami 2026: Date, Puja Vidhi, Significance, Rituals & Dahi Handi Guide",
+        datePublished: "2026-03-13",
+        author: { type: "Organization", name: "Naman Darshan" },
+        faqsVisible: true,
+        faqs: [
+            {
+                question: "When is Krishna Janmashtami in 2026?",
+                answer: "Krishna Janmashtami 2026 will be celebrated on Friday, 4 September 2026.",
             },
-            "publisher": {
-                "@type": "Organization",
-                "name": "Naman Darshan"
+            {
+                question: "What is the Nishita Puja Muhurat for Janmashtami 2026?",
+                answer: "The Nishita Puja (midnight puja) time is from 12:14 AM to 01:01 AM on 5 September 2026.",
             },
-            "mainEntityOfPage": {
-                "@type": "WebPage"
+            {
+                question: "What is Dahi Handi?",
+                answer: "Dahi Handi is a popular tradition where teams form human pyramids to break a clay pot filled with curd and butter, symbolizing Krishna's playful childhood.",
             },
-            "articleSection": "Hindu Festivals Guide"
-        },
-        {
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            "mainEntity": [
-                {
-                    "@type": "Question",
-                    "name": "When is Krishna Janmashtami in 2026?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Krishna Janmashtami 2026 will be celebrated on Friday, 4 September 2026."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "What is the Nishita Puja Muhurat for Janmashtami 2026?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "The Nishita Puja (midnight puja) time is from 12:14 AM to 01:01 AM on 5 September 2026."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "What is Dahi Handi?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Dahi Handi is a popular tradition where teams form human pyramids to break a clay pot filled with curd and butter, symbolizing Krishna's playful childhood."
-                    }
-                }
-            ]
-        }
-    ];
+        ],
+    });
 
     const scrollToSection = (id: string) => {
         const element = document.getElementById(id);
@@ -111,7 +75,6 @@ const KrishnaJanmashtami2026Blog = () => {
                     "mathura janmashtami",
                     "vrindavan janmashtami"
                 ]}
-                schemas={schemas}
             />
             <Header />
             <main className="pt-36 md:pt-48 lg:pt-52 pb-12">

@@ -12,12 +12,26 @@ import { Link } from "react-router-dom";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { getApiUrl } from "@/utils/api";
 import { ShareGuide } from "@/components/common/ShareGuide";
+import { usePageSchema } from "@/seo/schema/PageSchemaContext";
 import NotFound from "@/pages/NotFound";
 
 const ChadhavaDetails = () => {
     const { slug } = useParams();
     const navigate = useNavigate();
     const [offering, setOffering] = useState<Offering | null>(null);
+
+    // Feeds the shared route graph with the offering this page describes.
+    usePageSchema(
+        offering
+            ? {
+                  pageType: "pujaDetail" as const,
+                  title: offering.name,
+                  service: { name: offering.name, description: offering.description || undefined },
+                  faqsVisible: Boolean(offering.faqs?.length),
+                  faqs: offering.faqs,
+              }
+            : null
+    );
     const [isLoading, setIsLoading] = useState(true);
     const [isNotFound, setIsNotFound] = useState(false);
     const [allOfferings, setAllOfferings] = useState<Offering[]>([]);
@@ -102,7 +116,6 @@ const ChadhavaDetails = () => {
                 keywords={offering.seoKeywords || ["Chadhava", "Temple Offering", "Online Donation", "Hindu Rituals", offering.name, offering.templeName]}
                 description={offering.seoDescription || `Offer ${offering.name} at ${offering.templeName}. ${offering.description}`}
                 image={offering.image}
-                structuredData={offering.structuredData}
             />
             <Header />
 

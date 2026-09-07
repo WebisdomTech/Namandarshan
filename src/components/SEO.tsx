@@ -68,52 +68,6 @@ const SEO = ({
         }
     }
 
-    const renderStructuredData = (data: any) => {
-        if (!data) return null;
-
-        if (typeof data === 'object') {
-            try {
-                return (
-                    <script type="application/ld+json">
-                        {JSON.stringify(data)}
-                    </script>
-                );
-            } catch (e) {
-                console.error("Failed to stringify structured data object", e);
-                return null;
-            }
-        }
-
-        if (typeof data === 'string' && data.trim()) {
-            if (data.includes('<script')) {
-                const regex = /<script\b[^>]*>([\s\S]*?)<\/script>/gi;
-                const matches = [];
-                let match;
-                while ((match = regex.exec(data)) !== null) {
-                    if (match[1] && match[1].trim()) {
-                        matches.push(match[1].trim());
-                    }
-                }
-
-                if (matches.length > 0) {
-                    return matches.map((content, idx) => (
-                        <script key={idx} type="application/ld+json">
-                            {content}
-                        </script>
-                    ));
-                }
-            }
-
-            return (
-                <script type="application/ld+json">
-                    {data.trim()}
-                </script>
-            );
-        }
-
-        return null;
-    };
-
     return (
         <Helmet>
             {/* Standard Metadata */}
@@ -166,30 +120,20 @@ const SEO = ({
 
             {/* Server-side canonical is also handled by Vercel Edge Middleware */}
 
-            {/* Global Organization Schema */}
-            <script type="application/ld+json">
-                {JSON.stringify({
-                    "@context": "https://schema.org",
-                    "@type": "Organization",
-                    "name": "Namandarshan",
-                    "url": "https://namandarshan.com/",
-                    "logo": "https://namandarshan.com/logo.png",
-                    "parentOrganization": {
-                        "@type": "Organization",
-                        "name": "Traininglobe Consultancy Private Limited",
-                        "url": "https://namandarshan.com/"
-                    }
-                })}
-            </script>
+            {/* The Organization + WebSite identity ships once, from the site-wide graph
+                in index.html (generated from src/seo/schema/siteIdentity.ts). It used to be
+                repeated here with a different name, logo and no @id, which left every page
+                declaring two conflicting organisations. */}
 
-            {/* JSON-LD Schemas */}
-            {schemas && schemas.map((schema, index) => (
-                <script key={index} type="application/ld+json">
-                    {JSON.stringify(schema)}
-                </script>
-            ))}
+            {/* Structured data is no longer emitted here. Every route gets one page
+                graph from <RoutePageSchema> in App, generated from the route's own
+                content record. The `schemas` and `structuredData` props are kept so
+                the ~22 pages still passing them keep compiling, but hand-authored
+                schema is exactly the second, schema-only copy of a page that drifts
+                from what the page shows — so it is no longer rendered.
 
-            {renderStructuredData(structuredData)}
+                A route needing more than the URL-derived graph passes it through
+                <RoutePageSchema page={...} /> instead. */}
         </Helmet>
     );
 };

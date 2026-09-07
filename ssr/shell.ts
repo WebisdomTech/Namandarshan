@@ -11,6 +11,8 @@
 
 import { attr, esc } from './html';
 import { icon } from './icons';
+import { pageSchemaFor } from './pageRecord';
+import type { PageRecord } from '../src/seo/schema/buildPageSchema';
 import {
   CSP,
   GTM_NOSCRIPT,
@@ -335,33 +337,34 @@ export interface DocumentHead {
   keywords?: string;
   image?: string;
   robots?: string;
-  /** Raw <script type="application/ld+json"> blocks. */
+  /**
+   * @deprecated Superseded by `page`. Structured data is now generated from the
+   * route's own content record rather than stored as a second, schema-only copy.
+   * Still declared so renderers that have not been converted keep type-checking;
+   * the value is no longer emitted.
+   */
   structuredData?: string;
   /**
-   * src/components/SEO.tsx emits a global Organization schema on every page that
-   * renders <SEO>. Set false only for the handful of pages that render no <SEO>
-   * at all, so the server output keeps matching them.
+   * Route-specific content for the JSON-LD graph. Anything omitted is derived from
+   * the head itself (canonical, title, description, image) and from the URL
+   * hierarchy, so most routes need to supply nothing at all.
+   */
+  page?: Partial<PageRecord>;
+  /**
+   * @deprecated No longer read. <SEO> no longer emits a per-page Organization
+   * block, so there is nothing left for a page to opt out of. Kept so existing
+   * renderers that still pass it keep type-checking.
    */
   organizationSchema?: boolean;
 }
 
 /**
- * The "Global Organization Schema" block from src/components/SEO.tsx. Every page
- * using that component ships it, so server-rendered pages have to as well.
+ * One JSON-LD graph per indexable URL. The generated page graph already contains
+ * the Organization + WebSite identity, so it replaces the site-wide block rather
+ * than sitting alongside it. Routes with no record (noindex, or no canonical) fall
+ * back to the identity alone.
  */
-const organizationJsonLd = (canonical: string): string =>
-  `<script type="application/ld+json">${JSON.stringify({
-    '@context': 'https://schema.org',
-    '@type': 'Organization',
-    name: 'Namandarshan',
-    url: canonical || 'https://namandarshan.com/',
-    logo: 'https://namandarshan.com/logo.png',
-    parentOrganization: {
-      '@type': 'Organization',
-      name: 'Traininglobe Consultancy Private Limited',
-      url: 'https://namandarshan.com/',
-    },
-  })}</script>`;
+const pageJsonLd = (head: DocumentHead): string => pageSchemaFor(head) || SITE_JSON_LD;
 
 export interface DocumentOptions {
   head: DocumentHead;
@@ -399,9 +402,7 @@ export const renderDocument = ({ head, body, bootstrap }: DocumentOptions): stri
     <link rel="stylesheet" crossorigin href="/assets/index.css" />
     ${GTM_SNIPPET}
     ${META_PIXEL_SNIPPET}
-    ${SITE_JSON_LD}${head.organizationSchema === false ? '' : `
-    ${organizationJsonLd(head.canonical)}`}${head.structuredData ? `
-    ${head.structuredData}` : ''}
+    ${pageJsonLd(head)}
 </head>
 <body>
     ${META_PIXEL_NOSCRIPT}

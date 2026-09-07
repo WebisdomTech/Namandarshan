@@ -5,6 +5,8 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate, useParams, useSearchParams } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
+import RoutePageSchema from "@/seo/schema/RoutePageSchema";
+import { PageSchemaProvider } from "@/seo/schema/PageSchemaContext";
 import ScrollToTop from "./components/ScrollToTop";
 import FloatingActionButtons from "./components/layout/FloatingActionButtons";
 import { AuthProvider } from "./context/AuthContext";
@@ -341,6 +343,11 @@ const App = () => {
                       links are absolute, so v7 relative-splat resolution changes nothing
                       here. Opting in now silences the warning and de-risks the v7 upgrade. */}
                   <BrowserRouter future={{ v7_relativeSplatPath: true, v7_startTransition: true }}>
+                    <PageSchemaProvider>
+                    {/* Section 6: the shared route-layout schema call. One page graph per
+                        route, derived from the URL and enriched by whatever the route
+                        publishes through usePageSchema(). */}
+                    <RoutePageSchema />
                     <MetaPixelTracker />
                     <UserActivityTracker />
                     <ReferralTracker />
@@ -993,6 +1000,7 @@ const App = () => {
                         </Suspense>
                       </TooltipProvider>
                     </ThemeProvider>
+                    </PageSchemaProvider>
                   </BrowserRouter>
                 </CartProvider>
               </WalletProvider>

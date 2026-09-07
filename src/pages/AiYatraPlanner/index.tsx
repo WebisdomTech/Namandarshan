@@ -86,13 +86,14 @@ const AiYatraPlanner = () => {
                         ...messages,
                         userMessage
                     ],
-                    model: "llama-3.3-70b-versatile",
+                    model: "openai/gpt-oss-20b",
                     temperature: 0.7,
                     max_tokens: 1024
                 })
             });
 
             const data = await response.json();
+            console.log(data);
             const aiResponse = data.choices[0]?.message?.content || "I apologize, but I am unable to connect to the divine network right now. Please try again.";
 
             setMessages(prev => [...prev, { role: "assistant", content: aiResponse }]);

@@ -30,6 +30,7 @@ import LinkifiedText from "@/components/common/LinkifiedText";
 import { ShareGuide } from "@/components/common/ShareGuide";
 import { liveChannels } from "@/data/liveDarshanData";
 import { formatDarshanName, getBaseTempleName, getDarshanSeoDescription, getDarshanSeoTitle } from "@/utils/slugUtils";
+import { usePageSchema } from "@/seo/schema/PageSchemaContext";
 
 import InternationalTemple from "../InternationalTemple";
 
@@ -57,6 +58,19 @@ const DarshanBookingPage = () => {
     const initialTemple = getInitialTempleData(slug);
 
     const [temple, setTemple] = useState<any>(initialTemple);
+
+    // Feeds the shared route graph. Independent assistance, described as such.
+    usePageSchema(
+        temple
+            ? {
+                  pageType: "darshanAssistance" as const,
+                  title: formatDarshanName(temple.name),
+                  service: { name: formatDarshanName(temple.name) },
+                  faqsVisible: Boolean(temple.faqs?.length),
+                  faqs: temple.faqs,
+              }
+            : null
+    );
     const [loading, setLoading] = useState(!initialTemple);
     const [isNotFound, setIsNotFound] = useState(false);
     const hasScrolledRef = useRef(false);

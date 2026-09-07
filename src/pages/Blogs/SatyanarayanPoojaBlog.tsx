@@ -4,6 +4,7 @@ import SEO from "@/components/SEO";
 import { Link } from "react-router-dom";
 import { ChevronRight, Calendar, Clock, BookOpen, HelpCircle, Sun, Info, Flower2, Moon, Stars, CheckCircle2, Heart, Sparkles, Home, Search, ClipboardList, Flame, Gift } from "lucide-react";
 import BlogBreadcrumb from "@/components/common/BlogBreadcrumb";
+import { usePageSchema } from "@/seo/schema/PageSchemaContext";
 
 const SatyanarayanPoojaBlog = () => {
     const tableOfContents = [
@@ -19,52 +20,24 @@ const SatyanarayanPoojaBlog = () => {
         { id: "faqs", title: "Frequently Asked Questions" }
     ];
 
-    const schemas = [
-        {
-            "@context": "https://schema.org",
-            "@type": "BlogPosting",
-            "headline": "Satyanarayan Pooja: A Simple Ritual That Brings Peace, Positivity & Blessings",
-            "description": "Complete guide to Satyanarayan Pooja. Learn about the katha, puja vidhi at home, and benefits of Lord Vishnu pooja.",
-            "keywords": [
-                "satyanarayan pooja",
-                "satyanarayan katha",
-                "satyanarayan puja online",
-                "satyanarayan pooja booking",
-                "Satyanarayan puja at home"
-            ],
-            "datePublished": "2026-03-30",
-            "author": {
-                "@type": "Organization",
-                "name": "Naman Darshan"
+    // Feeds the shared route graph — matches the visible headline, date and FAQ.
+    usePageSchema({
+        pageType: "article",
+        title: "Satyanarayan Pooja: A Simple Ritual That Brings Peace, Positivity & Blessings",
+        datePublished: "2026-03-30",
+        author: { type: "Organization", name: "Naman Darshan" },
+        faqsVisible: true,
+        faqs: [
+            {
+                question: "When is the best time for Satyanarayan Pooja?",
+                answer: "Purnima (Full Moon) is considered most auspicious, though it can be done for any new beginning.",
             },
-            "publisher": {
-                "@type": "Organization",
-                "name": "Naman Darshan"
-            }
-        },
-        {
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            "mainEntity": [
-                {
-                    "@type": "Question",
-                    "name": "When is the best time for Satyanarayan Pooja?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Purnima (Full Moon) is considered most auspicious, though it can be done for any new beginning."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "Can I do Satyanarayan Pooja at home?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Yes, it is designed to be a simple and accessible ritual that any family can perform with devotion."
-                    }
-                }
-            ]
-        }
-    ];
+            {
+                question: "Can I do Satyanarayan Pooja at home?",
+                answer: "Yes, it is designed to be a simple and accessible ritual that any family can perform with devotion.",
+            },
+        ],
+    });
 
     const scrollToSection = (id: string) => {
         const element = document.getElementById(id);
@@ -95,7 +68,6 @@ const SatyanarayanPoojaBlog = () => {
                     "Lord Vishnu pooja benefits",
                     "Purnima vrat katha"
                 ]}
-                schemas={schemas}
             />
             <Header />
             <main className="pt-36 md:pt-48 lg:pt-52 pb-12">

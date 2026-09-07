@@ -4,6 +4,7 @@ import SEO from "@/components/SEO";
 import { Link } from "react-router-dom";
 import { ChevronRight, Calendar, Clock, MapPin, BookOpen, CheckCircle2, HelpCircle, Sun, Info, Flower } from "lucide-react";
 import BlogBreadcrumb from "@/components/common/BlogBreadcrumb";
+import { usePageSchema } from "@/seo/schema/PageSchemaContext";
 
 const ChaitraNavratri2026Blog = () => {
     const tableOfContents = [
@@ -18,65 +19,28 @@ const ChaitraNavratri2026Blog = () => {
         { id: "faqs", title: "Frequently Asked Questions" }
     ];
 
-    const schemas = [
-        {
-            "@context": "https://schema.org",
-            "@type": "BlogPosting",
-            "headline": "Chaitra Navratri 2026: Dates, Muhurat Timings & Fasting Rituals Guide",
-            "description": "Complete guide to Chaitra Navratri 2026 including important dates, Ghatsthapana muhurat, daily rituals, fasting rules, and significance of the nine forms of Maa Durga.",
-            "keywords": [
-                "Chaitra Navratri 2026 dates",
-                "Navratri 2026 muhurat",
-                "Ghatsthapana 2026 timings",
-                "Navratri fasting rules",
-                "9 forms of Durga",
-                "Rama Navami 2026"
-            ],
-            "datePublished": "2026-03-13",
-            "author": {
-                "@type": "Organization",
-                "name": "Naman Darshan"
+    // Feeds the shared route graph — matches the visible headline, date and FAQ.
+    usePageSchema({
+        pageType: "article",
+        title: "Chaitra Navratri 2026: Dates, Muhurat Timings & Fasting Rituals Guide",
+        datePublished: "2026-03-13",
+        author: { type: "Organization", name: "Naman Darshan" },
+        faqsVisible: true,
+        faqs: [
+            {
+                question: "When is Chaitra Navratri in 2026?",
+                answer: "Chaitra Navratri 2026 begins on 19 March 2026 and ends on 27 March 2026 with Rama Navami.",
             },
-            "publisher": {
-                "@type": "Organization",
-                "name": "Naman Darshan"
+            {
+                question: "What is the Ghatsthapana Muhurat for 2026?",
+                answer: "The Ghatsthapana Muhurat is from 06:52 AM to 10:10 AM on 19 March 2026.",
             },
-            "mainEntityOfPage": {
-                "@type": "WebPage"
+            {
+                question: "What foods are allowed during Navratri fasting?",
+                answer: "Allowed foods include sabudana, samak rice, kuttu flour, fruits, milk, nuts, and Sendha Namak (rock salt).",
             },
-            "articleSection": "Festival Travel Guide"
-        },
-        {
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            "mainEntity": [
-                {
-                    "@type": "Question",
-                    "name": "When is Chaitra Navratri in 2026?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Chaitra Navratri 2026 begins on 19 March 2026 and ends on 27 March 2026 with Rama Navami."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "What is the Ghatsthapana Muhurat for 2026?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "The Ghatsthapana Muhurat is from 06:52 AM to 10:10 AM on 19 March 2026."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "What foods are allowed during Navratri fasting?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Allowed foods include sabudana, samak rice, kuttu flour, fruits, milk, nuts, and Sendha Namak (rock salt)."
-                    }
-                }
-            ]
-        }
-    ];
+        ],
+    });
 
     const scrollToSection = (id: string) => {
         const element = document.getElementById(id);
@@ -107,7 +71,6 @@ const ChaitraNavratri2026Blog = () => {
                     "Braj Navratri",
                     "Shakti Peethas darshan"
                 ]}
-                schemas={schemas}
             />
             <Header />
             <main className="pt-36 md:pt-48 lg:pt-52 pb-12">

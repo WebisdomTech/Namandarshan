@@ -4,6 +4,7 @@ import SEO from "@/components/SEO";
 import { Link } from "react-router-dom";
 import { ChevronRight, Calendar, Clock, BookOpen, HelpCircle, Sun, Info, Flower2, Moon, Stars, CheckCircle2 } from "lucide-react";
 import BlogBreadcrumb from "@/components/common/BlogBreadcrumb";
+import { usePageSchema } from "@/seo/schema/PageSchemaContext";
 
 const PinkMoon2026Blog = () => {
     const tableOfContents = [
@@ -22,66 +23,28 @@ const PinkMoon2026Blog = () => {
         { id: "faqs", title: "Frequently Asked Questions" }
     ];
 
-    const schemas = [
-        {
-            "@context": "https://schema.org",
-            "@type": "BlogPosting",
-            "headline": "April Full Moon 2026 (Pink Moon): Date, Time, Spiritual Meaning & Significance in India",
-            "description": "Complete guide to April Full Moon 2026 including date, time (IST), spiritual meaning, Chaitra Purnima significance, and temple darshan tips.",
-            "keywords": [
-                "April Full Moon 2026",
-                "Pink Moon 2026 date and time",
-                "Chaitra Purnima 2026",
-                "Full moon April India timing",
-                "spiritual meaning of full moon",
-                "temple darshan on Purnima",
-                "online darshan assistance India"
-            ],
-            "datePublished": "2026-03-30",
-            "author": {
-                "@type": "Organization",
-                "name": "Naman Darshan"
+    // Feeds the shared route graph — matches the visible headline, date and FAQ.
+    usePageSchema({
+        pageType: "article",
+        title: "April Full Moon 2026 (Pink Moon): Date, Time, Spiritual Meaning & Significance in India",
+        datePublished: "2026-03-30",
+        author: { type: "Organization", name: "Naman Darshan" },
+        faqsVisible: true,
+        faqs: [
+            {
+                question: "When is the Pink Moon in 2026?",
+                answer: "The Pink Moon occurs on April 2, 2026, at around 7:41 AM IST.",
             },
-            "publisher": {
-                "@type": "Organization",
-                "name": "Naman Darshan"
+            {
+                question: "Is the Pink Moon actually pink?",
+                answer: "No, it is not pink. The name comes from spring flowers blooming during this time.",
             },
-            "mainEntityOfPage": {
-                "@type": "WebPage"
+            {
+                question: "What is the significance of April Full Moon in India?",
+                answer: "It coincides with Chaitra Purnima, a sacred day for fasting, puja, and temple visits.",
             },
-            "articleSection": "Spiritual Guide"
-        },
-        {
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            "mainEntity": [
-                {
-                    "@type": "Question",
-                    "name": "When is the Pink Moon in 2026?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "The Pink Moon occurs on April 2, 2026, at around 7:41 AM IST."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "Is the Pink Moon actually pink?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "No, it is not pink. The name comes from spring flowers blooming during this time."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "What is the significance of April Full Moon in India?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "It coincides with Chaitra Purnima, a sacred day for fasting, puja, and temple visits."
-                    }
-                }
-            ]
-        }
-    ];
+        ],
+    });
 
     const scrollToSection = (id: string) => {
         const element = document.getElementById(id);
@@ -114,7 +77,6 @@ const PinkMoon2026Blog = () => {
                     "April moon phases 2026",
                     "Hindu festivals April 2026"
                 ]}
-                schemas={schemas}
             />
             <Header />
             <main className="pt-36 md:pt-48 lg:pt-52 pb-12">

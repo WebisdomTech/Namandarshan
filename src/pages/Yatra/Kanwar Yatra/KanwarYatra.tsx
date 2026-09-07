@@ -6,6 +6,7 @@ import BookingModal from "@/components/booking/BookingModal";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Calendar, Route, Droplets, Landmark, ArrowRight, Hotel, ShieldAlert, ShieldCheck, Clock, Info, ChevronDown, CheckCircle2, ExternalLink, X } from "lucide-react";
+import { usePageSchema } from "@/seo/schema/PageSchemaContext";
 
 const KanwarYatra = () => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -62,62 +63,28 @@ const KanwarYatra = () => {
     },
   ];
 
-  const advisorySchema = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebPage",
-        "@id": "https://namandarshan.com/kanwar-yatra",
-        "url": "https://namandarshan.com/kanwar-yatra",
-        "name": "Kanwar Yatra — Safe Darshan and Route Planning with Naman Darshan",
-        "description": "Advisory and route planning guide for Kanwar Yatra, including live route notes, time bands, safety protocols, family care, and assistance.",
-        "publisher": {
-          "@type": "Organization",
-          "name": "Naman Darshan",
-          "url": "https://namandarshan.com"
-        },
-        "mainEntity": {
-          "@type": "Service",
-          "name": "Kanwar Yatra Safe Darshan & Route Planning Assistance",
-          "provider": {
-            "@type": "Organization",
-            "name": "Naman Darshan"
-          },
-          "description": "Route planning, real-time flow alerts, safe exits, and on-ground guidance for Kanwar Yatra pilgrims."
-        }
-      },
-      {
-        "@type": "FAQPage",
-        "@id": "https://namandarshan.com/kanwar-yatra",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Can you guarantee fast darshan?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. We provide respectful planning and on-ground assistance. Temple and administration rules prevail."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Best time today?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "We confirm day-of shoulder windows and route you accordingly."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Where to stand?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "We share a safe-zone map and a fixed regroup point."
-            }
-          }
-        ]
-      }
-    ]
-  };
+  // Feeds the shared route graph — matches the visible advisory copy and FAQ.
+  usePageSchema({
+    pageType: "darshanAssistance",
+    title: "Kanwar Yatra — Safe Darshan and Route Planning with Naman Darshan",
+    service: {
+      name: "Kanwar Yatra Safe Darshan & Route Planning Assistance",
+      description: "Route planning, real-time flow alerts, safe exits, and on-ground guidance for Kanwar Yatra pilgrims.",
+    },
+    // Matches the FAQ list rendered further down this page (not a separate,
+    // hand-authored set), so schema and visible copy can never drift apart.
+    faqsVisible: true,
+    faqs: [
+      ["When does Kanwar Yatra 2026 start", "The yatra begins on 30 July 2026, with Shravan Shivratri falling on 11 August."],
+      ["Can anyone join the yatra?", "Yes. Anyone can join the Kanwar Yatra, provided they are physically fit and follow the pilgrimage's rules and traditions.Is it safe to do the Kanwar Yatra alone?Yes, but traveling with a group is recommended. If you go alone, follow official routes, stay alert, and follow local safety guidelines."],
+      ["Who can participate in Kanwar Yatra 2026?", "Any Hindu devotee who observes the required vrats and is physically fit for the walk can join. There is no formal registration for most routes, though some state governments run camp enrollment for support services. Women may participate; norms around menstruation vary by tradition — confirm with your group or destination temple."],
+      ["What is a Dak Kanwar?", "A Dak Kanwar is a devotee who walks the entire route — from the Ganga ghat to the Shiva temple — in one continuous stretch without stopping, often covering 100+ km in 24–30 hours. Dak kanwariyas are given right of way; major roads along their routes are closed to vehicles."],
+      ["How much does Kanwar Yatra 2026 cost?", "Many camps along major routes provide free food and basic shelter, run by local trusts and organisations. Personal costs include transport to the ghat, the kavad and samagri (roughly Rs. 200–2,000), and any meals purchased along the route."],
+      ["Can I do Kanwar Yatra by vehicle?", "Yes. A vehicle kanwar is valid — especially for those unable to walk due to age or health. The kavad is kept in the vehicle and must still not touch the ground. Some traditions require a symbolic walk at the start and end."],
+      ["What medical support is available on major routes?", "State governments deploy medical camps, ambulances, and police every few kilometres on major routes such as Haridwar–Meerut and Sultanganj–Deoghar. Carry basic first aid and hydrate consistently."],
+      ["What if I cannot make the yatra this year?", "You can perform jalabhishek at your nearest Shiva temple or at home during Shravan. Procure Ganga jal, set up or visit a Shiva lingam, and offer the jal with bel patra and dhatura flowers."],
+    ].map(([question, answer]) => ({ question, answer })),
+  });
 
   return (
     <div className="min-h-screen flex flex-col bg-stone-50">
@@ -134,7 +101,6 @@ const KanwarYatra = () => {
           "jalabhishek at home",
         ]}
         url="https://namandarshan.com/kanwar-yatra"
-        schemas={[advisorySchema]}
       />
       <Header />
       <BookingModal

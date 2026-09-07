@@ -9,7 +9,7 @@ import { button } from '../ui';
 import { renderFooter, renderHeader } from '../shell';
 import { renderShareGuide } from '../components/shareGuide';
 import { fetchApi, fetchApiDetailed, unwrap } from '../data';
-import { accordionItem, structuredDataScript } from './shared';
+import { accordionItem } from './shared';
 import {
   formatDarshanName,
   getBaseTempleName,
@@ -439,9 +439,13 @@ export const renderDarshanDetail = async (
       keywords,
       canonical,
       image: imageUrl,
-      structuredData: temple.structuredData
-        ? structuredDataScript(temple.structuredData)
-        : '',
+      page: {
+        pageType: 'darshanAssistance',
+        title: darshanName,
+        service: { name: darshanName, description: seoDescription },
+        faqsVisible: Boolean(temple.faqs && (temple.faqs as Array<unknown>).length),
+        faqs: temple.faqs as Array<{ question: string; answer: string }> | undefined,
+      },
     },
     body,
     bootstrap: `window.__INITIAL_TEMPLE_DATA__ = ${jsonForScript(temple)};`,

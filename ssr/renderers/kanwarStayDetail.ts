@@ -10,7 +10,7 @@ import { fetchApi, unwrap } from '../data';
 import { attr, esc } from '../html';
 import { icon, sized } from '../icons';
 import { renderFooter, renderHeader } from '../shell';
-import { accordionItem, structuredDataScript } from './shared';
+import { accordionItem } from './shared';
 import type { RenderResult } from '../types';
 
 interface RoomType {
@@ -471,7 +471,20 @@ export const renderKanwarStayDetail = async (
         `Book ${stay.name} - verified ${stay.type} in ${stay.temple} for Kanwar Yatra pilgrims.`,
       canonical,
       keywords,
-      structuredData: structuredDataScript(stay.structuredData),
+      // No existing pageType models a lodging listing; `prasadamDetail` is the
+      // closest fit already in the registry (Product + FAQ, no Service claim).
+      page: {
+        pageType: 'prasadamDetail',
+        title: stay.h1 || stay.name,
+        image: images[0] || undefined,
+        product: {
+          enabled: true,
+          name: stay.name,
+          description: stay.subtitle || stay.about || undefined,
+        },
+        faqsVisible: Boolean(stay.faqs && stay.faqs.length),
+        faqs: stay.faqs?.map((f) => ({ question: f.question || '', answer: f.answer || '' })),
+      },
     },
     body,
   };

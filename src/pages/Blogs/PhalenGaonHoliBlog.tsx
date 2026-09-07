@@ -4,51 +4,17 @@ import SEO from "@/components/SEO";
 import { Link } from "react-router-dom";
 import { ChevronRight, Flame, MapPin, Calendar, Clock, ArrowRight, ShieldCheck, Map, Users, Info } from "lucide-react";
 import BlogBreadcrumb from "@/components/common/BlogBreadcrumb";
+import { usePageSchema } from "@/seo/schema/PageSchemaContext";
 
 
 const PhalenGaonHoliBlog = () => {
-    const schemas = [
-        {
-            "@context": "https://schema.org",
-            "@type": "BlogPosting",
-            "headline": "Phalen Gaon Holi 2026 Fire Ritual Travel Guide",
-            "description": "Complete guide for Phalen Gaon Holi including fire ritual details, travel planning, routes, timing, and crowd tips to witness the Holika Dahan tradition safely.",
-            "keywords": [
-                "Phalen Gaon Holi",
-                "Phalen Holika Dahan",
-                "Fire walking Holi",
-                "Kosi Kalan Holi ritual",
-                "Braj Holi festival",
-                "Holika Dahan ceremony",
-                "Mathura Holi events",
-                "Braj pilgrimage guide"
-            ],
-            "datePublished": "2026-01-01",
-            "eventDate": "2026-03-04",
-            "author": {
-                "@type": "Organization",
-                "name": "Naman Darshan"
-            },
-            "publisher": {
-                "@type": "Organization",
-                "name": "Naman Darshan"
-            },
-            "mainEntityOfPage": {
-                "@type": "WebPage"
-            },
-            "articleSection": "Festival Travel Guide",
-            "inLanguage": "en",
-            "about": {
-                "@type": "Event",
-                "name": "Phalen Gaon Holi 2026",
-                "startDate": "2026-03-04",
-                "location": {
-                    "@type": "Place",
-                    "name": "Phalen Village, Mathura, Uttar Pradesh, India"
-                }
-            }
-        }
-    ];
+    // Feeds the shared route graph — matches the visible headline and date.
+    usePageSchema({
+        pageType: "article",
+        title: "Phalen Gaon Holi 2026 Fire Ritual Travel Guide",
+        datePublished: "2026-01-01",
+        author: { type: "Organization", name: "Naman Darshan" },
+    });
 
     const scrollToSection = (id: string) => {
         const element = document.getElementById(id);
@@ -81,7 +47,6 @@ const PhalenGaonHoliBlog = () => {
                     "Mathura Holi events",
                     "Braj pilgrimage guide"
                 ]}
-                schemas={schemas}
             />
 
             <Header />

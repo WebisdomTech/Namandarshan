@@ -6,49 +6,17 @@ import { ChevronRight, Flame, MapPin, Calendar, Clock, ArrowRight, Users, Drople
 import BlogBreadcrumb from "@/components/common/BlogBreadcrumb";
 import { useState } from "react";
 import BookingModal from "@/components/booking/BookingModal";
+import { usePageSchema } from "@/seo/schema/PageSchemaContext";
 
 
 const DaujiHurangaBlog = () => {
-    const schemas = [
-        {
-            "@context": "https://schema.org",
-            "@type": "BlogPosting",
-            "headline": "Dauji Huranga 2026 Baldeo Darshan Travel Guide",
-            "description": "Complete guide for Dauji Huranga in Baldeo including temple darshan tips, travel planning, routes, timing, and crowd advice for a smooth Braj Holi experience.",
-            "keywords": [
-                "Dauji Huranga",
-                "Baldeo Holi 2026",
-                "Dauji Temple Holi",
-                "Braj Holi festival",
-                "Holi in Baldeo",
-                "Mathura Holi events",
-                "Dauji Huranga guide",
-                "Braj pilgrimage planning"
-            ],
-            "datePublished": "2026-01-01",
-            "author": {
-                "@type": "Organization",
-                "name": "Naman Darshan"
-            },
-            "publisher": {
-                "@type": "Organization",
-                "name": "Naman Darshan"
-            },
-            "mainEntityOfPage": {
-                "@type": "WebPage"
-            },
-            "articleSection": "Festival Travel Guide",
-            "inLanguage": "en",
-            "about": {
-                "@type": "Event",
-                "name": "Dauji Huranga 2026",
-                "location": {
-                    "@type": "Place",
-                    "name": "Baldeo, Mathura, Uttar Pradesh, India"
-                }
-            }
-        }
-    ];
+    // Feeds the shared route graph — matches the visible headline and date.
+    usePageSchema({
+        pageType: "article",
+        title: "Dauji Huranga 2026 Baldeo Darshan Travel Guide",
+        datePublished: "2026-01-01",
+        author: { type: "Organization", name: "Naman Darshan" },
+    });
 
     const [isBookingOpen, setIsBookingOpen] = useState(false);
 
@@ -84,7 +52,6 @@ const DaujiHurangaBlog = () => {
                     "Dauji Huranga guide",
                     "Braj pilgrimage planning"
                 ]}
-                schemas={schemas}
             />
 
             <Header />

@@ -15,9 +15,9 @@ function startStaticServer(port) {
             let urlPath = req.url.split('?')[0];
             let filePath = path.join(outDir, urlPath);
 
-            // Handle SPA routing: if file doesn't exist, serve index.html
+            // Handle SPA routing: if file doesn't exist, serve fallback.html
             if (!fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
-                filePath = path.join(outDir, 'index.html');
+                filePath = path.join(outDir, 'fallback.html');
             }
 
             const mimeTypes = {
@@ -48,7 +48,6 @@ async function fetchSitemapUrls() {
     console.log("Fetching sitemap index from https://namandarshan.com/sitemap.xml ...");
     const res = await fetch('https://namandarshan.com/sitemap.xml');
     const xml = await res.text();
-    
     // Find all <sitemap> or <loc> elements
     const locRegex = /<loc>(.*?)<\/loc>/g;
     let match;
@@ -65,11 +64,8 @@ async function fetchSitemapUrls() {
     }
 
     for (const childUrl of childSitemaps) {
-        if (childUrl.includes('puja')) {
-            console.log(`Skipping Naman Puja sitemap: ${childUrl}`);
-            continue;
-        }
-        
+        // Allowed puja sitemap to be fetched
+
         console.log(`Fetching child sitemap: ${childUrl} ...`);
         try {
             const childRes = await fetch(childUrl);
@@ -89,16 +85,15 @@ async function fetchSitemapUrls() {
         try {
             const parsed = new URL(fullUrl);
             const route = parsed.pathname;
-            
+
             // Exclude rules
-            if (route.startsWith('/puja')) continue; // Exclude Naman Puja explicitly
             if (route.match(/\.(jpg|png|webp|xml|txt)$/)) continue; // Exclude static assets
             if (route === '' || route === '/index') continue; // Exclude blank/alias routes
-            
+
             validRoutes.push(route);
-        } catch(e) {}
+        } catch (e) { }
     }
-    
+
     return validRoutes;
 }
 
@@ -158,12 +153,12 @@ function cleanHtml(html) {
         // Find the boundary between Header and Footer
         const headerEnd = html.indexOf('</header>');
         const footerStart = html.indexOf('<footer');
-        
+
         if (headerEnd !== -1 && footerStart !== -1 && footerStart > headerEnd) {
             const before = html.substring(0, headerEnd + 9);
             const content = html.substring(headerEnd + 9, footerStart);
             const after = html.substring(footerStart);
-            
+
             html = before + '<main class="flex-grow">' + content + '</main>' + after;
         } else {
             // Fallback: If no header/footer, wrap contents of <div id="root">
@@ -184,7 +179,7 @@ function cleanHtml(html) {
     // Remove any leftover fallback main tag in the head or early body
     // (Wait, the above logic handles it if there was NO main. If there was a main, we leave it).
     // The problem is if the fallback main is STILL THERE. But React usually destroys it.
-    
+
     return html;
 }
 
@@ -192,6 +187,10 @@ async function runPrerender() {
     const port = 5173;
     console.log(`\nStarting static server on port ${port}...`);
     const server = await startStaticServer(port);
+
+    // Copy the base index.html to fallback.html for SPA routing before we overwrite it
+    fs.copyFileSync(path.join(outDir, 'index.html'), path.join(outDir, 'fallback.html'));
+
     const baseUrl = `http://localhost:${port}`;
 
     const routes = await fetchSitemapUrls();
@@ -201,7 +200,7 @@ async function runPrerender() {
     const browser = await chromium.launch({ headless: true });
     const context = await browser.newContext();
     const page = await context.newPage();
-    
+
     let successCount = 0;
     let failCount = 0;
     let excludedCount = 0;
@@ -209,12 +208,21 @@ async function runPrerender() {
     const startTime = Date.now();
 
     const BATCH_SIZE = 5;
-    
+
     // Detail page patterns that need API calls
     const isDetailPage = (route) => {
         return route.match(/\/(temples|darshan|prasadam|chadhava|bhajan-aarti|blog)\/[^/]+$/);
     };
-    
+
+    // A page is "not ready" when it still shows a not-found state or never rendered
+    // a heading. The original check only matched the generic 404 title, so a detail
+    // page showing its own "<Thing> Not Found" — the state a slow API leaves behind —
+    // was saved as a successful 200.
+    const looksUnrendered = (html) =>
+        /<title>[^<]*Not Found[^<]*<\/title>/i.test(html) ||
+        html.includes('<h1>404</h1>') ||
+        !/<h1[\s>]/i.test(html);
+
     const renderPage = async (route, waitMs = 3000) => {
         const page = await context.newPage();
         // Detail pages fetch their content from the API. Capture that payload so
@@ -267,6 +275,10 @@ async function runPrerender() {
                     throw navErr;
                 }
             }
+            // networkidle can resolve before a slow API call lands, so wait for the
+            // page's own heading to appear rather than trusting a fixed timer. Pages
+            // that legitimately have no h1 just fall through on the timeout.
+            await page.waitForSelector('h1', { timeout: 12000 }).catch(() => {});
             await page.waitForTimeout(waitMs);
             const html = await page.content();
             return injectInitialData(html, capturedTempleData);
@@ -274,42 +286,45 @@ async function runPrerender() {
             await page.close();
         }
     };
-    
+
     for (let i = 0; i < routes.length; i += BATCH_SIZE) {
         const batch = routes.slice(i, i + BATCH_SIZE);
-        
+
         await Promise.all(batch.map(async (route) => {
             try {
                 const isDetail = isDetailPage(route);
                 let html = await renderPage(route, isDetail ? 4000 : 2000);
-                
-                // If detail page renders 404, retry once with longer wait
-                if (isDetail && (html.includes('<title>Page Not Found | Naman Darshan</title>') || html.includes('<h1>404</h1>'))) {
+
+                // Retry anything that has not finished rendering, detail page or not.
+                if (looksUnrendered(html)) {
                     await new Promise(r => setTimeout(r, 3000)); // back-off 3 seconds
-                    html = await renderPage(route, 6000);
+                    html = await renderPage(route, 8000);
                 }
-                
-                if (html.includes('<title>Page Not Found | Naman Darshan</title>') || html.includes('<h1>404</h1>')) {
-                    console.log(`[${i+1}+] ${route} -> Excluded (Rendered as 404 Not Found)`);
+
+                // Still not rendered after the retry: treat it as a missing record and
+                // leave it out, so the route 404s instead of serving not-found content
+                // under a 200.
+                if (looksUnrendered(html)) {
+                    console.log(`[${i + 1}+] ${route} -> Excluded (Rendered as 404 Not Found)`);
                     excludedCount++;
                 } else {
                     html = cleanHtml(html);
-                    
+
                     let savePath = route;
                     if (savePath.endsWith('/')) savePath = savePath.slice(0, -1);
-                    
-                    const filePath = savePath === '' 
-                        ? path.join(outDir, 'index.html') 
+
+                    const filePath = savePath === ''
+                        ? path.join(outDir, 'index.html')
                         : path.join(outDir, savePath, 'index.html');
-                        
+
                     fs.mkdirSync(path.dirname(filePath), { recursive: true });
                     fs.writeFileSync(filePath, html);
-                    
-                    console.log(`[${i+1}+] ${route} -> ✅ Saved`);
+
+                    console.log(`[${i + 1}+] ${route} -> ✅ Saved`);
                     successCount++;
                 }
             } catch (e) {
-                console.error(`[${i+1}+] ${route} -> ❌ Failed:`, e.message);
+                console.error(`[${i + 1}+] ${route} -> ❌ Failed:`, e.message);
                 failCount++;
             }
         }));
@@ -317,8 +332,11 @@ async function runPrerender() {
 
     await browser.close();
     server.close();
-    
+
     const duration = ((Date.now() - startTime) / 1000).toFixed(1);
+    
+    // We keep fallback.html so Vercel can use it as the clean SPA fallback
+
     console.log("\n=================================");
     console.log("PRERENDER COMPLETE");
     console.log(`Total URLs Discovered: ${routes.length}`);

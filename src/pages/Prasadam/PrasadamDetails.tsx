@@ -36,6 +36,7 @@ import { getLoginUrl } from "@/utils/authRouting";
 import { useFormAbandonmentTracker } from "@/hooks/useFormAbandonmentTracker";
 import { indianStates } from "@/utils/indianStates";
 import { useCart } from "@/context/CartContext";
+import { usePageSchema } from "@/seo/schema/PageSchemaContext";
 import { ShoppingCart, Plus, Minus } from "lucide-react";
 
 
@@ -49,6 +50,20 @@ const PrasadamDetails = () => {
   const { addToCart } = useCart();
   const [agreed, setAgreed] = useState(false);   
   const [prasadam, setPrasadam] = useState<any>(null);
+
+  // Feeds the shared route graph. Product/Offer stay disabled: this page renders
+  // no price, currency or availability, so there is nothing to support the claim.
+  usePageSchema(
+    prasadam
+      ? {
+          pageType: "prasadamDetail" as const,
+          title: prasadam.title,
+          product: { enabled: false },
+          faqsVisible: Boolean(prasadam.faqs?.length),
+          faqs: prasadam.faqs,
+        }
+      : null
+  );
   const [isLoading, setIsLoading] = useState(false);
   const [quantity, setQuantity] = useState(1);
   const [pageLoading, setPageLoading] = useState(true);
@@ -244,6 +259,7 @@ const PrasadamDetails = () => {
   if (!prasadam) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-stone-50">
+        <SEO title="Prasadam Not Found - Naman Darshan" />
         <div className="text-center">
           <h2 className="text-2xl font-bold text-stone-900 mb-4">
             Prasadam Not Found
@@ -592,7 +608,6 @@ const PrasadamDetails = () => {
           ]
         }
         image={prasadam.image}
-        structuredData={prasadam.structuredData}
       />
       <Header />
       <main className="flex-grow pt-40 md:pt-48 lg:pt-52 pb-16">

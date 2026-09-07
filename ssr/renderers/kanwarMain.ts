@@ -196,65 +196,6 @@ const advisoryPanel = (extraClass: string): string =>
               </div>
             </div>`;
 
-const ADVISORY_SCHEMA = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'WebPage',
-      '@id': 'https://namandarshan.com/kanwar-yatra',
-      url: 'https://namandarshan.com/kanwar-yatra',
-      name: 'Kanwar Yatra — Safe Darshan and Route Planning with Naman Darshan',
-      description:
-        'Advisory and route planning guide for Kanwar Yatra, including live route notes, time bands, safety protocols, family care, and assistance.',
-      publisher: {
-        '@type': 'Organization',
-        name: 'Naman Darshan',
-        url: 'https://namandarshan.com',
-      },
-      mainEntity: {
-        '@type': 'Service',
-        name: 'Kanwar Yatra Safe Darshan & Route Planning Assistance',
-        provider: {
-          '@type': 'Organization',
-          name: 'Naman Darshan',
-        },
-        description:
-          'Route planning, real-time flow alerts, safe exits, and on-ground guidance for Kanwar Yatra pilgrims.',
-      },
-    },
-    {
-      '@type': 'FAQPage',
-      '@id': 'https://namandarshan.com/kanwar-yatra',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: 'Can you guarantee fast darshan?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'No. We provide respectful planning and on-ground assistance. Temple and administration rules prevail.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Best time today?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'We confirm day-of shoulder windows and route you accordingly.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Where to stand?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'We share a safe-zone map and a fixed regroup point.',
-          },
-        },
-      ],
-    },
-  ],
-};
-
 export const renderKanwarYatra = async (
   pathname: string,
   search: string,
@@ -646,7 +587,19 @@ export const renderKanwarYatra = async (
       canonical,
       keywords:
         'kanwar yatra 2026, kanwar yatra date 2026, kanwar yatra safe route planning, kanwar yatra darshan assistance, sawan shivratri 2026, kanwar yatra routes, jalabhishek at home',
-      structuredData: `<script type="application/ld+json">${JSON.stringify(ADVISORY_SCHEMA)}</script>`,
+      page: {
+        pageType: 'darshanAssistance',
+        title: 'Kanwar Yatra — Safe Darshan and Route Planning with Naman Darshan',
+        service: {
+          name: 'Kanwar Yatra Safe Darshan & Route Planning Assistance',
+          description:
+            'Route planning, real-time flow alerts, safe exits, and on-ground guidance for Kanwar Yatra pilgrims.',
+        },
+        // Sourced from FAQS itself (the same list the page renders below) rather
+        // than a separate hand-authored set, so the two can never drift apart.
+        faqsVisible: true,
+        faqs: FAQS.map(([question, answer]) => ({ question, answer })),
+      },
     },
     body,
   };

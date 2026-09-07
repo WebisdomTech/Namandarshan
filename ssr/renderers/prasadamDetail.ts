@@ -16,7 +16,7 @@ import { renderShareGuide } from '../components/shareGuide';
 import { renderFooter, renderHeader } from '../shell';
 import { renderPrasadamCard, cleanPrasadamName, cleanTempleName } from './prasadam';
 import { asArray, fetchApiDetailed, fetchApi, unwrap } from '../data';
-import { accordionItem, structuredDataScript } from './shared';
+import { accordionItem } from './shared';
 import type { RenderResult } from '../types';
 
 const REVIEW_STAR =
@@ -311,7 +311,15 @@ ${labelledInput('state', 'State *', 'e.g. Delhi')}
       keywords,
       canonical,
       image: prasadam.image,
-      structuredData: structuredDataScript(prasadam.structuredData),
+      page: {
+        pageType: 'prasadamDetail',
+        title: displayPrasadamName,
+        // Product/Offer stay disabled: the page renders no price, currency or
+        // availability, so there is nothing to support the claim.
+        product: { enabled: false },
+        faqsVisible: Boolean(prasadam.faqs && prasadam.faqs.length),
+        faqs: prasadam.faqs,
+      },
     },
     body,
     debug: { apiCalls: 2, others: others.length },

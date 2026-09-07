@@ -20,7 +20,7 @@ import { renderShareGuide } from '../components/shareGuide';
 import { renderFooter, renderHeader } from '../shell';
 import { renderTempleCard, type Temple } from './temples';
 import { fetchApi, fetchApiDetailed, unwrap, asArray } from '../data';
-import { accordionItem, structuredDataScript } from './shared';
+import { accordionItem } from './shared';
 import type { RenderResult } from '../types';
 import { getCorePujaName, processPujaHtml } from '../../src/utils/pujaUtils';
 
@@ -659,7 +659,16 @@ export const renderPujaDetail = async (
       keywords,
       canonical,
       image: puja.image || puja.featuredImage,
-      structuredData: structuredDataScript(puja.structuredData),
+      page: {
+        pageType: 'pujaDetail',
+        title: puja.title,
+        service: {
+          name: puja.title,
+          description: puja.shortDescription || puja.description || undefined,
+        },
+        faqsVisible: Boolean(puja.faqs && puja.faqs.length),
+        faqs: puja.faqs,
+      },
     },
     body,
     debug: { apiCalls: 3, related: related.length, suggestedTemples: suggestedTemples.length },

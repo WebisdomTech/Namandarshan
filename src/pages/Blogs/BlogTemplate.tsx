@@ -4,6 +4,7 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import { getApiUrl } from "@/utils/api";
+import { usePageSchema } from "@/seo/schema/PageSchemaContext";
 import { 
     Clock, 
     User, 
@@ -71,6 +72,20 @@ const BlogTemplate = () => {
     });
     const [recentBlogs, setRecentBlogs] = useState<BlogData[]>([]);
     const [copied, setCopied] = useState(false);
+
+    // Feeds the shared route graph with the article this page actually shows.
+    usePageSchema(
+        blog
+            ? {
+                  pageType: "article" as const,
+                  title: blog.title,
+                  datePublished: blog.publishDate || undefined,
+                  author: { type: "Person", name: blog.author || "Naman Darshan Team" },
+                  faqsVisible: Boolean(blog.faqs?.length),
+                  faqs: blog.faqs,
+              }
+            : null
+    );
 
     useEffect(() => {
         if (!slug) return;
@@ -255,7 +270,6 @@ const BlogTemplate = () => {
                 description={blog.seoDescription || blog.excerpt}
                 keywords={blog.seoKeywords || [blog.category, ...blog.tags]}
                 image={blog.featuredImage}
-                structuredData={blog.structuredData}
             />
             <Header />
 

@@ -15,7 +15,7 @@ import { button } from '../ui';
 import { renderShareGuide } from '../components/shareGuide';
 import { renderFooter, renderHeader } from '../shell';
 import { fetchApi, unwrap } from '../data';
-import { accordionItem, structuredDataScript } from './shared';
+import { accordionItem } from './shared';
 import type { RenderResult } from '../types';
 
 /** Copied from TempleDetails.tsx — maps a temple slug to its darshan page slug. */
@@ -433,7 +433,12 @@ export const renderTempleDetail = async (
       keywords,
       canonical,
       image: temple.image,
-      structuredData: structuredDataScript(temple.structuredData),
+      page: {
+        pageType: 'templeGuide',
+        title: temple.name,
+        faqsVisible: Boolean(temple.faqs && temple.faqs.length),
+        faqs: temple.faqs,
+      },
     },
     body,
     debug: { apiCalls, hasDarshanPage: String(hasDarshanPage) },
