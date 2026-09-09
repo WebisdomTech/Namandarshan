@@ -1124,9 +1124,12 @@ import {
   Sparkles,
   ChevronLeft,
   ChevronRight,
+  Compass,
+  ShieldCheck,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { getApiUrl, readJsonResponse } from "@/utils/api";
+import { usePageSchema } from "@/seo/schema/PageSchemaContext";
 const GROQ_API_KEY = import.meta.env.VITE_PANCHANG_AI_API_KEY;
 
 interface PanchangData {
@@ -1282,14 +1285,33 @@ const HinduCalendar = () => {
     year: "numeric",
   });
   const formattedDate = `${months[monthIndex]} ${dateNum}, ${year} · ${weekdays[dayOfWeek]}`;
+  const locationName = data?.location || "India";
+  const displayDate = formattedDate;
+  const timezone = "Asia/Kolkata (IST, UTC+05:30)";
+  const calculationMethod = "Drik Ganita / Surya Siddhanta Vedic Ephemeris";
+  const lastCalculatedAt = data?.date ? `${data.date}T05:30:00+05:30` : new Date().toISOString();
+
+  usePageSchema({
+    pageType: "panchang" as const,
+    canonical: "https://namandarshan.com/aaj-ki-tithi",
+    title: `Aaj Ki Tithi for ${locationName} — ${displayDate}`,
+    description: `Current tithi for ${locationName}, calculated for the stated date, timezone and methodology.`,
+    about: { "@type": "Thing", name: "Hindu Panchang and Tithi" },
+    dateModified: lastCalculatedAt,
+    breadcrumbs: [
+      { name: "Home", url: "https://namandarshan.com/" },
+      { name: "Aaj Ki Tithi", url: "https://namandarshan.com/aaj-ki-tithi" },
+    ],
+  });
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-orange-50 via-white to-amber-50 dark:from-gray-950 dark:via-gray-900 dark:to-gray-950">
       <SEO
-        title="Naman Calendar — Hindu Panchang Today"
-        description="Naman Calendar — Your daily Hindu Panchang with Tithi, Nakshatra, Yoga, Karana, Sunrise/Sunset, Rahu Kalam, Shubh Muhurat and upcoming festivals. Powered by Namandarshan."
+        title={`Aaj Ki Tithi for ${locationName} — ${displayDate} | Naman Darshan`}
+        description={`Current tithi for ${locationName}, calculated for the stated date, timezone and methodology.`}
         keywords={[
           "naman calendar",
+          "aaj ki tithi",
           "hindu panchang today",
           "tithi today",
           "nakshatra today",
@@ -1311,21 +1333,36 @@ const HinduCalendar = () => {
                   <span>
                     {formattedDate} ·{" "}
                     {data?.weekday !== undefined ? weekdays[data.weekday] : "-"}{" "}
-                    · {data?.location || "—"}
+                    · {locationName}
                   </span>
                 </div>
 
                 <h1 className="text-3xl md:text-5xl font-bold leading-tight text-[#4A1018] mb-4">
-                  Today is {data?.tithi?.paksha} {data?.tithi?.name} 
-                  <br />
-                  An auspicious day for {recommendedPuja?.pujaName || "worship"}
+                  Aaj Ki Tithi for {locationName} — {displayDate}
                 </h1>
 
+                {/* Visible Panchang Calculation Methodology & Timezone Info */}
+                <div className="bg-white/80 backdrop-blur-sm border border-[#F2E9D8] rounded-2xl p-4 mb-6 space-y-2 text-xs md:text-sm text-[#6B5A4D]">
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+                    <span><strong>Location:</strong> {locationName}</span>
+                    <span>•</span>
+                    <span><strong>Date:</strong> {displayDate}</span>
+                    <span>•</span>
+                    <span><strong>Timezone:</strong> {timezone}</span>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-stone-600">
+                    <span><strong>Methodology:</strong> {calculationMethod}</span>
+                    <span>•</span>
+                    <span><strong>Last Updated:</strong> {new Date(lastCalculatedAt).toLocaleString("en-IN", { timeZone: "Asia/Kolkata" })}</span>
+                  </div>
+                </div>
+
                 <p className="text-[#6B5A4D] text-base md:text-lg leading-relaxed max-w-xl mb-6">
-                  According to the Panchang, today is especially blessed for
-                  devotion to {recommendedPuja?.deityName || "the divine"}. Book
-                  a puja at your home or temple today, performed by our verified
-                  priests.
+                  {data?.tithi?.name ? (
+                    <>Today is <strong>{data.tithi.paksha} {data.tithi.name}</strong>. According to the Vedic Panchang, today is especially blessed for devotion to {recommendedPuja?.deityName || "the divine"}.</>
+                  ) : (
+                    <>Current tithi for {locationName}, calculated for the stated date, timezone and methodology.</>
+                  )}
                 </p>
 
                 <div className="inline-flex items-center gap-2 bg-[#E3EFE9] text-[#2F5D50] font-semibold text-sm px-4 py-2 rounded-lg mb-6">

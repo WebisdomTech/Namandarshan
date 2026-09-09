@@ -44,19 +44,41 @@ const PujaDetails = () => {
     const slug = rawSlug ? rawSlug.replace(/\/+$/, "") : "";
     const navigate = useNavigate();
     const [puja, setPuja] = useState<any | null>(null);
+    const corePujaName = getCorePujaName(puja?.title || '');
 
     // Feeds the shared route graph with the service this page actually describes.
     usePageSchema(
         puja
             ? {
                   pageType: "pujaDetail" as const,
-                  title: puja.title,
+                  canonical: `https://namandarshan.com/puja/${slug}`,
+                  title: `${puja.title}: Process, Preparation and Assistance`,
+                  description:
+                      puja.seoDescription ||
+                      puja.shortDescription ||
+                      puja.description ||
+                      `Understand the usual ${corePujaName || puja.title} process, preparation, service scope and how to request independent assistance from Naman Darshan.`,
+                  about: { "@type": "Thing", name: corePujaName || puja.title },
+                  breadcrumbs: [
+                      { name: "Home", url: "https://namandarshan.com/" },
+                      { name: "Puja", url: "https://namandarshan.com/puja" },
+                      { name: corePujaName || puja.title, url: `https://namandarshan.com/puja/${slug}` },
+                  ],
                   service: {
-                      name: puja.title,
-                      description: puja.shortDescription || puja.description || undefined,
+                      name: `${corePujaName || puja.title} Assistance`,
+                      serviceType: "Independent puja coordination assistance",
+                      description:
+                          puja.shortDescription ||
+                          puja.description ||
+                          `Assistance with understanding requirements and coordinating a ${corePujaName || puja.title} request. Availability, format and inclusions are confirmed before payment.`,
+                      availableChannel: {
+                          "@type": "ServiceChannel",
+                          serviceUrl: `https://namandarshan.com/puja/${slug}`,
+                      },
+                      showOffer: false,
                   },
                   faqsVisible: Boolean(puja.faqs?.length),
-                  faqs: puja.faqs,
+                  faqs: puja.faqs || [],
               }
             : null
     );
@@ -66,8 +88,6 @@ const PujaDetails = () => {
     const [isBookingModalOpen, setIsBookingModalOpen] = useState(searchParams.get("form") === formId);
     const [suggestedTemples, setSuggestedTemples] = useState<any[]>([]);
     const [templesLoading, setTemplesLoading] = useState(true);
-
-    const corePujaName = getCorePujaName(puja?.title || '');
 
     useEffect(() => {
         setTemplesLoading(true);
@@ -96,6 +116,10 @@ const PujaDetails = () => {
 
     useEffect(() => {
         if (!slug) return;
+        if (slug === "36") {
+            navigate("/puja/shikharji-moksha-kalyanak-puja-online", { replace: true });
+            return;
+        }
         setLoading(true);
         fetch(getApiUrl(`/api/pujas/${slug}`))
             .then(res => {

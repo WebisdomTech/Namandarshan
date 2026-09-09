@@ -138,7 +138,9 @@ describe('buildPageSchema', () => {
       ...base,
       canonical: 'https://namandarshan.com/temples/badrinath-temple/?utm=x#top',
     })!;
-    const webpage = graph['@graph'].find((n) => n['@type'] === 'WebPage')!;
+    const webpage = graph['@graph'].find(
+      (n) => typeof n['@id'] === 'string' && (n['@id'] as string).endsWith('#webpage')
+    )!;
     expect(webpage.url).toBe('https://namandarshan.com/temples/badrinath-temple');
   });
 

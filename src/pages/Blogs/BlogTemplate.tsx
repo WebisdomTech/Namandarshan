@@ -46,6 +46,11 @@ interface BlogData {
     seoDescription?: string;
     seoKeywords?: string[];
     structuredData?: any;
+    dateModified?: string;
+    authorUrl?: string;
+    reviewer?: string;
+    reviewerUrl?: string;
+    citations?: string[];
 }
 
 const BlogTemplate = () => {
@@ -74,15 +79,45 @@ const BlogTemplate = () => {
     const [copied, setCopied] = useState(false);
 
     // Feeds the shared route graph with the article this page actually shows.
+    // Never invent an author, reviewer, date, rating or citation solely to populate structured data.
+    const authorSlug = blog?.author
+        ? blog.author.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')
+        : undefined;
+    const reviewerSlug = blog?.reviewer
+        ? blog.reviewer.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')
+        : undefined;
+
     usePageSchema(
         blog
             ? {
                   pageType: "article" as const,
+                  canonical: `https://namandarshan.com/blog/${slug}`,
                   title: blog.title,
+                  description: blog.seoDescription || blog.excerpt || blog.title,
+                  image: blog.featuredImage ? (blog.featuredImage.startsWith('http') ? blog.featuredImage : `https://namandarshan.com${blog.featuredImage}`) : undefined,
                   datePublished: blog.publishDate || undefined,
-                  author: { type: "Person", name: blog.author || "Naman Darshan Team" },
+                  dateModified: blog.dateModified || undefined,
+                  author: blog.author
+                      ? {
+                            type: "Person",
+                            name: blog.author,
+                            url: blog.authorUrl || (authorSlug ? `https://namandarshan.com/authors/${authorSlug}` : undefined),
+                        }
+                      : undefined,
+                  reviewer: blog.reviewer
+                      ? {
+                            name: blog.reviewer,
+                            url: blog.reviewerUrl || (reviewerSlug ? `https://namandarshan.com/reviewers/${reviewerSlug}` : undefined),
+                        }
+                      : undefined,
+                  citations: blog.citations?.length ? blog.citations : undefined,
+                  breadcrumbs: [
+                      { name: "Home", url: "https://namandarshan.com/" },
+                      { name: "Blog", url: "https://namandarshan.com/blog" },
+                      { name: blog.title, url: `https://namandarshan.com/blog/${slug}` },
+                  ],
                   faqsVisible: Boolean(blog.faqs?.length),
-                  faqs: blog.faqs,
+                  faqs: blog.faqs || [],
               }
             : null
     );

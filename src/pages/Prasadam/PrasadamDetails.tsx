@@ -41,6 +41,124 @@ import { ShoppingCart, Plus, Minus } from "lucide-react";
 
 
 
+const cleanTempleName = (name: string) => {
+  if (!name) return "";
+
+  const overrides: Record<string, string> = {
+    "Shri Nathji": "Chhapan Bhog Shri Nathji",
+    "Divine Mahaprasadam": "Divine Mahaprasadam Shri Krishna",
+    "Ganga Maiya": "Ganga Maiya Haridwar",
+    "Jagannath Puri": "Jagannath Puri",
+    "Kashi Vishwanath": "Kashi Vishwanath",
+    "Iskcon Vrindavan": "Iskcon Vrindavan",
+    "Maa Kalka Ji": "Maa Kalka Ji",
+    Mahakaleshwar: "Mahakaleshwar",
+    "Mata Jhandewali": "Mata Jhandewali",
+    "Mata Vaishno Devi": "Mata Vaishno Devi",
+    Nageshwar: "Nageshwar Jyotirlinga",
+    "Prem Mandir": "Prem Mandir Vrindavan",
+    "Shri Krishna Janmabhoomi": "Shri Krishna Janmabhoomi",
+    Brihadeeswarar: "Brihadeeswarar Temple",
+    Brihadeswara: "Brihadeeswarar Temple",
+    "Ram Lalla": "Ram Lalla Ayodhya",
+    "Kanaji Laddu": "Kanaji Laddu Shaktipeeth",
+    "Golden Cave": "Golden Cave Temple",
+    "Sacred Laddu": "Sacred Laddu & Pedha",
+    Somnath: "Somnath",
+    "Sri Podalamma": "Sri Podalamma Temple",
+    "Sri Padmavathi": "Tiruchanur Sri Padmavathi",
+    Bhairava: "Swarna Akarshana Bhairava",
+    "Tirumala Tirupati": "Tirumala Tirupati Balaji",
+    Neelkanth: "Shree Neelkanth Mahadev Temple",
+    Dharmasthala: "Shri Kshetra Dharmasthala Manjunatha Swamy Temple",
+    "Ram Janmabhoomi": "Shri Ram Janmabhoomi",
+    Suchindram: "Suchindram Temple",
+    Meenakshi: "Meenakshi Temple",
+    Rameshwaram: "Rameshwaram Temple",
+    Kedarnath: "Kedarnath Temple",
+    Badrinath: "Badrinath Temple",
+    Srisailam: "Srisailam Temple",
+    Kukke: "Kukke Subramanya",
+    Mangalagiri: "Mangalagiri Lakshmi Narasimha",
+    Shirdi: "Shirdi Sai Baba",
+    Trimbakeshwar: "Trimbakeshwar",
+    Yadadri: "Yadadri Lakshmi Narasimha",
+    Malyadri: "Sri Malyadri Lakshmi Narasimha Swamy Temple",
+    Ekambaranathar: "Arulmigu Ekambaranathar Temple",
+    "Tirupati Balaji": "Tirupati Balaji",
+  };
+
+  for (const [key, value] of Object.entries(overrides)) {
+    if (name.includes(key)) return value;
+  }
+
+  let base = name.split("(")[0].trim();
+  return base.replace(/[.]$/, "");
+};
+
+const cleanPrasadamName = (name: string, templeName: string) => {
+  if (!name) return "";
+
+  const mapping: Record<string, string> = {
+    nathji: "Chhappan Bhog",
+    "divine mahaprasadam": "Mathura Peda",
+    "ganga maiya": "Mishri Prasad",
+    jagannath: "Jagannath Khaja",
+    "kashi vishwanath": "Rabri Peda",
+    vrindavan: "Makhan Mishri",
+    kalka: "Boondi Ladoo",
+    mahakaleshwar: "Dry Fruit Laddu",
+    jhandewali: "Besan Ladoo",
+    "vaishno devi": "Mishri Prasad",
+    nageshwar: "Churma Ladoo",
+    "krishna janmabhoomi": "Makhan Mishri",
+    "ram janmabhoomi": "Besan Ladoo",
+    "prem mandir": "Mathura Peda",
+    brihadeeswarar: "Puliyodarai (Tamarind Rice)",
+    brihadeswara: "Puliyodarai (Tamarind Rice)",
+    "ram lalla": "Besan Ladoo",
+    kanaji: "Kanaji Laddu",
+    "golden cave": "Coconut Laddu",
+    "sacred laddu": "Temple Laddu",
+    neelkanth: "Bhang Prasad",
+    dharmasthala: "Anna Prasada (Free Meal / Bhojan)",
+    ekambaranathar: "Puliyodarai (Tamarind Rice)",
+    malyadri: "Sacred Laddu and Pulihora (Tamarind Rice)",
+    somnath: "Magas Laddu",
+    podalamma: "Pulihora",
+    padmavathi: "Laddu",
+    bhairava: "Laddu",
+    tirumala: "Tirupati Laddu",
+    suchindram: "Panchamrit",
+    meenakshi: "Laddu",
+    rameshwaram: "Panchamrit",
+    kedarnath: "Dry Fruits Prasad",
+    badrinath: "Mishri",
+    srisailam: "Laddu",
+    kukke: "Laddu",
+    mangalagiri: "Panakam",
+    shirdi: "Peda",
+    trimbakeshwar: "Panchamrit",
+    yadadri: "Laddu",
+    "tirupati balaji": "Tirupati Laddu",
+  };
+
+  const templeKey = Object.keys(mapping).find((key) =>
+    templeName.toLowerCase().includes(key),
+  );
+  if (templeKey) return mapping[templeKey];
+
+  const sentenceSplitters =
+    /\b(is|are)\s+(?:the|primarily\s+known\s+as|primarily\s+offered\s+as|typically\s+featuring|featuring|typically\s+offering)\s*(?:the)?\s*/i;
+  if (name.length > 45 && sentenceSplitters.test(name)) {
+    const parts = name.split(sentenceSplitters);
+    let clean = parts[parts.length - 1].trim();
+    clean = clean.split(/[.!(]/)[0].trim();
+    return clean;
+  }
+  return name.trim();
+};
+
 const PrasadamDetails = () => {
   const { slug: rawSlug } = useParams();
   const slug = rawSlug ? rawSlug.replace(/\/+$/, "") : "";
@@ -53,14 +171,53 @@ const PrasadamDetails = () => {
 
   // Feeds the shared route graph. Product/Offer stay disabled: this page renders
   // no price, currency or availability, so there is nothing to support the claim.
+  const shortPrasadamTitle = prasadam?.title ? cleanPrasadamName(prasadam.title, prasadam.templeName || '') : '';
+
+  // Enable Product and Offer only after every required property is present and visible;
+  // otherwise, product stays strictly disabled: { enabled: false }
+  const hasEveryProductProperty = Boolean(
+    prasadam &&
+    (shortPrasadamTitle || prasadam.name || prasadam.title) &&
+    (prasadam.description || prasadam.seoDescription) &&
+    (prasadam.images?.length || prasadam.image) &&
+    prasadam.sku &&
+    prasadam.showOffer === true &&
+    prasadam.price !== undefined &&
+    Number(prasadam.price) > 0 &&
+    prasadam.priceCurrency &&
+    prasadam.availability
+  );
+
   usePageSchema(
     prasadam
       ? {
           pageType: "prasadamDetail" as const,
-          title: prasadam.title,
-          product: { enabled: false },
+          canonical: `https://namandarshan.com/prasadam/${slug}`,
+          title: `${prasadam.title} Assistance`,
+          description:
+            prasadam.seoDescription ||
+            prasadam.description ||
+            `Current information about requesting ${prasadam.title} assistance, including availability and fulfilment conditions.`,
+          breadcrumbs: [
+            { name: "Home", url: "https://namandarshan.com/" },
+            { name: "Prasadam", url: "https://namandarshan.com/prasadam" },
+            { name: shortPrasadamTitle || prasadam.title, url: `https://namandarshan.com/prasadam/${slug}` },
+          ],
+          product: hasEveryProductProperty
+            ? {
+                enabled: true,
+                name: shortPrasadamTitle || prasadam.name || prasadam.title,
+                description: prasadam.seoDescription || prasadam.description,
+                images: prasadam.images || [prasadam.image],
+                sku: prasadam.sku,
+                showOffer: true,
+                price: Number(prasadam.price),
+                priceCurrency: prasadam.priceCurrency,
+                availability: prasadam.availability,
+              }
+            : { enabled: false },
           faqsVisible: Boolean(prasadam.faqs?.length),
-          faqs: prasadam.faqs,
+          faqs: prasadam.faqs || [],
         }
       : null
   );
@@ -198,6 +355,8 @@ const PrasadamDetails = () => {
   useEffect(() => {
     if (slug === "the-most-traditional-and-sacred-offering-is-the-neelkanth-maha-prasad-dry-fruit-mishri--panchamrit-and-bael-patra-wood-apple-leaves-prasadam") {
       navigate("/prasadam/shree-neelkanth-mahadev-temple-bhang-prasad", { replace: true });
+    } else if (slug === "73") {
+      navigate("/prasadam/shree-ji-mahaprabhu-prasad-from-dwarkadhish-temple", { replace: true });
     }
   }, [slug, navigate]);
 
@@ -455,133 +614,6 @@ const PrasadamDetails = () => {
   };
 
 
-  const cleanTempleName = (name: string) => {
-    if (!name) return "";
-
-    // Comprehensive manual overrides from the provided spreadsheet
-    const overrides: Record<string, string> = {
-      "Shri Nathji": "Chhapan Bhog Shri Nathji",
-      "Divine Mahaprasadam": "Divine Mahaprasadam Shri Krishna",
-      "Ganga Maiya": "Ganga Maiya Haridwar",
-      "Jagannath Puri": "Jagannath Puri",
-      "Kashi Vishwanath": "Kashi Vishwanath",
-      "Iskcon Vrindavan": "Iskcon Vrindavan",
-      "Maa Kalka Ji": "Maa Kalka Ji",
-      Mahakaleshwar: "Mahakaleshwar",
-      "Mata Jhandewali": "Mata Jhandewali",
-      "Mata Vaishno Devi": "Mata Vaishno Devi",
-      Nageshwar: "Nageshwar Jyotirlinga",
-      "Prem Mandir": "Prem Mandir Vrindavan",
-      "Shri Krishna Janmabhoomi": "Shri Krishna Janmabhoomi",
-      Brihadeeswarar: "Brihadeeswarar Temple",
-      Brihadeswara: "Brihadeeswarar Temple",
-      "Ram Lalla": "Ram Lalla Ayodhya",
-      "Kanaji Laddu": "Kanaji Laddu Shaktipeeth",
-      "Golden Cave": "Golden Cave Temple",
-      "Sacred Laddu": "Sacred Laddu & Pedha",
-      Somnath: "Somnath",
-      "Sri Podalamma": "Sri Podalamma Temple",
-      "Sri Padmavathi": "Tiruchanur Sri Padmavathi",
-      Bhairava: "Swarna Akarshana Bhairava",
-      "Tirumala Tirupati": "Tirumala Tirupati Balaji",
-      Neelkanth: "Shree Neelkanth Mahadev Temple",
-      Dharmasthala: "Shri Kshetra Dharmasthala Manjunatha Swamy Temple",
-      "Ram Janmabhoomi": "Shri Ram Janmabhoomi",
-      Suchindram: "Suchindram Temple",
-      Meenakshi: "Meenakshi Temple",
-      Rameshwaram: "Rameshwaram Temple",
-      Kedarnath: "Kedarnath Temple",
-      Badrinath: "Badrinath Temple",
-      Srisailam: "Srisailam Temple",
-      Kukke: "Kukke Subramanya",
-      Mangalagiri: "Mangalagiri Lakshmi Narasimha",
-      Shirdi: "Shirdi Sai Baba",
-      Trimbakeshwar: "Trimbakeshwar",
-      Yadadri: "Yadadri Lakshmi Narasimha",
-      Malyadri: "Sri Malyadri Lakshmi Narasimha Swamy Temple",
-      Ekambaranathar: "Arulmigu Ekambaranathar Temple",
-      "Tirupati Balaji": "Tirupati Balaji",
-    };
-
-    // Check if the current name matches an override keyword
-    for (const [key, value] of Object.entries(overrides)) {
-      if (name.includes(key)) return value;
-    }
-
-    // Default logic: Take everything before the first bracket and trim
-    let base = name.split("(")[0].trim();
-    return base.replace(/[.]$/, "");
-  };
-
-  const cleanPrasadamName = (name: string, templeName: string) => {
-    if (!name) return "";
-
-    // Combined key for precision (Temple + Raw Title)
-    const combinedKey = `${templeName}|${name}`.toLowerCase();
-
-    // Comprehensive manual overrides for Prasadam Names from spreadsheet
-    const mapping: Record<string, string> = {
-      nathji: "Chhappan Bhog",
-      "divine mahaprasadam": "Mathura Peda",
-      "ganga maiya": "Mishri Prasad",
-      jagannath: "Jagannath Khaja",
-      "kashi vishwanath": "Rabri Peda",
-      vrindavan: "Makhan Mishri",
-      kalka: "Boondi Ladoo",
-      mahakaleshwar: "Dry Fruit Laddu",
-      jhandewali: "Besan Ladoo",
-      "vaishno devi": "Mishri Prasad",
-      nageshwar: "Churma Ladoo",
-      "krishna janmabhoomi": "Makhan Mishri",
-      "ram janmabhoomi": "Besan Ladoo",
-      "prem mandir": "Mathura Peda",
-      brihadeeswarar: "Puliyodarai (Tamarind Rice)",
-      brihadeswara: "Puliyodarai (Tamarind Rice)",
-      "ram lalla": "Besan Ladoo",
-      kanaji: "Kanaji Laddu",
-      "golden cave": "Coconut Laddu",
-      "sacred laddu": "Temple Laddu",
-      neelkanth: "Bhang Prasad",
-      dharmasthala: "Anna Prasada (Free Meal / Bhojan)",
-      ekambaranathar: "Puliyodarai (Tamarind Rice)",
-      malyadri: "Sacred Laddu and Pulihora (Tamarind Rice)",
-      somnath: "Magas Laddu",
-      podalamma: "Pulihora",
-      padmavathi: "Laddu",
-      bhairava: "Laddu",
-      tirumala: "Tirupati Laddu",
-      suchindram: "Panchamrit",
-      meenakshi: "Laddu",
-      rameshwaram: "Panchamrit",
-      kedarnath: "Dry Fruits Prasad",
-      badrinath: "Mishri",
-      srisailam: "Laddu",
-      kukke: "Laddu",
-      mangalagiri: "Panakam",
-      shirdi: "Peda",
-      trimbakeshwar: "Panchamrit",
-      yadadri: "Laddu",
-      "tirupati balaji": "Tirupati Laddu",
-    };
-
-    // Check if temple name matches a key in the mapping
-    const templeKey = Object.keys(mapping).find((key) =>
-      templeName.toLowerCase().includes(key),
-    );
-    if (templeKey) return mapping[templeKey];
-
-    // If it's a long sentence, extract the core subject after "is/are"
-    const sentenceSplitters =
-      /\b(is|are)\s+(?:the|primarily\s+known\s+as|primarily\s+offered\s+as|typically\s+featuring|featuring|typically\s+offering)\s*(?:the)?\s*/i;
-    if (name.length > 45 && sentenceSplitters.test(name)) {
-      const parts = name.split(sentenceSplitters);
-      let clean = parts[parts.length - 1].trim();
-      clean = clean.split(/[.!(]/)[0].trim();
-      return clean;
-    }
-    return name.trim();
-  };
-
   const displayTempleName = cleanTempleName(prasadam.templeName);
   const displayPrasadamName = cleanPrasadamName(
     prasadam.title,
@@ -716,12 +748,12 @@ const PrasadamDetails = () => {
                   <div className="space-y-4">
                     {prasadam.significance.map((sig: any, idx: number) => (
                       <div key={idx}>
-                        <p className="text-stone-700 text-lg leading-relaxed">
+                        <div className="text-stone-700 text-lg leading-relaxed">
                           <h3 className="font-bold text-stone-900 inline">
                             {sig.item}:
                           </h3>{" "}
                           {sig.description}
-                        </p>
+                        </div>
                       </div>
                     ))}
                   </div>

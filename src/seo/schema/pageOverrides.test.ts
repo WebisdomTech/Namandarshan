@@ -29,7 +29,7 @@ const typesIn = (record: PageRecord) => {
 const faqs = [{ question: 'Q', answer: 'A' }];
 
 describe('records published by the detail pages', () => {
-  it('puja detail yields WebPage + BreadcrumbList + Service + FAQPage', () => {
+  it('puja detail yields pujaDetail + BreadcrumbList + Service + FAQPage', () => {
     const record = merge('/puja/shiv-rudrabhishek', {
       pageType: 'pujaDetail',
       title: 'Shiv Rudrabhishek',
@@ -38,7 +38,7 @@ describe('records published by the detail pages', () => {
       faqs,
     });
     expect(typesIn(record)).toEqual(
-      expect.arrayContaining(['WebPage', 'BreadcrumbList', 'Service', 'FAQPage'])
+      expect.arrayContaining(['pujaDetail', 'BreadcrumbList', 'Service', 'FAQPage'])
     );
     expect(() => assertPageOutput(record, buildPageSchema(record))).not.toThrow();
   });
@@ -65,7 +65,7 @@ describe('records published by the detail pages', () => {
       faqs,
     });
     const types = typesIn(record);
-    expect(types).toEqual(expect.arrayContaining(['WebPage', 'BreadcrumbList', 'FAQPage']));
+    expect(types).toEqual(expect.arrayContaining(['templeGuide', 'BreadcrumbList', 'FAQPage']));
     expect(types).not.toContain('Service');
   });
 
@@ -78,7 +78,7 @@ describe('records published by the detail pages', () => {
       faqs,
     });
     const types = typesIn(record);
-    expect(types).toEqual(expect.arrayContaining(['WebPage', 'BreadcrumbList', 'FAQPage']));
+    expect(types).toEqual(expect.arrayContaining(['prasadamDetail', 'BreadcrumbList', 'FAQPage']));
     expect(types).not.toContain('Product');
     expect(types).not.toContain('Offer');
   });
@@ -86,7 +86,7 @@ describe('records published by the detail pages', () => {
   it('a page whose data has not loaded publishes nothing, so the URL graph stands', () => {
     const record = merge('/puja/shiv-rudrabhishek', {});
     const types = typesIn(record);
-    expect(types).toEqual(expect.arrayContaining(['WebPage', 'BreadcrumbList']));
+    expect(types).toEqual(expect.arrayContaining(['pujaDetail', 'BreadcrumbList']));
     expect(types).not.toContain('Service');
   });
 

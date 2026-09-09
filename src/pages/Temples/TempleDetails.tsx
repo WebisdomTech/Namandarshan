@@ -98,9 +98,26 @@ const TempleDetails = () => {
     temple
       ? {
           pageType: "templeGuide" as const,
-          title: temple.name,
+          canonical: `https://namandarshan.com/temples/${slug}`,
+          title: `${temple.name} Guide: Timings, Location and Visit Planning`,
+          description:
+            temple.seoDescription ||
+            temple.shortDescription ||
+            temple.description ||
+            `Visitor guide to ${temple.name} covering verified timings, location, official facilities and practical visit planning.`,
+          about: {
+            "@type": "HinduTemple",
+            name: temple.name,
+            url: temple.official_website || temple.website || undefined,
+          },
+          dateModified: temple.updatedAt || temple.dateModified || undefined,
+          breadcrumbs: [
+            { name: "Home", url: "https://namandarshan.com/" },
+            { name: "Temples", url: "https://namandarshan.com/temples" },
+            { name: temple.name, url: `https://namandarshan.com/temples/${slug}` },
+          ],
           faqsVisible: Boolean(temple.faqs?.length),
-          faqs: temple.faqs,
+          faqs: temple.faqs || [],
         }
       : null
   );
