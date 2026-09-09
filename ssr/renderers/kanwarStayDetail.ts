@@ -7,7 +7,7 @@
 // which owns the "Accommodation Not Found" screen.
 
 import { fetchApi, unwrap } from '../data';
-import { attr, esc } from '../html';
+import { attr, esc, sanitizeRichTextSsr, stripHtmlToText } from '../html';
 import { icon, sized } from '../icons';
 import { renderFooter, renderHeader } from '../shell';
 import { accordionItem } from './shared';
@@ -89,7 +89,7 @@ const richCard = (iconSvg: string, heading: string, html: string, extra = ''): s
                   ${iconSvg}
                   ${esc(heading)}
                 </h3>
-                <div class="text-stone-600 leading-relaxed text-sm prose prose-stone max-w-none">${html}</div>${extra}
+                <div class="text-stone-600 leading-relaxed text-sm prose prose-stone max-w-none">${sanitizeRichTextSsr(html)}</div>${extra}
               </div>`;
 
 const specCell = (
@@ -214,6 +214,7 @@ export const renderKanwarStayDetail = async (
                         triggerClass:
                           'text-left font-semibold text-stone-900 hover:text-orange-600 py-4 text-sm',
                         contentClass: 'text-stone-600 leading-relaxed pb-4 text-xs',
+                        isRichAnswer: true,
                       })
                     )
                     .join('')}
@@ -354,7 +355,7 @@ export const renderKanwarStayDetail = async (
                       stay.whyBookNaman,
                       stay.benefitsNaman
                         ? `
-                <div class="text-stone-600 leading-relaxed text-xs border-t border-stone-100 pt-4 prose prose-stone max-w-none">${stay.benefitsNaman}</div>`
+                <div class="text-stone-600 leading-relaxed text-xs border-t border-stone-100 pt-4 prose prose-stone max-w-none">${sanitizeRichTextSsr(stay.benefitsNaman)}</div>`
                         : ''
                     )
                   : ''
@@ -468,6 +469,7 @@ export const renderKanwarStayDetail = async (
       description:
         stay.metaDescription ||
         stay.subtitle ||
+        (stay.about ? stripHtmlToText(stay.about).slice(0, 160) : '') ||
         `Book ${stay.name} - verified ${stay.type} in ${stay.temple} for Kanwar Yatra pilgrims.`,
       canonical,
       keywords,
@@ -480,7 +482,7 @@ export const renderKanwarStayDetail = async (
         product: {
           enabled: true,
           name: stay.name,
-          description: stay.subtitle || stay.about || undefined,
+          description: stay.subtitle || (stay.about ? stripHtmlToText(stay.about) : undefined),
         },
         faqsVisible: Boolean(stay.faqs && stay.faqs.length),
         faqs: stay.faqs?.map((f) => ({ question: f.question || '', answer: f.answer || '' })),

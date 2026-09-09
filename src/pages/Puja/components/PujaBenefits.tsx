@@ -1,5 +1,5 @@
 import { Sparkles, Package } from "lucide-react";
-
+import RichTextRenderer from "@/components/common/RichTextRenderer";
 import { getCorePujaName } from "@/utils/pujaUtils";
 
 export default function PujaBenefits({ puja }: { puja: any }) {
@@ -15,11 +15,9 @@ export default function PujaBenefits({ puja }: { puja: any }) {
                     </div>
                     <div>
                         <h2 className="font-display text-2xl font-bold text-stone-900 mb-3">Benefits of {corePujaName}</h2>
-                        <div 
+                        <RichTextRenderer 
+                            content={puja.benefits || "Experience divine blessings, spiritual growth, and peace of mind by performing this sacred ritual with complete devotion."}
                             className="text-stone-700 leading-relaxed text-lg prose prose-stone prose-orange max-w-none"
-                            dangerouslySetInnerHTML={{ 
-                                __html: puja.benefits || "Experience divine blessings, spiritual growth, and peace of mind by performing this sacred ritual with complete devotion." 
-                            }}
                         />
                     </div>
                 </div>
@@ -33,9 +31,10 @@ export default function PujaBenefits({ puja }: { puja: any }) {
                     </div>
                     <div>
                         <h3 className="font-display text-2xl font-bold text-stone-900 mb-3">Puja Samagri Included</h3>
-                        <p className="text-stone-600 leading-relaxed text-lg">
-                            {puja.samagri || "All required sacred items (Samagri) for the puja including pure ghee, sacred threads, specific flowers, and prasad are arranged by our verified Pandits."}
-                        </p>
+                        <RichTextRenderer
+                            content={puja.samagri || "All required sacred items (Samagri) for the puja including pure ghee, sacred threads, specific flowers, and prasad are arranged by our verified Pandits."}
+                            className="text-stone-600 leading-relaxed text-lg whitespace-pre-line"
+                        />
                     </div>
                 </div>
             </div>

@@ -3,6 +3,8 @@ import { useParams, Link } from "react-router-dom";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
+import RichTextRenderer from "@/components/common/RichTextRenderer";
+import { stripHtmlToText } from "@/utils/stripHtml";
 import { getApiUrl } from "@/utils/api";
 import { usePageSchema } from "@/seo/schema/PageSchemaContext";
 import { 
@@ -267,7 +269,7 @@ const BlogTemplate = () => {
         <div className="min-h-screen flex flex-col bg-[#F8F9FA] text-[#1D1D1F]">
             <SEO
                 title={blog.seoTitle || `${blog.title} | Namandarshan`}
-                description={blog.seoDescription || blog.excerpt}
+                description={blog.seoDescription || (blog.excerpt ? stripHtmlToText(blog.excerpt) : undefined)}
                 keywords={blog.seoKeywords || [blog.category, ...blog.tags]}
                 image={blog.featuredImage}
             />
@@ -456,9 +458,9 @@ const BlogTemplate = () => {
                                             color: #1e293b;
                                         }
                                     `}</style>
-                                    <div 
+                                    <RichTextRenderer 
+                                        content={processedContent}
                                         className="prose max-w-none"
-                                        dangerouslySetInnerHTML={{ __html: processedContent }}
                                     />
                                 </div>
 
@@ -470,7 +472,7 @@ const BlogTemplate = () => {
                                             {blog.faqs.map((faq, index) => (
                                                 <div key={index} className="bg-stone-50 p-6 rounded-xl border border-stone-100">
                                                     <h3 className="font-bold text-lg text-[#1D1D1F] mb-2">{faq.question}</h3>
-                                                    <p className="text-[#4A4A4F] text-sm leading-relaxed">{faq.answer}</p>
+                                                    <RichTextRenderer content={faq.answer} className="text-[#4A4A4F] text-sm leading-relaxed" />
                                                 </div>
                                             ))}
                                         </div>

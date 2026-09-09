@@ -24,7 +24,11 @@ import SEO from "@/components/SEO";
 import NotFound from "../NotFound";
 import { getApiUrl } from "@/utils/api";
 import { ShareGuide } from "@/components/common/ShareGuide";
+import RichTextRenderer from "@/components/common/RichTextRenderer";
+import { stripHtmlToText } from "@/utils/stripHtml";
 import { usePageSchema } from "@/seo/schema/PageSchemaContext";
+
+const isHtml = (content?: string) => Boolean(content && /<[a-z][\s\S]*>/i.test(content));
 
 const getNormalizedRoute = (url?: string) => {
   if (!url) return "";
@@ -398,7 +402,7 @@ const TempleDetails = () => {
             <ShareGuide
               pageTitle={temple.name}
               description={
-                temple.seoDescription || temple.description?.slice(0, 160)
+                temple.seoDescription || stripHtmlToText(temple.description)?.slice(0, 160)
               }
             />
           </div>
@@ -413,22 +417,10 @@ const TempleDetails = () => {
               <h2 className="font-display text-3xl font-bold text-primary mb-6">
                 About {temple.name}
               </h2>
-              <p className="text-lg leading-relaxed text-muted-foreground mb-6">
-                {temple.description}
-              </p>
-
-              {/* SEO "Smart Play" Strategy Section for VIP Darshan Search Intent */}
-              <div className="mt-8 bg-amber-50/60 p-6 rounded-2xl border border-amber-100 not-prose">
-                <h3 className="font-display text-2xl font-bold text-amber-900 mb-4">
-                  Looking for VIP Darshan at {temple.name}?
-                </h3>
-                <p className="text-lg leading-relaxed text-gray-700 mb-4">
-                  Many devotees search for VIP Darshan or Special Darshan at {temple.name}. Please note that queue management is strictly handled by temple authorities, and skip-the-line access is not permitted. Instead, we elevate your visit with our Guided Darshan Assistance, ensuring you have a Pandit Ji by your side to navigate the complex and explain its rich history.
-                </p>
-                <p className="text-lg leading-relaxed text-gray-700">
-                  <strong>Understanding the difference between a VIP Darshan and our Guided Assistance:</strong> While a VIP Darshan (which we do not offer) focuses solely on bypassing the crowd, our Guided Darshan Assistance focuses on spiritual enrichment. You will proceed through standard queues, but with the dedicated support of a local Pandit Ji who knows the temple's daily rituals intimately.
-                </p>
-              </div>
+              <RichTextRenderer
+                content={temple.description}
+                className="text-lg leading-relaxed text-muted-foreground mb-6"
+              />
 
               {temple.historyArchitectureDesc && (
                 <div className="mt-12 bg-orange-50/50 p-6 rounded-2xl border border-orange-100">
@@ -446,9 +438,10 @@ const TempleDetails = () => {
                           />
                         </div>
                       )}
-                    <div className="text-lg leading-relaxed text-muted-foreground">
-                      {temple.historyArchitectureDesc}
-                    </div>
+                    <RichTextRenderer
+                      content={temple.historyArchitectureDesc}
+                      className="text-lg leading-relaxed text-muted-foreground"
+                    />
                   </div>
                 </div>
               )}
@@ -469,9 +462,10 @@ const TempleDetails = () => {
                           />
                         </div>
                       )}
-                    <div className="text-lg leading-relaxed text-muted-foreground">
-                      {temple.religiousSignificanceDesc}
-                    </div>
+                    <RichTextRenderer
+                      content={temple.religiousSignificanceDesc}
+                      className="text-lg leading-relaxed text-muted-foreground"
+                    />
                   </div>
                 </div>
               )}
@@ -483,24 +477,28 @@ const TempleDetails = () => {
                   </h2>
                   <div className="flex flex-col md:flex-row-reverse gap-8 items-start">
                     <div className="flex-1 text-lg leading-relaxed text-muted-foreground space-y-6">
-                      {temple.festivalCelebrationsDesc
-                        .split("\n")
-                        .map((line: string, index: number) => {
-                          const parts = line.split(":");
-                          if (parts.length > 1) {
-                            const festivalName = parts[0].trim();
-                            const festivalDesc = parts.slice(1).join(":").trim();
-                            return (
-                              <div key={index} className="mb-4">
-                                <h3 className="text-xl font-bold text-black mb-2">
-                                  {festivalName} Celebrations at the Temple
-                                </h3>
-                                <p>{festivalDesc}</p>
-                              </div>
-                            );
-                          }
-                          return <p key={index} className="mb-2">{line}</p>;
-                        })}
+                      {isHtml(temple.festivalCelebrationsDesc) ? (
+                        <RichTextRenderer content={temple.festivalCelebrationsDesc} />
+                      ) : (
+                        temple.festivalCelebrationsDesc
+                          .split("\n")
+                          .map((line: string, index: number) => {
+                            const parts = line.split(":");
+                            if (parts.length > 1) {
+                              const festivalName = parts[0].trim();
+                              const festivalDesc = parts.slice(1).join(":").trim();
+                              return (
+                                <div key={index} className="mb-4">
+                                  <h3 className="text-xl font-bold text-black mb-2">
+                                    {festivalName} Celebrations at the Temple
+                                  </h3>
+                                  <p>{festivalDesc}</p>
+                                </div>
+                              );
+                            }
+                            return <p key={index} className="mb-2">{line}</p>;
+                          })
+                      )}
                     </div>
                     {temple.festivalCelebrationsImage && (
                       <div className="md:w-1/3 w-full shrink-0">
@@ -521,34 +519,38 @@ const TempleDetails = () => {
                     Sacred Places to Visit Near {temple.name}
                   </h2>
                   <div className="space-y-6">
-                    {temple.surroundingsDesc
-                      .split("\n")
-                      .map((line: string, index: number) => {
-                        const parts = line.split(":");
-                        if (parts.length > 1) {
-                          const title = parts[0];
-                          const content = parts.slice(1).join(":");
+                    {isHtml(temple.surroundingsDesc) ? (
+                      <RichTextRenderer content={temple.surroundingsDesc} className="text-lg text-muted-foreground" />
+                    ) : (
+                      temple.surroundingsDesc
+                        .split("\n")
+                        .map((line: string, index: number) => {
+                          const parts = line.split(":");
+                          if (parts.length > 1) {
+                            const title = parts[0];
+                            const content = parts.slice(1).join(":");
+                            return (
+                              <p
+                                key={index}
+                                className="text-lg text-muted-foreground"
+                              >
+                                <span className="font-bold text-gray-900">
+                                  {title} :
+                                </span>
+                                {content}
+                              </p>
+                            );
+                          }
                           return (
                             <p
                               key={index}
                               className="text-lg text-muted-foreground"
                             >
-                              <span className="font-bold text-gray-900">
-                                {title} :
-                              </span>
-                              {content}
+                              {line}
                             </p>
                           );
-                        }
-                        return (
-                          <p
-                            key={index}
-                            className="text-lg text-muted-foreground"
-                          >
-                            {line}
-                          </p>
-                        );
-                      })}
+                        })
+                    )}
                   </div>
                 </div>
               )}
@@ -577,7 +579,7 @@ const TempleDetails = () => {
                           forceMount={true}
                           className="text-muted-foreground text-base leading-relaxed pb-4"
                         >
-                          {faq.answer}
+                          <RichTextRenderer content={faq.answer} />
                         </AccordionContent>
                       </AccordionItem>
                     ))}

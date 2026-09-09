@@ -18,7 +18,7 @@
 // report; a non-scrolling parity check will report the below-fold headings as
 // "extra" in SSR.
 
-import { attr, esc } from '../html';
+import { attr, esc, sanitizeRichTextSsr, stripHtmlToText } from '../html';
 import { icon } from '../icons';
 import { renderFooter, renderHeader } from '../shell';
 import { renderShareGuide } from '../components/shareGuide';
@@ -238,7 +238,7 @@ export const renderInternationalTemple = async (
                 <section class="py-12 md:py-24 container mx-auto px-6">
                     <div class="max-w-4xl mx-auto">
                         ${reveal(`<div class="space-y-6 text-lg text-stone-700 leading-relaxed">
-                                ${introText.map((p) => `<p>${esc(p)}</p>`).join('')}
+                                ${introText.map((p) => `<p>${sanitizeRichTextSsr(p)}</p>`).join('')}
                             </div>
 
                             <div class="mt-10 grid md:grid-cols-3 gap-6">
@@ -455,6 +455,7 @@ ${
                                   triggerClass:
                                     'text-left text-lg font-medium text-stone-800 hover:text-amber-600',
                                   contentClass: 'text-stone-600 text-base leading-relaxed',
+                                  isRichAnswer: true,
                                 })
                               )
                               .join('')}
@@ -471,7 +472,7 @@ ${
   return {
     head: {
       title: pageTitle,
-      description: fixCase(temple.seoDescription || temple.description),
+      description: fixCase(temple.seoDescription || (temple.description ? stripHtmlToText(temple.description) : '')),
       canonical,
       keywords: temple.seoKeywords || `${temple.name}, International Temple`,
       image: heroImage,

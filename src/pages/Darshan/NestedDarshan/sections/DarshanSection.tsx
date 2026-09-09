@@ -1,6 +1,7 @@
 import { useOutletContext } from 'react-router-dom';
 import { Star, BookOpen, CheckCircle2 } from 'lucide-react';
 import LinkifiedText from '@/components/common/LinkifiedText';
+import RichTextRenderer from '@/components/common/RichTextRenderer';
 
 const DarshanSection: React.FC = () => {
     const { temple, fixCase } = useOutletContext<{ temple: any; fixCase: (t: string) => string }>();
@@ -17,7 +18,7 @@ const DarshanSection: React.FC = () => {
                         {temple.darshanOptions.map((option: any, idx: number) => (
                             <div key={idx} className="bg-white p-6 rounded-xl border border-orange-100 shadow-sm hover:shadow-md transition-shadow">
                                 <h3 className="font-bold text-xl text-gray-900 mb-3">{fixCase(option.title)}</h3>
-                                <LinkifiedText text={fixCase(option.description)} className="text-gray-600 mb-4" />
+                                <RichTextRenderer content={fixCase(option.description)} className="text-gray-600 mb-4 whitespace-pre-line" />
                                 {option.price && (
                                     <div className="inline-block bg-orange-100/50 text-orange-700 px-3 py-1 rounded-full text-sm font-semibold">
                                         {option.price}
@@ -45,7 +46,7 @@ const DarshanSection: React.FC = () => {
                                     </div>
                                     <div className="pt-1">
                                         <h3 className="font-bold text-xl text-gray-900 mb-2">{fixCase(step.step)}</h3>
-                                        <LinkifiedText text={fixCase(step.description)} className="text-gray-600" />
+                                        <RichTextRenderer content={fixCase(step.description)} className="text-gray-600 whitespace-pre-line" />
                                     </div>
                                 </div>
                             ))}

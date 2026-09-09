@@ -1,4 +1,5 @@
 import { ScrollText } from "lucide-react";
+import RichTextRenderer from "@/components/common/RichTextRenderer";
 import { getCorePujaName } from "@/utils/pujaUtils";
 
 export default function PujaGlory({ puja }: { puja: any }) {
@@ -15,9 +16,9 @@ export default function PujaGlory({ puja }: { puja: any }) {
                 </h2>
             </div>
             
-            <div 
+            <RichTextRenderer 
+                content={puja.importance}
                 className="text-stone-600 leading-relaxed text-lg prose prose-stone max-w-none"
-                dangerouslySetInnerHTML={{ __html: puja.importance }}
             />
         </div>
     );

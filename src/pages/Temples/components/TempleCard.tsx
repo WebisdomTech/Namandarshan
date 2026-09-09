@@ -5,6 +5,7 @@ import { MapPin } from "lucide-react";
 import BookingModal from "@/components/booking/BookingModal";
 import { useNavigate } from "react-router-dom";
 import { generateSlug } from "@/utils/slugUtils";
+import { stripHtmlToText } from "@/utils/stripHtml";
 
 interface TempleCardProps {
   temple: {
@@ -85,7 +86,7 @@ const TempleCard = ({ temple }: TempleCardProps) => {
               {temple.name}
             </h3>
             <p className="text-muted-foreground text-sm leading-relaxed line-clamp-2">
-              {temple.description}
+              {stripHtmlToText(temple.description)}
             </p>
           </div>
 

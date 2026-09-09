@@ -1,4 +1,5 @@
 import { Calendar } from "lucide-react";
+import RichTextRenderer from "@/components/common/RichTextRenderer";
 
 export default function PujaMuhurat({ puja }: { puja: any }) {
     // Dynamic data from backend, fallback if empty
@@ -12,9 +13,9 @@ export default function PujaMuhurat({ puja }: { puja: any }) {
                 <h3 className="font-display text-2xl font-bold text-stone-900">Best Days & Muhurat Dates</h3>
             </div>
             <div className="bg-stone-50 p-4 rounded-xl border border-stone-100">
-                <div 
+                <RichTextRenderer 
+                    content={muhuratDays}
                     className="text-lg font-semibold text-stone-900 prose prose-stone max-w-none"
-                    dangerouslySetInnerHTML={{ __html: muhuratDays }}
                 />
             </div>
         </div>

@@ -5,6 +5,7 @@ import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import { Helmet } from "react-helmet-async";
 import AccommodationBookingModal from "@/components/booking/AccommodationBookingModal";
+import RichTextRenderer from "@/components/common/RichTextRenderer";
 import { getApiUrl } from "@/utils/api";
 import { 
   ChevronRight, Star, ShieldCheck, MapPin, Clock, Phone, Utensils, 
@@ -345,9 +346,9 @@ const KanwarYatraStayDetails = () => {
                     <Sparkles className="w-5 h-5 text-orange-600" />
                     About the Property
                   </h3>
-                  <div 
+                  <RichTextRenderer 
                     className="text-stone-600 leading-relaxed text-sm prose prose-stone max-w-none"
-                    dangerouslySetInnerHTML={{ __html: stay.about }}
+                    content={stay.about}
                   />
                 </div>
               )}
@@ -359,9 +360,9 @@ const KanwarYatraStayDetails = () => {
                     <CheckCircle2 className="w-5 h-5 text-orange-600" />
                     Why Pilgrims Choose This Stay
                   </h3>
-                  <div 
+                  <RichTextRenderer 
                     className="text-stone-600 leading-relaxed text-sm prose prose-stone max-w-none"
-                    dangerouslySetInnerHTML={{ __html: stay.whyChoose }}
+                    content={stay.whyChoose}
                   />
                 </div>
               )}
@@ -405,9 +406,9 @@ const KanwarYatraStayDetails = () => {
                     <Sparkles className="w-5 h-5 text-orange-600" />
                     Amenities & Services
                   </h3>
-                  <div 
+                  <RichTextRenderer 
                     className="text-stone-600 leading-relaxed text-sm prose prose-stone max-w-none"
-                    dangerouslySetInnerHTML={{ __html: stay.amenities }}
+                    content={stay.amenities}
                   />
                 </div>
               )}
@@ -449,14 +450,14 @@ const KanwarYatraStayDetails = () => {
                     <ShieldCheck className="w-5 h-5 text-orange-600" />
                     Why Book Through Naman Darshan?
                   </h3>
-                  <div 
+                  <RichTextRenderer 
                     className="text-stone-600 leading-relaxed text-sm prose prose-stone max-w-none"
-                    dangerouslySetInnerHTML={{ __html: stay.whyBookNaman }}
+                    content={stay.whyBookNaman}
                   />
                   {stay.benefitsNaman && (
-                    <div 
+                    <RichTextRenderer 
                       className="text-stone-600 leading-relaxed text-xs border-t border-stone-100 pt-4 prose prose-stone max-w-none"
-                      dangerouslySetInnerHTML={{ __html: stay.benefitsNaman }}
+                      content={stay.benefitsNaman}
                     />
                   )}
                 </div>
@@ -469,9 +470,9 @@ const KanwarYatraStayDetails = () => {
                     <Calendar className="w-5 h-5 text-orange-600" />
                     Guidelines & Guest Rules
                   </h3>
-                  <div 
+                  <RichTextRenderer 
                     className="text-stone-600 leading-relaxed text-sm prose prose-stone max-w-none"
-                    dangerouslySetInnerHTML={{ __html: stay.rules }}
+                    content={stay.rules}
                   />
                 </div>
               )}
@@ -487,7 +488,7 @@ const KanwarYatraStayDetails = () => {
                           <span>{faq.question}</span>
                         </AccordionTrigger>
                         <AccordionContent className="text-stone-600 leading-relaxed pb-4 text-xs">
-                          {faq.answer}
+                          <RichTextRenderer content={faq.answer} />
                         </AccordionContent>
                       </AccordionItem>
                     ))}

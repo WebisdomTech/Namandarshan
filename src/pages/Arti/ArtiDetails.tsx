@@ -5,6 +5,7 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import { usePageSchema } from "@/seo/schema/PageSchemaContext";
+import RichTextRenderer from "@/components/common/RichTextRenderer";
 
 import { Flame, BookOpen, Languages, Sparkles, Play, Pause, Music, Volume2, HelpCircle, ArrowRight, Video, Heart, Clock, Calendar, Award, ChevronDown, ChevronUp } from "lucide-react";
 import { getApiUrl } from "@/utils/api";
@@ -656,9 +657,9 @@ const AartiDetailPage = () => {
                         {isHindi ? `${aarti.title.hindi || aarti.title.english} के बारे में` : `About ${aarti.title.english}`}
                       </h2>
                     </div>
-                    <div
+                    <RichTextRenderer
                       className="text-stone-700 leading-relaxed text-lg prose prose-stone max-w-none [&_strong]:text-orange-950 [&_strong]:font-black [&_strong]:block [&_strong]:text-xl [&_strong]:mt-8 [&_strong]:mb-3 [&_strong]:border-l-4 [&_strong]:border-orange-500 [&_strong]:pl-3 [&_strong:first-of-type]:mt-2 [&_p]:mb-4"
-                      dangerouslySetInnerHTML={{ __html: aarti.about }}
+                      content={aarti.about}
                     />
                   </div>
                 )}
@@ -686,9 +687,9 @@ const AartiDetailPage = () => {
 
                     <div className={`relative transition-all duration-500 overflow-hidden ${!isLyricsExpanded ? "max-h-[380px]" : "max-h-none"}`}>
                       {/<[a-z][\s\S]*>/i.test(aarti.lyricsHindi) ? (
-                        <div
+                        <RichTextRenderer
                           className="text-stone-900 leading-relaxed text-xl md:text-2xl font-extrabold text-center prose prose-stone max-w-none [&_p]:text-center [&_p]:mb-4 [&_p]:font-extrabold [&_p]:text-stone-900 [&_p]:leading-loose [&_p]:tracking-wide"
-                          dangerouslySetInnerHTML={{ __html: aarti.lyricsHindi }}
+                          content={aarti.lyricsHindi}
                         />
                       ) : (
                         <div className="space-y-4 text-center">
@@ -746,9 +747,9 @@ const AartiDetailPage = () => {
 
                     <div className={`relative transition-all duration-500 overflow-hidden ${!isRomanLyricsExpanded ? "max-h-[380px]" : "max-h-none"}`}>
                       {/<[a-z][\s\S]*>/i.test(aarti.lyricsRoman) ? (
-                        <div
+                        <RichTextRenderer
                           className="text-stone-700 leading-relaxed text-lg md:text-xl font-semibold italic text-center prose prose-stone max-w-none [&_p]:text-center [&_p]:mb-4 [&_p]:font-semibold [&_p]:text-stone-800 [&_p]:leading-loose"
-                          dangerouslySetInnerHTML={{ __html: aarti.lyricsRoman }}
+                          content={aarti.lyricsRoman}
                         />
                       ) : (
                         <div className="space-y-4 text-center">
@@ -797,9 +798,9 @@ const AartiDetailPage = () => {
                         {isHindi ? `${aarti.title.hindi || aarti.title.english} का अर्थ और अनुवाद` : `Meaning & Translation of ${aarti.title.english}`}
                       </h2>
                     </div>
-                    <div
+                    <RichTextRenderer
                       className="text-stone-700 leading-relaxed text-lg prose prose-stone max-w-none [&_strong]:text-orange-950 [&_strong]:font-black [&_strong]:block [&_strong]:text-xl [&_strong]:mt-8 [&_strong]:mb-3 [&_strong]:border-l-4 [&_strong]:border-orange-500 [&_strong]:pl-3 [&_strong:first-of-type]:mt-2 [&_p]:mb-4"
-                      dangerouslySetInnerHTML={{ __html: aarti.englishMeaning }}
+                      content={aarti.englishMeaning}
                     />
                   </div>
                 )}
@@ -815,9 +816,9 @@ const AartiDetailPage = () => {
                         {isHindi ? `${aarti.title.hindi || aarti.title.english} का आध्यात्मिक महत्व` : `Spiritual Significance of ${aarti.title.english}`}
                       </h2>
                     </div>
-                    <div
+                    <RichTextRenderer
                       className="text-stone-700 leading-relaxed text-lg prose prose-stone max-w-none [&_strong]:text-orange-950 [&_strong]:font-black [&_strong]:block [&_strong]:text-xl [&_strong]:mt-8 [&_strong]:mb-3 [&_strong]:border-l-4 [&_strong]:border-orange-500 [&_strong]:pl-3 [&_strong:first-of-type]:mt-2 [&_p]:mb-4"
-                      dangerouslySetInnerHTML={{ __html: aarti.spiritualSignificance }}
+                      content={aarti.spiritualSignificance}
                     />
                   </div>
                 )}
@@ -855,9 +856,9 @@ const AartiDetailPage = () => {
                         {isHindi ? `${aarti.title.hindi || aarti.title.english} गाने का सबसे अच्छा समय` : `Best Time to Sing ${aarti.title.english}`}
                       </h2>
                     </div>
-                    <div
+                    <RichTextRenderer
                       className="text-stone-700 leading-relaxed text-lg prose prose-stone max-w-none [&_strong]:text-orange-950 [&_strong]:font-black [&_strong]:block [&_strong]:text-xl [&_strong]:mt-8 [&_strong]:mb-3 [&_strong]:border-l-4 [&_strong]:border-orange-500 [&_strong]:pl-3 [&_strong:first-of-type]:mt-2 [&_p]:mb-4"
-                      dangerouslySetInnerHTML={{ __html: aarti.bestTime }}
+                      content={aarti.bestTime}
                     />
                   </div>
                 )}
@@ -873,9 +874,9 @@ const AartiDetailPage = () => {
                         {isHindi ? `${aarti.title.hindi || aarti.title.english} कैसे गाएं` : `How to Sing ${aarti.title.english}`}
                       </h2>
                     </div>
-                    <div
+                    <RichTextRenderer
                       className="text-stone-700 leading-relaxed text-lg prose prose-stone max-w-none [&_strong]:text-orange-950 [&_strong]:font-black [&_strong]:block [&_strong]:text-xl [&_strong]:mt-8 [&_strong]:mb-3 [&_strong]:border-l-4 [&_strong]:border-orange-500 [&_strong]:pl-3 [&_strong:first-of-type]:mt-2 [&_p]:mb-4"
-                      dangerouslySetInnerHTML={{ __html: aarti.howToSing }}
+                      content={aarti.howToSing}
                     />
                   </div>
                 )}
@@ -891,9 +892,9 @@ const AartiDetailPage = () => {
                         {isHindi ? "इस भजन के माध्यम से किस देवता की पूजा की जाती है?" : "Which Deity is Worshipped Through This Bhajan?"}
                       </h2>
                     </div>
-                    <div
+                    <RichTextRenderer
                       className="text-stone-700 leading-relaxed text-lg prose prose-stone max-w-none [&_strong]:text-orange-950 [&_strong]:font-black [&_strong]:block [&_strong]:text-xl [&_strong]:mt-8 [&_strong]:mb-3 [&_strong]:border-l-4 [&_strong]:border-orange-500 [&_strong]:pl-3 [&_strong:first-of-type]:mt-2 [&_p]:mb-4"
-                      dangerouslySetInnerHTML={{ __html: aarti.deityWorshipped }}
+                      content={aarti.deityWorshipped}
                     />
                   </div>
                 )}
@@ -931,9 +932,9 @@ const AartiDetailPage = () => {
                         {isHindi ? "यह भजन हमें क्या सिखाता है" : "What This Bhajan Teaches Us"}
                       </h2>
                     </div>
-                    <div
+                    <RichTextRenderer
                       className="text-stone-700 leading-relaxed text-lg prose prose-stone max-w-none [&_strong]:text-orange-950 [&_strong]:font-black [&_strong]:block [&_strong]:text-xl [&_strong]:mt-8 [&_strong]:mb-3 [&_strong]:border-l-4 [&_strong]:border-orange-500 [&_strong]:pl-3 [&_strong:first-of-type]:mt-2 [&_p]:mb-4"
-                      dangerouslySetInnerHTML={{ __html: aarti.teachings }}
+                      content={aarti.teachings}
                     />
                   </div>
                 )}
@@ -985,7 +986,7 @@ const AartiDetailPage = () => {
                             {faq.question}
                           </h3>
                           <div className="p-5 border-t border-orange-50/40 text-stone-600 leading-relaxed text-base bg-white/40">
-                            {faq.answer || "Answer not available."}
+                            <RichTextRenderer content={faq.answer || "Answer not available."} />
                           </div>
                         </div>
                       ))}

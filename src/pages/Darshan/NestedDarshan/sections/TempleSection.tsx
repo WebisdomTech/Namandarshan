@@ -1,6 +1,7 @@
 import { useOutletContext } from 'react-router-dom';
 import { Clock, AlarmClock, Star, HandHeart } from 'lucide-react';
 import LinkifiedText from '@/components/common/LinkifiedText';
+import RichTextRenderer from '@/components/common/RichTextRenderer';
 import { formatDarshanName } from '@/utils/slugUtils';
 import { Button } from '@/components/ui/button';
 
@@ -16,21 +17,8 @@ const TempleSection: React.FC = () => {
                 </h2>
                 <div className="space-y-6 text-lg text-gray-700 leading-relaxed">
                     {temple.historyArchitectureDesc && (
-                        <LinkifiedText text={fixCase(temple.historyArchitectureDesc)} className="whitespace-pre-line" />
+                        <RichTextRenderer content={fixCase(temple.historyArchitectureDesc)} className="whitespace-pre-line" />
                     )}
-
-                    {/* SEO "Smart Play" Strategy Section for VIP Darshan Search Intent */}
-                    <div className="mt-8 bg-amber-50/60 p-6 rounded-2xl border border-amber-100">
-                        <h3 className="font-display text-2xl font-bold text-amber-900 mb-4">
-                            Looking for VIP Darshan at {formatDarshanName(temple.name)}?
-                        </h3>
-                        <p className="mb-4">
-                            Many devotees search for VIP Darshan or Special Darshan at {formatDarshanName(temple.name)}. Please note that queue management is strictly handled by temple authorities, and skip-the-line access is not permitted. Instead, we elevate your visit with our Guided Darshan Assistance, ensuring you have a Pandit Ji by your side to navigate the complex and explain its rich history.
-                        </p>
-                        <p>
-                            <strong>Understanding the difference between a VIP Darshan and our Guided Assistance:</strong> While a VIP Darshan (which we do not offer) focuses solely on bypassing the crowd, our Guided Darshan Assistance focuses on spiritual enrichment. You will proceed through standard queues, but with the dedicated support of a local Pandit Ji who knows the temple's daily rituals intimately.
-                        </p>
-                    </div>
                 </div>
             </section>
 

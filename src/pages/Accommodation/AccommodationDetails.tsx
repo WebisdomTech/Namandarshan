@@ -10,6 +10,7 @@ import {
   Compass, Info, ShieldCheck, Heart, Share2, Award, Wifi, ShieldAlert, Sparkles, X, ChevronLeft
 } from "lucide-react";
 import AccommodationBookingModal from "@/components/booking/AccommodationBookingModal";
+import RichTextRenderer from "@/components/common/RichTextRenderer";
 
 // Robust static mock fallback data to keep existing Ujjain and other pages loaded
 const staticMockLookup: Record<string, any> = {
@@ -404,8 +405,8 @@ const AccommodationDetails = () => {
                 <h3 className="font-extrabold text-stone-900 text-lg border-b border-stone-100 pb-3 flex items-center gap-2">
                   <Info className="w-5 h-5 text-[#D77E1E]" /> About the Property
                 </h3>
-                <div
-                  dangerouslySetInnerHTML={{ __html: stay.about }}
+                <RichTextRenderer
+                  content={stay.about}
                   className="rich-text-content text-stone-600 text-sm md:text-base leading-relaxed"
                 />
               </div>
@@ -417,8 +418,8 @@ const AccommodationDetails = () => {
                 <h3 className="font-extrabold text-stone-900 text-lg border-b border-stone-100 pb-3 flex items-center gap-2">
                   <Star className="w-4.5 h-4.5 text-[#D77E1E] fill-current" /> Why Choose {stay.name}
                 </h3>
-                <div
-                  dangerouslySetInnerHTML={{ __html: stay.whyChoose }}
+                <RichTextRenderer
+                  content={stay.whyChoose}
                   className="rich-text-content text-stone-600 text-sm md:text-base leading-relaxed"
                 />
               </div>
@@ -470,8 +471,8 @@ const AccommodationDetails = () => {
                     <h4 className="font-extrabold text-stone-900 text-sm md:text-base uppercase tracking-wider flex items-center gap-2">
                       <Wifi className="w-4 h-4 text-emerald-600" /> In-Room Amenities
                     </h4>
-                    <div
-                      dangerouslySetInnerHTML={{ __html: stay.amenities }}
+                    <RichTextRenderer
+                      content={stay.amenities}
                       className="rich-text-content text-stone-600 text-sm md:text-base leading-relaxed"
                     />
                   </div>
@@ -483,8 +484,8 @@ const AccommodationDetails = () => {
                   </h4>
 
                   {stay.whyBookNaman ? (
-                    <div
-                      dangerouslySetInnerHTML={{ __html: stay.whyBookNaman }}
+                    <RichTextRenderer
+                      content={stay.whyBookNaman}
                       className="rich-text-content text-stone-600 text-sm md:text-base leading-relaxed"
                     />
                   ) : (
@@ -498,8 +499,8 @@ const AccommodationDetails = () => {
                       Benefits of Booking Through Naman Darshan
                     </h5>
                     {stay.benefitsNaman ? (
-                      <div
-                        dangerouslySetInnerHTML={{ __html: stay.benefitsNaman }}
+                      <RichTextRenderer
+                        content={stay.benefitsNaman}
                         className="rich-text-content text-stone-700 text-sm md:text-base leading-relaxed font-medium ul-list-styled"
                       />
                     ) : (
@@ -561,8 +562,8 @@ const AccommodationDetails = () => {
                 <h3 className="font-extrabold text-stone-900 text-lg flex items-center gap-2">
                   📋 House Guidelines & Standard Rules
                 </h3>
-                <div
-                  dangerouslySetInnerHTML={{ __html: stay.rules }}
+                <RichTextRenderer
+                  content={stay.rules}
                   className="rich-text-content text-stone-600 text-sm md:text-base leading-relaxed"
                 />
               </div>
@@ -576,9 +577,10 @@ const AccommodationDetails = () => {
                   {stay.faqs.map((faq: any, fIdx: number) => (
                     <div key={fIdx} className="p-5 bg-white border border-stone-200 rounded-2xl shadow-sm">
                       <p className="font-extrabold text-stone-900 text-sm md:text-base">Q. {faq.question}</p>
-                      <p className="text-stone-500 text-xs md:text-sm font-semibold mt-2 pl-4 border-l-2 border-[#D77E1E] leading-relaxed">
-                        {faq.answer}
-                      </p>
+                      <RichTextRenderer
+                        content={faq.answer}
+                        className="text-stone-500 text-xs md:text-sm font-semibold mt-2 pl-4 border-l-2 border-[#D77E1E] leading-relaxed"
+                      />
                     </div>
                   ))}
                 </div>

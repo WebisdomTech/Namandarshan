@@ -56,3 +56,139 @@ export const mapJoin = <T>(
   items: T[] | undefined | null,
   fn: (item: T, index: number) => string
 ): string => (items || []).map(fn).join('');
+
+// Strictly allowed tags produced by the Admin RichTextEditor.
+// H1 is intentionally excluded to preserve storefront heading hierarchy and SEO structure.
+const SSR_ALLOWED_TAGS = new Set([
+  'p',
+  'strong',
+  'b',
+  'em',
+  'i',
+  'u',
+  's',
+  'h2',
+  'h3',
+  'h4',
+  'ul',
+  'ol',
+  'li',
+  'blockquote',
+  'hr',
+  'span',
+  'a',
+  'br',
+]);
+
+/**
+ * Server-side Edge-runtime compatible HTML sanitizer for rich text fields.
+ * Narrowly scoped to the exact HTML produced by the Admin RichTextEditor:
+ * - Neutralizes <script>, <style>, <iframe>, <object>, <embed>, <form>, <svg>, <math>, etc.
+ * - Strips all inline event handlers (on* attributes)
+ * - Strips dangerous URL schemes (javascript:, vbscript:, data:, file:)
+ * - Restricts allowed tags to formatting tags (no H1)
+ * - Enforces target="_blank" and rel="noopener noreferrer" on external links
+ * - Filters inline styles to safe CSS properties (color, font-size, text-align)
+ */
+export const sanitizeRichTextSsr = (html: unknown): string => {
+  if (html === null || html === undefined) return '';
+  let str = String(html).trim();
+  if (!str) return '';
+
+  // If plain text with no tags, return escaped with line breaks
+  if (!/<[a-z][\s\S]*>/i.test(str)) {
+    return esc(str).replace(/\n/g, '<br />');
+  }
+
+  // 1. Remove dangerous blocks and their contents completely
+  str = str.replace(/<\s*(script|style|iframe|object|embed|form|svg|math)[^>]*>[\s\S]*?<\s*\/\s*\1\s*>/gi, '');
+  // Also remove self-closing or unclosed instances
+  str = str.replace(/<\s*(script|style|iframe|object|embed|form|svg|math)[^>]*\/?>/gi, '');
+
+  // 2. Tokenize and filter tags and attributes
+  return str.replace(/<\/?([a-z0-9]+)([^>]*)>/gi, (match, rawTagName, rawAttrs) => {
+    const tagName = rawTagName.toLowerCase();
+
+    // Check if tag is in the strict allowlist
+    if (!SSR_ALLOWED_TAGS.has(tagName)) {
+      return '';
+    }
+
+    const isClosing = match.startsWith('</');
+    if (isClosing) {
+      return `</${tagName}>`;
+    }
+
+    // Process attributes for opening tags
+    let allowedAttrsStr = '';
+    const isSelfClosing = match.endsWith('/>');
+
+    if (tagName === 'a') {
+      const hrefMatch = rawAttrs.match(/\bhref\s*=\s*["']([^"']*)["']/i) || rawAttrs.match(/\bhref\s*=\s*([^\s>]+)/i);
+      let href = hrefMatch ? hrefMatch[1].trim() : '';
+      const lowerHref = href.toLowerCase();
+
+      // Check for dangerous protocols
+      if (
+        lowerHref.startsWith('javascript:') ||
+        lowerHref.startsWith('vbscript:') ||
+        lowerHref.startsWith('data:') ||
+        lowerHref.startsWith('file:')
+      ) {
+        href = '';
+      }
+
+      if (href) {
+        const isExternal = /^(https?:)?\/\//i.test(href);
+        const targetRel = isExternal ? ' target="_blank" rel="noopener noreferrer"' : '';
+        allowedAttrsStr += ` href="${attr(href)}"${targetRel}`;
+      }
+    } else if (tagName === 'span') {
+      const styleMatch = rawAttrs.match(/\bstyle\s*=\s*["']([^"']*)["']/i);
+      if (styleMatch) {
+        const styleContent = styleMatch[1];
+        // Allow only safe CSS rules: color, font-size, text-align
+        const safeDeclarations: string[] = [];
+        const declarations = styleContent.split(';');
+        for (const decl of declarations) {
+          const colonIdx = decl.indexOf(':');
+          if (colonIdx !== -1) {
+            const prop = decl.substring(0, colonIdx).trim().toLowerCase();
+            const val = decl.substring(colonIdx + 1).trim();
+            if (['color', 'font-size', 'text-align'].includes(prop)) {
+              // Ensure value doesn't contain url(), expression(), or javascript:
+              if (!/(url|expression|javascript)/i.test(val)) {
+                safeDeclarations.push(`${prop}: ${attr(val)}`);
+              }
+            }
+          }
+        }
+        if (safeDeclarations.length > 0) {
+          allowedAttrsStr += ` style="${safeDeclarations.join('; ')}"`;
+        }
+      }
+    }
+
+    return `<${tagName}${allowedAttrsStr}${isSelfClosing ? ' />' : '>'}`;
+  });
+};
+
+/**
+ * Strips HTML tags and entities, returning clean plain text.
+ * Essential for meta descriptions and JSON-LD schema strings.
+ */
+export const stripHtmlToText = (html: unknown): string => {
+  if (!html) return '';
+  return String(html)
+    .replace(/<style[^>]*>[\s\S]*?<\/style>/gi, '')
+    .replace(/<script[^>]*>[\s\S]*?<\/script>/gi, '')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/\s+/g, ' ')
+    .trim();
+};

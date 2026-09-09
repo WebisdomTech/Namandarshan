@@ -8,6 +8,8 @@ import { getApiUrl } from "@/utils/api";
 import { Clock, MapPin, CheckCircle2, ChevronDown, PlayCircle, Star, ShieldCheck, Sparkles, Calendar, Users, ArrowLeft, Home, ChevronRight, Music, Video } from "lucide-react";
 import { Link } from "react-router-dom";
 import SacredRitualProcess from "./components/SacredRitualProcess";
+import RichTextRenderer from "@/components/common/RichTextRenderer";
+import { stripHtmlToText } from "@/utils/stripHtml";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import PujaBookingModal from "@/components/booking/PujaBookingModal";
@@ -53,7 +55,7 @@ const PujaDetails = () => {
                   title: puja.title,
                   service: {
                       name: puja.title,
-                      description: puja.shortDescription || puja.description || undefined,
+                      description: puja.shortDescription || (puja.description ? stripHtmlToText(puja.description) : undefined),
                   },
                   faqsVisible: Boolean(puja.faqs?.length),
                   faqs: puja.faqs,
@@ -283,7 +285,7 @@ const PujaDetails = () => {
         <div className="min-h-screen flex flex-col bg-stone-50 pb-24 md:pb-0">
             <SEO
                 title={puja.seoTitle || `${puja.title} - Online Puja Booking`}
-                description={puja.seoDescription || puja.description}
+                description={puja.seoDescription || (puja.description ? stripHtmlToText(puja.description) : undefined)}
                 keywords={puja.seoKeywords || ["Online Puja", puja.title, "Vedic Rituals", "Hindu Puja", puja.location]}
             />
             <Header />
@@ -302,7 +304,7 @@ const PujaDetails = () => {
                             </div>
                             <ShareGuide 
                                 pageTitle={puja.title} 
-                                description={puja.seoDescription || puja.description?.slice(0, 160)}
+                                description={puja.seoDescription || stripHtmlToText(puja.description)?.slice(0, 160)}
                             />
                         </div>
                     </div>
@@ -319,9 +321,10 @@ const PujaDetails = () => {
                             <h1 className="font-display text-4xl md:text-5xl font-bold text-stone-900 leading-tight">
                                 {puja.title}
                             </h1>
-                            <p className="text-lg text-stone-600 leading-relaxed">
-                                {puja.description}
-                            </p>
+                            <RichTextRenderer
+                                content={puja.description}
+                                className="text-lg text-stone-600 leading-relaxed whitespace-pre-line"
+                            />
                             <div className="relative aspect-video rounded-3xl overflow-hidden shadow-sm border border-stone-200">
                                 <img src={puja.image || puja.featuredImage} alt={puja.title} className={`w-full h-full object-${puja.imageFit || 'cover'}`} />
                                 <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
@@ -386,9 +389,9 @@ const PujaDetails = () => {
                                     <Sparkles className="w-6 h-6 text-saffron" />
                                     ABOUT {corePujaName.toUpperCase()}
                                 </h2>
-                                <div 
+                                <RichTextRenderer
+                                    content={processPujaHtml(puja.about || puja.description, puja.title, corePujaName)}
                                     className="text-stone-600 leading-relaxed text-lg prose prose-stone max-w-none"
-                                    dangerouslySetInnerHTML={{ __html: processPujaHtml(puja.about || puja.description, puja.title, corePujaName) }}
                                 />
                                 <div className="border-t border-stone-100 pt-6 space-y-4">
                                     <div className="flex items-center gap-3 text-stone-700">
@@ -491,7 +494,7 @@ const PujaDetails = () => {
                                                     <span>{faq.question}</span>
                                                 </AccordionTrigger>
                                                 <AccordionContent className="text-stone-600 leading-relaxed pb-4">
-                                                    {faq.answer}
+                                                    <RichTextRenderer content={faq.answer} />
                                                 </AccordionContent>
                                             </AccordionItem>
                                         ))}

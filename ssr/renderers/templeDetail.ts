@@ -9,10 +9,12 @@
 // BOOKING_GLOBALLY_DISABLED is true in the component, so every booking CTA and
 // both modals are absent from the rendered output.
 
-import { attr, esc, mapJoin } from '../html';
+import { attr, esc, mapJoin, sanitizeRichTextSsr, stripHtmlToText } from '../html';
 import { icon } from '../icons';
 import { button } from '../ui';
 import { renderShareGuide } from '../components/shareGuide';
+
+const isHtml = (content?: string) => Boolean(content && /<[a-z][\s\S]*>/i.test(content));
 import { renderFooter, renderHeader } from '../shell';
 import { fetchApi, unwrap } from '../data';
 import { accordionItem } from './shared';
@@ -180,19 +182,8 @@ export const renderTempleDetail = async (
               <h2 class="font-display text-3xl font-bold text-primary mb-6">
                 About ${esc(temple.name)}
               </h2>
-              <p class="text-lg leading-relaxed text-muted-foreground mb-6">
-                ${esc(temple.description)}
-              </p>
-              <div class="mt-8 bg-amber-50/60 p-6 rounded-2xl border border-amber-100 not-prose">
-                <h3 class="font-display text-2xl font-bold text-amber-900 mb-4">
-                  Looking for VIP Darshan at ${esc(temple.name)}?
-                </h3>
-                <p class="text-lg leading-relaxed text-gray-700 mb-4">
-                  Many devotees search for VIP Darshan or Special Darshan at ${esc(temple.name)}. Please note that queue management is strictly handled by temple authorities, and skip-the-line access is not permitted. Instead, we elevate your visit with our Guided Darshan Assistance, ensuring you have a Pandit Ji by your side to navigate the complex and explain its rich history.
-                </p>
-                <p class="text-lg leading-relaxed text-gray-700">
-                  <strong>Understanding the difference between a VIP Darshan and our Guided Assistance:</strong> While a VIP Darshan (which we do not offer) focuses solely on bypassing the crowd, our Guided Darshan Assistance focuses on spiritual enrichment. You will proceed through standard queues, but with the dedicated support of a local Pandit Ji who knows the temple's daily rituals intimately.
-                </p>
+              <div class="text-lg leading-relaxed text-muted-foreground mb-6 whitespace-pre-line">
+                ${sanitizeRichTextSsr(temple.description)}
               </div>
               ${
                 temple.historyArchitectureDesc
@@ -208,8 +199,8 @@ export const renderTempleDetail = async (
                         </div>`
                         : ''
                     }
-                    <div class="text-lg leading-relaxed text-muted-foreground">
-                      ${esc(temple.historyArchitectureDesc)}
+                    <div class="text-lg leading-relaxed text-muted-foreground whitespace-pre-line">
+                      ${sanitizeRichTextSsr(temple.historyArchitectureDesc)}
                     </div>
                   </div>
                 </div>`
@@ -229,8 +220,8 @@ export const renderTempleDetail = async (
                         </div>`
                         : ''
                     }
-                    <div class="text-lg leading-relaxed text-muted-foreground">
-                      ${esc(temple.religiousSignificanceDesc)}
+                    <div class="text-lg leading-relaxed text-muted-foreground whitespace-pre-line">
+                      ${sanitizeRichTextSsr(temple.religiousSignificanceDesc)}
                     </div>
                   </div>
                 </div>`
@@ -244,23 +235,27 @@ export const renderTempleDetail = async (
                   </h2>
                   <div class="flex flex-col md:flex-row-reverse gap-8 items-start">
                     <div class="flex-1 text-lg leading-relaxed text-muted-foreground space-y-6">
-                      ${String(temple.festivalCelebrationsDesc)
-                        .split('\n')
-                        .map((line: string) => {
-                          const parts = line.split(':');
-                          if (parts.length > 1) {
-                            const festivalName = parts[0].trim();
-                            const festivalDesc = parts.slice(1).join(':').trim();
-                            return `<div class="mb-4">
-                                  <h3 class="text-xl font-bold text-black mb-2">
-                                    ${esc(festivalName)} Celebrations at the Temple
-                                  </h3>
-                                  <p>${esc(festivalDesc)}</p>
-                                </div>`;
-                          }
-                          return `<p class="mb-2">${esc(line)}</p>`;
-                        })
-                        .join('')}
+                      ${
+                        isHtml(temple.festivalCelebrationsDesc)
+                          ? sanitizeRichTextSsr(temple.festivalCelebrationsDesc)
+                          : String(temple.festivalCelebrationsDesc)
+                              .split('\n')
+                              .map((line: string) => {
+                                const parts = line.split(':');
+                                if (parts.length > 1) {
+                                  const festivalName = parts[0].trim();
+                                  const festivalDesc = parts.slice(1).join(':').trim();
+                                  return `<div class="mb-4">
+                                        <h3 class="text-xl font-bold text-black mb-2">
+                                          ${esc(festivalName)} Celebrations at the Temple
+                                        </h3>
+                                        <p>${esc(festivalDesc)}</p>
+                                      </div>`;
+                                }
+                                return `<p class="mb-2">${esc(line)}</p>`;
+                              })
+                              .join('')
+                      }
                     </div>
                     ${
                       temple.festivalCelebrationsImage
@@ -280,24 +275,28 @@ export const renderTempleDetail = async (
                     Sacred Places to Visit Near ${esc(temple.name)}
                   </h2>
                   <div class="space-y-6">
-                    ${String(temple.surroundingsDesc)
-                      .split('\n')
-                      .map((line: string) => {
-                        const parts = line.split(':');
-                        if (parts.length > 1) {
-                          const heading = parts[0];
-                          const content = parts.slice(1).join(':');
-                          return `<p class="text-lg text-muted-foreground">
-                              <span class="font-bold text-gray-900">
-                                ${esc(heading)} :
-                              </span>${esc(content)}
-                            </p>`;
-                        }
-                        return `<p class="text-lg text-muted-foreground">
-                            ${esc(line)}
-                          </p>`;
-                      })
-                      .join('')}
+                    ${
+                      isHtml(temple.surroundingsDesc)
+                        ? `<div class="text-lg text-muted-foreground whitespace-pre-line">${sanitizeRichTextSsr(temple.surroundingsDesc)}</div>`
+                        : String(temple.surroundingsDesc)
+                            .split('\n')
+                            .map((line: string) => {
+                              const parts = line.split(':');
+                              if (parts.length > 1) {
+                                const heading = parts[0];
+                                const content = parts.slice(1).join(':');
+                                return `<p class="text-lg text-muted-foreground">
+                                    <span class="font-bold text-gray-900">
+                                      ${esc(heading)} :
+                                    </span>${esc(content)}
+                                  </p>`;
+                              }
+                              return `<p class="text-lg text-muted-foreground">
+                                  ${esc(line)}
+                                </p>`;
+                            })
+                            .join('')
+                    }
                   </div>
                 </div>`
                   : ''
@@ -318,6 +317,7 @@ export const renderTempleDetail = async (
                         triggerClass:
                           'text-left font-semibold text-blue-600 hover:text-blue-700 hover:no-underline',
                         contentClass: 'text-muted-foreground text-base leading-relaxed pb-4',
+                        isRichAnswer: true,
                       })
                     )}
                   </div>

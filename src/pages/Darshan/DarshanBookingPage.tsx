@@ -28,6 +28,8 @@ import SEO from "@/components/SEO";
 import NotFound from "@/pages/NotFound";
 import LinkifiedText from "@/components/common/LinkifiedText";
 import { ShareGuide } from "@/components/common/ShareGuide";
+import RichTextRenderer from "@/components/common/RichTextRenderer";
+import { stripHtmlToText } from "@/utils/stripHtml";
 import { liveChannels } from "@/data/liveDarshanData";
 import { formatDarshanName, getBaseTempleName, getDarshanSeoDescription, getDarshanSeoTitle } from "@/utils/slugUtils";
 import { usePageSchema } from "@/seo/schema/PageSchemaContext";
@@ -325,7 +327,7 @@ const DarshanBookingPage = () => {
                     </div>
                     <ShareGuide
                         pageTitle={darshanName}
-                        description={fixCase(temple.seoDescription) || temple.description?.slice(0, 160)}
+                        description={fixCase(temple.seoDescription) || stripHtmlToText(temple.description)?.slice(0, 160)}
                     />
                 </div>
 
@@ -356,8 +358,8 @@ const DarshanBookingPage = () => {
                             <p className="text-xl text-orange-600 font-medium">{temple.subtitle}</p>
                         )}
 
-                        <LinkifiedText
-                            text={fixCase(temple.description)}
+                        <RichTextRenderer
+                            content={temple.description}
                             className="text-lg text-muted-foreground leading-relaxed"
                         />
 
@@ -567,7 +569,7 @@ const DarshanBookingPage = () => {
                             {temple.darshanOptions.map((option: any, idx: number) => (
                                 <div key={idx} className="bg-white p-6 rounded-xl border border-orange-100 shadow-sm hover:shadow-md transition-shadow">
                                     <h3 className="font-bold text-xl text-gray-900 mb-3">{option.title}</h3>
-                                    <LinkifiedText text={option.description} className="text-gray-600 mb-4" />
+                                    <RichTextRenderer content={option.description} className="text-gray-600 mb-4" />
                                     {option.price && (
                                         <div className="inline-block bg-orange-100/50 text-orange-700 px-3 py-1 rounded-full text-sm font-semibold">
                                             {option.price}
@@ -645,7 +647,7 @@ const DarshanBookingPage = () => {
                             {temple.significance.title || `Significance of ${temple.name}`}
                         </h2>
                         <div className="space-y-4 text-lg text-gray-700 leading-relaxed">
-                            {temple.significance.description && <LinkifiedText text={temple.significance.description} />}
+                            {temple.significance.description && <RichTextRenderer content={temple.significance.description} />}
                             {temple.significance.points && temple.significance.points.length > 0 && (
                                 <ul className="list-disc pl-6 space-y-2">
                                     {temple.significance.points.map((point: string, idx: number) => (
@@ -711,9 +713,10 @@ const DarshanBookingPage = () => {
                         What Naman Darshan Provides
                     </h2>
                     {temple.services?.description && (
-                        <p className="text-lg text-gray-700 mb-8 w-full">
-                            {temple.services.description}
-                        </p>
+                        <RichTextRenderer
+                            content={temple.services.description}
+                            className="text-lg text-gray-700 mb-8 w-full"
+                        />
                     )}
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                         {[
@@ -831,7 +834,7 @@ const DarshanBookingPage = () => {
                                                 <span>{faq.question}</span>
                                             </AccordionTrigger>
                                             <AccordionContent forceMount={true} className="text-muted-foreground text-base leading-relaxed pb-4">
-                                                {faq.answer}
+                                                <RichTextRenderer content={faq.answer} />
                                             </AccordionContent>
                                         </AccordionItem>
                                     ))}
@@ -856,9 +859,10 @@ const DarshanBookingPage = () => {
                                 </h2>
                             )}
                             {temple.crowdFreeExperience.description && (
-                                <p className="text-lg text-gray-700 leading-relaxed">
-                                    <LinkifiedText text={temple.crowdFreeExperience.description} />
-                                </p>
+                                <RichTextRenderer
+                                    content={temple.crowdFreeExperience.description}
+                                    className="text-lg text-gray-700 leading-relaxed"
+                                />
                             )}
 
                             {temple.crowdFreeExperience.ctaText && (
@@ -872,21 +876,7 @@ const DarshanBookingPage = () => {
                             )}
                         </div>
                     </section>
-
-                    
                 )}
-                {/* SEO "Smart Play" Strategy Section for VIP Darshan Search Intent */}
-                <div className="mt-8 bg-amber-50/60 p-6 rounded-2xl border border-amber-100">
-                    <h3 className="font-display text-2xl font-bold text-amber-900 mb-4">
-                        Looking for VIP Darshan at {temple.name}?
-                    </h3>
-                    <p className="mb-4">
-                        Many devotees search for VIP Darshan or Special Darshan at {temple.name}. Please note that queue management is strictly handled by temple authorities, and skip-the-line access is not permitted. Instead, we elevate your visit with our Guided Darshan Assistance, ensuring you have a Pandit Ji by your side to navigate the complex and explain its rich history.
-                    </p>
-                    <p>
-                        <strong>Understanding the difference between a VIP Darshan and our Guided Assistance:</strong> While a VIP Darshan (which we do not offer) focuses solely on bypassing the crowd, our Guided Darshan Assistance focuses on spiritual enrichment. You will proceed through standard queues, but with the dedicated support of a local Pandit Ji who knows the temple's daily rituals intimately.
-                    </p>
-                </div>
             </main>
             <Footer />
         </div >

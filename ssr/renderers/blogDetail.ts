@@ -4,7 +4,7 @@
 //   dynamic blog: src/pages/Blogs/BlogTemplate.tsx + GET /api/blogs/:slug
 //   static blogs:  src/pages/Blogs/*.tsx + src/data/blogData.ts
 
-import { attr, esc } from '../html';
+import { attr, esc, sanitizeRichTextSsr, stripHtmlToText } from '../html';
 import { icon } from '../icons';
 import { renderFooter, renderHeader } from '../shell';
 import { fetchApi, fetchApiDetailed } from '../data';
@@ -154,7 +154,7 @@ export const renderBlogDetail = async (
   const { processedContent, toc } = extractTocAndProcessContent(blog.content || '');
 
   const pageTitle = blog.seoTitle || blog.title || 'Naman Darshan Blog';
-  const pageDescription = blog.seoDescription || blog.excerpt || `Read about ${blog.title} on Naman Darshan.`;
+  const pageDescription = blog.seoDescription || (blog.excerpt ? stripHtmlToText(blog.excerpt) : '') || `Read about ${blog.title} on Naman Darshan.`;
   const keywords = Array.isArray(blog.seoKeywords)
     ? blog.seoKeywords.join(', ')
     : blog.seoKeywords || `${blog.title}, Temple Blog, Naman Darshan`;
@@ -242,7 +242,7 @@ export const renderBlogDetail = async (
             }
 
             <div class="prose prose-stone max-w-none prose-headings:font-display prose-headings:font-bold prose-h2:text-2xl md:prose-h2:text-3xl prose-h2:text-stone-900 prose-h2:mt-10 prose-h2:mb-4 prose-p:text-stone-700 prose-p:leading-relaxed prose-p:mb-6 prose-li:text-stone-700 prose-img:rounded-xl prose-a:text-orange-600 hover:prose-a:underline font-serif text-base md:text-lg">
-              ${processedContent}
+              ${sanitizeRichTextSsr(processedContent)}
             </div>
 
             ${
@@ -283,7 +283,7 @@ export const renderBlogDetail = async (
                         .map(
                           (faq) => `<div class="bg-stone-50 rounded-xl p-5 border border-stone-200/60">
                             <h3 class="font-bold text-stone-900 text-base mb-2">${esc(faq.question)}</h3>
-                            <p class="text-stone-600 text-sm leading-relaxed">${esc(faq.answer)}</p>
+                            <div class="text-stone-600 text-sm leading-relaxed">${sanitizeRichTextSsr(faq.answer)}</div>
                           </div>`
                         )
                         .join('')}

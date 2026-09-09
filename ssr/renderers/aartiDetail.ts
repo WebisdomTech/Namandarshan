@@ -1,6 +1,4 @@
-// SSR for /bhajan-aarti/:slug
-
-import { attr, esc } from '../html';
+import { attr, esc, sanitizeRichTextSsr, stripHtmlToText } from '../html';
 import { icon } from '../icons';
 import { renderShareGuide } from '../components/shareGuide';
 import { renderFooter, renderHeader } from '../shell';
@@ -32,7 +30,7 @@ export const renderAartiDetail = async (
   const aboutText = isHindi ? (aarti.about?.hindi || '') : (aarti.about?.english || '');
 
   const pageTitle = aarti.seoTitle || titleText;
-  const pageDescription = aarti.seoDescription || aboutText;
+  const pageDescription = aarti.seoDescription || (aboutText ? stripHtmlToText(aboutText) : '');
 
   const body = `<div class="min-h-screen bg-stone-50 font-sans">
     ${renderHeader(pathname, search)}
@@ -61,7 +59,7 @@ export const renderAartiDetail = async (
                </div>
                
                <div class="p-6 md:p-10 text-stone-700 leading-relaxed font-serif text-lg">
-                  ${esc(aboutText)}
+                  ${sanitizeRichTextSsr(aboutText)}
                </div>
             </div>
             
@@ -77,7 +75,7 @@ export const renderAartiDetail = async (
                 ${icon.circleHelp('w-8 h-8 text-orange-500')} Frequently Asked Questions
               </h2>
               <div class="divide-y divide-stone-100">
-                ${aarti.faqs.map((f: any) => accordionItem(f.question?.hindi || f.question?.english || '', f.answer?.hindi || f.answer?.english || '')).join('')}
+                ${aarti.faqs.map((f: any) => accordionItem(f.question?.hindi || f.question?.english || '', f.answer?.hindi || f.answer?.english || '', { isRichAnswer: true })).join('')}
               </div>
             </div>` : ''}
           </article>

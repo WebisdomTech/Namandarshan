@@ -1,5 +1,6 @@
 import React from 'react';
 import { Video, MapPin, Home } from 'lucide-react';
+import RichTextRenderer from "@/components/common/RichTextRenderer";
 import { getCorePujaName } from "@/utils/pujaUtils";
 
 interface SacredRitualProcessProps {
@@ -52,9 +53,9 @@ const SacredRitualProcess: React.FC<SacredRitualProcessProps> = ({ puja }) => {
                 </div>
             ) : (
                 /* Handle HTML string format (ReactQuill, rich text, Vedic consultants) */
-                <div 
+                <RichTextRenderer 
+                    content={typeof processData === 'string' ? processData : ''}
                     className="text-stone-700 text-lg leading-relaxed prose prose-stone max-w-none"
-                    dangerouslySetInnerHTML={{ __html: typeof processData === 'string' ? processData : '' }}
                 />
             )}
         </div>

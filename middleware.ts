@@ -21,7 +21,7 @@ export const config = {
 
 export default async function middleware(request: Request) {
     const url = new URL(request.url);
-    
+
     // Redirect www to non-www
     if (url.hostname === 'www.namandarshan.com') {
         url.hostname = 'namandarshan.com';
@@ -417,9 +417,7 @@ export default async function middleware(request: Request) {
                 </section>
 
                 <div class="mt-8 bg-amber-50/60 p-6 rounded-2xl border border-amber-100">
-                    <h3 class="font-display text-2xl font-bold text-amber-900 mb-4">
-                        Looking for VIP Darshan at ${data.name || config.defaultData.name}?
-                    </h3>
+                    
                     <p class="mb-4">
                         Many devotees search for VIP Darshan or Special Darshan at ${data.name || config.defaultData.name}. Please note that queue management is strictly handled by temple authorities, and skip-the-line access is not permitted. Instead, we elevate your visit with our Guided Darshan Assistance, ensuring you have a Pandit Ji by your side to navigate the complex and explain its rich history.
                     </p>
