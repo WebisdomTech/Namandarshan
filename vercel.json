@@ -59,6 +59,16 @@
   ],
   "redirects": [
     {
+      "source": "/puja/36",
+      "destination": "/puja/shikharji-moksha-kalyanak-puja-online",
+      "statusCode": 301
+    },
+    {
+      "source": "/chadhava/36",
+      "destination": "/chadhava/Maha-Swarnakarshana-Bhairavar-Homam-&-Dhanakarshana-Puja",
+      "statusCode": 301
+    },
+    {
       "source": "/darshan/dwarkadhish-darshan",
       "destination": "/darshan/dwarkadhish-darshan-vipdarshan",
       "statusCode": 301
