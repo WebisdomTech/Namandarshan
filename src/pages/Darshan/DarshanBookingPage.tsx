@@ -62,14 +62,27 @@ const DarshanBookingPage = () => {
     const [temple, setTemple] = useState<any>(initialTemple);
 
     // Feeds the shared route graph. Independent assistance, described as such.
+    const baseName = getBaseTempleName(temple?.name) || formatDarshanName(temple?.name || '');
     usePageSchema(
         temple
             ? {
                   pageType: "darshanAssistance" as const,
-                  title: formatDarshanName(temple.name),
-                  service: { name: formatDarshanName(temple.name) },
+                  canonical: `https://namandarshan.com/darshan/${slug}`,
+                  title: `${baseName} Temple Visit and Darshan Assistance`,
+                  description: `Independent assistance for planning a ${baseName} Temple visit. Naman Darshan is not the temple authority and does not guarantee priority entry.`,
+                  breadcrumbs: [
+                      { name: "Home", url: "https://namandarshan.com/" },
+                      { name: "Darshan Assistance", url: "https://namandarshan.com/darshan" },
+                      { name: baseName, url: `https://namandarshan.com/darshan/${slug}` },
+                  ],
+                  service: {
+                      name: `${baseName} Temple Visit Assistance`,
+                      serviceType: "Independent pilgrimage planning assistance",
+                      description: `Independent help with visit planning and supported coordination. Naman Darshan does not operate the temple, control queues or guarantee entry or waiting time.`,
+                      showOffer: false,
+                  },
                   faqsVisible: Boolean(temple.faqs?.length),
-                  faqs: temple.faqs,
+                  faqs: temple.faqs || [],
               }
             : null
     );

@@ -278,7 +278,7 @@ async function runPrerender() {
             // networkidle can resolve before a slow API call lands, so wait for the
             // page's own heading to appear rather than trusting a fixed timer. Pages
             // that legitimately have no h1 just fall through on the timeout.
-            await page.waitForSelector('h1', { timeout: 12000 }).catch(() => {});
+            await page.waitForSelector('h1', { timeout: 12000 }).catch(() => { });
             await page.waitForTimeout(waitMs);
             const html = await page.content();
             return injectInitialData(html, capturedTempleData);
@@ -334,7 +334,7 @@ async function runPrerender() {
     server.close();
 
     const duration = ((Date.now() - startTime) / 1000).toFixed(1);
-    
+
     // We keep fallback.html so Vercel can use it as the clean SPA fallback
 
     console.log("\n=================================");

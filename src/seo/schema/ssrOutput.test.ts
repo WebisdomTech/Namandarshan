@@ -36,7 +36,7 @@ describe('rendered SSR document', () => {
     const types = graph['@graph'].map((n: Record<string, unknown>) =>
       Array.isArray(n['@type']) ? n['@type'][0] : n['@type']
     );
-    expect(types).toEqual(['Organization', 'WebSite', 'WebPage', 'BreadcrumbList', 'FAQPage']);
+    expect(types).toEqual(['Organization', 'WebSite', 'templeGuide', 'BreadcrumbList', 'FAQPage']);
   });
 
   it('names the breadcrumb leaf after the page, not the slug', () => {

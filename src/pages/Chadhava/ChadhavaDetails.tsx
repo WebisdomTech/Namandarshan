@@ -63,8 +63,12 @@ const ChadhavaDetails = () => {
     };
 
     useEffect(() => {
+        if (!slug) return;
+        if (slug === "36") {
+            navigate("/chadhava/Maha-Swarnakarshana-Bhairavar-Homam-&-Dhanakarshana-Puja", { replace: true });
+            return;
+        }
         const fetchOffering = async () => {
-            if (!slug) return;
             try {
                 const response = await fetch(getApiUrl(`/api/chadhava/${slug}`));
                 if (response.ok) {
