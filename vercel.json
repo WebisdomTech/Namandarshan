@@ -2286,7 +2286,7 @@
     },
     {
       "source": "/delete-account",
-      "destination": "/fallback.html"
+      "destination": "/index.html"
     },
     {
       "source": "/crm",

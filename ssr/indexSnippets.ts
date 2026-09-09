@@ -12,4 +12,4 @@ export const SITE_JSON_LD = "<script type=\"application/ld+json\">\r\n      {\r\
 
 export const META_PIXEL_NOSCRIPT = "";
 
-export const GTM_NOSCRIPT = "<noscript\r\n      ><iframe\r\n        src=\"https://www.googletagmanager.com/ns.html?id=GTM-PRQW5ZHS\"\r\n        height=\"0\"\r\n        width=\"0\"\r\n        style=\"display: none; visibility: hidden\"\r\n      ></iframe\r\n    ></noscript>";
+export const GTM_NOSCRIPT = "<noscript\r\n      ><iframe\r\n        src=\"https://www.googletagmanager.com/ns.html?id=GTM-PRQW5ZHS\"\r\n        height=\"0\"\r\n        width=\"0\"\r\n        style=\"display: none; visibility: hidden\"\r\n      ></iframe\r\n    ></noscript>";  
