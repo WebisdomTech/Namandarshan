@@ -39,13 +39,24 @@ export default async function middleware(request: Request) {
     // segment are part of the slug and must survive — see ssr/path.ts.
     path = trimSegmentDashes(path);
 
+    // Clean trailing slash for all paths except root '/'
+    path = stripTrailingSlash(path);
+
+    // Edge redirects for legacy numeric paths
+    if (path === '/puja/36') {
+        return Response.redirect('https://namandarshan.com/puja/shikharji-moksha-kalyanak-puja-online', 301);
+    }
+    if (path === '/chadhava/36') {
+        return Response.redirect('https://namandarshan.com/chadhava/Maha-Swarnakarshana-Bhairavar-Homam-&-Dhanakarshana-Puja', 301);
+    }
+    if (path === '/prasadam/73') {
+        return Response.redirect('https://namandarshan.com/prasadam/shree-ji-mahaprabhu-prasad-from-dwarkadhish-temple', 301);
+    }
+
     // Omit canonical for numeric ID legacy slugs (e.g. /temples/50)
     if (isNumericIdPath(path)) {
         return next();
     }
-
-    // Clean trailing slash for all paths except root '/'
-    path = stripTrailingSlash(path);
 
     // Construct the absolute canonical URL using HTTPS
     const canonicalUrl = canonicalUrlFor(path);
