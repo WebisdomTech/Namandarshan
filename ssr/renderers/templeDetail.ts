@@ -79,11 +79,16 @@ const getNormalizedRoute = (url?: string): string => {
   return url;
 };
 
-const infoBlock = (svg: string, label: string, value: string): string =>
+const infoBlock = (
+  svg: string,
+  label: string,
+  value: string,
+  headingTag: 'p' | 'h2' | 'h3' = 'p'
+): string =>
   `<div class="flex items-start gap-4 p-3 rounded-lg bg-orange-50 dark:bg-orange-950/20">
                     ${svg}
                     <div>
-                      <p class="font-semibold">${esc(label)}</p>
+                      <${headingTag} class="font-semibold">${esc(label)}</${headingTag}>
                       <p class="text-sm text-muted-foreground">
                         ${esc(value)}
                       </p>
@@ -149,9 +154,9 @@ export const renderTempleDetail = async (
             <h1 class="font-display text-5xl md:text-7xl font-bold mb-4 drop-shadow-lg">
               ${esc(temple.name)}
             </h1>
-            <p class="font-display text-xl md:text-2xl italic opacity-90">
-              Experience the Divine
-            </p>
+            <h2 class="font-display text-xl md:text-2xl italic opacity-90">
+              Complete Guide to ${esc(temple.name)}${temple.location ? `, ${esc(temple.location)}` : ''}
+            </h2>
           </div>
         </div>
       </div>
@@ -180,7 +185,7 @@ export const renderTempleDetail = async (
           <div class="lg:col-span-2 space-y-8">
             <div class="prose prose-lg max-w-none">
               <h2 class="font-display text-3xl font-bold text-primary mb-6">
-                About ${esc(temple.name)}
+                About ${esc(temple.name)}${temple.location ? `, ${esc(temple.location)}` : ''}
               </h2>
               <div class="text-lg leading-relaxed text-muted-foreground mb-6 whitespace-pre-line">
                 ${sanitizeRichTextSsr(temple.description)}
@@ -189,7 +194,7 @@ export const renderTempleDetail = async (
                 temple.historyArchitectureDesc
                   ? `<div class="mt-12 bg-orange-50/50 p-6 rounded-2xl border border-orange-100">
                   <h2 class="font-display text-3xl font-bold text-center mb-8 text-orange-600 italic">
-                    The Story of ${esc(temple.name)} and Its Notable Features
+                    Story of ${esc(temple.name)}
                   </h2>
                   <div class="clearfix">
                     ${
@@ -231,7 +236,7 @@ export const renderTempleDetail = async (
                 temple.festivalCelebrationsDesc
                   ? `<div class="mt-12 bg-green-50/50 p-6 rounded-2xl border border-green-100">
                   <h2 class="font-display text-3xl font-bold text-center mb-8 text-orange-600 italic">
-                    Festivals Celebrated at ${esc(temple.name)}
+                    Annual Festivals & Rituals at ${esc(temple.name)}${temple.location ? `, ${esc(temple.location)}` : ''}
                   </h2>
                   <div class="flex flex-col md:flex-row-reverse gap-8 items-start">
                     <div class="flex-1 text-lg leading-relaxed text-muted-foreground space-y-6">
@@ -329,9 +334,9 @@ export const renderTempleDetail = async (
           <div class="space-y-6">
             <div class="bg-card border rounded-xl p-6 shadow-sm sticky top-36">
               <div class="flex justify-between items-start gap-4 mb-6">
-                <h3 class="font-display text-2xl font-bold">
+                <h2 class="font-display text-2xl font-bold">
                   Visitor Information
-                </h3>
+                </h2>
               </div>
               ${
                 temple.liveDarshanUrl
@@ -351,7 +356,7 @@ export const renderTempleDetail = async (
                       ₹
                     </div>
                     <div>
-                      <p class="font-semibold">Entry Fee:</p>
+                      <h3 class="font-semibold">Entry Fee</h3>
                       <p class="text-sm text-muted-foreground">
                         ${esc(temple.entryFee)}
                       </p>
@@ -362,7 +367,7 @@ export const renderTempleDetail = async (
                     ? `<div class="flex items-start gap-4 p-3 rounded-lg bg-orange-50 dark:bg-orange-950/20">
                       ${icon.clock('w-5 h-5 text-primary mt-1')}
                       <div class="w-full">
-                        <p class="font-semibold mb-1">Darshan Timings:</p>
+                        <h3 class="font-semibold mb-1">Darshan Timing</h3>
                         ${
                           temple.darshanSchedule && temple.darshanSchedule.length > 0
                             ? `<div class="space-y-3 mt-1">
@@ -403,14 +408,14 @@ export const renderTempleDetail = async (
                         )}" disabled>View Detailed Darshan Timing</button>`
                   }
                 </div>
-                ${temple.address ? infoBlock(icon.mapPin('w-5 h-5 text-primary mt-1'), 'Address:', temple.address) : ''}
-                ${temple.notableEvents ? infoBlock(icon.calendar('w-5 h-5 text-primary mt-1'), 'Notable Events And Incidents:', temple.notableEvents) : ''}
+                ${temple.address ? infoBlock(icon.mapPin('w-5 h-5 text-primary mt-1'), 'Address', temple.address, 'h2') : ''}
+                ${temple.notableEvents ? infoBlock(icon.calendar('w-5 h-5 text-primary mt-1'), 'Notable Events', temple.notableEvents, 'h2') : ''}
                 ${
                   temple.connectivity
                     ? `<div class="flex items-start gap-4 p-3 rounded-lg bg-orange-50 dark:bg-orange-950/20">
                     ${icon.mapPin('w-5 h-5 text-primary mt-1')}
                     <div class="w-full">
-                      <h3 class="font-semibold mb-1">How to reach the temple</h3>
+                      <h2 class="font-semibold mb-1">How to Reach the Temple</h2>
                       <div class="text-sm text-muted-foreground space-y-2">
                         ${linesToParagraphs(temple.connectivity)}
                       </div>

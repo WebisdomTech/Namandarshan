@@ -345,9 +345,9 @@ const TempleDetails = () => {
             <h1 className="font-display text-5xl md:text-7xl font-bold mb-4 drop-shadow-lg">
               {temple.name}
             </h1>
-            <p className="font-display text-xl md:text-2xl italic opacity-90">
-              Experience the Divine
-            </p>
+            <h2 className="font-display text-xl md:text-2xl italic opacity-90">
+              Complete Guide to {temple.name}{temple.location ? `, ${temple.location}` : ""}
+            </h2>
             {/* Booking CTAs — only shown when bookingEnabled */}
             {!BOOKING_GLOBALLY_DISABLED && temple.bookingEnabled !== false && (
               <div
@@ -432,7 +432,7 @@ const TempleDetails = () => {
           <div className="lg:col-span-2 space-y-8">
             <div className="prose prose-lg max-w-none">
               <h2 className="font-display text-3xl font-bold text-primary mb-6">
-                About {temple.name}
+                About {temple.name}{temple.location ? `, ${temple.location}` : ""}
               </h2>
               <RichTextRenderer
                 content={temple.description}
@@ -442,7 +442,7 @@ const TempleDetails = () => {
               {temple.historyArchitectureDesc && (
                 <div className="mt-12 bg-orange-50/50 p-6 rounded-2xl border border-orange-100">
                   <h2 className="font-display text-3xl font-bold text-center mb-8 text-orange-600 italic">
-                    The Story of {temple.name} and Its Notable Features
+                    Story of {temple.name}
                   </h2>
                   <div className="clearfix">
                     {temple.historyArchitectureImage &&
@@ -490,7 +490,7 @@ const TempleDetails = () => {
               {temple.festivalCelebrationsDesc && (
                 <div className="mt-12 bg-green-50/50 p-6 rounded-2xl border border-green-100">
                   <h2 className="font-display text-3xl font-bold text-center mb-8 text-orange-600 italic">
-                    Festivals Celebrated at {temple.name}
+                    Annual Festivals & Rituals at {temple.name}{temple.location ? `, ${temple.location}` : ""}
                   </h2>
                   <div className="flex flex-col md:flex-row-reverse gap-8 items-start">
                     <div className="flex-1 text-lg leading-relaxed text-muted-foreground space-y-6">
@@ -610,9 +610,9 @@ const TempleDetails = () => {
           <div className="space-y-6">
             <div className="bg-card border rounded-xl p-6 shadow-sm sticky top-36">
               <div className="flex justify-between items-start gap-4 mb-6">
-                <h3 className="font-display text-2xl font-bold">
+                <h2 className="font-display text-2xl font-bold">
                   Visitor Information
-                </h3>
+                </h2>
               </div>
 
               {temple.liveDarshanUrl && (
@@ -639,7 +639,7 @@ const TempleDetails = () => {
                       ₹
                     </div>
                     <div>
-                      <p className="font-semibold">Entry Fee:</p>
+                      <h3 className="font-semibold">Entry Fee</h3>
                       <p className="text-sm text-muted-foreground">
                         {temple.entryFee}
                       </p>
@@ -653,7 +653,7 @@ const TempleDetails = () => {
                     <div className="flex items-start gap-4 p-3 rounded-lg bg-orange-50 dark:bg-orange-950/20">
                       <Clock className="w-5 h-5 text-primary mt-1" />
                       <div className="w-full">
-                        <p className="font-semibold mb-1">Darshan Timings:</p>
+                        <h3 className="font-semibold mb-1">Darshan Timing</h3>
 
                         {/* Structured Schedule */}
                         {temple.darshanSchedule &&
@@ -713,7 +713,7 @@ const TempleDetails = () => {
                   <div className="flex items-start gap-4 p-3 rounded-lg bg-orange-50 dark:bg-orange-950/20">
                     <MapPin className="w-5 h-5 text-primary mt-1" />
                     <div>
-                      <p className="font-semibold">Address:</p>
+                      <h2 className="font-semibold">Address</h2>
                       <p className="text-sm text-muted-foreground">
                         {temple.address}
                       </p>
@@ -725,9 +725,9 @@ const TempleDetails = () => {
                   <div className="flex items-start gap-4 p-3 rounded-lg bg-orange-50 dark:bg-orange-950/20">
                     <Calendar className="w-5 h-5 text-primary mt-1" />
                     <div>
-                      <p className="font-semibold">
-                        Notable Events And Incidents:
-                      </p>
+                      <h2 className="font-semibold">
+                        Notable Events
+                      </h2>
                       <p className="text-sm text-muted-foreground">
                         {temple.notableEvents}
                       </p>
@@ -739,7 +739,7 @@ const TempleDetails = () => {
                   <div className="flex items-start gap-4 p-3 rounded-lg bg-orange-50 dark:bg-orange-950/20">
                     <MapPin className="w-5 h-5 text-primary mt-1" />
                     <div className="w-full">
-                      <h3 className="font-semibold mb-1">How to reach the temple</h3>
+                      <h2 className="font-semibold mb-1">How to Reach the Temple</h2>
                       <div className="text-sm text-muted-foreground space-y-2">
                         {temple.connectivity
                           .split("\n")
