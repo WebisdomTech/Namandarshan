@@ -2429,9 +2429,9 @@
       "destination": "/fallback.html"
     },
     {
-      "source": "/login",
-      "destination": "/fallback.html"
-    },
+  "source": "/login",
+  "destination": "/index.html"
+},
     {
       "source": "/reset-password/:slug",
       "destination": "/fallback.html"
