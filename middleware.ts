@@ -45,6 +45,10 @@ export default async function middleware(request: Request) {
     }
 
     // Clean trailing slash for all paths except root '/'
+    if (url.pathname !== '/' && url.pathname.endsWith('/')) {
+        url.pathname = stripTrailingSlash(url.pathname);
+        return Response.redirect(url.toString(), 301);
+    }
     path = stripTrailingSlash(path);
 
     // Construct the absolute canonical URL using HTTPS
