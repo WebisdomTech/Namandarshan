@@ -7,6 +7,7 @@ import { ArrowLeft, Calendar, Share2 } from "lucide-react";
 import { newsData } from "@/data/newsData";
 import { ShareGuide } from "@/components/common/ShareGuide";
 import SEO from "@/components/SEO";
+import RichTextRenderer from "@/components/common/RichTextRenderer";
 
 const NewsDetail = () => {
     const { slug } = useParams<{ slug: string }>();
@@ -62,9 +63,9 @@ const NewsDetail = () => {
                         />
                     </div>
 
-                    <div
+                    <RichTextRenderer
+                        content={newsItem.content}
                         className="prose prose-stone prose-lg max-w-none prose-headings:font-display prose-headings:text-stone-900 prose-p:text-stone-700 prose-a:text-orange-600"
-                        dangerouslySetInnerHTML={{ __html: newsItem.content }}
                     />
 
                 </Container>

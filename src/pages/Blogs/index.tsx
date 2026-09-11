@@ -8,6 +8,7 @@ import BookingModal from "@/components/booking/BookingModal";
 import SEO from "@/components/SEO";
 import { blogs } from "@/data/blogData";
 import { getApiUrl } from "@/utils/api";
+import { stripHtmlToText } from "@/utils/stripHtml";
 
 const sidebarLinks = [
     {
@@ -163,7 +164,7 @@ const Blogs = () => {
                                             {blog.title}
                                         </h2>
                                         <p className="text-stone-600 mb-4 line-clamp-2 md:line-clamp-3 leading-relaxed">
-                                            {blog.excerpt}
+                                            {stripHtmlToText(blog.excerpt)}
                                         </p>
                                         <div className="mt-auto pt-4 flex items-center text-orange-600 font-medium">
                                             Read Full Story <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />

@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Calendar, MapPin, Video, Landmark, Home } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import { stripHtmlToText } from "@/utils/stripHtml";
 
 interface PujaCardProps {
     id: string;
@@ -71,7 +72,7 @@ const PujaCard = ({ id, slug, title, image, description, imageFit = "cover", loc
 
                 {/* Description */}
                 <p className="text-gray-500 text-sm mb-5 line-clamp-2 leading-relaxed flex-grow">
-                    {description}
+                    {stripHtmlToText(description)}
                 </p>
 
                 {/* Info Rows */}

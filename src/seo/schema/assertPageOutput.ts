@@ -52,7 +52,7 @@ export function assertPageOutput(
   }
 
   // A page must never carry another page's canonical as its owner node.
-  const webpage = findNode(schema, 'WebPage') || findNode(schema, 'CollectionPage');
+  const webpage = schema['@graph'].find((n) => typeof n['@id'] === 'string' && (n['@id'] as string).endsWith('#webpage'));
   if (webpage && webpage['@id'] !== `${canonical}#webpage`) {
     throw new Error(`WebPage @id does not match the canonical on ${canonical}`);
   }

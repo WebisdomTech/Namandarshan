@@ -222,10 +222,10 @@ const breadcrumbNode = (canonical: string, breadcrumbs: Crumb[] = []): Node => {
 const baseWebPage = (
   page: PageRecord,
   canonical: string,
-  additionalTypes: string[] = []
+  typeOverride?: string
 ): Node =>
   removeEmpty({
-    '@type': additionalTypes.length ? ['WebPage', ...additionalTypes] : 'WebPage',
+    '@type': typeOverride || 'WebPage',
     '@id': `${canonical}#webpage`,
     url: canonical,
     name: page.title,
@@ -409,9 +409,17 @@ export function buildPageSchema(
       break;
 
     case 'pujaDetail':
+      graph.push(
+        baseWebPage(page, canonical, 'pujaDetail'),
+        crumbs(),
+        serviceNode(page, canonical),
+        faqNode(page, canonical)
+      );
+      break;
+
     case 'darshanAssistance':
       graph.push(
-        baseWebPage(page, canonical),
+        baseWebPage(page, canonical, 'darshanAssistance'),
         crumbs(),
         serviceNode(page, canonical),
         faqNode(page, canonical)
@@ -419,12 +427,12 @@ export function buildPageSchema(
       break;
 
     case 'templeGuide':
-      graph.push(baseWebPage(page, canonical), crumbs(), faqNode(page, canonical));
+      graph.push(baseWebPage(page, canonical, 'templeGuide'), crumbs(), faqNode(page, canonical));
       break;
 
     case 'prasadamDetail':
       graph.push(
-        baseWebPage(page, canonical),
+        baseWebPage(page, canonical, 'prasadamDetail'),
         crumbs(),
         productNode(page, canonical),
         faqNode(page, canonical)
@@ -433,7 +441,7 @@ export function buildPageSchema(
 
     case 'article':
       graph.push(
-        baseWebPage(page, canonical),
+        baseWebPage(page, canonical, 'article'),
         crumbs(),
         articleNode(page, canonical),
         faqNode(page, canonical)
@@ -441,14 +449,17 @@ export function buildPageSchema(
       break;
 
     case 'about':
-      graph.push(baseWebPage(page, canonical, ['AboutPage']), crumbs());
+      graph.push(baseWebPage(page, canonical, 'AboutPage'), crumbs());
       break;
 
     case 'contact':
-      graph.push(baseWebPage(page, canonical, ['ContactPage']), crumbs());
+      graph.push(baseWebPage(page, canonical, 'ContactPage'), crumbs());
       break;
 
     case 'panchang':
+      graph.push(baseWebPage(page, canonical, 'panchang'), crumbs());
+      break;
+
     case 'legal':
     case 'generic':
     default:

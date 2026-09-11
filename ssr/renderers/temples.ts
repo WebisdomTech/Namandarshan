@@ -8,7 +8,7 @@
 // `selectedInternational` from `?category=international`, so the server honours
 // the same initial URL state.
 
-import { attr, esc, mapJoin } from '../html';
+import { attr, esc, mapJoin, stripHtmlToText } from '../html';
 import { icon } from '../icons';
 import { button } from '../ui';
 import { renderFilterBar } from '../components/filterBar';
@@ -51,7 +51,7 @@ export const renderTempleCard = (temple: Temple): string => {
               ${esc(temple.name)}
             </h3>
             <p class="text-muted-foreground text-sm leading-relaxed line-clamp-2">
-              ${esc(temple.description)}
+              ${esc(stripHtmlToText(temple.description))}
             </p>
           </div>
           <div class="mt-auto pt-4 border-t border-border/50 flex flex-col gap-2">

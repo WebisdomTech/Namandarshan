@@ -98,7 +98,9 @@ describe('assertPageOutput', () => {
 
   it('catches a breadcrumb @id that resolves to nothing', () => {
     const graph = build(templeGuide)!;
-    const webpage = graph['@graph'].find((n) => String(n['@type']).includes('WebPage'))!;
+    const webpage = graph['@graph'].find(
+      (n) => typeof n['@id'] === 'string' && (n['@id'] as string).endsWith('#webpage')
+    )!;
     webpage.breadcrumb = { '@id': `${templeGuide.canonical}#breadcrumb` };
     graph['@graph'] = graph['@graph'].filter((n) => n['@type'] !== 'BreadcrumbList');
     expect(() => assertPageOutput(templeGuide, graph)).toThrow(/Dangling @id/);

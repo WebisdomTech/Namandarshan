@@ -1,6 +1,6 @@
 // Fragments shared by more than one detail-page renderer.
 
-import { attr, esc } from '../html';
+import { attr, esc, sanitizeRichTextSsr } from '../html';
 import { icon } from '../icons';
 import { cn } from '../ui';
 
@@ -17,9 +17,11 @@ export const accordionItem = (
     triggerClass?: string;
     contentClass?: string;
     wrapQuestionInSpan?: boolean;
+    isRichAnswer?: boolean;
   } = {}
 ): string => {
   const label = options.wrapQuestionInSpan === false ? esc(question) : `<span>${esc(question)}</span>`;
+  const renderedAnswer = options.isRichAnswer ? sanitizeRichTextSsr(answer) : esc(answer);
   return `<div data-state="closed" data-orientation="vertical" class="${attr(cn('border-b', options.itemClass))}">
                                     <h3 data-orientation="vertical" data-state="closed" class="flex">
                                         <button type="button" aria-expanded="false" data-state="closed" data-orientation="vertical" class="${attr(
@@ -31,7 +33,7 @@ export const accordionItem = (
                                     </h3>
                                     <div data-state="closed" hidden class="overflow-hidden text-sm transition-all data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down data-[state=closed]:h-0">
                                         <div class="${attr(cn('pb-4 pt-0', options.contentClass))}">
-                                            ${esc(answer)}
+                                            ${renderedAnswer}
                                         </div>
                                     </div>
                                 </div>`;

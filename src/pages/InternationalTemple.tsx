@@ -30,6 +30,8 @@ import {
 } from "lucide-react";
 import BookingModal from "@/components/booking/BookingModal";
 import { ShareGuide } from "@/components/common/ShareGuide";
+import RichTextRenderer from "@/components/common/RichTextRenderer";
+import { stripHtmlToText } from "@/utils/stripHtml";
 import { Darshan } from "../types/darshan";
 import { getApiUrl } from "@/utils/api";
 
@@ -221,7 +223,7 @@ const InternationalTemple = ({ initialData }: InternationalTempleProps) => {
         <div className="min-h-screen bg-stone-50 pt-36 md:pt-48 lg:pt-52">
             <SEO
                 title={pageTitle}
-                description={fixCase(temple.seoDescription || temple.description)}
+                description={fixCase(temple.seoDescription || (temple.description ? stripHtmlToText(temple.description) : ''))}
                 keywords={temple.seoKeywords ? temple.seoKeywords.split(',') : [temple.name, "International Temple"]}
                 image={content.hero.image}
             />
@@ -236,9 +238,9 @@ const InternationalTemple = ({ initialData }: InternationalTempleProps) => {
                             <span>/</span>
                             <span className="text-primary font-medium">International Temple</span>
                         </nav>
-                        <ShareGuide
-                            pageTitle={temple.name}
-                            description={fixCase(temple.seoDescription) || temple.description?.slice(0, 160)}
+                        <ShareGuide 
+                            pageTitle={temple.name} 
+                            description={fixCase(temple.seoDescription) || stripHtmlToText(temple.description)?.slice(0, 160)}
                         />
                     </div>
                 </div>
@@ -282,9 +284,13 @@ const InternationalTemple = ({ initialData }: InternationalTempleProps) => {
                     <div className="max-w-4xl mx-auto">
                         <RevealOnScroll>
                             <div className="space-y-6 text-lg text-stone-700 leading-relaxed">
-                                {content.intro.text.map((paragraph, idx) => (
-                                    <p key={idx}>{paragraph}</p>
-                                ))}
+                                {/<[a-z][\s\S]*>/i.test(temple.description || '') ? (
+                                    <RichTextRenderer content={temple.description} />
+                                ) : (
+                                    content.intro.text.map((paragraph, idx) => (
+                                        <p key={idx}>{paragraph}</p>
+                                    ))
+                                )}
                             </div>
 
                             <div className="mt-10 grid md:grid-cols-3 gap-6">
@@ -522,7 +528,7 @@ const InternationalTemple = ({ initialData }: InternationalTempleProps) => {
                                         <span>{faq.q}</span>
                                     </AccordionTrigger>
                                     <AccordionContent forceMount={true} className="text-stone-600 text-base leading-relaxed">
-                                        {faq.a}
+                                        <RichTextRenderer content={faq.a} />
                                     </AccordionContent>
                                 </AccordionItem>
                             ))}

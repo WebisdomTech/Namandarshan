@@ -8,6 +8,8 @@ import { getApiUrl } from "@/utils/api";
 import { Clock, MapPin, CheckCircle2, ChevronDown, PlayCircle, Star, ShieldCheck, Sparkles, Calendar, Users, ArrowLeft, Home, ChevronRight, Music, Video } from "lucide-react";
 import { Link } from "react-router-dom";
 import SacredRitualProcess from "./components/SacredRitualProcess";
+import RichTextRenderer from "@/components/common/RichTextRenderer";
+import { stripHtmlToText } from "@/utils/stripHtml";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import PujaBookingModal from "@/components/booking/PujaBookingModal";
@@ -44,19 +46,41 @@ const PujaDetails = () => {
     const slug = rawSlug ? rawSlug.replace(/\/+$/, "") : "";
     const navigate = useNavigate();
     const [puja, setPuja] = useState<any | null>(null);
+    const corePujaName = getCorePujaName(puja?.title || '');
 
     // Feeds the shared route graph with the service this page actually describes.
     usePageSchema(
         puja
             ? {
                   pageType: "pujaDetail" as const,
-                  title: puja.title,
+                  canonical: `https://namandarshan.com/puja/${slug}`,
+                  title: `${puja.title}: Process, Preparation and Assistance`,
+                  description:
+                      puja.seoDescription ||
+                      puja.shortDescription ||
+                      puja.description ||
+                      `Understand the usual ${corePujaName || puja.title} process, preparation, service scope and how to request independent assistance from Naman Darshan.`,
+                  about: { "@type": "Thing", name: corePujaName || puja.title },
+                  breadcrumbs: [
+                      { name: "Home", url: "https://namandarshan.com/" },
+                      { name: "Puja", url: "https://namandarshan.com/puja" },
+                      { name: corePujaName || puja.title, url: `https://namandarshan.com/puja/${slug}` },
+                  ],
                   service: {
-                      name: puja.title,
-                      description: puja.shortDescription || puja.description || undefined,
+                      name: `${corePujaName || puja.title} Assistance`,
+                      serviceType: "Independent puja coordination assistance",
+                      description:
+                          puja.shortDescription ||
+                          puja.description ||
+                          `Assistance with understanding requirements and coordinating a ${corePujaName || puja.title} request. Availability, format and inclusions are confirmed before payment.`,
+                      availableChannel: {
+                          "@type": "ServiceChannel",
+                          serviceUrl: `https://namandarshan.com/puja/${slug}`,
+                      },
+                      showOffer: false,
                   },
                   faqsVisible: Boolean(puja.faqs?.length),
-                  faqs: puja.faqs,
+                  faqs: puja.faqs || [],
               }
             : null
     );
@@ -66,8 +90,6 @@ const PujaDetails = () => {
     const [isBookingModalOpen, setIsBookingModalOpen] = useState(searchParams.get("form") === formId);
     const [suggestedTemples, setSuggestedTemples] = useState<any[]>([]);
     const [templesLoading, setTemplesLoading] = useState(true);
-
-    const corePujaName = getCorePujaName(puja?.title || '');
 
     useEffect(() => {
         setTemplesLoading(true);
@@ -96,6 +118,10 @@ const PujaDetails = () => {
 
     useEffect(() => {
         if (!slug) return;
+        if (slug === "36") {
+            navigate("/puja/shikharji-moksha-kalyanak-puja-online", { replace: true });
+            return;
+        }
         setLoading(true);
         fetch(getApiUrl(`/api/pujas/${slug}`))
             .then(res => {
@@ -283,7 +309,7 @@ const PujaDetails = () => {
         <div className="min-h-screen flex flex-col bg-stone-50 pb-24 md:pb-0">
             <SEO
                 title={puja.seoTitle || `${puja.title} - Online Puja Booking`}
-                description={puja.seoDescription || puja.description}
+                description={puja.seoDescription || (puja.description ? stripHtmlToText(puja.description) : undefined)}
                 keywords={puja.seoKeywords || ["Online Puja", puja.title, "Vedic Rituals", "Hindu Puja", puja.location]}
             />
             <Header />
@@ -302,7 +328,7 @@ const PujaDetails = () => {
                             </div>
                             <ShareGuide 
                                 pageTitle={puja.title} 
-                                description={puja.seoDescription || puja.description?.slice(0, 160)}
+                                description={puja.seoDescription || stripHtmlToText(puja.description)?.slice(0, 160)}
                             />
                         </div>
                     </div>
@@ -319,9 +345,10 @@ const PujaDetails = () => {
                             <h1 className="font-display text-4xl md:text-5xl font-bold text-stone-900 leading-tight">
                                 {puja.title}
                             </h1>
-                            <p className="text-lg text-stone-600 leading-relaxed">
-                                {puja.description}
-                            </p>
+                            <RichTextRenderer
+                                content={puja.description}
+                                className="text-lg text-stone-600 leading-relaxed whitespace-pre-line"
+                            />
                             <div className="relative aspect-video rounded-3xl overflow-hidden shadow-sm border border-stone-200">
                                 <img src={puja.image || puja.featuredImage} alt={puja.title} className={`w-full h-full object-${puja.imageFit || 'cover'}`} />
                                 <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
@@ -386,9 +413,9 @@ const PujaDetails = () => {
                                     <Sparkles className="w-6 h-6 text-saffron" />
                                     ABOUT {corePujaName.toUpperCase()}
                                 </h2>
-                                <div 
+                                <RichTextRenderer
+                                    content={processPujaHtml(puja.about || puja.description, puja.title, corePujaName)}
                                     className="text-stone-600 leading-relaxed text-lg prose prose-stone max-w-none"
-                                    dangerouslySetInnerHTML={{ __html: processPujaHtml(puja.about || puja.description, puja.title, corePujaName) }}
                                 />
                                 <div className="border-t border-stone-100 pt-6 space-y-4">
                                     <div className="flex items-center gap-3 text-stone-700">
@@ -491,7 +518,7 @@ const PujaDetails = () => {
                                                     <span>{faq.question}</span>
                                                 </AccordionTrigger>
                                                 <AccordionContent className="text-stone-600 leading-relaxed pb-4">
-                                                    {faq.answer}
+                                                    <RichTextRenderer content={faq.answer} />
                                                 </AccordionContent>
                                             </AccordionItem>
                                         ))}

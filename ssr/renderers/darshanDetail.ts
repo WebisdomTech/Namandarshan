@@ -3,7 +3,7 @@
 // Source of truth: src/pages/Darshan/DarshanBookingPage.tsx
 // API: GET /api/darshan/:slug (with fallback to ssrDarshans)
 
-import { attr, esc, jsonForScript, mapJoin } from '../html';
+import { attr, esc, jsonForScript, mapJoin, sanitizeRichTextSsr } from '../html';
 import { icon } from '../icons';
 import { button } from '../ui';
 import { renderFooter, renderHeader } from '../shell';
@@ -144,8 +144,8 @@ export const renderDarshanDetail = async (
                     </h1>
                 </div>
                 ${temple.subtitle ? `<p class="text-xl text-orange-600 font-medium">${esc(temple.subtitle)}</p>` : ''}
-                <div class="prose prose-stone max-w-none text-muted-foreground text-base leading-relaxed">
-                    <p>${esc(descriptionText)}</p>
+                <div class="prose prose-stone max-w-none text-muted-foreground text-base leading-relaxed whitespace-pre-line">
+                    ${sanitizeRichTextSsr(descriptionText)}
                 </div>
 
                 <!-- Social Proof -->
@@ -177,7 +177,7 @@ export const renderDarshanDetail = async (
                 <span class="text-3xl">🕉</span>About ${esc(darshanName)}
             </h2>
             <div class="space-y-6 text-lg text-gray-700 leading-relaxed">
-                ${historyText ? `<p class="whitespace-pre-line">${esc(historyText)}</p>` : (descriptionText ? `<p class="whitespace-pre-line">${esc(descriptionText)}</p>` : '')}
+                ${historyText ? `<div class="whitespace-pre-line">${sanitizeRichTextSsr(historyText)}</div>` : (descriptionText ? `<div class="whitespace-pre-line">${sanitizeRichTextSsr(descriptionText)}</div>` : '')}
             </div>
         </section>
 
@@ -187,7 +187,7 @@ export const renderDarshanDetail = async (
                 ${icon.clock('w-8 h-8')}
                 ${esc(baseTempleName)} Darshan & Seva Timings
             </h2>
-            ${scheduleText ? `<p class="text-lg text-gray-700 mb-8 max-w-4xl leading-relaxed">${esc(scheduleText)}</p>` : ''}
+            ${scheduleText ? `<div class="text-lg text-gray-700 mb-8 max-w-4xl leading-relaxed whitespace-pre-line">${sanitizeRichTextSsr(scheduleText)}</div>` : ''}
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
                 <div>
                     ${(!temple.scheduleSummer?.length && !temple.scheduleWinter?.length) ? `
@@ -229,7 +229,7 @@ export const renderDarshanDetail = async (
                     ${mapJoin(temple.darshanOptions as Array<any>, (option) => `
                         <div class="bg-white p-6 rounded-xl border border-orange-100 shadow-sm hover:shadow-md transition-shadow">
                             <h3 class="font-bold text-xl text-gray-900 mb-3">${esc(option.title || option.name || '')}</h3>
-                            <p class="text-gray-600 mb-4">${esc(option.description || '')}</p>
+                            <div class="text-gray-600 mb-4 whitespace-pre-line">${sanitizeRichTextSsr(option.description || '')}</div>
                             ${option.price ? `<div class="inline-block bg-orange-100/50 text-orange-700 px-3 py-1 rounded-full text-sm font-semibold">${esc(option.price)}</div>` : ''}
                         </div>
                     `)}
@@ -257,7 +257,7 @@ export const renderDarshanDetail = async (
                     ${esc(temple.significance.title || `Significance of ${temple.name}`)}
                 </h2>
                 <div class="space-y-4 text-lg text-gray-700 leading-relaxed">
-                    ${temple.significance.description ? `<p>${esc(temple.significance.description)}</p>` : ''}
+                    ${temple.significance.description ? `<div class="whitespace-pre-line mb-2">${sanitizeRichTextSsr(temple.significance.description)}</div>` : ''}
                     ${temple.significance.points && temple.significance.points.length > 0 ? `
                         <ul class="list-disc pl-6 space-y-2">
                             ${mapJoin(temple.significance.points, p => `<li>${esc(p)}</li>`)}
@@ -315,7 +315,7 @@ export const renderDarshanDetail = async (
                 ${icon.handHeart('w-8 h-8')}
                 What Naman Darshan Provides
             </h2>
-            ${temple.services?.description ? `<p class="text-lg text-gray-700 mb-8 w-full">${esc(temple.services.description)}</p>` : ''}
+            ${temple.services?.description ? `<div class="text-lg text-gray-700 mb-8 w-full whitespace-pre-line">${sanitizeRichTextSsr(temple.services.description)}</div>` : ''}
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                 ${mapJoin([
                     { title: "Personal Pickup Assistance", desc: "Pickup from nearby temple points or pre-decided locations." },
@@ -350,7 +350,7 @@ export const renderDarshanDetail = async (
                                 </div>
                                 <div class="pt-1">
                                     <h3 class="font-bold text-xl text-gray-900 mb-2">${esc(step.step || '')}</h3>
-                                    <p class="text-gray-600">${esc(step.description || '')}</p>
+                                    <div class="text-gray-600 whitespace-pre-line">${sanitizeRichTextSsr(step.description || '')}</div>
                                 </div>
                             </div>
                         `)}
@@ -400,7 +400,7 @@ export const renderDarshanDetail = async (
                 <div class="md:col-span-2">
                     ${(temple.faqs && (temple.faqs as Array<any>).length > 0) ? `
                         <div class="w-full space-y-4">
-                            ${mapJoin(temple.faqs as Array<any>, (faq) => accordionItem(faq.question || '', faq.answer || '', { itemClass: 'border-b-0 mb-4 rounded-xl bg-gray-50 px-4' }))}
+                            ${mapJoin(temple.faqs as Array<any>, (faq) => accordionItem(faq.question || '', faq.answer || '', { itemClass: 'border-b-0 mb-4 rounded-xl bg-gray-50 px-4', isRichAnswer: true }))}
                         </div>
                     ` : `<p class="text-muted-foreground">No FAQs available.</p>`}
                 </div>
@@ -416,18 +416,6 @@ export const renderDarshanDetail = async (
                 </div>
             </section>
         ` : ''}
-        <!-- SEO "Smart Play" Strategy Section for VIP Darshan Search Intent -->
-        <div class="mt-8 bg-amber-50/60 p-6 rounded-2xl border border-amber-100">
-            <h3 class="font-display text-2xl font-bold text-amber-900 mb-4">
-                Looking for VIP Darshan at ${esc(temple.name)}?
-            </h3>
-            <p class="mb-4">
-                Many devotees search for VIP Darshan or Special Darshan at ${esc(temple.name)}. Please note that queue management is strictly handled by temple authorities, and skip-the-line access is not permitted. Instead, we elevate your visit with our Guided Darshan Assistance, ensuring you have a Pandit Ji by your side to navigate the complex and explain its rich history.
-            </p>
-            <p>
-                <strong>Understanding the difference between a VIP Darshan and our Guided Assistance:</strong> While a VIP Darshan (which we do not offer) focuses solely on bypassing the crowd, our Guided Darshan Assistance focuses on spiritual enrichment. You will proceed through standard queues, but with the dedicated support of a local Pandit Ji who knows the temple's daily rituals intimately.
-            </p>
-        </div>
     </main>
     ${renderFooter()}
 </div>`;

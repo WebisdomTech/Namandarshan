@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { MapPin } from "lucide-react";
 import { Offering } from "../data";
+import { stripHtmlToText } from "@/utils/stripHtml";
 
 interface ChadhavaCardProps {
     offering: Offering;
@@ -36,7 +37,7 @@ const ChadhavaCard = ({ offering, onBook }: ChadhavaCardProps) => {
                 </div>
 
                 <p className="text-muted-foreground text-sm md:text-base leading-relaxed line-clamp-3">
-                    {offering.description}
+                    {stripHtmlToText(offering.description)}
                 </p>
             </CardContent>
 

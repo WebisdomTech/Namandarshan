@@ -21,7 +21,7 @@ export const config = {
 
 export default async function middleware(request: Request) {
     const url = new URL(request.url);
-    
+
     // Redirect www to non-www
     if (url.hostname === 'www.namandarshan.com') {
         url.hostname = 'namandarshan.com';
@@ -39,17 +39,24 @@ export default async function middleware(request: Request) {
     // segment are part of the slug and must survive — see ssr/path.ts.
     path = trimSegmentDashes(path);
 
+    // Clean trailing slash for all paths except root '/'
+    path = stripTrailingSlash(path);
+
+    // Edge redirects for legacy numeric paths
+    if (path === '/puja/36') {
+        return Response.redirect('https://namandarshan.com/puja/shikharji-moksha-kalyanak-puja-online', 301);
+    }
+    if (path === '/chadhava/36') {
+        return Response.redirect('https://namandarshan.com/chadhava/Maha-Swarnakarshana-Bhairavar-Homam-&-Dhanakarshana-Puja', 301);
+    }
+    if (path === '/prasadam/73') {
+        return Response.redirect('https://namandarshan.com/prasadam/shree-ji-mahaprabhu-prasad-from-dwarkadhish-temple', 301);
+    }
+
     // Omit canonical for numeric ID legacy slugs (e.g. /temples/50)
     if (isNumericIdPath(path)) {
         return next();
     }
-
-    // Clean trailing slash for all paths except root '/'
-    if (url.pathname !== '/' && url.pathname.endsWith('/')) {
-        url.pathname = stripTrailingSlash(url.pathname);
-        return Response.redirect(url.toString(), 301);
-    }
-    path = stripTrailingSlash(path);
 
     // Construct the absolute canonical URL using HTTPS
     const canonicalUrl = canonicalUrlFor(path);
@@ -421,9 +428,7 @@ export default async function middleware(request: Request) {
                 </section>
 
                 <div class="mt-8 bg-amber-50/60 p-6 rounded-2xl border border-amber-100">
-                    <h3 class="font-display text-2xl font-bold text-amber-900 mb-4">
-                        Looking for VIP Darshan at ${data.name || config.defaultData.name}?
-                    </h3>
+                    
                     <p class="mb-4">
                         Many devotees search for VIP Darshan or Special Darshan at ${data.name || config.defaultData.name}. Please note that queue management is strictly handled by temple authorities, and skip-the-line access is not permitted. Instead, we elevate your visit with our Guided Darshan Assistance, ensuring you have a Pandit Ji by your side to navigate the complex and explain its rich history.
                     </p>

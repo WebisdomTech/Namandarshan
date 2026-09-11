@@ -3,7 +3,7 @@
 // Source of truth: src/pages/Blogs/index.tsx
 // API: GET /api/blogs?limit=1000, combined with src/data/blogData.ts
 
-import { attr, esc } from '../html';
+import { attr, esc, stripHtmlToText } from '../html';
 import { icon } from '../icons';
 import { renderFooter, renderHeader } from '../shell';
 import { fetchApi } from '../data';
@@ -95,7 +95,7 @@ export const renderBlogsListing = async (
             <div class="h-48 md:h-full w-full overflow-hidden ${containerBgClass}">
               <img src="${attr(blog.image)}" alt="${attr(blog.title)}" class="w-full h-full transform group-hover:scale-105 transition-transform duration-500 rounded-xl ${imgObjClass}" />
             </div>
-            <div class="p-6 md:p-8 md:col-span-2 flex flex-col justify-center"><div class="flex items-center gap-3 text-xs md:text-sm text-stone-500 mb-3"><span>${esc(blog.date)}</span><span class="w-1 h-1 bg-stone-300 rounded-full"></span><span>${esc(blog.readTime)}</span></div><h2 class="font-display text-2xl font-bold text-stone-900 mb-3 group-hover:text-orange-600 transition-colors">${esc(blog.title)}</h2><p class="text-stone-600 mb-4 line-clamp-2 md:line-clamp-3 leading-relaxed">${esc(blog.excerpt)}</p><div class="mt-auto pt-4 flex items-center text-orange-600 font-medium">Read Full Story ${icon.arrowRight('w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform')}</div></div>
+            <div class="p-6 md:p-8 md:col-span-2 flex flex-col justify-center"><div class="flex items-center gap-3 text-xs md:text-sm text-stone-500 mb-3"><span>${esc(blog.date)}</span><span class="w-1 h-1 bg-stone-300 rounded-full"></span><span>${esc(blog.readTime)}</span></div><h2 class="font-display text-2xl font-bold text-stone-900 mb-3 group-hover:text-orange-600 transition-colors">${esc(blog.title)}</h2><p class="text-stone-600 mb-4 line-clamp-2 md:line-clamp-3 leading-relaxed">${esc(stripHtmlToText(blog.excerpt))}</p><div class="mt-auto pt-4 flex items-center text-orange-600 font-medium">Read Full Story ${icon.arrowRight('w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform')}</div></div>
           </div>
         </a>`;
   };

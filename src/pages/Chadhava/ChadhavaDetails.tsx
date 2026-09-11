@@ -12,6 +12,8 @@ import { Link } from "react-router-dom";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { getApiUrl } from "@/utils/api";
 import { ShareGuide } from "@/components/common/ShareGuide";
+import RichTextRenderer from "@/components/common/RichTextRenderer";
+import { stripHtmlToText } from "@/utils/stripHtml";
 import { usePageSchema } from "@/seo/schema/PageSchemaContext";
 import NotFound from "@/pages/NotFound";
 
@@ -26,7 +28,7 @@ const ChadhavaDetails = () => {
             ? {
                   pageType: "pujaDetail" as const,
                   title: offering.name,
-                  service: { name: offering.name, description: offering.description || undefined },
+                  service: { name: offering.name, description: offering.description ? stripHtmlToText(offering.description) : undefined },
                   faqsVisible: Boolean(offering.faqs?.length),
                   faqs: offering.faqs,
               }
@@ -61,8 +63,12 @@ const ChadhavaDetails = () => {
     };
 
     useEffect(() => {
+        if (!slug) return;
+        if (slug === "36") {
+            navigate("/chadhava/Maha-Swarnakarshana-Bhairavar-Homam-&-Dhanakarshana-Puja", { replace: true });
+            return;
+        }
         const fetchOffering = async () => {
-            if (!slug) return;
             try {
                 const response = await fetch(getApiUrl(`/api/chadhava/${slug}`));
                 if (response.ok) {
@@ -114,7 +120,7 @@ const ChadhavaDetails = () => {
             <SEO
                 title={offering.seoTitle || `${offering.name} - ${offering.templeName}`}
                 keywords={offering.seoKeywords || ["Chadhava", "Temple Offering", "Online Donation", "Hindu Rituals", offering.name, offering.templeName]}
-                description={offering.seoDescription || `Offer ${offering.name} at ${offering.templeName}. ${offering.description}`}
+                description={offering.seoDescription || `Offer ${offering.name} at ${offering.templeName}. ${stripHtmlToText(offering.description)}`}
                 image={offering.image}
             />
             <Header />
@@ -131,7 +137,7 @@ const ChadhavaDetails = () => {
                     </div>
                     <ShareGuide 
                         pageTitle={offering.name} 
-                        description={offering.seoDescription || offering.description?.slice(0, 160)}
+                        description={offering.seoDescription || stripHtmlToText(offering.description)?.slice(0, 160)}
                     />
                 </div>
 
@@ -152,9 +158,10 @@ const ChadhavaDetails = () => {
 
                         {/* Description */}
                         <div>
-                            <p className="text-xl text-muted-foreground leading-relaxed whitespace-pre-line mt-8">
-                                {offering.longDescription || offering.description}
-                            </p>
+                            <RichTextRenderer
+                                content={offering.longDescription || offering.description}
+                                className="text-xl text-muted-foreground leading-relaxed whitespace-pre-line mt-8"
+                            />
                         </div>
                     </div>
 
@@ -210,9 +217,10 @@ const ChadhavaDetails = () => {
                                 <div className="space-y-4">
                                     {offering.significance.map((item, idx) => (
                                         <div key={idx}>
-                                            <p className="text-gray-700 leading-relaxed text-sm">
-                                                <span className="font-bold text-gray-900">{item.title}:</span> {item.description}
-                                            </p>
+                                            <div className="text-gray-700 leading-relaxed text-sm">
+                                                <span className="font-bold text-gray-900">{item.title}: </span>
+                                                <RichTextRenderer content={item.description} className="inline" />
+                                            </div>
                                         </div>
                                     ))}
                                 </div>
@@ -321,7 +329,7 @@ const ChadhavaDetails = () => {
                                         <span>{faq.question}</span>
                                     </AccordionTrigger>
                                     <AccordionContent forceMount={true} className="text-gray-600 leading-relaxed">
-                                        {faq.answer}
+                                        <RichTextRenderer content={faq.answer} />
                                     </AccordionContent>
                                 </AccordionItem>
                             ))}

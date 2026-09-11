@@ -1,5 +1,5 @@
 import { MapPin, Building } from "lucide-react";
-
+import RichTextRenderer from "@/components/common/RichTextRenderer";
 import { getCorePujaName } from "@/utils/pujaUtils";
 
 export default function PujaTempleDetails({ puja }: { puja: any }) {
@@ -22,9 +22,9 @@ export default function PujaTempleDetails({ puja }: { puja: any }) {
                     <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-stone-100 text-stone-700 text-sm font-semibold mb-3">
                         <MapPin className="w-4 h-4" /> {puja.location || "Famous Temple, India"}
                     </div>
-                    <div 
+                    <RichTextRenderer 
+                        content={templeDesc}
                         className="text-stone-600 leading-relaxed text-lg prose prose-stone max-w-none"
-                        dangerouslySetInnerHTML={{ __html: templeDesc }}
                     />
                 </div>
             </div>

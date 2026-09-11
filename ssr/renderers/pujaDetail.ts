@@ -13,7 +13,7 @@
 // server emits a stable first-three slice; making it match would require the
 // component to stop randomising (or to take the list from the server).
 
-import { attr, esc, mapJoin } from '../html';
+import { attr, esc, mapJoin, sanitizeRichTextSsr, stripHtmlToText } from '../html';
 import { icon } from '../icons';
 import { button } from '../ui';
 import { renderShareGuide } from '../components/shareGuide';
@@ -93,8 +93,8 @@ const relatedFor = (all: any[], currentSlug: string) => {
     .slice(0, 3);
 };
 
-/** Raw rich-text fields the component injects with dangerouslySetInnerHTML. */
-const rawHtml = (value: unknown): string => (typeof value === 'string' ? value : '');
+/** Sanitized rich-text fields for safe SSR injection. */
+const rawHtml = (value: unknown): string => (typeof value === 'string' ? sanitizeRichTextSsr(value) : '');
 
 const pricingTiers = (): string => `<div class="bg-white rounded-2xl shadow-lg border border-orange-100 overflow-hidden">
             <div class="bg-orange-50/80 p-6 border-b border-orange-100 text-center">
@@ -194,7 +194,7 @@ export const renderPujaDetail = async (
   const suggestedTemples = asArray<Temple>(templesRaw).slice(0, 3);
 
   const title = puja.seoTitle || `${puja.title} - Online Puja Booking`;
-  const description = puja.seoDescription || puja.description || '';
+  const description = puja.seoDescription || stripHtmlToText(puja.description || '');
   const keywords = Array.isArray(puja.seoKeywords)
     ? puja.seoKeywords.join(', ')
     : puja.seoKeywords ||
@@ -245,9 +245,9 @@ export const renderPujaDetail = async (
                             <h1 class="font-display text-4xl md:text-5xl font-bold text-stone-900 leading-tight">
                                 ${esc(puja.title)}
                             </h1>
-                            <p class="text-lg text-stone-600 leading-relaxed">
-                                ${esc(puja.description)}
-                            </p>
+                            <div class="text-lg text-stone-600 leading-relaxed">
+                                ${rawHtml(puja.description)}
+                            </div>
                             <div class="relative aspect-video rounded-3xl overflow-hidden shadow-sm border border-stone-200">
                                 <img src="${attr(puja.image || puja.featuredImage)}" alt="${attr(puja.title)}" class="w-full h-full object-${attr(puja.imageFit || 'cover')}" />
                                 <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
@@ -360,7 +360,7 @@ export const renderPujaDetail = async (
                                 </div>
                                 <div class="text-stone-700 text-lg leading-relaxed prose prose-stone max-w-none">${
                                   typeof puja.whoShouldDo === 'string' && puja.whoShouldDo.trim()
-                                    ? puja.whoShouldDo
+                                    ? rawHtml(puja.whoShouldDo)
                                     : DEFAULT_WHO_SHOULD_DO
                                 }</div>
                             </div>`
@@ -531,6 +531,7 @@ export const renderPujaDetail = async (
                                             itemClass: 'bg-stone-50 border border-stone-100 px-6 rounded-xl',
                                             triggerClass: 'text-left font-semibold text-stone-900 hover:text-orange-600 py-4',
                                             contentClass: 'text-stone-600 leading-relaxed pb-4',
+                                            isRichAnswer: true,
                                           })
                                         )}
                                     </div>

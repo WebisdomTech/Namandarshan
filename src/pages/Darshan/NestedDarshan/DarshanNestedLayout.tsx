@@ -8,6 +8,8 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import LinkifiedText from "@/components/common/LinkifiedText";
+import RichTextRenderer from "@/components/common/RichTextRenderer";
+import { stripHtmlToText } from "@/utils/stripHtml";
 import { formatDarshanName, getDarshanSeoDescription, getDarshanSeoTitle } from "@/utils/slugUtils";
 import { ShareGuide } from "@/components/common/ShareGuide";
 import InternationalTemple from "../../InternationalTemple";
@@ -137,9 +139,9 @@ const DarshanNestedLayout = () => {
                             </h1>
                         </div>
 
-                        <LinkifiedText
-                            text={fixCase(temple.description)}
-                            className="text-lg text-muted-foreground leading-relaxed"
+                        <RichTextRenderer
+                            content={fixCase(temple.description)}
+                            className="text-lg text-muted-foreground leading-relaxed whitespace-pre-line"
                         />
 
                         <div className="flex items-center gap-4 py-2">
@@ -180,7 +182,10 @@ const DarshanNestedLayout = () => {
                         </div>
                     </div>
                     <div className="space-y-6">
-                        <ShareGuide className="md:sticky md:top-36" />
+                        <ShareGuide
+                            className="md:sticky md:top-36"
+                            description={stripHtmlToText(temple.description)?.slice(0, 160)}
+                        />
                     </div>
                 </div>
             </div>

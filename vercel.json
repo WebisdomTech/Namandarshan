@@ -59,6 +59,226 @@
   ],
   "redirects": [
     {
+  "source": "/shree-somnath-jyotirling-temple/",
+  "destination": "/temples/shree-somnath-jyotirling-temple",
+  "statusCode": 301
+},
+{
+  "source": "/varadharaja-perumal-temple/",
+  "destination": "/temples/varadharaja-perumal-temple",
+  "statusCode": 301
+},
+{
+  "source": "/vaishno-devi-temple/",
+  "destination": "/temples/vaishno-devi-temple",
+  "statusCode": 301
+},
+{
+  "source": "/jagannath-temple/",
+  "destination": "/temples/jagannath-temple",
+  "statusCode": 301
+},
+{
+  "source": "/ranganathaswamy-temple/",
+  "destination": "/temples/ranganathaswamy-temple",
+  "statusCode": 301
+},
+{
+  "source": "/ram-janmabhoomi-ayodhya/",
+  "destination": "/temples/ram-janmabhoomi-temple",
+  "statusCode": 301
+},
+{
+  "source": "/mehandipur-balaji-temple/",
+  "destination": "/temples/mehandipur-balaji-temple",
+  "statusCode": 301
+},
+{
+  "source": "/naina-devi-temple/",
+  "destination": "/temples/naina-devi-temple",
+  "statusCode": 301
+},
+{
+  "source": "/udupi-sri-krishna-matha/",
+  "destination": "/temples/udupi-sri-krishna-matha-temple",
+  "statusCode": 301
+},
+{
+  "source": "/travel/belur-math/",
+  "destination": "/temples/belur-math-temple",
+  "statusCode": 301
+},
+{
+  "source": "/banke-bihari-temple/",
+  "destination": "/temples/banke-bihari-temple",
+  "statusCode": 301
+},
+{
+  "source": "/tour/shree-somnath-jyotirling-temple/",
+  "destination": "/temples/shree-somnath-jyotirling-temple",
+  "statusCode": 301
+},
+{
+  "source": "/bhimashankar-jyotirlinga/",
+  "destination": "/temples/bhimashankar-jyotirlinga-temple",
+  "statusCode": 301
+},
+{
+  "source": "/lingaraj-temple-bhubaneswar-odisha/",
+  "destination": "/temples/lingaraj-temple",
+  "statusCode": 301
+},
+{
+  "source": "/badrinath-temple/",
+  "destination": "/temples/badrinath-temple",
+  "statusCode": 301
+},
+{
+  "source": "/tour/neelkanth-mahadev-temple/",
+  "destination": "/temples/neelkanth-mahadev-temple",
+  "statusCode": 301
+},
+{
+  "source": "/tour/shirdi-yatra-packages/",
+  "destination": "/shirdi-yatra",
+  "statusCode": 301
+},
+{
+  "source": "/kanyakumari-bhagavathy-amman-temple/",
+  "destination": "/temples/kanyakumari-bhagavathy-amman-temple",
+  "statusCode": 301
+},
+{
+  "source": "/tour/ranganathaswamy-temple/",
+  "destination": "/temples/ranganathaswamy-temple",
+  "statusCode": 301
+},
+{
+  "source": "/dakshineswar-kali-temple/",
+  "destination": "/temples/dakshineswar-kali-temple",
+  "statusCode": 301
+},
+{
+  "source": "/travel/lingaraj-temple/",
+  "destination": "/temples/lingaraj-temple",
+  "statusCode": 301
+},
+    {
+      "source": "/puja/36",
+      "destination": "/puja/shikharji-moksha-kalyanak-puja-online",
+      "statusCode": 301
+    },
+    {
+      "source": "/chadhava/36",
+      "destination": "/chadhava/Maha-Swarnakarshana-Bhairavar-Homam-&-Dhanakarshana-Puja",
+      "statusCode": 301
+    },
+    {
+      "source": "/shree-somnath-jyotirling-temple/",
+      "destination": "/temples/shree-somnath-jyotirling-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/varadharaja-perumal-temple/",
+      "destination": "/temples/varadharaja-perumal-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/vaishno-devi-temple/",
+      "destination": "/temples/vaishno-devi-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/jagannath-temple/",
+      "destination": "/temples/jagannath-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/ranganathaswamy-temple/",
+      "destination": "/temples/ranganathaswamy-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/ram-janmabhoomi-ayodhya/",
+      "destination": "/temples/ram-janmabhoomi-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/mehandipur-balaji-temple/",
+      "destination": "/temples/mehandipur-balaji-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/naina-devi-temple/",
+      "destination": "/temples/naina-devi-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/udupi-sri-krishna-matha/",
+      "destination": "/temples/udupi-sri-krishna-matha-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/travel/belur-math/",
+      "destination": "/temples/belur-math-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/banke-bihari-temple/",
+      "destination": "/temples/banke-bihari-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/tour/shree-somnath-jyotirling-temple/",
+      "destination": "/temples/shree-somnath-jyotirling-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/bhimashankar-jyotirlinga/",
+      "destination": "/temples/bhimashankar-jyotirlinga-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/lingaraj-temple-bhubaneswar-odisha/",
+      "destination": "/temples/lingaraj-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/badrinath-temple/",
+      "destination": "/temples/badrinath-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/tour/neelkanth-mahadev-temple/",
+      "destination": "/temples/neelkanth-mahadev-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/tour/shirdi-yatra-packages/",
+      "destination": "/shirdi-yatra",
+      "statusCode": 301
+    },
+    {
+      "source": "/kanyakumari-bhagavathy-amman-temple/",
+      "destination": "/temples/kanyakumari-bhagavathy-amman-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/tour/ranganathaswamy-temple/",
+      "destination": "/temples/ranganathaswamy-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/dakshineswar-kali-temple/",
+      "destination": "/temples/dakshineswar-kali-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/travel/lingaraj-temple/",
+      "destination": "/temples/lingaraj-temple",
+      "statusCode": 301
+    },
+    {
       "source": "/darshan/dwarkadhish-darshan",
       "destination": "/darshan/dwarkadhish-darshan-vipdarshan",
       "statusCode": 301
@@ -2207,6 +2427,11 @@
     {
       "source": "/my-trips",
       "destination": "/index.html"
+    },
+    {
+      "source": "/login/",
+      "destination": "/login",
+      "statusCode": 308
     },
     {
       "source": "/login",

@@ -1,4 +1,5 @@
 import { Users, Check } from "lucide-react";
+import RichTextRenderer from "@/components/common/RichTextRenderer";
 import { getCorePujaName } from "@/utils/pujaUtils";
 
 export default function PujaWhoShouldDo({ puja }: { puja: any }) {
@@ -44,9 +45,9 @@ export default function PujaWhoShouldDo({ puja }: { puja: any }) {
                 <h2 className="font-display text-2xl font-bold text-stone-900">Who Should Do This {corePujaName}?</h2>
             </div>
             
-            <div 
+            <RichTextRenderer 
+                content={htmlContent}
                 className="text-stone-700 text-lg leading-relaxed prose prose-stone max-w-none"
-                dangerouslySetInnerHTML={{ __html: htmlContent }}
             />
         </div>
     );

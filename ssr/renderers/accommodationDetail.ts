@@ -11,7 +11,7 @@
 // First-paint state reproduced here: the booking modal and the fullscreen image
 // viewer are both closed, and every HighlightExpandableText is collapsed.
 
-import { attr, esc } from '../html';
+import { attr, esc, sanitizeRichTextSsr, stripHtmlToText } from '../html';
 import { icon } from '../icons';
 import { renderFooter, renderHeader } from '../shell';
 import { fetchApi } from '../data';
@@ -61,7 +61,7 @@ const highlightCell = (
   `<div class="flex items-start gap-3${pad ? ' pl-4' : ''}"><div class="bg-stone-50 p-2 rounded-xl border border-stone-200 text-stone-500 shrink-0 mt-0.5">${iconSvg}</div><div class="min-w-0"><p class="text-[10px] text-stone-400 font-bold uppercase tracking-wider">${esc(label)}</p>${highlightText(text)}</div></div>`;
 
 const richBlock = (headingInner: string, html: string): string =>
-  `<div class="bg-white rounded-2xl border border-stone-200 shadow-sm p-6 md:p-8 space-y-4"><h3 class="font-extrabold text-stone-900 text-lg border-b border-stone-100 pb-3 flex items-center gap-2">${headingInner}</h3><div class="rich-text-content text-stone-600 text-sm md:text-base leading-relaxed">${html}</div></div>`;
+  `<div class="bg-white rounded-2xl border border-stone-200 shadow-sm p-6 md:p-8 space-y-4"><h3 class="font-extrabold text-stone-900 text-lg border-b border-stone-100 pb-3 flex items-center gap-2">${headingInner}</h3><div class="rich-text-content text-stone-600 text-sm md:text-base leading-relaxed">${sanitizeRichTextSsr(html)}</div></div>`;
 
 const stars = (n: number, cls: string): string =>
   Array.from({ length: n }, () => icon.star(cls)).join('');
@@ -139,15 +139,15 @@ export const renderAccommodationDetail =
       stay.amenities || stay.facilities
         ? `<div class="bg-white rounded-2xl border border-stone-200 shadow-sm p-6 md:p-8 space-y-6">${
             stay.amenities
-              ? `<div class="space-y-3"><h4 class="font-extrabold text-stone-900 text-sm md:text-base uppercase tracking-wider flex items-center gap-2">${icon.wifi('w-4 h-4 text-emerald-600')} In-Room Amenities</h4><div class="rich-text-content text-stone-600 text-sm md:text-base leading-relaxed">${stay.amenities}</div></div>`
+              ? `<div class="space-y-3"><h4 class="font-extrabold text-stone-900 text-sm md:text-base uppercase tracking-wider flex items-center gap-2">${icon.wifi('w-4 h-4 text-emerald-600')} In-Room Amenities</h4><div class="rich-text-content text-stone-600 text-sm md:text-base leading-relaxed">${sanitizeRichTextSsr(stay.amenities)}</div></div>`
               : ''
           }<div class="space-y-4 pt-5 border-t border-stone-100"><h4 class="font-extrabold text-stone-900 text-lg md:text-xl font-display flex items-center gap-2">${icon.shieldCheck('w-6 h-6 text-[#D77E1E]')} Why Book Through Naman Darshan?</h4>${
             stay.whyBookNaman
-              ? `<div class="rich-text-content text-stone-600 text-sm md:text-base leading-relaxed">${stay.whyBookNaman}</div>`
+              ? `<div class="rich-text-content text-stone-600 text-sm md:text-base leading-relaxed">${sanitizeRichTextSsr(stay.whyBookNaman)}</div>`
               : `<p class="text-stone-600 text-sm md:text-base leading-relaxed">${esc("At Naman Darshan, we focus on making spiritual journeys smoother for families and pilgrims. We handpick and verify accommodations near India's most revered shrines so you can travel with absolute peace of mind.")}</p>`
           }<div class="pt-2 bg-stone-50 rounded-xl p-5 border border-stone-100"><h5 class="font-extrabold text-stone-900 mb-4 text-sm md:text-base uppercase tracking-wider">Benefits of Booking Through Naman Darshan</h5>${
             stay.benefitsNaman
-              ? `<div class="rich-text-content text-stone-700 text-sm md:text-base leading-relaxed font-medium ul-list-styled">${stay.benefitsNaman}</div>`
+              ? `<div class="rich-text-content text-stone-700 text-sm md:text-base leading-relaxed font-medium ul-list-styled">${sanitizeRichTextSsr(stay.benefitsNaman)}</div>`
               : `<ul class="space-y-3">${DEFAULT_BENEFITS.map(
                   (b) =>
                     `<li class="flex items-start gap-3 text-sm md:text-base text-stone-700 font-medium">${icon.circleCheck('w-5 h-5 text-emerald-500 shrink-0 mt-0.5')}<span>${esc(b)}</span></li>`
@@ -166,7 +166,7 @@ export const renderAccommodationDetail =
         : '';
 
     const rulesBlock = stay.rules
-      ? `<div class="bg-white rounded-2xl border border-stone-200 shadow-sm p-6 md:p-8 space-y-4"><h3 class="font-extrabold text-stone-900 text-lg flex items-center gap-2">📋 House Guidelines &amp; Standard Rules</h3><div class="rich-text-content text-stone-600 text-sm md:text-base leading-relaxed">${stay.rules}</div></div>`
+      ? `<div class="bg-white rounded-2xl border border-stone-200 shadow-sm p-6 md:p-8 space-y-4"><h3 class="font-extrabold text-stone-900 text-lg flex items-center gap-2">📋 House Guidelines &amp; Standard Rules</h3><div class="rich-text-content text-stone-600 text-sm md:text-base leading-relaxed">${sanitizeRichTextSsr(stay.rules)}</div></div>`
       : '';
 
     const faqBlock =
@@ -174,7 +174,7 @@ export const renderAccommodationDetail =
         ? `<div class="space-y-4 pt-6 border-t border-stone-200"><h3 class="font-extrabold text-stone-900 text-lg md:text-xl font-display">Frequently Asked Questions</h3><div class="space-y-3">${stay.faqs
             .map(
               (faq: any) =>
-                `<div class="p-5 bg-white border border-stone-200 rounded-2xl shadow-sm"><p class="font-extrabold text-stone-900 text-sm md:text-base">Q. ${esc(faq.question)}</p><p class="text-stone-500 text-xs md:text-sm font-semibold mt-2 pl-4 border-l-2 border-[#D77E1E] leading-relaxed">${esc(faq.answer)}</p></div>`
+                `<div class="p-5 bg-white border border-stone-200 rounded-2xl shadow-sm"><p class="font-extrabold text-stone-900 text-sm md:text-base">Q. ${esc(faq.question)}</p><div class="text-stone-500 text-xs md:text-sm font-semibold mt-2 pl-4 border-l-2 border-[#D77E1E] leading-relaxed">${sanitizeRichTextSsr(faq.answer)}</div></div>`
             )
             .join('')}</div></div>`
         : '';
@@ -263,6 +263,7 @@ ${stay.about ? `\n            ${richBlock(`${icon.info('w-5 h-5 text-[#D77E1E]')
           `${stay.name} Stays Near ${stay.temple || (templeName ? templeName.replace(/-/g, ' ') : undefined)} | Naman Darshan`,
         description:
           stay.metaDescription ||
+          (stay.about ? stripHtmlToText(stay.about).slice(0, 160) : '') ||
           `Reserve your room at ${stay.name} close to ${stay.temple} with Naman Darshan.`,
         canonical,
         keywords: Array.isArray(stay.seoKeywords)

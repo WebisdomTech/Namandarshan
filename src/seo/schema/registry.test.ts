@@ -53,8 +53,8 @@ describe('registry: all indexable pages', () => {
 
   it.each(routes)('%s self-canonicalises every owner node', (canonical) => {
     const graph = graphFor(canonical);
-    const webpage = graph['@graph'].find((n) =>
-      String(n['@type']).includes('WebPage') || n['@type'] === 'CollectionPage'
+    const webpage = graph['@graph'].find(
+      (n) => typeof n['@id'] === 'string' && (n['@id'] as string).endsWith('#webpage')
     )!;
     expect(webpage['@id']).toBe(`${canonical}#webpage`);
     expect(webpage.url).toBe(canonical);
@@ -86,37 +86,37 @@ describe('registry: page graph per row', () => {
     expect(types).toContain('BreadcrumbList');
   });
 
-  it('puja detail — WebPage + BreadcrumbList + Service', () => {
+  it('puja detail — pujaDetail + BreadcrumbList + Service', () => {
     expect(classifyRoute('/puja/sunderkand-path-puja')).toBe('pujaDetail');
     const graph = graphFor('https://namandarshan.com/puja/sunderkand-path-puja', {
       page: { service: { name: 'Sunderkand Path Assistance' } },
     });
     const types = typesIn(graph);
-    expect(types).toEqual(expect.arrayContaining(['WebPage', 'BreadcrumbList', 'Service']));
+    expect(types).toEqual(expect.arrayContaining(['pujaDetail', 'BreadcrumbList', 'Service']));
   });
 
-  it('temple guide — WebPage + BreadcrumbList, and never a Service', () => {
+  it('temple guide — templeGuide + BreadcrumbList, and never a Service', () => {
     expect(classifyRoute('/temples/badrinath-temple')).toBe('templeGuide');
     const graph = graphFor('https://namandarshan.com/temples/badrinath-temple', {
       // Even if a renderer wrongly supplies one, the guide row must not carry it.
       page: { service: { name: 'Should not appear' } },
     });
     const types = typesIn(graph);
-    expect(types).toEqual(expect.arrayContaining(['WebPage', 'BreadcrumbList']));
+    expect(types).toEqual(expect.arrayContaining(['templeGuide', 'BreadcrumbList']));
     expect(types).not.toContain('Service');
   });
 
-  it('darshan assistance — WebPage + BreadcrumbList + Service', () => {
+  it('darshan assistance — darshanAssistance + BreadcrumbList + Service', () => {
     expect(classifyRoute('/darshan/dwarkadhish-darshan-vipdarshan')).toBe('darshanAssistance');
     const types = typesIn(
       graphFor('https://namandarshan.com/darshan/dwarkadhish-darshan-vipdarshan', {
         page: { service: { name: 'Dwarkadhish Temple Visit Assistance' } },
       })
     );
-    expect(types).toEqual(expect.arrayContaining(['WebPage', 'BreadcrumbList', 'Service']));
+    expect(types).toEqual(expect.arrayContaining(['darshanAssistance', 'BreadcrumbList', 'Service']));
   });
 
-  it('prasadam detail — WebPage + BreadcrumbList, Product only when enabled', () => {
+  it('prasadam detail — prasadamDetail + BreadcrumbList, Product only when enabled', () => {
     expect(classifyRoute('/prasadam/tirupati-balaji-laddu-prasadam')).toBe('prasadamDetail');
     const canonical = 'https://namandarshan.com/prasadam/tirupati-balaji-laddu-prasadam';
 
@@ -129,13 +129,13 @@ describe('registry: page graph per row', () => {
   it('article — Article + BreadcrumbList', () => {
     expect(classifyRoute('/blogs/holi-2026')).toBe('article');
     const types = typesIn(graphFor('https://namandarshan.com/blogs/holi-2026'));
-    expect(types).toEqual(expect.arrayContaining(['WebPage', 'BreadcrumbList', 'Article']));
+    expect(types).toEqual(expect.arrayContaining(['article', 'BreadcrumbList', 'Article']));
   });
 
-  it('daily panchang — WebPage + BreadcrumbList', () => {
+  it('daily panchang — panchang + BreadcrumbList', () => {
     expect(classifyRoute('/aaj-ki-tithi')).toBe('panchang');
     const types = typesIn(graphFor('https://namandarshan.com/aaj-ki-tithi'));
-    expect(types).toEqual(expect.arrayContaining(['WebPage', 'BreadcrumbList']));
+    expect(types).toEqual(expect.arrayContaining(['panchang', 'BreadcrumbList']));
   });
 
   it('legal / about / contact carry the matching page type', () => {

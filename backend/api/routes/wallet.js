@@ -166,7 +166,7 @@ async function startWalletSession(req, res) {
         }
 
         const duration = normalizeDuration(durationMinutes);
-        const pricePerMinute = isFreeSession ? 0 : Number(profile.pricePerMinute || profile.price || 0);
+        const pricePerMinute = isFreeSession ? 0 : Number(profile.pricePerMinute || profile.chatFee || profile.price || 0);
         const bookingFee = pricePerMinute * duration;
 
         if (!isFreeSession && bookingFee <= 0) {
