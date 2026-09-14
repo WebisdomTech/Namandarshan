@@ -1781,7 +1781,8 @@
     },
     {
       "source": "/pujas",
-      "destination": "/puja"
+      "destination": "/puja",
+      "statusCode": 301
     },
     {
       "source": "/travel-category/iskcon-mayapur/feed",

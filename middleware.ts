@@ -4,6 +4,7 @@ import { renderDocument } from './ssr/shell';
 import { SSR_CACHE_HEADERS } from './ssr/data';
 import { ssrDarshans } from './ssr/data/darshanFallbacks';
 import { getBaseTempleName, getDarshanSeoDescription, getDarshanSeoTitle } from './ssr/slug';
+import { isApprovedRobotsRoute } from './ssr/robots';
 import {
     canonicalUrlFor,
     isNumericIdPath,
@@ -42,7 +43,13 @@ export default async function middleware(request: Request) {
     // Clean trailing slash for all paths except root '/'
     path = stripTrailingSlash(path);
 
-    // Edge redirects for legacy numeric paths
+    // Edge redirects for legacy numeric paths & hub aliases
+    if (path === '/blogs') {
+        return Response.redirect('https://namandarshan.com/blog', 301);
+    }
+    if (path === '/pujas') {
+        return Response.redirect('https://namandarshan.com/puja', 301);
+    }
     if (path === '/puja/36') {
         return Response.redirect('https://namandarshan.com/puja/shikharji-moksha-kalyanak-puja-online', 301);
     }
@@ -58,6 +65,12 @@ export default async function middleware(request: Request) {
         return next();
     }
 
+    // Enforce slashless canonical URLs for public GET/HEAD requests
+    if ((request.method === 'GET' || request.method === 'HEAD') && url.pathname !== '/' && url.pathname.endsWith('/')) {
+        url.pathname = path;
+        return Response.redirect(url.toString(), 301);
+    }
+
     // Construct the absolute canonical URL using HTTPS
     const canonicalUrl = canonicalUrlFor(path);
 
@@ -70,6 +83,14 @@ export default async function middleware(request: Request) {
         try {
             const result = await ssrRoute.render(path, url.search, canonicalUrl);
             if (result && !('status' in result)) {
+                if (isApprovedRobotsRoute(path)) {
+                    result.head.robots = 'index, follow';
+                    const headers = {
+                        ...SSR_CACHE_HEADERS,
+                        'X-Robots-Tag': 'index, follow',
+                    };
+                    return new Response(renderDocument(result as any), { status: 200, headers });
+                }
                 return new Response(renderDocument(result as any), { status: 200, headers: SSR_CACHE_HEADERS });
             } else if (result && 'status' in result && result.status === 404) {
                 // If the SSR renderer explicitly returns a 404 status, the dynamic route
@@ -137,6 +158,8 @@ export default async function middleware(request: Request) {
                 return text.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" class="text-orange-600 hover:underline">$1</a>');
             };
 
+            const isApprovedFallback = isApprovedRobotsRoute(path);
+
             const html = `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -144,7 +167,8 @@ export default async function middleware(request: Request) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>${safeTitle}</title>
     <meta name="description" content="${safeDescription}" />
-    <meta name="keywords" content="${data.seoKeywords || `${darshanName.toLowerCase()}, temple timings`}" />
+    <meta name="keywords" content="${data.seoKeywords || `${darshanName.toLowerCase()}, temple timings`}" />${isApprovedFallback ? `
+    <meta data-rh="true" name="robots" content="index, follow" />` : ''}
     <meta property="og:title" content="${safeTitle}" />
     <meta property="og:description" content="${safeDescription}" />
     <meta property="og:image" content="${data.image || 'https://namandarshan.com/assets/logo.png'}" />
@@ -512,7 +536,8 @@ export default async function middleware(request: Request) {
                 status: 200,
                 headers: {
                     'Content-Type': 'text/html; charset=utf-8',
-                    'Cache-Control': 's-maxage=86400, stale-while-revalidate'
+                    'Cache-Control': 's-maxage=86400, stale-while-revalidate',
+                    ...(isApprovedFallback ? { 'X-Robots-Tag': 'index, follow' } : {}),
                 }
             });
         } catch (e) {
