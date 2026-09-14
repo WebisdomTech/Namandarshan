@@ -69,7 +69,7 @@ ${context}
       { role: "system", content: DIVINE_SYSTEM_PROMPT },
       { role: "user", content: prompt }
     ],
-    model: "llama-3.3-70b-versatile",
+    model: "openai/gpt-oss-120b",
   });
 
   return completion.choices[0]?.message?.content || "The stars are silent momentarily. Please try again.";
@@ -99,7 +99,7 @@ export async function getAIPanditResponse(
 
   const completion = await groq.chat.completions.create({
     messages,
-    model: "llama-3.3-70b-versatile",
+    model: "openai/gpt-oss-120b",
   });
 
   return completion.choices[0]?.message?.content || "🙏 I apologize — the celestial connection was interrupted.";

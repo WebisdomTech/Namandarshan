@@ -14,6 +14,13 @@ const getPhoneMatchRegex = (phone) => {
     return new RegExp(`.*${cleaned}.*`);
 };
 
+// Helper to normalize any phone-ish string down to its last 10 digits,
+// used as a stable map key when matching contacts to leads in bulk.
+const normalizeToLast10 = (phone) => {
+    const cleaned = (phone || "").toString().replace(/[^0-9]/g, "");
+    return cleaned.length >= 10 ? cleaned.slice(-10) : cleaned;
+};
+
 // GET /api/crm/whatsapp/leads
 router.get('/leads', requireAuthenticated, async (req, res) => {
     try {
@@ -340,20 +347,35 @@ router.get('/users', requireAuthenticated, async (req, res) => {
             { $sort: { lastTimestamp: -1 } }
         ]);
 
-        const enriched = await Promise.all(users.map(async (user) => {
-            const normalizedId = user._id; // This is the 10-digit ID thanks to grouping
-            const regex = getPhoneMatchRegex(normalizedId);
+        // Batch-fetch lead data for ALL contacts in a single query instead of one
+        // regex query per contact (was causing N unindexed collection scans per request).
+        const leadsByNormalizedId = new Map();
+        if (WhatsAppLead && users.length > 0) {
+            const orConditions = users
+                .map((u) => getPhoneMatchRegex(u._id))
+                .filter(Boolean)
+                .map((regex) => ({ userId: { $regex: regex } }));
 
-            let leadData = null;
-            if (WhatsAppLead && regex) {
-                // Find most recent lead data among variants
-                leadData = await WhatsAppLead.findOne({ userId: { $regex: regex } })
+            if (orConditions.length > 0) {
+                const allLeads = await WhatsAppLead.find({ $or: orConditions })
                     .sort({ timestamp: -1 })
-                    .select('chat_mode last_agent_chat status unreadCount')
+                    .select('userId chat_mode last_agent_chat status unreadCount')
                     .lean();
-                
-                if (leadData) console.log(`Unread count for ${normalizedId}:`, leadData.unreadCount);
+
+                // Most-recent-first, so the first entry we see per normalized id wins
+                // (matches the previous per-user `.sort({timestamp:-1}).findOne()` behavior).
+                for (const lead of allLeads) {
+                    const normalized = normalizeToLast10(lead.userId);
+                    if (!leadsByNormalizedId.has(normalized)) {
+                        leadsByNormalizedId.set(normalized, lead);
+                    }
+                }
             }
+        }
+
+        const enriched = users.map((user) => {
+            const normalizedId = user._id; // This is the 10-digit ID thanks to grouping
+            const leadData = leadsByNormalizedId.get(normalizeToLast10(normalizedId)) || null;
 
             const isStaffMsg = user.lastIntent === 'staff_reply';
             let displayMessage = isStaffMsg ? user.lastMessage : user.lastUserMessage;
@@ -371,8 +393,7 @@ router.get('/users', requireAuthenticated, async (req, res) => {
                 intent: user.lastIntent,
                 unreadCount: leadData?.unreadCount || 0
             };
-
-        }));
+        });
 
         // Sort: Unread first, then by timestamp descending
         enriched.sort((a, b) => {
