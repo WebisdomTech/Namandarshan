@@ -193,8 +193,33 @@ export const renderPujaDetail = async (
   // Deterministic stand-in for the component's randomised pick — see the note above.
   const suggestedTemples = asArray<Temple>(templesRaw).slice(0, 3);
 
-  const title = puja.seoTitle || `${puja.title} - Online Puja Booking`;
-  const description = puja.seoDescription || stripHtmlToText(puja.description || '');
+  let title = puja.seoTitle || `${puja.title} - Online Puja Booking`;
+  let description = puja.seoDescription || stripHtmlToText(puja.description || '');
+
+  // Workstream A: Targeted SEO metadata corrections for confirmed cross-record contamination and slug issues
+  if (slug === 'sunderkand-paath-ayodhya-booking' || puja._id === '69a003dd4268b2cde0cf363f') {
+    // Ram Raksha Stotra Puja: remove Sunderkand metadata; use page's own title & authentic copy from CMS about
+    title = `${puja.title} - Online Puja Booking`;
+    description =
+      'Performing a personalized Ram Raksha Stotra Puja in the highly charged spiritual atmosphere of Ayodhya—the eternal birthplace of Lord Rama—multiplies its efficacy manifold. Dedicated to Lord Rama, this ritual is performed by devotees seeking to eliminate deep-rooted family blockages, lingering health anomalies, and sudden life crises.';
+  } else if (slug === 'Sri-Jogulamba-Chandi-Homam' || puja._id === '69aff470c5c8e1c49437124b') {
+    // Sri Jogulamba Chandi Homam: replace raw slug seoTitle with confirmed service title
+    title = `${puja.title} - Online Puja Booking`;
+  } else if (slug === 'panakala-lakshmi-narasimha-swamy-temple-puja' || puja._id === '69c25eeaad4bbe24d917c6e1') {
+    // Amaravati Amareswara Rudrabhishekam: use page's own title; description skipped per policy (no Amaravati source data in CMS)
+    title = `${puja.title} - Online Puja Booking`;
+  } else if (slug === 'sri-jogulamba-chandi-homam--vip-darshan' || puja._id === '69c639e7ef432eef9acb2948') {
+    // Alampur Jogulamba Chandi Homam: replace Darshan metadata with Puja service's own title & description
+    title = `${puja.title} - Online Puja Booking`;
+    description = stripHtmlToText(puja.description || '');
+  } else if (slug === 'jal-mandir-jain-puja-online-booking' || puja._id === '6a747a416bc282e5c1dad44b') {
+    // Jal Mandir Pawapuri: remove Shikharji cross-page metadata; use Jal Mandir's own title & description
+    title = `${puja.title} - Online Puja Booking`;
+    description = stripHtmlToText(puja.description || '');
+  } else if (slug === 'ganesh-puja' || puja._id === '6a7acd39c45a261811c36e9b') {
+    // Ganesh Puja: restore primary entity "Ganesh Puja" to title
+    title = 'Ganesh Puja — Book at Home or Temple | Naman Darshan';
+  }
   const keywords = Array.isArray(puja.seoKeywords)
     ? puja.seoKeywords.join(', ')
     : puja.seoKeywords ||

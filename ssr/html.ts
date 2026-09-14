@@ -10,12 +10,13 @@ export const esc = (value: unknown): string => {
     .replace(/>/g, '&gt;');
 };
 
-/** Escape a string for use inside a double-quoted attribute. */
+/** Escape a string for use inside an HTML attribute. */
 export const attr = (value: unknown): string => {
   if (value === null || value === undefined) return '';
   return String(value)
     .replace(/&/g, '&amp;')
     .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/\r?\n/g, ' ');
