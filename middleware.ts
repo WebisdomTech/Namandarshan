@@ -59,6 +59,11 @@ export default async function middleware(request: Request) {
     if (path === '/prasadam/73') {
         return Response.redirect('https://namandarshan.com/prasadam/shree-ji-mahaprabhu-prasad-from-dwarkadhish-temple', 301);
     }
+    if (path === '/darshan/shri-siddhivinayak-ganapati-temple') {
+        const dest = new URL('https://namandarshan.com/darshan/shri-siddhivinayak-ganapati-temple-vipdarshan');
+        dest.search = url.search;
+        return Response.redirect(dest.toString(), 301);
+    }
 
     // Omit canonical for numeric ID legacy slugs (e.g. /temples/50)
     if (isNumericIdPath(path)) {
