@@ -48,8 +48,8 @@ const heroSlides: HeroSlide[] = [
   // },
   // New: Prasadam Banner
   {
-    image: "assets/Home_page_banner/Kanwar_Yatra_Banner.jpeg",
-    mobileImage: "assets/Home_page_banner/Kanwar_Yatra_Mobile.jpeg",
+    image: "assets/Home_page_banner/Kanwar_Yatra_Banner.webp",
+    mobileImage: "assets/Home_page_banner/Kanwar_Yatra_Mobile.webp",
     tagline: "Your Complete Pilgrimage Guide",
     heading: " KANWAR YATRA 2026 ",
     cta: "Begin Your Journey",

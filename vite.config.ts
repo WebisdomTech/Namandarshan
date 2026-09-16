@@ -58,7 +58,8 @@ export default defineConfig(({ mode }) => ({
         },
         manualChunks: {
           'vendor-react': ['react', 'react-dom', 'react-router-dom', 'react-helmet-async'],
-          'vendor-ui': ['framer-motion', 'lucide-react', 'tailwindcss-animate', 'sonner'],
+          'vendor-ui': ['lucide-react', 'tailwindcss-animate', 'sonner'],
+          'vendor-motion': ['framer-motion'],
           'vendor-utils': ['date-fns', 'zod', 'clsx', 'tailwind-merge'],
           'vendor-services': ['@tanstack/react-query', 'socket.io-client', '@react-oauth/google']
         }
