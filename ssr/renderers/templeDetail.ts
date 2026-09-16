@@ -16,7 +16,7 @@ import { renderShareGuide } from '../components/shareGuide';
 
 const isHtml = (content?: string) => Boolean(content && /<[a-z][\s\S]*>/i.test(content));
 import { renderFooter, renderHeader } from '../shell';
-import { fetchApi, unwrap } from '../data';
+import { fetchApi, fetchApiDetailed, unwrap } from '../data';
 import { accordionItem } from './shared';
 import type { RenderResult } from '../types';
 
@@ -107,11 +107,16 @@ export const renderTempleDetail = async (
   pathname: string,
   search: string,
   canonical: string
-): Promise<RenderResult | null> => {
+): Promise<RenderResult | { status: 404 } | null> => {
   const slug = pathname.split('/')[2]?.replace(/\/+$/, '');
   if (!slug) return null;
 
-  const temple = unwrap<any>(await fetchApi(`/api/temples/${encodeURIComponent(slug)}`));
+  const raw = await fetchApiDetailed<any>(`/api/temples/${encodeURIComponent(slug)}`);
+  if (raw.status === 404 || (raw.data && raw.data.message?.toLowerCase().includes('not found'))) {
+    return { status: 404 };
+  }
+
+  const temple = unwrap<any>(raw.data);
   if (!temple || !temple.name) return null;
 
   const mappedSlug = temple.slug ? TEMPLE_TO_DARSHAN_SLUG_MAP[temple.slug] || temple.slug : slug;
