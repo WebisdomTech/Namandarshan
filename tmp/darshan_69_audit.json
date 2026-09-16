@@ -1,0 +1,554 @@
+[
+  {
+    "index": 1,
+    "id": "69731a79e1792c8ff1f5b532",
+    "name": "Vontimitta Kodandarama Swamy Temple",
+    "normalSlug": "vontimitta-kodandarama-swamy-temple",
+    "vipSlug": "vontimitta-kodandarama-swamy-temple-vipdarshan",
+    "vipExists": true
+  },
+  {
+    "index": 2,
+    "id": "6978a7d505878e27db0a6b64",
+    "name": "Sabarimala Sastha Temple , Pathanamthitta",
+    "normalSlug": "sabarimala-sastha-temple-pathanamthitta",
+    "vipSlug": "sabarimala-sastha-temple-pathanamthitta-vipdarshan",
+    "vipExists": true
+  },
+  {
+    "index": 3,
+    "id": "6979976cf0c5c6eb6d5b244e",
+    "name": "Ayodhya Ram Mandir",
+    "normalSlug": "ram-mandir-darshan",
+    "vipSlug": "ram-mandir-darshan-vipdarshan",
+    "vipExists": true
+  },
+  {
+    "index": 4,
+    "id": "6979c417551f4d880a874f75",
+    "name": "Dwarkadhish Darshan",
+    "normalSlug": "dwarkadhish-darshan",
+    "vipSlug": "dwarkadhish-darshan-vipdarshan",
+    "vipExists": true
+  },
+  {
+    "index": 5,
+    "id": "6979c6a4551f4d880a87559c",
+    "name": "Kedarnath Dham",
+    "normalSlug": "kedarnath-dham",
+    "vipSlug": "kedarnath-dham-vipdarshan",
+    "vipExists": true
+  },
+  {
+    "index": 6,
+    "id": "6979c836551f4d880a8755f5",
+    "name": "Shri Mata Vaishno Devi",
+    "normalSlug": "mata-vaishno-devi",
+    "vipSlug": "mata-vaishno-devi-vipdarshan",
+    "vipExists": true
+  },
+  {
+    "index": 7,
+    "id": "697b10663e1a46bab6e41381",
+    "name": "Sri Durga Malleswara Swamy Varla Devasthanam",
+    "normalSlug": "sri-durga-malleswara-swamy-varla-devasthanam",
+    "vipSlug": "sri-durga-malleswara-swamy-varla-devasthanam-vipdarshan",
+    "vipExists": true
+  },
+  {
+    "index": 8,
+    "id": "697b12473e1a46bab6e4169a",
+    "name": "Bhimashankar Temple",
+    "normalSlug": "bhimashankar-temple",
+    "vipSlug": "bhimashankar-temple-vipdarshan",
+    "vipExists": true
+  },
+  {
+    "index": 9,
+    "id": "697dbc94514fe5beea3511b6",
+    "name": "Somnath Temple",
+    "normalSlug": "somnath-jyotirlinga-darshan",
+    "vipSlug": "somnath-jyotirlinga-darshan-vipdarshan",
+    "vipExists": true
+  },
+  {
+    "index": 10,
+    "id": "697dc3f8514fe5beea351ff9",
+    "name": "Dakshineswar Kali Temple",
+    "normalSlug": "dakshineswar-kali-temple-darshan",
+    "vipSlug": "dakshineswar-kali-temple-darshan-vipdarshan",
+    "vipExists": true
+  },
+  {
+    "index": 11,
+    "id": "697dc7bc514fe5beea3526f1",
+    "name": "Shri Siddhivinayak Ganapati Temple",
+    "normalSlug": "shri-siddhivinayak-ganapati-temple",
+    "vipSlug": "shri-siddhivinayak-ganapati-temple-vipdarshan",
+    "vipExists": true
+  },
+  {
+    "index": 12,
+    "id": "697dca9c514fe5beea352bd0",
+    "name": "Baidyanath Dham Temple",
+    "normalSlug": "baidyanath-dham-temple-darshan",
+    "vipSlug": "baidyanath-dham-temple-darshan-vipdarshan",
+    "vipExists": true
+  },
+  {
+    "index": 13,
+    "id": "697dcfb6514fe5beea353b73",
+    "name": "Omkareshwar Jyotirlinga",
+    "normalSlug": "omkareshwar-jyotirlinga-darshan",
+    "vipSlug": "omkareshwar-jyotirlinga-darshan-vipdarshan",
+    "vipExists": true
+  },
+  {
+    "index": 14,
+    "id": "697dd29a514fe5beea354c29",
+    "name": "Kalighat Kali Temple Darshan",
+    "normalSlug": "kalighat-kali-temple-darshan",
+    "vipSlug": "kalighat-kali-temple-darshan-vipdarshan",
+    "vipExists": true
+  },
+  {
+    "index": 15,
+    "id": "697ddd6b706519a28fcb3f2d",
+    "name": "Jagannath Puri Temple",
+    "normalSlug": "jagannath-puri-temple-darshan",
+    "vipSlug": "jagannath-puri-temple-darshan-vipdarshan",
+    "vipExists": true
+  },
+  {
+    "index": 16,
+    "id": "697de083706519a28fcb40ea",
+    "name": "Badrinath Temple",
+    "normalSlug": "badrinath-temple-darshan",
+    "vipSlug": "badrinath-temple-darshan-vipdarshan",
+    "vipExists": true
+  },
+  {
+    "index": 17,
+    "id": "697de75124979d10301eabef",
+    "name": "Meenakshi Amman Darshan",
+    "normalSlug": "meenakshi-amman-darshan",
+    "vipSlug": "meenakshi-amman-darshan-vipdarshan",
+    "vipExists": true
+  },
+  {
+    "index": 18,
+    "id": "697dedabee01fcc65eb89347",
+    "name": "Golden Temple Amritsar",
+    "normalSlug": "golden-temple-amritsar",
+    "vipSlug": "golden-temple-amritsar-vipdarshan",
+    "vipExists": true
+  },
+  {
+    "index": 19,
+    "id": "697defceee01fcc65eb89b90",
+    "name": "Padmanabhaswamy Temple",
+    "normalSlug": "padmanabhaswamy-temple",
+    "vipSlug": "padmanabhaswamy-temple-vipdarshan",
+    "vipExists": true
+  },
+  {
+    "index": 20,
+    "id": "697df20dee01fcc65eb89fb5",
+    "name": "Swaminarayan Akshardham",
+    "normalSlug": "swaminarayan-akshardham",
+    "vipSlug": "swaminarayan-akshardham-vipdarshan",
+    "vipExists": true
+  },
+  {
+    "index": 21,
+    "id": "697df57bee01fcc65eb8d145",
+    "name": "Shirdi Sai Baba Temple",
+    "normalSlug": "shirdi-sai-baba-temple",
+    "vipSlug": "shirdi-sai-baba-temple-vipdarshan",
+    "vipExists": true
+  },
+  {
+    "index": 22,
+    "id": "697df9dcee01fcc65eb8e140",
+    "name": "Adiyogi Shiva Temple",
+    "normalSlug": "adiyogi-shiva-temple",
+    "vipSlug": "adiyogi-shiva-temple-vipdarshan",
+    "vipExists": true
+  },
+  {
+    "index": 23,
+    "id": "697dfbebee01fcc65eb8e397",
+    "name": "Gangotri Temple",
+    "normalSlug": "gangotri-temple",
+    "vipSlug": "gangotri-temple-vipdarshan",
+    "vipExists": true
+  },
+  {
+    "index": 24,
+    "id": "697dfefbee01fcc65eb8e4dc",
+    "name": "Yamunotri Temple",
+    "normalSlug": "yamunotri-temple",
+    "vipSlug": "yamunotri-temple-vipdarshan",
+    "vipExists": true
+  },
+  {
+    "index": 25,
+    "id": "697e04278b34b161c8d66173",
+    "name": "Lingaraj Temple",
+    "normalSlug": "lingaraj-temple",
+    "vipSlug": "lingaraj-temple-vipdarshan",
+    "vipExists": true
+  },
+  {
+    "index": 26,
+    "id": "697e05bd8b34b161c8d669af",
+    "name": "Kamakhya Temple",
+    "normalSlug": "kamakhya-temple",
+    "vipSlug": "kamakhya-temple-vipdarshan",
+    "vipExists": true
+  },
+  {
+    "index": 27,
+    "id": "697e089c8b34b161c8d66b0a",
+    "name": "Trimbakeshwar Jyotirlinga",
+    "normalSlug": "trimbakeshwar-jyotirlinga",
+    "vipSlug": "trimbakeshwar-jyotirlinga-vipdarshan",
+    "vipExists": true
+  },
+  {
+    "index": 28,
+    "id": "697e0b1d8b34b161c8d66d12",
+    "name": "Shri Naina Devi Temple",
+    "normalSlug": "shri-naina-devi-temple",
+    "vipSlug": "shri-naina-devi-temple-vipdarshan",
+    "vipExists": true
+  },
+  {
+    "index": 29,
+    "id": "697e0d028b34b161c8d674ef",
+    "name": "Yaganti Uma Maheswara Temple",
+    "normalSlug": "yaganti-uma-maheswara-temple",
+    "vipSlug": "yaganti-uma-maheswara-temple-vipdarshan",
+    "vipExists": true
+  },
+  {
+    "index": 30,
+    "id": "697e0f2ad9af68f6f4953feb",
+    "name": "Khatu Shyam Ji Temple",
+    "normalSlug": "khatu-shyam-ji-temple",
+    "vipSlug": "khatu-shyam-ji-temple-vipdarshan",
+    "vipExists": true
+  },
+  {
+    "index": 31,
+    "id": "697e131dd9af68f6f49548cd",
+    "name": "Gnana Saraswathi Temple",
+    "normalSlug": "gnana-saraswathi-temple",
+    "vipSlug": "gnana-saraswathi-temple-vipdarshan",
+    "vipExists": true
+  },
+  {
+    "index": 32,
+    "id": "697e1504d9af68f6f4954f64",
+    "name": "Belur Chennakesava Temple",
+    "normalSlug": "belur-chennakesava-temple",
+    "vipSlug": "belur-chennakesava-temple-vipdarshan",
+    "vipExists": true
+  },
+  {
+    "index": 33,
+    "id": "69804734ca37502c0981af3c",
+    "name": "Mahanandi Temple",
+    "normalSlug": "mahanandi-temple",
+    "vipSlug": "mahanandi-temple-vipdarshan",
+    "vipExists": true
+  },
+  {
+    "index": 34,
+    "id": "698055f209ccd767de4d31d9",
+    "name": "Srikalahasti Temple",
+    "normalSlug": "srikalahasti-temple",
+    "vipSlug": "srikalahasti-temple-vipdarshan",
+    "vipExists": true
+  },
+  {
+    "index": 35,
+    "id": "69805d1109ccd767de4d54f3",
+    "name": "Tambdi Surla Mahadev Temple",
+    "normalSlug": "tambdi-surla-mahadev-temple",
+    "vipSlug": "tambdi-surla-mahadev-temple-vipdarshan",
+    "vipExists": true
+  },
+  {
+    "index": 36,
+    "id": "69805f3809ccd767de4d5a81",
+    "name": "Salasar Dham Mandir",
+    "normalSlug": "salasar-dham-mandir",
+    "vipSlug": "salasar-dham-mandir-vipdarshan",
+    "vipExists": true
+  },
+  {
+    "index": 37,
+    "id": "698065a5ec767c0a6f5c34f4",
+    "name": "ISKCON Temple Bangalore",
+    "normalSlug": "iskcon-temple-bangalore",
+    "vipSlug": "iskcon-temple-bangalore-vipdarshan",
+    "vipExists": true
+  },
+  {
+    "index": 38,
+    "id": "69806cbaec767c0a6f5c4bb4",
+    "name": "Nageshwar Jyotirlinga",
+    "normalSlug": "nageshwar-jyotirlinga-temple",
+    "vipSlug": "nageshwar-jyotirlinga-temple-vipdarshan",
+    "vipExists": true
+  },
+  {
+    "index": 39,
+    "id": "69806f3cec767c0a6f5c5969",
+    "name": "Sri Sita Ramachandraswamy Temple",
+    "normalSlug": "sri-sita-ramachandraswamy-temple",
+    "vipSlug": "sri-sita-ramachandraswamy-temple-vipdarshan",
+    "vipExists": true
+  },
+  {
+    "index": 40,
+    "id": "6980738bec767c0a6f5c6ce2",
+    "name": "Jwala Ji Temple",
+    "normalSlug": "jwala-ji-temple",
+    "vipSlug": "jwala-ji-temple-vipdarshan",
+    "vipExists": true
+  },
+  {
+    "index": 41,
+    "id": "698075d9ec767c0a6f5c7662",
+    "name": "Alampur Jogulamba Temple",
+    "normalSlug": "alampur-jogulamba-temple",
+    "vipSlug": "alampur-jogulamba-temple-vipdarshan",
+    "vipExists": true
+  },
+  {
+    "index": 42,
+    "id": "698077ccec767c0a6f5c7868",
+    "name": "Simhachalam Temple",
+    "normalSlug": "simhachalam-temple",
+    "vipSlug": "simhachalam-temple-vipdarshan",
+    "vipExists": true
+  },
+  {
+    "index": 43,
+    "id": "698079b8ec767c0a6f5c7d17",
+    "name": "Sri Lakshmi Narasimha Swamy Devasthanam",
+    "normalSlug": "sri-lakshmi-narasimha-swamy-devasthanam",
+    "vipSlug": "sri-lakshmi-narasimha-swamy-devasthanam-vipdarshan",
+    "vipExists": true
+  },
+  {
+    "index": 44,
+    "id": "69807b72ec767c0a6f5c7f3d",
+    "name": "Sri Potuluri Veera Brahmendra Swamy Matam",
+    "normalSlug": "sri-potuluri-veera-brahmendra-swamy-matam",
+    "vipSlug": "sri-potuluri-veera-brahmendra-swamy-matam-vipdarshan",
+    "vipExists": true
+  },
+  {
+    "index": 45,
+    "id": "69808b0d5f2a3ce637a96fd1",
+    "name": "Male Mahadeshwara Hills",
+    "normalSlug": "male-mahadeshwara-hills",
+    "vipSlug": "male-mahadeshwara-hills-vipdarshan",
+    "vipExists": true
+  },
+  {
+    "index": 46,
+    "id": "6985d43c685070ac8c77c943",
+    "name": "Kashi Vishwanath",
+    "normalSlug": "kashi-vishwanath-temple",
+    "vipSlug": "kashi-vishwanath-temple-vipdarshan",
+    "vipExists": true
+  },
+  {
+    "index": 47,
+    "id": "69898dfb4528b8177685b3cc",
+    "name": "Tirupati Balaji Temple",
+    "normalSlug": "tirupati-balaji-temple",
+    "vipSlug": "tirupati-balaji-temple-vipdarshan",
+    "vipExists": true
+  },
+  {
+    "index": 48,
+    "id": "698996094528b8177685eb8e",
+    "name": "Shri Banke Bihari",
+    "normalSlug": "banke-bihari-temple-vrindavan",
+    "vipSlug": "banke-bihari-temple-vrindavan-vipdarshan",
+    "vipExists": true
+  },
+  {
+    "index": 49,
+    "id": "6989ba1c7bfc8a17e023bda9",
+    "name": "Mahakaleshwar",
+    "normalSlug": "mahakaleshwar-jyotirlinga-ujjain",
+    "vipSlug": "mahakaleshwar-jyotirlinga-ujjain-vipdarshan",
+    "vipExists": true
+  },
+  {
+    "index": 50,
+    "id": "698d501c7bce5fa781b23709",
+    "name": "Shri Krishna Haveli, Dubai",
+    "normalSlug": "shri-krishna-haveli",
+    "vipSlug": "shri-krishna-haveli-vipdarshan",
+    "vipExists": true
+  },
+  {
+    "index": 51,
+    "id": "698dad1ce7f715543a6e7f15",
+    "name": "Trinetra Ganesha Temple",
+    "normalSlug": "trinetra-ganesha-temple",
+    "vipSlug": "trinetra-ganesha-temple-vipdarshan",
+    "vipExists": true
+  },
+  {
+    "index": 52,
+    "id": "698dd23ae7f715543a706192",
+    "name": "Shiva and Krishna Temple,  Dubai",
+    "normalSlug": "shiva-and-krishna-temple-bur-dubai",
+    "vipSlug": "shiva-and-krishna-temple-bur-dubai-vipdarshan",
+    "vipExists": true
+  },
+  {
+    "index": 53,
+    "id": "698dd7e7e7f715543a708ad5",
+    "name": "BAPS Hindu Mandir, Abu Dhabi",
+    "normalSlug": "baps-hindu-mandir-abu-dhabi",
+    "vipSlug": "baps-hindu-mandir-abu-dhabi-vipdarshan",
+    "vipExists": true
+  },
+  {
+    "index": 54,
+    "id": "698ddbc9e7f715543a70a205",
+    "name": "Borobudur Temple",
+    "normalSlug": "awakening-at-borobudur-temple",
+    "vipSlug": "awakening-at-borobudur-temple-vipdarshan",
+    "vipExists": true
+  },
+  {
+    "index": 55,
+    "id": "698e0379e7f715543a70f61f",
+    "name": "Prambanan Temple",
+    "normalSlug": "prambanan-temple",
+    "vipSlug": "prambanan-temple-vipdarshan",
+    "vipExists": true
+  },
+  {
+    "index": 56,
+    "id": "698e0fdce7f715543a72467e",
+    "name": "Tanah Lot Temple",
+    "normalSlug": "tanah-lot-temple",
+    "vipSlug": "tanah-lot-temple-vipdarshan",
+    "vipExists": true
+  },
+  {
+    "index": 57,
+    "id": "698ed2dbe7f715543a759765",
+    "name": "Besakih Great Temple",
+    "normalSlug": "besakih-great-temple",
+    "vipSlug": "besakih-great-temple-vipdarshan",
+    "vipExists": true
+  },
+  {
+    "index": 58,
+    "id": "698ed828e7f715543a75b862",
+    "name": "Uluwatu Temple Bali",
+    "normalSlug": "uluwatu-temple-bali",
+    "vipSlug": "uluwatu-temple-bali-vipdarshan",
+    "vipExists": true
+  },
+  {
+    "index": 59,
+    "id": "698ee36ee7f715543a769381",
+    "name": "Brihadeswara Temple",
+    "normalSlug": "brihadeswara-temple",
+    "vipSlug": "brihadeswara-temple-vipdarshan",
+    "vipExists": true
+  },
+  {
+    "index": 60,
+    "id": "698eef25e7f715543a77337e",
+    "name": "Pura Ulun Danu Bratan – The Floating Temple of Bali",
+    "normalSlug": "pura-ulun-danu-bratan--the-floating-temple-of-bali",
+    "vipSlug": "pura-ulun-danu-bratan--the-floating-temple-of-bali-vipdarshan",
+    "vipExists": true
+  },
+  {
+    "index": 61,
+    "id": "698ef6c4e7f715543a77ab15",
+    "name": "Goa Gajah – The Mystical Elephant Cave of Bali",
+    "normalSlug": "goa-gajah--the-mystical-elephant-cave-of-bali",
+    "vipSlug": "goa-gajah--the-mystical-elephant-cave-of-bali-vipdarshan",
+    "vipExists": true
+  },
+  {
+    "index": 62,
+    "id": "698f0669e7f715543a785169",
+    "name": "Shri Shantadurga Temple",
+    "normalSlug": "divine-darshan-at-shri-shantadurga-temple",
+    "vipSlug": "divine-darshan-at-shri-shantadurga-temple-vipdarshan",
+    "vipExists": true
+  },
+  {
+    "index": 63,
+    "id": "698f1e55e7f715543a78eb30",
+    "name": "Sri Peddamma Thalli Temple",
+    "normalSlug": "divine-darshan-at-sri-peddamma-thalli-temple",
+    "vipSlug": "divine-darshan-at-sri-peddamma-thalli-temple-vipdarshan",
+    "vipExists": true
+  },
+  {
+    "index": 64,
+    "id": "698f1fece7f715543a78eee4",
+    "name": "Chilkur Balaji Temple (Visa Balaji)",
+    "normalSlug": "chilkur-balaji-temple-visa-balaji",
+    "vipSlug": "chilkur-balaji-temple-visa-balaji-vipdarshan",
+    "vipExists": true
+  },
+  {
+    "index": 65,
+    "id": "6996eecfac9110bad18f4267",
+    "name": "Mansa Devi Temple",
+    "normalSlug": "mansa-devi-temple",
+    "vipSlug": "mansa-devi-temple-vipdarshan",
+    "vipExists": true
+  },
+  {
+    "index": 66,
+    "id": "699d2c0d2ba8172d1d4b69e9",
+    "name": "Rangji Temple",
+    "normalSlug": "rangji-temple",
+    "vipSlug": "rangji-temple-vipdarshan",
+    "vipExists": true
+  },
+  {
+    "index": 67,
+    "id": "699d3a962ba8172d1d4c44a3",
+    "name": "Shahji Temple",
+    "normalSlug": "shahji-temple",
+    "vipSlug": "shahji-temple-vipdarshan",
+    "vipExists": true
+  },
+  {
+    "index": 68,
+    "id": "699d79692ba8172d1d4f42f9",
+    "name": "Nathdwara Shrinathji Temple",
+    "normalSlug": "divine-darshan-at-nathdwara-shrinathji-temple",
+    "vipSlug": "divine-darshan-at-nathdwara-shrinathji-temple-vipdarshan",
+    "vipExists": true
+  },
+  {
+    "index": 69,
+    "id": "699ff21f74fb0103be16991a",
+    "name": "Shree Krishna Janmabhoomi",
+    "normalSlug": "divine-darshan-at-shree-krishna-janmabhoomi",
+    "vipSlug": "divine-darshan-at-shree-krishna-janmabhoomi-vipdarshan",
+    "vipExists": true
+  }
+]

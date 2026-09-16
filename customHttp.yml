@@ -87,10 +87,10 @@ customRules:
     target: "/darshan/baidyanath-dham-temple-darshan-vipdarshan"
     status: 301
   - source: "/darshan/ram-mandir-darshan/"
-    target: "/darshan/ram-mandir-vipdarshan"
+    target: "/darshan/ram-mandir-darshan-vipdarshan"
     status: 301
   - source: "/darshan/ram-mandir-darshan"
-    target: "/darshan/ram-mandir-vipdarshan"
+    target: "/darshan/ram-mandir-darshan-vipdarshan"
     status: 301
   - source: "/darshan/mansa-devi-temple-vip-vipdarshan/"
     target: "/darshan/mansa-devi-temple-vipdarshan"

@@ -3,6 +3,7 @@ import { matchSsrRoute } from './ssr/registry';
 import { renderDocument } from './ssr/shell';
 import { SSR_CACHE_HEADERS } from './ssr/data';
 import { ssrDarshans } from './ssr/data/darshanFallbacks';
+import { DARSHAN_REDIRECTS } from './ssr/data/darshanRedirects';
 import { getBaseTempleName, getDarshanSeoDescription, getDarshanSeoTitle } from './ssr/slug';
 import { isApprovedRobotsRoute } from './ssr/robots';
 import {
@@ -59,10 +60,13 @@ export default async function middleware(request: Request) {
     if (path === '/prasadam/73') {
         return Response.redirect('https://namandarshan.com/prasadam/shree-ji-mahaprabhu-prasad-from-dwarkadhish-temple', 301);
     }
-    if (path === '/darshan/shri-siddhivinayak-ganapati-temple') {
-        const dest = new URL('https://namandarshan.com/darshan/shri-siddhivinayak-ganapati-temple-vipdarshan');
-        dest.search = url.search;
-        return Response.redirect(dest.toString(), 301);
+    if (path.startsWith('/darshan/')) {
+        const targetVip = DARSHAN_REDIRECTS[path];
+        if (targetVip) {
+            const dest = new URL(`https://namandarshan.com${targetVip}`);
+            dest.search = url.search;
+            return Response.redirect(dest.toString(), 301);
+        }
     }
 
     // Omit canonical for numeric ID legacy slugs (e.g. /temples/50)
