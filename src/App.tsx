@@ -8,7 +8,7 @@ import { HelmetProvider } from "react-helmet-async";
 import RoutePageSchema from "@/seo/schema/RoutePageSchema";
 import { PageSchemaProvider } from "@/seo/schema/PageSchemaContext";
 import ScrollToTop from "./components/ScrollToTop";
-import FloatingActionButtons from "./components/layout/FloatingActionButtons";
+// import FloatingActionButtons from "./components/layout/FloatingActionButtons";
 import { AuthProvider } from "./context/AuthContext";
 import { SocketProvider } from "./context/SocketContext";
 import { WalletProvider } from "./context/WalletContext";
@@ -24,6 +24,7 @@ import MetaPixelTracker from "./components/common/MetaPixelTracker";
 import UtmTracker from "./components/common/UtmTracker";
 
 // Lazy 
+const FloatingActionButtons = React.lazy(() => import("./components/layout/FloatingActionButtons"));
 const KanwarYatra = React.lazy(() => import("./pages/Yatra/Kanwar Yatra/KanwarYatra"));
 const KanwarYatraRoutes = React.lazy(() => import("./pages/Yatra/Kanwar Yatra/KanwarYatraRoutes"));
 const AtHomeJalabhishek = React.lazy(() => import("./pages/Yatra/Kanwar Yatra/AtHomeJalabhishek"));
@@ -368,7 +369,9 @@ const App = () => {
                           <Sonner />
                           <ScrollToTop />
                           <BackButtonListener />
-                          <FloatingActionButtons />
+                          <Suspense fallback={null}>
+                            <FloatingActionButtons />
+                          </Suspense>
                           <Suspense
                             fallback={
                               <div className="flex h-screen w-screen items-center justify-center">
