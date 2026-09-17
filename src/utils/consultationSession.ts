@@ -24,6 +24,8 @@ export type PanditProfile = {
   rating?: number;
   ratingCount?: number;
   isActive?: boolean;
+  remainingSeconds?: number;
+  sessionEndsAt?: string | null;
 };
 
 type StartWalletSessionResponse = {
@@ -109,6 +111,19 @@ export const fetchPanditProfiles = async () => {
   return data.pandits || [];
 };
 
+export const fetchPanditBusySession = async (panditId: string) => {
+  const response = await fetch(getApiUrl(`/api/pandit-dashboard/pandits/${encodeURIComponent(panditId)}/busy-session`));
+  const data = await readJsonResponse<{
+    success?: boolean;
+    isBusy?: boolean;
+    remainingSeconds?: number;
+    sessionEndsAt?: string | null;
+    durationMinutes?: number;
+  }>(response);
+
+  return data;
+};
+
 export const startWalletConsultationSession = async ({
   pandit,
   mode,
@@ -121,7 +136,7 @@ export const startWalletConsultationSession = async ({
   concern?: string;
 }) => {
   const token = readUserToken();
-  const durationMinutes = toDurationMinutes(durationSeconds);
+  const durationMinutes = mode === "chat" ? 5 : toDurationMinutes(durationSeconds);
   const response = await fetch(getApiUrl("/api/wallet/session"), {
     method: "POST",
     headers: {

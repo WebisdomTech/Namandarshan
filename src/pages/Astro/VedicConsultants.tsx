@@ -5,6 +5,7 @@ import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import { ShareGuide } from "@/components/common/ShareGuide";
 import RechargeModal from "@/components/astrologer/RechargeModal";
+import { BusyChatRemainingModal } from "@/components/astrologer/BusyChatRemainingModal";
 import { Button } from "@/components/ui/button";
 import {
   Star,
@@ -59,34 +60,90 @@ const VedicConsultants = () => {
   const [showRecharge, setShowRecharge] = useState(false);
   const [recentBookings, setRecentBookings] = useState<any[]>([]);
   const [isLoadingBookings, setIsLoadingBookings] = useState(false);
+  const [selectedBusyPandit, setSelectedBusyPandit] = useState<PanditProfile | null>(null);
 
   const firstName = user?.name?.split(" ")[0] || "Devotee";
 
   // Listen for real-time socket status updates
   useEffect(() => {
     if (!socket) return;
-    const handleStatusUpdate = (data: { panditId: string; userId?: string; status: string }) => {
+
+    const handleStatusUpdate = (data: { panditId?: string; userId?: string; status?: string }) => {
+      if (!data?.status) return;
+
+      const pId = String(data.panditId || "").toLowerCase();
+      const uId = String(data.userId || "").toLowerCase();
+
       setPandits((prev) =>
         prev.map((p) => {
           const matches =
-            p.id === data.panditId ||
-            p.userId === data.userId ||
-            (data.panditId && String(p.id).includes(data.panditId)) ||
-            (data.userId && String(p.userId).includes(data.userId));
+            (p.id && String(p.id).toLowerCase() === pId) ||
+            (p.profileId && String(p.profileId).toLowerCase() === pId) ||
+            (p.userId && String(p.userId).toLowerCase() === uId) ||
+            (p.userId && String(p.userId).toLowerCase() === pId) ||
+            (p.email && String(p.email).toLowerCase() === pId);
+
           const validStatus = (["online", "busy", "offline"].includes(String(data.status).toLowerCase())
             ? (String(data.status).toLowerCase() as "online" | "busy" | "offline")
             : "online");
-          return matches ? { ...p, status: validStatus, availabilityStatus: validStatus } : p;
+
+          return matches
+            ? {
+                ...p,
+                status: validStatus,
+                availabilityStatus: validStatus,
+                remainingSeconds: validStatus === "online" ? 0 : p.remainingSeconds,
+                sessionEndsAt: validStatus === "online" ? null : p.sessionEndsAt,
+              }
+            : p;
+        })
+      );
+    };
+
+    const handleBusyTimeUpdated = (data: {
+      panditId?: string;
+      userId?: string;
+      status?: string;
+      isBusy?: boolean;
+      remainingSeconds?: number;
+      sessionEndsAt?: string | null;
+    }) => {
+      const pId = String(data.panditId || "").toLowerCase();
+      const uId = String(data.userId || "").toLowerCase();
+
+      setPandits((prev) =>
+        prev.map((p) => {
+          const matches =
+            (p.id && String(p.id).toLowerCase() === pId) ||
+            (p.profileId && String(p.profileId).toLowerCase() === pId) ||
+            (p.userId && String(p.userId).toLowerCase() === uId) ||
+            (p.userId && String(p.userId).toLowerCase() === pId) ||
+            (p.email && String(p.email).toLowerCase() === pId);
+
+          if (!matches) return p;
+
+          const isNowBusy = data.isBusy ?? (data.status === "busy");
+          const nextStatus = isNowBusy ? "busy" : (data.status === "offline" ? "offline" : "online");
+
+          return {
+            ...p,
+            status: nextStatus,
+            availabilityStatus: nextStatus,
+            remainingSeconds: isNowBusy ? (data.remainingSeconds ?? p.remainingSeconds) : 0,
+            sessionEndsAt: isNowBusy ? (data.sessionEndsAt ?? p.sessionEndsAt) : null,
+          };
         })
       );
     };
 
     socket.on("pandit_status_updated", handleStatusUpdate);
     socket.on("chat:pandit_status", handleStatusUpdate);
+    socket.on("pandit_busy_time_updated", handleBusyTimeUpdated);
 
     return () => {
       socket.off("pandit_status_updated", handleStatusUpdate);
       socket.off("chat:pandit_status", handleStatusUpdate);
+      socket.off("pandit_busy_time_updated", handleBusyTimeUpdated);
     };
   }, [socket]);
 
@@ -161,11 +218,7 @@ const VedicConsultants = () => {
     setIsStartingId(`${pandit.id}-chat`);
 
     try {
-      const astrologerPrice = pandit.pricePerMinute || pandit.price || 13;
-      const isFree = isFreeEligible;
-      const maxSeconds = isFree 
-        ? DEFAULT_DURATION_SECONDS 
-        : (balance > 0 && astrologerPrice > 0 ? Math.floor(balance / astrologerPrice) * 60 : DEFAULT_DURATION_SECONDS);
+      const maxSeconds = DEFAULT_DURATION_SECONDS; // Fixed 5-minute consultation time (300s)
 
       const started = await startWalletConsultationSession({
         pandit,
@@ -557,19 +610,38 @@ const VedicConsultants = () => {
                             </span>
                           </div>
 
-                          {/* Single Chat Now Action Button */}
+                          {/* Single Chat Now / Request Chat Action Button */}
                           <div className="mt-auto pt-3 border-t border-stone-100">
-                            <button
-                              onClick={() => startSession(pandit)}
-                              disabled={
-                                !canChat ||
-                                isStartingId === `${pandit.id}-chat`
-                              }
-                              className="w-full flex items-center justify-center gap-2 rounded-xl py-3 text-xs font-bold transition shadow-sm bg-emerald-600 text-white hover:bg-emerald-700 shadow-emerald-600/20 disabled:opacity-50"
-                            >
-                              <MessageCircle className="w-4 h-4" />
-                              {isStartingId === `${pandit.id}-chat` ? "Connecting..." : "Chat Now"}
-                            </button>
+                            {status === "busy" ? (
+                              <button
+                                onClick={() => setSelectedBusyPandit(pandit)}
+                                className="w-full flex items-center justify-center gap-2 rounded-xl py-3 text-xs font-bold transition shadow-sm bg-amber-600 text-white hover:bg-amber-700 shadow-amber-600/20"
+                              >
+                                <MessageCircle className="w-4 h-4" />
+                                Request Chat
+                              </button>
+                            ) : (
+                              <button
+                                onClick={() => startSession(pandit)}
+                                disabled={
+                                  !canChat ||
+                                  status === "offline" ||
+                                  isStartingId === `${pandit.id}-chat`
+                                }
+                                className={`w-full flex items-center justify-center gap-2 rounded-xl py-3 text-xs font-bold transition shadow-sm ${
+                                  status === "offline"
+                                    ? "bg-stone-200 text-stone-500 cursor-not-allowed"
+                                    : "bg-emerald-600 text-white hover:bg-emerald-700 shadow-emerald-600/20 disabled:opacity-50"
+                                }`}
+                              >
+                                <MessageCircle className="w-4 h-4" />
+                                {isStartingId === `${pandit.id}-chat`
+                                  ? "Connecting..."
+                                  : status === "offline"
+                                  ? "Offline"
+                                  : "Chat Now"}
+                              </button>
+                            )}
                           </div>
                         </div>
                       </div>
@@ -595,6 +667,19 @@ const VedicConsultants = () => {
             refreshBalance();
           }}
           reasonMessage="Add money to start a live chat consultation with a pandit."
+        />
+      )}
+
+      {/* Busy Chat Remaining Time Modal */}
+      {selectedBusyPandit && (
+        <BusyChatRemainingModal
+          open={Boolean(selectedBusyPandit)}
+          onClose={() => setSelectedBusyPandit(null)}
+          pandit={selectedBusyPandit}
+          onStartChat={(pandit) => {
+            setSelectedBusyPandit(null);
+            startSession(pandit);
+          }}
         />
       )}
 
