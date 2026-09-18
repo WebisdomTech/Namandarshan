@@ -20,6 +20,11 @@ const ResetPassword = () => {
 
     const handleReset = async (e: React.FormEvent) => {
         e.preventDefault();
+        if (!password || password.length < 6) {
+            setStatus("error");
+            setMessage("Password must be at least 6 characters.");
+            return;
+        }
         if (password !== confirmPassword) {
             setStatus("error");
             setMessage("Passwords do not match.");

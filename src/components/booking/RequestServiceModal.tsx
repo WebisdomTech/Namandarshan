@@ -9,6 +9,7 @@ import { X, Lock, Loader2 } from "lucide-react";
 import { getApiUrl } from "@/utils/api";
 import { useAuth } from "@/context/AuthContext";
 import { useFormAbandonmentTracker } from "@/hooks/useFormAbandonmentTracker";
+import { isValidEmail } from "@/utils/validation";
 
 interface RequestServiceModalProps {
     isOpen: boolean;
@@ -47,6 +48,16 @@ const RequestServiceModal = ({ isOpen, onClose, templeName, serviceType }: Reque
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
+
+        if (!isValidEmail(formData.email, false)) {
+            toast({
+                title: "Validation Error",
+                description: "Please enter a valid email address.",
+                variant: "destructive"
+            });
+            return;
+        }
+
         setIsLoading(true);
 
         const bookingData = {
@@ -155,10 +166,9 @@ const RequestServiceModal = ({ isOpen, onClose, templeName, serviceType }: Reque
                         </div>
 
                         <div className="space-y-1.5">
-                            <Label htmlFor="req-email" className="text-gray-700 font-bold text-xs">Email Address*</Label>
+                            <Label htmlFor="req-email" className="text-gray-700 font-bold text-xs">Email Address (Optional)</Label>
                             <Input
                                 id="req-email"
-                                required
                                 type="email"
                                 value={formData.email}
                                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}

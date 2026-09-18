@@ -38,6 +38,7 @@ import { indianStates } from "@/utils/indianStates";
 import { useCart } from "@/context/CartContext";
 import { usePageSchema } from "@/seo/schema/PageSchemaContext";
 import { ShoppingCart, Plus, Minus } from "lucide-react";
+import { isValidPhoneNumber, isValidEmail } from "@/utils/validation";
 
 
 
@@ -439,6 +440,20 @@ const PrasadamDetails = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    if (!formData.name.trim()) {
+      toast.error("Please enter your full name.");
+      return;
+    }
+    if (!isValidPhoneNumber(formData.mobile, true)) {
+      toast.error("Please enter a valid mobile number (7-15 digits).");
+      return;
+    }
+    if (!isValidEmail(formData.email, false)) {
+      toast.error("Please enter a valid email address.");
+      return;
+    }
+
     setIsLoading(true);
 
     // if (!user) {
@@ -452,9 +467,9 @@ const PrasadamDetails = () => {
   serviceId: slug,
   serviceName: prasadam.title,
   userDetails: {
-    name: formData.name,
-    mobile: formData.mobile,
-    email: formData.email,
+    name: formData.name.trim(),
+    mobile: formData.mobile.trim(),
+    email: formData.email.trim(),
     whatsapp: formData.whatsapp,
     address: formData.address,
     city: formData.city,
@@ -797,31 +812,44 @@ const PrasadamDetails = () => {
 
                   {/* Email Address */}
                   <div className="space-y-2">
-                    <Label htmlFor="email" className="text-stone-700 font-bold text-xs uppercase tracking-wider">Email Address *</Label>
+                    <Label htmlFor="email" className="text-stone-700 font-bold text-xs uppercase tracking-wider">Email Address (Optional)</Label>
                     <Input id="email" type="email" value={formData.email} onChange={handleInputChange} className="h-12 rounded-xl bg-stone-50/50 border-stone-200 focus-visible:ring-orange-500 focus-visible:border-orange-500" placeholder="Enter your email address" />
                   </div>
 
                   {/* Mobile Number */}
                   <div className="space-y-2">
                     <Label htmlFor="mobile" className="text-stone-700 font-bold text-xs uppercase tracking-wider">Mobile Number *</Label>
-                    <Input id="mobile" value={formData.mobile} onChange={handleInputChange} className="h-12 rounded-xl bg-stone-50/50 border-stone-200 focus-visible:ring-orange-500 focus-visible:border-orange-500" placeholder="Enter your mobile number" maxLength={10} />
+                    <Input id="mobile" value={formData.mobile} onChange={handleInputChange} className="h-12 rounded-xl bg-stone-50/50 border-stone-200 focus-visible:ring-orange-500 focus-visible:border-orange-500" placeholder="+91 98765 43210" />
                   </div>
 
 
                     <div className="pt-2 grid grid-cols-2 gap-4">
                     <Button type="button" onClick={async () => {
+                        if (!formData.name.trim()) {
+                          toast.error("Please enter your full name.");
+                          return;
+                        }
+                        if (!isValidPhoneNumber(formData.mobile, true)) {
+                          toast.error("Please enter a valid mobile number (7-15 digits).");
+                          return;
+                        }
+                        if (!isValidEmail(formData.email, false)) {
+                          toast.error("Please enter a valid email address.");
+                          return;
+                        }
+
                         if (formData.name || formData.email || formData.mobile) {
                           fetch(getApiUrl("/api/crm/leads/public"), {
                             method: "POST",
                             headers: { "Content-Type": "application/json" },
                             body: JSON.stringify({
                               leadInformation: {
-                                name: formData.name || "Unknown",
-                                email: formData.email,
+                                name: formData.name.trim() || "Unknown",
+                                email: formData.email.trim(),
                                 source: "website"
                               },
                               contactDetails: {
-                                mobile: formData.mobile || "Unknown",
+                                mobile: formData.mobile.trim() || "Unknown",
                               },
                               templeAndDate: {
                                 temple: prasadam?.templeName || "Unknown",
@@ -830,11 +858,6 @@ const PrasadamDetails = () => {
                               intent: "add_to_cart"
                             })
                           }).catch(err => console.error("Lead submission failed", err));
-                        }
-
-                        if (!showAddressFields) {
-                          setShowAddressFields(true);
-                          return;
                         }
                         
                         // Add to cart first!
@@ -856,18 +879,31 @@ const PrasadamDetails = () => {
                       Add to Cart
                     </Button>
                     <Button type="button" onClick={async () => {
+                        if (!formData.name.trim()) {
+                          toast.error("Please enter your full name.");
+                          return;
+                        }
+                        if (!isValidPhoneNumber(formData.mobile, true)) {
+                          toast.error("Please enter a valid mobile number (7-15 digits).");
+                          return;
+                        }
+                        if (!isValidEmail(formData.email, false)) {
+                          toast.error("Please enter a valid email address.");
+                          return;
+                        }
+
                         if (formData.name || formData.email || formData.mobile) {
                           fetch(getApiUrl("/api/crm/leads/public"), {
                             method: "POST",
                             headers: { "Content-Type": "application/json" },
                             body: JSON.stringify({
                               leadInformation: {
-                                name: formData.name || "Unknown",
-                                email: formData.email,
+                                name: formData.name.trim() || "Unknown",
+                                email: formData.email.trim(),
                                 source: "website"
                               },
                               contactDetails: {
-                                mobile: formData.mobile || "Unknown",
+                                mobile: formData.mobile.trim() || "Unknown",
                               },
                               templeAndDate: {
                                 temple: prasadam?.templeName || "Unknown",
@@ -876,11 +912,6 @@ const PrasadamDetails = () => {
                               intent: "buy_now"
                             })
                           }).catch(err => console.error("Lead submission failed", err));
-                        }
-
-                        if (!showAddressFields) {
-                          setShowAddressFields(true);
-                          return;
                         }
                         
                         navigate("/checkout", {
@@ -893,7 +924,12 @@ const PrasadamDetails = () => {
                               price: 501,
                               quantity,
                             },
-                            formData: formData
+                            formData: {
+                              ...formData,
+                              name: formData.name.trim(),
+                              mobile: formData.mobile.trim(),
+                              email: formData.email.trim()
+                            }
                           }
                         });
                       }} 

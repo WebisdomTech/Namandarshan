@@ -10,6 +10,7 @@ import { Gift, ArrowRight, Heart, ShieldCheck, Flame, MapPin, Users, Check, Copy
 import { ShareGuide } from "@/components/common/ShareGuide";
 import RevealOnScroll from "@/components/ui/RevealOnScroll";
 import { getApiUrl } from "@/utils/api";
+import { isValidEmail } from "@/utils/validation";
 import { Loader2 } from "lucide-react";
 import SEO from "@/components/SEO";
 import namanLogo from "@/assets/naman.webp";
@@ -77,7 +78,7 @@ const Referral = () => {
             return null;
         }
 
-        if (!userEmail || !userEmail.includes('@')) {
+        if (!isValidEmail(userEmail, false)) {
             toast.error("Please enter a valid email address");
             return null;
         }
@@ -111,7 +112,7 @@ const Referral = () => {
             
             // Fallback: Generate a deterministic referral code based on the email address
             // This ensures the same email gets the same code even in local/demo mode
-            const emailHash = userEmail.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0);
+            const emailHash = (userEmail || referrerName).split('').reduce((acc, char) => acc + char.charCodeAt(0), 0);
             const seed = (emailHash % 10000).toString().padStart(4, '0');
             const deterministicCode = `NAMAN-${referrerName.substring(0, 3).toUpperCase()}${seed}`;
             
@@ -556,13 +557,13 @@ const Referral = () => {
                                             </div>
                                         </div>
                                         <div className="space-y-4">
-                                            <Label htmlFor="userEmail" className="text-stone-700 font-black text-sm uppercase tracking-widest pl-2">Email Address</Label>
+                                            <Label htmlFor="userEmail" className="text-stone-700 font-black text-sm uppercase tracking-widest pl-2">Email Address (Optional)</Label>
                                             <div className="relative group">
                                                 <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-6 h-6 text-stone-300 group-focus-within:text-saffron transition-colors" />
                                                 <Input
                                                     id="userEmail"
                                                     type="email"
-                                                    placeholder="Enter your email"
+                                                    placeholder="Enter your email (optional)"
                                                     value={userEmail}
                                                     onChange={(e) => setUserEmail(e.target.value)}
                                                     className="pl-14 h-16 rounded-2xl border-2 border-stone-100 focus:border-saffron focus:ring-4 focus:ring-saffron/10 text-lg font-medium transition-all shadow-sm"

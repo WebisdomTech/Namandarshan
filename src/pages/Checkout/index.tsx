@@ -19,6 +19,7 @@ import { indianStates } from "@/utils/indianStates";
 import { useCart, CartItem } from "@/context/CartContext";
 import { useAuth } from "@/context/AuthContext";
 import { LoginModal } from "@/components/auth/LoginModal";
+import { isValidEmail, isValidPhoneNumber } from "@/utils/validation";
 
 const Checkout = () => {
   const location = useLocation();
@@ -26,9 +27,9 @@ const Checkout = () => {
   const { cartItems, clearCart, addToCart } = useCart();
   const { user } = useAuth();
   const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
-  
+
   const isBuyNowRef = !!location.state?.buyNowItem;
-  
+
   const [checkoutItems, setCheckoutItems] = useState<CartItem[]>(
     location.state?.buyNowItem ? [location.state.buyNowItem] : cartItems
   );
@@ -57,7 +58,7 @@ const Checkout = () => {
 
   const totalQuantity = checkoutItems.reduce((acc, item) => acc + (item.quantity || 1), 0);
   const subtotal = checkoutItems.reduce((acc, item) => acc + (item.price * (item.quantity || 1)), 0);
-  
+
   const packagingFee = checkoutItems.length > 0 ? totalQuantity * 99 : 0;
   const deliveryFee = checkoutItems.length > 0 ? 99 : 0;
   const totalAmount = subtotal + packagingFee + deliveryFee;
@@ -120,7 +121,7 @@ const Checkout = () => {
       try {
         const parsedAddresses = JSON.parse(saved);
         setSavedAddresses(parsedAddresses);
-        
+
         // Auto-fill form data if available and no state data was passed
         if (parsedAddresses && parsedAddresses.length > 0 && !location.state?.formData?.mobile) {
           setFormData(prev => ({
@@ -149,10 +150,10 @@ const Checkout = () => {
         try {
           const baseUrl = import.meta.env.DEV ? "http://localhost:5001" : getApiBaseUrl();
           const res = await fetch(`${baseUrl}/api/pincode/${formData.pincode}`);
-          
+
           if (!res.ok) {
-             const errorData = await res.json();
-             throw new Error(errorData.error || "Failed to fetch pincode details");
+            const errorData = await res.json();
+            throw new Error(errorData.error || "Failed to fetch pincode details");
           }
           const data = await res.json();
           if (data && data.length > 0 && data[0].Status === "Success") {
@@ -161,27 +162,27 @@ const Checkout = () => {
             setFormData((prev) => ({
               ...prev,
               state: firstPostOffice.State,
-              city: firstPostOffice.District, 
+              city: firstPostOffice.District,
             }));
             const uniqueCities = Array.from(new Set(postOffices.map((po: any) => po.District))) as string[];
             setCitySuggestions(uniqueCities);
           } else {
-             setPincodeError("Invalid Pincode");
-             setFormData(prev => ({...prev, state: "", city: ""}));
-             setCitySuggestions([]);
+            setPincodeError("Invalid Pincode");
+            setFormData(prev => ({ ...prev, state: "", city: "" }));
+            setCitySuggestions([]);
           }
         } catch (error: any) {
-           console.error("Error fetching pincode:", error);
-           setPincodeError(error.message || "Failed to fetch location details");
-           setFormData(prev => ({...prev, state: "", city: ""}));
-           setCitySuggestions([]);
+          console.error("Error fetching pincode:", error);
+          setPincodeError(error.message || "Failed to fetch location details");
+          setFormData(prev => ({ ...prev, state: "", city: "" }));
+          setCitySuggestions([]);
         } finally {
           setIsFetchingLocation(false);
         }
       } else {
-         setFormData(prev => ({...prev, state: "", city: ""}));
-         setPincodeError("");
-         setCitySuggestions([]);
+        setFormData(prev => ({ ...prev, state: "", city: "" }));
+        setPincodeError("");
+        setCitySuggestions([]);
       }
     };
     fetchPincodeDetails();
@@ -243,7 +244,7 @@ const Checkout = () => {
                 // Save Address for next time
                 const updatedAddresses = [formData, ...savedAddresses.filter(a => a.mobile !== formData.mobile)].slice(0, 3);
                 localStorage.setItem("namandarshan_saved_addresses", JSON.stringify(updatedAddresses));
-                
+
                 // If it was a cart checkout, clear cart
                 if (!isBuyNowRef) {
                   clearCart();
@@ -282,7 +283,7 @@ const Checkout = () => {
       };
 
       const rzp = new (window as any).Razorpay(options);
-      
+
       rzp.on('payment.failed', function (response: any) {
         toast.error(`Payment failed: ${response.error.description}`);
       });
@@ -295,13 +296,39 @@ const Checkout = () => {
   };
 
   const processOrder = async () => {
+    if (!formData.name.trim()) {
+      toast.error("Please enter your full name.");
+      setCheckoutStep(1);
+      return;
+    }
+    if (!isValidEmail(formData.email, false)) {
+      toast.error("Please enter a valid email address.");
+      setCheckoutStep(1);
+      return;
+    }
+    if (!isValidPhoneNumber(formData.mobile, true)) {
+      toast.error("Please enter a valid mobile number.");
+      setCheckoutStep(1);
+      return;
+    }
+    if (!formData.pincode.trim() || formData.pincode.length !== 6) {
+      toast.error("Please enter a valid 6-digit pincode.");
+      setCheckoutStep(1);
+      return;
+    }
+    if (!formData.city.trim() || !formData.state.trim() || !formData.address.trim()) {
+      toast.error("Please complete your delivery address.");
+      setCheckoutStep(1);
+      return;
+    }
+
     setIsLoading(true);
 
     const orderData = {
       type: "prasadam",
       serviceId: checkoutItems[0].id,
-      serviceName: isBuyNowRef 
-        ? checkoutItems[0].title 
+      serviceName: isBuyNowRef
+        ? checkoutItems[0].title
         : checkoutItems.map(item => item.title).join(" + "),
       userDetails: {
         name: formData.name,
@@ -315,7 +342,7 @@ const Checkout = () => {
       },
       bookingDetails: {
         prasadamId: checkoutItems[0].id,
-        quantity: totalQuantity, 
+        quantity: totalQuantity,
       },
     };
     localStorage.setItem("phoneNumber", formData.mobile);
@@ -326,10 +353,10 @@ const Checkout = () => {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(orderData),
       });
-      
+
       if (res.ok) {
         const prasadamRes = await res.json();
-        
+
         const packageData = {
           name: prasadamRes.userDetails.name,
           phoneNumber: prasadamRes.userDetails.mobile,
@@ -339,7 +366,7 @@ const Checkout = () => {
             serviceId: prasadamRes._id,
             serviceType: "prasadam",
             quantity: totalQuantity,
-            pricing: { ...prasadamRes.pricing, totalAmount }, 
+            pricing: { ...prasadamRes.pricing, totalAmount },
             serviceName: prasadamRes.serviceName,
           },
         };
@@ -351,7 +378,7 @@ const Checkout = () => {
           },
           body: JSON.stringify(packageData),
         });
-        
+
         if (packageRes.ok) {
           const packageResult = await packageRes.json();
           toast.success("Order confirmed! Initializing payment...");
@@ -361,14 +388,14 @@ const Checkout = () => {
             headers: {
               "Content-Type": "application/json",
             },
-            body: JSON.stringify({ amount: totalAmount }), 
+            body: JSON.stringify({ amount: totalAmount }),
           });
 
           if (paymentRes.ok) {
-             const paymentData = await paymentRes.json();
-             handlePayment(paymentData.razorpayOrderId, totalAmount, prasadamRes._id);
+            const paymentData = await paymentRes.json();
+            handlePayment(paymentData.razorpayOrderId, totalAmount, prasadamRes._id);
           } else {
-             toast.error("Failed to initialize payment gateway.");
+            toast.error("Failed to initialize payment gateway.");
           }
         }
       } else {
@@ -388,7 +415,7 @@ const Checkout = () => {
       setIsLoginModalOpen(true);
       return;
     }
-    
+
     processOrder();
   };
 
@@ -410,11 +437,11 @@ const Checkout = () => {
           </div>
 
           <div className="grid lg:grid-cols-12 gap-8 lg:gap-12">
-            
+
             {/* Left Side: Suggestions / Info */}
             <div className="lg:col-span-4 order-2 lg:order-1 hidden md:block">
               <div className="sticky top-48 space-y-6">
-                
+
                 {/* Suggested Prasadams Box */}
                 {suggestedPrasadams.length > 0 && (
                   <div className="bg-white/80 backdrop-blur-xl rounded-[2rem] shadow-xl p-8 border border-white/50">
@@ -429,8 +456,8 @@ const Checkout = () => {
                             <p className="font-bold text-stone-900 text-sm leading-tight line-clamp-3">{sp.title}</p>
                             <p className="text-orange-600 font-bold text-sm mt-1">₹501</p>
                           </div>
-                          <Button 
-                            size="sm" 
+                          <Button
+                            size="sm"
                             onClick={() => {
                               const newItem = {
                                 id: sp.id || sp._id,
@@ -443,7 +470,7 @@ const Checkout = () => {
                               addToCart(newItem);
                               setCheckoutItems(prev => [...prev, newItem]);
                               toast.success(`Added ${sp.title} to your order`);
-                            }} 
+                            }}
                             className="rounded-xl bg-orange-100 text-orange-700 hover:bg-orange-200 shrink-0 mt-0.5"
                           >
                             Add
@@ -458,7 +485,7 @@ const Checkout = () => {
                   <h3 className="font-display text-2xl font-bold text-stone-900 mb-8 border-b border-stone-100 pb-4">
                     Why Naman Darshan?
                   </h3>
-                  
+
                   <div className="space-y-6">
                     <div className="flex gap-4 items-start">
                       <div className="w-12 h-12 rounded-full bg-orange-100 flex items-center justify-center shrink-0">
@@ -503,247 +530,275 @@ const Checkout = () => {
             {/* Right Side: Checkout Form */}
             <div className="lg:col-span-8 order-1 lg:order-2">
               <div className="bg-white/90 backdrop-blur-xl rounded-[2rem] shadow-2xl border border-white/50 overflow-hidden ring-1 ring-stone-900/5">
-            <Accordion type="single" value={`item-${checkoutStep}`} onValueChange={(v) => setCheckoutStep(Number(v.split("-")[1]))} className="w-full">
-              
-              {/* Step 1: Address */}
-              <AccordionItem value="item-1" className="border-b border-stone-100/80">
-                <AccordionTrigger className="px-6 md:px-10 py-8 hover:bg-orange-50/30 transition-all [&[data-state=open]]:bg-orange-50/50 [&[data-state=open]]:border-b [&[data-state=open]]:border-orange-100 group">
-                  <div className="flex items-center gap-4">
-                    <span className="w-8 h-8 rounded-full bg-gradient-to-r from-orange-500 to-orange-600 text-white flex items-center justify-center font-bold shadow-md group-hover:scale-110 transition-transform">1</span>
-                    <h2 className="text-xl font-bold text-stone-900 group-hover:text-orange-700 transition-colors">Verify your details</h2>
-                  </div>
-                </AccordionTrigger>
-                <AccordionContent>
-                  <div className="p-6 md:p-10 bg-white">
-                    
-                    {savedAddresses.length > 0 && (
-                      <div className="mb-10">
-                        <h3 className="text-sm font-bold text-stone-500 uppercase tracking-widest mb-4 flex items-center gap-2">
-                          <MapPin className="w-4 h-4 text-orange-400" />
-                          Saved Addresses
-                        </h3>
-                        <div className="grid md:grid-cols-2 gap-4">
-                          {savedAddresses.map((addr, idx) => (
-                            <div key={idx} className="relative group p-5 border-2 border-stone-100 bg-stone-50/50 rounded-2xl hover:border-orange-400 hover:bg-orange-50/30 hover:shadow-lg transition-all transform hover:-translate-y-1">
-                              <div onClick={() => selectAddress(addr)} className="cursor-pointer flex items-start gap-4 pr-6">
-                                <div className="p-2 bg-white rounded-full shadow-sm group-hover:text-orange-500 text-stone-400 transition-colors">
-                                  <MapPin className="w-5 h-5" />
-                                </div>
-                                <div>
-                                  <p className="font-bold text-stone-900">{addr.name}</p>
-                                  <p className="text-stone-600 text-sm mt-1">{addr.address}</p>
-                                  <p className="text-stone-600 text-sm">{addr.city}, {addr.state} - {addr.pincode}</p>
-                                  <p className="text-stone-500 text-sm mt-2 font-medium flex items-center gap-2">
-                                    <span className="w-2 h-2 rounded-full bg-green-500"></span> {addr.mobile}
-                                  </p>
-                                </div>
-                              </div>
-                              <button
-                                type="button"
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  const updated = savedAddresses.filter((_, i) => i !== idx);
-                                  setSavedAddresses(updated);
-                                  localStorage.setItem("namandarshan_saved_addresses", JSON.stringify(updated));
-                                }}
-                                className="absolute top-4 right-4 p-2 text-stone-300 hover:text-red-500 hover:bg-red-50 rounded-full transition-all z-10 opacity-0 group-hover:opacity-100 focus:opacity-100"
-                                title="Delete Address"
-                              >
-                                <Trash2 className="w-4 h-4" />
-                              </button>
-                            </div>
-                          ))}
-                        </div>
-                        <div className="relative my-8">
-                          <div className="absolute inset-0 flex items-center"><div className="w-full border-t border-stone-200"></div></div>
-                          <div className="relative flex justify-center text-sm"><span className="px-4 bg-white text-stone-400 font-medium">OR ADD NEW ADDRESS</span></div>
-                        </div>
+                <Accordion type="single" value={`item-${checkoutStep}`} onValueChange={(v) => setCheckoutStep(Number(v.split("-")[1]))} className="w-full">
+
+                  {/* Step 1: Address */}
+                  <AccordionItem value="item-1" className="border-b border-stone-100/80">
+                    <AccordionTrigger className="px-6 md:px-10 py-8 hover:bg-orange-50/30 transition-all [&[data-state=open]]:bg-orange-50/50 [&[data-state=open]]:border-b [&[data-state=open]]:border-orange-100 group">
+                      <div className="flex items-center gap-4">
+                        <span className="w-8 h-8 rounded-full bg-gradient-to-r from-orange-500 to-orange-600 text-white flex items-center justify-center font-bold shadow-md group-hover:scale-110 transition-transform">1</span>
+                        <h2 className="text-xl font-bold text-stone-900 group-hover:text-orange-700 transition-colors">Verify your details</h2>
                       </div>
-                    )}
+                    </AccordionTrigger>
+                    <AccordionContent>
+                      <div className="p-6 md:p-10 bg-white">
 
-                    <form className="space-y-6">
-                      <div className="grid md:grid-cols-2 gap-6">
-                        <div className="space-y-2 group">
-                          <Label htmlFor="name" className="text-stone-700 font-semibold group-focus-within:text-orange-600 transition-colors">Full Name *</Label>
-                          <Input id="name" value={formData.name} onChange={handleInputChange} required className="h-14 rounded-2xl bg-stone-50/50 border-stone-200 focus-visible:ring-orange-500 focus-visible:border-orange-500 transition-all shadow-sm" placeholder="John Doe" />
-                        </div>
-                        <div className="space-y-2 group">
-                          <Label htmlFor="email" className="text-stone-700 font-semibold group-focus-within:text-orange-600 transition-colors">Email *</Label>
-                          <Input id="email" type="email" value={formData.email} onChange={handleInputChange} required className="h-14 rounded-2xl bg-stone-50/50 border-stone-200 focus-visible:ring-orange-500 focus-visible:border-orange-500 transition-all shadow-sm" placeholder="john@example.com" />
-                        </div>
-                      </div>
-
-                      <div className="grid md:grid-cols-2 gap-6">
-                        <div className="space-y-2 group">
-                          <Label htmlFor="mobile" className="text-stone-700 font-semibold group-focus-within:text-orange-600 transition-colors">Mobile Number *</Label>
-                          <Input id="mobile" value={formData.mobile} onChange={handleInputChange} required className="h-14 rounded-2xl bg-stone-50/50 border-stone-200 focus-visible:ring-orange-500 focus-visible:border-orange-500 transition-all shadow-sm" placeholder="9876543210" maxLength={10} />
-                        </div>
-                        <div className="space-y-2 group relative">
-                          <Label htmlFor="pincode" className="text-stone-700 font-semibold group-focus-within:text-orange-600 transition-colors">Pincode *</Label>
-                          <div className="relative">
-                            <Input id="pincode" value={formData.pincode} onChange={handleInputChange} required className="h-14 rounded-2xl bg-stone-50/50 border-stone-200 focus-visible:ring-orange-500 focus-visible:border-orange-500 transition-all shadow-sm" placeholder="110001" maxLength={6} />
-                            {isFetchingLocation && <Loader2 className="w-5 h-5 animate-spin absolute right-4 top-4 text-orange-500" />}
-                          </div>
-                          {pincodeError && <p className="text-red-500 text-xs mt-1 absolute -bottom-5">{pincodeError}</p>}
-                        </div>
-                      </div>
-
-                      <div className="grid md:grid-cols-2 gap-6">
-                        <div className="space-y-2 group">
-                          <Label htmlFor="city" className="text-stone-700 font-semibold group-focus-within:text-orange-600 transition-colors">City *</Label>
-                          <div className="relative">
-                             <Input id="city" value={formData.city} onChange={handleInputChange} onFocus={() => setIsCityDropdownOpen(true)} onBlur={() => setTimeout(() => setIsCityDropdownOpen(false), 200)} required className="h-14 rounded-2xl bg-stone-50/50 border-stone-200 focus-visible:ring-orange-500 focus-visible:border-orange-500 transition-all shadow-sm" placeholder="Enter City" />
-                             {isCityDropdownOpen && citySuggestions.length > 0 && (
-                                <ul className="absolute z-10 w-full mt-2 bg-white/90 backdrop-blur-md border border-stone-100 rounded-2xl shadow-xl max-h-40 overflow-y-auto">
-                                   {citySuggestions.map((city, index) => (
-                                      <li key={index} className="px-4 py-3 hover:bg-orange-50 cursor-pointer transition-colors" onMouseDown={() => { setFormData(prev => ({...prev, city})); setIsCityDropdownOpen(false); }}>{city}</li>
-                                   ))}
-                                </ul>
-                             )}
-                          </div>
-                        </div>
-                        
-                         <div className="space-y-2 group relative">
-                          <Label htmlFor="state" className="text-stone-700 font-semibold group-focus-within:text-orange-600 transition-colors">State *</Label>
-                          <div className="relative">
-                            <Input id="state" value={formData.state} onChange={(e) => { handleInputChange(e); setStateSearchQuery(e.target.value); setIsStateDropdownOpen(true); }} onFocus={() => { setIsStateDropdownOpen(true); setStateSearchQuery(""); }} onBlur={() => setTimeout(() => setIsStateDropdownOpen(false), 200)} required className="h-14 rounded-2xl bg-stone-50/50 border-stone-200 focus-visible:ring-orange-500 focus-visible:border-orange-500 transition-all shadow-sm" placeholder="Select State ▼" />
-                            {isStateDropdownOpen && (
-                                <ul className="absolute z-10 w-full mt-2 bg-white/90 backdrop-blur-md border border-stone-100 rounded-2xl shadow-xl max-h-48 overflow-y-auto">
-                                   {indianStates.filter(state => state.toLowerCase().includes(stateSearchQuery.toLowerCase())).map((state, index) => (
-                                      <li key={index} className="px-4 py-3 hover:bg-orange-50 cursor-pointer transition-colors" onMouseDown={() => { setFormData(prev => ({...prev, state})); setIsStateDropdownOpen(false); }}>{state}</li>
-                                   ))}
-                                   {indianStates.filter(state => state.toLowerCase().includes(stateSearchQuery.toLowerCase())).length === 0 && (
-                                      <li className="px-4 py-3 text-stone-500 text-center">No states found</li>
-                                   )}
-                                </ul>
-                             )}
-                          </div>
-                        </div>
-                      </div>
-
-                      <div className="space-y-2 group">
-                        <Label htmlFor="address" className="text-stone-700 font-semibold group-focus-within:text-orange-600 transition-colors">Detailed Address *</Label>
-                        <Textarea 
-                          id="address" 
-                          value={formData.address} 
-                          onChange={(e) => {
-                            handleInputChange(e);
-                            e.target.style.height = "auto";
-                            e.target.style.height = e.target.scrollHeight + "px";
-                          }} 
-                          required 
-                          className="min-h-[56px] py-4 rounded-2xl bg-stone-50/50 border-stone-200 focus-visible:ring-orange-500 focus-visible:border-orange-500 transition-all shadow-sm resize-none overflow-hidden" 
-                          placeholder="House No, Street, Landmark" 
-                        />
-                        <div className="pt-1 flex items-center gap-2">
-                          <input
-                            type="checkbox"
-                            id="saveAddress"
-                            checked={saveAddress}
-                            onChange={(e) => setSaveAddress(e.target.checked)}
-                            className="w-4 h-4 text-orange-600 rounded border-stone-300 focus:ring-orange-500 cursor-pointer"
-                          />
-                          <label htmlFor="saveAddress" className="text-sm font-medium text-stone-700 cursor-pointer select-none">
-                              Save this address for future orders
-                            </label>
-                          </div>
-                        </div>
-
-                      <div className="pt-6">
-                        <Button 
-                          type="button" 
-                          onClick={() => {
-                            if (saveAddress) {
-                              const newAddresses = [formData, ...savedAddresses.filter(a => a.address !== formData.address || a.pincode !== formData.pincode)];
-                              setSavedAddresses(newAddresses);
-                              localStorage.setItem("namandarshan_saved_addresses", JSON.stringify(newAddresses));
-                            }
-                            setCheckoutStep(2);
-                          }} 
-                          disabled={!formData.name || !formData.mobile || !formData.pincode || !formData.address || !formData.city || !formData.state} 
-                          className="w-full h-14 rounded-2xl bg-orange-600 text-white text-lg font-bold hover:bg-orange-700 hover:shadow-lg hover:shadow-orange-500/30 transition-all disabled:bg-stone-300 disabled:shadow-none hover:-translate-y-1"
-                        >
-                          Continue to Summary
-                        </Button>
-                      </div>
-                    </form>
-                  </div>
-                </AccordionContent>
-              </AccordionItem>
-
-              {/* Step 2: Order Summary & Payment */}
-              <AccordionItem value="item-2" className="border-b-0">
-                <AccordionTrigger className="px-6 md:px-10 py-8 hover:bg-orange-50/30 transition-all [&[data-state=open]]:bg-orange-50/50 group">
-                  <div className="flex items-center gap-4">
-                    <span className="w-8 h-8 rounded-full bg-gradient-to-r from-orange-500 to-orange-600 text-white flex items-center justify-center font-bold shadow-md group-hover:scale-110 transition-transform">2</span>
-                    <h2 className="text-xl font-bold text-stone-900 group-hover:text-orange-700 transition-colors">Order Summary & Payment</h2>
-                  </div>
-                </AccordionTrigger>
-                <AccordionContent>
-                  <div className="p-6 md:p-10 bg-white">
-                    <form onSubmit={handleSubmit} className="space-y-8">
-                      
-                      <div className="bg-stone-50/50 rounded-[1.5rem] p-6 border-2 border-stone-100 space-y-6">
-                        <div className="space-y-4">
-                          {checkoutItems.map((item, idx) => (
-                             <div key={idx} className="flex justify-between items-start border-b border-stone-200/60 pb-4">
-                               <div className="flex gap-4">
-                                  <img src={item.image} alt={item.title} className="w-16 h-16 rounded-xl object-cover shadow-sm" />
-                                  <div>
-                                    <p className="font-bold text-stone-900 text-lg leading-tight">{item.title}</p>
-                                    <p className="text-sm text-stone-500 mt-1 font-medium bg-white px-2 py-0.5 rounded-full inline-block border border-stone-200">Qty: {item.quantity}</p>
+                        {savedAddresses.length > 0 && (
+                          <div className="mb-10">
+                            <h3 className="text-sm font-bold text-stone-500 uppercase tracking-widest mb-4 flex items-center gap-2">
+                              <MapPin className="w-4 h-4 text-orange-400" />
+                              Saved Addresses
+                            </h3>
+                            <div className="grid md:grid-cols-2 gap-4">
+                              {savedAddresses.map((addr, idx) => (
+                                <div key={idx} className="relative group p-5 border-2 border-stone-100 bg-stone-50/50 rounded-2xl hover:border-orange-400 hover:bg-orange-50/30 hover:shadow-lg transition-all transform hover:-translate-y-1">
+                                  <div onClick={() => selectAddress(addr)} className="cursor-pointer flex items-start gap-4 pr-6">
+                                    <div className="p-2 bg-white rounded-full shadow-sm group-hover:text-orange-500 text-stone-400 transition-colors">
+                                      <MapPin className="w-5 h-5" />
+                                    </div>
+                                    <div>
+                                      <p className="font-bold text-stone-900">{addr.name}</p>
+                                      <p className="text-stone-600 text-sm mt-1">{addr.address}</p>
+                                      <p className="text-stone-600 text-sm">{addr.city}, {addr.state} - {addr.pincode}</p>
+                                      <p className="text-stone-500 text-sm mt-2 font-medium flex items-center gap-2">
+                                        <span className="w-2 h-2 rounded-full bg-green-500"></span> {addr.mobile}
+                                      </p>
+                                    </div>
                                   </div>
-                               </div>
-                               <p className="font-bold text-stone-900 text-lg">₹{item.price * item.quantity}</p>
-                             </div>
-                          ))}
-                        </div>
-                        
-                        <div className="space-y-3 pt-2 px-2">
-                          <div className="flex justify-between text-stone-600 font-medium">
-                            <span>Prasadam Offerings ({totalQuantity} x ₹501)</span>
-                            <span className="text-stone-800">₹{501 * totalQuantity}</span>
+                                  <button
+                                    type="button"
+                                    onClick={(e) => {
+                                      e.stopPropagation();
+                                      const updated = savedAddresses.filter((_, i) => i !== idx);
+                                      setSavedAddresses(updated);
+                                      localStorage.setItem("namandarshan_saved_addresses", JSON.stringify(updated));
+                                    }}
+                                    className="absolute top-4 right-4 p-2 text-stone-300 hover:text-red-500 hover:bg-red-50 rounded-full transition-all z-10 opacity-0 group-hover:opacity-100 focus:opacity-100"
+                                    title="Delete Address"
+                                  >
+                                    <Trash2 className="w-4 h-4" />
+                                  </button>
+                                </div>
+                              ))}
+                            </div>
+                            <div className="relative my-8">
+                              <div className="absolute inset-0 flex items-center"><div className="w-full border-t border-stone-200"></div></div>
+                              <div className="relative flex justify-center text-sm"><span className="px-4 bg-white text-stone-400 font-medium">OR ADD NEW ADDRESS</span></div>
+                            </div>
                           </div>
-                          <div className="flex justify-between text-stone-600 font-medium">
-                            <span>Packaging & Handling</span>
-                            <span className="text-stone-800">₹{packagingFee}</span>
-                          </div>
-                          <div className="flex justify-between text-stone-600 font-medium">
-                            <span>Delivery Fee</span>
-                            <span className="text-stone-800">₹{deliveryFee}</span>
-                          </div>
-                        </div>
+                        )}
 
-                        <div className="border-t-2 border-stone-200/60 pt-6 px-2 flex justify-between items-center">
-                          <span className="font-bold text-stone-900 text-xl">Total Payable</span>
-                          <span className="font-extrabold text-3xl text-transparent bg-clip-text bg-gradient-to-r from-orange-600 to-red-600">₹{totalAmount}</span>
-                        </div>
-                        <div className="bg-orange-50/50 border border-orange-200/60 rounded-2xl p-5 flex gap-4 text-orange-900 text-sm items-start">
-                          <input type="checkbox" id="terms-confirm" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} className="mt-1 w-5 h-5 rounded text-orange-600 focus:ring-orange-500 transition-transform hover:scale-110 cursor-pointer" />
-                          <label htmlFor="terms-confirm" className="leading-relaxed cursor-pointer font-medium">
-                            By ticking, you are confirming that you have read, understood, and agree to our <Link to="/termsandconditionprasadam" target="_blank" className="underline font-bold text-orange-700 hover:text-orange-900 transition-colors">Terms and Conditions</Link>.
-                          </label>
-                        </div>
+                        <form className="space-y-6">
+                          <div className="grid md:grid-cols-2 gap-6">
+                            <div className="space-y-2 group">
+                              <Label htmlFor="name" className="text-stone-700 font-semibold group-focus-within:text-orange-600 transition-colors">Full Name *</Label>
+                              <Input id="name" value={formData.name} onChange={handleInputChange} required className="h-14 rounded-2xl bg-stone-50/50 border-stone-200 focus-visible:ring-orange-500 focus-visible:border-orange-500 transition-all shadow-sm" placeholder="John Doe" />
+                            </div>
+                            <div className="space-y-2 group">
+                              <Label htmlFor="email" className="text-stone-700 font-semibold group-focus-within:text-orange-600 transition-colors">Email (Optional)</Label>
+                              <Input id="email" type="email" value={formData.email} onChange={handleInputChange} className="h-14 rounded-2xl bg-stone-50/50 border-stone-200 focus-visible:ring-orange-500 focus-visible:border-orange-500 transition-all shadow-sm" placeholder="john@example.com" />
+                            </div>
+                          </div>
+
+                          <div className="grid md:grid-cols-2 gap-6">
+                            <div className="space-y-2 group">
+                              <Label htmlFor="mobile" className="text-stone-700 font-semibold group-focus-within:text-orange-600 transition-colors">Mobile Number *</Label>
+                              <Input id="mobile" type="tel" value={formData.mobile} onChange={handleInputChange} required className="h-14 rounded-2xl bg-stone-50/50 border-stone-200 focus-visible:ring-orange-500 focus-visible:border-orange-500 transition-all shadow-sm" placeholder="+91 98765 43210" />
+                            </div>
+                            <div className="space-y-2 group relative">
+                              <Label htmlFor="pincode" className="text-stone-700 font-semibold group-focus-within:text-orange-600 transition-colors">Pincode *</Label>
+                              <div className="relative">
+                                <Input id="pincode" value={formData.pincode} onChange={handleInputChange} required className="h-14 rounded-2xl bg-stone-50/50 border-stone-200 focus-visible:ring-orange-500 focus-visible:border-orange-500 transition-all shadow-sm" placeholder="110001" maxLength={6} />
+                                {isFetchingLocation && <Loader2 className="w-5 h-5 animate-spin absolute right-4 top-4 text-orange-500" />}
+                              </div>
+                              {pincodeError && <p className="text-red-500 text-xs mt-1 absolute -bottom-5">{pincodeError}</p>}
+                            </div>
+                          </div>
+
+                          <div className="grid md:grid-cols-2 gap-6">
+                            <div className="space-y-2 group">
+                              <Label htmlFor="city" className="text-stone-700 font-semibold group-focus-within:text-orange-600 transition-colors">City *</Label>
+                              <div className="relative">
+                                <Input id="city" value={formData.city} onChange={handleInputChange} onFocus={() => setIsCityDropdownOpen(true)} onBlur={() => setTimeout(() => setIsCityDropdownOpen(false), 200)} required className="h-14 rounded-2xl bg-stone-50/50 border-stone-200 focus-visible:ring-orange-500 focus-visible:border-orange-500 transition-all shadow-sm" placeholder="Enter City" />
+                                {isCityDropdownOpen && citySuggestions.length > 0 && (
+                                  <ul className="absolute z-10 w-full mt-2 bg-white/90 backdrop-blur-md border border-stone-100 rounded-2xl shadow-xl max-h-40 overflow-y-auto">
+                                    {citySuggestions.map((city, index) => (
+                                      <li key={index} className="px-4 py-3 hover:bg-orange-50 cursor-pointer transition-colors" onMouseDown={() => { setFormData(prev => ({ ...prev, city })); setIsCityDropdownOpen(false); }}>{city}</li>
+                                    ))}
+                                  </ul>
+                                )}
+                              </div>
+                            </div>
+
+                            <div className="space-y-2 group relative">
+                              <Label htmlFor="state" className="text-stone-700 font-semibold group-focus-within:text-orange-600 transition-colors">State *</Label>
+                              <div className="relative">
+                                <Input id="state" value={formData.state} onChange={(e) => { handleInputChange(e); setStateSearchQuery(e.target.value); setIsStateDropdownOpen(true); }} onFocus={() => { setIsStateDropdownOpen(true); setStateSearchQuery(""); }} onBlur={() => setTimeout(() => setIsStateDropdownOpen(false), 200)} required className="h-14 rounded-2xl bg-stone-50/50 border-stone-200 focus-visible:ring-orange-500 focus-visible:border-orange-500 transition-all shadow-sm" placeholder="Select State ▼" />
+                                {isStateDropdownOpen && (
+                                  <ul className="absolute z-10 w-full mt-2 bg-white/90 backdrop-blur-md border border-stone-100 rounded-2xl shadow-xl max-h-48 overflow-y-auto">
+                                    {indianStates.filter(state => state.toLowerCase().includes(stateSearchQuery.toLowerCase())).map((state, index) => (
+                                      <li key={index} className="px-4 py-3 hover:bg-orange-50 cursor-pointer transition-colors" onMouseDown={() => { setFormData(prev => ({ ...prev, state })); setIsStateDropdownOpen(false); }}>{state}</li>
+                                    ))}
+                                    {indianStates.filter(state => state.toLowerCase().includes(stateSearchQuery.toLowerCase())).length === 0 && (
+                                      <li className="px-4 py-3 text-stone-500 text-center">No states found</li>
+                                    )}
+                                  </ul>
+                                )}
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-2 group">
+                            <Label htmlFor="address" className="text-stone-700 font-semibold group-focus-within:text-orange-600 transition-colors">Detailed Address *</Label>
+                            <Textarea
+                              id="address"
+                              value={formData.address}
+                              onChange={(e) => {
+                                handleInputChange(e);
+                                e.target.style.height = "auto";
+                                e.target.style.height = e.target.scrollHeight + "px";
+                              }}
+                              required
+                              className="min-h-[56px] py-4 rounded-2xl bg-stone-50/50 border-stone-200 focus-visible:ring-orange-500 focus-visible:border-orange-500 transition-all shadow-sm resize-none overflow-hidden"
+                              placeholder="House No, Street, Landmark"
+                            />
+                            <div className="pt-1 flex items-center gap-2">
+                              <input
+                                type="checkbox"
+                                id="saveAddress"
+                                checked={saveAddress}
+                                onChange={(e) => setSaveAddress(e.target.checked)}
+                                className="w-4 h-4 text-orange-600 rounded border-stone-300 focus:ring-orange-500 cursor-pointer"
+                              />
+                              <label htmlFor="saveAddress" className="text-sm font-medium text-stone-700 cursor-pointer select-none">
+                                Save this address for future orders
+                              </label>
+                            </div>
+                          </div>
+
+                          <div className="pt-6">
+                            <Button
+                              type="button"
+                              onClick={() => {
+                                if (!formData.name.trim()) {
+                                  toast.error("Please enter your full name.");
+                                  return;
+                                }
+                                if (!isValidEmail(formData.email, false)) {
+                                  toast.error("Please enter a valid email address.");
+                                  return;
+                                }
+                                if (!isValidPhoneNumber(formData.mobile, true)) {
+                                  toast.error("Please enter a valid mobile number.");
+                                  return;
+                                }
+                                if (!formData.pincode.trim() || formData.pincode.length !== 6) {
+                                  toast.error("Please enter a valid 6-digit pincode.");
+                                  return;
+                                }
+                                if (!formData.city.trim()) {
+                                  toast.error("Please enter your city.");
+                                  return;
+                                }
+                                if (!formData.state.trim()) {
+                                  toast.error("Please select your state.");
+                                  return;
+                                }
+                                if (!formData.address.trim()) {
+                                  toast.error("Please enter your detailed address.");
+                                  return;
+                                }
+                                if (saveAddress) {
+                                  const newAddresses = [formData, ...savedAddresses.filter(a => a.address !== formData.address || a.pincode !== formData.pincode)];
+                                  setSavedAddresses(newAddresses);
+                                  localStorage.setItem("namandarshan_saved_addresses", JSON.stringify(newAddresses));
+                                }
+                                setCheckoutStep(2);
+                              }}
+                              disabled={!formData.name.trim() || !formData.mobile.trim() || !formData.pincode.trim() || !formData.address.trim() || !formData.city.trim() || !formData.state.trim()}
+                              className="w-full h-14 rounded-2xl bg-orange-600 text-white text-lg font-bold hover:bg-orange-700 hover:shadow-lg hover:shadow-orange-500/30 transition-all disabled:bg-stone-300 disabled:shadow-none hover:-translate-y-1"
+                            >
+                              Continue to Summary
+                            </Button>
+                          </div>
+                        </form>
                       </div>
+                    </AccordionContent>
+                  </AccordionItem>
 
-                      <Button type="submit" disabled={isLoading || !agreed} className="w-full h-16 rounded-2xl text-xl font-bold bg-gradient-to-r from-orange-600 to-red-600 hover:from-orange-700 hover:to-red-700 text-white shadow-xl shadow-orange-500/30 transition-all hover:-translate-y-1 hover:shadow-2xl hover:shadow-orange-500/40 disabled:opacity-50 disabled:shadow-none disabled:transform-none">
-                        {isLoading ? <><Loader2 className="mr-3 h-6 w-6 animate-spin" /> Processing...</> : "Proceed to buy"}
-                      </Button>
-                    </form>
-                  </div>
-                </AccordionContent>
-              </AccordionItem>
-            </Accordion>
-          </div>
+                  {/* Step 2: Order Summary & Payment */}
+                  <AccordionItem value="item-2" className="border-b-0">
+                    <AccordionTrigger className="px-6 md:px-10 py-8 hover:bg-orange-50/30 transition-all [&[data-state=open]]:bg-orange-50/50 group">
+                      <div className="flex items-center gap-4">
+                        <span className="w-8 h-8 rounded-full bg-gradient-to-r from-orange-500 to-orange-600 text-white flex items-center justify-center font-bold shadow-md group-hover:scale-110 transition-transform">2</span>
+                        <h2 className="text-xl font-bold text-stone-900 group-hover:text-orange-700 transition-colors">Order Summary & Payment</h2>
+                      </div>
+                    </AccordionTrigger>
+                    <AccordionContent>
+                      <div className="p-6 md:p-10 bg-white">
+                        <form onSubmit={handleSubmit} className="space-y-8">
+
+                          <div className="bg-stone-50/50 rounded-[1.5rem] p-6 border-2 border-stone-100 space-y-6">
+                            <div className="space-y-4">
+                              {checkoutItems.map((item, idx) => (
+                                <div key={idx} className="flex justify-between items-start border-b border-stone-200/60 pb-4">
+                                  <div className="flex gap-4">
+                                    <img src={item.image} alt={item.title} className="w-16 h-16 rounded-xl object-cover shadow-sm" />
+                                    <div>
+                                      <p className="font-bold text-stone-900 text-lg leading-tight">{item.title}</p>
+                                      <p className="text-sm text-stone-500 mt-1 font-medium bg-white px-2 py-0.5 rounded-full inline-block border border-stone-200">Qty: {item.quantity}</p>
+                                    </div>
+                                  </div>
+                                  <p className="font-bold text-stone-900 text-lg">₹{item.price * item.quantity}</p>
+                                </div>
+                              ))}
+                            </div>
+
+                            <div className="space-y-3 pt-2 px-2">
+                              <div className="flex justify-between text-stone-600 font-medium">
+                                <span>Prasadam Offerings ({totalQuantity} x ₹501)</span>
+                                <span className="text-stone-800">₹{501 * totalQuantity}</span>
+                              </div>
+                              <div className="flex justify-between text-stone-600 font-medium">
+                                <span>Packaging & Handling</span>
+                                <span className="text-stone-800">₹{packagingFee}</span>
+                              </div>
+                              <div className="flex justify-between text-stone-600 font-medium">
+                                <span>Delivery Fee</span>
+                                <span className="text-stone-800">₹{deliveryFee}</span>
+                              </div>
+                            </div>
+
+                            <div className="border-t-2 border-stone-200/60 pt-6 px-2 flex justify-between items-center">
+                              <span className="font-bold text-stone-900 text-xl">Total Payable</span>
+                              <span className="font-extrabold text-3xl text-transparent bg-clip-text bg-gradient-to-r from-orange-600 to-red-600">₹{totalAmount}</span>
+                            </div>
+                            <div className="bg-orange-50/50 border border-orange-200/60 rounded-2xl p-5 flex gap-4 text-orange-900 text-sm items-start">
+                              <input type="checkbox" id="terms-confirm" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} className="mt-1 w-5 h-5 rounded text-orange-600 focus:ring-orange-500 transition-transform hover:scale-110 cursor-pointer" />
+                              <label htmlFor="terms-confirm" className="leading-relaxed cursor-pointer font-medium">
+                                By ticking, you are confirming that you have read, understood, and agree to our <Link to="/termsandconditionprasadam" target="_blank" className="underline font-bold text-orange-700 hover:text-orange-900 transition-colors">Terms and Conditions</Link>.
+                              </label>
+                            </div>
+                          </div>
+
+                          <Button type="submit" disabled={isLoading || !agreed} className="w-full h-16 rounded-2xl text-xl font-bold bg-gradient-to-r from-orange-600 to-red-600 hover:from-orange-700 hover:to-red-700 text-white shadow-xl shadow-orange-500/30 transition-all hover:-translate-y-1 hover:shadow-2xl hover:shadow-orange-500/40 disabled:opacity-50 disabled:shadow-none disabled:transform-none">
+                            {isLoading ? <><Loader2 className="mr-3 h-6 w-6 animate-spin" /> Processing...</> : "Proceed to buy"}
+                          </Button>
+                        </form>
+                      </div>
+                    </AccordionContent>
+                  </AccordionItem>
+                </Accordion>
+              </div>
             </div> {/* End Right Side Col */}
           </div> {/* End Grid */}
         </div>
       </main>
       <Footer />
-      <LoginModal 
-        isOpen={isLoginModalOpen} 
-        onClose={() => setIsLoginModalOpen(false)} 
-        onSuccess={() => processOrder()} 
+      <LoginModal
+        isOpen={isLoginModalOpen}
+        onClose={() => setIsLoginModalOpen(false)}
+        onSuccess={() => processOrder()}
       />
     </div>
   );

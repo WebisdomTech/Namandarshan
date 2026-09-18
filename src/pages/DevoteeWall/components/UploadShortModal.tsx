@@ -56,6 +56,12 @@ const UploadShortModal: React.FC<UploadShortModalProps> = ({ isOpen, onClose, on
             return;
         }
 
+        // 2. Check file size (50MB limit matching server Multer configuration)
+        const MAX_FILE_SIZE = 50 * 1024 * 1024;
+        if (selectedFile.size > MAX_FILE_SIZE) {
+            setError("File size exceeds 50MB. Please choose a smaller video.");
+            return;
+        }
 
         // 3. Check duration
         const video = document.createElement('video');
@@ -95,7 +101,7 @@ const UploadShortModal: React.FC<UploadShortModalProps> = ({ isOpen, onClose, on
     };
 
     const handleUpload = async () => {
-        if (!file || !description) {
+        if (!file || !description.trim()) {
             toast.error("Please provide both a video and a description.");
             return;
         }

@@ -17,6 +17,7 @@ import { getApiUrl } from "@/utils/api";
 import { toast } from "sonner";
 import { getPostAuthPath } from "@/utils/authRouting";
 import { SafeGoogleLoginButton } from "@/components/common/SafeGoogleLoginButton";
+import { isValidEmail } from "@/utils/validation";
 
 type RedirectState = { from?: { pathname?: string } | string };
 
@@ -73,7 +74,16 @@ const Login = () => {
         e.preventDefault();
         const trimmedEmail = email.trim();
 
+        if (!isValidEmail(trimmedEmail, true)) {
+            toast.error("Please enter a valid email address.");
+            return;
+        }
+
         if (loginMethod === "password") {
+            if (!password) {
+                toast.error("Please enter your password.");
+                return;
+            }
             const res = await loginUser(trimmedEmail, password, accountRole);
             if (res.success) handleSuccessfulAuth(res.role || accountRole);
             else toast.error(res.message || "Invalid credentials.");
@@ -100,7 +110,25 @@ const Login = () => {
 
     const handleSignup = async (e: React.FormEvent) => {
         e.preventDefault();
-        const res = await signupUser(email, password, name, accountRole);
+
+        const trimmedName = name.trim();
+        if (!trimmedName) {
+            toast.error("Please enter your full name.");
+            return;
+        }
+
+        const trimmedEmail = email.trim();
+        if (!isValidEmail(trimmedEmail, true)) {
+            toast.error("Please enter a valid email address.");
+            return;
+        }
+
+        if (!password || password.length < 6) {
+            toast.error("Password must be at least 6 characters.");
+            return;
+        }
+
+        const res = await signupUser(trimmedEmail, password, trimmedName, accountRole);
         if (res.success) {
             toast.success("Account created successfully!");
             handleSuccessfulAuth(accountRole);
@@ -111,11 +139,19 @@ const Login = () => {
 
     const handleForgotPassword = async (e: React.FormEvent) => {
         e.preventDefault();
+        const trimmedEmail = email.trim();
+
+        if (!isValidEmail(trimmedEmail, true)) {
+            setForgotMessage("Please enter a valid email address.");
+            toast.error("Please enter a valid email address.");
+            return;
+        }
+
         try {
             const res = await fetch(getApiUrl('/api/auth/forgot-password'), {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email })
+                body: JSON.stringify({ email: trimmedEmail })
             });
             const data = await res.json();
             setForgotMessage(data.message);

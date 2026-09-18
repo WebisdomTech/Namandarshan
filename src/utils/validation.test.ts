@@ -1,0 +1,121 @@
+import { describe, it, expect } from "vitest";
+import {
+  isValidPhoneNumber,
+  isValidEmail,
+  isValidText,
+  isValidInteger,
+  isDateAfter,
+} from "./validation";
+
+describe("Validation Utility Tests", () => {
+  describe("Email Validation", () => {
+    it("fails when required email is empty or whitespace", () => {
+      expect(isValidEmail("", true)).toBe(false);
+      expect(isValidEmail("   ", true)).toBe(false);
+      expect(isValidEmail(null, true)).toBe(false);
+      expect(isValidEmail(undefined, true)).toBe(false);
+    });
+
+    it("passes when optional email is empty", () => {
+      expect(isValidEmail("", false)).toBe(true);
+      expect(isValidEmail("   ", false)).toBe(true);
+      expect(isValidEmail(null, false)).toBe(true);
+      expect(isValidEmail(undefined, false)).toBe(true);
+    });
+
+    it("validates legitimate email addresses across modern domains and TLDs", () => {
+      expect(isValidEmail("user@gmail.com")).toBe(true);
+      expect(isValidEmail("user@example.co.uk")).toBe(true);
+      expect(isValidEmail("user@domain.dev")).toBe(true);
+      expect(isValidEmail("user@domain.in")).toBe(true);
+      expect(isValidEmail("naman.darshan@pilgrim.travel")).toBe(true);
+      expect(isValidEmail("devotee+blessing@temple.org")).toBe(true);
+    });
+
+    it("rejects malformed email formats and whitespace", () => {
+      expect(isValidEmail("invalid-email")).toBe(false);
+      expect(isValidEmail("user@")).toBe(false);
+      expect(isValidEmail("@domain.com")).toBe(false);
+      expect(isValidEmail("user @domain.com")).toBe(false);
+      expect(isValidEmail("user@domain .com")).toBe(false);
+      expect(isValidEmail("user@@domain.com")).toBe(false);
+      expect(isValidEmail("user@domain")).toBe(false);
+      expect(isValidEmail("user@domain.c")).toBe(false); // Single-char TLD invalid
+      expect(isValidEmail("user..name@domain.com")).toBe(false);
+    });
+  });
+
+  describe("International Phone Validation", () => {
+    it("fails when required phone is empty", () => {
+      expect(isValidPhoneNumber("", true)).toBe(false);
+      expect(isValidPhoneNumber("   ", true)).toBe(false);
+      expect(isValidPhoneNumber(null, true)).toBe(false);
+      expect(isValidPhoneNumber(undefined, true)).toBe(false);
+    });
+
+    it("passes when optional phone is empty", () => {
+      expect(isValidPhoneNumber("", false)).toBe(true);
+      expect(isValidPhoneNumber("   ", false)).toBe(true);
+      expect(isValidPhoneNumber(null, false)).toBe(true);
+      expect(isValidPhoneNumber(undefined, false)).toBe(true);
+    });
+
+    it("accepts valid international and national numbers", () => {
+      expect(isValidPhoneNumber("+14155552671")).toBe(true);
+      expect(isValidPhoneNumber("+91 98765 43210")).toBe(true);
+      expect(isValidPhoneNumber("9876543210")).toBe(true);
+      expect(isValidPhoneNumber("+44 20 7946 0919")).toBe(true);
+      expect(isValidPhoneNumber("+61 (2) 9876-5432")).toBe(true);
+      expect(isValidPhoneNumber("020 7946 0919")).toBe(true);
+    });
+
+    it("rejects invalid, alphabetic, or out-of-range phone numbers", () => {
+      expect(isValidPhoneNumber("abc")).toBe(false);
+      expect(isValidPhoneNumber("123")).toBe(false); // Too short (< 7 digits)
+      expect(isValidPhoneNumber("+91 123")).toBe(false);
+      expect(isValidPhoneNumber("phone1234567")).toBe(false);
+      expect(isValidPhoneNumber("1234567890123456")).toBe(false); // > 15 digits
+      expect(isValidPhoneNumber("++919876543210")).toBe(false);
+    });
+  });
+
+  describe("Text & Name Validation", () => {
+    it("enforces required, trimmed, and minimum length", () => {
+      expect(isValidText("", { required: true })).toBe(false);
+      expect(isValidText("   ", { required: true })).toBe(false);
+      expect(isValidText("A", { required: true, minLength: 2 })).toBe(false);
+      expect(isValidText("John Doe", { required: true, minLength: 2 })).toBe(true);
+      expect(isValidText("", { required: false })).toBe(true);
+    });
+
+    it("enforces maximum length bounds", () => {
+      expect(isValidText("a".repeat(501), { maxLength: 500 })).toBe(false);
+      expect(isValidText("a".repeat(500), { maxLength: 500 })).toBe(true);
+    });
+  });
+
+  describe("Integer Validation (Preventing NaN)", () => {
+    it("correctly checks integer ranges and blocks NaN", () => {
+      expect(isValidInteger("", { required: true })).toBe(false);
+      expect(isValidInteger(NaN, { required: true })).toBe(false);
+      expect(isValidInteger("abc", { required: true })).toBe(false);
+      expect(isValidInteger(0, { min: 1, max: 10 })).toBe(false);
+      expect(isValidInteger(1, { min: 1, max: 10 })).toBe(true);
+      expect(isValidInteger(10, { min: 1, max: 10 })).toBe(true);
+      expect(isValidInteger(11, { min: 1, max: 10 })).toBe(false);
+      expect(isValidInteger("5", { min: 1, max: 10 })).toBe(true);
+      expect(isValidInteger(2.5, { min: 1, max: 10 })).toBe(false); // Non-integer
+      expect(isValidInteger("", { required: false })).toBe(true);
+    });
+  });
+
+  describe("Date Ordering (Accommodation Check-in / Check-out)", () => {
+    it("ensures checkout is strictly after checkin", () => {
+      expect(isDateAfter("2026-10-02", "2026-10-01")).toBe(true);
+      expect(isDateAfter("2026-10-01", "2026-10-01")).toBe(false); // Equal
+      expect(isDateAfter("2026-09-30", "2026-10-01")).toBe(false); // Inverted
+      expect(isDateAfter("", "2026-10-01")).toBe(false);
+      expect(isDateAfter("2026-10-02", "")).toBe(false);
+    });
+  });
+});

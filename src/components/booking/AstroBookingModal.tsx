@@ -9,6 +9,8 @@ import { User, Phone, Mail, MapPin, Calendar, Clock, Sparkles } from "lucide-rea
 import { getApiUrl } from "@/utils/api";
 import { useAuth } from "@/context/AuthContext";
 import { useFormAbandonmentTracker } from "@/hooks/useFormAbandonmentTracker";
+import { toast } from "sonner";
+import { isValidEmail } from "@/utils/validation";
 
 interface AstroBookingModalProps {
     isOpen: boolean;
@@ -90,6 +92,12 @@ const AstroBookingModal = ({ isOpen, onClose }: AstroBookingModalProps) => {
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
+
+        if (!isValidEmail(formData.email, false)) {
+            toast.error("Please enter a valid email address.");
+            return;
+        }
+
         setIsLoading(true);
 
         const bookingData = {
@@ -214,11 +222,10 @@ const AstroBookingModal = ({ isOpen, onClose }: AstroBookingModalProps) => {
                                 </div>
                                 <Input
                                     type="email"
-                                    placeholder="Email"
+                                    placeholder="Email (Optional)"
                                     value={formData.email}
                                     onChange={(e) => handleChange("email", e.target.value)}
                                     className="pl-10 h-11 bg-orange-50/50 border-orange-100 focus:border-orange-500 focus:ring-orange-500 rounded-lg"
-                                    required
                                 />
                             </div>
                         </div>

@@ -9,6 +9,7 @@ import { User, Phone, Mail, Users, Calendar, MessageSquare } from "lucide-react"
 import { getApiUrl } from "@/utils/api";
 import { useAuth } from "@/context/AuthContext";
 import { useFormAbandonmentTracker } from "@/hooks/useFormAbandonmentTracker";
+import { isValidPhoneNumber, isValidEmail, isValidInteger } from "@/utils/validation";
 
 interface YatraBookingModalProps {
     isOpen: boolean;
@@ -50,20 +51,53 @@ const YatraBookingModal = ({ isOpen, onClose, serviceName }: YatraBookingModalPr
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
+
+        const trimmedName = formData.name.trim();
+        if (!trimmedName) {
+            toast.error("Please enter your full name.");
+            return;
+        }
+
+        if (!isValidPhoneNumber(formData.phone, true)) {
+            toast.error("Please enter a valid WhatsApp / phone number.");
+            return;
+        }
+
+        if (!isValidEmail(formData.email, false)) {
+            toast.error("Please enter a valid email address.");
+            return;
+        }
+
+        if (!isValidInteger(formData.people, { required: true, min: 1, max: 50 })) {
+            toast.error("Please enter a valid number of travelers (between 1 and 50).");
+            return;
+        }
+
+        if (!formData.travelDate) {
+            toast.error("Please select a travel date.");
+            return;
+        }
+
+        const trimmedMessage = formData.message?.trim() || "";
+        if (trimmedMessage.length > 500) {
+            toast.error("Special requests must not exceed 500 characters.");
+            return;
+        }
+
         setIsLoading(true);
 
         const bookingData = {
             type: "yatra",
             serviceName: serviceName,
             userDetails: {
-                name: formData.name,
-                mobile: formData.phone,
-                email: formData.email
+                name: trimmedName,
+                mobile: formData.phone.trim(),
+                email: formData.email.trim()
             },
             bookingDetails: {
-                people: formData.people,
+                people: Number(formData.people),
                 travelDate: formData.travelDate,
-                message: formData.message
+                message: trimmedMessage
             }
         };
 
@@ -175,11 +209,10 @@ const YatraBookingModal = ({ isOpen, onClose, serviceName }: YatraBookingModalPr
                                 </div>
                                 <Input
                                     type="email"
-                                    placeholder="Email Address"
+                                    placeholder="Email Address (Optional)"
                                     value={formData.email}
                                     onChange={(e) => handleChange("email", e.target.value)}
                                     className="pl-10 h-11 border-orange-200 focus:border-orange-500 focus:ring-orange-500 rounded-lg"
-                                    required
                                 />
                             </div>
                         </div>
@@ -207,6 +240,7 @@ const YatraBookingModal = ({ isOpen, onClose, serviceName }: YatraBookingModalPr
                                     </div>
                                     <Input
                                         type="date"
+                                        min={new Date().toISOString().split("T")[0]}
                                         value={formData.travelDate}
                                         onPointerDown={(e) => e.stopPropagation()}
                                         onChange={(e) => handleChange("travelDate", e.target.value)}

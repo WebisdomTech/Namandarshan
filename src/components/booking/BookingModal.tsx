@@ -12,6 +12,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { getApiUrl } from "@/utils/api";
 import { useAuth } from "@/context/AuthContext";
 import { useFormAbandonmentTracker } from "@/hooks/useFormAbandonmentTracker";
+import { isValidPhoneNumber, isValidEmail } from "@/utils/validation";
 
 interface BookingModalProps {
     isOpen: boolean;
@@ -75,6 +76,33 @@ const BookingModal = ({ isOpen, onClose, title, type = "general", darshanType, s
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
+
+        const trimmedName = formData.name.trim();
+        if (!trimmedName) {
+            toast.error("Please enter your full name.");
+            return;
+        }
+
+        if (!isValidPhoneNumber(formData.whatsapp, true)) {
+            toast.error("Please enter a valid WhatsApp / phone number.");
+            return;
+        }
+
+        if (!isValidEmail(formData.email, false)) {
+            toast.error("Please enter a valid email address.");
+            return;
+        }
+
+        if (!formData.date) {
+            toast.error("Please select a preferred date.");
+            return;
+        }
+
+        if (!formData.termsAccepted) {
+            toast.error("Please accept the terms and conditions to proceed.");
+            return;
+        }
+
         setIsLoading(true);
 
         const bookingData = {
@@ -83,9 +111,9 @@ const BookingModal = ({ isOpen, onClose, title, type = "general", darshanType, s
             serviceId,
             serviceName: serviceName || title || "General Inquiry",
             userDetails: {
-                name: formData.name,
-                whatsapp: formData.whatsapp,
-                email: formData.email
+                name: trimmedName,
+                whatsapp: formData.whatsapp.trim(),
+                email: formData.email.trim()
             },
             bookingDetails: {
                 date: formData.date,
@@ -197,7 +225,7 @@ const BookingModal = ({ isOpen, onClose, title, type = "general", darshanType, s
                                 </div>
 
                                 <div className="space-y-1.5">
-                                    <Label htmlFor="email" className="text-[11px] font-bold text-orange-800 uppercase tracking-wider ml-1">Email / ईमेल*</Label>
+                                    <Label htmlFor="email" className="text-[11px] font-bold text-orange-800 uppercase tracking-wider ml-1">Email / ईमेल (Optional)</Label>
                                     <Input
                                         id="email"
                                         type="email"
@@ -205,7 +233,6 @@ const BookingModal = ({ isOpen, onClose, title, type = "general", darshanType, s
                                         value={formData.email}
                                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                                         className="h-12 border-orange-200 rounded-xl focus:border-orange-500 focus:ring-orange-500 text-base bg-orange-50/30"
-                                        required
                                     />
                                 </div>
 
@@ -214,6 +241,7 @@ const BookingModal = ({ isOpen, onClose, title, type = "general", darshanType, s
                                     <Input
                                         id="date"
                                         type="date"
+                                        min={new Date().toISOString().split("T")[0]}
                                         value={formData.date}
                                         onPointerDown={(e) => e.stopPropagation()}
                                         onChange={(e) => setFormData({ ...formData, date: e.target.value })}

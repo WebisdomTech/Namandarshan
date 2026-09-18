@@ -13,6 +13,7 @@ import { Label } from "@/components/ui/label";
 import { toast } from "@/components/ui/use-toast";
 import { getApiUrl } from "@/utils/api";
 import FilterBar from "@/components/common/FilterBar";
+import { isValidPhoneNumber } from "@/utils/validation";
 
 const Chadhava = () => {
     const navigate = useNavigate();
@@ -64,6 +65,26 @@ const Chadhava = () => {
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
+
+        const trimmedName = formData.name.trim();
+        if (!trimmedName) {
+            toast({
+                title: "Validation Error",
+                description: "Please enter your full name.",
+                variant: "destructive"
+            });
+            return;
+        }
+
+        if (!isValidPhoneNumber(formData.phone, true)) {
+            toast({
+                title: "Validation Error",
+                description: "Please enter a valid phone number.",
+                variant: "destructive"
+            });
+            return;
+        }
+
         // Simulate booking
         setTimeout(() => {
             setIsModalOpen(false);

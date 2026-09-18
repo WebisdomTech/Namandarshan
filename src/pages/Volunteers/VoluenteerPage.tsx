@@ -8,6 +8,7 @@ import { Link, useLocation } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext";
 import { getLoginUrl } from "@/utils/authRouting";
 import { getApiUrl } from "@/utils/api";
+import { isValidEmail, isValidPhoneNumber } from "@/utils/validation";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
@@ -78,8 +79,18 @@ const VolunteerPage = () => {
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
 
-        if (!formData.fullName || !formData.email || !formData.mobile) {
+        if (!formData.fullName || !formData.mobile) {
             import("sonner").then(({ toast }) => toast.error("Please fill in all required fields"));
+            return;
+        }
+
+        if (!isValidPhoneNumber(formData.mobile, true)) {
+            import("sonner").then(({ toast }) => toast.error("Please enter a valid mobile number (7-15 digits)."));
+            return;
+        }
+
+        if (!isValidEmail(formData.email, false)) {
+            import("sonner").then(({ toast }) => toast.error("Please enter a valid email address."));
             return;
         }
 
@@ -449,11 +460,11 @@ const VolunteerPage = () => {
                                                         />
                                                     </div>
                                                     <div className="space-y-3">
-                                                        <Label className="text-xs font-black uppercase tracking-widest text-gray-400 ml-1">Email Address</Label>
+                                                        <Label className="text-xs font-black uppercase tracking-widest text-gray-400 ml-1">Email Address (Optional)</Label>
                                                         <Input
                                                             name="email"
                                                             type="email"
-                                                            placeholder="email@domain.com"
+                                                            placeholder="email@domain.com (optional)"
                                                             value={formData.email}
                                                             onChange={handleInputChange}
                                                             className="h-14 rounded-2xl border-gray-100 bg-gray-50/50 px-6 focus:bg-white transition-all text-gray-900 font-medium"
