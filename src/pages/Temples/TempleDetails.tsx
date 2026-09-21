@@ -728,9 +728,16 @@ const TempleDetails = () => {
                       <h2 className="font-semibold">
                         Notable Events
                       </h2>
-                      <p className="text-sm text-muted-foreground">
-                        {temple.notableEvents}
-                      </p>
+                      {isHtml(temple.notableEvents) ? (
+                        <RichTextRenderer
+                          content={temple.notableEvents}
+                          className="text-sm text-muted-foreground"
+                        />
+                      ) : (
+                        <p className="text-sm text-muted-foreground">
+                          {temple.notableEvents}
+                        </p>
+                      )}
                     </div>
                   </div>
                 )}
@@ -740,14 +747,21 @@ const TempleDetails = () => {
                     <MapPin className="w-5 h-5 text-primary mt-1" />
                     <div className="w-full">
                       <h2 className="font-semibold mb-1">How to Reach the Temple</h2>
-                      <div className="text-sm text-muted-foreground space-y-2">
-                        {temple.connectivity
-                          .split("\n")
-                          .map(
-                            (line: string, index: number) =>
-                              line.trim() && <p key={index}>{line}</p>,
-                          )}
-                      </div>
+                      {isHtml(temple.connectivity) ? (
+                        <RichTextRenderer
+                          content={temple.connectivity}
+                          className="text-sm text-muted-foreground"
+                        />
+                      ) : (
+                        <div className="text-sm text-muted-foreground space-y-2">
+                          {temple.connectivity
+                            .split("\n")
+                            .map(
+                              (line: string, index: number) =>
+                                line.trim() && <p key={index}>{line}</p>,
+                            )}
+                        </div>
+                      )}
                     </div>
                   </div>
                 )}

@@ -2134,10 +2134,6 @@
       "destination": "/index.html"
     },
     {
-      "source": "/sitemap-astro.xml",
-      "destination": "https://api.namandarshan.com/sitemap-astro.xml"
-    },
-    {
       "source": "/kanwar-yatra",
       "destination": "/index.html"
     },

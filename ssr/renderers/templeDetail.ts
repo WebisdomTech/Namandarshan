@@ -414,7 +414,21 @@ export const renderTempleDetail = async (
                   }
                 </div>
                 ${temple.address ? infoBlock(icon.mapPin('w-5 h-5 text-primary mt-1'), 'Address', temple.address, 'h2') : ''}
-                ${temple.notableEvents ? infoBlock(icon.calendar('w-5 h-5 text-primary mt-1'), 'Notable Events', temple.notableEvents, 'h2') : ''}
+                ${
+                  temple.notableEvents
+                    ? isHtml(temple.notableEvents)
+                      ? `<div class="flex items-start gap-4 p-3 rounded-lg bg-orange-50 dark:bg-orange-950/20">
+                    ${icon.calendar('w-5 h-5 text-primary mt-1')}
+                    <div>
+                      <h2 class="font-semibold">Notable Events</h2>
+                      <div class="text-sm text-muted-foreground">
+                        ${sanitizeRichTextSsr(temple.notableEvents)}
+                      </div>
+                    </div>
+                  </div>`
+                      : infoBlock(icon.calendar('w-5 h-5 text-primary mt-1'), 'Notable Events', temple.notableEvents, 'h2')
+                    : ''
+                }
                 ${
                   temple.connectivity
                     ? `<div class="flex items-start gap-4 p-3 rounded-lg bg-orange-50 dark:bg-orange-950/20">
@@ -422,7 +436,11 @@ export const renderTempleDetail = async (
                     <div class="w-full">
                       <h2 class="font-semibold mb-1">How to Reach the Temple</h2>
                       <div class="text-sm text-muted-foreground space-y-2">
-                        ${linesToParagraphs(temple.connectivity)}
+                        ${
+                          isHtml(temple.connectivity)
+                            ? sanitizeRichTextSsr(temple.connectivity)
+                            : linesToParagraphs(temple.connectivity)
+                        }
                       </div>
                     </div>
                   </div>`
