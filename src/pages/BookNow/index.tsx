@@ -10,6 +10,7 @@ import debounce from "lodash/debounce";
 import { useCallback } from "react";
 import { getApiUrl } from "@/utils/api";
 import { getLoginUrl } from "@/utils/authRouting";
+import { loadRazorpay } from "@/utils/razorpay";
 
 const BookNow = () => {
   const { id } = useParams();
@@ -235,6 +236,7 @@ const BookNow = () => {
           },
         };
 
+        await loadRazorpay();
         const rzp = new window.Razorpay(options);
 
         rzp.on("payment.failed", async function (response) {

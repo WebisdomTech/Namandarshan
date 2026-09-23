@@ -20,6 +20,7 @@ import { useCart, CartItem } from "@/context/CartContext";
 import { useAuth } from "@/context/AuthContext";
 import { LoginModal } from "@/components/auth/LoginModal";
 import { isValidEmail, isValidPhoneNumber } from "@/utils/validation";
+import { loadRazorpay } from "@/utils/razorpay";
 
 const Checkout = () => {
   const location = useLocation();
@@ -282,6 +283,7 @@ const Checkout = () => {
         }
       };
 
+      await loadRazorpay();
       const rzp = new (window as any).Razorpay(options);
 
       rzp.on('payment.failed', function (response: any) {

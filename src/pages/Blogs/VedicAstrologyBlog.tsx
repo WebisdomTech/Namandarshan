@@ -367,7 +367,7 @@ const VedicAstrologyBlog = () => {
                                                         "However, their biggest lesson in life is patience. Anger, impulsive decisions, or reacting too quickly can create unnecessary challenges — especially in marriage and career.",
                                                         "When Mars is balanced, Mesh natives rise very fast in life."
                                                     ],
-                                                    image: "/assets/zodiac-mesh-aries.png"
+                                                    image: "/assets/zodiac-mesh-aries.webp"
                                                 },
                                                 {
                                                     name: "Vrishabh (Taurus)",
@@ -376,7 +376,7 @@ const VedicAstrologyBlog = () => {
                                                         "Their challenge lies in attachment — whether to people, habits, or material comforts. Learning flexibility helps them grow emotionally and financially.",
                                                         "A strong Venus blesses them with prosperity and harmonious relationships."
                                                     ],
-                                                    image: "/assets/zodiac-vrishabh-taurus.png"
+                                                    image: "/assets/zodiac-vrishabh-taurus.webp"
                                                 },
                                                 {
                                                     name: "Mithun (Gemini)",
@@ -385,7 +385,7 @@ const VedicAstrologyBlog = () => {
                                                         "Their mind, however, rarely stays still. Overthinking and confusion in decision-making can slow them down.",
                                                         "Mental discipline and clarity are key for them."
                                                     ],
-                                                    image: "/assets/zodiac-mithun-gemini.png"
+                                                    image: "/assets/zodiac-mithun-gemini.webp"
                                                 },
                                                 {
                                                     name: "Karka (Cancer)",
@@ -394,7 +394,7 @@ const VedicAstrologyBlog = () => {
                                                         "Because the Moon rules this sign, mood fluctuations can affect their confidence and decision-making. Emotional stability is their life lesson.",
                                                         "When mentally balanced, they create beautiful homes and strong family bonds."
                                                     ],
-                                                    image: "/assets/zodiac-karka-cancer.png"
+                                                    image: "/assets/zodiac-karka-cancer.webp"
                                                 },
                                                 {
                                                     name: "Simha (Leo)",
@@ -403,7 +403,7 @@ const VedicAstrologyBlog = () => {
                                                         "Their growth comes when they learn humility. Ego clashes or dominance can create relationship imbalance.",
                                                         "A strong Sun gives them authority and long-term career success"
                                                     ],
-                                                    image: "/assets/zodiac-simha-leo.png"
+                                                    image: "/assets/zodiac-simha-leo.webp"
                                                 },
                                                 {
                                                     name: "Kanya (Virgo)",
@@ -412,7 +412,7 @@ const VedicAstrologyBlog = () => {
                                                         "Sometimes they become too critical — of themselves and others. Anxiety can also trouble them if Mercury is weak.",
                                                         "When balanced, they excel in analytical and service-oriented professions."
                                                     ],
-                                                    image: "/assets/zodiac-kanya-virgo.png"
+                                                    image: "/assets/zodiac-kanya-virgo.webp"
                                                 },
                                                 {
                                                     name: "Tula (Libra)",
@@ -421,7 +421,7 @@ const VedicAstrologyBlog = () => {
                                                         "Indecisiveness can become a challenge, especially in marriage matters. They may struggle to choose between heart and logic.",
                                                         "A strong Venus supports them in partnerships and financial growth."
                                                     ],
-                                                    image: "/assets/zodiac-tula-libra.png"
+                                                    image: "/assets/zodiac-tula-libra.webp"
                                                 },
                                                 {
                                                     name: "Vrishchik (Scorpio)",
@@ -430,7 +430,7 @@ const VedicAstrologyBlog = () => {
                                                         "They have strong inner power but may experience emotional extremes — either complete trust or complete withdrawal. ",
                                                         "Spiritual practices help them channel their powerful energy in the right direction."
                                                     ],
-                                                    image: "/assets/zodiac-vrishchik-scorpio.png"
+                                                    image: "/assets/zodiac-vrishchik-scorpio.webp"
                                                 },
                                                 {
                                                     name: "Dhanu (Sagittarius)",
@@ -439,7 +439,7 @@ const VedicAstrologyBlog = () => {
                                                         "Sometimes they promise more than they deliver. Restlessness and desire for freedom can delay commitment.",
                                                         "A strong Jupiter blesses them with wisdom, growth, and good fortune."
                                                     ],
-                                                    image: "/assets/zodiac-dhanu-sagittarius.png"
+                                                    image: "/assets/zodiac-dhanu-sagittarius.webp"
                                                 },
                                                 {
                                                     name: "Makar (Capricorn)",
@@ -448,7 +448,7 @@ const VedicAstrologyBlog = () => {
                                                         "Life may not give them quick results, but it gives them lasting success.",
                                                         "Saturn teaches them maturity through experience. When they stay consistent, success becomes stable and permanent."
                                                     ],
-                                                    image: "/assets/zodiac-makar-capricorn.png"
+                                                    image: "/assets/zodiac-makar-capricorn.webp"
                                                 },
                                                 {
                                                     name: "Kumbh (Aquarius)",
@@ -457,7 +457,7 @@ const VedicAstrologyBlog = () => {
                                                         "Emotionally, they may appear detached, but internally they think deeply.",
                                                         "Their journey is about balancing independence with emotional connection."
                                                     ],
-                                                    image: "/assets/zodiac-kumbh-aquarius.png"
+                                                    image: "/assets/zodiac-kumbh-aquarius.webp"
                                                 },
                                                 {
                                                     name: "Meen (Pisces)",
@@ -466,7 +466,7 @@ const VedicAstrologyBlog = () => {
                                                         "Their challenge is avoiding escapism or confusion. Clear direction and discipline strengthen their potential.",
                                                         "When Jupiter is strong, they experience both spiritual and material growth."
                                                     ],
-                                                    image: "/assets/zodiac-meen-pisces.png"
+                                                    image: "/assets/zodiac-meen-pisces.webp"
                                                 }
                                             ].map((sign, i) => (
                                                 <div key={i} className="bg-white border rounded-xl overflow-hidden hover:shadow-md transition-shadow">
@@ -474,7 +474,9 @@ const VedicAstrologyBlog = () => {
                                                         <img
                                                             src={sign.image}
                                                             alt={sign.name}
-                                                            className="w-full h-full object-contain transform hover:scale-105 transition-transform duration-500"
+                                                            loading="lazy"
+                                                            decoding="async"
+                                                            className="h-full w-auto object-contain"
                                                         />
                                                     </div>
                                                     <div className="p-5">

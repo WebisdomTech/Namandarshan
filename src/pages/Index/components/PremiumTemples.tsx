@@ -10,7 +10,7 @@ const PremiumTemples = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch(getApiUrl('/api/darshan'))
+    fetch(getApiUrl('/api/darshan?limit=3&fields=id,name,location,image,slug'))
       .then(res => res.json())
       .then(data => {
         if (Array.isArray(data)) {

@@ -52,6 +52,8 @@ const YatraPackageCard = ({ title, image, duration, location, description, slug 
                     <img
                         src={image}
                         alt={title}
+                        loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />
                 </div>

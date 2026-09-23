@@ -68,7 +68,7 @@ export default function RelatedPujas({ currentSlug, variant = "grid" }: { curren
     const [related, setRelated] = useState<any[]>([]);
 
     useEffect(() => {
-        fetch(getApiUrl("/api/pujas"))
+        fetch(getApiUrl("/api/pujas?fields=id,slug,title,image,category,problemAddressed,benefits,description"))
             .then(res => res.json())
             .then(data => {
                 if (Array.isArray(data) && data.length > 1) {

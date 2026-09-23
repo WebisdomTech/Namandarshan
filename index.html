@@ -15,7 +15,9 @@
          "preloaded but not used" warnings. Pages that need one declare it
          themselves via Helmet (see HeroSection.tsx). -->
 
-  <!-- Font loading is now deferred entirely to SEO.tsx to avoid render-blocking the initial HTML parse -->
+  <!-- Early preconnect for non-blocking Google Fonts loaded via SEO.tsx -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
   <!-- Google Tag Manager - Modified to be truly non-blocking -->
   <script defer>
@@ -84,11 +86,7 @@
 <body>
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PRQW5ZHS" height="0" width="0"
       style="display: none; visibility: hidden"></iframe></noscript>
-  <!-- Razorpay Checkout Script.
-         `defer` so it no longer blocks the parser on every page view. Deferred
-         classic scripts run before the module entry below, so window.Razorpay is
-         still available by the time React mounts. -->
-  <script defer src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <!-- Razorpay Checkout Script loaded on-demand via src/utils/razorpay.ts -->
 
   <!-- Google Tag Manager (noscript) -->
 

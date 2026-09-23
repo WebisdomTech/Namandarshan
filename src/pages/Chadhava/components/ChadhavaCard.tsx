@@ -16,6 +16,8 @@ const ChadhavaCard = ({ offering, onBook }: ChadhavaCardProps) => {
                 <img
                     src={offering.image}
                     alt={offering.name}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                     onError={(e) => {
                         (e.target as HTMLImageElement).src = "https://images.unsplash.com/photo-1605646199342-a6344d5a9b70?q=80&w=600&auto=format&fit=crop";

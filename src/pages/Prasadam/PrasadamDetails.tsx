@@ -28,6 +28,7 @@ import {
 } from "@/components/ui/dialog";
 
 import { getApiUrl, getApiBaseUrl } from "@/utils/api";
+import { loadRazorpay } from "@/utils/razorpay";
 import { ShareGuide } from "@/components/common/ShareGuide";
 
 import { Helmet } from "react-helmet-async";
@@ -611,6 +612,7 @@ const PrasadamDetails = () => {
               });
           },
         };
+        await loadRazorpay();
         const rzp = new (window as any).Razorpay(options);
         rzp.on("payment.failed", async function (response: any) {
           console.log("Payment Failed:", response);

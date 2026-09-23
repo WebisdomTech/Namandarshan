@@ -14,7 +14,7 @@ import kedarnathImage from "@/assets/kedarnath.jpg";
 import puja from "@/assets/puja image.jpg";
 import chadhava from "@/assets/chadhava image.jpg";
 import astrology from "@/assets/astrology.avif";
-import DharamSath from "@/assets/DharamSath.png";
+import DharamSath from "@/assets/DharamSath.webp";
 import { openWhatsApp } from "@/services/native";
 import { Helmet } from "react-helmet-async";
 
@@ -48,8 +48,8 @@ const heroSlides: HeroSlide[] = [
   // },
   // New: Prasadam Banner
   {
-    image: "assets/Home_page_banner/Kanwar_Yatra_Banner.webp",
-    mobileImage: "assets/Home_page_banner/Kanwar_Yatra_Mobile.webp",
+    image: "/assets/Home_page_banner/Kanwar_Yatra_Banner.webp",
+    mobileImage: "/assets/Home_page_banner/Kanwar_Yatra_Mobile.webp",
     tagline: "Your Complete Pilgrimage Guide",
     heading: " KANWAR YATRA 2026 ",
     cta: "Begin Your Journey",
@@ -313,18 +313,20 @@ const HeroSection = () => {
   return (
     <section className="relative flex flex-col items-center overflow-hidden min-h-[calc(100svh-6rem)] md:min-h-[calc(100svh-7rem)]">
       <Helmet>
-        {/* Preload first slide image (International Temples) */}
+        {/* Preload active slide 0 LCP image responsively for mobile and desktop */}
         <link
           rel="preload"
           as="image"
-          href="https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/9bc5ace563c3889cc2fac0d9b8a2acb2c769ef8a7896b3dfa03d0bcbad30adb4_v2svcw.png"
+          href="/assets/Home_page_banner/Kanwar_Yatra_Mobile.webp"
+          media="(max-width: 767px)"
           fetchpriority="high"
         />
-        {/* Preload second slide image to ensure smooth transition */}
         <link
           rel="preload"
           as="image"
-          href="/assets/Home_page_banner/prasadam_banner_hq.webp"
+          href="/assets/Home_page_banner/Kanwar_Yatra_Banner.webp"
+          media="(min-width: 768px)"
+          fetchpriority="high"
         />
       </Helmet>
 

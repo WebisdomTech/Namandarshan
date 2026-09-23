@@ -71,6 +71,8 @@ const TempleCard = ({ temple }: TempleCardProps) => {
           <img
             src={temple.image}
             alt={temple.name}
+            loading="lazy"
+            decoding="async"
             className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
           />
         </div>

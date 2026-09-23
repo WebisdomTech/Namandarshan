@@ -417,6 +417,27 @@ const initializeRoutes = () => {
 
   const adminActivityRoutes = require("../api/routes/admin-activity");
 
+  // Safe Cache-Control headers for public read-only GET endpoints
+  const PUBLIC_READONLY_ENDPOINTS = [
+    /^\/api\/temples(\/.*)?$/,
+    /^\/api\/darshan(\/.*)?$/,
+    /^\/api\/prasadams(\/.*)?$/,
+    /^\/api\/chadhava(\/.*)?$/,
+    /^\/api\/pujas(\/.*)?$/,
+    /^\/api\/aarti(\/.*)?$/,
+    /^\/api\/blogs(\/.*)?$/
+  ];
+
+  app.use((req, res, next) => {
+    if (req.method === "GET" && PUBLIC_READONLY_ENDPOINTS.some((pattern) => pattern.test(req.path))) {
+      // Strictly public: skip if authorization or user-specific headers exist
+      if (!req.headers.authorization && !req.headers["x-admin-request"] && !req.headers["x-user-id"]) {
+        res.setHeader("Cache-Control", "public, max-age=300, stale-while-revalidate=600");
+      }
+    }
+    next();
+  });
+
   app.use("/api/temples", templeRoutes);
   app.use("/api/accommodations", require("../api/routes/accommodations"));
   app.use("/api/kanwar-stays", require("../api/routes/kanwar-stays"));

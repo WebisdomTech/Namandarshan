@@ -81,6 +81,10 @@ const PujaServices = () => {
               <img
                 src={pujaImg}
                 alt="Puja Items"
+                loading="lazy"
+                decoding="async"
+                width={640}
+                height={512}
                 className="w-full h-64 md:h-80 object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />

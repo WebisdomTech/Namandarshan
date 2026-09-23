@@ -214,7 +214,7 @@ const Puja = () => {
 
     useEffect(() => {
         setLoading(true);
-        fetch(getApiUrl("/api/pujas"))
+        fetch(getApiUrl("/api/pujas?fields=id,slug,title,image,description,about,location,timing,duration,isHome,isOnline,isTemple,price,category,problemAddressed,festival,temple"))
             .then(res => res.json())
             .then(data => {
                 setPujas(data);
@@ -295,7 +295,7 @@ const Puja = () => {
 
         const matchesSearch = puja.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
             puja.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
-            puja.about.toLowerCase().includes(searchQuery.toLowerCase());
+            (puja.about ? puja.about.toLowerCase().includes(searchQuery.toLowerCase()) : false);
 
         // Check if there are any applied filters
         const matchesDeity = isExactTitleSearchMatch || appliedDeities.length === 0 ||
@@ -619,6 +619,8 @@ const Puja = () => {
                                                                             <img
                                                                                 src={pujaItem.image}
                                                                                 alt={pujaItem.title}
+                                                                                loading="lazy"
+                                                                                decoding="async"
                                                                                 className="w-full h-full object-cover"
                                                                                 onError={(e) => {
                                                                                     (e.target as HTMLImageElement).src = "/assets/naman.webp";

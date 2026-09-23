@@ -35,6 +35,8 @@ const SpiritualReads = () => {
                                 <img
                                     src={blog.image}
                                     alt={blog.title}
+                                    loading="lazy"
+                                    decoding="async"
                                     className="w-full h-64 md:h-80 object-cover transition-transform duration-500 group-hover:scale-105"
                                 />
                             </div>
