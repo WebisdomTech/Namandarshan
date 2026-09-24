@@ -1,4 +1,4 @@
-﻿import {
+import {
   Search,
   Users,
   Video,
@@ -46,7 +46,7 @@ const heroSlides: HeroSlide[] = [
   //   path: "/international-temples",
   //   style: { objectPosition: "center 10%" },
   // },
-  // New: Prasadam Banner
+  // Kanwar Yatra Banner (Preserved in heroSlides, filtered from homepage carousel via visibleHeroSlides)
   {
     image: "/assets/Home_page_banner/Kanwar_Yatra_Banner.webp",
     mobileImage: "/assets/Home_page_banner/Kanwar_Yatra_Mobile.webp",
@@ -127,6 +127,10 @@ const heroSlides: HeroSlide[] = [
     path: "/puja",
   },
 ];
+
+const visibleHeroSlides = heroSlides.filter(
+  (slide) => slide.path !== "/kanwar-yatra"
+);
 
 const useCountUp = (
   end: number,
@@ -230,7 +234,7 @@ const HeroSection = () => {
     setRenderedSlides((prev) => {
       const next = new Set(prev);
       next.add(currentSlide);
-      next.add((currentSlide + 1) % heroSlides.length);
+      next.add((currentSlide + 1) % visibleHeroSlides.length);
       return next;
     });
   }, [currentSlide]);
@@ -253,12 +257,12 @@ const HeroSection = () => {
   };
 
   const handleNext = () => {
-    const next = (currentSlide + 1) % heroSlides.length;
+    const next = (currentSlide + 1) % visibleHeroSlides.length;
     changeSlide(next);
   };
 
   const handlePrev = () => {
-    const prev = (currentSlide - 1 + heroSlides.length) % heroSlides.length;
+    const prev = (currentSlide - 1 + visibleHeroSlides.length) % visibleHeroSlides.length;
     changeSlide(prev);
   };
 
@@ -308,30 +312,41 @@ const HeroSection = () => {
   ];
 
   const isInternational =
-    heroSlides[currentSlide].path === "/international-temples";
+    visibleHeroSlides[currentSlide]?.path === "/international-temples";
 
   return (
     <section className="relative flex flex-col items-center overflow-hidden min-h-[calc(100svh-6rem)] md:min-h-[calc(100svh-7rem)]">
       <Helmet>
         {/* Preload active slide 0 LCP image responsively for mobile and desktop */}
-        <link
-          rel="preload"
-          as="image"
-          href="/assets/Home_page_banner/Kanwar_Yatra_Mobile.webp"
-          media="(max-width: 767px)"
-          fetchpriority="high"
-        />
-        <link
-          rel="preload"
-          as="image"
-          href="/assets/Home_page_banner/Kanwar_Yatra_Banner.webp"
-          media="(min-width: 768px)"
-          fetchpriority="high"
-        />
+        {visibleHeroSlides[0]?.mobileImage ? (
+          <>
+            <link
+              rel="preload"
+              as="image"
+              href={visibleHeroSlides[0].mobileImage}
+              media="(max-width: 767px)"
+              fetchpriority="high"
+            />
+            <link
+              rel="preload"
+              as="image"
+              href={visibleHeroSlides[0].image}
+              media="(min-width: 768px)"
+              fetchpriority="high"
+            />
+          </>
+        ) : (
+          <link
+            rel="preload"
+            as="image"
+            href={visibleHeroSlides[0]?.image}
+            fetchpriority="high"
+          />
+        )}
       </Helmet>
 
       {/* Background Images with Rotation */}
-      {heroSlides.map((slide, index) => {
+      {visibleHeroSlides.map((slide, index) => {
         if (!renderedSlides.has(index)) return null;
 
         return (
@@ -393,25 +408,25 @@ const HeroSection = () => {
       {/* Content */}
       <div className="relative z-10 container mx-auto px-4 pt-24 pb-16 flex-grow flex flex-col">
         {/* Custom Button for generic placement if defined */}
-        {heroSlides[currentSlide].customButtonStyle && (
+        {visibleHeroSlides[currentSlide]?.customButtonStyle && (
           <button
             onClick={() => {
               // Special case for International Temple Darshan: Dual Action
               // Special case for International Temple Darshan: Manual WhatsApp Redirect
               if (
-                heroSlides[currentSlide].path === "/international-temples"
+                visibleHeroSlides[currentSlide]?.path === "/international-temples"
               ) {
                 navigate("/darshan?category=international#available-darshans");
-              } else if (heroSlides[currentSlide].isExternal) {
-                window.open(heroSlides[currentSlide].path, "_blank");
-              } else {
-                navigate(heroSlides[currentSlide].path);
+              } else if (visibleHeroSlides[currentSlide]?.isExternal) {
+                window.open(visibleHeroSlides[currentSlide]?.path, "_blank");
+              } else if (visibleHeroSlides[currentSlide]?.path) {
+                navigate(visibleHeroSlides[currentSlide]?.path);
               }
             }}
             style={
-              heroSlides[currentSlide].customButtonStyle as React.CSSProperties
+              visibleHeroSlides[currentSlide]?.customButtonStyle as React.CSSProperties
             }
-            aria-label={heroSlides[currentSlide].cta}
+            aria-label={visibleHeroSlides[currentSlide]?.cta}
             className="absolute z-20"
           />
         )}
@@ -419,7 +434,7 @@ const HeroSection = () => {
         {/* Top spacer to lower the text slightly closer to center */}
         <div className="flex-[1.2] min-h-[4rem]" />
 
-        {!heroSlides[currentSlide].hideOverlay && (
+        {!visibleHeroSlides[currentSlide]?.hideOverlay && (
           <div className="w-full max-w-[90%] md:max-w-7xl mx-auto text-center text-white px-4 shrink-0">
             {/* Official Partner Badge
             <div className="inline-flex items-center gap-3 bg-white/10 backdrop-blur-md border border-white/20 rounded-full px-5 py-2 mb-8 animate-fade-in-up">
@@ -432,7 +447,7 @@ const HeroSection = () => {
 
             {/* Text Content Wrapper with Min Height to prevent CTA jumps */}
             <div
-              className={`min-h-[160px] md:min-h-[200px] flex flex-col justify-center items-center ${heroSlides[currentSlide].path === "/darshan/banke-bihari"
+              className={`min-h-[160px] md:min-h-[200px] flex flex-col justify-center items-center ${visibleHeroSlides[currentSlide]?.path === "/darshan/banke-bihari"
                 ? "relative top-8 md:top-14"
                 : ""
                 }`}
@@ -440,10 +455,10 @@ const HeroSection = () => {
               {/* Tagline */}
               <p
                 key={`tagline-${currentSlide}`}
-                className={`text-sm sm:text-base md:text-lg lg:text-xl font-medium text-white/90 mb-2 md:mb-4 transition-all duration-500 px-4 ${heroSlides[currentSlide].path === "/darshan/banke-bihari"
+                className={`text-sm sm:text-base md:text-lg lg:text-xl font-medium text-white/90 mb-2 md:mb-4 transition-all duration-500 px-4 ${visibleHeroSlides[currentSlide]?.path === "/darshan/banke-bihari"
                   ? "whitespace-normal md:whitespace-normal order-last"
-                  : typeof heroSlides[currentSlide].tagline === "string" &&
-                    (heroSlides[currentSlide].tagline as string).length > 40
+                  : typeof visibleHeroSlides[currentSlide]?.tagline === "string" &&
+                    (visibleHeroSlides[currentSlide]?.tagline as string).length > 40
                     ? "whitespace-normal md:whitespace-normal max-w-3xl mx-auto"
                     : "whitespace-normal md:whitespace-nowrap"
                   } ${textVisible
@@ -451,16 +466,16 @@ const HeroSection = () => {
                     : "opacity-0 translate-y-4"
                   }`}
               >
-                {heroSlides[currentSlide].tagline}
+                {visibleHeroSlides[currentSlide]?.tagline}
               </p>
 
               {/* Main Heading */}
               <h1
                 key={`heading-${currentSlide}`}
-                className={`font-display text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold mb-4 md:mb-8 transition-all duration-500 delay-100 leading-tight px-2 ${heroSlides[currentSlide].path === "/darshan/banke-bihari"
+                className={`font-display text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold mb-4 md:mb-8 transition-all duration-500 delay-100 leading-tight px-2 ${visibleHeroSlides[currentSlide]?.path === "/darshan/banke-bihari"
                   ? "whitespace-normal md:whitespace-normal"
-                  : typeof heroSlides[currentSlide].heading === "string" &&
-                    (heroSlides[currentSlide].heading as string).length > 25
+                  : typeof visibleHeroSlides[currentSlide]?.heading === "string" &&
+                    (visibleHeroSlides[currentSlide]?.heading as string).length > 25
                     ? "whitespace-normal md:whitespace-normal max-w-4xl mx-auto"
                     : "whitespace-normal md:whitespace-nowrap"
                   } ${textVisible
@@ -468,9 +483,9 @@ const HeroSection = () => {
                     : "opacity-0 translate-y-4"
                   }`}
               >
-                {heroSlides[currentSlide].heading}
+                {visibleHeroSlides[currentSlide]?.heading}
                 {!isInternational &&
-                  heroSlides[currentSlide].path !== "/darshan/banke-bihari" && (
+                  visibleHeroSlides[currentSlide]?.path !== "/darshan/banke-bihari" && (
                     <span className="text-gradient-sacred"> by Naman</span>
                   )}
               </h1>
@@ -487,14 +502,14 @@ const HeroSection = () => {
         <div className="w-full px-4 md:px-0 z-30 flex flex-col items-center justify-center gap-4 md:gap-6 animate-fade-in-up delay-400 shrink-0">
 
           {/* Unified CTA Button */}
-          {heroSlides[currentSlide].cta && (
+          {visibleHeroSlides[currentSlide]?.cta && (
             <Button
               key={`cta-${currentSlide}`}
               variant="hero"
               size="lg"
               className="w-full md:w-auto min-w-[180px] h-[60px] md:h-auto shadow-xl hover:scale-105 transition-transform"
               onClick={() => {
-                const slidedata = heroSlides[currentSlide];
+                const slidedata = visibleHeroSlides[currentSlide];
                 if (slidedata.path === "/international-temples") {
                   navigate("/darshan?category=international#available-darshans");
                 } else if (slidedata.isExternal) {
@@ -504,7 +519,7 @@ const HeroSection = () => {
                 }
               }}
             >
-              <span className="text-lg font-bold">{heroSlides[currentSlide].cta}</span>
+              <span className="text-lg font-bold">{visibleHeroSlides[currentSlide]?.cta}</span>
             </Button>
           )}
 
