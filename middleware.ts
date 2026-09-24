@@ -60,6 +60,27 @@ export default async function middleware(request: Request) {
     if (path === '/prasadam/73') {
         return Response.redirect('https://namandarshan.com/prasadam/shree-ji-mahaprabhu-prasad-from-dwarkadhish-temple', 301);
     }
+
+    // Exact permanent 301 redirects for legacy URLs
+    const EXACT_301_REDIRECTS: Record<string, string> = {
+        '/prasadam/jagannath-puri-khaja-prasadam': '/prasadam/jagannath-puri-khaja-temple',
+        '/darshan/golden-temple-vipdarshan': '/darshan/golden-temple-amritsar-vipdarshan',
+        '/darshan/besakih-great-temple-the-mother-temple-of-bali-temple': '/darshan/besakih-great-temple-vipdarshan',
+        '/prasadam/ram-mandir-ayodhya': '/prasadam/ram-mandir-prasad-prasadam',
+        '/prasadam/sri-peddamma-thalli-prasad-prasadam': '/prasadam/sri-peddamma-thalli-prasad--prasadam',
+        '/darshan/jagannath-temple-vipdarshan/': '/darshan/jagannath-puri-temple-darshan-vipdarshan',
+        '/darshan/jagannath-temple-vipdarshan': '/darshan/jagannath-puri-temple-darshan-vipdarshan',
+        '/darshan/meenakshi-amman-vipdarshan': '/darshan/meenakshi-amman-darshan-vipdarshan',
+        '/darshan/somnath-darshan': '/darshan/somnath-jyotirlinga-darshan-vipdarshan',
+    };
+
+    const target301 = EXACT_301_REDIRECTS[url.pathname] || EXACT_301_REDIRECTS[path];
+    if (target301) {
+        const dest = new URL(`https://namandarshan.com${target301}`);
+        dest.search = url.search;
+        return Response.redirect(dest.toString(), 301);
+    }
+
     if (path.startsWith('/darshan/')) {
         const targetVip = DARSHAN_REDIRECTS[path];
         if (targetVip) {

@@ -59,6 +59,46 @@
   ],
   "redirects": [
     {
+      "source": "/prasadam/jagannath-puri-khaja-prasadam",
+      "destination": "/prasadam/jagannath-puri-khaja-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/darshan/golden-temple-vipdarshan",
+      "destination": "/darshan/golden-temple-amritsar-vipdarshan",
+      "statusCode": 301
+    },
+    {
+      "source": "/darshan/besakih-great-temple-the-mother-temple-of-bali-temple",
+      "destination": "/darshan/besakih-great-temple-vipdarshan",
+      "statusCode": 301
+    },
+    {
+      "source": "/prasadam/ram-mandir-ayodhya",
+      "destination": "/prasadam/ram-mandir-prasad-prasadam",
+      "statusCode": 301
+    },
+    {
+      "source": "/prasadam/sri-peddamma-thalli-prasad-prasadam",
+      "destination": "/prasadam/sri-peddamma-thalli-prasad--prasadam",
+      "statusCode": 301
+    },
+    {
+      "source": "/darshan/jagannath-temple-vipdarshan/",
+      "destination": "/darshan/jagannath-puri-temple-darshan-vipdarshan",
+      "statusCode": 301
+    },
+    {
+      "source": "/darshan/meenakshi-amman-vipdarshan",
+      "destination": "/darshan/meenakshi-amman-darshan-vipdarshan",
+      "statusCode": 301
+    },
+    {
+      "source": "/darshan/somnath-darshan",
+      "destination": "/darshan/somnath-jyotirlinga-darshan-vipdarshan",
+      "statusCode": 301
+    },
+    {
   "source": "/shree-somnath-jyotirling-temple/",
   "destination": "/temples/shree-somnath-jyotirling-temple",
   "statusCode": 301
