@@ -1,4 +1,4 @@
-import SEO from "@/components/SEO";
+﻿import SEO from "@/components/SEO";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { Link } from "react-router-dom";
@@ -85,7 +85,7 @@ const NandgaonLathmarHoliBlog = () => {
                 title="Nandgaon Lathmar Holi 2026 Darshan Travel Guide Tips"
                 description="Attend Nandgaon Lathmar Holi 2026 with a complete travel and darshan planning guide. Learn temple access tips, crowd advice, routes, timing, and how to experience Krishna's village Holi smoothly with proper preparation for a spiritual and organized Braj festival visit."
                 keywords="Nandgaon Lathmar Holi, Nandgaon Holi 2026, Krishna Temple Nandgaon Holi darshan, Braj Holi full schedule, Barsana and Nandgaon combined Holi visit, Mathura Holi"
-                image="/assets/blog7.jpg"
+                image="/assets/blog7.webp"
             />
             <Helmet>
                 <script type="application/ld+json">
@@ -145,7 +145,7 @@ const NandgaonLathmarHoliBlog = () => {
 
                                 <div className="w-full h-auto">
                                     <img
-                                        src="/assets/blog7.jpg"
+                                        src="/assets/blog7.webp"
                                         alt="Nandgaon Lathmar Holi Celebration"
                                         className="w-full h-auto object-cover"
                                     />
@@ -217,7 +217,7 @@ const NandgaonLathmarHoliBlog = () => {
 
                                     <div className="my-10">
                                         <img
-                                            src="/assets/blog8.jpg"
+                                            src="/assets/blog8.webp"
                                             alt="Nandgaon Lathmar Holi Devotees"
                                             className="w-full h-auto rounded-xl shadow-md object-cover"
                                         />

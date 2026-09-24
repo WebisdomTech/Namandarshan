@@ -1,4 +1,4 @@
-import Header from "@/components/layout/Header";
+﻿import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import { Link } from "react-router-dom";
@@ -41,7 +41,7 @@ const DaujiHurangaBlog = () => {
             <SEO
                 title="Dauji Huranga 2026 Baldeo Darshan Travel Guide Tips"
                 description="Plan your visit to Dauji Huranga 2026 in Baldeo with this complete travel and darshan guide. Learn temple entry tips, crowd advice, timing, and routes to attend Dauji Temple Holi smoothly and experience one of Braj’s most energetic and immersive festival celebrations."
-                image="/assets/blog14.jpg"
+                image="/assets/blog14.webp"
                 keywords={[
                     "Dauji Huranga",
                     "Baldeo Holi 2026",
@@ -60,7 +60,7 @@ const DaujiHurangaBlog = () => {
             <div className="relative pt-36 md:pt-48 lg:pt-52 pb-20 lg:pb-28 overflow-hidden bg-stone-900">
                 <div className="absolute inset-0 z-0">
                     <img
-                        src="/assets/blog14.jpg"
+                        src="/assets/blog14.webp"
                         alt="Dauji Huranga in Baldeo, Uttar Pradesh"
                         className="w-full h-full object-cover opacity-40 scale-105"
                     />
@@ -106,7 +106,7 @@ const DaujiHurangaBlog = () => {
                         <div className="lg:col-span-8 space-y-12">
                             {/* Featured Image */}
                             <div className="rounded-3xl overflow-hidden shadow-lg border border-stone-100">
-                                <img src="/assets/blog14.jpg" alt="Dauji Huranga in Baldeo, Uttar Pradesh" className="w-full h-auto" />
+                                <img src="/assets/blog14.webp" alt="Dauji Huranga in Baldeo, Uttar Pradesh" className="w-full h-auto" />
                             </div>
 
                             {/* Intro Section */}

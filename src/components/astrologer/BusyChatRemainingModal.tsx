@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef } from "react";
+﻿import React, { useEffect, useState, useRef } from "react";
 import { Clock, Loader2, X, AlertCircle, Sparkles, CheckCircle2, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { fetchPanditBusySession, PanditProfile } from "@/utils/consultationSession";
@@ -233,7 +233,7 @@ export const BusyChatRemainingModal: React.FC<BusyChatRemainingModalProps> = ({
   const seconds = remainingSeconds % 60;
   const formattedTime = `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
 
-  const avatar = pandit.avatar || pandit.image || "/assets/pandit-assistant.png";
+  const avatar = pandit.avatar || pandit.image || "/assets/pandit-assistant.webp";
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-900/70 backdrop-blur-sm animate-in fade-in duration-200">

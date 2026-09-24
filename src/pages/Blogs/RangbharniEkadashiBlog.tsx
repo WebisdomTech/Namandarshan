@@ -1,4 +1,4 @@
-import SEO from "@/components/SEO";
+﻿import SEO from "@/components/SEO";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { Link } from "react-router-dom";
@@ -85,7 +85,7 @@ const RangbharniEkadashiBlog = () => {
                 title="Rangbharni Ekadashi Vrindavan 2026 Darshan Travel Guide"
                 description="Plan your visit to Rangbharni Ekadashi 2026 in Vrindavan with this complete darshan and travel guide. Know temple timings, crowd tips, routes, and festival insights to attend Banke Bihari Holi celebrations smoothly and experience Braj's most colourful devotional event with proper preparation."
                 keywords="Rangbharni Ekadashi Vrindavan, Vrindavan Holi 2026, Banke Bihari Holi, Vrindavan temple darshan, Braj Holi festival, Holi in Vrindavan, Mathura Holi celebration, Braj pilgrimage guide"
-                image="/assets/blog9.jpg"
+                image="/assets/blog9.webp"
             />
             <Helmet>
                 <script type="application/ld+json">
@@ -148,7 +148,7 @@ const RangbharniEkadashiBlog = () => {
 
                                 <div className="w-full h-auto">
                                     <img
-                                        src="/assets/blog9.jpg"
+                                        src="/assets/blog9.webp"
                                         alt="Rangbharni Ekadashi in Vrindavan"
                                         className="w-full h-auto object-cover"
                                     />
@@ -196,7 +196,7 @@ const RangbharniEkadashiBlog = () => {
 
                                         <div className="my-8">
                                             <img
-                                                src="/assets/blog10.jpg"
+                                                src="/assets/blog10.webp"
                                                 alt="Banke Bihari Temple Celebration"
                                                 className="w-full h-auto rounded-xl shadow-md object-cover"
                                             />

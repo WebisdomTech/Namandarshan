@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+﻿import { useState, useEffect } from "react";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
@@ -25,7 +25,7 @@ import StateDestinationMap from "./components/StateDestinationMap";
 const yatraPackages = [
     {
         title: "Kanwar Yatra",
-        image: "/assets/YatraPackKanwar.jpeg",
+        image: "/assets/YatraPackKanwar.webp",
         duration: "Shravan Maas 2026",
         location: "Haridwar / Sultanganj / Gangotri",
         description: "Carry sacred Ganga jal to perform Jalabhishek at revered Shiva temples.",
@@ -33,7 +33,7 @@ const yatraPackages = [
     },
     {
         title: "Char Dham Yatra",
-        image: "/images/chardham-yatra-banner.jpg",
+        image: "/images/chardham-yatra-banner.webp",
         duration: "11 Days / 10 Nights",
         location: "Uttarakhand",
         description: "One of the most sacred Hindu pilgrimages covering four divine abodes.",
@@ -49,7 +49,7 @@ const yatraPackages = [
     },
     {
         title: "Ayodhya Yatra",
-        image: "/images/ayodhya-yatra-banner.jpg",
+        image: "/images/ayodhya-yatra-banner.webp",
         duration: "3 Days / 2 Nights",
         location: "Ayodhya, UP",
         description: "The birthplace of Lord Ram and spiritual capital of devotion.",
@@ -57,7 +57,7 @@ const yatraPackages = [
     },
     {
         title: "Kedarnath Yatra",
-        image: "/images/kedarnath-yatra-banner.jpg",
+        image: "/images/kedarnath-yatra-banner.webp",
         duration: "5 Days / 4 Nights",
         location: "Uttarakhand",
         description: "A holy journey to the abode of Lord Shiva in the Himalayas.",
@@ -65,7 +65,7 @@ const yatraPackages = [
     },
     {
         title: "Jagannath Yatra",
-        image: "/assets/jagannath_4k.png",
+        image: "/assets/jagannath_4k.webp",
         duration: "4 Days / 3 Nights",
         location: "Puri, Odisha",
         description: "Visit the sacred land of Mahaprabhu Jagannath.",
@@ -73,7 +73,7 @@ const yatraPackages = [
     },
     {
         title: "Vrindavan Yatra",
-        image: "/assets/vrindavan_4k.png",
+        image: "/assets/vrindavan_4k.webp",
         duration: "3 Days / 2 Nights",
         location: "Uttar Pradesh",
         description: "Experience the divine love of Radha and Krishna in Vrindavan.",
@@ -181,7 +181,7 @@ const Yatra = () => {
                 <div className="relative h-[450px] w-full mt-0 md:mt-0 flex items-center justify-center overflow-hidden">
                     <div className="absolute inset-0">
                         <img
-                            src="/assets/hero-aarti.jpg"
+                            src="/assets/hero-aarti.webp"
                             alt="Yatra Specials"
                             className="w-full h-full object-cover"
                         />
@@ -418,7 +418,7 @@ const Yatra = () => {
                 <div className="container mx-auto px-4 mb-32 flex justify-center w-full overflow-hidden">
                     <h1
                         className="text-[12vw] sm:text-[10vw] md:text-[120px] lg:text-[150px] font-black tracking-tighter uppercase leading-none bg-center bg-cover bg-clip-text text-transparent select-none drop-shadow-sm whitespace-nowrap"
-                        style={{ backgroundImage: "url('/assets/kedarnath.jpg')" }}
+                        style={{ backgroundImage: "url('/assets/kedarnath.webp')" }}
                     >
                         नमन<span className="font-sans">DARSHAN</span>
                     </h1>

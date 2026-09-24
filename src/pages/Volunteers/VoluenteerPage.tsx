@@ -1,8 +1,8 @@
-import React from "react";
+﻿import React from "react";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
-import Volunteerimg from "../../assets/Volunteerimg.png";
+import Volunteerimg from "../../assets/Volunteerimg.webp";
 import { Heart, Users, Sparkles, HelpingHand, Globe, Search, MessageSquare, Send, MapPin, Mail, User, Phone, Map, Flag, Calendar as CalendarIcon, ChevronRight, Lock } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext";

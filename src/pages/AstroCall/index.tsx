@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+﻿import { useCallback, useEffect, useMemo, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 
@@ -106,8 +106,8 @@ export default function AstroCall() {
       });
       const astrologer = {
         ...pandit,
-        avatar: pandit.avatar || pandit.image || "/assets/pandit-assistant.png",
-        image: pandit.image || pandit.avatar || "/assets/pandit-assistant.png",
+        avatar: pandit.avatar || pandit.image || "/assets/pandit-assistant.webp",
+        image: pandit.image || pandit.avatar || "/assets/pandit-assistant.webp",
         price: pandit.pricePerMinute || pandit.price || 0,
       };
 
@@ -214,7 +214,7 @@ export default function AstroCall() {
                 key={pandit.id}
                 astrologer={{
                   ...pandit,
-                  image: pandit.image || pandit.avatar || "/assets/pandit-assistant.png",
+                  image: pandit.image || pandit.avatar || "/assets/pandit-assistant.webp",
                   price: pandit.pricePerMinute || pandit.price || 0,
                   experience: pandit.experience || `${pandit.experienceYears || 0} Years`,
                   rating: pandit.rating,

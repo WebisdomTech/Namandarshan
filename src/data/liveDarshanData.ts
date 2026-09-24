@@ -1,4 +1,4 @@
-
+﻿
 export interface LiveChannel {
     slug: string;
     name: string;
@@ -170,7 +170,7 @@ export const liveChannels: LiveChannel[] = [
         location: "Salasar, Rajasthan",
         videoUrl: "https://www.youtube.com/embed/Fj7gVWKPQ0M",
         status: "Live Now",
-        customImage: "/assets/salasar-sarkar.jpg",
+        customImage: "/assets/salasar-sarkar.webp",
         description: "Salasar Hanuman Temple is a religious place for devotees of Hanuman. It is located in the town of Salasar, on National Highway 65 near Sujangarh in Churu district, Rajasthan, India.",
         witnessPoints: [
             "Hanuman Chalisa Path",
@@ -242,7 +242,7 @@ export const liveChannels: LiveChannel[] = [
         location: "Kedarnath, Uttarakhand",
         videoUrl: "https://www.youtube.com/embed/H1OJ9l3x1EE",
         status: "Live Now",
-        customImage: "/assets/kedarnath.jpg",
+        customImage: "/assets/kedarnath.webp",
         description: "Kedarnath Temple is a Hindu temple dedicated to the Hindu God Shiva. The temple is located on the Garhwal Himalayan range near the Mandakini river, in the state of Uttarakhand, India.",
         witnessPoints: [
             "Morning Shiva Puja",

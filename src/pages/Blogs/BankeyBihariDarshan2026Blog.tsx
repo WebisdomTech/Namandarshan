@@ -1,4 +1,4 @@
-import Header from "@/components/layout/Header";
+﻿import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import { Button } from "@/components/ui/button";
@@ -103,7 +103,7 @@ const BankeyBihariDarshan2026Blog = () => {
                                     {/* Featured Image */}
                                     <div className="mb-8 rounded-2xl overflow-hidden shadow-lg border border-slate-100">
                                         <img
-                                            src="/assets/WhatsApp Image 2026-04-21 at 10.33.42 AM.jpeg"
+                                            src="/assets/WhatsApp Image 2026-04-21 at 10.33.42 AM.webp"
                                             alt="Bankey Bihari Temple Vrindavan Darshan Update 2026"
                                             className="w-full h-auto object-cover max-h-[500px]"
                                         />

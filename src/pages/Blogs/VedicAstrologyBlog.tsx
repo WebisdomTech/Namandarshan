@@ -1,4 +1,4 @@
-import Header from "@/components/layout/Header";
+﻿import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import { Button } from "@/components/ui/button";
@@ -8,7 +8,7 @@ import BlogBreadcrumb from "@/components/common/BlogBreadcrumb";
 import CommentSection from "@/components/common/CommentSection";
 
 // Placeholder image since uploads were not found
-const heroImage = "/assets/ChatGPT Image Feb 16, 2026 at 04_25_40 PM.png";
+const heroImage = "/assets/ChatGPT Image Feb 16, 2026 at 04_25_40 PM.webp";
 
 const VedicAstrologyBlog = () => {
     const tableOfContents = [

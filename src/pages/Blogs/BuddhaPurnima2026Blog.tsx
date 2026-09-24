@@ -1,4 +1,4 @@
-import Header from "@/components/layout/Header";
+﻿import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import { Link } from "react-router-dom";
@@ -7,10 +7,10 @@ import BlogBreadcrumb from "@/components/common/BlogBreadcrumb";
 import { usePageSchema } from "@/seo/schema/PageSchemaContext";
 
 // Image Imports
-import buddhaMainImg from "@/assets/blogs/buddha-purnima-front-new.jpg";
-import buddhaJourneyImg from "@/assets/blogs/buddha-journey-new.jpg";
-import buddhaRitualsImg from "@/assets/blogs/buddha-rituals-new.jpg";
-import buddhaBodhgayaImg from "@/assets/blogs/buddha-bodhgaya.jpg";
+import buddhaMainImg from "@/assets/blogs/buddha-purnima-front-new.webp";
+import buddhaJourneyImg from "@/assets/blogs/buddha-journey-new.webp";
+import buddhaRitualsImg from "@/assets/blogs/buddha-rituals-new.webp";
+import buddhaBodhgayaImg from "@/assets/blogs/buddha-bodhgaya.webp";
 
 const BuddhaPurnima2026Blog = () => {
     const tableOfContents = [

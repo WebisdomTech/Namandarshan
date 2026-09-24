@@ -1,4 +1,4 @@
-import Header from "@/components/layout/Header";
+﻿import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import { Link } from "react-router-dom";
@@ -13,13 +13,13 @@ import { motion } from "framer-motion";
 import { usePageSchema } from "@/seo/schema/PageSchemaContext";
 
 // Import Vastu Shastra images
-import vs1 from "@/assets/VS1.png";
-import vs2 from "@/assets/VS2.png";
-import vs3 from "@/assets/VS3.png";
-import vs4 from "@/assets/VS4.png";
-import vs5 from "@/assets/VS5.png";
-import vs6 from "@/assets/VS6.png";
-import vs7 from "@/assets/VS7.png";
+import vs1 from "@/assets/VS1.webp";
+import vs2 from "@/assets/VS2.webp";
+import vs3 from "@/assets/VS3.webp";
+import vs4 from "@/assets/VS4.webp";
+import vs5 from "@/assets/VS5.webp";
+import vs6 from "@/assets/VS6.webp";
+import vs7 from "@/assets/VS7.webp";
 
 const VastuShastraBlog = () => {
     const tableOfContents = [

@@ -1,4 +1,4 @@
-import Header from "@/components/layout/Header";
+﻿import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import { Link } from "react-router-dom";
@@ -14,10 +14,10 @@ import {
 import BlogBreadcrumb from "@/components/common/BlogBreadcrumb";
 import CommentSection from "@/components/common/CommentSection";
 import LeadForm from "@/components/common/LeadForm";
-import mahakalImage from "@/assets/blogs/twelveJyotirling/MahakaleshwarJyotirlinga.png";
-import LordShivavsDushan from "@/assets/LordShivavsDushan.jpg";
-import Mahakaleshwar_TempleUjjain from "@/assets/Mahakaleshwar_TempleUjjain.jpg";
-import mahakalArchitectureImage from "@/assets/blogs/twelveJyotirling/MahakaleshwarJyotirlinga.png";
+import mahakalImage from "@/assets/blogs/twelveJyotirling/MahakaleshwarJyotirlinga.webp";
+import LordShivavsDushan from "@/assets/LordShivavsDushan.webp";
+import Mahakaleshwar_TempleUjjain from "@/assets/Mahakaleshwar_TempleUjjain.webp";
+import mahakalArchitectureImage from "@/assets/blogs/twelveJyotirling/MahakaleshwarJyotirlinga.webp";
 
 const MahakaleshwarJyotirlinga = () => {
   const tableOfContents = [

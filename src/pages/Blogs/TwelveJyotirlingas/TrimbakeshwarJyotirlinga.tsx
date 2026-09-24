@@ -1,4 +1,4 @@
-import Header from "@/components/layout/Header";
+﻿import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import { Link } from "react-router-dom";
@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/accordion";
 import BlogBreadcrumb from "@/components/common/BlogBreadcrumb";
 import CommentSection from "@/components/common/CommentSection";
-import TrimbakeshwarJyotirlingaImg from '@/assets/blogs/twelveJyotirling/TrimbakeshwarJyotirlinga.jpeg';
+import TrimbakeshwarJyotirlingaImg from '@/assets/blogs/twelveJyotirling/TrimbakeshwarJyotirlinga.webp';
 
 const TrimbakeshwarJyotirlinga = () => {
     const tableOfContents = [

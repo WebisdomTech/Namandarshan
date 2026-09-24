@@ -15,7 +15,7 @@
          "preloaded but not used" warnings. Pages that need one declare it
          themselves via Helmet (see HeroSection.tsx). -->
 
-  <!-- Early preconnect for non-blocking Google Fonts loaded via SEO.tsx -->
+  <!-- Font loading is deferred to SEO.tsx to avoid render-blocking the initial HTML parse -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 

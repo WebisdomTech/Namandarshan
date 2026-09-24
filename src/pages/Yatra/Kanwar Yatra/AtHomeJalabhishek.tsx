@@ -1,4 +1,4 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
@@ -119,7 +119,7 @@ const AtHomeJalabhishek = () => {
             />
            
     <img
-      src="/assets/BgKanwarYatraRoutesSmall.jpg"
+      src="/assets/BgKanwarYatraRoutesSmall.webp"
       alt="Kanwar Yatra packing essentials"
       className="block md:hidden w-full h-full object-cover"
     />

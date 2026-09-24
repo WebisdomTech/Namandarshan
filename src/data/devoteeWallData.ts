@@ -1,4 +1,4 @@
-export interface DevoteeContribution {
+﻿export interface DevoteeContribution {
   id: string;
   userName: string;
   userAvatar?: string;
@@ -35,7 +35,7 @@ export const devoteeContributions: DevoteeContribution[] = [
     templeName: "Jagannath Temple",
     location: "Puri, Odisha",
     comment: "The divine atmosphere at Puri Jagannath is truly beyond words. Feeling blessed to have witnessed the evening Aarti with my family. The management and hygiene are exceptional.",
-    image: "/images/temples/jagannath-family.png",
+    image: "/images/temples/jagannath-family.webp",
     likes: 245,
     comments: 18,
     date: "2 hours ago"
@@ -46,7 +46,7 @@ export const devoteeContributions: DevoteeContribution[] = [
     templeName: "Kashi Vishwanath",
     location: "Varanasi",
     comment: "Witnessing the Ganga Aarti at Dashashwamedh Ghat followed by Kashi Vishwanath Darshan is a soul-stirring experience. The energy is vibrant.",
-    image: "/images/devotee-wall/ganga-aarti.png",
+    image: "/images/devotee-wall/ganga-aarti.webp",
     likes: 589,
     comments: 32,
     date: "5 hours ago"
@@ -57,7 +57,7 @@ export const devoteeContributions: DevoteeContribution[] = [
     templeName: "Pashupatinath Temple",
     location: "Kathmandu",
     comment: "A deeply spiritual visit to the sacred Pashupatinath. The ancient architecture and the peaceful flow of Bagmati river create a divine aura.",
-    image: "/images/devotee-wall/pashupatinath.png",
+    image: "/images/devotee-wall/pashupatinath.webp",
     likes: 312,
     comments: 25,
     date: "1 day ago"
@@ -69,7 +69,7 @@ export const devoteeContributions: DevoteeContribution[] = [
     templeName: "Ganga Ghats",
     location: "Varanasi",
     comment: "Faith in every corner. The crowd, the flags, and the devotion at the Ghats is something one must experience once in their lifetime.",
-    image: "/images/devotee-wall/varanasi-ghat.png",
+    image: "/images/devotee-wall/varanasi-ghat.webp",
     likes: 767,
     comments: 52,
     date: "2 days ago"
@@ -81,7 +81,7 @@ export const devoteeContributions: DevoteeContribution[] = [
     templeName: "Devotee Sangam",
     location: "Ayodhya",
     comment: "The sight of thousands of devotees sitting in synchronized prayer is a testament to the power of collective faith.",
-    image: "/images/devotee-wall/devotees-sitting.png",
+    image: "/images/devotee-wall/devotees-sitting.webp",
     likes: 424,
     comments: 28,
     date: "3 days ago"
@@ -93,7 +93,7 @@ export const devoteeJourneys: DevoteeJourney[] = [
     id: "j1",
     name: "Sunita Reddy",
     city: "Hyderabad",
-    avatar: "/images/devotee-wall/ganga-aarti.png",
+    avatar: "/images/devotee-wall/ganga-aarti.webp",
     templesVisited: 12,
     testimonial: "The Ganga Aarti experience in Varanasi was truly transformative for my spiritual journey."
   },
@@ -101,7 +101,7 @@ export const devoteeJourneys: DevoteeJourney[] = [
     id: "j2",
     name: "Rajesh Khanna",
     city: "Delhi",
-    avatar: "/images/devotee-wall/pashupatinath.png",
+    avatar: "/images/devotee-wall/pashupatinath.webp",
     templesVisited: 8,
     testimonial: "Discovered the serenity of Pashupatinath through this wonderful platform. Highly recommended!"
   },
@@ -109,7 +109,7 @@ export const devoteeJourneys: DevoteeJourney[] = [
     id: "j3",
     name: "Anjali Gupta",
     city: "Indore",
-    avatar: "/images/devotee-wall/varanasi-ghat.png",
+    avatar: "/images/devotee-wall/varanasi-ghat.webp",
     templesVisited: 15,
     testimonial: "I've discovered so many hidden spiritual gems and vibrant Ghats through the feedback from fellow devotees."
   }

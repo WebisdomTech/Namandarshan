@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+﻿import { useState, useEffect, useRef } from "react";
 
 import { useParams, Link, useSearchParams, useLocation, useNavigate } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
@@ -547,7 +547,7 @@ const DarshanBookingPage = () => {
                         <div className="flex flex-col items-center">
                             <div className="w-full aspect-video bg-amber-50/50 rounded-xl overflow-hidden flex items-center justify-center relative p-2">
                                 <img
-                                    src={slug?.includes('bhimashankar') ? "/images/bhimashankar_map.png" : (temple.mapImage || "https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=800&q=80")}
+                                    src={slug?.includes('bhimashankar') ? "/images/bhimashankar_map.webp" : (temple.mapImage || "https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=800&q=80")}
                                     alt={`${darshanName} Map`}
                                     onError={(e) => {
                                         if (slug?.includes('bhimashankar')) return; // Don't replace if it's our custom local image

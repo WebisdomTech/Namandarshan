@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+﻿import React, { useEffect } from 'react';
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
@@ -122,7 +122,7 @@ const Holi2026Blog = () => {
             <SEO
                 title="Holi Festival 2026 Guide – History, Rituals, Holika Dahan & Holi Puja Significance"
                 description="Discover Holi Festival 2026 history, rituals, Holika Dahan rules, holika dahan items, holi ka dahan meaning, and holi puja significance. Complete spiritual and cultural guide."
-                image="/assets/Holibanner.png"
+                image="/assets/Holibanner.webp"
                 keywords={[
                     "holika dahan", "holi puja", "holi festival 2026", "holi rituals", "holi significance", "holi history", "holi celebration india",
                     "holika dahan items list", "holi ka dahan meaning and rules", "holi puja vidhi step by step", "holika dahan timing 2026",
@@ -153,7 +153,7 @@ const Holi2026Blog = () => {
                 {/* Hero Section */}
                 <div className="relative h-[60vh] min-h-[400px] w-full bg-orange-100 overflow-hidden">
                     <img
-                        src="/assets/Holibanner.png"
+                        src="/assets/Holibanner.webp"
                         alt="Holi Celebration"
                         className="w-full h-full object-cover opacity-90"
                     />
@@ -309,7 +309,7 @@ const Holi2026Blog = () => {
                             <div className="mt-12 mb-10">
                                 <div className="rounded-2xl overflow-hidden h-[500px] md:h-[600px] w-full mb-6 relative">
                                     <img
-                                        src="/assets/Picture 1.png"
+                                        src="/assets/Picture 1.webp"
                                         alt="Radha Krishna Holi"
                                         className="w-full h-full object-cover object-top"
                                     />

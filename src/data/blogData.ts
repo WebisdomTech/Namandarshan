@@ -1,8 +1,8 @@
-import kedarnathImage from "@/assets/blogs/kedarnath.jpg";
-import jagannathImage from "@/assets/blogs/jagannath.jpg";
-import buddhaMainImage from "@/assets/blogs/buddha-purnima-front-new.jpg";
-import twelwJyotirlingImg from "@/assets/blogs/The12Jyotirling.png"
-import vastuGuideImg from "@/assets/VS1.png";
+﻿import kedarnathImage from "@/assets/blogs/kedarnath.webp";
+import jagannathImage from "@/assets/blogs/jagannath.webp";
+import buddhaMainImage from "@/assets/blogs/buddha-purnima-front-new.webp";
+import twelwJyotirlingImg from "@/assets/blogs/The12Jyotirling.webp"
+import vastuGuideImg from "@/assets/VS1.webp";
 import vastuFrontImg from "@/assets/VS8.webp";
 
 export interface Blog {
@@ -38,7 +38,7 @@ export const blogs: Blog[] = [
       "Bankey Bihari Temple Darshan Update 2026: Supreme Court Panel Supports Reforms, Easier Access for Devotees",
     excerpt:
       "In an important development for devotees planning Bankey Bihari temple darshan booking, a Supreme Court-appointed committee has supported a series of reforms aimed at improving crowd management, safety, and equal access.",
-    image: "/assets/WhatsApp Image 2026-04-21 at 10.33.42 AM.jpeg",
+    image: "/assets/WhatsApp Image 2026-04-21 at 10.33.42 AM.webp",
     date: "21 April 2026",
     link: "/blog/bankey-bihari-temple-darshan-update-2026-reforms",
     readTime: "6 min read",
@@ -48,7 +48,7 @@ export const blogs: Blog[] = [
       "Shukra Gochar April 2026: Venus in Taurus Brings Wealth, Comfort & Lucky Breaks for 5 Zodiac Signs",
     excerpt:
       "On April 19, 2026, Venus (Shukra) shifts from Aries into Taurus—its own sign. In Vedic astrology, this is a powerful placement forming Malavya Yoga.",
-    image: "/assets/shukra-gochar-april-2026.png",
+    image: "/assets/shukra-gochar-april-2026.webp",
     date: "16 April 2026",
     link: "/blog/shukra-gochar-april-2026-venus-in-taurus",
     readTime: "5 min read",
@@ -58,7 +58,7 @@ export const blogs: Blog[] = [
       "War, Power & Planets: A Vedic Astrology Analysis of Global Tensions in 2026",
     excerpt:
       "Discover the astrological climate of 2026. Will global tensions escalate to World War III? An in-depth Vedic astrology prediction on Mars transits, Mercury retrogrades, and power dynamics.",
-    image: "/assets/global-tensions-2026.jpeg",
+    image: "/assets/global-tensions-2026.webp",
     date: "15 April 2026",
     link: "/blog/vedic-astrology-predictions-global-tensions-2026",
     readTime: "8 min read",
@@ -68,7 +68,7 @@ export const blogs: Blog[] = [
       "Sabarimala Case Explained: Complete Story, Legal Battle, Timeline & Latest Updates (2026)",
     excerpt:
       "A comprehensive guide to the Sabarimala case, exploring its historical background, legal journey, constitutional significance, and the ongoing debate in 2026.",
-    image: "/assets/sabarimala-case-main.png",
+    image: "/assets/sabarimala-case-main.webp",
     date: "09 April 2026",
     link: "/blog/sabarimala-case-explained-complete-story-legal-battle",
     readTime: "15 min read",
@@ -77,7 +77,7 @@ export const blogs: Blog[] = [
     title: "Graha Shanti Puja: Balance Planetary Energies & Bring Peace",
     excerpt:
       "Complete guide to Graha Shanti Puja. Learn about the rituals, timing, benefits, and how to book online Graha Shanti puja for planetary balance.",
-    image: "/assets/GrahaShantiPujaBlog.png",
+    image: "/assets/GrahaShantiPujaBlog.webp",
     date: "30 March 2026",
     link: "/blog/graha-shanti-puja-planetary-balance-guide",
     readTime: "9 min read",
@@ -86,7 +86,7 @@ export const blogs: Blog[] = [
     title: "Vastu Shanti Puja: Why It’s Essential Before Entering a New Home",
     excerpt:
       "Complete guide to Vastu Shanti Puja. Learn about the benefits, timing, vidhi, and how to book online Vastu Shanti puja for home energy correction.",
-    image: "/assets/VastuShantiPujaBlog.jpg",
+    image: "/assets/VastuShantiPujaBlog.webp",
     date: "30 March 2026",
     link: "/blog/vastu-shanti-puja-new-home-guide",
     readTime: "8 min read",
@@ -96,7 +96,7 @@ export const blogs: Blog[] = [
       "Satyanarayan Pooja: A Simple Ritual That Brings Peace, Positivity & Blessings",
     excerpt:
       "Complete guide to Satyanarayan Pooja. Learn about the katha, puja vidhi at home, and how to book online Satyanarayan puja for peace.",
-    image: "/assets/SatyanarayanPoojaBlog.png",
+    image: "/assets/SatyanarayanPoojaBlog.webp",
     date: "30 March 2026",
     link: "/blog/satyanarayan-pooja-peace-positivity-guide",
     readTime: "7 min read",
@@ -106,7 +106,7 @@ export const blogs: Blog[] = [
       "April Full Moon 2026 (Pink Moon): Date, Time, Spiritual Meaning & Significance",
     excerpt:
       "Complete guide to April Full Moon 2026 including date, time (IST), spiritual meaning, Chaitra Purnima significance, and temple darshan tips.",
-    image: "/assets/PinkMoon2026_Main.png",
+    image: "/assets/PinkMoon2026_Main.webp",
     date: "02 April 2026",
     link: "/blog/april-full-moon-2026-pink-moon-guide",
     readTime: "8 min read",
@@ -115,7 +115,7 @@ export const blogs: Blog[] = [
     title: "Chaitra Navratri 2026: Dates, Muhurat Timings & Fasting Rituals",
     excerpt:
       "Celebrate Chaitra Navratri 2026 with our complete guide. Find dates, auspicious muhurat timings, daily goddess rituals, fasting rules, and Shakti temple darshan guides.",
-    image: "/assets/ChaitraNavratri2026.png",
+    image: "/assets/ChaitraNavratri2026.webp",
     date: "19 March 2026",
     link: "/blog/chaitra-navratri-2026-dates-muhurat-rituals",
     readTime: "15 min read",
@@ -124,7 +124,7 @@ export const blogs: Blog[] = [
     title: "Krishna Janmashtami 2026: Date, Puja Vidhi, Significance, Rituals & Dahi Handi Guide",
     excerpt:
       "Comprehensive guide to Krishna Janmashtami 2026. Find important dates, midnight puja muhurat, fasting rules, Dahi Handi rituals, and Krishna's birth story.",
-    image: "/assets/KrishnaJanmashtami2026.png",
+    image: "/assets/KrishnaJanmashtami2026.webp",
     date: "13 March 2026",
     link: "/blog/krishna-janmashtami-2026-date-puja-rituals",
     readTime: "12 min read",
@@ -134,7 +134,7 @@ export const blogs: Blog[] = [
       "Hanuman Jayanti 2026: Date, Puja Timings, Rituals & Temple Celebrations",
     excerpt:
       "Celebrate Hanuman Jayanti 2026 with our complete guide. Find dates, auspicious puja timings, rituals, fasting rules, and famous Hanuman temples in Mathura and Vrindavan.",
-    image: "/assets/HanumanJayanti2026_v2.png",
+    image: "/assets/HanumanJayanti2026_v2.webp",
     date: "02 April 2026",
     link: "/blog/hanuman-jayanti-2026-date-puja-rituals",
     readTime: "10 min read",
@@ -143,7 +143,7 @@ export const blogs: Blog[] = [
     title: "Vedic vs Western Astrology: Understanding the Real Difference",
     excerpt:
       "Learn the real difference between Vedic and Western astrology including zodiac systems, prediction techniques, and accuracy comparison.",
-    image: "/assets/vedic-vs-western-astrology.jpg",
+    image: "/assets/vedic-vs-western-astrology.webp",
     date: "27 February 2026",
     link: "/blog/vedic-vs-western-astrology-difference",
     readTime: "12 min read",
@@ -152,7 +152,7 @@ export const blogs: Blog[] = [
     title: "Sun Sign vs Moon Sign Explained — Powerful Personality Combination",
     excerpt:
       "Learn the real difference between Sun Sign and Moon Sign, how they shape your personality, and explore zodiac traits and powerful element combinations.",
-    image: "/assets/sunSignvsMoonSign.jpg",
+    image: "/assets/sunSignvsMoonSign.webp",
     date: "27 February 2026",
     link: "/blog/sun-sign-vs-moon-sign-difference",
     readTime: "6 min read",
@@ -161,7 +161,7 @@ export const blogs: Blog[] = [
     title: "Dauji Huranga 2026 in Baldeo",
     excerpt:
       "Plan your visit to Dauji Huranga 2026 in Baldeo with this complete travel and darshan guide. Learn temple entry tips, crowd advice, timing, and routes to attend Dauji Temple Holi smoothly.",
-    image: "/assets/blog14.jpg",
+    image: "/assets/blog14.webp",
     date: "25 February 2026",
     link: "/blog/dauji-huranga-2026-baldeo-darshan-guide-tips",
     readTime: "7 min read",
@@ -170,7 +170,7 @@ export const blogs: Blog[] = [
     title: "Phalen Gaon Ki Holi (Near Kosi Kalan)",
     excerpt:
       "Plan your visit to Phalen Gaon Holi 2026 with this complete travel guide. Learn fire ritual timings, crowd tips, routes, and planning advice...",
-    image: "/assets/blog13.jpg",
+    image: "/assets/blog13.webp",
     date: "01 March 2026",
     link: "/blog/phalen-gaon-ki-holi-2026-fire-ritual-travel-guide-tips",
     readTime: "6 min read",
@@ -179,7 +179,7 @@ export const blogs: Blog[] = [
     title: "Chhadimar Holi Celebration in Gokul",
     excerpt:
       "Plan your visit to Chhadimar Holi 2026 in Gokul with this complete travel and darshan guide. Learn temple entry tips, crowd advice, timing, and routes to attend Bal Krishna Holi celebrations...",
-    image: "/assets/blog12.jpg",
+    image: "/assets/blog12.webp",
     date: "01 March 2026",
     link: "/blog/chhadimar-holi-gokul-2026-darshan-guide-tips",
     readTime: "8 min read",
@@ -188,7 +188,7 @@ export const blogs: Blog[] = [
     title: "Mathura Janmabhoomi Huranga 2026: Darshan Guide",
     excerpt:
       "Plan your visit to Mathura Janmabhoomi Huranga 2026 with this complete darshan and travel guide. Learn entry rules, temple tips, security checks, and crowd planning.",
-    image: "/assets/blog11.jpg",
+    image: "/assets/blog11.webp",
     date: "28 February 2026",
     link: "/blog/mathura-janmabhoomi-huranga-2026-darshan-guide",
     readTime: "7 min read",
@@ -197,7 +197,7 @@ export const blogs: Blog[] = [
     title: "Rangbharni Ekadashi Vrindavan 2026 Darshan Travel Guide",
     excerpt:
       "Plan your visit to Rangbharni Ekadashi 2026 in Vrindavan with this complete darshan and travel guide. Know temple timings, crowd tips, routes, and festival insights.",
-    image: "/assets/blog9.jpg",
+    image: "/assets/blog9.webp",
     date: "27 February 2026",
     link: "/blog/rangbharni-ekadashi-vrindavan-2026-darshan-guide",
     readTime: "12 min read",
@@ -206,7 +206,7 @@ export const blogs: Blog[] = [
     title: "Nandgaon Lathmar Holi 2026 Darshan Travel Guide",
     excerpt:
       "Attend Nandgaon Lathmar Holi 2026 with a complete travel and darshan planning guide. Learn temple access tips, crowd advice, routes, and timing.",
-    image: "/assets/blog7.jpg",
+    image: "/assets/blog7.webp",
     date: "26 February 2026",
     link: "/blog/nandgaon-lathmar-holi-2026-darshan-guide",
     readTime: "12 min read",
@@ -215,7 +215,7 @@ export const blogs: Blog[] = [
     title: "Lathmar Holi Celebration in Barsana 2026 Darshan Guide",
     excerpt:
       "Discover what makes Lathmar Holi in Barsana unique with this complete guide. Learn temple darshan tips, crowd insights, travel routes, and planning advice.",
-    image: "/assets/blog4.jpg",
+    image: "/assets/blog4.webp",
     date: "25 February 2026",
     link: "/blog/lathmar-holi-barsana-2026-darshan-guide",
     readTime: "12 min read",
@@ -224,7 +224,7 @@ export const blogs: Blog[] = [
     title: "Laddu Mar Holi at Shriji Temple, Barsana Darshan Guide",
     excerpt:
       "Experience Laddu Mar Holi at Shriji Temple Barsana with darshan planning tips, travel info, crowd guide, and Phag Nimantran festival details.",
-    image: "/assets/blog3.jpg",
+    image: "/assets/blog3.webp",
     date: "24 February 2026",
     link: "/blog/laddu-mar-holi-barsana-guide",
     readTime: "10 min read",
@@ -233,7 +233,7 @@ export const blogs: Blog[] = [
     title: "Phag Nimantran in Nandgaon & Laddu Mar Holi in Barsana",
     excerpt:
       "Plan Shriji Temple Barsana Holi darshan for Phag Nimantran and Laddu Mar Holi 2026 with travel tips, crowd guide, timings and booking advice.",
-    image: "/assets/blog1.jpg",
+    image: "/assets/blog1.webp",
     date: "24 February 2026",
     link: "/blog/phag-nimantran-barsana-holi-guide",
     readTime: "12 min read",
@@ -323,7 +323,7 @@ export const blogs: Blog[] = [
     title: "Vedic Astrology & Temple Remedies – Divine Guidance for Your Life",
     excerpt:
       "Discover how Vedic astrology connects with divine temple remedies. Learn about planetary influences, doshas, and how sacred darshan can bring balance to your life.",
-    image: "/assets/ChatGPT Image Feb 16, 2026 at 04_25_40 PM.png",
+    image: "/assets/ChatGPT Image Feb 16, 2026 at 04_25_40 PM.webp",
     date: "17 February 2026",
     link: "/blog/vedic-astrology-temple-remedies",
     readTime: "15 min read",
@@ -333,7 +333,7 @@ export const blogs: Blog[] = [
       "Holi Festival 2026: History, Significance, Rituals & Celebration Guide",
     excerpt:
       "Explore the complete guide to Holi 2026. Learn about Holika Dahan, the legend of Prahlad, auspicious timings, rituals, and how India celebrates the Festival of Colors.",
-    image: "/assets/Picture 2.png",
+    image: "/assets/Picture 2.webp",
     date: "12 March 2026",
     link: "/blog/holi-2026-history-significance-rituals",
     readTime: "5 min read",

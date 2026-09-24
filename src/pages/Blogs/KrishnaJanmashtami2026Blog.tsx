@@ -1,4 +1,4 @@
-import Header from "@/components/layout/Header";
+﻿import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import { Link } from "react-router-dom";
@@ -122,7 +122,7 @@ const KrishnaJanmashtami2026Blog = () => {
                                 {/* Hero Image */}
                                 <div className="relative">
                                     <img
-                                        src="/assets/KrishnaJanmashtami2026.png"
+                                        src="/assets/KrishnaJanmashtami2026.webp"
                                         alt="Krishna Janmashtami 2026 Celebration"
                                         className="w-full h-auto"
                                     />
@@ -308,7 +308,7 @@ const KrishnaJanmashtami2026Blog = () => {
                                             Dahi Handi is an important part of Janmashtami celebrations. A clay pot filled with butter, curd, and sweets is hung high, and groups of 'Govindas' form human pyramids to break it. This tradition symbolizes Krishna’s childhood habit of 'Makhan Chor' (stealing butter).
                                         </p>
                                         <div className="my-8">
-                                            <img src="/assets/DahiHandiCelebration.png" alt="Dahi Handi Celebration" className="w-full h-auto rounded-3xl shadow-xl border border-slate-100" />
+                                            <img src="/assets/DahiHandiCelebration.webp" alt="Dahi Handi Celebration" className="w-full h-auto rounded-3xl shadow-xl border border-slate-100" />
                                             <p className="text-sm text-center text-slate-500 mt-2 font-medium italic">Communities coming together to celebrate Krishna's playfulness.</p>
                                         </div>
                                     </section>
@@ -330,7 +330,7 @@ const KrishnaJanmashtami2026Blog = () => {
                                                 </ul>
                                             </div>
                                             <div className="w-full md:w-1/2">
-                                                <img src="/assets/DahiHandiPot.png" alt="Decorated Dahi Handi Pot" className="w-full h-auto rounded-2xl shadow-md" />
+                                                <img src="/assets/DahiHandiPot.webp" alt="Decorated Dahi Handi Pot" className="w-full h-auto rounded-2xl shadow-md" />
                                             </div>
                                         </div>
                                     </section>

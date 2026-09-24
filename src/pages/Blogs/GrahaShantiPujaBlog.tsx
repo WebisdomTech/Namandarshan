@@ -1,4 +1,4 @@
-import Header from "@/components/layout/Header";
+﻿import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import { Link } from "react-router-dom";
@@ -113,7 +113,7 @@ const GrahaShantiPujaBlog = () => {
                                 {/* Main Banner Image */}
                                 <div className="mx-8 md:mx-14 lg:mx-16 mb-12 rounded-[2rem] overflow-hidden shadow-2xl group relative">
                                     <img 
-                                        src="/assets/GrahaShantiPujaBlog.png" 
+                                        src="/assets/GrahaShantiPujaBlog.webp" 
                                         alt="Navagraha Shanti Puja Ritual" 
                                         className="w-full h-auto transform group-hover:scale-105 transition-transform duration-1000" 
                                     />

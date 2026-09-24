@@ -1,4 +1,4 @@
-import SEO from "@/components/SEO";
+﻿import SEO from "@/components/SEO";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { Link } from "react-router-dom";
@@ -61,7 +61,7 @@ const LadduMarHoliBlog = () => {
                 title="Laddu Mar Holi Barsana Darshan Guide & Booking Tips"
                 description="Experience Laddu Mar Holi at Shriji Temple Barsana with darshan planning tips, travel info, crowd guide, and Phag Nimantran festival details."
                 keywords="Laddu Mar Holi, Barsana Holi, Shriji Temple Barsana, Barsana darshan, Braj Holi, Laddu Mar Holi Barsana 2026 date, Shriji Temple Barsana Holi darshan guide, how to attend Laddu Mar Holi Barsana, Barsana Holi travel planning tips, Shriji Temple entry rules Holi, Barsana Holi crowd guide, best time to visit Barsana Holi, Braj Holi temple rituals"
-                image="/assets/blog3.jpg"
+                image="/assets/blog3.webp"
             />
             <Helmet>
                 <script type="application/ld+json">
@@ -121,7 +121,7 @@ const LadduMarHoliBlog = () => {
 
                                 <div className="w-full h-auto">
                                     <img
-                                        src="/assets/blog3.jpg"
+                                        src="/assets/blog3.webp"
                                         alt="Laddu Mar Holi celebrations at Shriji Temple Barsana"
                                         className="w-full h-auto"
                                     />

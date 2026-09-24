@@ -1,4 +1,4 @@
-import SEO from "@/components/SEO";
+﻿import SEO from "@/components/SEO";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { Link } from "react-router-dom";
@@ -113,7 +113,7 @@ const PhagNimantranBlog = () => {
                                 {/* Main Image */}
                                 <div className="w-full">
                                     <img
-                                        src="/assets/blog1.jpg"
+                                        src="/assets/blog1.webp"
                                         alt="Massive crowd gathered for Phag Nimantran and Laddu Mar Holi in Braj"
                                         className="w-full h-auto"
                                     />
@@ -189,7 +189,7 @@ const PhagNimantranBlog = () => {
                                         <h2 className="text-3xl font-display font-bold text-stone-900 mb-6">Laddu Mar Holi at Shriji Temple</h2>
                                         <div className="rounded-2xl overflow-hidden shadow-lg border border-stone-200 mb-8">
                                             <img
-                                                src="/assets/blog2.jpg"
+                                                src="/assets/blog2.webp"
                                                 alt="Devotees thronging the Shriji Temple in Barsana during Holi"
                                                 className="w-full h-auto"
                                             />

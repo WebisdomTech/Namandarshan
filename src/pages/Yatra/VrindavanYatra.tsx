@@ -1,4 +1,4 @@
-import Header from "@/components/layout/Header";
+﻿import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import { Button } from "@/components/ui/button";
@@ -79,7 +79,7 @@ const VrindavanYatra = () => {
                 {/* Hero Section */}
                 <div className="relative h-[400px] md:h-[500px] w-full">
                     <img
-                        src="/assets/vrindavan_4k.png"
+                        src="/assets/vrindavan_4k.webp"
                         alt="Vrindavan Yatra"
                         className="w-full h-full object-cover"
                     />

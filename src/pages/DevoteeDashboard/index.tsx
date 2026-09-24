@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+﻿import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
   AlertCircle,
@@ -29,7 +29,7 @@ import { useSocket } from "@/context/SocketContext";
 import { getApiUrl } from "@/utils/api";
 
 const loginRedirect = `/login?mode=login&redirect=${encodeURIComponent("/devotee-dashboard")}`;
-const DEFAULT_AVATAR = "/assets/pandit-assistant.png";
+const DEFAULT_AVATAR = "/assets/pandit-assistant.webp";
 
 const formatMoney = (amount: number) =>
   `Rs. ${Number(amount || 0).toLocaleString("en-IN")}`;

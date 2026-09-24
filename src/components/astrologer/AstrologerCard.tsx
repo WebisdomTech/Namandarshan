@@ -1,8 +1,8 @@
-import { Star, MessageCircle, ShieldCheck } from "lucide-react";
+﻿import { Star, MessageCircle, ShieldCheck } from "lucide-react";
 
 const AstrologerCard = ({ astrologer, onChat }: any) => {
   const canChat = !astrologer.modes || astrologer.modes.includes("chat");
-  const image = astrologer.image || astrologer.avatar || "/assets/pandit-assistant.png";
+  const image = astrologer.image || astrologer.avatar || "/assets/pandit-assistant.webp";
   const price = astrologer.pricePerMinute || astrologer.price || 0;
   const status = astrologer.status || "online";
   const ratingCount = Number(astrologer.ratingCount || 0);

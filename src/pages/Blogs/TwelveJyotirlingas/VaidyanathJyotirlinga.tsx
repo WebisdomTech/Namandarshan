@@ -1,4 +1,4 @@
-import React, { Suspense } from "react";
+﻿import React, { Suspense } from "react";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
@@ -26,7 +26,7 @@ import {
     Star
 } from "lucide-react";
 import BlogBreadcrumb from "@/components/common/BlogBreadcrumb";
-import vaidyanathImg from "@/assets/blogs/twelveJyotirling/VaidyanathJyotirlinga.jpeg";
+import vaidyanathImg from "@/assets/blogs/twelveJyotirling/VaidyanathJyotirlinga.webp";
 import CommentSection from "@/components/common/CommentSection";
 import {
     Accordion,

@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+﻿import { useState, useRef } from "react";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { Button } from "@/components/ui/button";
@@ -292,7 +292,7 @@ const Referral = () => {
                             <div className="flex-1 w-full max-w-xl hidden lg:block">
                                 <div className="relative rounded-[2.5rem] overflow-hidden shadow-2xl border-8 border-white animate-fade-in-up">
                                     <img 
-                                        src="/assets/referral/family_puja.png" 
+                                        src="/assets/referral/family_puja.webp" 
                                         alt="Family performing Puja" 
                                         className="w-full h-auto object-cover transform transition-transform duration-1000 hover:scale-105"
                                     />
@@ -326,7 +326,7 @@ const Referral = () => {
                                         <div key={idx} className="flex gap-5 p-6 rounded-[24px] bg-white shadow-sm border border-stone-100 hover:border-saffron hover:shadow-xl hover:shadow-saffron/10 transition-all duration-500 group animate-divine-bob relative overflow-hidden" style={{ animationDelay: `${idx * 150}ms` }}>
                                             {point.title === "Elderly Support" && (
                                                 <div className="absolute inset-0 opacity-5 group-hover:opacity-10 transition-opacity">
-                                                    <img src="/assets/referral/elderly_couple.png" alt="" className="w-full h-full object-cover" />
+                                                    <img src="/assets/referral/elderly_couple.webp" alt="" className="w-full h-full object-cover" />
                                                 </div>
                                             )}
                                             <div className="shrink-0 w-14 h-14 rounded-2xl bg-gradient-to-br from-saffron to-gold shadow-lg shadow-saffron/30 flex items-center justify-center text-white group-hover:scale-110 transition-transform duration-500 relative z-10">
@@ -346,7 +346,7 @@ const Referral = () => {
                                     <div className="relative w-full h-full flex items-center justify-center">
                                         {/* Pure Clear Image */}
                                         <div className="absolute inset-0 overflow-hidden">
-                                            <img src="/assets/referral/young_devotee.png" alt="Devotees" className="w-full h-full object-cover" />
+                                            <img src="/assets/referral/young_devotee.webp" alt="Devotees" className="w-full h-full object-cover" />
                                         </div>
 
                                     </div>
@@ -471,7 +471,7 @@ const Referral = () => {
                                     <RevealOnScroll key={idx} className="flex-1 min-w-[320px] max-w-[450px] bg-white rounded-[48px] shadow-[0_20px_60px_rgba(0,0,0,0.05)] border-2 border-stone-100 hover:border-saffron hover:shadow-2xl hover:shadow-saffron/15 hover:-translate-y-4 transition-all duration-700 transform-gpu group relative overflow-hidden">
                                         <div className="h-48 overflow-hidden relative">
                                             <img 
-                                                src={reward.title === "Prasadam Seva" ? "/assets/referral/prasadam_joy.png" : "/assets/referral/chadhava_seva.png"} 
+                                                src={reward.title === "Prasadam Seva" ? "/assets/referral/prasadam_joy.webp" : "/assets/referral/chadhava_seva.webp"} 
                                                 alt={reward.title}
                                                 className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                                             />

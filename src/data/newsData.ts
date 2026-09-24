@@ -1,6 +1,6 @@
-import padmanabhaswamy from "@/assets/news/padmanabhaswamy.png";
-import goldenTemple from "@/assets/news/golden-temple.png";
-import vaishnoDevi from "@/assets/news/vaishno-devi.png";
+﻿import padmanabhaswamy from "@/assets/news/padmanabhaswamy.webp";
+import goldenTemple from "@/assets/news/golden-temple.webp";
+import vaishnoDevi from "@/assets/news/vaishno-devi.webp";
 
 export interface NewsItem {
     id: string;

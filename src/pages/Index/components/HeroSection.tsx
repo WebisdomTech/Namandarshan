@@ -1,4 +1,4 @@
-import {
+﻿import {
   Search,
   Users,
   Video,
@@ -10,9 +10,9 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useEffect, useState, useRef } from "react";
-import kedarnathImage from "@/assets/kedarnath.jpg";
-import puja from "@/assets/puja image.jpg";
-import chadhava from "@/assets/chadhava image.jpg";
+import kedarnathImage from "@/assets/kedarnath.webp";
+import puja from "@/assets/puja image.webp";
+import chadhava from "@/assets/chadhava image.webp";
 import astrology from "@/assets/astrology.avif";
 import DharamSath from "@/assets/DharamSath.webp";
 import { openWhatsApp } from "@/services/native";
@@ -39,7 +39,7 @@ const heroSlides: HeroSlide[] = [
   // New: International Temple Darshan Banner 
   // {
   //   image: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/9bc5ace563c3889cc2fac0d9b8a2acb2c769ef8a7896b3dfa03d0bcbad30adb4_v2svcw.png",
-  //   mobileImage: "/assets/international-temples-mobile.png",
+  //   mobileImage: "/assets/international-temples-mobile.webp",
   //   tagline: "",
   //   heading: "",
   //   cta: "Explore Temples",

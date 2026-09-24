@@ -1,4 +1,4 @@
-import Header from "@/components/layout/Header";
+﻿import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import { Button } from "@/components/ui/button";
@@ -105,7 +105,7 @@ const GlobalTensions2026Blog = () => {
                                     {/* Featured Image */}
                                     <div className="mb-8 rounded-2xl overflow-hidden shadow-lg border border-slate-100">
                                         <img
-                                            src="/assets/global-tensions-2026.jpeg"
+                                            src="/assets/global-tensions-2026.webp"
                                             alt="Global Tensions 2026 Vedic Astrology Analysis"
                                             className="w-full h-auto object-cover max-h-[500px]"
                                         />
