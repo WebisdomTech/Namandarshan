@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+﻿import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { useSearchParams, useNavigate, useLocation, Link } from "react-router-dom";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
@@ -38,7 +38,7 @@ import { useSocket } from "@/context/SocketContext";
 
 const DEFAULT_DURATION_SECONDS = 300;
 const filterOptions = ["All", "Vedic", "Numerology", "Tarot", "Puja"];
-const DEFAULT_AVATAR = "/assets/pandit-assistant.png";
+const DEFAULT_AVATAR = "/assets/pandit-assistant.webp";
 
 const formatMoney = (amount: number) =>
   `Rs. ${Number(amount || 0).toLocaleString("en-IN")}`;

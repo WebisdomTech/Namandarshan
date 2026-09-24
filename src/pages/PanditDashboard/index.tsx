@@ -1,4 +1,4 @@
-import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
+﻿import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import {
   AlertCircle,
@@ -798,8 +798,8 @@ const PanditDashboard = () => {
       const astrologer = {
         id: booking.astrologerId,
         name: booking.astrologerName,
-        avatar: profile?.avatar || profile?.image || "/assets/pandit-assistant.png",
-        image: profile?.image || profile?.avatar || "/assets/pandit-assistant.png",
+        avatar: profile?.avatar || profile?.image || "/assets/pandit-assistant.webp",
+        image: profile?.image || profile?.avatar || "/assets/pandit-assistant.webp",
       };
 
       if (booking.mode === "chat") {

@@ -1,4 +1,4 @@
-import Header from "@/components/layout/Header";
+﻿import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import { Link, useSearchParams } from "react-router-dom";
@@ -116,13 +116,13 @@ const KanwarYatraSamagri = () => {
   <div className="absolute inset-0 z-0">
     {/* Mobile background */}
     <img
-      src="/assets/BgKanwarYatraRoutesSmall.jpg"
+      src="/assets/BgKanwarYatraRoutesSmall.webp"
       alt="Kanwar Yatra packing essentials"
       className="block md:hidden w-full h-full object-cover"
     />
     {/* Desktop background */}
     <img
-      src="/assets/BgKanwarYatraRoutes.jpg"
+      src="/assets/BgKanwarYatraRoutes.webp"
       alt="Kanwar Yatra packing essentials"
       className="hidden md:block w-full h-full "
     />
@@ -194,7 +194,7 @@ const KanwarYatraSamagri = () => {
     <div className="hidden md:block relative rounded-3xl border border-amber-500/30 bg-white/5 backdrop-blur-sm shadow-2xl">
       <div className="rounded-2xl overflow-hidden">
         <img
-          src="/assets/BgKanwarYatraRoutesSmall.jpg"
+          src="/assets/BgKanwarYatraRoutesSmall.webp"
           alt="Kanwar Yatra packing list essentials"
           className="w-full h-96 object-cover rounded-2xl"
         />

@@ -1,4 +1,4 @@
-import Header from "@/components/layout/Header";
+﻿import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import { Link } from "react-router-dom";
@@ -123,7 +123,7 @@ const PinkMoon2026Blog = () => {
                                 {/* Hero Image content */}
                                 <div className="relative group overflow-hidden">
                                     <img
-                                        src="/assets/PinkMoon2026_Main.png"
+                                        src="/assets/PinkMoon2026_Main.webp"
                                         alt="April Full Moon 2026 Pink Moon"
                                         className="w-full h-auto transform group-hover:scale-105 transition-transform duration-700"
                                     />
@@ -283,7 +283,7 @@ const PinkMoon2026Blog = () => {
                                     {/* Requested placement of secondary image */}
                                     <div className="my-10 group overflow-hidden rounded-2xl shadow-lg">
                                         <img
-                                            src="/assets/PinkMoon2026_Secondary.png"
+                                            src="/assets/PinkMoon2026_Secondary.webp"
                                             alt="April Full Moon Astronomical Details"
                                             className="w-full h-auto transform group-hover:scale-105 transition-transform duration-700"
                                         />

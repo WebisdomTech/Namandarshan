@@ -1,4 +1,4 @@
-import Header from "@/components/layout/Header";
+﻿import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import { Button } from "@/components/ui/button";
@@ -108,7 +108,7 @@ const KedarnathYatra = () => {
                 {/* Hero Section */}
                 <div className="relative h-[420px] md:h-[520px] w-full overflow-hidden">
                     <img
-                        src="/images/kedarnath-yatra-banner.jpg"
+                        src="/images/kedarnath-yatra-banner.webp"
                         alt="Kedarnath Yatra Advisory"
                         className="w-full h-full object-cover"
                     />

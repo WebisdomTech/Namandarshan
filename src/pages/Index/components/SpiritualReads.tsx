@@ -1,7 +1,7 @@
-import { Link } from "react-router-dom";
+﻿import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
-import kedarnathImg from "@/assets/blogs/kedarnath.jpg";
-import jagannathImg from "@/assets/blogs/jagannath.jpg";
+import kedarnathImg from "@/assets/blogs/kedarnath.webp";
+import jagannathImg from "@/assets/blogs/jagannath.webp";
 
 const SpiritualReads = () => {
     const blogs = [

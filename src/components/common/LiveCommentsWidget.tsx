@@ -1,13 +1,13 @@
-import React, { useState, useEffect, useCallback } from "react";
+﻿import React, { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 // Import avatars
-import avatar1 from "@/assets/avatars/indian_avatar_1_1774507604759.png";
-import avatar2 from "@/assets/avatars/indian_avatar_2_1774507627001.png";
-import avatar3 from "@/assets/avatars/indian_avatar_3_1774507647874.png";
-import avatar4 from "@/assets/avatars/indian_avatar_4_1774507670474.png";
-import avatar5 from "@/assets/avatars/indian_avatar_5_1774507692212.png";
-import avatar6 from "@/assets/avatars/indian_avatar_6_1774507711907.png";
+import avatar1 from "@/assets/avatars/indian_avatar_1_1774507604759.webp";
+import avatar2 from "@/assets/avatars/indian_avatar_2_1774507627001.webp";
+import avatar3 from "@/assets/avatars/indian_avatar_3_1774507647874.webp";
+import avatar4 from "@/assets/avatars/indian_avatar_4_1774507670474.webp";
+import avatar5 from "@/assets/avatars/indian_avatar_5_1774507692212.webp";
+import avatar6 from "@/assets/avatars/indian_avatar_6_1774507711907.webp";
 
 interface Comment {
   id: number;

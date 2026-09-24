@@ -1,4 +1,4 @@
-import Header from "@/components/layout/Header";
+﻿import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import { Button } from "@/components/ui/button";
@@ -83,7 +83,7 @@ const AyodhyaYatra = () => {
                 {/* Hero Section */}
                 <div className="relative h-[400px] md:h-[500px] w-full">
                     <img
-                        src="/images/ayodhya-yatra-banner.jpg"
+                        src="/images/ayodhya-yatra-banner.webp"
                         alt="Ayodhya Ram Mandir"
                         className="w-full h-full object-cover"
                     />

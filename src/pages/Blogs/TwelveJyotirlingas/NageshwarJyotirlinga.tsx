@@ -1,4 +1,4 @@
-import React from "react";
+﻿import React from "react";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
@@ -27,7 +27,7 @@ import {
   Star
 } from "lucide-react";
 import BlogBreadcrumb from "@/components/common/BlogBreadcrumb";
-import nageshwarImg from "@/assets/blogs/twelveJyotirling/NageshwarJyotirlinga.jpeg";
+import nageshwarImg from "@/assets/blogs/twelveJyotirling/NageshwarJyotirlinga.webp";
 import CommentSection from "@/components/common/CommentSection";
 import {
   Accordion,

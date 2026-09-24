@@ -1,11 +1,11 @@
-import { useState, useEffect } from "react";
+﻿import { useState, useEffect } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 const images = [
-    "/assets/referral/slider/1.jpg",
-    "/assets/referral/slider/2.png",
-    "/assets/referral/slider/3.png",
-    "/assets/referral/slider/4.png",
+    "/assets/referral/slider/1.webp",
+    "/assets/referral/slider/2.webp",
+    "/assets/referral/slider/3.webp",
+    "/assets/referral/slider/4.webp",
 ];
 
 const DevotionSlider = () => {

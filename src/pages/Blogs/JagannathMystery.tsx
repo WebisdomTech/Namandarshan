@@ -1,11 +1,11 @@
-import Header from "@/components/layout/Header";
+﻿import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { ArrowRight, ChevronRight } from "lucide-react";
 import BlogBreadcrumb from "@/components/common/BlogBreadcrumb";
-import blogImage from "@/assets/blogs/jagannath.jpg";
+import blogImage from "@/assets/blogs/jagannath.webp";
 import CommentSection from "@/components/common/CommentSection";
 
 
@@ -37,7 +37,7 @@ const JagannathMystery = () => {
             <SEO
                 title="Mysteries of Jagannath Puri: Where Science Bows to Divinity"
                 description="Explore the miraculous mysteries of Jagannath Temple in Puri, from the flag that flies against the wind to the Sudarshan Chakra that always faces you."
-                image="/assets/blogs/jagannath.jpg"
+                image="/assets/blogs/jagannath.webp"
             />
             <Header />
             <main className="pt-36 md:pt-48 lg:pt-52 pb-12">

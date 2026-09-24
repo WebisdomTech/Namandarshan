@@ -1,4 +1,4 @@
-import SEO from "@/components/SEO";
+﻿import SEO from "@/components/SEO";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { Link } from "react-router-dom";
@@ -22,19 +22,19 @@ import {
 } from "@/components/ui/accordion";
 import { Helmet } from "react-helmet-async";
 import CommentSection from "@/components/common/CommentSection";
-import theTwelveJyotirlingImg from "@/assets/blogs/The12Jyotirling.jpeg";
-import somnathJyotirlingImg from "@/assets/blogs/twelveJyotirling/SomnathJyotirlinga.png";
-import malikaArjunJyotirlingImg from "@/assets/blogs/twelveJyotirling/Mallikarjuna_Jyotirlinga.jpeg";
-import mahakaleshwarJyotirlingImg from "@/assets/blogs/twelveJyotirling/MahakaleshwarJyotirlinga.png";
-import omkareshwarJyotirlingImg from "@/assets/blogs/twelveJyotirling/OmkareshwarJyotirlinga.jpeg";
-import bhimashankarJyotirlingImg from "@/assets/blogs/twelveJyotirling/BhimashankarJyotirlinga.jpeg";
-import kedarnathJyotirlingImg from "@/assets/blogs/twelveJyotirling/KedarnathJyotirlinga.jpeg";
-import kashiVishwanathJyotirlingImg from "@/assets/blogs/twelveJyotirling/KashiVishwanathJyotirlinga.jpeg";
-import trimbakeshwarJyotirlingImg from "@/assets/blogs/twelveJyotirling/TrimbakeshwarJyotirlinga.jpeg";
-import vaidyanathJyotirlingImg from "@/assets/blogs/twelveJyotirling/VaidyanathJyotirlinga.jpeg";
-import nageshwarJyotirlingImg from "@/assets/blogs/twelveJyotirling/NageshwarJyotirlinga.jpeg";
-import rameshwaramJyotirlingImg from "@/assets/blogs/twelveJyotirling/RameshwaramJyotirlinga.jpeg";
-import grishneshwarJyotirlingImg from "@/assets/blogs/twelveJyotirling/GrishneshwarJyotirlinga.jpeg";
+import theTwelveJyotirlingImg from "@/assets/blogs/The12Jyotirling.webp";
+import somnathJyotirlingImg from "@/assets/blogs/twelveJyotirling/SomnathJyotirlinga.webp";
+import malikaArjunJyotirlingImg from "@/assets/blogs/twelveJyotirling/Mallikarjuna_Jyotirlinga.webp";
+import mahakaleshwarJyotirlingImg from "@/assets/blogs/twelveJyotirling/MahakaleshwarJyotirlinga.webp";
+import omkareshwarJyotirlingImg from "@/assets/blogs/twelveJyotirling/OmkareshwarJyotirlinga.webp";
+import bhimashankarJyotirlingImg from "@/assets/blogs/twelveJyotirling/BhimashankarJyotirlinga.webp";
+import kedarnathJyotirlingImg from "@/assets/blogs/twelveJyotirling/KedarnathJyotirlinga.webp";
+import kashiVishwanathJyotirlingImg from "@/assets/blogs/twelveJyotirling/KashiVishwanathJyotirlinga.webp";
+import trimbakeshwarJyotirlingImg from "@/assets/blogs/twelveJyotirling/TrimbakeshwarJyotirlinga.webp";
+import vaidyanathJyotirlingImg from "@/assets/blogs/twelveJyotirling/VaidyanathJyotirlinga.webp";
+import nageshwarJyotirlingImg from "@/assets/blogs/twelveJyotirling/NageshwarJyotirlinga.webp";
+import rameshwaramJyotirlingImg from "@/assets/blogs/twelveJyotirling/RameshwaramJyotirlinga.webp";
+import grishneshwarJyotirlingImg from "@/assets/blogs/twelveJyotirling/GrishneshwarJyotirlinga.webp";
 
 const JyotirlingaBlog = () => {
   const tableOfContents = [

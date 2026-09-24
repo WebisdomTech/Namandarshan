@@ -1,4 +1,4 @@
-import Header from "@/components/layout/Header";
+﻿import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import { Button } from "@/components/ui/button";
@@ -16,7 +16,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 import BlogBreadcrumb from "@/components/common/BlogBreadcrumb";
-import rameshwaramImg from "@/assets/blogs/twelveJyotirling/RameshwaramJyotirlinga.jpeg";
+import rameshwaramImg from "@/assets/blogs/twelveJyotirling/RameshwaramJyotirlinga.webp";
 import CommentSection from "@/components/common/CommentSection";
 import {
   Accordion,

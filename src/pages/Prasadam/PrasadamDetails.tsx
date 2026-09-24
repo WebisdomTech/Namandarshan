@@ -168,7 +168,7 @@ const PrasadamDetails = () => {
   const location = useLocation();
   const { user } = useAuth();
   const { addToCart } = useCart();
-  const [agreed, setAgreed] = useState(false);   
+  const [agreed, setAgreed] = useState(false);
   const [prasadam, setPrasadam] = useState<any>(null);
 
   // Feeds the shared route graph. Product/Offer stay disabled: this page renders
@@ -193,34 +193,34 @@ const PrasadamDetails = () => {
   usePageSchema(
     prasadam
       ? {
-          pageType: "prasadamDetail" as const,
-          canonical: `https://namandarshan.com/prasadam/${slug}`,
-          title: `${prasadam.title} Assistance`,
-          description:
-            prasadam.seoDescription ||
-            prasadam.description ||
-            `Current information about requesting ${prasadam.title} assistance, including availability and fulfilment conditions.`,
-          breadcrumbs: [
-            { name: "Home", url: "https://namandarshan.com/" },
-            { name: "Prasadam", url: "https://namandarshan.com/prasadam" },
-            { name: shortPrasadamTitle || prasadam.title, url: `https://namandarshan.com/prasadam/${slug}` },
-          ],
-          product: hasEveryProductProperty
-            ? {
-                enabled: true,
-                name: shortPrasadamTitle || prasadam.name || prasadam.title,
-                description: prasadam.seoDescription || prasadam.description,
-                images: prasadam.images || [prasadam.image],
-                sku: prasadam.sku,
-                showOffer: true,
-                price: Number(prasadam.price),
-                priceCurrency: prasadam.priceCurrency,
-                availability: prasadam.availability,
-              }
-            : { enabled: false },
-          faqsVisible: Boolean(prasadam.faqs?.length),
-          faqs: prasadam.faqs || [],
-        }
+        pageType: "prasadamDetail" as const,
+        canonical: `https://namandarshan.com/prasadam/${slug}`,
+        title: `${prasadam.title} Assistance`,
+        description:
+          prasadam.seoDescription ||
+          prasadam.description ||
+          `Current information about requesting ${prasadam.title} assistance, including availability and fulfilment conditions.`,
+        breadcrumbs: [
+          { name: "Home", url: "https://namandarshan.com/" },
+          { name: "Prasadam", url: "https://namandarshan.com/prasadam" },
+          { name: shortPrasadamTitle || prasadam.title, url: `https://namandarshan.com/prasadam/${slug}` },
+        ],
+        product: hasEveryProductProperty
+          ? {
+            enabled: true,
+            name: shortPrasadamTitle || prasadam.name || prasadam.title,
+            description: prasadam.seoDescription || prasadam.description,
+            images: prasadam.images || [prasadam.image],
+            sku: prasadam.sku,
+            showOffer: true,
+            price: Number(prasadam.price),
+            priceCurrency: prasadam.priceCurrency,
+            availability: prasadam.availability,
+          }
+          : { enabled: false },
+        faqsVisible: Boolean(prasadam.faqs?.length),
+        faqs: prasadam.faqs || [],
+      }
       : null
   );
   const [isLoading, setIsLoading] = useState(false);
@@ -272,12 +272,12 @@ const PrasadamDetails = () => {
         if (pendingOrder.quantity) setQuantity(pendingOrder.quantity);
         if (pendingOrder.agreed) setAgreed(pendingOrder.agreed);
         if (pendingOrder.saveAddress) setSaveAddress(pendingOrder.saveAddress);
-        
+
         // They were sent to login during checkout/add-to-cart, so open the address fields when they return!
         if (pendingOrder.action === "addToCart" || pendingOrder.action === "buyNow" || pendingOrder.showAddressFields) {
           setShowAddressFields(true);
         }
-        
+
         // Remove it immediately so it doesn't persist forever
         sessionStorage.removeItem("namandarshan_pending_prasadam_order");
       } catch (e) {
@@ -285,7 +285,7 @@ const PrasadamDetails = () => {
       }
     }
   }, []);
-  
+
   useEffect(() => {
     if (sameAsMobile) {
       setFormData((prev) => ({ ...prev, whatsapp: prev.mobile }));
@@ -304,7 +304,7 @@ const PrasadamDetails = () => {
           if (data && data[0] && data[0].Status === "Success") {
             const postOffices = data[0].PostOffice;
             const state = postOffices[0].State;
-            
+
             if (formData.state && formData.state.toLowerCase() !== state.toLowerCase()) {
               setPincodeError(`This pincode does not belong to ${formData.state}. Please check your pincode or state.`);
               setCitySuggestions([]);
@@ -463,26 +463,26 @@ const PrasadamDetails = () => {
     //   return;
     // }
 
-   const orderData = {
-  type: "prasadam",
-  serviceId: slug,
-  serviceName: prasadam.title,
-  userDetails: {
-    name: formData.name.trim(),
-    mobile: formData.mobile.trim(),
-    email: formData.email.trim(),
-    whatsapp: formData.whatsapp,
-    address: formData.address,
-    city: formData.city,
-    pincode: formData.pincode,
-    state: formData.state,
-  
-  },
-  bookingDetails: {
-    prasadamId: prasadam.id,
-    quantity: quantity,
-  },
-};
+    const orderData = {
+      type: "prasadam",
+      serviceId: slug,
+      serviceName: prasadam.title,
+      userDetails: {
+        name: formData.name.trim(),
+        mobile: formData.mobile.trim(),
+        email: formData.email.trim(),
+        whatsapp: formData.whatsapp,
+        address: formData.address,
+        city: formData.city,
+        pincode: formData.pincode,
+        state: formData.state,
+
+      },
+      bookingDetails: {
+        prasadamId: prasadam.id,
+        quantity: quantity,
+      },
+    };
     localStorage.setItem("phoneNumber", formData.mobile);
 
     try {
@@ -493,7 +493,7 @@ const PrasadamDetails = () => {
         body: JSON.stringify(orderData),
       });
       console.log("Response Status:", res.status);
-      
+
       if (res.ok) {
         const prasadamRes = await res.json();
         const packageData = {
@@ -595,9 +595,9 @@ const PrasadamDetails = () => {
                   const existingAddresses = JSON.parse(localStorage.getItem("namandarshan_saved_addresses") || "[]");
                   // Only add if it's new (simple check based on address text)
                   if (!existingAddresses.find((a: any) => a.address === newSavedAddress.address)) {
-                      localStorage.setItem("namandarshan_saved_addresses", JSON.stringify([...existingAddresses, newSavedAddress]));
+                    localStorage.setItem("namandarshan_saved_addresses", JSON.stringify([...existingAddresses, newSavedAddress]));
                   }
-                  
+
                   navigate("/order-confirmation", {
                     state: { order: verifyData.order, address: newSavedAddress, prasadam },
                     replace: true,
@@ -788,7 +788,7 @@ const PrasadamDetails = () => {
                   </h3>
                   <p className="text-stone-600">Get divine blessings delivered home.</p>
                 </div>
-                
+
                 <div className="p-6 md:p-8 space-y-6 bg-white">
                   {/* Number of Boxes */}
                   <div>
@@ -825,116 +825,116 @@ const PrasadamDetails = () => {
                   </div>
 
 
-                    <div className="pt-2 grid grid-cols-2 gap-4">
+                  <div className="pt-2 grid grid-cols-2 gap-4">
                     <Button type="button" onClick={async () => {
-                        if (!formData.name.trim()) {
-                          toast.error("Please enter your full name.");
-                          return;
-                        }
-                        if (!isValidPhoneNumber(formData.mobile, true)) {
-                          toast.error("Please enter a valid mobile number (7-15 digits).");
-                          return;
-                        }
-                        if (!isValidEmail(formData.email, false)) {
-                          toast.error("Please enter a valid email address.");
-                          return;
-                        }
+                      if (!formData.name.trim()) {
+                        toast.error("Please enter your full name.");
+                        return;
+                      }
+                      if (!isValidPhoneNumber(formData.mobile, true)) {
+                        toast.error("Please enter a valid mobile number (7-15 digits).");
+                        return;
+                      }
+                      if (!isValidEmail(formData.email, false)) {
+                        toast.error("Please enter a valid email address.");
+                        return;
+                      }
 
-                        if (formData.name || formData.email || formData.mobile) {
-                          fetch(getApiUrl("/api/crm/leads/public"), {
-                            method: "POST",
-                            headers: { "Content-Type": "application/json" },
-                            body: JSON.stringify({
-                              leadInformation: {
-                                name: formData.name.trim() || "Unknown",
-                                email: formData.email.trim(),
-                                source: "website"
-                              },
-                              contactDetails: {
-                                mobile: formData.mobile.trim() || "Unknown",
-                              },
-                              templeAndDate: {
-                                temple: prasadam?.templeName || "Unknown",
-                                serviceType: "prasadam"
-                              },
-                              intent: "add_to_cart"
-                            })
-                          }).catch(err => console.error("Lead submission failed", err));
-                        }
-                        
-                        // Add to cart first!
-                        addToCart({
-                          id: prasadam.id || prasadam._id,
-                          title: prasadam.title,
-                          templeName: prasadam.templeName,
-                          image: prasadam.image,
-                          price: 501,
-                          quantity,
-                        });
-                        
-                        toast.success("✓ Prasadam added to cart", {
-                          icon: <ShoppingCart className="w-4 h-4 text-orange-600" />
-                        });
-                      }} 
+                      if (formData.name || formData.email || formData.mobile) {
+                        fetch(getApiUrl("/api/crm/leads/public"), {
+                          method: "POST",
+                          headers: { "Content-Type": "application/json" },
+                          body: JSON.stringify({
+                            leadInformation: {
+                              name: formData.name.trim() || "Unknown",
+                              email: formData.email.trim(),
+                              source: "website"
+                            },
+                            contactDetails: {
+                              mobile: formData.mobile.trim() || "Unknown",
+                            },
+                            templeAndDate: {
+                              temple: prasadam?.templeName || "Unknown",
+                              serviceType: "prasadam"
+                            },
+                            intent: "add_to_cart"
+                          })
+                        }).catch(err => console.error("Lead submission failed", err));
+                      }
+
+                      // Add to cart first!
+                      addToCart({
+                        id: prasadam.id || prasadam._id,
+                        title: prasadam.title,
+                        templeName: prasadam.templeName,
+                        image: prasadam.image,
+                        price: 501,
+                        quantity,
+                      });
+
+                      toast.success("✓ Prasadam added to cart", {
+                        icon: <ShoppingCart className="w-4 h-4 text-orange-600" />
+                      });
+                    }}
                       className="h-14 rounded-xl font-bold bg-white text-orange-600 border-2 border-orange-200 hover:bg-orange-50 transition-colors w-full"
                     >
                       Add to Cart
                     </Button>
                     <Button type="button" onClick={async () => {
-                        if (!formData.name.trim()) {
-                          toast.error("Please enter your full name.");
-                          return;
-                        }
-                        if (!isValidPhoneNumber(formData.mobile, true)) {
-                          toast.error("Please enter a valid mobile number (7-15 digits).");
-                          return;
-                        }
-                        if (!isValidEmail(formData.email, false)) {
-                          toast.error("Please enter a valid email address.");
-                          return;
-                        }
+                      if (!formData.name.trim()) {
+                        toast.error("Please enter your full name.");
+                        return;
+                      }
+                      if (!isValidPhoneNumber(formData.mobile, true)) {
+                        toast.error("Please enter a valid mobile number (7-15 digits).");
+                        return;
+                      }
+                      if (!isValidEmail(formData.email, false)) {
+                        toast.error("Please enter a valid email address.");
+                        return;
+                      }
 
-                        if (formData.name || formData.email || formData.mobile) {
-                          fetch(getApiUrl("/api/crm/leads/public"), {
-                            method: "POST",
-                            headers: { "Content-Type": "application/json" },
-                            body: JSON.stringify({
-                              leadInformation: {
-                                name: formData.name.trim() || "Unknown",
-                                email: formData.email.trim(),
-                                source: "website"
-                              },
-                              contactDetails: {
-                                mobile: formData.mobile.trim() || "Unknown",
-                              },
-                              templeAndDate: {
-                                temple: prasadam?.templeName || "Unknown",
-                                serviceType: "prasadam"
-                              },
-                              intent: "buy_now"
-                            })
-                          }).catch(err => console.error("Lead submission failed", err));
-                        }
-                        
-                        navigate("/checkout", {
-                          state: {
-                            buyNowItem: {
-                              id: prasadam.id || prasadam._id,
-                              title: prasadam.title,
-                              templeName: prasadam.templeName,
-                              image: prasadam.image,
-                              price: 501,
-                              quantity,
+                      if (formData.name || formData.email || formData.mobile) {
+                        fetch(getApiUrl("/api/crm/leads/public"), {
+                          method: "POST",
+                          headers: { "Content-Type": "application/json" },
+                          body: JSON.stringify({
+                            leadInformation: {
+                              name: formData.name.trim() || "Unknown",
+                              email: formData.email.trim(),
+                              source: "website"
                             },
-                            formData: {
-                              ...formData,
-                              name: formData.name.trim(),
-                              mobile: formData.mobile.trim(),
-                              email: formData.email.trim()
-                            }
+                            contactDetails: {
+                              mobile: formData.mobile.trim() || "Unknown",
+                            },
+                            templeAndDate: {
+                              temple: prasadam?.templeName || "Unknown",
+                              serviceType: "prasadam"
+                            },
+                            intent: "buy_now"
+                          })
+                        }).catch(err => console.error("Lead submission failed", err));
+                      }
+
+                      navigate("/checkout", {
+                        state: {
+                          buyNowItem: {
+                            id: prasadam.id || prasadam._id,
+                            title: prasadam.title,
+                            templeName: prasadam.templeName,
+                            image: prasadam.image,
+                            price: 501,
+                            quantity,
+                          },
+                          formData: {
+                            ...formData,
+                            name: formData.name.trim(),
+                            mobile: formData.mobile.trim(),
+                            email: formData.email.trim()
                           }
-                        });
-                      }} 
+                        }
+                      });
+                    }}
                       className="h-14 rounded-xl font-bold bg-orange-600 text-white hover:bg-orange-700 transition-colors shadow-lg shadow-orange-200 w-full flex justify-center items-center"
                     >
                       Buy Now
@@ -1026,16 +1026,16 @@ const PrasadamDetails = () => {
                 </AccordionItem>
               ))}
             </Accordion>
-            
+
           </div>
-          
+
         )}
 
         {/* Other Divine Offerings */}
         <div className="container mx-auto px-4 max-w-6xl mt-24">
           <p className="text-center text-xs text-stone-500 mt-4 flex items-center justify-center gap-2 pb-12">
-                        Our service assists you in procuring Prasadam from the temple or vendors. As an independent platform, we simply manage the logistics of your request."
-                      </p>
+            Our service assists you in procuring Prasadam from the temple or vendors. As an independent platform, we simply manage the logistics of your request."
+          </p>
           <div className="flex items-center justify-between mb-12">
             <div className="h-1 flex-grow mr-6 bg-gradient-to-l from-orange-200 to-transparent rounded-full" />
             <h2 className="font-display text-3xl md:text-4xl font-bold text-stone-900 text-center">

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { toast } from 'sonner';
@@ -7,7 +7,7 @@ import SEO from '@/components/SEO';
 import Layout from '@/components/layout/Layout';
 import { Link } from 'react-router-dom';
 import { getApiUrl } from '@/utils/api';
-import heroImage from '@/assets/ChatGPT Image Aug 10, 2026, 06_47_12 PM.png';
+import heroImage from '@/assets/ChatGPT Image Aug 10, 2026, 06_47_12 PM.webp';
 
 const EarlyAccess = () => {
   const [email, setEmail] = useState('');

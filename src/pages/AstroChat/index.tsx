@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+﻿import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { Camera, Image as ImageIcon, Loader2, LogOut, Star, Send } from "lucide-react";
 import Header from "@/components/layout/Header";
@@ -72,7 +72,7 @@ type ConsultationAutoEndedPayload = {
 };
 
 const DEFAULT_SESSION_SECONDS = 300;
-const DEFAULT_AVATAR = "/assets/pandit-assistant.png";
+const DEFAULT_AVATAR = "/assets/pandit-assistant.webp";
 
 const QUICK_REPLIES = [
   "Namaste! 🙏",

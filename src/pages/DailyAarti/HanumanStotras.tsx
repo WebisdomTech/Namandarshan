@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 
 const HanumanStotras = () => {
   return (
@@ -8,7 +8,7 @@ const HanumanStotras = () => {
         {/* Image */}
         <div className="flex justify-center mt-8">
           <img 
-            src="/assets/image.png" 
+            src="/assets/image.webp" 
             alt="Lord Hanuman" 
             className="w-full max-w-2xl rounded-2xl shadow-2xl object-cover border-4 border-orange-100 dark:border-orange-900/30"
           />

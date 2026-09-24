@@ -1,4 +1,4 @@
-import Header from "@/components/layout/Header";
+﻿import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import { Link } from "react-router-dom";
@@ -55,7 +55,7 @@ const PhalenGaonHoliBlog = () => {
             <div className="relative pt-36 pb-20 lg:pt-52 lg:pb-28 overflow-hidden bg-stone-900">
                 <div className="absolute inset-0 z-0">
                     <img
-                        src="/assets/blog13.jpg"
+                        src="/assets/blog13.webp"
                         alt="Phalen Gaon Ki Holi 2026 Fire Ritual"
                         className="w-full h-full object-cover opacity-40 scale-105 transform hover:scale-100 transition-transform duration-10000"
                     />
@@ -102,7 +102,7 @@ const PhalenGaonHoliBlog = () => {
                         {/* Featured Image */}
                         <div className="rounded-3xl overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.08)] border border-stone-100 group relative">
                             <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10 pointer-events-none"></div>
-                            <img src="/assets/blog13.jpg" alt="Phalen Gaon Ki Holi 2026 Fire Ritual" className="w-full h-auto transform group-hover:scale-105 transition-transform duration-700" />
+                            <img src="/assets/blog13.webp" alt="Phalen Gaon Ki Holi 2026 Fire Ritual" className="w-full h-auto transform group-hover:scale-105 transition-transform duration-700" />
                         </div>
 
                         {/* Intro Card */}

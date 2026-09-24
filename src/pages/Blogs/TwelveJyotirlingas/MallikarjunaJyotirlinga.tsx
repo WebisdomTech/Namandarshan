@@ -1,11 +1,11 @@
-import Header from "@/components/layout/Header";
+﻿import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { ChevronRight, Calendar, ArrowBigRight } from "lucide-react";
 import BlogBreadcrumb from "@/components/common/BlogBreadcrumb";
-import malikaArjunImg from "@/assets/blogs/twelveJyotirling/Mallikarjuna_Jyotirlinga.jpeg";
+import malikaArjunImg from "@/assets/blogs/twelveJyotirling/Mallikarjuna_Jyotirlinga.webp";
 import CommentSection from "@/components/common/CommentSection";
 import {
   Accordion,

@@ -1,4 +1,4 @@
-import Header from "@/components/layout/Header";
+﻿import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import ZodiacSignGrid from "./components/ZodiacSignGrid";
@@ -85,7 +85,7 @@ const ZodiacSignsList = () => {
                         >
                             <div className="relative rounded-[2.5rem] overflow-hidden shadow-2xl transform lg:rotate-3 group-hover:rotate-0 transition-transform duration-700">
                                 <img 
-                                    src="/assets/WhatsApp Image 2026-04-24 at 2.40.57 PM.jpeg" 
+                                    src="/assets/WhatsApp Image 2026-04-24 at 2.40.57 PM.webp" 
                                     alt="Zodiac Signs Guidance" 
                                     className="w-full h-auto object-cover scale-105 group-hover:scale-100 transition-transform duration-700"
                                 />

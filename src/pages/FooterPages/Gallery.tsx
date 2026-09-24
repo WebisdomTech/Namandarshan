@@ -1,15 +1,15 @@
-import Header from "@/components/layout/Header";
+﻿import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { Image as ImageIcon } from "lucide-react";
 
 // Importing images
-import heroImage from "@/assets/hero-aarti.jpg";
-import kedarnathImage from "@/assets/kedarnath.jpg";
-import badrinathImage from "@/assets/badrinath.jpg";
-import vrindavanImage from "@/assets/vrindavan.jpg";
-import ayodhyaImage from "@/assets/ayodhya.jpg";
-import pujaImage from "@/assets/puja image.jpg";
-import chadhavaImage from "@/assets/chadhava image.jpg";
+import heroImage from "@/assets/hero-aarti.webp";
+import kedarnathImage from "@/assets/kedarnath.webp";
+import badrinathImage from "@/assets/badrinath.webp";
+import vrindavanImage from "@/assets/vrindavan.webp";
+import ayodhyaImage from "@/assets/ayodhya.webp";
+import pujaImage from "@/assets/puja image.webp";
+import chadhavaImage from "@/assets/chadhava image.webp";
 import astrologyImage from "@/assets/astrology.avif";
 
 const Gallery = () => {

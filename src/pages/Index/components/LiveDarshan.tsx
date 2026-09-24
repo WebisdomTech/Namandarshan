@@ -3,9 +3,9 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Video, Users, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import ayodhyaImg from "@/assets/ram_mandir_live.webp";
-import kedarnathImg from "@/assets/kedarnath.jpg";
-import vrindavanImg from "@/assets/vrindavan.jpg";
-import badrinathImg from "@/assets/badrinath.jpg";
+import kedarnathImg from "@/assets/kedarnath.webp";
+import vrindavanImg from "@/assets/vrindavan.webp";
+import badrinathImg from "@/assets/badrinath.webp";
 
 const LiveDarshan = () => {
   const [hoveredId, setHoveredId] = useState<string | null>(null);

@@ -1,4 +1,4 @@
-import Header from "@/components/layout/Header";
+﻿import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import { Button } from "@/components/ui/button";
@@ -96,7 +96,7 @@ const JagannathYatra = () => {
                 {/* Hero Section */}
                 <div className="relative h-[420px] md:h-[520px] w-full overflow-hidden">
                     <img
-                        src="/assets/jagannath_4k.png"
+                        src="/assets/jagannath_4k.webp"
                         alt="Jagannath Puri Darshan Advisory"
                         className="w-full h-full object-cover"
                     />

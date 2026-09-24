@@ -1,10 +1,10 @@
-import React from "react";
+﻿import React from "react";
 import Layout from "../components/layout/Layout";
 import { Container } from "../components/ui/container";
 import templeLineArt from "@/assets/about/temple-line-art.gif";
-import prayerHands from "@/assets/about/prayer-hands.png";
-import templeBg from "@/assets/about/temple-bg.jpg";
-import missionIllustration from "@/assets/about/mission-illustration.png";
+import prayerHands from "@/assets/about/prayer-hands.webp";
+import templeBg from "@/assets/about/temple-bg.webp";
+import missionIllustration from "@/assets/about/mission-illustration.webp";
 import { Phone, Mail, Banknote } from "lucide-react";
 import { ShareGuide } from "@/components/common/ShareGuide";
 import SEO from "@/components/SEO";

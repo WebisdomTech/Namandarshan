@@ -1,7 +1,7 @@
-import { Link } from "react-router-dom";
+﻿import { Link } from "react-router-dom";
 import { ArrowRight, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import pujaImg from "@/assets/puja-items.jpg";
+import pujaImg from "@/assets/puja-items.webp";
 
 const PujaServices = () => {
   const pujaCategories = [

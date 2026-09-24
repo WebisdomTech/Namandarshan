@@ -1,4 +1,4 @@
-import { ArrowRight } from "lucide-react";
+﻿import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const articles = [
@@ -6,7 +6,7 @@ const articles = [
         id: 1,
         title: "History of Kedarnath",
         excerpt: "Legends behind the sacred shrine.",
-        image: "/assets/kedarnath.jpg",
+        image: "/assets/kedarnath.webp",
         link: "/blog/kedarnath-temple-yatra-history-legend"
     },
     {

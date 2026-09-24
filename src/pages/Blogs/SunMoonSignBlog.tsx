@@ -1,4 +1,4 @@
-import Header from "@/components/layout/Header";
+﻿import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import { Link } from "react-router-dom";
@@ -8,7 +8,7 @@ import CommentSection from "@/components/common/CommentSection";
 import { Helmet } from "react-helmet-async";
 
 
-const heroImage = "/assets/sunSignvsMoonSign.jpg";
+const heroImage = "/assets/sunSignvsMoonSign.webp";
 
 const SunMoonSignBlog = () => {
     const tableOfContents = [

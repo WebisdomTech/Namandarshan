@@ -5,10 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/generate-routes.js && vite build",
+    "build": "node scripts/generate-routes.js && vite build && node scripts/sync-bundle-assets.mjs",
     "prerender": "node scripts/prerender.js",
-    "build:ssg": "vite build && npm run prerender",
-    "build:dev": "vite build --mode development",
+    "build:ssg": "node scripts/generate-routes.js && vite build && node scripts/sync-bundle-assets.mjs && npm run prerender",
+    "build:dev": "node scripts/generate-routes.js && vite build --mode development && node scripts/sync-bundle-assets.mjs",
     "lint": "eslint .",
     "preview": "vite preview",
     "test": "vitest run",

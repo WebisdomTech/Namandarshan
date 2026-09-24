@@ -1,4 +1,4 @@
-import Header from "@/components/layout/Header";
+﻿import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import { Link } from "react-router-dom";
@@ -119,7 +119,7 @@ const VastuShantiPujaBlog = () => {
                                     {/* Main Image */}
                                     <div className="relative group overflow-hidden mb-12 rounded-[2rem] shadow-2xl">
                                         <img
-                                            src="/assets/VastuShantiPujaBlog.jpg"
+                                            src="/assets/VastuShantiPujaBlog.webp"
                                             alt="Vastu Shanti Puja Havan Ritual"
                                             className="w-full h-auto transform group-hover:scale-105 transition-transform duration-1000"
                                         />

@@ -1,4 +1,4 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
@@ -241,13 +241,13 @@ const KanwarYatraRoutes = () => {
   <div className="absolute inset-0 z-0">
     {/* Mobile background */}
     <img
-      src="/assets/BgKanwarYatraRoutesSmall.jpg"
+      src="/assets/BgKanwarYatraRoutesSmall.webp"
       alt="Kanwar Yatra route through Delhi, UP and Haryana"
       className="block md:hidden w-full h-full object-cover"
     />
     {/* Desktop background */}
     <img
-      src="/assets/BgKanwarYatraRoutes.jpg"
+      src="/assets/BgKanwarYatraRoutes.webp"
       alt="Kanwar Yatra route through Delhi, UP and Haryana"
       className="hidden md:block w-full h-full object-cover"
     />
@@ -316,7 +316,7 @@ const KanwarYatraRoutes = () => {
     <div className="hidden md:block relative rounded-3xl border border-amber-500/30 bg-white/5 backdrop-blur-sm shadow-2xl">
       <div className="rounded-2xl overflow-hidden">
         <img
-          src="/assets/BgKanwarYatraRoutesSmall.jpg"
+          src="/assets/BgKanwarYatraRoutesSmall.webp"
           alt="Kanwar Yatra route map"
           className="w-full h-96 object-cover rounded-2xl"
         />
@@ -472,7 +472,7 @@ const KanwarYatraRoutes = () => {
             <div className="mb-14">
               <div className="w-full aspect-[16/9] rounded-2xl overflow-hidden shadow-xl border border-stone-200 bg-stone-200 flex items-center justify-center">
                 <img
-                  src="/assets/referral/RouteKanwarA.jpg"
+                  src="/assets/referral/RouteKanwarA.webp"
                   alt="Map of the Haridwar to Neelkanth Mahadev Kanwar Yatra route"
                   className="w-full h-full object-cover"
                 />
@@ -534,7 +534,7 @@ const KanwarYatraRoutes = () => {
             <div className="mb-14">
               <div className="w-full aspect-[16/9] rounded-2xl overflow-hidden shadow-xl border border-stone-200 bg-stone-200 flex items-center justify-center">
                 <img
-                  src="/assets/referral/RouteKanwarB.jpg"
+                  src="/assets/referral/RouteKanwarB.webp"
                   alt="Map of the Delhi NCR to Haridwar Kanwar Yatra corridor"
                   className="w-full h-full object-cover"
                 />
@@ -579,7 +579,7 @@ const KanwarYatraRoutes = () => {
             <div className="mb-14">
               <div className="w-full aspect-[16/9] rounded-2xl overflow-hidden shadow-xl border border-stone-200 bg-stone-200 flex items-center justify-center">
                 <img
-                  src="/assets/referral/RouteKanwarC.jpg"
+                  src="/assets/referral/RouteKanwarC.webp"
                   alt="Map of the Sultanganj to Baidyanath Dham Kanwar Yatra route"
                   className="w-full h-full object-cover"
                 />
