@@ -136,6 +136,23 @@ export const renderTempleDetail = async (
     hasDarshanPage = !!(darshanData && !darshanData.message && darshanData.name);
   }
 
+  // National / Domestic Contextual CTA resolution
+  const isInternational = Boolean(temple.seoKeywords && String(temple.seoKeywords).toLowerCase().includes('international'));
+  const ctaTitle = temple.ctaTitle ? String(temple.ctaTitle).trim() : '';
+  const ctaText = temple.ctaText ? String(temple.ctaText).trim() : '';
+  const ctaDescription = temple.ctaDescription ? String(temple.ctaDescription).trim() : '';
+  const rawContextualCtaLink = temple.ctaLink ? String(temple.ctaLink).trim() : (temple.darshan_cta_url ? String(temple.darshan_cta_url).trim() : '');
+  const normalizedContextualCtaLink = getNormalizedRoute(rawContextualCtaLink);
+  const contextualCtaRoute = normalizedContextualCtaLink || `/darshan/${mappedSlug}`;
+
+  const isSafeCtaUrl = (url: string) => {
+    if (!url) return false;
+    const trimmed = url.trim().toLowerCase();
+    return !trimmed.startsWith('javascript:') && !trimmed.startsWith('data:') && !trimmed.startsWith('vbscript:');
+  };
+
+  const hasConfiguredCta = !isInternational && (ctaTitle.length > 0 || ctaText.length > 0) && isSafeCtaUrl(contextualCtaRoute);
+
   const apiCalls = darshanMatch ? 2 : 1;
 
   const title = temple.seoTitle || `${temple.name} | Namandarshan`;
@@ -307,6 +324,31 @@ export const renderTempleDetail = async (
                             })
                             .join('')
                     }
+                  </div>
+                </div>`
+                  : ''
+              }
+              ${
+                hasConfiguredCta
+                  ? `<div class="mt-12 mb-12 p-6 md:p-8 rounded-2xl border border-orange-200/70 bg-gradient-to-br from-orange-50/70 via-amber-50/40 to-white shadow-sm">
+                  ${
+                    ctaTitle
+                      ? `<h3 class="font-display text-2xl md:text-3xl font-bold text-gray-900 mb-3 tracking-tight">${esc(ctaTitle)}</h3>`
+                      : ''
+                  }
+                  ${
+                    ctaDescription
+                      ? `<p class="text-muted-foreground text-base md:text-lg leading-relaxed mb-6 max-w-2xl">${esc(ctaDescription)}</p>`
+                      : ''
+                  }
+                  <div>
+                    <a href="${attr(contextualCtaRoute)}"${contextualCtaRoute.startsWith('http') ? ' target="_blank" rel="noopener noreferrer"' : ''}>
+                      ${button(`<span>${esc(ctaText || ctaTitle || 'Plan Darshan')}</span>${icon.arrowRight('w-4 h-4 transition-transform group-hover:translate-x-1')}`, {
+                        size: 'lg',
+                        className:
+                          'bg-orange-600 hover:bg-orange-700 text-white rounded-xl px-6 py-3.5 font-semibold shadow-md inline-flex items-center gap-2 group transition-all',
+                      })}
+                    </a>
                   </div>
                 </div>`
                   : ''
