@@ -7,7 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
-import { MapPin, Loader2, ArrowRight, Trash2 } from "lucide-react";
+import { MapPin, Loader2, ArrowRight, Trash2, Sparkles, ShieldCheck, Upload, FileText, X } from "lucide-react";
 import {
   Accordion,
   AccordionContent,
@@ -57,12 +57,36 @@ const Checkout = () => {
     }
   }, [user]);
 
+  const [isAadhaarAddon, setIsAadhaarAddon] = useState(false);
+  const [aadhaarFile, setAadhaarFile] = useState<File | null>(null);
+  const [aadhaarFileName, setAadhaarFileName] = useState("");
+  const [aadhaarBase64, setAadhaarBase64] = useState("");
+
   const totalQuantity = checkoutItems.reduce((acc, item) => acc + (item.quantity || 1), 0);
   const subtotal = checkoutItems.reduce((acc, item) => acc + (item.price * (item.quantity || 1)), 0);
 
   const packagingFee = checkoutItems.length > 0 ? totalQuantity * 99 : 0;
   const deliveryFee = checkoutItems.length > 0 ? 99 : 0;
-  const totalAmount = subtotal + packagingFee + deliveryFee;
+  const aadhaarAddonFee = isAadhaarAddon ? 299 : 0;
+  const totalAmount = subtotal + packagingFee + deliveryFee + aadhaarAddonFee;
+
+  const handleAadhaarFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files && e.target.files[0]) {
+      const file = e.target.files[0];
+      if (file.size > 5 * 1024 * 1024) {
+        toast.error("Aadhaar card file must be smaller than 5MB");
+        return;
+      }
+      setAadhaarFile(file);
+      setAadhaarFileName(file.name);
+
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setAadhaarBase64(reader.result as string);
+      };
+      reader.readAsDataURL(file);
+    }
+  };
 
   const [checkoutStep, setCheckoutStep] = useState(1);
   const [isLoading, setIsLoading] = useState(false);
@@ -324,6 +348,11 @@ const Checkout = () => {
       return;
     }
 
+    if (isAadhaarAddon && !aadhaarFile) {
+      toast.error("Please upload your Aadhaar card for the laminated add-on, or uncheck the option.");
+      return;
+    }
+
     setIsLoading(true);
 
     const orderData = {
@@ -345,6 +374,10 @@ const Checkout = () => {
       bookingDetails: {
         prasadamId: checkoutItems[0].id,
         quantity: totalQuantity,
+        isAadhaarAddon,
+        aadhaarAddonFee: isAadhaarAddon ? 299 : 0,
+        aadhaarCardName: aadhaarFileName || undefined,
+        aadhaarCardBase64: aadhaarBase64 || undefined,
       },
     };
     localStorage.setItem("phoneNumber", formData.mobile);
@@ -769,17 +802,124 @@ const Checkout = () => {
                                 <span>Delivery Fee</span>
                                 <span className="text-stone-800">₹{deliveryFee}</span>
                               </div>
+                              {isAadhaarAddon && (
+                                <div className="flex justify-between text-amber-700 font-medium animate-in fade-in duration-200">
+                                  <span>Laminated Prasad Card (Aadhaar & Name)</span>
+                                  <span className="text-amber-800 font-semibold">+₹299</span>
+                                </div>
+                              )}
                             </div>
 
                             <div className="border-t-2 border-stone-200/60 pt-6 px-2 flex justify-between items-center">
                               <span className="font-bold text-stone-900 text-xl">Total Payable</span>
                               <span className="font-extrabold text-3xl text-transparent bg-clip-text bg-gradient-to-r from-orange-600 to-red-600">₹{totalAmount}</span>
                             </div>
+
+                            <div className="bg-amber-50/80 border border-amber-200/80 rounded-2xl p-4 flex items-start gap-3 text-amber-900 text-xs sm:text-sm">
+                              <Sparkles className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+                              <p className="leading-relaxed font-medium">
+                                Every Prasad is specially offered at the temple in your name and gotra with a sacred Sankalp before dispatch.
+                              </p>
+                            </div>
+
                             <div className="bg-orange-50/50 border border-orange-200/60 rounded-2xl p-5 flex gap-4 text-orange-900 text-sm items-start">
                               <input type="checkbox" id="terms-confirm" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} className="mt-1 w-5 h-5 rounded text-orange-600 focus:ring-orange-500 transition-transform hover:scale-110 cursor-pointer" />
                               <label htmlFor="terms-confirm" className="leading-relaxed cursor-pointer font-medium">
                                 By ticking, you are confirming that you have read, understood, and agree to our <Link to="/termsandconditionprasadam" target="_blank" className="underline font-bold text-orange-700 hover:text-orange-900 transition-colors">Terms and Conditions</Link>.
                               </label>
+                            </div>
+
+                            {/* Optional Add-on: Laminated Name & Aadhaar Prasad Card */}
+                            <div className={`border rounded-2xl p-4 transition-all duration-300 ${isAadhaarAddon ? 'bg-amber-50/70 border-amber-300 shadow-sm' : 'bg-stone-50/80 border-stone-200/80 hover:border-amber-200'}`}>
+                              <div className="flex items-start gap-3.5">
+                                <input
+                                  type="checkbox"
+                                  id="aadhaar-addon"
+                                  checked={isAadhaarAddon}
+                                  onChange={(e) => {
+                                    setIsAadhaarAddon(e.target.checked);
+                                    if (!e.target.checked) {
+                                      setAadhaarFile(null);
+                                      setAadhaarFileName("");
+                                      setAadhaarBase64("");
+                                    }
+                                  }}
+                                  className="mt-1 w-5 h-5 rounded text-amber-600 focus:ring-amber-500 transition-transform hover:scale-110 cursor-pointer"
+                                />
+                                <label htmlFor="aadhaar-addon" className="cursor-pointer select-none flex-1">
+                                  <div className="flex items-center justify-between gap-2 flex-wrap">
+                                    <span className="font-semibold text-stone-900 text-sm flex items-center gap-1.5">
+                                      <ShieldCheck className="w-4 h-4 text-amber-600 shrink-0" />
+                                      Add Laminated Name & Aadhaar Card with Prasad
+                                    </span>
+                                    <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200">
+                                      +₹299
+                                    </span>
+                                  </div>
+                                  <p className="text-xs text-stone-600 mt-1 leading-relaxed">
+                                    We provide sacred temple Prasad accompanied by a laminated card featuring your name and Aadhaar details for lifelong blessings.
+                                  </p>
+                                </label>
+                              </div>
+
+                              {/* File Upload Section when checked */}
+                              {isAadhaarAddon && (
+                                <div className="mt-3.5 pt-3.5 border-t border-amber-200/80">
+                                  <div className="flex justify-between items-center mb-1.5">
+                                    <label className="text-xs font-semibold text-stone-700 flex items-center gap-1">
+                                      Upload Aadhaar Card <span className="text-red-500">*</span>
+                                    </label>
+                                    <span className="text-[11px] text-stone-500">Max 5MB (JPG, PNG, PDF)</span>
+                                  </div>
+
+                                  {!aadhaarFile ? (
+                                    <div className="relative border-2 border-dashed border-amber-300 rounded-xl p-4 text-center bg-white/80 hover:bg-white transition-all cursor-pointer group hover:border-amber-400">
+                                      <input
+                                        type="file"
+                                        id="aadhaar-file-input"
+                                        accept="image/jpeg,image/png,image/webp,application/pdf"
+                                        onChange={handleAadhaarFileChange}
+                                        className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+                                      />
+                                      <div className="flex flex-col items-center justify-center gap-1.5 pointer-events-none">
+                                        <div className="w-8 h-8 rounded-full bg-amber-100 flex items-center justify-center text-amber-600 group-hover:scale-110 transition-transform">
+                                          <Upload className="w-4 h-4" />
+                                        </div>
+                                        <span className="text-xs font-medium text-stone-800">
+                                          Click to choose Aadhaar card file
+                                        </span>
+                                        <span className="text-[11px] text-stone-400">
+                                          Supports Front/Back Photo or PDF
+                                        </span>
+                                      </div>
+                                    </div>
+                                  ) : (
+                                    <div className="flex items-center justify-between bg-white border border-amber-200 rounded-xl p-2.5 text-xs shadow-sm">
+                                      <div className="flex items-center gap-2.5 truncate min-w-0">
+                                        <div className="w-7 h-7 rounded-lg bg-amber-50 flex items-center justify-center text-amber-600 shrink-0">
+                                          <FileText className="w-4 h-4" />
+                                        </div>
+                                        <div className="truncate min-w-0">
+                                          <p className="font-semibold text-stone-800 truncate">{aadhaarFileName}</p>
+                                          <p className="text-[10px] text-emerald-600 font-medium">Ready to attach with order</p>
+                                        </div>
+                                      </div>
+                                      <button
+                                        type="button"
+                                        onClick={() => {
+                                          setAadhaarFile(null);
+                                          setAadhaarFileName("");
+                                          setAadhaarBase64("");
+                                        }}
+                                        className="text-stone-400 hover:text-red-500 hover:bg-red-50 p-1.5 rounded-lg transition-colors shrink-0 ml-2"
+                                        title="Remove file"
+                                      >
+                                        <X className="w-4 h-4" />
+                                      </button>
+                                    </div>
+                                  )}
+                                </div>
+                              )}
                             </div>
                           </div>
 
