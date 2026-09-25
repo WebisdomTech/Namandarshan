@@ -72,6 +72,27 @@ export default async function middleware(request: Request) {
         '/darshan/jagannath-temple-vipdarshan': '/darshan/jagannath-puri-temple-darshan-vipdarshan',
         '/darshan/meenakshi-amman-vipdarshan': '/darshan/meenakshi-amman-darshan-vipdarshan',
         '/darshan/somnath-darshan': '/darshan/somnath-jyotirlinga-darshan-vipdarshan',
+        // 1. Goa Gajah legacy typo
+        '/darshan/goa-gajah--the-mysticalelephant-cave-ofbali-vipdarshan': '/darshan/goa-gajah-the-mystical-elephant-cave-of-bali-vipdarshan',
+        // 2. Badrinath Temple VIP
+        '/darshan/badrinath-temple-vipdarshan': '/darshan/badrinath-temple-darshan-vipdarshan',
+        // 3. Mahapuja at Bhimashankar (trailing slash & slashless)
+        '/mahapuja-at-bhimashankar/': '/puja',
+        '/mahapuja-at-bhimashankar': '/puja',
+        // 4. Sri Amaralingeswara Swamy Maha Rudrabhishekam
+        '/chadhava/sri-amaralingeswara-swamy-maha-rudrabhishekam-vip-darshan-seva-chadhava': '/chadhava/sri-amaralingeswara-swamy-maha-rudrabhishekam--vip-darshan-seva-chadhava',
+        // 5. Sai Baba Blog (trailing slash & slashless)
+        '/sai_baba_blog/': '/blog/shirdi-sai-baba-11-vachan-promises-meaning',
+        '/sai_baba_blog': '/blog/shirdi-sai-baba-11-vachan-promises-meaning',
+        // 6. Jagannath Temple Darshan
+        '/darshan/jagannath-temple-darshan': '/darshan/jagannath-puri-temple-darshan-vipdarshan',
+        // 8. Ranakpur Jain Temple Rajasthan
+        '/temples/ranakpur-jain-temple-rajasthan': '/temples/ranakpur-jain-temple',
+        // 9 & 11. Belur Math (trailing slash & slashless)
+        '/travel-category/belur-math/': '/temples/belur-math-temple',
+        '/travel-category/belur-math': '/temples/belur-math-temple',
+        // 10. Vaishno Devi Temple
+        '/travel/vaishno-devi-temple': '/temples/vaishno-devi-temple',
     };
 
     const target301 = EXACT_301_REDIRECTS[url.pathname] || EXACT_301_REDIRECTS[path];

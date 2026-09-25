@@ -71,6 +71,11 @@
       "statusCode": 301
     },
     {
+      "source": "/darshan/jagannath-temple-vipdarshan",
+      "destination": "/darshan/jagannath-puri-temple-darshan-vipdarshan",
+      "statusCode": 301
+    },
+    {
       "source": "/darshan/meenakshi-amman-vipdarshan",
       "destination": "/darshan/meenakshi-amman-darshan-vipdarshan",
       "statusCode": 301
@@ -78,6 +83,56 @@
     {
       "source": "/darshan/somnath-darshan",
       "destination": "/darshan/somnath-jyotirlinga-darshan-vipdarshan",
+      "statusCode": 301
+    },
+    {
+      "source": "/darshan/goa-gajah--the-mysticalelephant-cave-ofbali-vipdarshan",
+      "destination": "/darshan/goa-gajah-the-mystical-elephant-cave-of-bali-vipdarshan",
+      "statusCode": 301
+    },
+    {
+      "source": "/darshan/badrinath-temple-vipdarshan",
+      "destination": "/darshan/badrinath-temple-darshan-vipdarshan",
+      "statusCode": 301
+    },
+    {
+      "source": "/mahapuja-at-bhimashankar/",
+      "destination": "/puja",
+      "statusCode": 301
+    },
+    {
+      "source": "/chadhava/sri-amaralingeswara-swamy-maha-rudrabhishekam-vip-darshan-seva-chadhava",
+      "destination": "/chadhava/sri-amaralingeswara-swamy-maha-rudrabhishekam--vip-darshan-seva-chadhava",
+      "statusCode": 301
+    },
+    {
+      "source": "/sai_baba_blog/",
+      "destination": "/blog/shirdi-sai-baba-11-vachan-promises-meaning",
+      "statusCode": 301
+    },
+    {
+      "source": "/darshan/jagannath-temple-darshan",
+      "destination": "/darshan/jagannath-puri-temple-darshan-vipdarshan",
+      "statusCode": 301
+    },
+    {
+      "source": "/temples/ranakpur-jain-temple-rajasthan",
+      "destination": "/temples/ranakpur-jain-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/travel-category/belur-math/",
+      "destination": "/temples/belur-math-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/travel/vaishno-devi-temple",
+      "destination": "/temples/vaishno-devi-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/travel-category/belur-math",
+      "destination": "/temples/belur-math-temple",
       "statusCode": 301
     },
     {
