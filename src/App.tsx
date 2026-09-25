@@ -292,7 +292,17 @@ const Accommodation = React.lazy(() => import("./pages/Accommodation"));
 const AccommodationLanding = React.lazy(() => import("./pages/Accommodation/AccommodationLanding"));
 const AccommodationDetails = React.lazy(() => import("./pages/Accommodation/AccommodationDetails"));
 
-const queryClient = new QueryClient();
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      staleTime: 1000 * 60 * 5, // 5 minutes: cache data remains fresh, avoiding redundant refetches
+      gcTime: 1000 * 60 * 30, // 30 minutes: keep unused cache in memory
+      refetchOnWindowFocus: false, // disable automatic refetches when switching browser tabs
+      refetchOnMount: false, // avoid refetch on component remount if cache is fresh
+      retry: 1, // limit retry attempts on failed network requests
+    },
+  },
+});
 
 const TrailingSlashRedirect = () => {
   const location = useLocation();
