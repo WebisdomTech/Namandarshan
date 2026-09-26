@@ -24,6 +24,7 @@ interface HeroSlide {
   image: string;
   tagline: string | React.ReactNode;
   heading: string | React.ReactNode;
+  supportingText?: string | React.ReactNode;
   cta: string;
   path: string;
   style?: React.CSSProperties;
@@ -33,19 +34,40 @@ interface HeroSlide {
   className?: string;
   imageClassName?: string;
   mobileImage?: string;
+  hideByNaman?: boolean;
 }
 
 const heroSlides: HeroSlide[] = [
-  // New: International Temple Darshan Banner 
-  // {
-  //   image: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/9bc5ace563c3889cc2fac0d9b8a2acb2c769ef8a7896b3dfa03d0bcbad30adb4_v2svcw.png",
-  //   mobileImage: "/assets/international-temples-mobile.webp",
-  //   tagline: "",
-  //   heading: "",
-  //   cta: "Explore Temples",
-  //   path: "/international-temples",
-  //   style: { objectPosition: "center 10%" },
-  // },
+  // Sharad Navratri 2026 Promotional Banner
+  {
+    image: "/assets/Home_page_banner/Navratri.webp",
+    mobileImage: "/assets/Home_page_banner/Navratri_Mobile.webp",
+    tagline: "SHARAD NAVRATRI 2026",
+    heading: "Seek Maa Durga’s Divine Blessings This Navratri",
+    supportingText: "Plan Your Sacred Darshan & Puja at India’s Revered Temples",
+    cta: "Explore Navratri Darshan",
+    path: "/darshan/mata-vaishno-devi-vipdarshan",
+    hideByNaman: true,
+    style: {
+      objectFit: "cover",
+      objectPosition: "center 30%",
+    },
+  },
+  // Diwali 2026 Promotional Banner
+  {
+    image: "/assets/Home_page_banner/Diwali.webp",
+    mobileImage: "/assets/Home_page_banner/Diwali_Mobile.webp",
+    tagline: "DIWALI 2026",
+    heading: "Light Up Your Diwali with Divine Blessings",
+    supportingText: "Experience Sacred Darshan & Lakshmi Puja at India’s Revered Temples",
+    cta: "Explore Diwali Puja",
+    path: "https://namandarshan.com/puja/maha-laxmi-mata-puja", // DIWALI CTA DESTINATION NOT VERIFIED — exact destination URL required
+    hideByNaman: true,
+    style: {
+      objectFit: "cover",
+      objectPosition: "center 30%",
+    },
+  },
   // Kanwar Yatra Banner (Preserved in heroSlides, filtered from homepage carousel via visibleHeroSlides)
   {
     image: "/assets/Home_page_banner/Kanwar_Yatra_Banner.webp",
@@ -485,10 +507,25 @@ const HeroSection = () => {
               >
                 {visibleHeroSlides[currentSlide]?.heading}
                 {!isInternational &&
-                  visibleHeroSlides[currentSlide]?.path !== "/darshan/banke-bihari" && (
+                  visibleHeroSlides[currentSlide]?.path !== "/darshan/banke-bihari" &&
+                  !visibleHeroSlides[currentSlide]?.hideByNaman && (
                     <span className="text-gradient-sacred"> by Naman</span>
                   )}
               </h1>
+
+              {/* Supporting Text */}
+              {visibleHeroSlides[currentSlide]?.supportingText && (
+                <p
+                  key={`supporting-${currentSlide}`}
+                  className={`text-sm sm:text-base md:text-lg lg:text-xl font-normal text-white/90 max-w-3xl mx-auto mb-2 md:mb-4 transition-all duration-500 delay-150 px-4 whitespace-normal ${
+                    textVisible
+                      ? "opacity-100 translate-y-0"
+                      : "opacity-0 translate-y-4"
+                  }`}
+                >
+                  {visibleHeroSlides[currentSlide]?.supportingText}
+                </p>
+              )}
             </div>
 
 
@@ -514,7 +551,7 @@ const HeroSection = () => {
                   navigate("/darshan?category=international#available-darshans");
                 } else if (slidedata.isExternal) {
                   window.open(slidedata.path, "_blank");
-                } else {
+                } else if (slidedata.path) {
                   navigate(slidedata.path);
                 }
               }}
