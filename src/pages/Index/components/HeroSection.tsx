@@ -347,14 +347,14 @@ const HeroSection = () => {
               as="image"
               href={visibleHeroSlides[0].mobileImage}
               media="(max-width: 767px)"
-              fetchpriority="high"
+              fetchPriority="high"
             />
             <link
               rel="preload"
               as="image"
               href={visibleHeroSlides[0].image}
               media="(min-width: 768px)"
-              fetchpriority="high"
+              fetchPriority="high"
             />
           </>
         ) : (
@@ -362,7 +362,7 @@ const HeroSection = () => {
             rel="preload"
             as="image"
             href={visibleHeroSlides[0]?.image}
-            fetchpriority="high"
+            fetchPriority="high"
           />
         )}
       </Helmet>
@@ -395,7 +395,7 @@ const HeroSection = () => {
                 className={`absolute inset-0 w-full h-full ${slide.imageClassName || "object-cover object-[center_35%]"}`}
                 style={slide.style || {}}
                 loading={index === 0 ? "eager" : "lazy"}
-                fetchpriority={index === 0 ? "high" : "low"}
+                fetchPriority={index === 0 ? "high" : "low"}
                 width={1920}
                 height={1080}
               />

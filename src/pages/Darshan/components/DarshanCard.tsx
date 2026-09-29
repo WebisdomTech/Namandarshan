@@ -14,7 +14,7 @@ interface DarshanCardProps {
 }
 
 import { generateSlug, formatDarshanName } from "@/utils/slugUtils";
-import { s } from "node_modules/vite/dist/node/types.d-aGj9QkWt";
+import { getDarshanThumbnailUrl } from "@/utils/darshanImage";
 
 const DarshanCard = ({ name, image, location, id, slug }: DarshanCardProps) => {
     const [searchParams, setSearchParams] = useSearchParams();
@@ -23,6 +23,7 @@ const DarshanCard = ({ name, image, location, id, slug }: DarshanCardProps) => {
     const navigate = useNavigate();
     const [isBookingOpen, setIsBookingOpen] = useState(searchParams.get("form") === formId);
     const darshanName = formatDarshanName(name);
+    const cardImageUrl = getDarshanThumbnailUrl(slug || (typeof id === 'string' ? id : undefined), image);
 
     useEffect(() => {
         setIsBookingOpen(searchParams.get("form") === formId);
@@ -57,10 +58,17 @@ const DarshanCard = ({ name, image, location, id, slug }: DarshanCardProps) => {
                 {/* Image */}
                 <div className="relative h-64 overflow-hidden">
                     <img
-                        src={image}
+                        src={cardImageUrl}
                         alt={darshanName}
                         loading="lazy"
                         decoding="async"
+                        width={400}
+                        height={256}
+                        onError={(e) => {
+                            if (image && e.currentTarget.src !== image) {
+                                e.currentTarget.src = image;
+                            }
+                        }}
                         className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-60" />

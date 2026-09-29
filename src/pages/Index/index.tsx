@@ -10,6 +10,7 @@ import AajKiTithiWidget from "./components/AajKiTithiWidget";
 const MissionSection = lazy(() => import("./components/MissionSection"));
 const PopularYatras = lazy(() => import("./components/PopularYatras"));
 const PremiumTemples = lazy(() => import("./components/PremiumTemples"));
+const TrendingProducts = lazy(() => import("./components/TrendingProducts"));
 const DailyAartiSection = lazy(() => import("./components/DailyAartiSection"));
 const LiveDarshan = lazy(() => import("./components/LiveDarshan"));
 const PujaServices = lazy(() => import("./components/PujaServices"));
@@ -70,6 +71,12 @@ const Index = () => {
         <Suspense fallback={<div className="min-h-[400px]" />}>
           <RevealOnScroll>
             <PremiumTemples />
+          </RevealOnScroll>
+        </Suspense>
+
+        <Suspense fallback={<div className="min-h-[400px]" />}>
+          <RevealOnScroll>
+            <TrendingProducts />
           </RevealOnScroll>
         </Suspense>
 

@@ -66,6 +66,7 @@ import { renderAiKundali } from './renderers/aiKundali';
 import { renderKundaliReport } from './renderers/kundaliReport';
 import { renderHinduCalendar } from './renderers/hinduCalendar';
 import { renderGame } from './renderers/game';
+import { renderHome } from './renderers/home';
 
 interface RouteEntry {
   /** Exact path, or a prefix with `:slug` for a single dynamic segment. */
@@ -84,6 +85,7 @@ const EXCLUDED_PATHS = new Set<string>([
 ]);
 
 const ROUTES: RouteEntry[] = [
+  { pattern: '/', render: renderHome },
   // Exact routes are matched in array order, so any static path that also sits
   // under a `/:slug` prefix has to be listed before that prefix. React Router
   // resolves these the same way: /blog/shirdi-yatra renders the Shirdi Yatra
