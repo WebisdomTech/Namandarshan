@@ -203,8 +203,10 @@ const Astro = () => {
                                                 loop
                                                 muted={isMuted}
                                                 playsInline
+                                                preload="none"
                                                 className="w-full h-full object-cover scale-105"
                                             >
+                                                <source src="/assets/Moving_Wheel_Video_Ready.webm" type="video/webm" />
                                                 <source src="/assets/Moving_Wheel_Video_Ready.mp4" type="video/mp4" />
                                             </video>
                                             <button

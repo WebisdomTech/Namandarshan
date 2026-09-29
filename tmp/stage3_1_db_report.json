@@ -1,0 +1,53 @@
+{
+  "stats": {
+    "darshans": {
+      "checked": 27,
+      "expected_s3": 27,
+      "postimg_remaining": 0,
+      "mismatch": 0,
+      "error": 0
+    },
+    "temples": {
+      "checked": 54,
+      "expected_s3": 54,
+      "postimg_remaining": 0,
+      "mismatch": 0,
+      "error": 0
+    },
+    "pujas": {
+      "checked": 27,
+      "expected_s3": 27,
+      "postimg_remaining": 0,
+      "mismatch": 0,
+      "error": 0
+    },
+    "prasadams": {
+      "checked": 30,
+      "expected_s3": 30,
+      "postimg_remaining": 0,
+      "mismatch": 0,
+      "error": 0
+    },
+    "chadhavas": {
+      "checked": 32,
+      "expected_s3": 32,
+      "postimg_remaining": 0,
+      "mismatch": 0,
+      "error": 0
+    }
+  },
+  "totals": {
+    "checked": 170,
+    "expected_s3": 170,
+    "postimg_remaining": 0,
+    "mismatch": 0,
+    "error": 0
+  },
+  "broad_scan": {
+    "darshans": 0,
+    "temples": 153,
+    "pujas": 0,
+    "prasadams": 0,
+    "chadhavas": 0
+  }
+}
