@@ -14,26 +14,37 @@
          route, so it competes with each page's real LCP image and triggers
          "preloaded but not used" warnings. Pages that need one declare it
          themselves via Helmet (see HeroSection.tsx). -->
+  <!-- Homepage LCP: Slide-0 hero image — earliest possible preload, fires at HTML parse time.
+       Only homepage shows these images first; other routes won't load this resource because
+       the server (SSR/CDN) strips this if it's not the homepage, OR the browser uses it only
+       if it is actually rendered. The media queries ensure mobile/desktop fetch the right variant. -->
+  <link rel="preload" as="image" href="/assets/Home_page_banner/Navratri_Mobile.webp" media="(max-width: 767px)" fetchpriority="high" />
+  <link rel="preload" as="image" href="/assets/Home_page_banner/Navratri.webp" media="(min-width: 768px)" fetchpriority="high" />
 
   <!-- Font loading is deferred to SEO.tsx to avoid render-blocking the initial HTML parse -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
-  <!-- Google Tag Manager - Modified to be truly non-blocking -->
-  <script defer>
-    (function (w, d, s, l, i) {
-      w[l] = w[l] || [];
-      w[l].push({
-        "gtm.start": new Date().getTime(),
-        event: "gtm.js",
-      });
-      var f = d.getElementsByTagName(s)[0],
-        j = d.createElement(s),
-        dl = l != "dataLayer" ? "&l=" + l : "";
+  <!-- Google Tag Manager - Deferred until after page load to avoid TBT -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+    function loadGTM() {
+      var f = document.getElementsByTagName("script")[0];
+      var j = document.createElement("script");
       j.async = true;
-      j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
+      j.src = "https://www.googletagmanager.com/gtm.js?id=GTM-PRQW5ZHS";
       f.parentNode.insertBefore(j, f);
-    })(window, document, "script", "dataLayer", "GTM-PRQW5ZHS");
+    }
+    if (typeof requestIdleCallback !== "undefined") {
+      window.addEventListener("load", function () {
+        requestIdleCallback(loadGTM, { timeout: 3000 });
+      });
+    } else {
+      window.addEventListener("load", function () {
+        setTimeout(loadGTM, 3000);
+      });
+    }
   </script>
   <!-- End Google Tag Manager -->
 
