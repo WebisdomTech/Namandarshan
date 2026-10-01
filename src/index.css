@@ -19,6 +19,11 @@
 
 @layer base {
   :root {
+    /* Header height initial estimate to avoid CLS from JS-delayed ResizeObserver.
+       Mobile:  TopBar (~56px, 2-row) + nav h-16 (64px) = 120px
+       Desktop: TopBar (~36px, 1-row) + nav h-20 (80px) = 116px
+       JS (Header.tsx ResizeObserver) will correct this after mount. */
+    --header-height: 120px;
     /* Sacred Saffron Theme */
     --background: 30 50% 98%;
     --foreground: 20 25% 15%;
@@ -545,6 +550,13 @@
 
   .bg-sacred-yellow-light {
     background-color: #FFF8EA;
+  }
+}
+
+/* Desktop initial --header-height estimate (TopBar ~36px + nav h-20 80px = 116px) */
+@media (min-width: 768px) {
+  :root {
+    --header-height: 116px;
   }
 }
 

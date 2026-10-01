@@ -52,7 +52,9 @@ const MissionSection = () => {
                             loop
                             playsInline
                             preload="none"
+                            poster="/assets/hd-poster.webp"
                         >
+                            <source src="/assets/hd.webm" type="video/webm" />
                             <source src="/assets/hd.mp4" type="video/mp4" />
                             Your browser does not support the video tag.
                         </video>
