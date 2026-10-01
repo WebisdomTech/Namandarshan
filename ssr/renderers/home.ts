@@ -2,7 +2,7 @@
 // Source of truth: src/pages/Index/index.tsx + src/pages/Index/components/*
 
 import { attr, esc } from '../html';
-import { layout } from '../shell';
+import { renderFooter, renderHeader } from '../shell';
 import { icon } from '../icons';
 import { button } from '../ui';
 import type { RenderResult } from '../types';
@@ -219,20 +219,21 @@ export const renderHome = async (
     </main>
   `;
 
-  const renderResult = layout(pathname, search, canonical, content, {
-    seoTitle: 'Temple Darshan Assistance & Online Puja | Naman Darshan',
-    seoDescription: 'Explore temple darshan assistance, online puja, prasadam, chadhava and yatra services across major temples in India.',
-    canonical: 'https://namandarshan.com/',
-    keywords: [
-      'darshan',
-      'Guided Darshan Assistance',
-      'Pandit Ji guidance',
-      'temple booking',
-      'online puja',
-      'Guided Darshan',
-      'temple entry pass',
-    ],
-  });
+  const body = `<div class="min-h-screen">
+    ${renderHeader(pathname, search)}
+${content}
+    ${renderFooter()}
+  </div>`;
 
-  return renderResult;
+  return {
+    head: {
+      title: 'Temple Darshan Assistance & Online Puja | Naman Darshan',
+      description:
+        'Explore temple darshan assistance, online puja, prasadam, chadhava and yatra services across major temples in India.',
+      canonical,
+      keywords:
+        'darshan, Guided Darshan Assistance, Pandit Ji guidance, temple booking, online puja, Guided Darshan, temple entry pass',
+    },
+    body,
+  };
 };
