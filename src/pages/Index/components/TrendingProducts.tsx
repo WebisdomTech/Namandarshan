@@ -151,19 +151,15 @@ const TrendingProducts: React.FC = () => {
               </button>
             </div>
 
-            <a
-              href="https://www.namankart.com/product"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <Link to="/product">
               <Button
                 variant="outline"
                 className="gap-2 border-amber-300 bg-white/80 hover:bg-amber-50 text-amber-900 hover:text-amber-950 font-semibold shadow-xs transition-all hover:border-amber-400"
               >
                 Explore All Products
-                <ExternalLink className="w-4 h-4 text-amber-600" />
+                <ArrowRight className="w-4 h-4 text-amber-600" />
               </Button>
-            </a>
+            </Link>
           </div>
         </div>
 
@@ -266,12 +262,7 @@ const TrendingProducts: React.FC = () => {
             </p>
           </div>
 
-          <a
-            href="https://www.namankart.com/product"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="shrink-0"
-          >
+          <Link to="/product" className="shrink-0">
             <Button
               size="lg"
               className="bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 text-white font-bold rounded-xl shadow-lg shadow-orange-500/20 transition-all hover:scale-105 gap-2 text-sm sm:text-base px-6 py-3"
@@ -279,7 +270,7 @@ const TrendingProducts: React.FC = () => {
               Explore More Products
               <ArrowRight className="w-5 h-5" />
             </Button>
-          </a>
+          </Link>
         </div>
       </div>
     </section>

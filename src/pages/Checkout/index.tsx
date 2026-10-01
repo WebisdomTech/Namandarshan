@@ -383,12 +383,24 @@ const Checkout = () => {
 
     setIsLoading(true);
 
+    const isProductItem = (item: CartItem) => PRODUCTS_DATA.some((p) => p.id === item.id) || !!(item as any).isProduct;
+    const hasPrasadam = checkoutItems.some((item) => !isProductItem(item));
+    const prasadamItem = checkoutItems.find((item) => !isProductItem(item));
+    const productAddons = checkoutItems.filter(isProductItem);
+
     const orderData = {
-      type: "prasadam",
+      type: hasPrasadam ? "prasadam" : "product",
       serviceId: checkoutItems[0].id,
       serviceName: isBuyNowRef
         ? checkoutItems[0].title
         : checkoutItems.map(item => item.title).join(" + "),
+      pricing: {
+        subtotal,
+        packagingFee,
+        deliveryFee,
+        aadhaarAddonFee,
+        totalAmount,
+      },
       userDetails: {
         name: formData.name,
         mobile: formData.mobile,
@@ -400,7 +412,24 @@ const Checkout = () => {
         state: formData.state,
       },
       bookingDetails: {
-        prasadamId: checkoutItems[0].id,
+        prasadamId: prasadamItem ? prasadamItem.id : checkoutItems[0].id,
+        items: checkoutItems.map((item) => ({
+          id: item.id,
+          title: item.title,
+          templeName: item.templeName,
+          price: item.price,
+          quantity: item.quantity || 1,
+          image: item.image,
+          isProduct: isProductItem(item),
+        })),
+        addons: productAddons.map((item) => ({
+          id: item.id,
+          title: item.title,
+          templeName: item.templeName,
+          price: item.price,
+          quantity: item.quantity || 1,
+          image: item.image,
+        })),
         quantity: totalQuantity,
         isAadhaarAddon,
         aadhaarAddonFee: isAadhaarAddon ? 299 : 0,
@@ -427,7 +456,7 @@ const Checkout = () => {
           item: {
             type: "order",
             serviceId: prasadamRes._id,
-            serviceType: "prasadam",
+            serviceType: hasPrasadam ? "prasadam" : "product",
             quantity: totalQuantity,
             pricing: { ...prasadamRes.pricing, totalAmount },
             serviceName: prasadamRes.serviceName,
@@ -443,7 +472,6 @@ const Checkout = () => {
         });
 
         if (packageRes.ok) {
-          const packageResult = await packageRes.json();
           toast.success("Order confirmed! Initializing payment...");
 
           const paymentRes = await fetch(getApiUrl(`/api/package/${formData.mobile}/create-payment`), {

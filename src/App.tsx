@@ -44,6 +44,9 @@ const Prasadam = React.lazy(() => import("./pages/Prasadam"));
 const PrasadamDetails = React.lazy(
   () => import("./pages/Prasadam/PrasadamDetails"),
 );
+const ProductListing = React.lazy(
+  () => import("./pages/Product"),
+);
 const ProductDetails = React.lazy(
   () => import("./pages/Product/ProductDetails"),
 );
@@ -526,7 +529,7 @@ const App = () => {
                                   path="/prasadam/:slug"
                                   element={<PrasadamDetails />}
                                 />
-                                <Route path="/product" element={<Navigate to="/#trending-products" replace />} />
+                                <Route path="/product" element={<ProductListing />} />
                                 <Route
                                   path="/product/:slug"
                                   element={<ProductDetails />}

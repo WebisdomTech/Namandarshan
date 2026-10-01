@@ -287,7 +287,7 @@ export const PRODUCTS_DATA: ProductData[] = [
     ratingValue: 4.5,
     reviewCount: 120,
     image:
-      "https://res.cloudinary.com/hrtldntt/image/upload/v1789650440/namankart/products/b8cb75de-8392-4f4c-a8b1-8e320ca219ec/img-1789649915907-1.webp",
+      "https://res.cloudinary.com/hrtldntt/image/upload/f_auto,q_auto,w_800,c_limit/v1789650440/namankart/products/b8cb75de-8392-4f4c-a8b1-8e320ca219ec/img-1789650439009-1.webp",
     url: "https://www.namankart.com/product/navratri-puja-samagri-kit",
     inclusions: [
       "Ghat Sthapana Kalash & Clay Earthen Diya",
