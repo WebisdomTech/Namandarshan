@@ -6,7 +6,7 @@ import { layout } from '../shell';
 import { icon } from '../icons';
 import { button } from '../ui';
 import type { RenderResult } from '../types';
-import { TRENDING_PRODUCTS } from '../../src/pages/Index/components/TrendingProducts';
+import { PRODUCTS_DATA as TRENDING_PRODUCTS } from '../../src/pages/Product/data';
 
 export const renderHome = async (
   pathname: string,
