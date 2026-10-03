@@ -2468,11 +2468,11 @@
     },
     {
       "source": "/pandit-portal",
-      "destination": "/index.html"
+      "destination": "/api/gone"
     },
     {
       "source": "/pandit-portal/login",
-      "destination": "/index.html"
+      "destination": "/api/gone"
     },
     {
       "source": "/astro/:slug",
@@ -2589,19 +2589,19 @@
     },
     {
       "source": "/crm",
-      "destination": "/index.html"
+      "destination": "/api/gone"
     },
     {
       "source": "/admin",
-      "destination": "/index.html"
+      "destination": "/api/gone"
     },
     {
       "source": "/admin/login",
-      "destination": "/index.html"
+      "destination": "/api/gone"
     },
     {
       "source": "/pandit-portal-admin",
-      "destination": "/index.html"
+      "destination": "/api/gone"
     },
     {
       "source": "/404",
