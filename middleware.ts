@@ -100,7 +100,7 @@ export default async function middleware(request: Request) {
         try {
             let data: any = null;
             try {
-                const apiRes = await fetch(`https://api.namandarshan.com/api/darshan/${config.slug}`, { headers: { 'Accept': 'application/json' } });
+                const apiRes = await fetch(`https://api.namandarshan.com/v1/public/darshan-services/${config.slug}`, { headers: { 'Accept': 'application/json' } });
                 if (apiRes.ok) {
                     const json = await apiRes.json();
                     data = json.data || json;

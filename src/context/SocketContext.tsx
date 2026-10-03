@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useEffect, useState, ReactNode } from "react";
+import { getSocketToken } from "../utils/apiSecurity";
 import { io, Socket } from "socket.io-client";
 import { getApiBaseUrl } from "@/utils/api";
 
@@ -33,6 +34,7 @@ export const SocketProvider = ({ children }: { children: ReactNode }) => {
         }
 
         const socketInstance = io(socketServerOrigin, {
+            auth: (cb) => cb({ token: getSocketToken() }),
             reconnectionAttempts: 5,
             reconnectionDelay: 1000,
             transports: ['websocket', 'polling'], // Force try websocket first
