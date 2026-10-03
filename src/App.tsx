@@ -350,7 +350,6 @@ const BookOpenBlocker = ({ children }: { children: React.ReactNode }) => {
 };
 
 const App = () => {
-  const AMPLIFY_URL = "https://main.d2j2dgxrbts39r.amplifyapp.com";
 
   return (
     <HelmetProvider>
@@ -985,50 +984,6 @@ const App = () => {
                                 <Route
                                   path="/delete-account"
                                   element={<DeleteAccount />}
-                                />
-                                <Route
-                                  path="/crm"
-                                  element={
-                                    <ExternalRedirect url={`${AMPLIFY_URL}/crm`} />
-                                  }
-                                />
-                                <Route
-                                  path="/admin"
-                                  element={
-                                    <ExternalRedirect url={`${AMPLIFY_URL}/admin`} />
-                                  }
-                                />
-                                <Route
-                                  path="/admin/login"
-                                  element={
-                                    <ExternalRedirect
-                                      url={`${AMPLIFY_URL}/admin/login`}
-                                    />
-                                  }
-                                />
-                                <Route
-                                  path="/pandit-portal"
-                                  element={
-                                    <ExternalRedirect
-                                      url={`${AMPLIFY_URL}/pandit-portal`}
-                                    />
-                                  }
-                                />
-                                <Route
-                                  path="/pandit-portal/login"
-                                  element={
-                                    <ExternalRedirect
-                                      url={`${AMPLIFY_URL}/pandit-portal/login`}
-                                    />
-                                  }
-                                />
-                                <Route
-                                  path="/pandit-portal-admin"
-                                  element={
-                                    <ExternalRedirect
-                                      url={`${AMPLIFY_URL}/pandit-portal-admin`}
-                                    />
-                                  }
                                 />
                                 <Route path="/404" element={<NotFound />} />
                                 <Route path="*" element={<NotFound />} />

@@ -1,6 +1,10 @@
 import { createRoot, hydrateRoot } from "react-dom/client";
 import App from "./App.tsx";
 import "./index.css";
+import { installApiSecurity } from "./utils/apiSecurity";
+
+// Translate old /api names to /v1, strip retired headers, attach signed tokens (see utils/apiSecurity.ts).
+installApiSecurity();
 import { initializeNativeApp } from "./services/native";
 
 // Initialize native Capacitor plugins (Status bar, Splash screen)
