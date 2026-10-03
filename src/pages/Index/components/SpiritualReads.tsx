@@ -1,7 +1,7 @@
-import { Link } from "react-router-dom";
+﻿import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
-import kedarnathImg from "@/assets/blogs/kedarnath.jpg";
-import jagannathImg from "@/assets/blogs/jagannath.jpg";
+import kedarnathImg from "@/assets/blogs/kedarnath.webp";
+import jagannathImg from "@/assets/blogs/jagannath.webp";
 
 const SpiritualReads = () => {
     const blogs = [
@@ -35,6 +35,8 @@ const SpiritualReads = () => {
                                 <img
                                     src={blog.image}
                                     alt={blog.title}
+                                    loading="lazy"
+                                    decoding="async"
                                     className="w-full h-64 md:h-80 object-cover transition-transform duration-500 group-hover:scale-105"
                                 />
                             </div>

@@ -1,4 +1,4 @@
-import React from "react";
+﻿import React from "react";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
@@ -28,7 +28,7 @@ import {
   Snowflake
 } from "lucide-react";
 import BlogBreadcrumb from "@/components/common/BlogBreadcrumb";
-import kedarnathImg from "@/assets/blogs/twelveJyotirling/KedarnathJyotirlinga.jpeg";
+import kedarnathImg from "@/assets/blogs/twelveJyotirling/KedarnathJyotirlinga.webp";
 import CommentSection from "@/components/common/CommentSection";
 import {
   Accordion,

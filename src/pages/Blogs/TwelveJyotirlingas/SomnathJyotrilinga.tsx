@@ -1,4 +1,4 @@
-import Header from "@/components/layout/Header";
+﻿import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import { Link } from "react-router-dom";
@@ -11,9 +11,9 @@ import {
 } from "@/components/ui/accordion";
 import BlogBreadcrumb from "@/components/common/BlogBreadcrumb";
 import CommentSection from "@/components/common/CommentSection";
-import SomnathJyotirlingaImg from '@/assets/blogs/twelveJyotirling/SomnathJyotirlinga.png';
-import ChandraDev from '@/assets/ChandraDev.jpg';
-import BaanStambh from '@/assets/BaanStambh.jpg';
+import SomnathJyotirlingaImg from '@/assets/blogs/twelveJyotirling/SomnathJyotirlinga.webp';
+import ChandraDev from '@/assets/ChandraDev.webp';
+import BaanStambh from '@/assets/BaanStambh.webp';
 
 const SomnathJyotrilinga = () => {
     const tableOfContents = [

@@ -1,4 +1,4 @@
-import { MessageCircle, Gift, Quote, X } from "lucide-react";
+﻿import { MessageCircle, Gift, Quote, X } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
@@ -6,7 +6,7 @@ import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 // Import Pandit Avatar
-import panditAvatar from "@/assets/avatars/cute_pandit_avatar.png";
+import panditAvatar from "@/assets/avatars/cute_pandit_avatar.webp";
 
 const SPIRITUAL_QUOTES = [
     "Karmanye vadhikaraste ma phaleshu kadachana. 🙏",

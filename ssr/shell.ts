@@ -21,6 +21,7 @@ import {
   META_PIXEL_SNIPPET,
   SITE_JSON_LD,
 } from './indexSnippets';
+import { ENTRY_JS, ENTRY_CSS } from './bundleAssets';
 
 const LOGO_SRC = '/assets/naman-3UcdtI2V.webp';
 
@@ -399,14 +400,15 @@ export const renderDocument = ({ head, body, bootstrap }: DocumentOptions): stri
     <meta data-rh="true" name="twitter:image" content="${attr(head.image)}" />` : ''}
     <link data-rh="true" rel="canonical" href="${attr(head.canonical)}" />
     <link rel="icon" type="image/webp" href="/naman.webp" />
-    <link rel="stylesheet" crossorigin href="/assets/index.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" crossorigin href="${ENTRY_CSS}" />
     ${GTM_SNIPPET}
     ${META_PIXEL_SNIPPET}
     ${pageJsonLd(head)}
 </head>
 <body>
     ${META_PIXEL_NOSCRIPT}
-    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
     ${GTM_NOSCRIPT}
     <div id="google_translate_element"></div>
     <div id="root">${bootstrap ? `
@@ -414,6 +416,6 @@ export const renderDocument = ({ head, body, bootstrap }: DocumentOptions): stri
     ${renderAppChrome()}
 ${body}
     </div>
-    <script type="module" crossorigin src="/assets/index.js"></script>
+    <script type="module" crossorigin src="${ENTRY_JS}"></script>
 </body>
 </html>`;

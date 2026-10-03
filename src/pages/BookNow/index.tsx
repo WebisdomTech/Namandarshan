@@ -10,6 +10,7 @@ import debounce from "lodash/debounce";
 import { useCallback } from "react";
 import { getApiUrl } from "@/utils/api";
 import { getLoginUrl } from "@/utils/authRouting";
+import { loadRazorpay } from "@/utils/razorpay";
 
 const BookNow = () => {
   const { id } = useParams();
@@ -190,7 +191,7 @@ const BookNow = () => {
           },
           handler: function (response) {
 
-            
+
             console.log("=== HANDLER FIRED ===");
             console.log(response);
 
@@ -235,6 +236,7 @@ const BookNow = () => {
           },
         };
 
+        await loadRazorpay();
         const rzp = new window.Razorpay(options);
 
         rzp.on("payment.failed", async function (response) {
@@ -263,8 +265,7 @@ const BookNow = () => {
         let result = rzp.open();
 
         toast.success(
-          `Order for ${orderDetail && orderDetail.items[0].quantity} packs of ${
-            orderDetail && orderDetail.items[0].title
+          `Order for ${orderDetail && orderDetail.items[0].quantity} packs of ${orderDetail && orderDetail.items[0].title
           } placed successfully!`,
         );
       } else {

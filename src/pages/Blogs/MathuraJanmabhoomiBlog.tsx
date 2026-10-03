@@ -1,4 +1,4 @@
-import Header from "@/components/layout/Header";
+﻿import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import { Link } from "react-router-dom";
@@ -96,7 +96,7 @@ const MathuraJanmabhoomiBlog = () => {
 
                                 {/* Hero Image */}
                                 <div className="sticky top-40 md:top-48 lg:top-52">
-                                    <img src="/assets/blog11.jpg" alt="Mathura Janmabhoomi Huranga" className="w-full h-auto" />
+                                    <img src="/assets/blog11.webp" alt="Mathura Janmabhoomi Huranga" className="w-full h-auto" />
                                 </div>
 
                                 {/* Content */}

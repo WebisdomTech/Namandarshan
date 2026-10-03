@@ -10,6 +10,7 @@ import { User, Phone, Mail, Calendar, Home, Users, Building, MessageSquare, Shie
 import { getApiUrl } from "@/utils/api";
 import { useAuth } from "@/context/AuthContext";
 import { useFormAbandonmentTracker } from "@/hooks/useFormAbandonmentTracker";
+import { isValidPhoneNumber, isValidEmail, isDateAfter } from "@/utils/validation";
 
 interface AccommodationBookingModalProps {
     isOpen: boolean;
@@ -24,17 +25,18 @@ const AccommodationBookingModal = ({
     onClose,
     templeName = "",
     propertyName = "",
-    accommodationType = "Dharamshala"
+    accommodationType = ""
 }: AccommodationBookingModalProps) => {
     const { user } = useAuth();
     const navigate = useNavigate();
+
     const [formData, setFormData] = useState({
-        name: "",
-        phone: "",
-        email: "",
         temple: templeName || "Mahakaleshwar",
         propertyName: propertyName || "",
         roomType: accommodationType || "Dharamshala",
+        name: "",
+        phone: "",
+        email: "",
         checkInDate: "",
         checkOutDate: "",
         guests: "2",
@@ -42,9 +44,7 @@ const AccommodationBookingModal = ({
         specialRequests: ""
     });
 
-    const serviceTitle = formData.propertyName
-        ? `${formData.propertyName} (${formData.temple})`
-        : `Accommodation near ${formData.temple}`;
+    const serviceTitle = `${formData.roomType} near ${formData.temple}${formData.propertyName ? ` - ${formData.propertyName}` : ""}`;
 
     const { markConverted } = useFormAbandonmentTracker({
         isOpen,
@@ -74,8 +74,45 @@ const AccommodationBookingModal = ({
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        if (!formData.name.trim() || !formData.phone.trim()) {
-            toast.error("Required fields missing", { description: "Please enter your name and phone number." });
+
+        const trimmedName = formData.name.trim();
+        if (!trimmedName) {
+            toast.error("Please enter your name.");
+            return;
+        }
+
+        if (!isValidPhoneNumber(formData.phone, true)) {
+            toast.error("Please enter a valid mobile / WhatsApp number.");
+            return;
+        }
+
+        if (!isValidEmail(formData.email, false)) {
+            toast.error("Please enter a valid email address.");
+            return;
+        }
+
+        if (!formData.checkInDate) {
+            toast.error("Please select a check-in date.");
+            return;
+        }
+
+        if (!formData.checkOutDate) {
+            toast.error("Please select a check-out date.");
+            return;
+        }
+
+        if (!isDateAfter(formData.checkOutDate, formData.checkInDate)) {
+            toast.error("Check-out date must be later than check-in date.");
+            return;
+        }
+
+        if (!formData.guests) {
+            toast.error("Please select the number of guests.");
+            return;
+        }
+
+        if (!formData.rooms) {
+            toast.error("Please select the number of rooms.");
             return;
         }
 
@@ -246,7 +283,7 @@ const AccommodationBookingModal = ({
                                 <Input
                                     required
                                     type="tel"
-                                    placeholder="10-digit mobile number"
+                                    placeholder="+91 98765 43210"
                                     value={formData.phone}
                                     onChange={(e) => handleChange("phone", e.target.value)}
                                     className="rounded-xl border-stone-300 focus:border-[#D77E1E] focus:ring-[#D77E1E]"
@@ -257,7 +294,7 @@ const AccommodationBookingModal = ({
                         {/* Email Address */}
                         <div className="space-y-1.5">
                             <label className="text-xs font-bold text-stone-700 flex items-center gap-1">
-                                <Mail className="w-3.5 h-3.5 text-[#D77E1E]" /> Email Address
+                                <Mail className="w-3.5 h-3.5 text-[#D77E1E]" /> Email Address <span className="text-stone-400 font-normal">(Optional)</span>
                             </label>
                             <Input
                                 type="email"
@@ -277,6 +314,7 @@ const AccommodationBookingModal = ({
                                 <Input
                                     required
                                     type="date"
+                                    min={new Date().toISOString().split("T")[0]}
                                     value={formData.checkInDate}
                                     onChange={(e) => handleChange("checkInDate", e.target.value)}
                                     className="rounded-xl border-stone-300 focus:border-[#D77E1E] focus:ring-[#D77E1E]"
@@ -290,6 +328,7 @@ const AccommodationBookingModal = ({
                                 <Input
                                     required
                                     type="date"
+                                    min={formData.checkInDate || new Date().toISOString().split("T")[0]}
                                     value={formData.checkOutDate}
                                     onChange={(e) => handleChange("checkOutDate", e.target.value)}
                                     className="rounded-xl border-stone-300 focus:border-[#D77E1E] focus:ring-[#D77E1E]"

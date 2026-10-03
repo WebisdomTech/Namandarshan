@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+﻿import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { Camera, Image as ImageIcon, Loader2, LogOut, Star, Send } from "lucide-react";
 import Header from "@/components/layout/Header";
@@ -72,7 +72,7 @@ type ConsultationAutoEndedPayload = {
 };
 
 const DEFAULT_SESSION_SECONDS = 300;
-const DEFAULT_AVATAR = "/assets/pandit-assistant.png";
+const DEFAULT_AVATAR = "/assets/pandit-assistant.webp";
 
 const QUICK_REPLIES = [
   "Namaste! 🙏",
@@ -132,7 +132,7 @@ const AstroChat = ({ initialState, embedded = false, onExit }: AstroChatProps = 
   }, [state?.customerName, state?.devotee]);
 
   const routeBookingId = String(state?.bookingId || "");
-  const initialSessionSeconds = Number(state?.durationSeconds || DEFAULT_SESSION_SECONDS);
+  const initialSessionSeconds = DEFAULT_SESSION_SECONDS; // Fixed 5-minute consultation time (300s)
   const [resolvedDevotee, setResolvedDevotee] = useState(devotee);
   const [activeBookingId, setActiveBookingId] = useState(routeBookingId);
   const [effectiveSessionSeconds, setEffectiveSessionSeconds] = useState(initialSessionSeconds);
@@ -762,8 +762,7 @@ const AstroChat = ({ initialState, embedded = false, onExit }: AstroChatProps = 
     setIsFeedbackHidden(false);
 
     try {
-      const astrologerPrice = astrologer.price || 13;
-      const maxSeconds = balance > 0 && astrologerPrice > 0 ? Math.floor(balance / astrologerPrice) * 60 : DEFAULT_SESSION_SECONDS;
+      const maxSeconds = DEFAULT_SESSION_SECONDS; // Fixed 5-minute consultation time (300s)
 
       const started = await startWalletConsultationSession({
         pandit: { id: astrologer.id, name: astrologer.name },

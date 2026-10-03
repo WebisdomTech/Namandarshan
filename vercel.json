@@ -37,27 +37,104 @@
           "value": "public, max-age=31536000, immutable"
         }
       ]
-    },
-    {
-      "source": "/assets/index.js",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=0, must-revalidate"
-        }
-      ]
-    },
-    {
-      "source": "/assets/index.css",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=0, must-revalidate"
-        }
-      ]
     }
   ],
   "redirects": [
+    {
+      "source": "/prasadam/jagannath-puri-khaja-prasadam",
+      "destination": "/prasadam/jagannath-puri-khaja-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/darshan/golden-temple-vipdarshan",
+      "destination": "/darshan/golden-temple-amritsar-vipdarshan",
+      "statusCode": 301
+    },
+    {
+      "source": "/darshan/besakih-great-temple-the-mother-temple-of-bali-temple",
+      "destination": "/darshan/besakih-great-temple-vipdarshan",
+      "statusCode": 301
+    },
+    {
+      "source": "/prasadam/ram-mandir-ayodhya",
+      "destination": "/prasadam/ram-mandir-prasad-prasadam",
+      "statusCode": 301
+    },
+    {
+      "source": "/prasadam/sri-peddamma-thalli-prasad-prasadam",
+      "destination": "/prasadam/sri-peddamma-thalli-prasad--prasadam",
+      "statusCode": 301
+    },
+    {
+      "source": "/darshan/jagannath-temple-vipdarshan/",
+      "destination": "/darshan/jagannath-puri-temple-darshan-vipdarshan",
+      "statusCode": 301
+    },
+    {
+      "source": "/darshan/jagannath-temple-vipdarshan",
+      "destination": "/darshan/jagannath-puri-temple-darshan-vipdarshan",
+      "statusCode": 301
+    },
+    {
+      "source": "/darshan/meenakshi-amman-vipdarshan",
+      "destination": "/darshan/meenakshi-amman-darshan-vipdarshan",
+      "statusCode": 301
+    },
+    {
+      "source": "/darshan/somnath-darshan",
+      "destination": "/darshan/somnath-jyotirlinga-darshan-vipdarshan",
+      "statusCode": 301
+    },
+    {
+      "source": "/darshan/goa-gajah--the-mysticalelephant-cave-ofbali-vipdarshan",
+      "destination": "/darshan/goa-gajah-the-mystical-elephant-cave-of-bali-vipdarshan",
+      "statusCode": 301
+    },
+    {
+      "source": "/darshan/badrinath-temple-vipdarshan",
+      "destination": "/darshan/badrinath-temple-darshan-vipdarshan",
+      "statusCode": 301
+    },
+    {
+      "source": "/mahapuja-at-bhimashankar/",
+      "destination": "/puja",
+      "statusCode": 301
+    },
+    {
+      "source": "/chadhava/sri-amaralingeswara-swamy-maha-rudrabhishekam-vip-darshan-seva-chadhava",
+      "destination": "/chadhava/sri-amaralingeswara-swamy-maha-rudrabhishekam--vip-darshan-seva-chadhava",
+      "statusCode": 301
+    },
+    {
+      "source": "/sai_baba_blog/",
+      "destination": "/blog/shirdi-sai-baba-11-vachan-promises-meaning",
+      "statusCode": 301
+    },
+    {
+      "source": "/darshan/jagannath-temple-darshan",
+      "destination": "/darshan/jagannath-puri-temple-darshan-vipdarshan",
+      "statusCode": 301
+    },
+    {
+      "source": "/temples/ranakpur-jain-temple-rajasthan",
+      "destination": "/temples/ranakpur-jain-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/travel-category/belur-math/",
+      "destination": "/temples/belur-math-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/travel/vaishno-devi-temple",
+      "destination": "/temples/vaishno-devi-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/travel-category/belur-math",
+      "destination": "/temples/belur-math-temple",
+      "statusCode": 301
+    },
     {
   "source": "/shree-somnath-jyotirling-temple/",
   "destination": "/temples/shree-somnath-jyotirling-temple",
@@ -564,7 +641,7 @@
     },
     {
       "source": "/darshan/ram-mandir-darshan",
-      "destination": "/darshan/ram-mandir-vipdarshan",
+      "destination": "/darshan/ram-mandir-darshan-vipdarshan",
       "statusCode": 301
     },
     {
@@ -1781,7 +1858,8 @@
     },
     {
       "source": "/pujas",
-      "destination": "/puja"
+      "destination": "/puja",
+      "statusCode": 301
     },
     {
       "source": "/travel-category/iskcon-mayapur/feed",
@@ -2131,10 +2209,6 @@
     {
       "source": "/:category/:slug/thank-you",
       "destination": "/index.html"
-    },
-    {
-      "source": "/sitemap-astro.xml",
-      "destination": "https://api.namandarshan.com/sitemap-astro.xml"
     },
     {
       "source": "/kanwar-yatra",

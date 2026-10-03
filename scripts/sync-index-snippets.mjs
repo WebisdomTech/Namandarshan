@@ -1,4 +1,4 @@
-// Regenerates ssr/indexSnippets.ts from index.html.
+﻿// Regenerates ssr/indexSnippets.ts from index.html.
 //
 // The server-rendered document has to carry the same CSP, GTM, Meta Pixel,
 // Razorpay SDK and site-wide JSON-LD as the SPA shell. Copying those blocks
@@ -30,7 +30,10 @@ if (!cspMatch) throw new Error('index.html: could not find the CSP meta tag');
 
 const blocks = {
   CSP: cspMatch[1],
-  GTM_SNIPPET: grab(/<script defer>\s*\(function \(w, d, s, l, i\)/, '</script>'),
+  // GTM now uses idle-loading: plain <script> + window.dataLayer init + requestIdleCallback.
+  // Old regex: /<script defer>\s*\(function \(w, d, s, l, i\)/
+  // New regex matches the new block which opens with window.dataLayer initialization.
+  GTM_SNIPPET: grab(/<script>\s*window\.dataLayer\s*=\s*window\.dataLayer/, '</script>'),
   META_PIXEL_SNIPPET: grab(/<script>\s*!function\(f,b,e,v,n,t,s\)/, '</script>', { optional: true }),
   SITE_JSON_LD: grab(/<script type="application\/ld\+json">/, '</script>'),
   META_PIXEL_NOSCRIPT: grab(/<noscript><img height="1"/, '</noscript>', { optional: true }),

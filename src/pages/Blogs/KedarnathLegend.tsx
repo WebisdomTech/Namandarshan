@@ -1,10 +1,10 @@
-import Header from "@/components/layout/Header";
+﻿import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { ArrowRight, ChevronRight } from "lucide-react";
 import BlogBreadcrumb from "@/components/common/BlogBreadcrumb";
-import blogImage from "@/assets/blogs/kedarnath.jpg";
+import blogImage from "@/assets/blogs/kedarnath.webp";
 import CommentSection from "@/components/common/CommentSection";
 
 

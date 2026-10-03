@@ -7,7 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
-import { MapPin, Loader2, ArrowRight, Trash2 } from "lucide-react";
+import { MapPin, Loader2, ArrowRight, Trash2, Sparkles, ShieldCheck, Upload, FileText, X, ExternalLink, Plus, ShoppingBag } from "lucide-react";
 import {
   Accordion,
   AccordionContent,
@@ -19,6 +19,9 @@ import { indianStates } from "@/utils/indianStates";
 import { useCart, CartItem } from "@/context/CartContext";
 import { useAuth } from "@/context/AuthContext";
 import { LoginModal } from "@/components/auth/LoginModal";
+import { isValidEmail, isValidPhoneNumber } from "@/utils/validation";
+import { loadRazorpay } from "@/utils/razorpay";
+import { PRODUCTS_DATA } from "@/pages/Product/data";
 
 const Checkout = () => {
   const location = useLocation();
@@ -26,9 +29,9 @@ const Checkout = () => {
   const { cartItems, clearCart, addToCart } = useCart();
   const { user } = useAuth();
   const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
-  
+
   const isBuyNowRef = !!location.state?.buyNowItem;
-  
+
   const [checkoutItems, setCheckoutItems] = useState<CartItem[]>(
     location.state?.buyNowItem ? [location.state.buyNowItem] : cartItems
   );
@@ -55,18 +58,43 @@ const Checkout = () => {
     }
   }, [user]);
 
+  const [isAadhaarAddon, setIsAadhaarAddon] = useState(false);
+  const [aadhaarFile, setAadhaarFile] = useState<File | null>(null);
+  const [aadhaarFileName, setAadhaarFileName] = useState("");
+  const [aadhaarBase64, setAadhaarBase64] = useState("");
+
   const totalQuantity = checkoutItems.reduce((acc, item) => acc + (item.quantity || 1), 0);
   const subtotal = checkoutItems.reduce((acc, item) => acc + (item.price * (item.quantity || 1)), 0);
-  
+
   const packagingFee = checkoutItems.length > 0 ? totalQuantity * 99 : 0;
   const deliveryFee = checkoutItems.length > 0 ? 99 : 0;
-  const totalAmount = subtotal + packagingFee + deliveryFee;
+  const aadhaarAddonFee = isAadhaarAddon ? 299 : 0;
+  const totalAmount = subtotal + packagingFee + deliveryFee + aadhaarAddonFee;
+
+  const handleAadhaarFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files && e.target.files[0]) {
+      const file = e.target.files[0];
+      if (file.size > 5 * 1024 * 1024) {
+        toast.error("Aadhaar card file must be smaller than 5MB");
+        return;
+      }
+      setAadhaarFile(file);
+      setAadhaarFileName(file.name);
+
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setAadhaarBase64(reader.result as string);
+      };
+      reader.readAsDataURL(file);
+    }
+  };
 
   const [checkoutStep, setCheckoutStep] = useState(1);
   const [isLoading, setIsLoading] = useState(false);
   const [agreed, setAgreed] = useState(true);
   const [savedAddresses, setSavedAddresses] = useState<any[]>([]);
   const [suggestedPrasadams, setSuggestedPrasadams] = useState<any[]>([]);
+  const [suggestedAddons, setSuggestedAddons] = useState<any[]>([]);
 
   const [formData, setFormData] = useState({
     name: location.state?.formData?.name || "",
@@ -91,20 +119,46 @@ const Checkout = () => {
   useEffect(() => {
     const fetchSuggestions = async () => {
       try {
-        const res = await fetch(getApiUrl("/api/prasadams"));
-        if (res.ok) {
-          const data = await res.json();
-          const cartIds = checkoutItems.map((item: any) => item.id);
-          const available = data.filter((p: any) => !cartIds.includes(p.id || p._id));
-          // Show 2 random or first 2
-          setSuggestedPrasadams(available.slice(0, 2));
+        const cartIds = checkoutItems.map((item: any) => item.id);
+
+        // 1. NamanKart Popular Add-Ons (3 Products)
+        const namankartAddons = PRODUCTS_DATA.map((p) => ({
+          id: p.id,
+          title: p.name,
+          templeName: p.brand,
+          image: p.image,
+          price: p.price,
+          quantity: 1,
+        })).filter((p) => !cartIds.includes(p.id));
+
+        setSuggestedAddons(namankartAddons.slice(0, 3));
+
+        // 2. People Also Ordered (Prasadams)
+        try {
+          const res = await fetch(getApiUrl("/api/prasadams"));
+          if (res.ok) {
+            const data = await res.json();
+            const availablePrasadams = data
+              .map((p: any) => ({
+                id: p.id || p._id,
+                title: p.title,
+                templeName: p.templeName,
+                image: p.image,
+                price: 501,
+                quantity: 1,
+              }))
+              .filter((p: any) => !cartIds.includes(p.id));
+
+            setSuggestedPrasadams(availablePrasadams.slice(0, 2));
+          }
+        } catch (e) {
+          console.error("Failed to fetch prasadams for people also ordered", e);
         }
       } catch (err) {
-        console.error("Failed to fetch suggested prasadams", err);
+        console.error("Failed to fetch suggestions", err);
       }
     };
     fetchSuggestions();
-    // Use length to prevent infinite loops if checkoutItems object reference changes
   }, [checkoutItems.length]);
 
   useEffect(() => {
@@ -120,7 +174,7 @@ const Checkout = () => {
       try {
         const parsedAddresses = JSON.parse(saved);
         setSavedAddresses(parsedAddresses);
-        
+
         // Auto-fill form data if available and no state data was passed
         if (parsedAddresses && parsedAddresses.length > 0 && !location.state?.formData?.mobile) {
           setFormData(prev => ({
@@ -149,10 +203,10 @@ const Checkout = () => {
         try {
           const baseUrl = import.meta.env.DEV ? "http://localhost:5001" : getApiBaseUrl();
           const res = await fetch(`${baseUrl}/api/pincode/${formData.pincode}`);
-          
+
           if (!res.ok) {
-             const errorData = await res.json();
-             throw new Error(errorData.error || "Failed to fetch pincode details");
+            const errorData = await res.json();
+            throw new Error(errorData.error || "Failed to fetch pincode details");
           }
           const data = await res.json();
           if (data && data.length > 0 && data[0].Status === "Success") {
@@ -161,27 +215,27 @@ const Checkout = () => {
             setFormData((prev) => ({
               ...prev,
               state: firstPostOffice.State,
-              city: firstPostOffice.District, 
+              city: firstPostOffice.District,
             }));
             const uniqueCities = Array.from(new Set(postOffices.map((po: any) => po.District))) as string[];
             setCitySuggestions(uniqueCities);
           } else {
-             setPincodeError("Invalid Pincode");
-             setFormData(prev => ({...prev, state: "", city: ""}));
-             setCitySuggestions([]);
+            setPincodeError("Invalid Pincode");
+            setFormData(prev => ({ ...prev, state: "", city: "" }));
+            setCitySuggestions([]);
           }
         } catch (error: any) {
-           console.error("Error fetching pincode:", error);
-           setPincodeError(error.message || "Failed to fetch location details");
-           setFormData(prev => ({...prev, state: "", city: ""}));
-           setCitySuggestions([]);
+          console.error("Error fetching pincode:", error);
+          setPincodeError(error.message || "Failed to fetch location details");
+          setFormData(prev => ({ ...prev, state: "", city: "" }));
+          setCitySuggestions([]);
         } finally {
           setIsFetchingLocation(false);
         }
       } else {
-         setFormData(prev => ({...prev, state: "", city: ""}));
-         setPincodeError("");
-         setCitySuggestions([]);
+        setFormData(prev => ({ ...prev, state: "", city: "" }));
+        setPincodeError("");
+        setCitySuggestions([]);
       }
     };
     fetchPincodeDetails();
@@ -243,7 +297,7 @@ const Checkout = () => {
                 // Save Address for next time
                 const updatedAddresses = [formData, ...savedAddresses.filter(a => a.mobile !== formData.mobile)].slice(0, 3);
                 localStorage.setItem("namandarshan_saved_addresses", JSON.stringify(updatedAddresses));
-                
+
                 // If it was a cart checkout, clear cart
                 if (!isBuyNowRef) {
                   clearCart();
@@ -281,8 +335,9 @@ const Checkout = () => {
         }
       };
 
+      await loadRazorpay();
       const rzp = new (window as any).Razorpay(options);
-      
+
       rzp.on('payment.failed', function (response: any) {
         toast.error(`Payment failed: ${response.error.description}`);
       });
@@ -295,14 +350,57 @@ const Checkout = () => {
   };
 
   const processOrder = async () => {
+    if (!formData.name.trim()) {
+      toast.error("Please enter your full name.");
+      setCheckoutStep(1);
+      return;
+    }
+    if (!isValidEmail(formData.email, false)) {
+      toast.error("Please enter a valid email address.");
+      setCheckoutStep(1);
+      return;
+    }
+    if (!isValidPhoneNumber(formData.mobile, true)) {
+      toast.error("Please enter a valid mobile number.");
+      setCheckoutStep(1);
+      return;
+    }
+    if (!formData.pincode.trim() || formData.pincode.length !== 6) {
+      toast.error("Please enter a valid 6-digit pincode.");
+      setCheckoutStep(1);
+      return;
+    }
+    if (!formData.city.trim() || !formData.state.trim() || !formData.address.trim()) {
+      toast.error("Please complete your delivery address.");
+      setCheckoutStep(1);
+      return;
+    }
+
+    if (isAadhaarAddon && !aadhaarFile) {
+      toast.error("Please upload your Aadhaar card to verify your name for the personalized Prasad card, or uncheck the option.");
+      return;
+    }
+
     setIsLoading(true);
 
+    const isProductItem = (item: CartItem) => PRODUCTS_DATA.some((p) => p.id === item.id) || !!(item as any).isProduct;
+    const hasPrasadam = checkoutItems.some((item) => !isProductItem(item));
+    const prasadamItem = checkoutItems.find((item) => !isProductItem(item));
+    const productAddons = checkoutItems.filter(isProductItem);
+
     const orderData = {
-      type: "prasadam",
+      type: hasPrasadam ? "prasadam" : "product",
       serviceId: checkoutItems[0].id,
-      serviceName: isBuyNowRef 
-        ? checkoutItems[0].title 
+      serviceName: isBuyNowRef
+        ? checkoutItems[0].title
         : checkoutItems.map(item => item.title).join(" + "),
+      pricing: {
+        subtotal,
+        packagingFee,
+        deliveryFee,
+        aadhaarAddonFee,
+        totalAmount,
+      },
       userDetails: {
         name: formData.name,
         mobile: formData.mobile,
@@ -314,8 +412,29 @@ const Checkout = () => {
         state: formData.state,
       },
       bookingDetails: {
-        prasadamId: checkoutItems[0].id,
-        quantity: totalQuantity, 
+        prasadamId: prasadamItem ? prasadamItem.id : checkoutItems[0].id,
+        items: checkoutItems.map((item) => ({
+          id: item.id,
+          title: item.title,
+          templeName: item.templeName,
+          price: item.price,
+          quantity: item.quantity || 1,
+          image: item.image,
+          isProduct: isProductItem(item),
+        })),
+        addons: productAddons.map((item) => ({
+          id: item.id,
+          title: item.title,
+          templeName: item.templeName,
+          price: item.price,
+          quantity: item.quantity || 1,
+          image: item.image,
+        })),
+        quantity: totalQuantity,
+        isAadhaarAddon,
+        aadhaarAddonFee: isAadhaarAddon ? 299 : 0,
+        aadhaarCardName: aadhaarFileName || undefined,
+        aadhaarCardBase64: aadhaarBase64 || undefined,
       },
     };
     localStorage.setItem("phoneNumber", formData.mobile);
@@ -326,10 +445,10 @@ const Checkout = () => {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(orderData),
       });
-      
+
       if (res.ok) {
         const prasadamRes = await res.json();
-        
+
         const packageData = {
           name: prasadamRes.userDetails.name,
           phoneNumber: prasadamRes.userDetails.mobile,
@@ -337,9 +456,9 @@ const Checkout = () => {
           item: {
             type: "order",
             serviceId: prasadamRes._id,
-            serviceType: "prasadam",
+            serviceType: hasPrasadam ? "prasadam" : "product",
             quantity: totalQuantity,
-            pricing: { ...prasadamRes.pricing, totalAmount }, 
+            pricing: { ...prasadamRes.pricing, totalAmount },
             serviceName: prasadamRes.serviceName,
           },
         };
@@ -351,9 +470,8 @@ const Checkout = () => {
           },
           body: JSON.stringify(packageData),
         });
-        
+
         if (packageRes.ok) {
-          const packageResult = await packageRes.json();
           toast.success("Order confirmed! Initializing payment...");
 
           const paymentRes = await fetch(getApiUrl(`/api/package/${formData.mobile}/create-payment`), {
@@ -361,14 +479,14 @@ const Checkout = () => {
             headers: {
               "Content-Type": "application/json",
             },
-            body: JSON.stringify({ amount: totalAmount }), 
+            body: JSON.stringify({ amount: totalAmount }),
           });
 
           if (paymentRes.ok) {
-             const paymentData = await paymentRes.json();
-             handlePayment(paymentData.razorpayOrderId, totalAmount, prasadamRes._id);
+            const paymentData = await paymentRes.json();
+            handlePayment(paymentData.razorpayOrderId, totalAmount, prasadamRes._id);
           } else {
-             toast.error("Failed to initialize payment gateway.");
+            toast.error("Failed to initialize payment gateway.");
           }
         }
       } else {
@@ -388,7 +506,7 @@ const Checkout = () => {
       setIsLoginModalOpen(true);
       return;
     }
-    
+
     processOrder();
   };
 
@@ -410,42 +528,54 @@ const Checkout = () => {
           </div>
 
           <div className="grid lg:grid-cols-12 gap-8 lg:gap-12">
-            
+
             {/* Left Side: Suggestions / Info */}
             <div className="lg:col-span-4 order-2 lg:order-1 hidden md:block">
               <div className="sticky top-48 space-y-6">
-                
-                {/* Suggested Prasadams Box */}
+
+                {/* People Also Ordered Box (Prasadams) */}
                 {suggestedPrasadams.length > 0 && (
-                  <div className="bg-white/80 backdrop-blur-xl rounded-[2rem] shadow-xl p-8 border border-white/50">
+                  <div className="bg-white/80 backdrop-blur-xl rounded-[2rem] shadow-xl p-6 sm:p-8 border border-white/50">
                     <h3 className="font-display text-2xl font-bold text-stone-900 mb-6 border-b border-stone-100 pb-4">
                       People Also Ordered
                     </h3>
                     <div className="space-y-4">
                       {suggestedPrasadams.map((sp: any, idx: number) => (
-                        <div key={idx} className="flex gap-4 items-start bg-stone-50/50 border border-stone-100 rounded-2xl p-4 hover:border-orange-200 transition-colors">
-                          <img src={sp.image} alt={sp.title} className="w-16 h-16 rounded-xl object-cover shadow-sm shrink-0" />
+                        <div
+                          key={idx}
+                          className="flex gap-4 items-center bg-stone-50/50 border border-stone-100 rounded-2xl p-4 hover:border-orange-200 transition-colors"
+                        >
+                          <img
+                            src={sp.image}
+                            alt={sp.title}
+                            className="w-16 h-16 rounded-xl object-cover shadow-sm shrink-0"
+                          />
                           <div className="flex-1 min-w-0">
-                            <p className="font-bold text-stone-900 text-sm leading-tight line-clamp-3">{sp.title}</p>
-                            <p className="text-orange-600 font-bold text-sm mt-1">₹501</p>
+                            <p className="font-bold text-stone-900 text-sm leading-tight line-clamp-3">
+                              {sp.title}
+                            </p>
+                            <p className="text-orange-600 font-bold text-sm mt-1">
+                              ₹{sp.price.toLocaleString("en-IN")}
+                            </p>
                           </div>
-                          <Button 
-                            size="sm" 
+                          <Button
+                            size="sm"
                             onClick={() => {
                               const newItem = {
-                                id: sp.id || sp._id,
+                                id: sp.id,
                                 title: sp.title,
                                 templeName: sp.templeName,
                                 image: sp.image,
-                                price: 501,
+                                price: sp.price,
                                 quantity: 1,
                               };
                               addToCart(newItem);
-                              setCheckoutItems(prev => [...prev, newItem]);
-                              toast.success(`Added ${sp.title} to your order`);
-                            }} 
-                            className="rounded-xl bg-orange-100 text-orange-700 hover:bg-orange-200 shrink-0 mt-0.5"
+                              setCheckoutItems((prev) => [...prev, newItem]);
+                              toast.success(`✓ Added ${sp.title} to your order`);
+                            }}
+                            className="rounded-xl bg-orange-100 text-orange-700 hover:bg-orange-200 shrink-0 gap-1 font-bold text-xs cursor-pointer"
                           >
+                            <Plus className="w-3.5 h-3.5" />
                             Add
                           </Button>
                         </div>
@@ -454,11 +584,89 @@ const Checkout = () => {
                   </div>
                 )}
 
+                {/* Popular Add-On Products Box (NamanKart) */}
+                {suggestedAddons.length > 0 && (
+                  <div className="bg-white/80 backdrop-blur-xl rounded-[2rem] shadow-xl p-6 sm:p-8 border border-white/50">
+                    <div className="border-b border-stone-100 pb-4 mb-6">
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-amber-800 bg-amber-100/80 px-2.5 py-0.5 rounded-md border border-amber-200/80 inline-block mb-1">
+                        Devotional Essentials
+                      </span>
+                      <h3 className="font-display text-2xl font-bold text-stone-900">
+                        Popular Add-Ons
+                      </h3>
+                    </div>
+
+                    <div className="space-y-4">
+                      {suggestedAddons.slice(0, 3).map((sp: any, idx: number) => (
+                        <div
+                          key={idx}
+                          className="flex gap-3.5 items-center bg-stone-50/70 border border-stone-200/80 rounded-2xl p-3.5 hover:border-amber-300 hover:bg-amber-50/30 transition-all group"
+                        >
+                          <img
+                            src={sp.image}
+                            alt={sp.title}
+                            className="w-16 h-16 rounded-xl object-contain bg-white p-1 shadow-xs shrink-0 group-hover:scale-105 transition-transform"
+                          />
+                          <div className="flex-1 min-w-0">
+                            <span className="text-[10px] font-semibold text-stone-500 uppercase block truncate">
+                              {sp.templeName}
+                            </span>
+                            <p className="font-bold text-stone-900 text-xs sm:text-sm leading-snug line-clamp-2">
+                              {sp.title}
+                            </p>
+                            <p className="text-amber-700 font-extrabold text-sm mt-0.5">
+                              ₹{sp.price.toLocaleString("en-IN")}
+                            </p>
+                          </div>
+                          <Button
+                            size="sm"
+                            onClick={() => {
+                              const newItem = {
+                                id: sp.id,
+                                title: sp.title,
+                                templeName: sp.templeName,
+                                image: sp.image,
+                                price: sp.price,
+                                quantity: 1,
+                              };
+                              addToCart(newItem);
+                              setCheckoutItems((prev) => [...prev, newItem]);
+                              toast.success(`✓ Added ${sp.title} to your order`);
+                            }}
+                            className="rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs px-3 py-1.5 shrink-0 gap-1 shadow-xs transition-all cursor-pointer"
+                          >
+                            <Plus className="w-3.5 h-3.5" />
+                            Add
+                          </Button>
+                        </div>
+                      ))}
+                    </div>
+
+                    {/* Explore More Products CTA Button */}
+                    <div className="mt-6 pt-4 border-t border-stone-100 text-center">
+                      <a
+                        href="https://www.namankart.com/product"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-block w-full"
+                      >
+                        <Button
+                          variant="outline"
+                          className="w-full rounded-xl border-amber-300 bg-white hover:bg-amber-50 text-amber-900 hover:text-amber-950 font-bold text-xs sm:text-sm py-2.5 gap-2 shadow-xs transition-all hover:border-amber-400"
+                        >
+                          Explore More Products
+                          <ExternalLink className="w-4 h-4 text-amber-600" />
+                        </Button>
+                      </a>
+                    </div>
+                  </div>
+                )}
+
                 <div className="bg-white/80 backdrop-blur-xl rounded-[2rem] shadow-xl p-8 border border-white/50">
                   <h3 className="font-display text-2xl font-bold text-stone-900 mb-8 border-b border-stone-100 pb-4">
                     Why Naman Darshan?
                   </h3>
-                  
+
                   <div className="space-y-6">
                     <div className="flex gap-4 items-start">
                       <div className="w-12 h-12 rounded-full bg-orange-100 flex items-center justify-center shrink-0">
@@ -500,250 +708,559 @@ const Checkout = () => {
               </div>
             </div>
 
-            {/* Right Side: Checkout Form */}
-            <div className="lg:col-span-8 order-1 lg:order-2">
-              <div className="bg-white/90 backdrop-blur-xl rounded-[2rem] shadow-2xl border border-white/50 overflow-hidden ring-1 ring-stone-900/5">
-            <Accordion type="single" value={`item-${checkoutStep}`} onValueChange={(v) => setCheckoutStep(Number(v.split("-")[1]))} className="w-full">
-              
-              {/* Step 1: Address */}
-              <AccordionItem value="item-1" className="border-b border-stone-100/80">
-                <AccordionTrigger className="px-6 md:px-10 py-8 hover:bg-orange-50/30 transition-all [&[data-state=open]]:bg-orange-50/50 [&[data-state=open]]:border-b [&[data-state=open]]:border-orange-100 group">
-                  <div className="flex items-center gap-4">
-                    <span className="w-8 h-8 rounded-full bg-gradient-to-r from-orange-500 to-orange-600 text-white flex items-center justify-center font-bold shadow-md group-hover:scale-110 transition-transform">1</span>
-                    <h2 className="text-xl font-bold text-stone-900 group-hover:text-orange-700 transition-colors">Verify your details</h2>
-                  </div>
-                </AccordionTrigger>
-                <AccordionContent>
-                  <div className="p-6 md:p-10 bg-white">
-                    
-                    {savedAddresses.length > 0 && (
-                      <div className="mb-10">
-                        <h3 className="text-sm font-bold text-stone-500 uppercase tracking-widest mb-4 flex items-center gap-2">
-                          <MapPin className="w-4 h-4 text-orange-400" />
-                          Saved Addresses
+            {/* Right Side: Checkout Form & Current Order Items */}
+            <div className="lg:col-span-8 order-1 lg:order-2 space-y-6">
+
+              {/* Items in Your Order Summary Card */}
+              {checkoutItems.length > 0 && (
+                <div className="bg-white/90 backdrop-blur-xl rounded-[2rem] shadow-xl p-6 border border-stone-200/80 ring-1 ring-stone-900/5">
+                  <div className="flex items-center justify-between border-b border-stone-100 pb-4 mb-4">
+                    <div className="flex items-center gap-2.5">
+                      <div className="w-8 h-8 rounded-full bg-amber-100 flex items-center justify-center text-amber-700">
+                        <ShoppingBag className="w-4 h-4" />
+                      </div>
+                      <div>
+                        <h3 className="font-display font-bold text-stone-900 text-lg sm:text-xl">
+                          Items in Your Order ({totalQuantity})
                         </h3>
-                        <div className="grid md:grid-cols-2 gap-4">
-                          {savedAddresses.map((addr, idx) => (
-                            <div key={idx} className="relative group p-5 border-2 border-stone-100 bg-stone-50/50 rounded-2xl hover:border-orange-400 hover:bg-orange-50/30 hover:shadow-lg transition-all transform hover:-translate-y-1">
-                              <div onClick={() => selectAddress(addr)} className="cursor-pointer flex items-start gap-4 pr-6">
-                                <div className="p-2 bg-white rounded-full shadow-sm group-hover:text-orange-500 text-stone-400 transition-colors">
-                                  <MapPin className="w-5 h-5" />
+                        <p className="text-xs text-stone-500">
+                          Review products currently being ordered
+                        </p>
+                      </div>
+                    </div>
+                    <span className="text-xs font-extrabold text-amber-900 bg-amber-100/90 px-3 py-1 rounded-full border border-amber-200">
+                      Subtotal: ₹{subtotal.toLocaleString("en-IN")}
+                    </span>
+                  </div>
+
+                  <div className="space-y-3">
+                    {checkoutItems.map((item, idx) => (
+                      <div
+                        key={idx}
+                        className="flex items-center justify-between gap-4 bg-stone-50/70 p-3.5 rounded-2xl border border-stone-200/80 shadow-2xs"
+                      >
+                        <div className="flex items-center gap-3.5 min-w-0">
+                          <img
+                            src={item.image}
+                            alt={item.title}
+                            className="w-14 h-14 rounded-xl object-contain bg-white p-1 shadow-2xs shrink-0"
+                          />
+                          <div className="min-w-0">
+                            {item.templeName && (
+                              <span className="text-[10px] font-semibold uppercase text-amber-700 block truncate">
+                                {item.templeName}
+                              </span>
+                            )}
+                            <p className="font-bold text-stone-900 text-xs sm:text-sm leading-snug line-clamp-1">
+                              {item.title}
+                            </p>
+                            <div className="flex items-center gap-2 text-xs text-stone-500 mt-0.5">
+                              <span>Qty: {item.quantity}</span>
+                              <span>•</span>
+                              <span className="font-semibold text-stone-700">
+                                ₹{item.price.toLocaleString("en-IN")} each
+                              </span>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="text-right shrink-0 flex items-center gap-3">
+                          <span className="font-extrabold text-stone-900 text-sm sm:text-base">
+                            ₹{(item.price * item.quantity).toLocaleString("en-IN")}
+                          </span>
+                          {checkoutItems.length > 1 && (
+                            <button
+                              type="button"
+                              onClick={() => {
+                                const updated = checkoutItems.filter((_, i) => i !== idx);
+                                setCheckoutItems(updated);
+                                toast.info(`Removed ${item.title}`);
+                              }}
+                              className="p-1.5 text-stone-400 hover:text-red-500 hover:bg-red-50 rounded-lg transition-colors cursor-pointer"
+                              title="Remove item"
+                            >
+                              <Trash2 className="w-4 h-4" />
+                            </button>
+                          )}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              <div className="bg-white/90 backdrop-blur-xl rounded-[2rem] shadow-2xl border border-white/50 overflow-hidden ring-1 ring-stone-900/5">
+                <Accordion type="single" value={`item-${checkoutStep}`} onValueChange={(v) => setCheckoutStep(Number(v.split("-")[1]))} className="w-full">
+
+                  {/* Step 1: Address */}
+                  <AccordionItem value="item-1" className="border-b border-stone-100/80">
+                    <AccordionTrigger className="px-6 md:px-10 py-8 hover:bg-orange-50/30 transition-all [&[data-state=open]]:bg-orange-50/50 [&[data-state=open]]:border-b [&[data-state=open]]:border-orange-100 group">
+                      <div className="flex items-center gap-4">
+                        <span className="w-8 h-8 rounded-full bg-gradient-to-r from-orange-500 to-orange-600 text-white flex items-center justify-center font-bold shadow-md group-hover:scale-110 transition-transform">1</span>
+                        <h2 className="text-xl font-bold text-stone-900 group-hover:text-orange-700 transition-colors">Verify your details</h2>
+                      </div>
+                    </AccordionTrigger>
+                    <AccordionContent>
+                      <div className="p-6 md:p-10 bg-white">
+
+                        {savedAddresses.length > 0 && (
+                          <div className="mb-10">
+                            <h3 className="text-sm font-bold text-stone-500 uppercase tracking-widest mb-4 flex items-center gap-2">
+                              <MapPin className="w-4 h-4 text-orange-400" />
+                              Saved Addresses
+                            </h3>
+                            <div className="grid md:grid-cols-2 gap-4">
+                              {savedAddresses.map((addr, idx) => (
+                                <div key={idx} className="relative group p-5 border-2 border-stone-100 bg-stone-50/50 rounded-2xl hover:border-orange-400 hover:bg-orange-50/30 hover:shadow-lg transition-all transform hover:-translate-y-1">
+                                  <div onClick={() => selectAddress(addr)} className="cursor-pointer flex items-start gap-4 pr-6">
+                                    <div className="p-2 bg-white rounded-full shadow-sm group-hover:text-orange-500 text-stone-400 transition-colors">
+                                      <MapPin className="w-5 h-5" />
+                                    </div>
+                                    <div>
+                                      <p className="font-bold text-stone-900">{addr.name}</p>
+                                      <p className="text-stone-600 text-sm mt-1">{addr.address}</p>
+                                      <p className="text-stone-600 text-sm">{addr.city}, {addr.state} - {addr.pincode}</p>
+                                      <p className="text-stone-500 text-sm mt-2 font-medium flex items-center gap-2">
+                                        <span className="w-2 h-2 rounded-full bg-green-500"></span> {addr.mobile}
+                                      </p>
+                                    </div>
+                                  </div>
+                                  <button
+                                    type="button"
+                                    onClick={(e) => {
+                                      e.stopPropagation();
+                                      const updated = savedAddresses.filter((_, i) => i !== idx);
+                                      setSavedAddresses(updated);
+                                      localStorage.setItem("namandarshan_saved_addresses", JSON.stringify(updated));
+                                    }}
+                                    className="absolute top-4 right-4 p-2 text-stone-300 hover:text-red-500 hover:bg-red-50 rounded-full transition-all z-10 opacity-0 group-hover:opacity-100 focus:opacity-100"
+                                    title="Delete Address"
+                                  >
+                                    <Trash2 className="w-4 h-4" />
+                                  </button>
                                 </div>
-                                <div>
-                                  <p className="font-bold text-stone-900">{addr.name}</p>
-                                  <p className="text-stone-600 text-sm mt-1">{addr.address}</p>
-                                  <p className="text-stone-600 text-sm">{addr.city}, {addr.state} - {addr.pincode}</p>
-                                  <p className="text-stone-500 text-sm mt-2 font-medium flex items-center gap-2">
-                                    <span className="w-2 h-2 rounded-full bg-green-500"></span> {addr.mobile}
-                                  </p>
+                              ))}
+                            </div>
+                            <div className="relative my-8">
+                              <div className="absolute inset-0 flex items-center"><div className="w-full border-t border-stone-200"></div></div>
+                              <div className="relative flex justify-center text-sm"><span className="px-4 bg-white text-stone-400 font-medium">OR ADD NEW ADDRESS</span></div>
+                            </div>
+                          </div>
+                        )}
+
+                        <form className="space-y-6">
+                          <div className="grid md:grid-cols-2 gap-6">
+                            <div className="space-y-2 group">
+                              <Label htmlFor="name" className="text-stone-700 font-semibold group-focus-within:text-orange-600 transition-colors">Full Name *</Label>
+                              <Input id="name" value={formData.name} onChange={handleInputChange} required className="h-14 rounded-2xl bg-stone-50/50 border-stone-200 focus-visible:ring-orange-500 focus-visible:border-orange-500 transition-all shadow-sm" placeholder="John Doe" />
+                            </div>
+                            <div className="space-y-2 group">
+                              <Label htmlFor="email" className="text-stone-700 font-semibold group-focus-within:text-orange-600 transition-colors">Email (Optional)</Label>
+                              <Input id="email" type="email" value={formData.email} onChange={handleInputChange} className="h-14 rounded-2xl bg-stone-50/50 border-stone-200 focus-visible:ring-orange-500 focus-visible:border-orange-500 transition-all shadow-sm" placeholder="john@example.com" />
+                            </div>
+                          </div>
+
+                          <div className="grid md:grid-cols-2 gap-6">
+                            <div className="space-y-2 group">
+                              <Label htmlFor="mobile" className="text-stone-700 font-semibold group-focus-within:text-orange-600 transition-colors">Mobile Number *</Label>
+                              <Input id="mobile" type="tel" value={formData.mobile} onChange={handleInputChange} required className="h-14 rounded-2xl bg-stone-50/50 border-stone-200 focus-visible:ring-orange-500 focus-visible:border-orange-500 transition-all shadow-sm" placeholder="+91 98765 43210" />
+                            </div>
+                            <div className="space-y-2 group relative">
+                              <Label htmlFor="pincode" className="text-stone-700 font-semibold group-focus-within:text-orange-600 transition-colors">Pincode *</Label>
+                              <div className="relative">
+                                <Input id="pincode" value={formData.pincode} onChange={handleInputChange} required className="h-14 rounded-2xl bg-stone-50/50 border-stone-200 focus-visible:ring-orange-500 focus-visible:border-orange-500 transition-all shadow-sm" placeholder="110001" maxLength={6} />
+                                {isFetchingLocation && <Loader2 className="w-5 h-5 animate-spin absolute right-4 top-4 text-orange-500" />}
+                              </div>
+                              {pincodeError && <p className="text-red-500 text-xs mt-1 absolute -bottom-5">{pincodeError}</p>}
+                            </div>
+                          </div>
+
+                          <div className="grid md:grid-cols-2 gap-6">
+                            <div className="space-y-2 group">
+                              <Label htmlFor="city" className="text-stone-700 font-semibold group-focus-within:text-orange-600 transition-colors">City *</Label>
+                              <div className="relative">
+                                <Input id="city" value={formData.city} onChange={handleInputChange} onFocus={() => setIsCityDropdownOpen(true)} onBlur={() => setTimeout(() => setIsCityDropdownOpen(false), 200)} required className="h-14 rounded-2xl bg-stone-50/50 border-stone-200 focus-visible:ring-orange-500 focus-visible:border-orange-500 transition-all shadow-sm" placeholder="Enter City" />
+                                {isCityDropdownOpen && citySuggestions.length > 0 && (
+                                  <ul className="absolute z-10 w-full mt-2 bg-white/90 backdrop-blur-md border border-stone-100 rounded-2xl shadow-xl max-h-40 overflow-y-auto">
+                                    {citySuggestions.map((city, index) => (
+                                      <li key={index} className="px-4 py-3 hover:bg-orange-50 cursor-pointer transition-colors" onMouseDown={() => { setFormData(prev => ({ ...prev, city })); setIsCityDropdownOpen(false); }}>{city}</li>
+                                    ))}
+                                  </ul>
+                                )}
+                              </div>
+                            </div>
+
+                            <div className="space-y-2 group relative">
+                              <Label htmlFor="state" className="text-stone-700 font-semibold group-focus-within:text-orange-600 transition-colors">State *</Label>
+                              <div className="relative">
+                                <Input id="state" value={formData.state} onChange={(e) => { handleInputChange(e); setStateSearchQuery(e.target.value); setIsStateDropdownOpen(true); }} onFocus={() => { setIsStateDropdownOpen(true); setStateSearchQuery(""); }} onBlur={() => setTimeout(() => setIsStateDropdownOpen(false), 200)} required className="h-14 rounded-2xl bg-stone-50/50 border-stone-200 focus-visible:ring-orange-500 focus-visible:border-orange-500 transition-all shadow-sm" placeholder="Select State ▼" />
+                                {isStateDropdownOpen && (
+                                  <ul className="absolute z-10 w-full mt-2 bg-white/90 backdrop-blur-md border border-stone-100 rounded-2xl shadow-xl max-h-48 overflow-y-auto">
+                                    {indianStates.filter(state => state.toLowerCase().includes(stateSearchQuery.toLowerCase())).map((state, index) => (
+                                      <li key={index} className="px-4 py-3 hover:bg-orange-50 cursor-pointer transition-colors" onMouseDown={() => { setFormData(prev => ({ ...prev, state })); setIsStateDropdownOpen(false); }}>{state}</li>
+                                    ))}
+                                    {indianStates.filter(state => state.toLowerCase().includes(stateSearchQuery.toLowerCase())).length === 0 && (
+                                      <li className="px-4 py-3 text-stone-500 text-center">No states found</li>
+                                    )}
+                                  </ul>
+                                )}
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-2 group">
+                            <Label htmlFor="address" className="text-stone-700 font-semibold group-focus-within:text-orange-600 transition-colors">Detailed Address *</Label>
+                            <Textarea
+                              id="address"
+                              value={formData.address}
+                              onChange={(e) => {
+                                handleInputChange(e);
+                                e.target.style.height = "auto";
+                                e.target.style.height = e.target.scrollHeight + "px";
+                              }}
+                              required
+                              className="min-h-[56px] py-4 rounded-2xl bg-stone-50/50 border-stone-200 focus-visible:ring-orange-500 focus-visible:border-orange-500 transition-all shadow-sm resize-none overflow-hidden"
+                              placeholder="House No, Street, Landmark"
+                            />
+                            <div className="pt-1 flex items-center gap-2">
+                              <input
+                                type="checkbox"
+                                id="saveAddress"
+                                checked={saveAddress}
+                                onChange={(e) => setSaveAddress(e.target.checked)}
+                                className="w-4 h-4 text-orange-600 rounded border-stone-300 focus:ring-orange-500 cursor-pointer"
+                              />
+                              <label htmlFor="saveAddress" className="text-sm font-medium text-stone-700 cursor-pointer select-none">
+                                Save this address for future orders
+                              </label>
+                            </div>
+                          </div>
+
+                          <div className="pt-6">
+                            <Button
+                              type="button"
+                              onClick={() => {
+                                if (!formData.name.trim()) {
+                                  toast.error("Please enter your full name.");
+                                  return;
+                                }
+                                if (!isValidEmail(formData.email, false)) {
+                                  toast.error("Please enter a valid email address.");
+                                  return;
+                                }
+                                if (!isValidPhoneNumber(formData.mobile, true)) {
+                                  toast.error("Please enter a valid mobile number.");
+                                  return;
+                                }
+                                if (!formData.pincode.trim() || formData.pincode.length !== 6) {
+                                  toast.error("Please enter a valid 6-digit pincode.");
+                                  return;
+                                }
+                                if (!formData.city.trim()) {
+                                  toast.error("Please enter your city.");
+                                  return;
+                                }
+                                if (!formData.state.trim()) {
+                                  toast.error("Please select your state.");
+                                  return;
+                                }
+                                if (!formData.address.trim()) {
+                                  toast.error("Please enter your detailed address.");
+                                  return;
+                                }
+                                if (saveAddress) {
+                                  const newAddresses = [formData, ...savedAddresses.filter(a => a.address !== formData.address || a.pincode !== formData.pincode)];
+                                  setSavedAddresses(newAddresses);
+                                  localStorage.setItem("namandarshan_saved_addresses", JSON.stringify(newAddresses));
+                                }
+                                setCheckoutStep(2);
+                              }}
+                              disabled={!formData.name.trim() || !formData.mobile.trim() || !formData.pincode.trim() || !formData.address.trim() || !formData.city.trim() || !formData.state.trim()}
+                              className="w-full h-14 rounded-2xl bg-orange-600 text-white text-lg font-bold hover:bg-orange-700 hover:shadow-lg hover:shadow-orange-500/30 transition-all disabled:bg-stone-300 disabled:shadow-none hover:-translate-y-1"
+                            >
+                              Continue to Summary
+                            </Button>
+                          </div>
+                        </form>
+                      </div>
+                    </AccordionContent>
+                  </AccordionItem>
+
+                  {/* Step 2: Order Summary & Payment */}
+                  <AccordionItem value="item-2" className="border-b-0">
+                    <AccordionTrigger className="px-6 md:px-10 py-8 hover:bg-orange-50/30 transition-all [&[data-state=open]]:bg-orange-50/50 group">
+                      <div className="flex items-center gap-4">
+                        <span className="w-8 h-8 rounded-full bg-gradient-to-r from-orange-500 to-orange-600 text-white flex items-center justify-center font-bold shadow-md group-hover:scale-110 transition-transform">2</span>
+                        <h2 className="text-xl font-bold text-stone-900 group-hover:text-orange-700 transition-colors">Order Summary & Payment</h2>
+                      </div>
+                    </AccordionTrigger>
+                    <AccordionContent>
+                      <div className="p-6 md:p-10 bg-white">
+                        <form onSubmit={handleSubmit} className="space-y-8">
+
+                          <div className="bg-stone-50/50 rounded-[1.5rem] p-6 border-2 border-stone-100 space-y-6">
+                            <div className="space-y-4">
+                              {checkoutItems.map((item, idx) => (
+                                <div key={idx} className="flex justify-between items-start border-b border-stone-200/60 pb-4">
+                                  <div className="flex gap-4">
+                                    <img src={item.image} alt={item.title} className="w-16 h-16 rounded-xl object-contain bg-white p-1 shadow-sm shrink-0" />
+                                    <div>
+                                      <p className="font-bold text-stone-900 text-base sm:text-lg leading-tight">{item.title}</p>
+                                      <p className="text-xs sm:text-sm text-stone-500 mt-1 font-medium bg-white px-2 py-0.5 rounded-full inline-block border border-stone-200">Qty: {item.quantity}</p>
+                                    </div>
+                                  </div>
+                                  <p className="font-bold text-stone-900 text-base sm:text-lg">₹{(item.price * item.quantity).toLocaleString("en-IN")}</p>
+                                </div>
+                              ))}
+                            </div>
+
+                            {/* Mobile-Only Suggested Prasadams (People Also Ordered) */}
+                            {suggestedPrasadams.length > 0 && (
+                              <div className="md:hidden bg-orange-50/60 border border-orange-200/80 rounded-2xl p-4 my-4 space-y-3">
+                                <h4 className="font-display font-bold text-stone-900 text-sm border-b border-orange-200/60 pb-2">
+                                  People Also Ordered
+                                </h4>
+                                <div className="space-y-2.5">
+                                  {suggestedPrasadams.map((sp: any, idx: number) => (
+                                    <div key={idx} className="flex gap-3 items-center bg-white p-2.5 rounded-xl border border-stone-200 shadow-xs">
+                                      <img src={sp.image} alt={sp.title} className="w-12 h-12 rounded-lg object-cover shrink-0" />
+                                      <div className="flex-1 min-w-0">
+                                        <p className="font-semibold text-stone-900 text-xs line-clamp-1">{sp.title}</p>
+                                        <p className="text-orange-600 font-extrabold text-xs mt-0.5">₹{sp.price.toLocaleString("en-IN")}</p>
+                                      </div>
+                                      <Button
+                                        size="sm"
+                                        type="button"
+                                        onClick={() => {
+                                          const newItem = {
+                                            id: sp.id,
+                                            title: sp.title,
+                                            templeName: sp.templeName,
+                                            image: sp.image,
+                                            price: sp.price,
+                                            quantity: 1,
+                                          };
+                                          addToCart(newItem);
+                                          setCheckoutItems((prev) => [...prev, newItem]);
+                                          toast.success(`✓ Added ${sp.title} to your order`);
+                                        }}
+                                        className="h-8 rounded-lg bg-orange-100 text-orange-700 hover:bg-orange-200 font-bold text-[11px] px-2.5 gap-1 shrink-0 cursor-pointer"
+                                      >
+                                        <Plus className="w-3 h-3" />
+                                        Add
+                                      </Button>
+                                    </div>
+                                  ))}
                                 </div>
                               </div>
-                              <button
-                                type="button"
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  const updated = savedAddresses.filter((_, i) => i !== idx);
-                                  setSavedAddresses(updated);
-                                  localStorage.setItem("namandarshan_saved_addresses", JSON.stringify(updated));
-                                }}
-                                className="absolute top-4 right-4 p-2 text-stone-300 hover:text-red-500 hover:bg-red-50 rounded-full transition-all z-10 opacity-0 group-hover:opacity-100 focus:opacity-100"
-                                title="Delete Address"
-                              >
-                                <Trash2 className="w-4 h-4" />
-                              </button>
+                            )}
+
+                            {/* Mobile-Only Suggested Add-Ons (NamanKart) */}
+                            {suggestedAddons.length > 0 && (
+                              <div className="md:hidden bg-amber-50/60 border border-amber-200/80 rounded-2xl p-4 my-4 space-y-3">
+                                <div className="flex items-center justify-between border-b border-amber-200/60 pb-2">
+                                  <h4 className="font-display font-bold text-stone-900 text-sm flex items-center gap-1.5">
+                                    <Sparkles className="w-4 h-4 text-amber-600" />
+                                    Popular Add-Ons (Select up to 3)
+                                  </h4>
+                                </div>
+
+                                <div className="space-y-3">
+                                  {suggestedAddons.slice(0, 3).map((sp: any, idx: number) => (
+                                    <div key={idx} className="flex gap-3 items-center bg-white p-2.5 rounded-xl border border-stone-200 shadow-xs">
+                                      <img src={sp.image} alt={sp.title} className="w-12 h-12 rounded-lg object-contain shrink-0" />
+                                      <div className="flex-1 min-w-0">
+                                        <p className="font-semibold text-stone-900 text-xs line-clamp-1">{sp.title}</p>
+                                        <p className="text-amber-700 font-extrabold text-xs mt-0.5">₹{sp.price.toLocaleString("en-IN")}</p>
+                                      </div>
+                                      <Button
+                                        size="sm"
+                                        type="button"
+                                        onClick={() => {
+                                          const newItem = {
+                                            id: sp.id,
+                                            title: sp.title,
+                                            templeName: sp.templeName,
+                                            image: sp.image,
+                                            price: sp.price,
+                                            quantity: 1,
+                                          };
+                                          addToCart(newItem);
+                                          setCheckoutItems((prev) => [...prev, newItem]);
+                                          toast.success(`✓ Added ${sp.title} to your order`);
+                                        }}
+                                        className="h-8 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-bold text-[11px] px-2.5 gap-1 shrink-0 cursor-pointer"
+                                      >
+                                        <Plus className="w-3 h-3" />
+                                        Add
+                                      </Button>
+                                    </div>
+                                  ))}
+                                </div>
+
+                                <div className="pt-2 text-center">
+                                  <a href="https://www.namankart.com/product" target="_blank" rel="noopener noreferrer" className="inline-block w-full">
+                                    <Button type="button" variant="outline" className="w-full h-8 text-xs font-bold rounded-lg border-amber-300 text-amber-900 bg-white gap-1">
+                                      Explore More Products
+                                      <ExternalLink className="w-3.5 h-3.5 text-amber-600" />
+                                    </Button>
+                                  </a>
+                                </div>
+                              </div>
+                            )}
+
+                            <div className="space-y-3 pt-2 px-2">
+                              <div className="flex justify-between text-stone-600 font-medium">
+                                <span>Prasadam Offerings ({totalQuantity} x ₹501)</span>
+                                <span className="text-stone-800">₹{501 * totalQuantity}</span>
+                              </div>
+                              <div className="flex justify-between text-stone-600 font-medium">
+                                <span>Packaging & Handling</span>
+                                <span className="text-stone-800">₹{packagingFee}</span>
+                              </div>
+                              <div className="flex justify-between text-stone-600 font-medium">
+                                <span>Delivery Fee</span>
+                                <span className="text-stone-800">₹{deliveryFee}</span>
+                              </div>
+                              {isAadhaarAddon && (
+                                <div className="flex justify-between text-amber-700 font-medium animate-in fade-in duration-200">
+                                  <span>Personalized Laminated Prasad Card</span>
+                                  <span className="text-amber-800 font-semibold">+₹299</span>
+                                </div>
+                              )}
                             </div>
-                          ))}
-                        </div>
-                        <div className="relative my-8">
-                          <div className="absolute inset-0 flex items-center"><div className="w-full border-t border-stone-200"></div></div>
-                          <div className="relative flex justify-center text-sm"><span className="px-4 bg-white text-stone-400 font-medium">OR ADD NEW ADDRESS</span></div>
-                        </div>
-                      </div>
-                    )}
 
-                    <form className="space-y-6">
-                      <div className="grid md:grid-cols-2 gap-6">
-                        <div className="space-y-2 group">
-                          <Label htmlFor="name" className="text-stone-700 font-semibold group-focus-within:text-orange-600 transition-colors">Full Name *</Label>
-                          <Input id="name" value={formData.name} onChange={handleInputChange} required className="h-14 rounded-2xl bg-stone-50/50 border-stone-200 focus-visible:ring-orange-500 focus-visible:border-orange-500 transition-all shadow-sm" placeholder="John Doe" />
-                        </div>
-                        <div className="space-y-2 group">
-                          <Label htmlFor="email" className="text-stone-700 font-semibold group-focus-within:text-orange-600 transition-colors">Email *</Label>
-                          <Input id="email" type="email" value={formData.email} onChange={handleInputChange} required className="h-14 rounded-2xl bg-stone-50/50 border-stone-200 focus-visible:ring-orange-500 focus-visible:border-orange-500 transition-all shadow-sm" placeholder="john@example.com" />
-                        </div>
-                      </div>
+                            <div className="border-t-2 border-stone-200/60 pt-6 px-2 flex justify-between items-center">
+                              <span className="font-bold text-stone-900 text-xl">Total Payable</span>
+                              <span className="font-extrabold text-3xl text-transparent bg-clip-text bg-gradient-to-r from-orange-600 to-red-600">₹{totalAmount}</span>
+                            </div>
 
-                      <div className="grid md:grid-cols-2 gap-6">
-                        <div className="space-y-2 group">
-                          <Label htmlFor="mobile" className="text-stone-700 font-semibold group-focus-within:text-orange-600 transition-colors">Mobile Number *</Label>
-                          <Input id="mobile" value={formData.mobile} onChange={handleInputChange} required className="h-14 rounded-2xl bg-stone-50/50 border-stone-200 focus-visible:ring-orange-500 focus-visible:border-orange-500 transition-all shadow-sm" placeholder="9876543210" maxLength={10} />
-                        </div>
-                        <div className="space-y-2 group relative">
-                          <Label htmlFor="pincode" className="text-stone-700 font-semibold group-focus-within:text-orange-600 transition-colors">Pincode *</Label>
-                          <div className="relative">
-                            <Input id="pincode" value={formData.pincode} onChange={handleInputChange} required className="h-14 rounded-2xl bg-stone-50/50 border-stone-200 focus-visible:ring-orange-500 focus-visible:border-orange-500 transition-all shadow-sm" placeholder="110001" maxLength={6} />
-                            {isFetchingLocation && <Loader2 className="w-5 h-5 animate-spin absolute right-4 top-4 text-orange-500" />}
-                          </div>
-                          {pincodeError && <p className="text-red-500 text-xs mt-1 absolute -bottom-5">{pincodeError}</p>}
-                        </div>
-                      </div>
+                            <div className="bg-amber-50/80 border border-amber-200/80 rounded-2xl p-4 flex items-start gap-3 text-amber-900 text-xs sm:text-sm">
+                              <Sparkles className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+                              <p className="leading-relaxed font-medium">
+                                Every Prasad is specially offered at the temple in your name and gotra with a sacred Sankalp before dispatch.
+                              </p>
+                            </div>
 
-                      <div className="grid md:grid-cols-2 gap-6">
-                        <div className="space-y-2 group">
-                          <Label htmlFor="city" className="text-stone-700 font-semibold group-focus-within:text-orange-600 transition-colors">City *</Label>
-                          <div className="relative">
-                             <Input id="city" value={formData.city} onChange={handleInputChange} onFocus={() => setIsCityDropdownOpen(true)} onBlur={() => setTimeout(() => setIsCityDropdownOpen(false), 200)} required className="h-14 rounded-2xl bg-stone-50/50 border-stone-200 focus-visible:ring-orange-500 focus-visible:border-orange-500 transition-all shadow-sm" placeholder="Enter City" />
-                             {isCityDropdownOpen && citySuggestions.length > 0 && (
-                                <ul className="absolute z-10 w-full mt-2 bg-white/90 backdrop-blur-md border border-stone-100 rounded-2xl shadow-xl max-h-40 overflow-y-auto">
-                                   {citySuggestions.map((city, index) => (
-                                      <li key={index} className="px-4 py-3 hover:bg-orange-50 cursor-pointer transition-colors" onMouseDown={() => { setFormData(prev => ({...prev, city})); setIsCityDropdownOpen(false); }}>{city}</li>
-                                   ))}
-                                </ul>
-                             )}
-                          </div>
-                        </div>
-                        
-                         <div className="space-y-2 group relative">
-                          <Label htmlFor="state" className="text-stone-700 font-semibold group-focus-within:text-orange-600 transition-colors">State *</Label>
-                          <div className="relative">
-                            <Input id="state" value={formData.state} onChange={(e) => { handleInputChange(e); setStateSearchQuery(e.target.value); setIsStateDropdownOpen(true); }} onFocus={() => { setIsStateDropdownOpen(true); setStateSearchQuery(""); }} onBlur={() => setTimeout(() => setIsStateDropdownOpen(false), 200)} required className="h-14 rounded-2xl bg-stone-50/50 border-stone-200 focus-visible:ring-orange-500 focus-visible:border-orange-500 transition-all shadow-sm" placeholder="Select State ▼" />
-                            {isStateDropdownOpen && (
-                                <ul className="absolute z-10 w-full mt-2 bg-white/90 backdrop-blur-md border border-stone-100 rounded-2xl shadow-xl max-h-48 overflow-y-auto">
-                                   {indianStates.filter(state => state.toLowerCase().includes(stateSearchQuery.toLowerCase())).map((state, index) => (
-                                      <li key={index} className="px-4 py-3 hover:bg-orange-50 cursor-pointer transition-colors" onMouseDown={() => { setFormData(prev => ({...prev, state})); setIsStateDropdownOpen(false); }}>{state}</li>
-                                   ))}
-                                   {indianStates.filter(state => state.toLowerCase().includes(stateSearchQuery.toLowerCase())).length === 0 && (
-                                      <li className="px-4 py-3 text-stone-500 text-center">No states found</li>
-                                   )}
-                                </ul>
-                             )}
-                          </div>
-                        </div>
-                      </div>
+                            <div className="bg-orange-50/50 border border-orange-200/60 rounded-2xl p-5 flex gap-4 text-orange-900 text-sm items-start">
+                              <input type="checkbox" id="terms-confirm" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} className="mt-1 w-5 h-5 rounded text-orange-600 focus:ring-orange-500 transition-transform hover:scale-110 cursor-pointer" />
+                              <label htmlFor="terms-confirm" className="leading-relaxed cursor-pointer font-medium">
+                                By ticking, you are confirming that you have read, understood, and agree to our <Link to="/termsandconditionprasadam" target="_blank" className="underline font-bold text-orange-700 hover:text-orange-900 transition-colors">Terms and Conditions</Link>.
+                              </label>
+                            </div>
 
-                      <div className="space-y-2 group">
-                        <Label htmlFor="address" className="text-stone-700 font-semibold group-focus-within:text-orange-600 transition-colors">Detailed Address *</Label>
-                        <Textarea 
-                          id="address" 
-                          value={formData.address} 
-                          onChange={(e) => {
-                            handleInputChange(e);
-                            e.target.style.height = "auto";
-                            e.target.style.height = e.target.scrollHeight + "px";
-                          }} 
-                          required 
-                          className="min-h-[56px] py-4 rounded-2xl bg-stone-50/50 border-stone-200 focus-visible:ring-orange-500 focus-visible:border-orange-500 transition-all shadow-sm resize-none overflow-hidden" 
-                          placeholder="House No, Street, Landmark" 
-                        />
-                        <div className="pt-1 flex items-center gap-2">
-                          <input
-                            type="checkbox"
-                            id="saveAddress"
-                            checked={saveAddress}
-                            onChange={(e) => setSaveAddress(e.target.checked)}
-                            className="w-4 h-4 text-orange-600 rounded border-stone-300 focus:ring-orange-500 cursor-pointer"
-                          />
-                          <label htmlFor="saveAddress" className="text-sm font-medium text-stone-700 cursor-pointer select-none">
-                              Save this address for future orders
-                            </label>
-                          </div>
-                        </div>
-
-                      <div className="pt-6">
-                        <Button 
-                          type="button" 
-                          onClick={() => {
-                            if (saveAddress) {
-                              const newAddresses = [formData, ...savedAddresses.filter(a => a.address !== formData.address || a.pincode !== formData.pincode)];
-                              setSavedAddresses(newAddresses);
-                              localStorage.setItem("namandarshan_saved_addresses", JSON.stringify(newAddresses));
-                            }
-                            setCheckoutStep(2);
-                          }} 
-                          disabled={!formData.name || !formData.mobile || !formData.pincode || !formData.address || !formData.city || !formData.state} 
-                          className="w-full h-14 rounded-2xl bg-orange-600 text-white text-lg font-bold hover:bg-orange-700 hover:shadow-lg hover:shadow-orange-500/30 transition-all disabled:bg-stone-300 disabled:shadow-none hover:-translate-y-1"
-                        >
-                          Continue to Summary
-                        </Button>
-                      </div>
-                    </form>
-                  </div>
-                </AccordionContent>
-              </AccordionItem>
-
-              {/* Step 2: Order Summary & Payment */}
-              <AccordionItem value="item-2" className="border-b-0">
-                <AccordionTrigger className="px-6 md:px-10 py-8 hover:bg-orange-50/30 transition-all [&[data-state=open]]:bg-orange-50/50 group">
-                  <div className="flex items-center gap-4">
-                    <span className="w-8 h-8 rounded-full bg-gradient-to-r from-orange-500 to-orange-600 text-white flex items-center justify-center font-bold shadow-md group-hover:scale-110 transition-transform">2</span>
-                    <h2 className="text-xl font-bold text-stone-900 group-hover:text-orange-700 transition-colors">Order Summary & Payment</h2>
-                  </div>
-                </AccordionTrigger>
-                <AccordionContent>
-                  <div className="p-6 md:p-10 bg-white">
-                    <form onSubmit={handleSubmit} className="space-y-8">
-                      
-                      <div className="bg-stone-50/50 rounded-[1.5rem] p-6 border-2 border-stone-100 space-y-6">
-                        <div className="space-y-4">
-                          {checkoutItems.map((item, idx) => (
-                             <div key={idx} className="flex justify-between items-start border-b border-stone-200/60 pb-4">
-                               <div className="flex gap-4">
-                                  <img src={item.image} alt={item.title} className="w-16 h-16 rounded-xl object-cover shadow-sm" />
-                                  <div>
-                                    <p className="font-bold text-stone-900 text-lg leading-tight">{item.title}</p>
-                                    <p className="text-sm text-stone-500 mt-1 font-medium bg-white px-2 py-0.5 rounded-full inline-block border border-stone-200">Qty: {item.quantity}</p>
+                            {/* Optional Add-on: Personalized Name & Identity Verification Prasad Card */}
+                            <div className={`border rounded-2xl p-4 transition-all duration-300 ${isAadhaarAddon ? 'bg-amber-50/70 border-amber-300 shadow-sm' : 'bg-stone-50/80 border-stone-200/80 hover:border-amber-200'}`}>
+                              <div className="flex items-start gap-3.5">
+                                <input
+                                  type="checkbox"
+                                  id="aadhaar-addon"
+                                  checked={isAadhaarAddon}
+                                  onChange={(e) => {
+                                    setIsAadhaarAddon(e.target.checked);
+                                    if (!e.target.checked) {
+                                      setAadhaarFile(null);
+                                      setAadhaarFileName("");
+                                      setAadhaarBase64("");
+                                    }
+                                  }}
+                                  className="mt-1 w-5 h-5 rounded text-amber-600 focus:ring-amber-500 transition-transform hover:scale-110 cursor-pointer"
+                                />
+                                <label htmlFor="aadhaar-addon" className="cursor-pointer select-none flex-1">
+                                  <div className="flex items-center justify-between gap-2 flex-wrap">
+                                    <span className="font-semibold text-stone-900 text-sm flex items-center gap-1.5">
+                                      <ShieldCheck className="w-4 h-4 text-amber-600 shrink-0" />
+                                      Personalized Sacred Prasad Card (Name & Aadhaar Verified)
+                                    </span>
+                                    <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200">
+                                      +₹299
+                                    </span>
                                   </div>
-                               </div>
-                               <p className="font-bold text-stone-900 text-lg">₹{item.price * item.quantity}</p>
-                             </div>
-                          ))}
-                        </div>
-                        
-                        <div className="space-y-3 pt-2 px-2">
-                          <div className="flex justify-between text-stone-600 font-medium">
-                            <span>Prasadam Offerings ({totalQuantity} x ₹501)</span>
-                            <span className="text-stone-800">₹{501 * totalQuantity}</span>
-                          </div>
-                          <div className="flex justify-between text-stone-600 font-medium">
-                            <span>Packaging & Handling</span>
-                            <span className="text-stone-800">₹{packagingFee}</span>
-                          </div>
-                          <div className="flex justify-between text-stone-600 font-medium">
-                            <span>Delivery Fee</span>
-                            <span className="text-stone-800">₹{deliveryFee}</span>
-                          </div>
-                        </div>
+                                  <p className="text-xs text-stone-600 mt-1 leading-relaxed">
+                                    Your Prasad is offered at the temple specifically in your name. We request your Aadhaar card for authentic identity verification to issue your personalized, laminated Sankalp blessing card alongside your Prasad.
+                                  </p>
+                                </label>
+                              </div>
 
-                        <div className="border-t-2 border-stone-200/60 pt-6 px-2 flex justify-between items-center">
-                          <span className="font-bold text-stone-900 text-xl">Total Payable</span>
-                          <span className="font-extrabold text-3xl text-transparent bg-clip-text bg-gradient-to-r from-orange-600 to-red-600">₹{totalAmount}</span>
-                        </div>
-                        <div className="bg-orange-50/50 border border-orange-200/60 rounded-2xl p-5 flex gap-4 text-orange-900 text-sm items-start">
-                          <input type="checkbox" id="terms-confirm" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} className="mt-1 w-5 h-5 rounded text-orange-600 focus:ring-orange-500 transition-transform hover:scale-110 cursor-pointer" />
-                          <label htmlFor="terms-confirm" className="leading-relaxed cursor-pointer font-medium">
-                            By ticking, you are confirming that you have read, understood, and agree to our <Link to="/termsandconditionprasadam" target="_blank" className="underline font-bold text-orange-700 hover:text-orange-900 transition-colors">Terms and Conditions</Link>.
-                          </label>
-                        </div>
+                              {/* File Upload Section when checked */}
+                              {isAadhaarAddon && (
+                                <div className="mt-3.5 pt-3.5 border-t border-amber-200/80">
+                                  <div className="flex justify-between items-center mb-1.5">
+                                    <label className="text-xs font-semibold text-stone-700 flex items-center gap-1">
+                                      Upload Aadhaar Card (For Name Verification) <span className="text-red-500">*</span>
+                                    </label>
+                                    <span className="text-[11px] text-stone-500">Max 5MB (JPG, PNG, PDF)</span>
+                                  </div>
+
+                                  {!aadhaarFile ? (
+                                    <div className="relative border-2 border-dashed border-amber-300 rounded-xl p-4 text-center bg-white/80 hover:bg-white transition-all cursor-pointer group hover:border-amber-400">
+                                      <input
+                                        type="file"
+                                        id="aadhaar-file-input"
+                                        accept="image/jpeg,image/png,image/webp,application/pdf"
+                                        onChange={handleAadhaarFileChange}
+                                        className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+                                      />
+                                      <div className="flex flex-col items-center justify-center gap-1.5 pointer-events-none">
+                                        <div className="w-8 h-8 rounded-full bg-amber-100 flex items-center justify-center text-amber-600 group-hover:scale-110 transition-transform">
+                                          <Upload className="w-4 h-4" />
+                                        </div>
+                                        <span className="text-xs font-medium text-stone-800">
+                                          Click to choose Aadhaar card file
+                                        </span>
+                                        <span className="text-[11px] text-stone-400">
+                                          Supports Front/Back Photo or PDF
+                                        </span>
+                                      </div>
+                                    </div>
+                                  ) : (
+                                    <div className="flex items-center justify-between bg-white border border-amber-200 rounded-xl p-2.5 text-xs shadow-sm">
+                                      <div className="flex items-center gap-2.5 truncate min-w-0">
+                                        <div className="w-7 h-7 rounded-lg bg-amber-50 flex items-center justify-center text-amber-600 shrink-0">
+                                          <FileText className="w-4 h-4" />
+                                        </div>
+                                        <div className="truncate min-w-0">
+                                          <p className="font-semibold text-stone-800 truncate">{aadhaarFileName}</p>
+                                          <p className="text-[10px] text-emerald-600 font-medium">Ready to attach with order</p>
+                                        </div>
+                                      </div>
+                                      <button
+                                        type="button"
+                                        onClick={() => {
+                                          setAadhaarFile(null);
+                                          setAadhaarFileName("");
+                                          setAadhaarBase64("");
+                                        }}
+                                        className="text-stone-400 hover:text-red-500 hover:bg-red-50 p-1.5 rounded-lg transition-colors shrink-0 ml-2"
+                                        title="Remove file"
+                                      >
+                                        <X className="w-4 h-4" />
+                                      </button>
+                                    </div>
+                                  )}
+                                </div>
+                              )}
+                            </div>
+                          </div>
+
+                          <Button type="submit" disabled={isLoading || !agreed} className="w-full h-16 rounded-2xl text-xl font-bold bg-gradient-to-r from-orange-600 to-red-600 hover:from-orange-700 hover:to-red-700 text-white shadow-xl shadow-orange-500/30 transition-all hover:-translate-y-1 hover:shadow-2xl hover:shadow-orange-500/40 disabled:opacity-50 disabled:shadow-none disabled:transform-none">
+                            {isLoading ? <><Loader2 className="mr-3 h-6 w-6 animate-spin" /> Processing...</> : "Proceed to buy"}
+                          </Button>
+                        </form>
                       </div>
-
-                      <Button type="submit" disabled={isLoading || !agreed} className="w-full h-16 rounded-2xl text-xl font-bold bg-gradient-to-r from-orange-600 to-red-600 hover:from-orange-700 hover:to-red-700 text-white shadow-xl shadow-orange-500/30 transition-all hover:-translate-y-1 hover:shadow-2xl hover:shadow-orange-500/40 disabled:opacity-50 disabled:shadow-none disabled:transform-none">
-                        {isLoading ? <><Loader2 className="mr-3 h-6 w-6 animate-spin" /> Processing...</> : "Proceed to buy"}
-                      </Button>
-                    </form>
-                  </div>
-                </AccordionContent>
-              </AccordionItem>
-            </Accordion>
-          </div>
+                    </AccordionContent>
+                  </AccordionItem>
+                </Accordion>
+              </div>
             </div> {/* End Right Side Col */}
           </div> {/* End Grid */}
         </div>
       </main>
       <Footer />
-      <LoginModal 
-        isOpen={isLoginModalOpen} 
-        onClose={() => setIsLoginModalOpen(false)} 
-        onSuccess={() => processOrder()} 
+      <LoginModal
+        isOpen={isLoginModalOpen}
+        onClose={() => setIsLoginModalOpen(false)}
+        onSuccess={() => processOrder()}
       />
     </div>
   );

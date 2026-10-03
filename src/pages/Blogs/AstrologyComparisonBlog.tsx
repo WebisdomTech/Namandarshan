@@ -1,11 +1,11 @@
-import Header from "@/components/layout/Header";
+﻿import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { ChevronRight, Sparkles, Moon, Sun } from "lucide-react";
 import BlogBreadcrumb from "@/components/common/BlogBreadcrumb";
-import blogImage from "@/assets/blogs/vedic-vs-western-astrology.jpg";
+import blogImage from "@/assets/blogs/vedic-vs-western-astrology.webp";
 import CommentSection from "@/components/common/CommentSection";
 
 

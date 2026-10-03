@@ -1,4 +1,4 @@
-import SEO from "@/components/SEO";
+﻿import SEO from "@/components/SEO";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { Link } from "react-router-dom";
@@ -23,7 +23,7 @@ const SabarimalaCaseBlog = () => {
             "name": "Naman Darshan"
         },
         "datePublished": "2026-04-09",
-        "image": "/assets/sabarimala-case-main.png"
+        "image": "/assets/sabarimala-case-main.webp"
     };
 
     const tableOfContents = [
@@ -59,7 +59,7 @@ const SabarimalaCaseBlog = () => {
                 title="Sabarimala Case Explained: Complete Story, Legal Battle, Timeline & Latest Updates (2026)"
                 description="The Sabarimala case is one of the most significant constitutional, social, and religious debates in India’s modern history. Learn about its timeline and latest updates."
                 keywords="Sabarimala case, Sabarimala verdict, Women entry Sabarimala, Sabarimala latest news, Sabarimala temple controversy, Article 14 Indian Constitution, Article 25 Indian Constitution, Constitutional morality India, Essential religious practices doctrine"
-                image="/assets/sabarimala-case-main.png"
+                image="/assets/sabarimala-case-main.webp"
             />
             <Helmet>
                 <script type="application/ld+json">
@@ -118,7 +118,7 @@ const SabarimalaCaseBlog = () => {
 
                                 <div className="w-full h-auto px-8 md:px-10 pb-8">
                                     <img
-                                        src="/assets/sabarimala-case-main.png"
+                                        src="/assets/sabarimala-case-main.webp"
                                         alt="Sabarimala Temple and Pilgrimage"
                                         className="w-full h-auto object-cover rounded-xl shadow-sm"
                                     />
@@ -168,7 +168,7 @@ const SabarimalaCaseBlog = () => {
                                         
                                         <div className="mt-4 mb-8">
                                             <img
-                                                src="/assets/sabarimala-case-legal.png"
+                                                src="/assets/sabarimala-case-legal.webp"
                                                 alt="Legal Origins of the Sabarimala Case"
                                                 className="w-full h-auto rounded-xl shadow-md object-cover"
                                             />
@@ -230,7 +230,7 @@ const SabarimalaCaseBlog = () => {
                                         
                                         <div className="mt-4 mb-8">
                                             <img
-                                                src="/assets/sabarimala-case-verdict.png"
+                                                src="/assets/sabarimala-case-verdict.webp"
                                                 alt="Supreme Court Verdict on Sabarimala Case"
                                                 className="w-full h-auto rounded-xl shadow-md object-cover"
                                             />

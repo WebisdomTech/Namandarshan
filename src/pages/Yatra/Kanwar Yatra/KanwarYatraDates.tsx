@@ -1,4 +1,4 @@
-import Header from "@/components/layout/Header";
+﻿import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import { Link, useSearchParams } from "react-router-dom";
@@ -158,7 +158,7 @@ const KanwarYatraDates = () => {
               or the Ganga ghats. Landscape, min 1600x900px.
 
               <img
-                src="/images/kanwar-yatra-hero.jpg"
+                src="/images/kanwar-yatra-hero.webp"
                 alt="Kanwariyas carrying holy Ganga water during Kanwar Yatra"
                 className="absolute inset-0 w-full h-full object-cover"
               />

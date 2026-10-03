@@ -56,6 +56,8 @@
   "^/puja/booking$",
   "^/prasadam/73$",
   "^/prasadam/[^/]+$",
+  "^/product$",
+  "^/product/[^/]+$",
   "^/cart$",
   "^/checkout$",
   "^/order-confirmation$",

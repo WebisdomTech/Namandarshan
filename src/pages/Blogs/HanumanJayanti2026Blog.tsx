@@ -1,4 +1,4 @@
-import Header from "@/components/layout/Header";
+﻿import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import { Link } from "react-router-dom";
@@ -121,7 +121,7 @@ const HanumanJayanti2026Blog = () => {
                                 {/* Hero Image */}
                                 <div className="relative">
                                     <img
-                                        src="/assets/HanumanJayanti2026_v2.png"
+                                        src="/assets/HanumanJayanti2026_v2.webp"
                                         alt="Hanuman Jayanti 2026 Celebration"
                                         className="w-full h-auto"
                                     />

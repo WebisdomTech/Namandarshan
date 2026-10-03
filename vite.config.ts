@@ -45,24 +45,19 @@ export default defineConfig(({ mode }) => ({
     },
   },
   build: {
+    manifest: true,
     rollupOptions: {
       output: {
-        // The entry and stylesheet names are intentionally stable (no content
-        // hash): middleware.ts hand-writes <script src="/assets/index.js"> and
-        // <link href="/assets/index.css"> and the edge runtime cannot look up a
-        // build manifest. Because the names never change, these two files must
-        // NOT be served `immutable` — see the per-file Cache-Control overrides
-        // in vercel.json. Every other chunk is hashed and safe to pin for a year.
-        entryFileNames: 'assets/index.js',
-        assetFileNames: (assetInfo) => {
-          if (assetInfo.name && assetInfo.name.endsWith('.css')) {
-            return 'assets/index.css';
-          }
-          return 'assets/[name]-[hash].[ext]';
-        },
+        // Entry and asset names are content-hashed so that all files under /assets/
+        // can be cached permanently with 'public, max-age=31536000, immutable'.
+        // scripts/sync-bundle-assets.mjs automatically syncs the generated entry
+        // hashes to ssr/bundleAssets.ts for the edge SSR shell and fallback.html.
+        entryFileNames: 'assets/[name]-[hash].js',
+        assetFileNames: 'assets/[name]-[hash].[ext]',
         manualChunks: {
           'vendor-react': ['react', 'react-dom', 'react-router-dom', 'react-helmet-async'],
-          'vendor-ui': ['framer-motion', 'lucide-react', 'tailwindcss-animate', 'sonner'],
+          'vendor-ui': ['lucide-react', 'tailwindcss-animate', 'sonner'],
+          'vendor-motion': ['framer-motion'],
           'vendor-utils': ['date-fns', 'zod', 'clsx', 'tailwind-merge'],
           'vendor-services': ['@tanstack/react-query', 'socket.io-client', '@react-oauth/google']
         }

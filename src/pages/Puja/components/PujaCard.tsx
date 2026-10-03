@@ -34,6 +34,8 @@ const PujaCard = ({ id, slug, title, image, description, imageFit = "cover", loc
                 <img
                     src={image}
                     alt={title}
+                    loading="lazy"
+                    decoding="async"
                     className={`w-full h-full object-${imageFit} transition-transform duration-700 group-hover:scale-105`}
                 />
                 

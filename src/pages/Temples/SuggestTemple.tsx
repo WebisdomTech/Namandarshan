@@ -12,6 +12,7 @@ import { toast } from "sonner";
 import { useAuth } from "@/context/AuthContext";
 import { getLoginUrl } from "@/utils/authRouting";
 import { getApiUrl } from "@/utils/api";
+import { isValidEmail } from "@/utils/validation";
 import { 
     Dialog,
     DialogContent
@@ -203,6 +204,11 @@ const SuggestTemple = () => {
             return;
         }
 
+        if (!isValidEmail(formData.email, false)) {
+            toast.error("Please enter a valid email address.");
+            return;
+        }
+
         setIsSubmitting(true);
         try {
             const data = new FormData();
@@ -384,8 +390,8 @@ const SuggestTemple = () => {
                                                 <Input name="userName" value={formData.userName} onChange={handleInputChange} placeholder="Enter your name" className="form-input-light" required />
                                             </div>
                                             <div className="space-y-2">
-                                                <Label className="text-[14px] font-bold text-gray-900 ml-1">Your Email ID *</Label>
-                                                <Input name="email" type="email" value={formData.email} onChange={handleInputChange} placeholder="Enter your email" className="form-input-light" required />
+                                                <Label className="text-[14px] font-bold text-gray-900 ml-1">Your Email ID (Optional)</Label>
+                                                <Input name="email" type="email" value={formData.email} onChange={handleInputChange} placeholder="Enter your email (optional)" className="form-input-light" />
                                             </div>
                                         </div>
 

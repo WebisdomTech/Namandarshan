@@ -1,4 +1,4 @@
-import Header from "@/components/layout/Header";
+﻿import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import { Button } from "@/components/ui/button";
@@ -6,7 +6,7 @@ import { Link } from "react-router-dom";
 import { ChevronRight, Flame } from "lucide-react";
 import BlogBreadcrumb from "@/components/common/BlogBreadcrumb";
 // Import your asset here
-import blogImage from "@/assets/blogs/phalen-fire-holi.jpg";
+import blogImage from "@/assets/blogs/phalen-fire-holi.webp";
 import CommentSection from "@/components/common/CommentSection";
 
 const PhalenHoliBlog = () => {

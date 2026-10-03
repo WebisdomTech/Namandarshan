@@ -1,0 +1,954 @@
+[
+  {
+    "index": 1,
+    "id": "6971b07af9bc05cf3337a3ed",
+    "numericId": 1,
+    "name": "Ram Janmabhoomi",
+    "slug": "ram-janmabhoomi-temple",
+    "location": "Ayodhya"
+  },
+  {
+    "index": 2,
+    "id": "6971b07af9bc05cf3337a3ee",
+    "numericId": 2,
+    "name": "Badrinath Temple",
+    "slug": "badrinath-temple",
+    "location": "Uttarakhand, India"
+  },
+  {
+    "index": 3,
+    "id": "6971b07af9bc05cf3337a3ef",
+    "numericId": 3,
+    "name": "Mahakaleshwar Jyotirlinga",
+    "slug": "mahakaleshwar-jyotirlinga-temple",
+    "location": "Ujjain, Madhya Pradesh"
+  },
+  {
+    "index": 4,
+    "id": "6971b07af9bc05cf3337a3f0",
+    "numericId": 4,
+    "name": "Dwarkadhish Temple",
+    "slug": "dwarkadhish-temple",
+    "location": "Dwarka, Gujarat"
+  },
+  {
+    "index": 5,
+    "id": "6971b07af9bc05cf3337a3f1",
+    "numericId": 5,
+    "name": "Swaminarayan Akshardham Mandir",
+    "slug": "swaminarayan-akshardham-mandir-temple",
+    "location": "Gandhinagar, Gujarat"
+  },
+  {
+    "index": 6,
+    "id": "6971b07af9bc05cf3337a3f2",
+    "numericId": 6,
+    "name": "Somnath Jyotirlinga",
+    "slug": "shree-somnath-jyotirling-temple",
+    "location": "Prabhas Patan, Veraval, Gujarat, India"
+  },
+  {
+    "index": 7,
+    "id": "6971c31f06b0546215a08085",
+    "numericId": 7,
+    "name": "Jagannath Temple Puri",
+    "slug": "jagannath-temple",
+    "location": "Puri, Odisha"
+  },
+  {
+    "index": 8,
+    "id": "6971c78a06b0546215a0846a",
+    "numericId": 8,
+    "name": "Kalighat Kali Temple",
+    "slug": "kalighat-kali-temple",
+    "location": "Kolkata, West Bengal"
+  },
+  {
+    "index": 9,
+    "id": "6971c86806b0546215a0851d",
+    "numericId": 9,
+    "name": "Kedarnath Temple",
+    "slug": "kedarnath-temple",
+    "location": "Uttarakhand"
+  },
+  {
+    "index": 10,
+    "id": "6971c9dd06b0546215a086ef",
+    "numericId": 10,
+    "name": "Banke Bihari Temple",
+    "slug": "banke-bihari-temple",
+    "location": "Vrindavan, Uttar Pradesh"
+  },
+  {
+    "index": 11,
+    "id": "6972168b06b0546215a091d6",
+    "numericId": 11,
+    "name": "Padmanabhaswamy Temple",
+    "slug": "padmanabhaswamy-temple",
+    "location": "Thiruvananthapuram, Kerala"
+  },
+  {
+    "index": 12,
+    "id": "697218a906b0546215a092bf",
+    "numericId": 12,
+    "name": "Sri Venkateswara Swami Temple",
+    "slug": "sri-venkateswara-swami-temple",
+    "location": "Tirumala,Tirupati"
+  },
+  {
+    "index": 13,
+    "id": "69721ace06b0546215a0953d",
+    "numericId": 13,
+    "name": "Vaishno Devi Temple",
+    "slug": "vaishno-devi-temple",
+    "location": "Katra"
+  },
+  {
+    "index": 14,
+    "id": "69721cc106b0546215a097e2",
+    "numericId": 14,
+    "name": "The Golden Temple",
+    "slug": "the-golden-temple",
+    "location": "Amritsar, Punjab"
+  },
+  {
+    "index": 15,
+    "id": "69721ecf06b0546215a09ac3",
+    "numericId": 15,
+    "name": "Lingaraj Temple",
+    "slug": "lingaraj-temple",
+    "location": "Bhubaneswar, Odisha"
+  },
+  {
+    "index": 16,
+    "id": "6972209606b0546215a09fdf",
+    "numericId": 16,
+    "name": "Kashi Vishwanath Temple",
+    "slug": "kashi-vishwanath-temple",
+    "location": "Varanasi"
+  },
+  {
+    "index": 17,
+    "id": "697220b906b0546215a0a0e3",
+    "numericId": 17,
+    "name": "The Kamakhya Temple",
+    "slug": "the-kamakhya-temple",
+    "location": "Guwahati, Assam"
+  },
+  {
+    "index": 18,
+    "id": "6972215506b0546215a0a2eb",
+    "numericId": 19,
+    "name": "Sai Baba Mandir",
+    "slug": "sai-baba-mandir-temple",
+    "location": "Shirdi"
+  },
+  {
+    "index": 19,
+    "id": "6972218e06b0546215a0a3ef",
+    "numericId": 20,
+    "name": "Meenakshi Temple",
+    "slug": "meenakshi-temple",
+    "location": "Madurai, Tamil Nadu"
+  },
+  {
+    "index": 20,
+    "id": "697c669643b4159e67361c21",
+    "numericId": 21,
+    "name": "Sringeri Sharada Peetham Temple",
+    "slug": "sringeri-sharada-peetham-temple",
+    "location": "Karnataka"
+  },
+  {
+    "index": 21,
+    "id": "697c6e9ef0db47078707d8a9",
+    "numericId": 22,
+    "name": "Siddhivinayak Temple",
+    "slug": "siddhivinayak-temple",
+    "location": "Mumbai, Maharashtra"
+  },
+  {
+    "index": 22,
+    "id": "697c76063f4f8da75b55177b",
+    "numericId": 23,
+    "name": "Omkareshwar Temple",
+    "slug": "omkareshwar-temple",
+    "location": "Madhya Pradesh"
+  },
+  {
+    "index": 23,
+    "id": "697c7b273f4f8da75b55264d",
+    "numericId": 26,
+    "name": "Sabarimala Temple",
+    "slug": "sabarimala-temple",
+    "location": "Kerala"
+  },
+  {
+    "index": 24,
+    "id": "697c7bd53f4f8da75b552769",
+    "numericId": 27,
+    "name": "Gangotri Temple",
+    "slug": "gangotri-temple",
+    "location": "Uttarakhand"
+  },
+  {
+    "index": 25,
+    "id": "697dc455514fe5beea352253",
+    "numericId": 31,
+    "name": "Trinetra Ganesh Temple",
+    "slug": "trinetra-ganesh-temple",
+    "location": "Rajasthan"
+  },
+  {
+    "index": 26,
+    "id": "697dc61b514fe5beea35251a",
+    "numericId": 32,
+    "name": "Shree Shantadurga Temple Yatra",
+    "slug": "shree-shantadurga-temple-yatra-temple",
+    "location": "Goa,India"
+  },
+  {
+    "index": 27,
+    "id": "697dc7f5514fe5beea352799",
+    "numericId": 33,
+    "name": "Virupaksha Temple",
+    "slug": "virupaksha-temple",
+    "location": "Hampi, Karnataka"
+  },
+  {
+    "index": 28,
+    "id": "697dc9cf514fe5beea352902",
+    "numericId": 34,
+    "name": "Birla Mandir",
+    "slug": "birla-mandir-temple",
+    "location": "Hyderabad, Telangana"
+  },
+  {
+    "index": 29,
+    "id": "697dcb9e514fe5beea352e49",
+    "numericId": 35,
+    "name": "Chamundeshwari Temple",
+    "slug": "chamundeshwari-temple",
+    "location": "Mysuru, Karnataka"
+  },
+  {
+    "index": 30,
+    "id": "697dce79514fe5beea35381d",
+    "numericId": 36,
+    "name": "Thillai Nataraja Temple",
+    "slug": "thillai-nataraja-temple",
+    "location": "Chidambaram, Tamil Nadu"
+  },
+  {
+    "index": 31,
+    "id": "697dd04b514fe5beea353eff",
+    "numericId": 37,
+    "name": "Guruvayur Temple",
+    "slug": "guruvayur-temple",
+    "location": "Guruvayur, Kerala"
+  },
+  {
+    "index": 32,
+    "id": "697dd1d3514fe5beea35409b",
+    "numericId": 38,
+    "name": "Palani Murugan Temple",
+    "slug": "palani-murugan-temple",
+    "location": "Palani, Tamil Nadu"
+  },
+  {
+    "index": 33,
+    "id": "697dd32d514fe5beea354e8c",
+    "numericId": 39,
+    "name": "Udupi Sri Krishna Matha",
+    "slug": "udupi-sri-krishna-matha-temple",
+    "location": "Udupi, Karnataka"
+  },
+  {
+    "index": 34,
+    "id": "697dd44c514fe5beea3551b9",
+    "numericId": 40,
+    "name": "Varadharaja Perumal Temple",
+    "slug": "varadharaja-perumal-temple",
+    "location": "Kanchipuram, Tamil Nadu"
+  },
+  {
+    "index": 35,
+    "id": "697dd659514fe5beea355ae2",
+    "numericId": 41,
+    "name": "Airavatesvara Temple",
+    "slug": "airavatesvara-temple",
+    "location": "Kumbakonam, Tamil Nadu"
+  },
+  {
+    "index": 36,
+    "id": "697e00f6ee01fcc65eb8efd3",
+    "numericId": 42,
+    "name": "Parasnath Digambar Jain Temple",
+    "slug": "parasnath-digambar-jain-temple",
+    "location": "Kolkata, West Bengal"
+  },
+  {
+    "index": 37,
+    "id": "697e023bee01fcc65eb8ff93",
+    "numericId": 43,
+    "name": "ISKCON",
+    "slug": "iskcon-temple",
+    "location": "Mayapur, West Bengal"
+  },
+  {
+    "index": 38,
+    "id": "69802921ca37502c098102e0",
+    "numericId": 44,
+    "name": "Palitana Jain Tirth Temple",
+    "slug": "palitana-jain-tirth-temple",
+    "location": "Palitana, Gujarat"
+  },
+  {
+    "index": 39,
+    "id": "69802acfca37502c09810ce5",
+    "numericId": 45,
+    "name": "Tara temple",
+    "slug": "tara-temple",
+    "location": "Tarapith, West Bengal"
+  },
+  {
+    "index": 40,
+    "id": "69805a5b09ccd767de4d3973",
+    "numericId": 46,
+    "name": "Kanyakumari Bhagavathy Amman Temple",
+    "slug": "kanyakumari-bhagavathy-amman-temple",
+    "location": "Kanyakumari, Tamil Nadu"
+  },
+  {
+    "index": 41,
+    "id": "6980602709ccd767de4d5e80",
+    "numericId": 47,
+    "name": "Adiyogi Shiva Temple",
+    "slug": "adiyogi-shiva-temple",
+    "location": "Coimbatore, Tamil Nadu"
+  },
+  {
+    "index": 42,
+    "id": "69807223ec767c0a6f5c6a8a",
+    "numericId": 48,
+    "name": "Bhimashankar Jyotirlinga",
+    "slug": "bhimashankar-jyotirlinga-temple",
+    "location": "Pune, Maharashtra"
+  },
+  {
+    "index": 43,
+    "id": "698073a6ec767c0a6f5c6ee8",
+    "numericId": 49,
+    "name": "Laxminarayan Temple (Birla Mandir)",
+    "slug": "laxminarayan-temple-birla-mandir-temple",
+    "location": "Delhi"
+  },
+  {
+    "index": 44,
+    "id": "69807825ec767c0a6f5c7a84",
+    "numericId": 51,
+    "name": "Ramanathaswamy Temple",
+    "slug": "ramanathaswamy-temple",
+    "location": "Rameshwaram"
+  },
+  {
+    "index": 45,
+    "id": "69807fecec767c0a6f5c8f94",
+    "numericId": 52,
+    "name": "Vindhyachal Temple",
+    "slug": "vindhyachal-temple",
+    "location": "Mirzapur, Uttar Pradesh"
+  },
+  {
+    "index": 46,
+    "id": "6980817cec767c0a6f5c9237",
+    "numericId": 53,
+    "name": "Ranganathaswamy Temple",
+    "slug": "ranganathaswamy-temple",
+    "location": "Srirangam"
+  },
+  {
+    "index": 47,
+    "id": "698082f7ec767c0a6f5c9720",
+    "numericId": 54,
+    "name": "Belur Math",
+    "slug": "belur-math-temple",
+    "location": "Howrah, West Bengal"
+  },
+  {
+    "index": 48,
+    "id": "6980c52f8e8f727d46eac888",
+    "numericId": 55,
+    "name": "Mehandipur Balaji Temple",
+    "slug": "mehandipur-balaji-temple",
+    "location": "Dausa, Rajasthan"
+  },
+  {
+    "index": 49,
+    "id": "6980c6c28e8f727d46eacb68",
+    "numericId": 56,
+    "name": "Dakshineswar Kali Temple",
+    "slug": "dakshineswar-kali-temple",
+    "location": "Kolkata, West Bengal"
+  },
+  {
+    "index": 50,
+    "id": "6980c8448e8f727d46eace5d",
+    "numericId": 57,
+    "name": "Naina Devi Temple",
+    "slug": "naina-devi-temple",
+    "location": "Bilaspur, Himachal Pradesh"
+  },
+  {
+    "index": 51,
+    "id": "6980ca1d8e8f727d46ead15f",
+    "numericId": 58,
+    "name": "Yamunotri Temple",
+    "slug": "yamunotri-temple",
+    "location": "Uttarakhand"
+  },
+  {
+    "index": 52,
+    "id": "698d5e807bce5fa781b311a0",
+    "numericId": 59,
+    "name": "Sri Lakshmi Narasimha Swamy Temple",
+    "slug": "sri-lakshmi-narasimha-swamy-temple",
+    "location": "Yadadri Bhuvanagiri, Telangana, India"
+  },
+  {
+    "index": 53,
+    "id": "698dc9ace7f715543a6ff1f5",
+    "numericId": 60,
+    "name": "Salasar Dham Temple",
+    "slug": "salasar-dham-temple",
+    "location": "Rajasthan"
+  },
+  {
+    "index": 54,
+    "id": "698ecd98e7f715543a754447",
+    "numericId": 61,
+    "name": "Besakih Great Temple – The Mother Temple of Bali",
+    "slug": "besakih-great-temple-the-mother-temple-of-bali-temple",
+    "location": "Mount Agung, Karangasem Regency, Bali, Indonesia"
+  },
+  {
+    "index": 55,
+    "id": "698eda97e7f715543a75cf5b",
+    "numericId": 62,
+    "name": "Brihadeswara Temple: The Great Living Chola Marvel",
+    "slug": "brihadeswara-temple-the-great-living-chola-marvel-temple",
+    "location": "Thanjavur, Tamil Nadu, India"
+  },
+  {
+    "index": 56,
+    "id": "698ee9ede7f715543a76cc54",
+    "numericId": 63,
+    "name": "Khatu Shyam Ji Temple, Rajasthan –  Complete Guide for Devotees",
+    "slug": "khatu-shyam-ji-temple-rajasthan-complete-guide-for-devotees-temple",
+    "location": "Khatu town, Sikar district, Rajasthan"
+  },
+  {
+    "index": 57,
+    "id": "698f108de7f715543a786e6e",
+    "numericId": 65,
+    "name": "Sri Peddamma Thalli Temple",
+    "slug": "sri-peddamma-thalli-temple",
+    "location": "Hyderabad, Telangana "
+  },
+  {
+    "index": 58,
+    "id": "698f1d19e7f715543a78dd52",
+    "numericId": 66,
+    "name": "Chilkur Balaji Temple (Visa Balaji)",
+    "slug": "chilkur-balaji-temple-visa-balaji-temple",
+    "location": "Telangana"
+  },
+  {
+    "index": 59,
+    "id": "69945c1c825bac7b57b1b330",
+    "numericId": 67,
+    "name": "Nageshwar Jyotirlinga",
+    "slug": "nageshwar-jyotirlinga-temple",
+    "location": "Dwarka, Gujarat, India"
+  },
+  {
+    "index": 60,
+    "id": "69945f62825bac7b57b1c962",
+    "numericId": 68,
+    "name": "Pashupatinath Temple",
+    "slug": "sacred-darshan-at-pashupatinath-temple",
+    "location": "Kathmandu, Nepal"
+  },
+  {
+    "index": 61,
+    "id": "69956bcb222b8bfc3e878caf",
+    "numericId": 70,
+    "name": "Muktinath Temple",
+    "slug": "sacred-darshan-at-muktinath-temple",
+    "location": "Mustang District, Nepal (Near Jomsom)"
+  },
+  {
+    "index": 62,
+    "id": "69994e0ab8a9346573b70f6a",
+    "numericId": 71,
+    "name": "Manakamana Temple",
+    "slug": "manakamana-temple",
+    "location": "Kurintar / Gorkha District, Nepal"
+  },
+  {
+    "index": 63,
+    "id": "699c52c32ba8172d1d49ec15",
+    "numericId": 72,
+    "name": "Mata Janaki Temple",
+    "slug": "mata-janaki-temple",
+    "location": "Janakpur Dham, Madhesh Province, Nepal"
+  },
+  {
+    "index": 64,
+    "id": "699d28772ba8172d1d4b5e3f",
+    "numericId": 73,
+    "name": "Rangji Temple",
+    "slug": "rangji-temple",
+    "location": "Vrindavan"
+  },
+  {
+    "index": 65,
+    "id": "699d33632ba8172d1d4bf6a1",
+    "numericId": 74,
+    "name": "Shahji Temple",
+    "slug": "shahji-temple",
+    "location": "Vrindavan"
+  },
+  {
+    "index": 66,
+    "id": "699d40872ba8172d1d4d2ea7",
+    "numericId": 75,
+    "name": "Madan Mohan Temple",
+    "slug": "madan-mohan-temple",
+    "location": "Vrindavan"
+  },
+  {
+    "index": 67,
+    "id": "699d76ce2ba8172d1d4f3ae6",
+    "numericId": 76,
+    "name": "Nathdwara Shrinathji Temple",
+    "slug": "nathdwara-shrinathji-temple",
+    "location": "Rajasthan"
+  },
+  {
+    "index": 68,
+    "id": "699eb53f50a9dbd265120378",
+    "numericId": 77,
+    "name": "Shri Radha Rani Temple",
+    "slug": "shri-radha-rani-temple",
+    "location": "Barsana"
+  },
+  {
+    "index": 69,
+    "id": "699ef9df74fb0103be12057e",
+    "numericId": 78,
+    "name": "Gokul (Chaurasi Khamba)",
+    "slug": "gokul-chaurasi-khamba-temple",
+    "location": "Uttar Pradesh, India"
+  },
+  {
+    "index": 70,
+    "id": "699efba774fb0103be120991",
+    "numericId": 79,
+    "name": "Nand Bhavan Temple — Huranga Holi",
+    "slug": "nand-bhavan-temple-huranga-holi-temple",
+    "location": "Nandgaon"
+  },
+  {
+    "index": 71,
+    "id": "699fecea74fb0103be155423",
+    "numericId": 80,
+    "name": "Shree Krishna Janmabhoomi",
+    "slug": "shree-krishna-janmabhoomi-temple",
+    "location": "Mathura"
+  },
+  {
+    "index": 72,
+    "id": "699ff8cb74fb0103be17d677",
+    "numericId": 81,
+    "name": "Prem Mandir",
+    "slug": "prem-mandir-temple",
+    "location": "Vrindavan"
+  },
+  {
+    "index": 73,
+    "id": "69a004a674fb0103be18a3e9",
+    "numericId": 82,
+    "name": "Radha Raman Temple",
+    "slug": "radha-raman-temple",
+    "location": "Vrindavan"
+  },
+  {
+    "index": 74,
+    "id": "69a0069174fb0103be18cb54",
+    "numericId": 83,
+    "name": "Govind Dev Ji Temple",
+    "slug": "govind-dev-ji-temple",
+    "location": "Jaipur, Rajasthan, India"
+  },
+  {
+    "index": 75,
+    "id": "69a008e044a152377a6ded8a",
+    "numericId": 84,
+    "name": "Annavaram Sri Satyanarayana Swamy Temple",
+    "slug": "annavaram-sri-satyanarayana-swamy-temple",
+    "location": "Andhra Pradesh"
+  },
+  {
+    "index": 76,
+    "id": "69afdeaf574767cc4e50efb5",
+    "numericId": 85,
+    "name": "Swarnakarahana Bairavar",
+    "slug": "swarnakarahana-bairavar-temple",
+    "location": "Thaiyur Village, Tamil Nadu"
+  },
+  {
+    "index": 77,
+    "id": "69aff1dcc5c8e1c49436fb66",
+    "numericId": 86,
+    "name": "Alampur Jogulamba Temple",
+    "slug": "alampur-jogulamba-temple",
+    "location": "Jogulamba Gadwal District, Telangana "
+  },
+  {
+    "index": 78,
+    "id": "69b297a893fa855b5d51eec6",
+    "numericId": 87,
+    "name": "Kanak Bhawan — Sita-Ram royal darbar",
+    "slug": "kanak-bhawan-sita-ram-royal-darbar-temple",
+    "location": "Uttar Pradesh, India."
+  },
+  {
+    "index": 79,
+    "id": "69b38d7ffdc1035e59412801",
+    "numericId": 88,
+    "name": "Nageshwarnath Temple Ayodhya",
+    "slug": "nageshwarnath-temple-ayodhya-temple",
+    "location": "Ayodhya, UP"
+  },
+  {
+    "index": 80,
+    "id": "69b3c9acfdc1035e59446f98",
+    "numericId": 89,
+    "name": "Guptar Ghat Ayodhya",
+    "slug": "guptar-ghat-ayodhya-temple",
+    "location": "Ayodhya, Uttar Pradesh"
+  },
+  {
+    "index": 81,
+    "id": "69b3cb77fdc1035e59452b05",
+    "numericId": 90,
+    "name": "Hanuman Garhi Temple — first darshan before Ram Lalla",
+    "slug": "hanuman-garhi-temple-first-darshan-before-ram-lalla-temple",
+    "location": "Ayodhya, Uttar Pradesh,India"
+  },
+  {
+    "index": 82,
+    "id": "69b3dca3fdc1035e594837ca",
+    "numericId": 91,
+    "name": "Ram Mandir Odisha",
+    "slug": "ram-mandir-odisha-temple",
+    "location": "Bhubaneswar, Odisha"
+  },
+  {
+    "index": 83,
+    "id": "69b3de13fdc1035e59485f48",
+    "numericId": 92,
+    "name": "Sita Ramachandraswamy Temple – Telangana",
+    "slug": "sita-ramachandraswamy-temple-telangana-temple",
+    "location": "Telangana, India"
+  },
+  {
+    "index": 84,
+    "id": "69b3dfe5fdc1035e5948da9f",
+    "numericId": 93,
+    "name": "Vontimitta Ram Mandir – A Sacred Abode of Lord Rama in Andhra Pradesh",
+    "slug": "vontimitta-ram-mandir-a-sacred-abode-of-lord-rama-in-andhra-pradesh-temple",
+    "location": "Andhra Pradesh, India."
+  },
+  {
+    "index": 85,
+    "id": "69b3e173fdc1035e5948fab1",
+    "numericId": 94,
+    "name": "Raghunath Temple – Jammu & Kashmir",
+    "slug": "raghunath-temple-jammu-kashmir-temple",
+    "location": "Jammu, Jammu & Kashmir"
+  },
+  {
+    "index": 86,
+    "id": "69b79e0efdc1035e59581b0b",
+    "numericId": 95,
+    "name": "Kalaram Temple – Maharashtra",
+    "slug": "kalaram-temple-maharashtra-temple",
+    "location": "Maharashtra, India"
+  },
+  {
+    "index": 87,
+    "id": "69b7e59dfdc1035e595e042a",
+    "numericId": 96,
+    "name": "Penchalakona Lakshmi Narasimha Swamy Temple",
+    "slug": "penchalakona-lakshmi-narasimha-swamy-temple",
+    "location": "Nellore District, Andhra Pradesh"
+  },
+  {
+    "index": 88,
+    "id": "69b7f139fdc1035e595e4ac3",
+    "numericId": 97,
+    "name": "Sri Malyadri Lakshmi Narasimha Swamy Temple",
+    "slug": "sri-malyadri-lakshmi-narasimha-swamy-temple",
+    "location": "Andhra Pradesh, India"
+  },
+  {
+    "index": 89,
+    "id": "69b90e4dfdc1035e596373c3",
+    "numericId": 98,
+    "name": "Sri Varasiddhi Vinayaka Swamy Temple",
+    "slug": "sri-varasiddhi-vinayaka-swamy-temple",
+    "location": "Kanipakam, Andhra Pradesh"
+  },
+  {
+    "index": 90,
+    "id": "69ba702ffdc1035e596a4fcd",
+    "numericId": 99,
+    "name": "Mata Tripura Sundari Temple (Matabari)",
+    "slug": "mata-tripura-sundari-temple-matabari-temple",
+    "location": " Udaipur, Tripura"
+  },
+  {
+    "index": 91,
+    "id": "69bb8f7dfdc1035e597006db",
+    "numericId": 100,
+    "name": "Trimbakeshwar Jyotirlinga",
+    "slug": "trimbakeshwar-jyotirlinga-temple",
+    "location": "Trimbak, Nashik District, Maharashtra "
+  },
+  {
+    "index": 92,
+    "id": "69bbc047fdc1035e59724086",
+    "numericId": 101,
+    "name": "Shri Kalkaji Mandir",
+    "slug": "shri-kalkaji-mandir-temple",
+    "location": "Kalkaji, New Delhi"
+  },
+  {
+    "index": 93,
+    "id": "69bbfef78725ca2623190a43",
+    "numericId": 102,
+    "name": "Shri Kshetra Dharmasthala",
+    "slug": "shri-kshetra-dharmasthala-temple",
+    "location": " Dharmasthala, Dakshina Kannada"
+  },
+  {
+    "index": 94,
+    "id": "69bc0f6e8725ca2623194d9a",
+    "numericId": 103,
+    "name": "Kotilingala Temple",
+    "slug": "kotilingala-temple",
+    "location": " Velgatoor Mandal, Jagtial District"
+  },
+  {
+    "index": 95,
+    "id": "69bc1e058725ca2623197de0",
+    "numericId": 104,
+    "name": "Sri Punyalingeswara Swamy Kshetram",
+    "slug": "sri-punyalingeswara-swamy-kshetram-temple",
+    "location": "Yadadri Bhuvanagiri District, Telangana"
+  },
+  {
+    "index": 96,
+    "id": "69c0fb8928b7be09a4fa8cb2",
+    "numericId": 105,
+    "name": "Sri Trikoteswara Swamy Temple",
+    "slug": "sri-trikoteswara-swamy-temple",
+    "location": "Kotappakonda, Palnadu District, Andhra Pradesh"
+  },
+  {
+    "index": 97,
+    "id": "69c1099d28b7be09a4fb3e36",
+    "numericId": 106,
+    "name": "Jhandewalan Temple",
+    "slug": "jhandewalan-temple",
+    "location": " Delhi"
+  },
+  {
+    "index": 98,
+    "id": "69c24f59ad4bbe24d9173d51",
+    "numericId": 107,
+    "name": "Amaralingeswara Swamy Temple",
+    "slug": "amaralingeswara-swamy-temple",
+    "location": "Amaravati Town, Palnadu District"
+  },
+  {
+    "index": 99,
+    "id": "69c25d39ad4bbe24d917af54",
+    "numericId": 108,
+    "name": "Sri Panakala Narasimha Swamy Temple",
+    "slug": "sri-panakala-narasimha-swamy-temple",
+    "location": "Mangalagiri"
+  },
+  {
+    "index": 100,
+    "id": "69c26425ad4bbe24d91803d2",
+    "numericId": 109,
+    "name": "Ekambareswarar Temple",
+    "slug": "ekambareswarar-temple-temple",
+    "location": "Kanchipuram"
+  },
+  {
+    "index": 101,
+    "id": "69c4f2f3ef432eef9ac0369d",
+    "numericId": 110,
+    "name": "Swarnakarshana Bhairavar Temple",
+    "slug": "swarnakarshana-bhairavar-temple",
+    "location": "Kelambakkam, Chennai"
+  },
+  {
+    "index": 102,
+    "id": "69ca31d732b3c0ab1e31f1d0",
+    "numericId": 111,
+    "name": "Sri Male Mahadeshwara Swamy Temple",
+    "slug": "sri-male-mahadeshwara-swamy-temple",
+    "location": "Chamarajanagar District, Karnataka"
+  },
+  {
+    "index": 103,
+    "id": "69ca8f9032b3c0ab1e35dcbf",
+    "numericId": 112,
+    "name": "Sri Varaha Lakshmi Narasimha Swamy Temple",
+    "slug": "sri-varaha-lakshmi-narasimha-swamy-temple",
+    "location": "Visakhapatnam, Andhra Pradesh"
+  },
+  {
+    "index": 104,
+    "id": "69ca9ab332b3c0ab1e3633a2",
+    "numericId": 113,
+    "name": "Linga Bhairavi Temple",
+    "slug": "linga-bhairavi-temple",
+    "location": "Velliangiri Post, Coimbatore, Tamil Nadu "
+  },
+  {
+    "index": 105,
+    "id": "69cf56a64e9daea94165c1a6",
+    "numericId": 114,
+    "name": "Neelkanth Mahadev Temple",
+    "slug": "neelkanth-mahadev-temple",
+    "location": "Uttarakhand "
+  },
+  {
+    "index": 106,
+    "id": "69e1b4d03cad71d8aabcab10",
+    "numericId": 115,
+    "name": "Shikharji Temple",
+    "slug": "shikharji-temple",
+    "location": "Jharkhand "
+  },
+  {
+    "index": 107,
+    "id": "69e36c82e6be3c86ea52fb02",
+    "numericId": 116,
+    "name": "Jal Mandir",
+    "slug": "jal-mandir-temple",
+    "location": "Nalanda District, Bihar"
+  },
+  {
+    "index": 108,
+    "id": "69e3725ee6be3c86ea540801",
+    "numericId": 117,
+    "name": "Gomateshwara Temple",
+    "slug": "gomateshwara-temple",
+    "location": "Hassan District, Karnataka"
+  },
+  {
+    "index": 109,
+    "id": "69e37870e6be3c86ea575e59",
+    "numericId": 118,
+    "name": "Shri Digambar Jain Lal Mandir",
+    "slug": "shri-digambar-jain-lal-mandir-temple",
+    "location": "Chandni Chowk, Delhi"
+  },
+  {
+    "index": 110,
+    "id": "69e5d567e6be3c86ea6e73c4",
+    "numericId": 119,
+    "name": "Ranakpur Jain Temple",
+    "slug": "ranakpur-jain-temple",
+    "location": "Pali District, Rajasthan"
+  },
+  {
+    "index": 111,
+    "id": "69e5d9dfe6be3c86ea6f5f45",
+    "numericId": 120,
+    "name": "Soniji Ki Nasiyan",
+    "slug": "soniji-ki-nasiyan-temple",
+    "location": "Ajmer, Rajasthan "
+  },
+  {
+    "index": 112,
+    "id": "69e5dccee6be3c86ea7003c5",
+    "numericId": 121,
+    "name": "Sanghiji Temple",
+    "slug": "sanghiji-temple-temple",
+    "location": "Jaipur, Rajasthan "
+  },
+  {
+    "index": 113,
+    "id": "69e5e0cfe6be3c86ea7057e4",
+    "numericId": 122,
+    "name": "Lodhurva Jain Temple",
+    "slug": "lodhurva-jain-temple",
+    "location": "Rajasthan"
+  },
+  {
+    "index": 114,
+    "id": "69e5e2bce6be3c86ea7072db",
+    "numericId": 123,
+    "name": "Girnar Jain Temples",
+    "slug": "girnar-jain-temples-temple",
+    "location": "Junagadh, Gujarat "
+  },
+  {
+    "index": 115,
+    "id": "69e5e553e6be3c86ea70bd06",
+    "numericId": 124,
+    "name": "Hatheesing Jain Temple",
+    "slug": "hatheesing-jain-temple",
+    "location": "Ahmedabad, Gujarat "
+  },
+  {
+    "index": 116,
+    "id": "6a8eed2aecd7aadbc5562741",
+    "numericId": 125,
+    "name": "Jakhoo Temple",
+    "slug": "jakhoo-temple",
+    "location": "Shimla, Himachal Pradesh0"
+  },
+  {
+    "index": 117,
+    "id": "6a8fb466ecd7aadbc5578a77",
+    "numericId": 126,
+    "name": "Kulpakji Temple",
+    "slug": "kulpakji-temple",
+    "location": "Kulpakji Jain Temple, Kolanupaka, Aler Mandal, Yadadri Bhuvanagiri District, Telangana, India."
+  },
+  {
+    "index": 118,
+    "id": "6a8fb6f0ecd7aadbc5578f09",
+    "numericId": 127,
+    "name": "Sheetla Mata Temple",
+    "slug": "sheetla-mata-temple",
+    "location": "Sheetla Mata Road, Masani Village Old Gurugram, Gurugram, Haryana, India"
+  },
+  {
+    "index": 119,
+    "id": "6a8fb9d4ecd7aadbc5579409",
+    "numericId": 128,
+    "name": "Vindhya Vasani",
+    "slug": "vindhya-vasani-temple",
+    "location": "Vindhyachal, Mirzapur, Uttar Pradesh – 231307, India."
+  }
+]

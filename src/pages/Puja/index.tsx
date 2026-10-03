@@ -1,4 +1,4 @@
-import Header from "@/components/layout/Header";
+﻿import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import PujaCard from "./components/PujaCard";
@@ -92,24 +92,24 @@ interface DeityFilterItem {
 
 const deitiesList: DeityFilterItem[] = [
     { name: "Chandra Dev", icon: "Moon", gradient: "from-indigo-950 via-slate-900 to-indigo-900 text-indigo-300" },
-    { name: "Hanumanji", image: "/assets/BAJRANG BALI_Adobe illustrator (1).png" },
+    { name: "Hanumanji", image: "/assets/BAJRANG BALI_Adobe illustrator (1).webp" },
     { name: "Kaal Bhairav", icon: "ShieldAlert", gradient: "from-neutral-950 via-zinc-900 to-red-950 text-red-500" },
-    { name: "Maa Lalita", image: "/assets/Maha Shakti Tridevi Puja_ Adobe illustrator (1).png" },
-    { name: "Maa Bagalamukhi", image: "/assets/Maha Shakti Tridevi Puja_ Adobe illustrator (1).png" },
+    { name: "Maa Lalita", image: "/assets/Maha Shakti Tridevi Puja_ Adobe illustrator (1).webp" },
+    { name: "Maa Bagalamukhi", image: "/assets/Maha Shakti Tridevi Puja_ Adobe illustrator (1).webp" },
     { name: "Ganeshji", icon: "Crown", gradient: "from-amber-500 via-orange-500 to-amber-600 text-amber-100" },
     { name: "Buddh", icon: "BookOpen", gradient: "from-emerald-700 via-teal-800 to-emerald-950 text-emerald-300" },
     { name: "Rahu", icon: "Eclipse", gradient: "from-purple-950 via-slate-950 to-indigo-950 text-indigo-300" },
     { name: "Shani Dev", icon: "Scale", gradient: "from-slate-900 via-slate-950 to-neutral-800 text-slate-400" },
-    { name: "Maa laxhmi", image: "/assets/Maha Laxmi Mata Puja_ Adobe illustrator uhd (2).png" },
+    { name: "Maa laxhmi", image: "/assets/Maha Laxmi Mata Puja_ Adobe illustrator uhd (2).webp" },
     { name: "Swarnakarshana Bhairav", icon: "Coins", gradient: "from-yellow-600 via-amber-500 to-yellow-800 text-yellow-100" },
-    { name: "Maa Tara", image: "/assets/Maha Shakti Tridevi Puja_ Adobe illustrator (1).png" },
-    { name: "Shivji", image: "/assets/shiv Rudrabhishek_Adobe illustrator (1).png" },
-    { name: "Maa Kali", image: "/assets/Maha Shakti Tridevi Puja_ Adobe illustrator (1).png" },
+    { name: "Maa Tara", image: "/assets/Maha Shakti Tridevi Puja_ Adobe illustrator (1).webp" },
+    { name: "Shivji", image: "/assets/shiv Rudrabhishek_Adobe illustrator (1).webp" },
+    { name: "Maa Kali", image: "/assets/Maha Shakti Tridevi Puja_ Adobe illustrator (1).webp" },
     { name: "Surya Dev", icon: "Sun", gradient: "from-amber-500 via-orange-500 to-red-600 text-amber-100" },
     { name: "Batuk Bhairav", icon: "Flame", gradient: "from-orange-600 via-red-600 to-red-700 text-orange-200" },
     { name: "Lord Brihaspati", icon: "Sparkles", gradient: "from-yellow-400 via-amber-400 to-amber-600 text-yellow-100" },
     { name: "Mangalnath Mahadev", icon: "Flame", gradient: "from-red-600 via-orange-600 to-red-800 text-red-200" },
-    { name: "Maa Durga", image: "/assets/Maha Shakti Tridevi Puja_ Adobe illustrator (1).png" },
+    { name: "Maa Durga", image: "/assets/Maha Shakti Tridevi Puja_ Adobe illustrator (1).webp" },
     { name: "Lord Vishnu", icon: "Crown", gradient: "from-blue-700 via-indigo-800 to-indigo-950 text-blue-100" }
 ];
 
@@ -214,7 +214,7 @@ const Puja = () => {
 
     useEffect(() => {
         setLoading(true);
-        fetch(getApiUrl("/api/pujas"))
+        fetch(getApiUrl("/api/pujas?fields=id,slug,title,image,description,about,location,timing,duration,isHome,isOnline,isTemple,price,category,problemAddressed,festival,temple"))
             .then(res => res.json())
             .then(data => {
                 setPujas(data);
@@ -295,7 +295,7 @@ const Puja = () => {
 
         const matchesSearch = puja.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
             puja.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
-            puja.about.toLowerCase().includes(searchQuery.toLowerCase());
+            (puja.about ? puja.about.toLowerCase().includes(searchQuery.toLowerCase()) : false);
 
         // Check if there are any applied filters
         const matchesDeity = isExactTitleSearchMatch || appliedDeities.length === 0 ||
@@ -346,32 +346,32 @@ const Puja = () => {
     const heroSlides = [
         {
             id: "shiv-rudrabhishek-puja",
-            image: "/assets/shiv Rudrabhishek_Adobe illustrator (1).png",
-            mobileImage: "/assets/1.png",
+            image: "/assets/shiv Rudrabhishek_Adobe illustrator (1).webp",
+            mobileImage: "/assets/1.webp",
             subtitle: "MAHADEV ARADHANA",
             title: "Shiv Rudrabhishek",
             buttonText: "SEEK DIVINE BLESSINGS"
         },
         {
             id: "sunderkand-path-puja",
-            image: "/assets/BAJRANG BALI_Adobe illustrator (1).png",
-            mobileImage: "/assets/2.png",
+            image: "/assets/BAJRANG BALI_Adobe illustrator (1).webp",
+            mobileImage: "/assets/2.webp",
             subtitle: "BAJRANG BALI KRIPA",
             title: "Shri Sunderkand Path",
             buttonText: "ENTER FOR SHUBH SANKALP"
         },
         {
             id: "maha-shakti-tridevi-puja",
-            image: "/assets/Maha Shakti Tridevi Puja_ Adobe illustrator (1).png",
-            mobileImage: "/assets/file_00000000530c71fd8af971b9a3f87ddb.png",
+            image: "/assets/Maha Shakti Tridevi Puja_ Adobe illustrator (1).webp",
+            mobileImage: "/assets/file_00000000530c71fd8af971b9a3f87ddb.webp",
             subtitle: "SHAKTI INVOCATION",
             title: "Maha Shakti Tridevi Puja",
             buttonText: "RECEIVE DIVINE PROTECTION"
         },
         {
             id: "maha-laxhmi-mata-puja",
-            image: "/assets/Maha Laxmi Mata Puja_ Adobe illustrator uhd (2).png",
-            mobileImage: "/assets/3.png",
+            image: "/assets/Maha Laxmi Mata Puja_ Adobe illustrator uhd (2).webp",
+            mobileImage: "/assets/3.webp",
             subtitle: "SHRI-ABUNDANCE",
             title: "Maha laxhmi Mata Puja",
             buttonText: "INVOKE PROSPERITY"
@@ -619,6 +619,8 @@ const Puja = () => {
                                                                             <img
                                                                                 src={pujaItem.image}
                                                                                 alt={pujaItem.title}
+                                                                                loading="lazy"
+                                                                                decoding="async"
                                                                                 className="w-full h-full object-cover"
                                                                                 onError={(e) => {
                                                                                     (e.target as HTMLImageElement).src = "/assets/naman.webp";

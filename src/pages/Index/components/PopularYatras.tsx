@@ -1,11 +1,11 @@
-import { Link } from "react-router-dom";
+﻿import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import YatraPackageCard from "../../Yatra/components/YatraPackageCard";
-import kedarnathImg from "@/assets/kedarnath.jpg";
-import vrindavanImg from "@/assets/vrindavan.jpg";
-import ayodhyaImg from "@/assets/ayodhya.jpg";
-import badrinathImg from "@/assets/badrinath.jpg";
+import kedarnathImg from "@/assets/kedarnath.webp";
+import vrindavanImg from "@/assets/vrindavan.webp";
+import ayodhyaImg from "@/assets/ayodhya.webp";
+import badrinathImg from "@/assets/badrinath.webp";
 
 const PopularYatras = () => {
   const yatras = [
@@ -13,7 +13,7 @@ const PopularYatras = () => {
       id: "kedarnath",
       title: "Kedarnath Yatra",
       description: "A holy journey to the abode of Lord Shiva in the Himalayas.",
-      image: "/images/kedarnath-yatra-banner.jpg",
+      image: "/images/kedarnath-yatra-banner.webp",
       link: "/kedarnath-yatra",
       duration: "5 Days / 4 Nights",
       location: "Uttarakhand"
@@ -22,7 +22,7 @@ const PopularYatras = () => {
       id: "vrindavan",
       title: "Vrindavan Yatra",
       description: "Experience the divine love of Radha and Krishna in Vrindavan.",
-      image: "/assets/vrindavan_4k.png",
+      image: "/assets/vrindavan_4k.webp",
       link: "/vrindavan-yatra",
       duration: "3 Days / 2 Nights",
       location: "Uttar Pradesh"
@@ -31,7 +31,7 @@ const PopularYatras = () => {
       id: "ayodhya",
       title: "Ayodhya Yatra",
       description: "The birthplace of Lord Ram and spiritual capital of devotion.",
-      image: "/images/ayodhya-yatra-banner.jpg",
+      image: "/images/ayodhya-yatra-banner.webp",
       link: "/ayodhya-yatra",
       duration: "3 Days / 2 Nights",
       location: "Ayodhya, UP"
@@ -40,7 +40,7 @@ const PopularYatras = () => {
       id: "chardham",
       title: "Char Dham Yatra",
       description: "One of the most sacred Hindu pilgrimages covering four divine abodes.",
-      image: "/images/chardham-yatra-banner.jpg",
+      image: "/images/chardham-yatra-banner.webp",
       link: "/char-dham-yatra",
       duration: "11 Days / 10 Nights",
       location: "Uttarakhand"

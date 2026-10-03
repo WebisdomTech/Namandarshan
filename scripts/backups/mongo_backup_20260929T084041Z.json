@@ -1,0 +1,1547 @@
+{
+  "backupVersion": "1.0.0",
+  "createdAt": "2026-09-29T08:40:42.729368+00:00",
+  "database": "temples",
+  "totalRecords": 171,
+  "records": [
+    {
+      "collection": "darshans",
+      "_id": "69898dfb4528b8177685b3cc",
+      "slug": "tirupati-balaji-temple-vipdarshan",
+      "field": "mapImage",
+      "originalValue": "https://i.postimg.cc/nzXQjLvK/Tirupathi-Balaji.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/darshans/tirupati-balaji-temple-vipdarshan-f677e2ed.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.227970+00:00"
+    },
+    {
+      "collection": "darshans",
+      "_id": "6989ba1c7bfc8a17e023bda9",
+      "slug": "mahakaleshwar-jyotirlinga-ujjain-vipdarshan",
+      "field": "mapImage",
+      "originalValue": "https://i.postimg.cc/13m61Fmd/mahakaleswar.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/darshans/mahakaleshwar-jyotirlinga-ujjain-vipdarshan-3197ae4d.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.227995+00:00"
+    },
+    {
+      "collection": "darshans",
+      "_id": "698dad1ce7f715543a6e7f15",
+      "slug": "trinetra-ganesha-temple-vipdarshan",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/zBv8JVpL/Trinetra-Ganesh-Temple-Thumbnail-1725721483643-1725721507846.webp",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/darshans/trinetra-ganesha-temple-vipdarshan-839d9d69.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.228005+00:00"
+    },
+    {
+      "collection": "darshans",
+      "_id": "698dad1ce7f715543a6e7f15",
+      "slug": "trinetra-ganesha-temple-vipdarshan",
+      "field": "mapImage",
+      "originalValue": "https://i.postimg.cc/bNr90L5F/Chat-GPT-Image-Feb-12-2026-03-20-01-PM.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/darshans/trinetra-ganesha-temple-vipdarshan-9290aba2.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.228011+00:00"
+    },
+    {
+      "collection": "darshans",
+      "_id": "698dd23ae7f715543a706192",
+      "slug": "shiva-and-krishna-temple-bur-dubai-vipdarshan",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/CxkqDCXX/dubai.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/darshans/shiva-and-krishna-temple-bur-dubai-vipdarshan-3c26c781.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.228017+00:00"
+    },
+    {
+      "collection": "darshans",
+      "_id": "698dd7e7e7f715543a708ad5",
+      "slug": "baps-hindu-mandir-abu-dhabi-vipdarshan",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/nrFyK13m/baps-mandir.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/darshans/baps-hindu-mandir-abu-dhabi-vipdarshan-b3827aac.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.228023+00:00"
+    },
+    {
+      "collection": "darshans",
+      "_id": "698ddbc9e7f715543a70a205",
+      "slug": "awakening-at-borobudur-temple-vipdarshan",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/C5dzPb1B/indonesia.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/darshans/awakening-at-borobudur-temple-vipdarshan-c000bb97.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.228029+00:00"
+    },
+    {
+      "collection": "darshans",
+      "_id": "698e0379e7f715543a70f61f",
+      "slug": "prambanan-temple-vipdarshan",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/s20TnQpP/pamban-temple.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/darshans/prambanan-temple-vipdarshan-27410553.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.228034+00:00"
+    },
+    {
+      "collection": "darshans",
+      "_id": "698e0fdce7f715543a72467e",
+      "slug": "tanah-lot-temple-vipdarshan",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/fyLKNwDq/indonesian-temples.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/darshans/tanah-lot-temple-vipdarshan-3ade01a3.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.228040+00:00"
+    },
+    {
+      "collection": "darshans",
+      "_id": "698ed2dbe7f715543a759765",
+      "slug": "besakih-great-temple-vipdarshan",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/yd1C5Ggr/Besakhi.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/darshans/besakih-great-temple-vipdarshan-fa015ccc.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.228046+00:00"
+    },
+    {
+      "collection": "darshans",
+      "_id": "698ed828e7f715543a75b862",
+      "slug": "uluwatu-temple-bali-vipdarshan",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/Gmv0pRvt/uluwatu.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/darshans/uluwatu-temple-bali-vipdarshan-a6842db2.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.228051+00:00"
+    },
+    {
+      "collection": "darshans",
+      "_id": "698ee36ee7f715543a769381",
+      "slug": "brihadeswara-temple-vipdarshan",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/NMftz0LV/unnamed.jpg",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/darshans/brihadeswara-temple-vipdarshan-763d18f3.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.228057+00:00"
+    },
+    {
+      "collection": "darshans",
+      "_id": "698ee36ee7f715543a769381",
+      "slug": "brihadeswara-temple-vipdarshan",
+      "field": "mapImage",
+      "originalValue": "https://i.postimg.cc/HxrVJ3Hf/Screenshot-2026-02-13-140801.jpg",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/darshans/brihadeswara-temple-vipdarshan-b9aba368.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.228062+00:00"
+    },
+    {
+      "collection": "darshans",
+      "_id": "698eef25e7f715543a77337e",
+      "slug": "pura-ulun-danu-bratan--the-floating-temple-of-bali-vipdarshan",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/mZqCLWLD/ulun-danu-bratan.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/darshans/pura-ulun-danu-bratan-the-floating-temple-of-bali-vipdarshan-3476d223.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.228067+00:00"
+    },
+    {
+      "collection": "darshans",
+      "_id": "698ef6c4e7f715543a77ab15",
+      "slug": "goa-gajah--the-mystical-elephant-cave-of-bali-vipdarshan",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/bJ2DdL91/gajah-bali.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/darshans/goa-gajah-the-mystical-elephant-cave-of-bali-vipdarshan-acafc2c9.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.228073+00:00"
+    },
+    {
+      "collection": "darshans",
+      "_id": "698f0669e7f715543a785169",
+      "slug": "divine-darshan-at-shri-shantadurga-temple-vipdarshan",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/HsmdFHjX/unnamed-(6).jpg",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/darshans/divine-darshan-at-shri-shantadurga-temple-vipdarshan-19e8ea5f.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.228083+00:00"
+    },
+    {
+      "collection": "darshans",
+      "_id": "698f0669e7f715543a785169",
+      "slug": "divine-darshan-at-shri-shantadurga-temple-vipdarshan",
+      "field": "mapImage",
+      "originalValue": "https://i.postimg.cc/9Mq7MT3T/unnamed-(1).png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/darshans/divine-darshan-at-shri-shantadurga-temple-vipdarshan-970ab04f.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.228089+00:00"
+    },
+    {
+      "collection": "darshans",
+      "_id": "698f1e55e7f715543a78eb30",
+      "slug": "divine-darshan-at-sri-peddamma-thalli-temple-vipdarshan",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/RhkJK0B6/48000687-2757-4f82-9831-8429de5df7e0.jpg",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/darshans/divine-darshan-at-sri-peddamma-thalli-temple-vipdarshan-0dd63bb4.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.228096+00:00"
+    },
+    {
+      "collection": "darshans",
+      "_id": "698f1fece7f715543a78eee4",
+      "slug": "chilkur-balaji-temple-visa-balaji-vipdarshan",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/XvqdCqB3/Balaji1.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/darshans/chilkur-balaji-temple-visa-balaji-vipdarshan-dc85f86b.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.228104+00:00"
+    },
+    {
+      "collection": "darshans",
+      "_id": "6996eecfac9110bad18f4267",
+      "slug": "mansa-devi-temple-vipdarshan",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/90ns19Zb/Whisk-285ab29c0277e83b6ad410a80eec4ffcdr.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/darshans/mansa-devi-temple-vipdarshan-91cf414b.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.228111+00:00"
+    },
+    {
+      "collection": "darshans",
+      "_id": "6996eecfac9110bad18f4267",
+      "slug": "mansa-devi-temple-vipdarshan",
+      "field": "mapImage",
+      "originalValue": "https://i.postimg.cc/Bv05DzrY/IMG-6165.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/darshans/mansa-devi-temple-vipdarshan-8bf7d084.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.228116+00:00"
+    },
+    {
+      "collection": "darshans",
+      "_id": "699d2c0d2ba8172d1d4b69e9",
+      "slug": "rangji-temple-vipdarshan",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/MGKDXnQr/unnamed-(2).png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/darshans/rangji-temple-vipdarshan-5dd75e53.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.228121+00:00"
+    },
+    {
+      "collection": "darshans",
+      "_id": "699d2c0d2ba8172d1d4b69e9",
+      "slug": "rangji-temple-vipdarshan",
+      "field": "mapImage",
+      "originalValue": "https://i.postimg.cc/gjSdFX3d/unnamed-(6).png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/darshans/rangji-temple-vipdarshan-bc762006.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.228126+00:00"
+    },
+    {
+      "collection": "darshans",
+      "_id": "699d3a962ba8172d1d4c44a3",
+      "slug": "shahji-temple-vipdarshan",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/vHjFr6y2/unnamed-(7).png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/darshans/shahji-temple-vipdarshan-362d334a.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.228131+00:00"
+    },
+    {
+      "collection": "darshans",
+      "_id": "699d79692ba8172d1d4f42f9",
+      "slug": "divine-darshan-at-nathdwara-shrinathji-temple-vipdarshan",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/VkMwYyHL/unnamed-(15).png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/darshans/divine-darshan-at-nathdwara-shrinathji-temple-vipdarshan-a4c1bb59.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.228137+00:00"
+    },
+    {
+      "collection": "darshans",
+      "_id": "699ff21f74fb0103be16991a",
+      "slug": "divine-darshan-at-shree-krishna-janmabhoomi-vipdarshan",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/9QKpp9JT/krishan-darshan.jpg",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/darshans/divine-darshan-at-shree-krishna-janmabhoomi-vipdarshan-4d69f85e.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.228142+00:00"
+    },
+    {
+      "collection": "darshans",
+      "_id": "699ff21f74fb0103be16991a",
+      "slug": "divine-darshan-at-shree-krishna-janmabhoomi-vipdarshan",
+      "field": "mapImage",
+      "originalValue": "https://i.postimg.cc/Z5nwLJRD/a.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/darshans/divine-darshan-at-shree-krishna-janmabhoomi-vipdarshan-09abec5a.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.228147+00:00"
+    },
+    {
+      "collection": "temples",
+      "_id": "6972215506b0546215a0a2eb",
+      "slug": "sai-baba-mandir-temple",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/cLc6dvvb/67955e39-bdd1-43e8-9639-c108e6812fca.jpg",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/temples/sai-baba-mandir-temple-632b50a9.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.458098+00:00"
+    },
+    {
+      "collection": "temples",
+      "_id": "6980c8448e8f727d46eace5d",
+      "slug": "naina-devi-temple",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/T2zCRfC8/IMG-6415.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/temples/naina-devi-temple-6128de8a.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.458204+00:00"
+    },
+    {
+      "collection": "temples",
+      "_id": "698d5e807bce5fa781b311a0",
+      "slug": "sri-lakshmi-narasimha-swamy-temple",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/xTTrWzJn/19-a.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/temples/sri-lakshmi-narasimha-swamy-temple-835bac10.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.458219+00:00"
+    },
+    {
+      "collection": "temples",
+      "_id": "698dc9ace7f715543a6ff1f5",
+      "slug": "salasar-dham-temple",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/hPFsCnR7/salasardham.jpg",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/temples/salasar-dham-temple-21d11ab1.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.458229+00:00"
+    },
+    {
+      "collection": "temples",
+      "_id": "698ecd98e7f715543a754447",
+      "slug": "besakih-great-temple-the-mother-temple-of-bali-temple",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/yd1C5Ggr/Besakhi.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/darshans/besakih-great-temple-vipdarshan-fa015ccc.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.458238+00:00"
+    },
+    {
+      "collection": "temples",
+      "_id": "698eda97e7f715543a75cf5b",
+      "slug": "brihadeswara-temple-the-great-living-chola-marvel-temple",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/NMftz0LV/unnamed.jpg",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/darshans/brihadeswara-temple-vipdarshan-763d18f3.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.458248+00:00"
+    },
+    {
+      "collection": "temples",
+      "_id": "698ee9ede7f715543a76cc54",
+      "slug": "khatu-shyam-ji-temple-rajasthan-complete-guide-for-devotees-temple",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/Sx80KMwc/unnamed-(3).jpg",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/temples/khatu-shyam-ji-temple-rajasthan-complete-guide-for-devotees-temple-8b9a250a.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.458257+00:00"
+    },
+    {
+      "collection": "temples",
+      "_id": "698f108de7f715543a786e6e",
+      "slug": "sri-peddamma-thalli-temple",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/RhkJK0B6/48000687-2757-4f82-9831-8429de5df7e0.jpg",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/darshans/divine-darshan-at-sri-peddamma-thalli-temple-vipdarshan-0dd63bb4.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.458281+00:00"
+    },
+    {
+      "collection": "temples",
+      "_id": "698f1d19e7f715543a78dd52",
+      "slug": "chilkur-balaji-temple-visa-balaji-temple",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/yY0P1Dch/Balaji.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/temples/chilkur-balaji-temple-visa-balaji-temple-a218d2d1.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.458289+00:00"
+    },
+    {
+      "collection": "temples",
+      "_id": "69945c1c825bac7b57b1b330",
+      "slug": "nageshwar-jyotirlinga-temple",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/TYqqZg90/Whisk-071f156d964d023b27545e2474c65b1ddr.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/temples/nageshwar-jyotirlinga-temple-fea4052b.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.458296+00:00"
+    },
+    {
+      "collection": "temples",
+      "_id": "69945f62825bac7b57b1c962",
+      "slug": "sacred-darshan-at-pashupatinath-temple",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/4dB8c0Lx/qd-PO1Ve.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/temples/sacred-darshan-at-pashupatinath-temple-91db049e.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.458305+00:00"
+    },
+    {
+      "collection": "temples",
+      "_id": "69956bcb222b8bfc3e878caf",
+      "slug": "sacred-darshan-at-muktinath-temple",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/8zYf7mm1/Image-1.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/temples/sacred-darshan-at-muktinath-temple-b7fdea38.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.458313+00:00"
+    },
+    {
+      "collection": "temples",
+      "_id": "69994e0ab8a9346573b70f6a",
+      "slug": "manakamana-temple",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/rygmd9qx/Image-2.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/temples/manakamana-temple-53837932.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.458320+00:00"
+    },
+    {
+      "collection": "temples",
+      "_id": "699c52c32ba8172d1d49ec15",
+      "slug": "mata-janaki-temple",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/6qGXGgB5/IMG-2791.jpg",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/temples/mata-janaki-temple-8cecddf3.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.458328+00:00"
+    },
+    {
+      "collection": "temples",
+      "_id": "699d28772ba8172d1d4b5e3f",
+      "slug": "rangji-temple",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/BnH84Kgz/Whisk-490aee4f5f157fc879b4193409182bfbdr.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/temples/rangji-temple-e0efb4f9.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.458336+00:00"
+    },
+    {
+      "collection": "temples",
+      "_id": "699d33632ba8172d1d4bf6a1",
+      "slug": "shahji-temple",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/vHjFr6y2/unnamed-(7).png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/darshans/shahji-temple-vipdarshan-362d334a.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.458343+00:00"
+    },
+    {
+      "collection": "temples",
+      "_id": "699d40872ba8172d1d4d2ea7",
+      "slug": "madan-mohan-temple",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/CKKmKcBH/unnamed-(11).png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/temples/madan-mohan-temple-42c2fc98.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.458351+00:00"
+    },
+    {
+      "collection": "temples",
+      "_id": "699d76ce2ba8172d1d4f3ae6",
+      "slug": "nathdwara-shrinathji-temple",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/VkMwYyHL/unnamed-(15).png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/darshans/divine-darshan-at-nathdwara-shrinathji-temple-vipdarshan-a4c1bb59.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.458359+00:00"
+    },
+    {
+      "collection": "temples",
+      "_id": "699eb53f50a9dbd265120378",
+      "slug": "shri-radha-rani-temple",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/sg8nKFvG/a.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/temples/shri-radha-rani-temple-06707037.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.458367+00:00"
+    },
+    {
+      "collection": "temples",
+      "_id": "699ef9df74fb0103be12057e",
+      "slug": "gokul-chaurasi-khamba-temple",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/SRdTh0PZ/unnamed-(19).png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/temples/gokul-chaurasi-khamba-temple-d38f7947.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.458375+00:00"
+    },
+    {
+      "collection": "temples",
+      "_id": "699efba774fb0103be120991",
+      "slug": "nand-bhavan-temple-huranga-holi-temple",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/T117fNvZ/unnamed-(23).png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/temples/nand-bhavan-temple-huranga-holi-temple-2f889aef.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.458382+00:00"
+    },
+    {
+      "collection": "temples",
+      "_id": "699fecea74fb0103be155423",
+      "slug": "shree-krishna-janmabhoomi-temple",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/9QKpp9JT/krishan-darshan.jpg",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/darshans/divine-darshan-at-shree-krishna-janmabhoomi-vipdarshan-4d69f85e.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.458390+00:00"
+    },
+    {
+      "collection": "temples",
+      "_id": "699ff8cb74fb0103be17d677",
+      "slug": "prem-mandir-temple",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/x1LBm0F4/d.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/temples/prem-mandir-temple-0d457619.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.458398+00:00"
+    },
+    {
+      "collection": "temples",
+      "_id": "69a004a674fb0103be18a3e9",
+      "slug": "radha-raman-temple",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/SK7zPtgK/unnamed-(29).png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/temples/radha-raman-temple-70900f70.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.458405+00:00"
+    },
+    {
+      "collection": "temples",
+      "_id": "69a0069174fb0103be18cb54",
+      "slug": "govind-dev-ji-temple",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/7h7VfNxf/unnamed-(33).png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/temples/govind-dev-ji-temple-5c7acee4.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.458412+00:00"
+    },
+    {
+      "collection": "temples",
+      "_id": "69a008e044a152377a6ded8a",
+      "slug": "annavaram-sri-satyanarayana-swamy-temple",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/jjpvK9Tf/unnamed-(36).png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/temples/annavaram-sri-satyanarayana-swamy-temple-084c3d0c.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.458420+00:00"
+    },
+    {
+      "collection": "temples",
+      "_id": "69afdeaf574767cc4e50efb5",
+      "slug": "swarnakarahana-bairavar-temple",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/R0B0bwzq/c.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/temples/swarnakarahana-bairavar-temple-e06eb391.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.458428+00:00"
+    },
+    {
+      "collection": "temples",
+      "_id": "69b297a893fa855b5d51eec6",
+      "slug": "kanak-bhawan-sita-ram-royal-darbar-temple",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/P5ZNzZ8z/unnamed-(43).png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/temples/kanak-bhawan-sita-ram-royal-darbar-temple-f80cfedd.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.458436+00:00"
+    },
+    {
+      "collection": "temples",
+      "_id": "69b38d7ffdc1035e59412801",
+      "slug": "nageshwarnath-temple-ayodhya-temple",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/SRXvWdsP/unnamed-(44).png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/temples/nageshwarnath-temple-ayodhya-temple-f3345002.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.458444+00:00"
+    },
+    {
+      "collection": "temples",
+      "_id": "69b3c9acfdc1035e59446f98",
+      "slug": "guptar-ghat-ayodhya-temple",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/5tr95xSq/unnamed-(48).png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/temples/guptar-ghat-ayodhya-temple-79e97a21.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.458452+00:00"
+    },
+    {
+      "collection": "temples",
+      "_id": "69b3cb77fdc1035e59452b05",
+      "slug": "hanuman-garhi-temple-first-darshan-before-ram-lalla-temple",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/HnpCf2XX/unnamed-(52).png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/temples/hanuman-garhi-temple-first-darshan-before-ram-lalla-temple-58fc294f.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.458460+00:00"
+    },
+    {
+      "collection": "temples",
+      "_id": "69b3dca3fdc1035e594837ca",
+      "slug": "ram-mandir-odisha-temple",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/gjp5Bq1s/unnamed-(56).png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/temples/ram-mandir-odisha-temple-1377f373.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.458468+00:00"
+    },
+    {
+      "collection": "temples",
+      "_id": "69b3de13fdc1035e59485f48",
+      "slug": "sita-ramachandraswamy-temple-telangana-temple",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/GhL34k9Y/unnamed-(60).png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/temples/sita-ramachandraswamy-temple-telangana-temple-ffd1c2e0.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.458475+00:00"
+    },
+    {
+      "collection": "temples",
+      "_id": "69b3dfe5fdc1035e5948da9f",
+      "slug": "vontimitta-ram-mandir-a-sacred-abode-of-lord-rama-in-andhra-pradesh-temple",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/pdhzgNHN/unnamed-(10).jpg",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/temples/vontimitta-ram-mandir-a-sacred-abode-of-lord-rama-in-andhra-pradesh-temple-a6bd9bc1.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.458483+00:00"
+    },
+    {
+      "collection": "temples",
+      "_id": "69b3e173fdc1035e5948fab1",
+      "slug": "raghunath-temple-jammu-kashmir-temple",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/3wx0HsQM/unnamed-(67).png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/temples/raghunath-temple-jammu-kashmir-temple-15505f8a.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.458491+00:00"
+    },
+    {
+      "collection": "temples",
+      "_id": "69b79e0efdc1035e59581b0b",
+      "slug": "kalaram-temple-maharashtra-temple",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/15Bcp95Y/8137e4f2-307e-4c5c-9d73-49f5af2274d2.jpg",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/temples/kalaram-temple-maharashtra-temple-2b5d4711.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.458498+00:00"
+    },
+    {
+      "collection": "temples",
+      "_id": "69b7e59dfdc1035e595e042a",
+      "slug": "penchalakona-lakshmi-narasimha-swamy-temple",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/764Hk9xg/IMG-6405.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/temples/penchalakona-lakshmi-narasimha-swamy-temple-ea5cb12c.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.458505+00:00"
+    },
+    {
+      "collection": "temples",
+      "_id": "69b7f139fdc1035e595e4ac3",
+      "slug": "sri-malyadri-lakshmi-narasimha-swamy-temple",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/rwR6hH68/e084bc78-243e-458f-a0ea-cb8a40173426.jpg",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/temples/sri-malyadri-lakshmi-narasimha-swamy-temple-082f5184.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.458513+00:00"
+    },
+    {
+      "collection": "temples",
+      "_id": "69b90e4dfdc1035e596373c3",
+      "slug": "sri-varasiddhi-vinayaka-swamy-temple",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/QCc96xJV/7bdcd496-e7d6-48ea-861c-1e8362f741d8.jpg",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/temples/sri-varasiddhi-vinayaka-swamy-temple-a1c77d45.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.458521+00:00"
+    },
+    {
+      "collection": "temples",
+      "_id": "69ba702ffdc1035e596a4fcd",
+      "slug": "mata-tripura-sundari-temple-matabari-temple",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/0yKJKRLC/Tripura-1.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/temples/mata-tripura-sundari-temple-matabari-temple-98fef0cc.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.458529+00:00"
+    },
+    {
+      "collection": "temples",
+      "_id": "69bbc047fdc1035e59724086",
+      "slug": "shri-kalkaji-mandir-temple",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/vZF0QM1P/Kalkaji-1.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/temples/shri-kalkaji-mandir-temple-3081ac8c.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.458538+00:00"
+    },
+    {
+      "collection": "temples",
+      "_id": "69bbfef78725ca2623190a43",
+      "slug": "shri-kshetra-dharmasthala-temple",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/9XyWC6BJ/Screenshot-2026-03-19-163958.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/temples/shri-kshetra-dharmasthala-temple-6f37163c.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.458546+00:00"
+    },
+    {
+      "collection": "temples",
+      "_id": "69bc0f6e8725ca2623194d9a",
+      "slug": "kotilingala-temple",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/Gt9p2Jnx/Screenshot-2026-03-19-201738.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/temples/kotilingala-temple-2a4c6fe3.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.458554+00:00"
+    },
+    {
+      "collection": "temples",
+      "_id": "69bc1e058725ca2623197de0",
+      "slug": "sri-punyalingeswara-swamy-kshetram-temple",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/zGnpp4Vy/Screenshot-2026-03-19-211058.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/temples/sri-punyalingeswara-swamy-kshetram-temple-8c994006.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.458561+00:00"
+    },
+    {
+      "collection": "temples",
+      "_id": "69c0fb8928b7be09a4fa8cb2",
+      "slug": "sri-trikoteswara-swamy-temple",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/D0Yw04pq/Screenshot-2026-03-23-134448.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/temples/sri-trikoteswara-swamy-temple-1a68f602.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.458569+00:00"
+    },
+    {
+      "collection": "temples",
+      "_id": "69c1099d28b7be09a4fb3e36",
+      "slug": "jhandewalan-temple",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/6QDNTJXb/Screenshot-2026-03-23-144238.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/temples/jhandewalan-temple-4770afab.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.458597+00:00"
+    },
+    {
+      "collection": "temples",
+      "_id": "69c24f59ad4bbe24d9173d51",
+      "slug": "amaralingeswara-swamy-temple",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/2jLjw5KF/Screenshot-2026-03-24-131746.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/temples/amaralingeswara-swamy-temple-1e164e85.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.458606+00:00"
+    },
+    {
+      "collection": "temples",
+      "_id": "69c25d39ad4bbe24d917af54",
+      "slug": "sri-panakala-narasimha-swamy-temple",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/W4svrGdB/Screenshot-2026-03-24-145957.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/temples/sri-panakala-narasimha-swamy-temple-1ada3a79.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.458615+00:00"
+    },
+    {
+      "collection": "temples",
+      "_id": "69c26425ad4bbe24d91803d2",
+      "slug": "ekambareswarar-temple-temple",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/KzW05bYt/Screenshot-2026-03-24-153459.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/temples/ekambareswarar-temple-temple-f84e5704.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.458624+00:00"
+    },
+    {
+      "collection": "temples",
+      "_id": "69c4f2f3ef432eef9ac0369d",
+      "slug": "swarnakarshana-bhairavar-temple",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/L5PhSpDK/7f98e22e-3035-4f05-ac03-e2c057360633.jpg",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/temples/swarnakarshana-bhairavar-temple-3d2a8d9b.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.458632+00:00"
+    },
+    {
+      "collection": "temples",
+      "_id": "69ca31d732b3c0ab1e31f1d0",
+      "slug": "sri-male-mahadeshwara-swamy-temple",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/ZYN7D0rK/8f34dc29-291c-4908-87e1-f4c293b00302.jpg",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/temples/sri-male-mahadeshwara-swamy-temple-37690fa8.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.458643+00:00"
+    },
+    {
+      "collection": "temples",
+      "_id": "69ca8f9032b3c0ab1e35dcbf",
+      "slug": "sri-varaha-lakshmi-narasimha-swamy-temple",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/d0b2b1VP/IMG-20260330-WA0007.jpg",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/temples/sri-varaha-lakshmi-narasimha-swamy-temple-a0c5c382.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.458652+00:00"
+    },
+    {
+      "collection": "temples",
+      "_id": "69ca9ab332b3c0ab1e3633a2",
+      "slug": "linga-bhairavi-temple",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/MpcjzS4z/162f9af0-c776-4d08-8d8c-9548cbdec880.jpg",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/temples/linga-bhairavi-temple-bc4c12be.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.458660+00:00"
+    },
+    {
+      "collection": "temples",
+      "_id": "69cf56a64e9daea94165c1a6",
+      "slug": "neelkanth-mahadev-temple",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/T1HBKcpc/5da4a929-b98e-45f3-91fd-8a7fdcba1f64.jpg",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/temples/neelkanth-mahadev-temple-a8433d1d.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.458670+00:00"
+    },
+    {
+      "collection": "pujas",
+      "_id": "69a0426644a152377a71dbad",
+      "slug": "Khatu-Shyam-Ji-puja",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/1zRfCxzf/3f93d11d-44cd-4296-bd07-ba4d9d63f55a.jpg",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/pujas/khatu-shyam-ji-puja-cd43c2d6.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.551470+00:00"
+    },
+    {
+      "collection": "pujas",
+      "_id": "69a6b55b3bb15ebe11541b7b",
+      "slug": "Shri-Krishna-Janmabhoomi-puja",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/vmqjVfkL/a.jpg",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/pujas/shri-krishna-janmabhoomi-puja-1b597a7c.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.551508+00:00"
+    },
+    {
+      "collection": "pujas",
+      "_id": "69a6bc493bb15ebe1154500f",
+      "slug": "Prem-Mandir-puja",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/kXxtgdhf/a.jpg",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/pujas/prem-mandir-puja-689140a5.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.551520+00:00"
+    },
+    {
+      "collection": "pujas",
+      "_id": "69afe11d574767cc4e5105a8",
+      "slug": "swarnakarshana-bhairavar-maha-homam-puja",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/21r8bNxW/b.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/pujas/swarnakarshana-bhairavar-maha-homam-puja-7226ff8e.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.551531+00:00"
+    },
+    {
+      "collection": "pujas",
+      "_id": "69aff470c5c8e1c49437124b",
+      "slug": "Sri-Jogulamba-Chandi-Homam",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/Cd6LsCBY/b.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/pujas/sri-jogulamba-chandi-homam-0a9af951.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.551540+00:00"
+    },
+    {
+      "collection": "pujas",
+      "_id": "69b7ed79fdc1035e595e1281",
+      "slug": "Penchalakona-Lakshmi-Narasimha-swamy-Nithyakalyanotsavam",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/v83QJ5Cq/IMG-6406.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/pujas/penchalakona-lakshmi-narasimha-swamy-nithyakalyanotsavam-10f622e0.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.551550+00:00"
+    },
+    {
+      "collection": "pujas",
+      "_id": "69b8d60bfdc1035e5961086c",
+      "slug": "Santhanaprapthi-and-Jwala-Narasimha-Shanti-Puja-Malakonda",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/rwR6hH68/e084bc78-243e-458f-a0ea-cb8a40173426.jpg",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/temples/sri-malyadri-lakshmi-narasimha-swamy-temple-082f5184.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.551561+00:00"
+    },
+    {
+      "collection": "pujas",
+      "_id": "69b90faffdc1035e59637ddb",
+      "slug": "Sathya-Pramanam-Oath-of-Truth",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/htDzrnzq/e5a487c4-9435-4ce9-b1c0-0f0d6e334667.jpg",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/pujas/sathya-pramanam-oath-of-truth-e4fb4058.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.551570+00:00"
+    },
+    {
+      "collection": "pujas",
+      "_id": "69b9500afdc1035e59655c17",
+      "slug": "shri-naina-devi-ji-temple-bilaspur-himachal-pradesh",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/PrnzgK5W/IMG-6416.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/pujas/shri-naina-devi-ji-temple-bilaspur-himachal-pradesh-d471096d.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.551580+00:00"
+    },
+    {
+      "collection": "pujas",
+      "_id": "69ba8751fdc1035e596c11bd",
+      "slug": "shoroshi-tripura-sundari-shringar--akhanda-deep-puja",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/0yKJKRLC/Tripura-1.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/temples/mata-tripura-sundari-temple-matabari-temple-98fef0cc.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.551590+00:00"
+    },
+    {
+      "collection": "pujas",
+      "_id": "69bba23ffdc1035e59713792",
+      "slug": "rudrabhishek-puja",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/4NmJ6ntC/Trimbakeswar-1.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/pujas/rudrabhishek-puja-95179d3f.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.551601+00:00"
+    },
+    {
+      "collection": "pujas",
+      "_id": "69bbc46e8725ca262314aed7",
+      "slug": "kalkaji-mandir-puja",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/vZF0QM1P/Kalkaji-1.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/temples/shri-kalkaji-mandir-temple-3081ac8c.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.551611+00:00"
+    },
+    {
+      "collection": "pujas",
+      "_id": "69bc03088725ca2623191afd",
+      "slug": " dharmasthala-shata-rudrabhisheka-vip-darshan",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/RhDt4qfc/Screenshot-2026-03-19-190631.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/pujas/dharmasthala-shata-rudrabhisheka-vip-darshan-32847439.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.551624+00:00"
+    },
+    {
+      "collection": "pujas",
+      "_id": "69bc12198725ca2623195882",
+      "slug": " kotilingala-koteswara-swamy-abhisheka-vip-darshan",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/FsdRXZxW/Screenshot-2026-03-19-201747.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/pujas/kotilingala-koteswara-swamy-abhisheka-vip-darshan-57ae17b4.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.551634+00:00"
+    },
+    {
+      "collection": "pujas",
+      "_id": "69bc2efb8725ca26231a373d",
+      "slug": "dwadasa-jyotirlinga-abhishekam--vip-darshan",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/rsBCN9Tv/Screenshot-2026-03-19-211110.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/pujas/dwadasa-jyotirlinga-abhishekam-vip-darshan-0be26ccc.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.551644+00:00"
+    },
+    {
+      "collection": "pujas",
+      "_id": "69c0fee928b7be09a4fad063",
+      "slug": "kotappakonda-trikoteswara-swamy-rudrabhishekam-puja",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/D0Yw04pq/Screenshot-2026-03-23-134448.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/temples/sri-trikoteswara-swamy-temple-1a68f602.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.551653+00:00"
+    },
+    {
+      "collection": "pujas",
+      "_id": "69c10cee28b7be09a4fb5354",
+      "slug": "jhandewalan-temple-puja",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/6QDNTJXb/Screenshot-2026-03-23-144238.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/temples/jhandewalan-temple-4770afab.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.551663+00:00"
+    },
+    {
+      "collection": "pujas",
+      "_id": "69c25eeaad4bbe24d917c6e1",
+      "slug": "panakala-lakshmi-narasimha-swamy-temple-puja",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/XJJ61nkp/Screenshot-2026-03-24-150010.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/pujas/panakala-lakshmi-narasimha-swamy-temple-puja-b7dde12b.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.551674+00:00"
+    },
+    {
+      "collection": "pujas",
+      "_id": "69c265c9ad4bbe24d9180ee7",
+      "slug": "ekambareswarar-temple-puja-kanchipuram",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/NG3csqxc/Screenshot-2026-03-24-153507.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/pujas/ekambareswarar-temple-puja-kanchipuram-90e392ef.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.551683+00:00"
+    },
+    {
+      "collection": "pujas",
+      "_id": "69c3cff5ca476fbd626a5354",
+      "slug": "badrinath-maha-abhishek-puja-vip-darshan-booking",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/NLhKZVkY/448e9e25-2c07-4565-b90c-33597230b327.jpg",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/pujas/badrinath-maha-abhishek-puja-vip-darshan-booking-39a0ad15.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.551693+00:00"
+    },
+    {
+      "collection": "pujas",
+      "_id": "69c639e7ef432eef9acb2948",
+      "slug": "sri-jogulamba-chandi-homam--vip-darshan",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/5t81m53C/4837b027-0107-4b0b-8ea4-40fc7d1d4937.jpg",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/pujas/sri-jogulamba-chandi-homam-vip-darshan-53df326c.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.551702+00:00"
+    },
+    {
+      "collection": "pujas",
+      "_id": "69c678e3ef432eef9acd6cbc",
+      "slug": "yadadri-sudarshana-narasimha-homam",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/htD52bPD/3bab58ae-004d-43e7-a58e-2612a7743504.jpg",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/pujas/yadadri-sudarshana-narasimha-homam-4a273b9b.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.551711+00:00"
+    },
+    {
+      "collection": "pujas",
+      "_id": "69ca36f532b3c0ab1e323f38",
+      "slug": "Ganga-Pujan-and-Bhagirathi-Shila-Abhishek",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/RV6f4bMd/Whisk-e79b54ee007ee85a2404f431a35f796cdr.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/pujas/ganga-pujan-and-bhagirathi-shila-abhishek-92de3e4e.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.551722+00:00"
+    },
+    {
+      "collection": "pujas",
+      "_id": "69ca376232b3c0ab1e325d33",
+      "slug": "mm-hills-maharudrabhisheka-seva",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/TPS0tX1d/e4db9464-f8bf-4a25-ba14-a9a2c3b14a58.jpg",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/pujas/mm-hills-maharudrabhisheka-seva-0f282945.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.551732+00:00"
+    },
+    {
+      "collection": "pujas",
+      "_id": "69ca924b32b3c0ab1e35f886",
+      "slug": "simhachalam-nijaroopa-darshan-chandanotsavam",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/FHq3SRc3/IMG-20260330-WA0008.jpg",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/pujas/simhachalam-nijaroopa-darshan-chandanotsavam-4eedcabb.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.551742+00:00"
+    },
+    {
+      "collection": "pujas",
+      "_id": "69ca9d1432b3c0ab1e3646d8",
+      "slug": "linga-bhairavi-devi-abhishekam-puja",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/MpcjzS4z/162f9af0-c776-4d08-8d8c-9548cbdec880.jpg",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/temples/linga-bhairavi-temple-bc4c12be.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.551753+00:00"
+    },
+    {
+      "collection": "pujas",
+      "_id": "69cf59864e9daea94165e97b",
+      "slug": "neelkanth-mahadev-maha-rudrabhishek-puja-vip-darshan",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/ydGT9pyF/463ba71e-45b2-40ad-a575-e7b7a9fe640c.jpg",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/pujas/neelkanth-mahadev-maha-rudrabhishek-puja-vip-darshan-9e714a0b.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.551763+00:00"
+    },
+    {
+      "collection": "prasadams",
+      "_id": "698f0ebfe7f715543a786658",
+      "slug": "prasad-at-brihadeeswarar-temple-prasadam",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/x121Pnyn/unnamed-(2).jpg",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/prasadams/prasad-at-brihadeeswarar-temple-prasadam-9bda0073.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.608138+00:00"
+    },
+    {
+      "collection": "prasadams",
+      "_id": "698f262ae7f715543a795693",
+      "slug": "sri-peddamma-thalli-prasad--prasadam",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/RhkJK0B6/48000687-2757-4f82-9831-8429de5df7e0.jpg",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/darshans/divine-darshan-at-sri-peddamma-thalli-temple-vipdarshan-0dd63bb4.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.608172+00:00"
+    },
+    {
+      "collection": "prasadams",
+      "_id": "6994609b825bac7b57b1d3fe",
+      "slug": "somnath-mahaprasad-magas-ladoo-prasadam",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/2jGr58CQ/IMG-6140.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/prasadams/somnath-mahaprasad-magas-ladoo-prasadam-3beba8a6.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.608184+00:00"
+    },
+    {
+      "collection": "prasadams",
+      "_id": "6994670a825bac7b57b2e932",
+      "slug": "nageshwar-mahadev-ladoo--bhasma-prasadam",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/G2CmMHFh/Whisk-29689192a4e8718b28043f80996ac72edr.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/prasadams/nageshwar-mahadev-ladoo-bhasma-prasadam-77ce3f06.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.608194+00:00"
+    },
+    {
+      "collection": "prasadams",
+      "_id": "699d2cf12ba8172d1d4b7233",
+      "slug": "rangji-temple-prasadam",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/0Q0mhW2s/Whisk-03d5dac6f396062b5f64e327e611935fdr.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/prasadams/rangji-temple-prasadam-195f3ca5.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.608204+00:00"
+    },
+    {
+      "collection": "prasadams",
+      "_id": "699d3b912ba8172d1d4c581d",
+      "slug": "chhappan-bhog-shahi-malpua",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/vHjFr6y2/unnamed-(7).png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/darshans/shahji-temple-vipdarshan-362d334a.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.608214+00:00"
+    },
+    {
+      "collection": "prasadams",
+      "_id": "69a6b12b3bb15ebe11540789",
+      "slug": "divine-mahaprasadam-of-shri-krishna-janmabhoomi-prasadam",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/VL6MkM18/a.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/prasadams/divine-mahaprasadam-of-shri-krishna-janmabhoomi-prasadam-cc6fb65f.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.608223+00:00"
+    },
+    {
+      "collection": "prasadams",
+      "_id": "69a6b7d13bb15ebe11542e04",
+      "slug": "prem-mandir-peda--ladoo-braj-mahaprasadam-prasadam",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/7PnHWYCX/a.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/prasadams/prem-mandir-peda-ladoo-braj-mahaprasadam-prasadam-0d457619.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.608232+00:00"
+    },
+    {
+      "collection": "prasadams",
+      "_id": "69afed0dc5c8e1c494369cbf",
+      "slug": "swarna-akarshana-bhairavar-maha-prasadam",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/9QQ87pKb/WHISK.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/prasadams/swarna-akarshana-bhairavar-maha-prasadam-5ff485f6.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.608242+00:00"
+    },
+    {
+      "collection": "prasadams",
+      "_id": "69b7ee30fdc1035e595e2621",
+      "slug": "penchalakona-lakshmi-narasimha-swamy-temple-prasadam",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/v83QJ5Cq/IMG-6406.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/pujas/penchalakona-lakshmi-narasimha-swamy-nithyakalyanotsavam-10f622e0.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.608251+00:00"
+    },
+    {
+      "collection": "prasadams",
+      "_id": "69b8eed6fdc1035e5961df60",
+      "slug": "sacred-laddu-and-pulihora-tamarind-rice-note-devotees-also-traditionally-prepare-sweet-pongal-chakkara-pongali-as-a-personal-offering-at-the-temple-premises-prasadam",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/rwR6hH68/e084bc78-243e-458f-a0ea-cb8a40173426.jpg",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/temples/sri-malyadri-lakshmi-narasimha-swamy-temple-082f5184.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.608260+00:00"
+    },
+    {
+      "collection": "prasadams",
+      "_id": "69b910cefdc1035e5963947b",
+      "slug": "the-primary-and-most-sought-after-prasadam-is-the-kanipakam-laddu-additionally-the-temple-is-famous-for-its-chakkara-pongali-sweet-pongal-and-the-sacred-theertham-holy-water-from-the-perennial-well-prasadam",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/htDzrnzq/e5a487c4-9435-4ce9-b1c0-0f0d6e334667.jpg",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/pujas/sathya-pramanam-oath-of-truth-e4fb4058.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.608270+00:00"
+    },
+    {
+      "collection": "prasadams",
+      "_id": "69b95165fdc1035e59656b0f",
+      "slug": "the-sacred-offering-at-this-shakti-peeth-is-primarily-known-as-mata-ka-bhog-or-naina-devi-bhog-prasad-prasadam",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/PrnzgK5W/IMG-6416.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/pujas/shri-naina-devi-ji-temple-bilaspur-himachal-pradesh-d471096d.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.608281+00:00"
+    },
+    {
+      "collection": "prasadams",
+      "_id": "69bba4e8fdc1035e59715ef3",
+      "slug": "trimbakeshwar-divya-prasadam",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/Y0VBnfgh/Trimbakeswar-3.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/prasadams/trimbakeshwar-divya-prasadam-53f4c541.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.608290+00:00"
+    },
+    {
+      "collection": "prasadams",
+      "_id": "69bbced08725ca262314f484",
+      "slug": "maa-kalka-bhog-prasadam",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/SRYGhtkV/Kalkaji-2.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/prasadams/maa-kalka-bhog-prasadam-8187a69f.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.608299+00:00"
+    },
+    {
+      "collection": "prasadams",
+      "_id": "69bc04c18725ca2623192ab4",
+      "slug": "the-primary-offerings-at-the-temple-are-annaprasadam-the-holy-meal-and-the-take-home-panchakhajaya-dry-sweet-prasadam",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/SNH9P2mb/Screenshot-2026-03-19-190658.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/prasadams/the-primary-offerings-at-the-temple-are-annaprasadam-the-holy-meal-and-the-take-home-panchakhajaya-dry-sweet-prasadam-1fd3c792.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.608308+00:00"
+    },
+    {
+      "collection": "prasadams",
+      "_id": "69bc13e28725ca26231965fb",
+      "slug": "laddu-prasadam--pulihora--prasadam",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/5t1NvMMb/Screenshot-2026-03-19-201721.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/prasadams/laddu-prasadam-pulihora-prasadam-cfc4f1bb.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.608317+00:00"
+    },
+    {
+      "collection": "prasadams",
+      "_id": "69bc30fb8725ca26231a42a6",
+      "slug": "punya-prasadam-pulihora--daddojanam-prasadam",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/rFg5mcRM/Screenshot-2026-03-19-211137.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/prasadams/punya-prasadam-pulihora-daddojanam-prasadam-b68936a7.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.608327+00:00"
+    },
+    {
+      "collection": "prasadams",
+      "_id": "69c100d628b7be09a4fadd91",
+      "slug": "sri-trikoteswara-swamy-laddu-prasadam",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/1XWrzMZ4/Screenshot-2026-03-23-134614.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/prasadams/sri-trikoteswara-swamy-laddu-prasadam-aa763035.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.608344+00:00"
+    },
+    {
+      "collection": "prasadams",
+      "_id": "69c2144cf757fce286d3ee6d",
+      "slug": "mata-jhandewali-bhog-prasad-prasadam",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/5yy5rGH1/Screenshot-2026-03-23-144248.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/prasadams/mata-jhandewali-bhog-prasad-prasadam-61551397.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.608354+00:00"
+    },
+    {
+      "collection": "prasadams",
+      "_id": "69c25773ad4bbe24d917777e",
+      "slug": "the-most-sought-after-sacred-offerings-are-the-laddu-prasadam-and-the-pulihora-tamarind-rice-additionally-the-temple-provides-anandam-prasadam-free-annadanam-meal-to-all-visiting-devotees-prasadam",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/2jLjw5KF/Screenshot-2026-03-24-131746.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/temples/amaralingeswara-swamy-temple-1e164e85.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.608364+00:00"
+    },
+    {
+      "collection": "prasadams",
+      "_id": "69c25ff8ad4bbe24d917d85b",
+      "slug": "panakam-sacred-jaggery-drink-prasadam",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/MpmGhKVz/Screenshot-2026-03-24-150031.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/prasadams/panakam-sacred-jaggery-drink-prasadam-2f11a588.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.608375+00:00"
+    },
+    {
+      "collection": "prasadams",
+      "_id": "69c266e7ad4bbe24d9181c56",
+      "slug": "the-most-revered-offering-here-is-the-prithvi-lingam-neivedyam-typically-featuring-the-kanchipuram-kovil-idli-and-ladduboondi-distributed-to-devotees-prasadam",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/qvLVxtV9/Screenshot-2026-03-24-153517.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/prasadams/the-most-revered-offering-here-is-the-prithvi-lingam-neivedyam-typically-featuring-the-kanchipuram-kovil-idli-and-ladduboondi-distributed-to-devotees-prasadam-8b109833.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.608384+00:00"
+    },
+    {
+      "collection": "prasadams",
+      "_id": "69c3d213ca476fbd626a5b7a",
+      "slug": "the-most-revered-offering-is-the-van-tulsi--chana-prasad-holy-basil-and-raw-gram-along-with-the-royal-kesar-bhat-saffron-rice-prasadam",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/yY9jWC50/b090e00d-bd7c-4fd8-bf3a-2a4b5fbd0a6c.jpg",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/prasadams/the-most-revered-offering-is-the-van-tulsi-chana-prasad-holy-basil-and-raw-gram-along-with-the-royal-kesar-bhat-saffron-rice-prasadam-d6dd6e7b.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.608393+00:00"
+    },
+    {
+      "collection": "prasadams",
+      "_id": "69c4f707ef432eef9ac066c0",
+      "slug": "the-primary-sacred-offering-is-the-swarna-akarshana-bhairavar-maha-prasadam-which-typically-includes-panakam-jaggery-based-elixir-and-urad-dal-vadai-black-lentil-fritters-prasadam",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/sxFkZdPD/image2.jpg",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/prasadams/the-primary-sacred-offering-is-the-swarna-akarshana-bhairavar-maha-prasadam-which-typically-includes-panakam-jaggery-based-elixir-and-urad-dal-vadai-black-lentil-fritters-prasadam-2bc10db8.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.608403+00:00"
+    },
+    {
+      "collection": "prasadams",
+      "_id": "69c67a9aef432eef9acd80c7",
+      "slug": "yadadri-laddu-prasadam-also-highly-sought-after-yadadri-pulihora-prasadam",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/kGWppTbw/6bd4af20-351a-4455-a4f8-ae244361f55c.jpg",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/prasadams/yadadri-laddu-prasadam-also-highly-sought-after-yadadri-pulihora-prasadam-a3a5e8cd.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.608413+00:00"
+    },
+    {
+      "collection": "prasadams",
+      "_id": "69ca39c032b3c0ab1e326c21",
+      "slug": "the-most-sought-after-takeaway-offering-is-the-mm-hills-laddu-additionally-the-temple-is-famous-for-its-daily-anna-dasoha-free-meal-service-prasadam",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/wj4QBdhD/14cccd05-cdbb-4d19-b9f9-49604b47a19e.jpg",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/prasadams/the-most-sought-after-takeaway-offering-is-the-mm-hills-laddu-additionally-the-temple-is-famous-for-its-daily-anna-dasoha-free-meal-service-prasadam-c11e4fef.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.608422+00:00"
+    },
+    {
+      "collection": "prasadams",
+      "_id": "69ca3b0a32b3c0ab1e327941",
+      "slug": "ganga-mahaprasad-or-panchmewa-prasad-prasadam",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/v8tgMg6Q/prasad.jpg",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/prasadams/ganga-mahaprasad-or-panchmewa-prasad-prasadam-3359a153.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.608432+00:00"
+    },
+    {
+      "collection": "prasadams",
+      "_id": "69ca941032b3c0ab1e3605f9",
+      "slug": "the-most-sought-after-offerings-are-the-simhachalam-laddu-and-the-iconic-pulihora-tamarind-rice-prasadam",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/XYZynbh4/IMG-20260330-WA0010.jpg",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/prasadams/the-most-sought-after-offerings-are-the-simhachalam-laddu-and-the-iconic-pulihora-tamarind-rice-prasadam-b4e4c84f.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.608441+00:00"
+    },
+    {
+      "collection": "prasadams",
+      "_id": "69cf5bf34e9daea9416630da",
+      "slug": "the-most-traditional-and-sacred-offering-is-the-neelkanth-maha-prasad-dry-fruit-mishri--panchamrit-and-bael-patra-wood-apple-leaves-prasadam",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/VLrV7nS1/76d4ccb2-f038-4b44-b609-31c28b26906a.jpg",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/prasadams/the-most-traditional-and-sacred-offering-is-the-neelkanth-maha-prasad-dry-fruit-mishri-panchamrit-and-bael-patra-wood-apple-leaves-prasadam-16f199c6.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.608450+00:00"
+    },
+    {
+      "collection": "chadhavas",
+      "_id": "698f0f1ce7f715543a786a21",
+      "slug": "chadawa-offerings-at-brihadeeswarar-temple-chadhava",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/x121Pnyn/unnamed-(2).jpg",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/prasadams/prasad-at-brihadeeswarar-temple-prasadam-9bda0073.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.658702+00:00"
+    },
+    {
+      "collection": "chadhavas",
+      "_id": "698f227de7f715543a790512",
+      "slug": "pradakshina-and-coconut-samarpana-chadhava",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/yY0P1Dch/Balaji.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/temples/chilkur-balaji-temple-visa-balaji-temple-a218d2d1.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.658732+00:00"
+    },
+    {
+      "collection": "chadhavas",
+      "_id": "698f24c4e7f715543a7943c8",
+      "slug": "vodi-biyyam--shakaambari-offering-chadhava",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/43vrhhMK/Whisk-5b2f7696ea4f7378b9b410522f6e432adr.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/chadhava/vodi-biyyam-shakaambari-offering-chadhava-9a94f0ab.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.658744+00:00"
+    },
+    {
+      "collection": "chadhavas",
+      "_id": "69944e56825bac7b57b14b6b",
+      "slug": "shri-ram-lalla-virajman-chadawa--arpan-chadhava",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/Rh72HqzR/IMG-6139.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/chadhava/shri-ram-lalla-virajman-chadawa-arpan-chadhava-dfbcf8f5.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.658754+00:00"
+    },
+    {
+      "collection": "chadhavas",
+      "_id": "699461e9825bac7b57b1ee75",
+      "slug": "shri-somnath-mahadev-divine-chadawa--pujan-chadhava",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/2jGr58CQ/IMG-6140.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/prasadams/somnath-mahaprasad-magas-ladoo-prasadam-3beba8a6.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.658763+00:00"
+    },
+    {
+      "collection": "chadhavas",
+      "_id": "69946c4a825bac7b57b31190",
+      "slug": "sri-nageshwar-jyotirlinga-chadawa--raksha-arpan-chadhava",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/QxjPHpfs/Whisk-d7a80b45d1e107bbf5b48af5185f0068dr.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/chadhava/sri-nageshwar-jyotirlinga-chadawa-raksha-arpan-chadhava-021ba091.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.658772+00:00"
+    },
+    {
+      "collection": "chadhavas",
+      "_id": "699470ea222b8bfc3e853ace",
+      "slug": "kashi-vishwanath-mahadev-chadawa--jalabhishek-chadhava",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/NFqbXrmr/Whisk-391d8d9db5a36feb0644747cb05dd92cdr.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/chadhava/kashi-vishwanath-mahadev-chadawa-jalabhishek-chadhava-40f32780.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.658781+00:00"
+    },
+    {
+      "collection": "chadhavas",
+      "_id": "69949a3c222b8bfc3e85c742",
+      "slug": "sri-jagannath-mahaprabhu-chadawa--mahaprasad-seva-chadhava",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/8kB4n4vR/Whisk-a34cf8442599f3a820d46c8c07cbe29bdr.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/chadhava/sri-jagannath-mahaprabhu-chadawa-mahaprasad-seva-chadhava-93ad189a.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.658790+00:00"
+    },
+    {
+      "collection": "chadhavas",
+      "_id": "699d2eea2ba8172d1d4b7b30",
+      "slug": "sri-rangji-divine-chadawa--sharanagati-offering-chadhava",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/MGKDXnQr/unnamed-(2).png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/darshans/rangji-temple-vipdarshan-5dd75e53.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.658800+00:00"
+    },
+    {
+      "collection": "chadhavas",
+      "_id": "699d3c902ba8172d1d4c703d",
+      "slug": "sri-chhote-radha-raman-shahji-divine-chadawa-chadhava",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/vHjFr6y2/unnamed-(7).png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/darshans/shahji-temple-vipdarshan-362d334a.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.658808+00:00"
+    },
+    {
+      "collection": "chadhavas",
+      "_id": "69a6b3903bb15ebe115415c3",
+      "slug": "shree-krishna-janmabhoomi-chadawa--makhan-bhog-offering-chadhava",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/vmqjVfkL/a.jpg",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/pujas/shri-krishna-janmabhoomi-puja-1b597a7c.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.658818+00:00"
+    },
+    {
+      "collection": "chadhavas",
+      "_id": "69a6b9733bb15ebe11543889",
+      "slug": "sri-radha-krishna-prem-chadawa--shringar-seva-chadhava",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/7PnHWYCX/a.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/prasadams/prem-mandir-peda-ladoo-braj-mahaprasadam-prasadam-0d457619.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.658832+00:00"
+    },
+    {
+      "collection": "chadhavas",
+      "_id": "69b7ef42fdc1035e595e3604",
+      "slug": "sri-penusila-lakshmi-narasimha-swamy-kalyanotsavam--abhisheka-seva-chadhava",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/v83QJ5Cq/IMG-6406.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/pujas/penchalakona-lakshmi-narasimha-swamy-nithyakalyanotsavam-10f622e0.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.658841+00:00"
+    },
+    {
+      "collection": "chadhavas",
+      "_id": "69ba90c1fdc1035e596c2e6f",
+      "slug": "maa-tripureshwari-shringar--maha-bhog-seva-chadhava",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/YCBtR5vQ/Tripura-4.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/chadhava/maa-tripureshwari-shringar-maha-bhog-seva-chadhava-c62114d3.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.658852+00:00"
+    },
+    {
+      "collection": "chadhavas",
+      "_id": "69bbc8b38725ca262314cf1a",
+      "slug": "maa-kalka-shringar--bhog-seva-inclusive-of-priority-darshan-chadhava",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/tgMjvYTn/Screenshot-2026-03-19-145039.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/chadhava/maa-kalka-shringar-bhog-seva-inclusive-of-priority-darshan-chadhava-2717da72.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.658862+00:00"
+    },
+    {
+      "collection": "chadhavas",
+      "_id": "69bbd61c8725ca2623167118",
+      "slug": "shri-trimbakeshwar-mahakalyan-chadhawa--abhishek-seva-chadhava",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/Y0VBnfgh/Trimbakeswar-3.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/prasadams/trimbakeshwar-divya-prasadam-53f4c541.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.658871+00:00"
+    },
+    {
+      "collection": "chadhavas",
+      "_id": "69bc0a308725ca2623193272",
+      "slug": "shree-manjunatha-swamy-rudrabhisheka--annadana-seva-chadhava",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/RhDt4qfc/Screenshot-2026-03-19-190631.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/pujas/dharmasthala-shata-rudrabhisheka-vip-darshan-32847439.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.658880+00:00"
+    },
+    {
+      "collection": "chadhavas",
+      "_id": "69bc16358725ca26231971d1",
+      "slug": "sri-koteswara-siddeshwara-swamy-abhishek--shivalinga-pratista-seva-chadhava",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/Yq5SrWn1/Screenshot-2026-03-19-201706.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/chadhava/sri-koteswara-siddeshwara-swamy-abhishek-shivalinga-pratista-seva-chadhava-5da036ab.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.658889+00:00"
+    },
+    {
+      "collection": "chadhavas",
+      "_id": "69bc33748725ca26231a559d",
+      "slug": "sri-punyalingeswara-swamy-dwadasha-jyothirlinga-archana--annadhanam-seva-chadhava",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/28C4r36W/Screenshot-2026-03-19-211121.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/chadhava/sri-punyalingeswara-swamy-dwadasha-jyothirlinga-archana-annadhanam-seva-chadhava-3f1746ac.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.658898+00:00"
+    },
+    {
+      "collection": "chadhavas",
+      "_id": "69c102c428b7be09a4faf43f",
+      "slug": "moolavirat-abhishekam--nitya-archana-seva-chadhava",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/5tw5zfV1/Screenshot-2026-03-23-134625.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/chadhava/moolavirat-abhishekam-nitya-archana-seva-chadhava-8d47db4e.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.658907+00:00"
+    },
+    {
+      "collection": "chadhavas",
+      "_id": "69c217acf757fce286d408d9",
+      "slug": "maa-jhandewali-aadi-shakti-shringar--bhog-seva-chadhava",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/Pxr1LcQp/Screenshot-2026-03-23-144306.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/chadhava/maa-jhandewali-aadi-shakti-shringar-bhog-seva-chadhava-d0f3e2b4.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.658917+00:00"
+    },
+    {
+      "collection": "chadhavas",
+      "_id": "69c258e7ad4bbe24d917849f",
+      "slug": "sri-amaralingeswara-swamy-maha-rudrabhishekam--vip-darshan-seva-chadhava",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/cJJ0813B/Screenshot-2026-03-24-131755.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/chadhava/sri-amaralingeswara-swamy-maha-rudrabhishekam-vip-darshan-seva-chadhava-4152c8d7.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.658926+00:00"
+    },
+    {
+      "collection": "chadhavas",
+      "_id": "69c2618ead4bbe24d917e6cb",
+      "slug": "nitya-panakala-nivedana--shanti-archana-chadhava",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/W4svrGdB/Screenshot-2026-03-24-145957.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/temples/sri-panakala-narasimha-swamy-temple-1ada3a79.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.658935+00:00"
+    },
+    {
+      "collection": "chadhavas",
+      "_id": "69c2681aad4bbe24d91824a8",
+      "slug": "prithvi-lingam-abhishekam--annadhanam-seva-chadhava",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/bJZ7P3D8/Prithvi-Lingam-1.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/chadhava/prithvi-lingam-abhishekam-annadhanam-seva-chadhava-608a2e91.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.658944+00:00"
+    },
+    {
+      "collection": "chadhavas",
+      "_id": "69c3d36eca476fbd626a7b24",
+      "slug": "badrinath-maha-abhishek--shringar-seva-royal-morning-offering-chadhava",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/ZnhDfYv7/67dbed35-b54b-440f-90e3-57d0ff47303f.jpg",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/chadhava/badrinath-maha-abhishek-shringar-seva-royal-morning-offering-chadhava-9720cebe.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.658953+00:00"
+    },
+    {
+      "collection": "chadhavas",
+      "_id": "69c4f99aef432eef9ac09671",
+      "slug": "Maha-Swarnakarshana-Bhairavar-Homam-&-Dhanakarshana-Puja",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/vTfdPHYS/image1.jpg",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/chadhava/maha-swarnakarshana-bhairavar-homam-dhanakarshana-puja-7f202fac.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.658962+00:00"
+    },
+    {
+      "collection": "chadhavas",
+      "_id": "69c63c40ef432eef9acb78f0",
+      "slug": "jogulamba-devi-abhishekam--kumkuma-archana-seva-chadhava",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/c1FWTLQD/1849694d-ebe9-458c-8d4a-1178d830fab7.jpg",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/chadhava/jogulamba-devi-abhishekam-kumkuma-archana-seva-chadhava-d0649fd3.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.658971+00:00"
+    },
+    {
+      "collection": "chadhavas",
+      "_id": "69c67fa7ef432eef9acdb28e",
+      "slug": "yadadri-nitya-kainkaryam--archana-seva-chadhava",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/6pYV6Qmv/129d22d0-d3e6-47b7-bfbf-8b3dc973e73b.jpg",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/chadhava/yadadri-nitya-kainkaryam-archana-seva-chadhava-4eb83f57.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.658980+00:00"
+    },
+    {
+      "collection": "chadhavas",
+      "_id": "69ca3dd732b3c0ab1e32d77c",
+      "slug": "maa-ganga-divya-abhishekam--samarpana-seva-chadhava",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/RV6f4bMd/Whisk-e79b54ee007ee85a2404f431a35f796cdr.png",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/pujas/ganga-pujan-and-bhagirathi-shila-abhishek-92de3e4e.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.658989+00:00"
+    },
+    {
+      "collection": "chadhavas",
+      "_id": "69ca5ee132b3c0ab1e33a177",
+      "slug": "sri-male-mahadeshwara-rudrabhisheka--kamsaale-kanike-seva-chadhava",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/ZYPPdN80/ef5012cd-7205-4ae5-9726-25d0d88549b6.jpg",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/chadhava/sri-male-mahadeshwara-rudrabhisheka-kamsaale-kanike-seva-chadhava-e177a6ce.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.658998+00:00"
+    },
+    {
+      "collection": "chadhavas",
+      "_id": "69ca97b332b3c0ab1e3624c1",
+      "slug": "sri-varaha-lakshmi-narasimha-swamy-nitya-kalyanam--nijaroopa-darshan-seva-chadhava",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/gcNwRjF1/IMG-20260330-WA0011.jpg",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/chadhava/sri-varaha-lakshmi-narasimha-swamy-nitya-kalyanam-nijaroopa-darshan-seva-chadhava-a4e2a9a9.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.659007+00:00"
+    },
+    {
+      "collection": "chadhavas",
+      "_id": "69ca9f5732b3c0ab1e365498",
+      "slug": "devi-prasadam-linga-bhairavi-sacred-offering-chadhava",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/tg3JgCNc/4684082d-50f5-4632-8c5b-38d58fd0112f.jpg",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/chadhava/devi-prasadam-linga-bhairavi-sacred-offering-chadhava-fe5c4fc1.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.659017+00:00"
+    },
+    {
+      "collection": "ssr_fallback",
+      "_id": "darshanFallbacks.ts:L2055",
+      "slug": "divine-darshan-at-shree-krishna-janmabhoomi-vipdarshan",
+      "field": "image",
+      "originalValue": "https://i.postimg.cc/9QKpp9JT/krishan-darshan.jpg",
+      "replacementValue": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/darshans/divine-darshan-at-shree-krishna-janmabhoomi-vipdarshan-4d69f85e.webp",
+      "backupTimestamp": "2026-09-29T08:40:42.729322+00:00"
+    }
+  ]
+}

@@ -4,6 +4,8 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { CheckCircle2 } from "lucide-react";
+import { toast } from "sonner";
+import { isValidPhoneNumber, isValidEmail } from "@/utils/validation";
 
 interface LeadFormProps {
     triggerText?: string;
@@ -16,14 +18,45 @@ const LeadForm = ({ triggerText = "Plan This Yatra", title = "Plan Your Journey"
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [isSuccess, setIsSuccess] = useState(false);
 
+    const [formData, setFormData] = useState({
+        name: "",
+        phone: "",
+        email: "",
+        message: ""
+    });
+
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
+
+        const trimmedName = formData.name.trim();
+        if (!trimmedName) {
+            toast.error("Please enter your full name.");
+            return;
+        }
+
+        if (!isValidPhoneNumber(formData.phone, true)) {
+            toast.error("Please enter a valid phone number.");
+            return;
+        }
+
+        if (!isValidEmail(formData.email, false)) {
+            toast.error("Please enter a valid email address.");
+            return;
+        }
+
+        const trimmedMessage = formData.message.trim();
+        if (trimmedMessage.length > 500) {
+            toast.error("Requirements must not exceed 500 characters.");
+            return;
+        }
+
         setIsSubmitting(true);
 
         // Simulate API call
         setTimeout(() => {
             setIsSubmitting(false);
             setIsSuccess(true);
+            setFormData({ name: "", phone: "", email: "", message: "" });
             // Reset after 3 seconds
             setTimeout(() => {
                 setIsOpen(false);
@@ -50,16 +83,44 @@ const LeadForm = ({ triggerText = "Plan This Yatra", title = "Plan Your Journey"
                         </DialogHeader>
                         <form onSubmit={handleSubmit} className="space-y-4 mt-4">
                             <div className="space-y-2">
-                                <label htmlFor="name" className="text-sm font-medium text-stone-700">Full Name</label>
-                                <Input id="name" required placeholder="Enter your name" />
+                                <label htmlFor="lead-name" className="text-sm font-medium text-stone-700">Full Name *</label>
+                                <Input
+                                    id="lead-name"
+                                    required
+                                    placeholder="Enter your name"
+                                    value={formData.name}
+                                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                                />
                             </div>
                             <div className="space-y-2">
-                                <label htmlFor="phone" className="text-sm font-medium text-stone-700">Phone Number</label>
-                                <Input id="phone" type="tel" required placeholder="+91 98765 43210" />
+                                <label htmlFor="lead-phone" className="text-sm font-medium text-stone-700">Phone Number *</label>
+                                <Input
+                                    id="lead-phone"
+                                    type="tel"
+                                    required
+                                    placeholder="+91 98765 43210"
+                                    value={formData.phone}
+                                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                                />
                             </div>
                             <div className="space-y-2">
-                                <label htmlFor="message" className="text-sm font-medium text-stone-700">Requirements (Optional)</label>
-                                <Textarea id="message" placeholder="No. of people, travel dates, etc." />
+                                <label htmlFor="lead-email" className="text-sm font-medium text-stone-700">Email (Optional)</label>
+                                <Input
+                                    id="lead-email"
+                                    type="email"
+                                    placeholder="name@example.com"
+                                    value={formData.email}
+                                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                                />
+                            </div>
+                            <div className="space-y-2">
+                                <label htmlFor="lead-message" className="text-sm font-medium text-stone-700">Requirements (Optional)</label>
+                                <Textarea
+                                    id="lead-message"
+                                    placeholder="No. of people, travel dates, etc."
+                                    value={formData.message}
+                                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                                />
                             </div>
                             <Button type="submit" className="w-full bg-orange-600 hover:bg-orange-700 text-white font-bold" disabled={isSubmitting}>
                                 {isSubmitting ? "Submitting..." : "Request Call Back"}

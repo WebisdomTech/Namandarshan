@@ -1,4 +1,4 @@
-import SEO from "@/components/SEO";
+﻿import SEO from "@/components/SEO";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { Link } from "react-router-dom";
@@ -62,7 +62,7 @@ const LathmarHoliBlog = () => {
                 title="Lathmar Holi Barsana 2026 Darshan Travel Planning Guide"
                 description="Discover what makes Lathmar Holi in Barsana unique with this complete guide. Learn temple darshan tips, crowd insights, travel routes, and planning advice to attend Radha Rani Temple celebrations smoothly and experience one of Braj’s most powerful spiritual Holi festivals."
                 keywords="Lathmar Holi Barsana, Barsana Holi 2026, Radha Rani Temple darshan, Braj Holi festival, Barsana travel guide, Mathura Holi, Nandgaon Barsana Holi, Holi pilgrimage planning"
-                image="/assets/blog4.jpg" // Using blog4 as asked
+                image="/assets/blog4.webp" // Using blog4 as asked
             />
             <Helmet>
                 <script type="application/ld+json">
@@ -122,7 +122,7 @@ const LathmarHoliBlog = () => {
 
                                 <div className="w-full h-auto">
                                     <img
-                                        src="/assets/blog4.jpg"
+                                        src="/assets/blog4.webp"
                                         alt="Lathmar Holi Celebration in Barsana"
                                         className="w-full h-auto object-cover"
                                     />
@@ -138,7 +138,7 @@ const LathmarHoliBlog = () => {
                                     </p>
                                     <div className="mt-4 mb-8">
                                         <img
-                                            src="/assets/blog5.jpg"
+                                            src="/assets/blog5.webp"
                                             alt="Lathmar Holi Festival Colors"
                                             className="w-full h-auto rounded-xl shadow-md object-cover"
                                         />

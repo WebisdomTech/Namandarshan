@@ -288,6 +288,23 @@ const TempleDetails = () => {
     ? `${routeWithoutHash}&tab=${targetSection}`
     : `${routeWithoutHash}?tab=${targetSection}`;
 
+  // National / Domestic Contextual CTA resolution
+  const isInternational = Boolean(temple?.seoKeywords?.toLowerCase().includes("international"));
+  const ctaTitle = temple?.ctaTitle?.trim() || "";
+  const ctaText = temple?.ctaText?.trim() || "";
+  const ctaDescription = temple?.ctaDescription?.trim() || "";
+  const rawContextualCtaLink = temple?.ctaLink?.trim() || temple?.darshan_cta_url?.trim() || "";
+  const normalizedContextualCtaLink = getNormalizedRoute(rawContextualCtaLink);
+  const contextualCtaRoute = normalizedContextualCtaLink || `/darshan/${mappedSlug}`;
+
+  const isSafeCtaUrl = (url: string) => {
+    if (!url) return false;
+    const trimmed = url.trim().toLowerCase();
+    return !trimmed.startsWith("javascript:") && !trimmed.startsWith("data:") && !trimmed.startsWith("vbscript:");
+  };
+
+  const hasConfiguredCta = !isInternational && (ctaTitle.length > 0 || ctaText.length > 0) && isSafeCtaUrl(contextualCtaRoute);
+
   if (loading) return <div className="min-h-screen flex items-center justify-center">Loading...</div>;
   if (!temple) {
     return <NotFound />;
@@ -572,6 +589,45 @@ const TempleDetails = () => {
                 </div>
               )}
 
+              {/* National / Domestic Temple Contextual CTA */}
+              {hasConfiguredCta && (
+                <div className="mt-12 mb-12 p-6 md:p-8 rounded-2xl border border-orange-200/70 bg-gradient-to-br from-orange-50/70 via-amber-50/40 to-white shadow-sm">
+                  {ctaTitle && (
+                    <h3 className="font-display text-2xl md:text-3xl font-bold text-gray-900 mb-3 tracking-tight">
+                      {ctaTitle}
+                    </h3>
+                  )}
+                  {ctaDescription && (
+                    <p className="text-muted-foreground text-base md:text-lg leading-relaxed mb-6 max-w-2xl">
+                      {ctaDescription}
+                    </p>
+                  )}
+                  <div>
+                    {contextualCtaRoute.startsWith("/") ? (
+                      <Link to={contextualCtaRoute}>
+                        <Button
+                          size="lg"
+                          className="bg-orange-600 hover:bg-orange-700 text-white rounded-xl px-6 py-3.5 font-semibold shadow-md inline-flex items-center gap-2 group transition-all"
+                        >
+                          <span>{ctaText || ctaTitle || "Plan Darshan"}</span>
+                          <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                        </Button>
+                      </Link>
+                    ) : (
+                      <a href={contextualCtaRoute} target="_blank" rel="noopener noreferrer">
+                        <Button
+                          size="lg"
+                          className="bg-orange-600 hover:bg-orange-700 text-white rounded-xl px-6 py-3.5 font-semibold shadow-md inline-flex items-center gap-2 group transition-all"
+                        >
+                          <span>{ctaText || ctaTitle || "Plan Darshan"}</span>
+                          <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                        </Button>
+                      </a>
+                    )}
+                  </div>
+                </div>
+              )}
+
               {temple.faqs && temple.faqs.length > 0 && (
                 <div className="mt-12 mb-12">
                   <div className="flex items-center gap-4 mb-8">
@@ -728,9 +784,16 @@ const TempleDetails = () => {
                       <h2 className="font-semibold">
                         Notable Events
                       </h2>
-                      <p className="text-sm text-muted-foreground">
-                        {temple.notableEvents}
-                      </p>
+                      {isHtml(temple.notableEvents) ? (
+                        <RichTextRenderer
+                          content={temple.notableEvents}
+                          className="text-sm text-muted-foreground"
+                        />
+                      ) : (
+                        <p className="text-sm text-muted-foreground">
+                          {temple.notableEvents}
+                        </p>
+                      )}
                     </div>
                   </div>
                 )}
@@ -740,14 +803,21 @@ const TempleDetails = () => {
                     <MapPin className="w-5 h-5 text-primary mt-1" />
                     <div className="w-full">
                       <h2 className="font-semibold mb-1">How to Reach the Temple</h2>
-                      <div className="text-sm text-muted-foreground space-y-2">
-                        {temple.connectivity
-                          .split("\n")
-                          .map(
-                            (line: string, index: number) =>
-                              line.trim() && <p key={index}>{line}</p>,
-                          )}
-                      </div>
+                      {isHtml(temple.connectivity) ? (
+                        <RichTextRenderer
+                          content={temple.connectivity}
+                          className="text-sm text-muted-foreground"
+                        />
+                      ) : (
+                        <div className="text-sm text-muted-foreground space-y-2">
+                          {temple.connectivity
+                            .split("\n")
+                            .map(
+                              (line: string, index: number) =>
+                                line.trim() && <p key={index}>{line}</p>,
+                            )}
+                        </div>
+                      )}
                     </div>
                   </div>
                 )}

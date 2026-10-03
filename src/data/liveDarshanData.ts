@@ -1,4 +1,4 @@
-
+﻿
 export interface LiveChannel {
     slug: string;
     name: string;
@@ -23,7 +23,7 @@ export const liveChannels: LiveChannel[] = [
         location: "Ayodhya, Uttar Pradesh",
         videoUrl: "https://www.youtube.com/embed/xBwfbsv3WjU?si=4BgjGc2yh0CaFchI",
         status: "Live Now",
-        customImage: "/assets/ram_mandir_live.png",
+        customImage: "/assets/ram_mandir_live.webp",
         description: "Experience the divine presence of Maryada Purushottam Prabhu Shri Ram. The Ram Janmabhoomi Teerth Kshetra in Ayodhya is the birthplace of Lord Ram, bringing millions of devotees together in prayer and devotion.",
         witnessPoints: [
             "Mangala, Bhog & Shringar Aarti",
@@ -170,7 +170,7 @@ export const liveChannels: LiveChannel[] = [
         location: "Salasar, Rajasthan",
         videoUrl: "https://www.youtube.com/embed/Fj7gVWKPQ0M",
         status: "Live Now",
-        customImage: "/assets/salasar-sarkar.jpg",
+        customImage: "/assets/salasar-sarkar.webp",
         description: "Salasar Hanuman Temple is a religious place for devotees of Hanuman. It is located in the town of Salasar, on National Highway 65 near Sujangarh in Churu district, Rajasthan, India.",
         witnessPoints: [
             "Hanuman Chalisa Path",
@@ -242,7 +242,7 @@ export const liveChannels: LiveChannel[] = [
         location: "Kedarnath, Uttarakhand",
         videoUrl: "https://www.youtube.com/embed/H1OJ9l3x1EE",
         status: "Live Now",
-        customImage: "/assets/kedarnath.jpg",
+        customImage: "/assets/kedarnath.webp",
         description: "Kedarnath Temple is a Hindu temple dedicated to the Hindu God Shiva. The temple is located on the Garhwal Himalayan range near the Mandakini river, in the state of Uttarakhand, India.",
         witnessPoints: [
             "Morning Shiva Puja",

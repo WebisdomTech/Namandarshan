@@ -1,4 +1,4 @@
-import Header from "@/components/layout/Header";
+﻿import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import { Link } from "react-router-dom";
@@ -40,7 +40,7 @@ const GokulChhadimarHoliBlog = () => {
             <SEO
                 title="Chhadimar Holi Gokul 2026 Darshan Travel Guide Tips"
                 description="Plan your visit to Chhadimar Holi 2026 in Gokul with this complete travel and darshan guide. Learn temple entry tips, crowd advice, timing, and routes to attend Bal Krishna Holi celebrations smoothly and experience the peaceful conclusion of Braj Holi with proper preparation."
-                image="/assets/blog12.jpg"
+                image="/assets/blog12.webp"
                 keywords={[
                     "Chhadimar Holi Gokul",
                     "Gokul Holi 2026",
@@ -101,7 +101,7 @@ const GokulChhadimarHoliBlog = () => {
 
                                 {/* Hero Image */}
                                 <div className="sticky top-40 md:top-48 lg:top-52">
-                                    <img src="/assets/blog12.jpg" alt="Chhadimar Holi Celebration in Gokul" className="w-full h-auto" />
+                                    <img src="/assets/blog12.webp" alt="Chhadimar Holi Celebration in Gokul" className="w-full h-auto" />
                                 </div>
 
                                 {/* Content */}

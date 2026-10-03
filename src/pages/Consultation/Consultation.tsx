@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { getApiUrl } from "@/utils/api";
+import { isValidPhoneNumber, isValidEmail, isValidText } from "@/utils/validation";
 
 const Consultation = () => {
     const navigate = useNavigate();
@@ -22,14 +23,40 @@ const Consultation = () => {
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
+
+        if (!formData.fullName.trim()) {
+            toast.error("Please enter your full name.");
+            return;
+        }
+
+        if (!isValidPhoneNumber(formData.whatsappNumber, true)) {
+            toast.error("Please enter a valid WhatsApp contact number (7-15 digits).");
+            return;
+        }
+
+        if (!isValidEmail(formData.email, false)) {
+            toast.error("Please enter a valid email address.");
+            return;
+        }
+
+        if (!formData.preferredDate) {
+            toast.error("Please select a preferred date.");
+            return;
+        }
+
+        if (!isValidText(formData.specialRequest, 1000)) {
+            toast.error("Special request cannot exceed 1000 characters.");
+            return;
+        }
+
         setIsLoading(true);
 
         const bookingData = {
-            fullName: formData.fullName,
-            whatsappNumber: formData.whatsappNumber,
-            email: formData.email,
+            fullName: formData.fullName.trim(),
+            whatsappNumber: formData.whatsappNumber.trim(),
+            email: formData.email.trim(),
             preferredDate: formData.preferredDate,
-            specialRequest: formData.specialRequest
+            specialRequest: formData.specialRequest.trim()
         };
 
         // Log the properly formatted JSON as requested
@@ -116,15 +143,14 @@ const Consultation = () => {
                             </div>
 
                             <div className="space-y-1">
-                                <label htmlFor="email" className="text-sm font-semibold text-stone-600 ml-1">Email / ईमेल *</label>
+                                <label htmlFor="email" className="text-sm font-semibold text-stone-600 ml-1">Email / ईमेल (Optional)</label>
                                 <Input
                                     id="email"
                                     type="email"
-                                    placeholder="Email Address"
+                                    placeholder="Email Address (Optional)"
                                     value={formData.email}
                                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                                     className="h-12 border-stone-200 rounded-xl focus:border-orange-500 focus:ring-orange-500 text-base"
-                                    required
                                 />
                             </div>
 
@@ -133,6 +159,7 @@ const Consultation = () => {
                                 <Input
                                     id="date"
                                     type="date"
+                                    min={new Date().toISOString().split('T')[0]}
                                     value={formData.preferredDate}
                                     onChange={(e) => setFormData({ ...formData, preferredDate: e.target.value })}
                                     className={`h-12 border-stone-200 rounded-xl focus:border-orange-500 focus:ring-orange-500 text-base ${!formData.preferredDate ? 'text-stone-400' : 'text-stone-900'}`}

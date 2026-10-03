@@ -54,6 +54,57 @@ const STATIC_PAGES: SearchResult[] = [
     { title: "News & Events", url: "/news-events", category: "Page" },
 ];
 
+// In-memory caches to prevent redundant network flooding
+const searchResultsCache = new Map<string, SearchResult[]>();
+
+let cachedCatalog: {
+    darshan: any[];
+    temples: any[];
+    prasadam: any[];
+    chadhava: any[];
+    pujas: any[];
+} | null = null;
+let catalogFetchPromise: Promise<NonNullable<typeof cachedCatalog>> | null = null;
+
+const loadCatalog = async (): Promise<NonNullable<typeof cachedCatalog>> => {
+    if (cachedCatalog) return cachedCatalog;
+    if (!catalogFetchPromise) {
+        catalogFetchPromise = (async () => {
+            const [darshanRes, templeRes, prasadamRes, chadhavaRes, pujaRes] = await Promise.allSettled([
+                fetch(getApiUrl('/api/darshan')).then(res => res.json()),
+                fetch(getApiUrl('/api/temples')).then(res => res.json()),
+                fetch(getApiUrl('/api/prasadams')).then(res => res.json()).catch(() => fetch(getApiUrl('/api/prasadam')).then(r => r.json())),
+                fetch(getApiUrl('/api/chadhava')).then(res => res.json()),
+                fetch(getApiUrl('/api/pujas')).then(res => res.json())
+            ]);
+
+            const getArray = (res: PromiseSettledResult<any>) => {
+                if (res.status === 'fulfilled') {
+                    if (Array.isArray(res.value)) return res.value;
+                    if (Array.isArray(res.value?.data)) return res.value.data;
+                }
+                return [];
+            };
+
+            const data = {
+                darshan: getArray(darshanRes),
+                temples: getArray(templeRes),
+                prasadam: getArray(prasadamRes),
+                chadhava: getArray(chadhavaRes),
+                pujas: getArray(pujaRes)
+            };
+
+            if (data.darshan.length > 0 || data.temples.length > 0 || data.chadhava.length > 0) {
+                cachedCatalog = data;
+            }
+            return data;
+        })().finally(() => {
+            catalogFetchPromise = null;
+        });
+    }
+    return catalogFetchPromise;
+};
+
 const GlobalSearch = ({ className, placeholder = "Search city, package, panditji..." }: { className?: string, placeholder?: string }) => {
     const [query, setQuery] = useState("");
     const [results, setResults] = useState<SearchResult[]>([]);
@@ -74,68 +125,106 @@ const GlobalSearch = ({ className, placeholder = "Search city, package, panditji
     }, [wrapperRef]);
 
     useEffect(() => {
-        const fetchResults = async () => {
-            if (query.length < 2) {
-                setResults([]);
-                return;
-            }
+        const trimmed = query.trim().toLowerCase();
+        if (trimmed.length < 2) {
+            setResults([]);
+            setIsLoading(false);
+            return;
+        }
 
+        // Return immediately if results for this exact query are already cached
+        if (searchResultsCache.has(trimmed)) {
+            setResults(searchResultsCache.get(trimmed)!);
+            setIsOpen(true);
+            setIsLoading(false);
+            return;
+        }
+
+        const abortController = new AbortController();
+
+        const fetchResults = async () => {
             setIsLoading(true);
             setIsOpen(true);
 
             try {
-                // 1. Filter Static Pages
+                // 1. Filter Static Pages (instant)
                 const staticResults = STATIC_PAGES.filter(page =>
-                    page.title.toLowerCase().includes(query.toLowerCase())
+                    page.title.toLowerCase().includes(trimmed)
                 );
 
-                // 2. Fetch Dynamic Data in Parallel
-                // We use Promise.allSettled so one failure doesn't break everything
-                const [darshanRes, templeRes, prasadamRes, chadhavaRes] = await Promise.allSettled([
-                    fetch(getApiUrl('/api/darshan')).then(res => res.json()),
-                    fetch(getApiUrl('/api/temples')).then(res => res.json()),
-                    fetch(getApiUrl('/api/prasadam')).then(res => res.json()),
-                    fetch(getApiUrl('/api/chadhava')).then(res => res.json())
-                ]);
+                // 2. Try Backend Search API first (Point 3: /api/search)
+                try {
+                    const serverRes = await fetch(getApiUrl(`/api/search?q=${encodeURIComponent(trimmed)}`), {
+                        signal: abortController.signal
+                    });
+                    if (serverRes.ok) {
+                        const serverData = await serverRes.json();
+                        if (Array.isArray(serverData)) {
+                            const combined = [...staticResults, ...serverData];
+                            searchResultsCache.set(trimmed, combined);
+                            if (!abortController.signal.aborted) {
+                                setResults(combined);
+                                setIsLoading(false);
+                            }
+                            return;
+                        }
+                    }
+                } catch (apiErr: any) {
+                    if (apiErr.name === 'AbortError') return;
+                    // Fall back to client catalog search if backend /api/search isn't deployed yet
+                }
+
+                if (abortController.signal.aborted) return;
+
+                // 3. Fallback: Search using in-memory cached catalog (Point 1: Caching)
+                const catalog = await loadCatalog();
+                if (abortController.signal.aborted) return;
 
                 const dynamicResults: SearchResult[] = [];
-
-                // Helper to process results
-                const processItems = (result: PromiseSettledResult<any>, category: string, urlPrefix: string) => {
-                    if (result.status === 'fulfilled' && Array.isArray(result.value)) {
-                        result.value.forEach((item: any) => {
-                            if (item.name?.toLowerCase().includes(query.toLowerCase()) ||
-                                item.location?.toLowerCase().includes(query.toLowerCase())) {
-                                dynamicResults.push({
-                                    title: item.name,
-                                    url: `${urlPrefix}/${item.slug || item.id}`,
-                                    category: category
-                                });
-                            }
-                        });
-                    }
+                const processItems = (items: any[], category: string, urlPrefix: string) => {
+                    items.forEach((item: any) => {
+                        const name = (item.name || item.title || '').toLowerCase();
+                        const location = (item.location || item.templeName || item.temple || '').toLowerCase();
+                        if (name.includes(trimmed) || location.includes(trimmed)) {
+                            dynamicResults.push({
+                                title: item.name || item.title,
+                                url: `${urlPrefix}/${item.slug || item.id}`,
+                                category: category
+                            });
+                        }
+                    });
                 };
 
-                processItems(darshanRes, "Darshan", "/darshan");
-                processItems(templeRes, "Temple", "/temples");
-                processItems(prasadamRes, "Prasadam", "/prasadam");
-                processItems(chadhavaRes, "Chadhava", "/chadhava");
+                processItems(catalog.darshan, "Darshan", "/darshan");
+                processItems(catalog.temples, "Temple", "/temples");
+                processItems(catalog.prasadam, "Prasadam", "/prasadam");
+                processItems(catalog.chadhava, "Chadhava", "/chadhava");
+                processItems(catalog.pujas, "Puja", "/puja");
 
-                // Combine results
-                setResults([...staticResults, ...dynamicResults]);
-            } catch (error) {
+                const combined = [...staticResults, ...dynamicResults];
+                searchResultsCache.set(trimmed, combined);
+
+                if (!abortController.signal.aborted) {
+                    setResults(combined);
+                }
+            } catch (error: any) {
+                if (error.name === 'AbortError') return;
                 console.error("Search error:", error);
-                // Fallback to just static results on error
                 setResults(STATIC_PAGES.filter(page =>
-                    page.title.toLowerCase().includes(query.toLowerCase())
+                    page.title.toLowerCase().includes(trimmed)
                 ));
             } finally {
-                setIsLoading(false);
+                if (!abortController.signal.aborted) {
+                    setIsLoading(false);
+                }
             }
         };
 
-        const timeoutId = setTimeout(fetchResults, 300); // Debounce
-        return () => clearTimeout(timeoutId);
+        const timeoutId = setTimeout(fetchResults, 300); // 300ms debounce
+        return () => {
+            clearTimeout(timeoutId);
+            abortController.abort(); // Point 2: Cancel pending search if user types again
+        };
     }, [query]);
 
     const handleSelect = (url: string) => {

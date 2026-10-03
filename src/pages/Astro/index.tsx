@@ -8,7 +8,7 @@ import { ShareGuide } from "@/components/common/ShareGuide";
 import AstroBookingModal from "@/components/booking/AstroBookingModal";
 import BlogSidebar from "@/components/astro/BlogSidebar";
 import { ShieldCheck, UserCheck, FileText, Lock, ScrollText, Briefcase, Heart, Star, ChevronDown, ChevronUp, Volume2, VolumeX, ArrowRight } from "lucide-react";
-import panditjiImage from "../../assets/panditji.jpg";
+import panditjiImage from "../../assets/panditji.webp";
 
 
 
@@ -199,13 +199,16 @@ const Astro = () => {
                                         <div className="relative w-64 h-64 md:w-72 md:h-72 lg:w-80 lg:h-80 rounded-full border-8 border-white/10 overflow-hidden shadow-2xl shrink-0 group">
                                             <video
                                                 ref={videoRef}
-                                                src="/assets/Moving_Wheel_Video_Ready.mp4"
                                                 autoPlay
                                                 loop
                                                 muted={isMuted}
                                                 playsInline
+                                                preload="none"
                                                 className="w-full h-full object-cover scale-105"
-                                            />
+                                            >
+                                                <source src="/assets/Moving_Wheel_Video_Ready.webm" type="video/webm" />
+                                                <source src="/assets/Moving_Wheel_Video_Ready.mp4" type="video/mp4" />
+                                            </video>
                                             <button
                                                 onClick={() => setIsMuted(!isMuted)}
                                                 className="absolute bottom-6 right-6 p-3 bg-black/60 backdrop-blur-md text-white rounded-full hover:bg-orange-600 transition-all z-20 shadow-lg opacity-0 group-hover:opacity-100"

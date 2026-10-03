@@ -3,6 +3,7 @@ import { BirthDetails } from "@/lib/kundali/kundali";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
+import { isValidEmail } from "@/utils/validation";
 
 // All Indian states + major UTs — sorted by region
 const POPULAR_CITIES = [
@@ -123,6 +124,7 @@ export default function BirthDetailsForm({ onGenerate }: BirthDetailsFormProps) 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!name || !date || !time || !lat || !lng) return;
+    if (!isValidEmail(email, false)) return;
     onGenerate({
       name,
       date,
@@ -291,15 +293,14 @@ export default function BirthDetailsForm({ onGenerate }: BirthDetailsFormProps) 
       <div className="grid grid-cols-2 gap-4">
         <div className="space-y-2">
           <Label htmlFor="email" className="text-sm font-display tracking-wider uppercase text-muted-foreground">
-            Email Address <span className="font-devanagari text-primary/60 normal-case tracking-normal">· ईमेल</span>
+            Email Address (Optional) <span className="font-devanagari text-primary/60 normal-case tracking-normal">· ईमेल</span>
           </Label>
           <Input
             id="email"
             type="email"
             value={email}
             onChange={e => setEmail(e.target.value)}
-            placeholder="For receiving report"
-            required
+            placeholder="For receiving report (optional)"
             className="bg-secondary border-border focus:border-primary focus:ring-primary/20"
           />
         </div>

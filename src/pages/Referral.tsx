@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+﻿import { useState, useRef } from "react";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { Button } from "@/components/ui/button";
@@ -10,6 +10,7 @@ import { Gift, ArrowRight, Heart, ShieldCheck, Flame, MapPin, Users, Check, Copy
 import { ShareGuide } from "@/components/common/ShareGuide";
 import RevealOnScroll from "@/components/ui/RevealOnScroll";
 import { getApiUrl } from "@/utils/api";
+import { isValidEmail } from "@/utils/validation";
 import { Loader2 } from "lucide-react";
 import SEO from "@/components/SEO";
 import namanLogo from "@/assets/naman.webp";
@@ -77,7 +78,7 @@ const Referral = () => {
             return null;
         }
 
-        if (!userEmail || !userEmail.includes('@')) {
+        if (!isValidEmail(userEmail, false)) {
             toast.error("Please enter a valid email address");
             return null;
         }
@@ -111,7 +112,7 @@ const Referral = () => {
             
             // Fallback: Generate a deterministic referral code based on the email address
             // This ensures the same email gets the same code even in local/demo mode
-            const emailHash = userEmail.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0);
+            const emailHash = (userEmail || referrerName).split('').reduce((acc, char) => acc + char.charCodeAt(0), 0);
             const seed = (emailHash % 10000).toString().padStart(4, '0');
             const deterministicCode = `NAMAN-${referrerName.substring(0, 3).toUpperCase()}${seed}`;
             
@@ -291,7 +292,7 @@ const Referral = () => {
                             <div className="flex-1 w-full max-w-xl hidden lg:block">
                                 <div className="relative rounded-[2.5rem] overflow-hidden shadow-2xl border-8 border-white animate-fade-in-up">
                                     <img 
-                                        src="/assets/referral/family_puja.png" 
+                                        src="/assets/referral/family_puja.webp" 
                                         alt="Family performing Puja" 
                                         className="w-full h-auto object-cover transform transition-transform duration-1000 hover:scale-105"
                                     />
@@ -325,7 +326,7 @@ const Referral = () => {
                                         <div key={idx} className="flex gap-5 p-6 rounded-[24px] bg-white shadow-sm border border-stone-100 hover:border-saffron hover:shadow-xl hover:shadow-saffron/10 transition-all duration-500 group animate-divine-bob relative overflow-hidden" style={{ animationDelay: `${idx * 150}ms` }}>
                                             {point.title === "Elderly Support" && (
                                                 <div className="absolute inset-0 opacity-5 group-hover:opacity-10 transition-opacity">
-                                                    <img src="/assets/referral/elderly_couple.png" alt="" className="w-full h-full object-cover" />
+                                                    <img src="/assets/referral/elderly_couple.webp" alt="" className="w-full h-full object-cover" />
                                                 </div>
                                             )}
                                             <div className="shrink-0 w-14 h-14 rounded-2xl bg-gradient-to-br from-saffron to-gold shadow-lg shadow-saffron/30 flex items-center justify-center text-white group-hover:scale-110 transition-transform duration-500 relative z-10">
@@ -345,7 +346,7 @@ const Referral = () => {
                                     <div className="relative w-full h-full flex items-center justify-center">
                                         {/* Pure Clear Image */}
                                         <div className="absolute inset-0 overflow-hidden">
-                                            <img src="/assets/referral/young_devotee.png" alt="Devotees" className="w-full h-full object-cover" />
+                                            <img src="/assets/referral/young_devotee.webp" alt="Devotees" className="w-full h-full object-cover" />
                                         </div>
 
                                     </div>
@@ -470,7 +471,7 @@ const Referral = () => {
                                     <RevealOnScroll key={idx} className="flex-1 min-w-[320px] max-w-[450px] bg-white rounded-[48px] shadow-[0_20px_60px_rgba(0,0,0,0.05)] border-2 border-stone-100 hover:border-saffron hover:shadow-2xl hover:shadow-saffron/15 hover:-translate-y-4 transition-all duration-700 transform-gpu group relative overflow-hidden">
                                         <div className="h-48 overflow-hidden relative">
                                             <img 
-                                                src={reward.title === "Prasadam Seva" ? "/assets/referral/prasadam_joy.png" : "/assets/referral/chadhava_seva.png"} 
+                                                src={reward.title === "Prasadam Seva" ? "/assets/referral/prasadam_joy.webp" : "/assets/referral/chadhava_seva.webp"} 
                                                 alt={reward.title}
                                                 className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                                             />
@@ -556,13 +557,13 @@ const Referral = () => {
                                             </div>
                                         </div>
                                         <div className="space-y-4">
-                                            <Label htmlFor="userEmail" className="text-stone-700 font-black text-sm uppercase tracking-widest pl-2">Email Address</Label>
+                                            <Label htmlFor="userEmail" className="text-stone-700 font-black text-sm uppercase tracking-widest pl-2">Email Address (Optional)</Label>
                                             <div className="relative group">
                                                 <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-6 h-6 text-stone-300 group-focus-within:text-saffron transition-colors" />
                                                 <Input
                                                     id="userEmail"
                                                     type="email"
-                                                    placeholder="Enter your email"
+                                                    placeholder="Enter your email (optional)"
                                                     value={userEmail}
                                                     onChange={(e) => setUserEmail(e.target.value)}
                                                     className="pl-14 h-16 rounded-2xl border-2 border-stone-100 focus:border-saffron focus:ring-4 focus:ring-saffron/10 text-lg font-medium transition-all shadow-sm"

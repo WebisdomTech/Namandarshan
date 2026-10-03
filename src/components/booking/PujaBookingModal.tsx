@@ -11,6 +11,7 @@ import { Loader2 } from "lucide-react";
 import { getApiUrl } from "@/utils/api";
 import { useAuth } from "@/context/AuthContext";
 import { useFormAbandonmentTracker } from "@/hooks/useFormAbandonmentTracker";
+import { isValidPhoneNumber, isValidEmail, isValidInteger } from "@/utils/validation";
 
 interface PujaBookingModalProps {
     isOpen: boolean;
@@ -26,7 +27,14 @@ const PujaBookingModal = ({ isOpen, onClose, mode, bookingType = "Individual", p
     const navigate = useNavigate();
     const [isLoading, setIsLoading] = useState(false);
 
-    const [formData, setFormData] = useState({
+    const [formData, setFormData] = useState<{
+        name: string;
+        email: string;
+        mobile: string;
+        date: string;
+        persons: number | string;
+        message: string;
+    }>({
         name: "",
         email: "",
         mobile: "",
@@ -73,6 +81,40 @@ const PujaBookingModal = ({ isOpen, onClose, mode, bookingType = "Individual", p
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
+
+        const trimmedName = formData.name.trim();
+        if (!trimmedName) {
+            toast.error("Please enter your full name.");
+            return;
+        }
+
+        if (!isValidEmail(formData.email, false)) {
+            toast.error("Please enter a valid email address.");
+            return;
+        }
+
+        if (!isValidPhoneNumber(formData.mobile, true)) {
+            toast.error("Please enter a valid WhatsApp / phone number.");
+            return;
+        }
+
+        if (!formData.date) {
+            toast.error("Please select a preferred date.");
+            return;
+        }
+
+        if (!isValidInteger(formData.persons, { required: true, min: 1, max: 10 })) {
+            toast.error("Please enter a valid number of persons (between 1 and 10).");
+            return;
+        }
+
+        const validPersons = Number(formData.persons);
+        const trimmedMessage = formData.message?.trim() || "";
+        if (trimmedMessage.length > 500) {
+            toast.error("Gotra / Prayer Purpose must not exceed 500 characters.");
+            return;
+        }
+
         setIsLoading(true);
 
         const bookingData = {
@@ -80,15 +122,15 @@ const PujaBookingModal = ({ isOpen, onClose, mode, bookingType = "Individual", p
             serviceId,
             serviceName: pujaTitle || "Puja Booking",
             userDetails: {
-                name: formData.name,
-                email: formData.email,
-                whatsapp: formData.mobile,
+                name: trimmedName,
+                email: formData.email.trim(),
+                whatsapp: formData.mobile.trim(),
             },
             bookingDetails: {
                 darshanType: `${bookingType} Puja (${mode})`,
                 date: formData.date,
-                persons: formData.persons,
-                message: formData.message
+                persons: validPersons,
+                message: trimmedMessage
             }
         };
 
@@ -178,11 +220,10 @@ const PujaBookingModal = ({ isOpen, onClose, mode, bookingType = "Individual", p
 
                             {/* Email */}
                             <div className="space-y-1.5">
-                                <Label htmlFor="email" className="text-orange-800 font-bold uppercase text-[11px] tracking-wider ml-1">Email Address * / ईमेल</Label>
+                                <Label htmlFor="email" className="text-orange-800 font-bold uppercase text-[11px] tracking-wider ml-1">Email Address (Optional) / ईमेल</Label>
                                 <Input
                                     id="email"
                                     type="email"
-                                    required
                                     value={formData.email}
                                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                                     className="h-12 border-orange-200 focus:ring-orange-500 rounded-xl bg-orange-50/30"
@@ -211,6 +252,7 @@ const PujaBookingModal = ({ isOpen, onClose, mode, bookingType = "Individual", p
                                 <Input
                                     id="date"
                                     type="date"
+                                    min={new Date().toISOString().split("T")[0]}
                                     required
                                     value={formData.date}
                                     onPointerDown={(e) => e.stopPropagation()}
@@ -228,8 +270,9 @@ const PujaBookingModal = ({ isOpen, onClose, mode, bookingType = "Individual", p
                                     id="persons"
                                     type="number"
                                     min="1"
+                                    max="10"
                                     value={formData.persons}
-                                    onChange={(e) => setFormData({ ...formData, persons: parseInt(e.target.value) })}
+                                    onChange={(e) => setFormData({ ...formData, persons: e.target.value })}
                                     className="h-12 border-orange-200 focus:ring-orange-500 rounded-xl bg-orange-50/30"
                                 />
                             </div>

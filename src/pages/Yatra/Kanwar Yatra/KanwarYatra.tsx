@@ -1,4 +1,4 @@
-import Header from "@/components/layout/Header";
+﻿import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import { Link, useSearchParams } from "react-router-dom";
@@ -118,12 +118,12 @@ const KanwarYatra = () => {
   {/* Background image layer */}
   <div className="absolute inset-0 z-0">
     <img
-      src="/assets/The_Main_Kanwar.jpeg"
+      src="/assets/The_Main_Kanwar.webp"
       alt="Kanwariyas carrying kavad on the Haridwar route during Kanwar Yatra"
       className="hidden md:block w-full h-full object-cover"
     />
     <img
-      src="/assets/BgKanwarYatraRoutesSmall.jpg"
+      src="/assets/BgKanwarYatraRoutesSmall.webp"
       alt="Kanwar Yatra packing essentials"
       className="block md:hidden w-full h-full object-cover"
     />

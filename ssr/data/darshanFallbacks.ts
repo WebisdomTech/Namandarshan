@@ -2052,7 +2052,7 @@ export const ssrDarshans: Record<string, { slug: string; defaultData: any }> = {
             "seoDescription": "Experience Shree Krishna Janmabhoomi Darshan with temple timings, Mathura visit guidance and support. Namandarshan does not provide VIP Darshan.\n",
             "seoKeywords": "krishna janmabhoomi vip darshan, mathura temple darshan booking, krishna janmasthan darshan, skip queue janmabhoomi darshan, mathura temple visit, online darshan booking",
             "historyArchitectureDesc": "Experience the divine presence of Shree Krishna Janmabhoomi, the sacred birthplace of Lord Krishna in the holy city of Mathura. Revered as one of the most important pilgrimage sites in Hinduism, the temple complex marks the exact location where Lord Krishna was born to Devaki and Vasudeva. A visit to this sacred shrine offers devotees a profound spiritual connection to the life and teachings of Lord Krishna.\nWith Naman Darshan’s assisted services, devotees can enjoy a smooth and well-coordinated visit to the temple, especially during peak seasons and major festivals such as Janmashtami, Holi, and Radhashtami. Our support helps pilgrims focus on devotion while avoiding the challenges of long queues and crowded temple premises.",
-            "image": "https://i.postimg.cc/9QKpp9JT/krishan-darshan.jpg",
+            "image": "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/migrated/darshans/divine-darshan-at-shree-krishna-janmabhoomi-vipdarshan-4d69f85e.webp",
             "scheduleDescription": "Note: Timings may vary during Janmashtami, Holi, and other special temple festivals.",
             "scheduleNote": "",
             "schedule": [

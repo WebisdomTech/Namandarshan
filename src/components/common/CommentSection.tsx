@@ -1,8 +1,10 @@
 import { useState } from "react";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Trash2, User } from "lucide-react";
+import { isValidEmail, isValidText } from "@/utils/validation";
 
 const CommentSection = () => {
     const [comments, setComments] = useState([
@@ -20,20 +22,42 @@ const CommentSection = () => {
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
+
+        if (!formData.name.trim()) {
+            toast.error("Please enter your name.");
+            return;
+        }
+
+        if (!isValidEmail(formData.email, false)) {
+            toast.error("Please enter a valid email address.");
+            return;
+        }
+
+        if (!formData.comment.trim()) {
+            toast.error("Please enter a comment.");
+            return;
+        }
+
+        if (!isValidText(formData.comment, 2000)) {
+            toast.error("Comment cannot exceed 2000 characters.");
+            return;
+        }
+
         setIsSubmitting(true);
 
         // Simulate API call
         setTimeout(() => {
             const newComment = {
                 id: Date.now(), // Using timestamp for better unique IDs
-                name: formData.name,
+                name: formData.name.trim(),
                 date: "Just now",
-                text: formData.comment
+                text: formData.comment.trim()
             };
 
             setComments([newComment, ...comments]);
             setFormData({ name: "", email: "", comment: "" });
             setIsSubmitting(false);
+            toast.success("Comment posted successfully!");
         }, 1000);
     };
 
@@ -62,12 +86,11 @@ const CommentSection = () => {
                         />
                     </div>
                     <div className="space-y-2">
-                        <label htmlFor="email" className="text-sm font-medium text-stone-700">Email</label>
+                        <label htmlFor="email" className="text-sm font-medium text-stone-700">Email (Optional)</label>
                         <Input
                             id="email"
                             type="email"
-                            required
-                            placeholder="your@email.com"
+                            placeholder="your@email.com (optional)"
                             className="bg-stone-50 border-stone-200"
                             value={formData.email}
                             onChange={(e) => setFormData({ ...formData, email: e.target.value })}

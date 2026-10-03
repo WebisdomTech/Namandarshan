@@ -1,4 +1,4 @@
-import Header from "@/components/layout/Header";
+﻿import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import { Link } from "react-router-dom";
@@ -112,7 +112,7 @@ const SatyanarayanPoojaBlog = () => {
                                 {/* Banner */}
                                 <div className="relative group overflow-hidden mx-8 mb-8 rounded-2xl shadow-2xl">
                                     <img 
-                                        src="/assets/SatyanarayanPoojaBlog.png" 
+                                        src="/assets/SatyanarayanPoojaBlog.webp" 
                                         alt="Satyanarayan Pooja Ritual" 
                                         className="w-full h-auto transform group-hover:scale-105 transition-transform duration-1000" 
                                     />

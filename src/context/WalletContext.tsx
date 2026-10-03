@@ -77,58 +77,8 @@ type VerifyPaymentResponse = {
     };
 };
 
-const RAZORPAY_CHECKOUT_URL = 'https://checkout.razorpay.com/v1/checkout.js';
-let razorpayScriptPromise: Promise<void> | null = null;
-
-const loadRazorpayCheckout = () => {
-    if (typeof window === 'undefined') {
-        return Promise.reject(new Error('Razorpay checkout can only open in a browser.'));
-    }
-
-    if (window.Razorpay) {
-        return Promise.resolve();
-    }
-
-    if (razorpayScriptPromise) {
-        return razorpayScriptPromise;
-    }
-
-    razorpayScriptPromise = new Promise<void>((resolve, reject) => {
-        const existingScript = document.querySelector<HTMLScriptElement>(
-            `script[src="${RAZORPAY_CHECKOUT_URL}"]`
-        );
-
-        const handleReady = () => {
-            if (window.Razorpay) {
-                resolve();
-            } else {
-                razorpayScriptPromise = null;
-                reject(new Error('Razorpay checkout script loaded, but checkout is unavailable.'));
-            }
-        };
-
-        const handleError = () => {
-            razorpayScriptPromise = null;
-            reject(new Error('Unable to load Razorpay checkout. Please try again.'));
-        };
-
-        if (existingScript) {
-            existingScript.addEventListener('load', handleReady, { once: true });
-            existingScript.addEventListener('error', handleError, { once: true });
-            window.setTimeout(handleReady, 1000);
-            return;
-        }
-
-        const script = document.createElement('script');
-        script.src = RAZORPAY_CHECKOUT_URL;
-        script.async = true;
-        script.onload = handleReady;
-        script.onerror = handleError;
-        document.body.appendChild(script);
-    });
-
-    return razorpayScriptPromise;
-};
+import { loadRazorpay } from '@/utils/razorpay';
+const loadRazorpayCheckout = () => loadRazorpay();
 
 interface WalletContextType {
     balance: number;

@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Search, Menu, X, User, CreditCard, LogOut, ChevronDown, ShoppingCart } from "lucide-react";
-import namanLogo from "@/assets/naman.webp";
+import namanLogo from "@/assets/naman-header.webp";
 import { useAuth } from "@/context/AuthContext";
 import { useCart } from "@/context/CartContext";
 import { getLoginUrl } from "@/utils/authRouting";
@@ -17,59 +17,50 @@ const Header = () => {
   const navigate = useNavigate();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
-  const [isAtTop, setIsAtTop] = useState(true);
   const [isAstroDropdownOpen, setIsAstroDropdownOpen] = useState(false);
   const [isAccommodationDropdownOpen, setIsAccommodationDropdownOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsAtTop(window.scrollY < window.innerHeight);
-    };
-
-    handleScroll();
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  useEffect(() => {
-    const updateHeaderHeight = () => {
-      if (headerRef.current) {
-        const height = headerRef.current.offsetHeight;
-        document.documentElement.style.setProperty("--header-height", `${height}px`);
+    const setHeaderHeight = (height: number) => {
+      if (height > 0) {
+        document.documentElement.style.setProperty("--header-height", `${Math.round(height)}px`);
       }
     };
 
-    updateHeaderHeight();
+    // Initial read
+    if (headerRef.current) {
+      setHeaderHeight(headerRef.current.offsetHeight);
+    }
 
-    // Create a ResizeObserver to observe changes in header size dynamically
+    // Observe changes without forced reflow by reading blockSize from ResizeObserverEntry
     let resizeObserver: ResizeObserver | null = null;
     if (typeof ResizeObserver !== "undefined" && headerRef.current) {
-      resizeObserver = new ResizeObserver(() => {
-        updateHeaderHeight();
+      resizeObserver = new ResizeObserver((entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        const height = entry.borderBoxSize?.[0]?.blockSize ?? entry.contentRect?.height;
+        if (height) {
+          setHeaderHeight(height);
+        }
       });
       resizeObserver.observe(headerRef.current);
     } else {
-      window.addEventListener("resize", updateHeaderHeight);
+      const handleResize = () => {
+        if (headerRef.current) {
+          setHeaderHeight(headerRef.current.offsetHeight);
+        }
+      };
+      window.addEventListener("resize", handleResize);
+      return () => window.removeEventListener("resize", handleResize);
     }
-
-    // Schedule updates to cover safe area, font, or image rendering delays
-    const timers = [
-      setTimeout(updateHeaderHeight, 50),
-      setTimeout(updateHeaderHeight, 150),
-      setTimeout(updateHeaderHeight, 300),
-      setTimeout(updateHeaderHeight, 600)
-    ];
 
     return () => {
       if (resizeObserver) {
         resizeObserver.disconnect();
-      } else {
-        window.removeEventListener("resize", updateHeaderHeight);
       }
-      timers.forEach(clearTimeout);
     };
-  }, [isSearchOpen, isMenuOpen]);
+  }, []);
 
   const navLinks = [
     { name: "Temples", href: "/temples" },
@@ -94,9 +85,9 @@ const Header = () => {
         <div className="flex items-center justify-between h-16 md:h-20">
           {/* Logo */}
           <Link to={user?.role === "pandit" || user?.role === "astrologer" ? "/pandit-dashboard" : "/"} className="flex flex-col items-center leading-none">
-            {/* Intrinsic size (600x433) lets the browser reserve the box before the
+            {/* Intrinsic size (240x173) lets the browser reserve the box before the
                 image decodes. The height/w-auto classes still control rendered size. */}
-            <img src={namanLogo} alt="Naman" width={600} height={433} className="h-10 md:h-14 w-auto object-contain" />
+            <img src={namanLogo} alt="Naman" width={240} height={173} className="h-10 md:h-14 w-auto object-contain" />
             <span className="text-[5.5px] md:text-[7.5px] font-bold text-primary uppercase tracking-[0.05em] mt-0.5 whitespace-nowrap opacity-80 scale-95 origin-center">
               Seva • Suvidha • Samarpan
             </span>
@@ -202,9 +193,7 @@ const Header = () => {
                   to={link.href}
                   className={`font-medium transition-colors ${isActive
                     ? "text-divine-blue font-semibold"
-                    : isAtTop
-                      ? "text-primary-foreground hover:text-divine-blue"
-                      : "text-primary-foreground/90 hover:text-primary-foreground"
+                    : "text-primary-foreground hover:text-divine-blue"
                     }`}
                 >
                   {link.name}
@@ -223,9 +212,7 @@ const Header = () => {
                 to="/astro-naman"
                 className={`font-medium transition-colors flex items-center gap-1 ${(location.pathname === "/astro-naman" || location.pathname.startsWith("/astro-naman/"))
                   ? "text-divine-blue font-semibold"
-                  : isAtTop
-                    ? "text-primary-foreground hover:text-divine-blue"
-                    : "text-primary-foreground/90 hover:text-primary-foreground"
+                  : "text-primary-foreground hover:text-divine-blue"
                   }`}
               >
                 Astro
@@ -274,9 +261,7 @@ const Header = () => {
               to="/devotee-wall"
               className={`font-medium transition-colors ${location.pathname === "/devotee-wall"
                 ? "text-divine-blue font-semibold"
-                : isAtTop
-                  ? "text-primary-foreground hover:text-divine-blue"
-                  : "text-primary-foreground/90 hover:text-primary-foreground"
+                : "text-primary-foreground hover:text-divine-blue"
                 }`}
             >
               Sanatan Wall
@@ -287,9 +272,7 @@ const Header = () => {
               to="/namandarshan-app"
               className={`font-medium transition-colors ${location.pathname === "/namandarshan-app"
                 ? "text-divine-blue font-semibold"
-                : isAtTop
-                  ? "text-primary-foreground hover:text-divine-blue"
-                  : "text-primary-foreground/90 hover:text-primary-foreground"
+                : "text-primary-foreground hover:text-divine-blue"
                 }`}
             >
               App

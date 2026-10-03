@@ -1,4 +1,4 @@
-import Header from "@/components/layout/Header";
+﻿import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import { Link } from "react-router-dom";
@@ -118,7 +118,7 @@ const ChaitraNavratri2026Blog = () => {
                                 {/* Hero Image */}
                                 <div className="relative">
                                     <img
-                                        src="/assets/ChaitraNavratri2026.png"
+                                        src="/assets/ChaitraNavratri2026.webp"
                                         alt="Chaitra Navratri 2026 Celebration"
                                         className="w-full h-auto"
                                     />
@@ -231,7 +231,7 @@ const ChaitraNavratri2026Blog = () => {
                                         </p>
 
                                         <div className="my-8">
-                                            <img src="/assets/Ghatsthapana2026_v2.png" alt="Ghatsthapana Ritual" className="w-full h-auto rounded-2xl shadow-md border border-slate-100" />
+                                            <img src="/assets/Ghatsthapana2026_v2.webp" alt="Ghatsthapana Ritual" className="w-full h-auto rounded-2xl shadow-md border border-slate-100" />
                                             <p className="text-sm text-center text-slate-500 mt-2 font-medium italic">Kalash Sthapana — Invoking the Divine Feminine Energy</p>
                                         </div>
 

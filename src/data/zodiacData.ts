@@ -1,4 +1,4 @@
-export interface ZodiacSign {
+﻿export interface ZodiacSign {
     id: string;
     name: string;
     sanskritName: string;
@@ -134,7 +134,7 @@ export const zodiacSigns: ZodiacSign[] = [
         career: "Aries thrives in roles that offer independence, authority, and excitement. Best career options include Engineering, Defense, Medicine (Surgery), Sports, and Entrepreneurship.",
         love: "Deeply passionate and devoted partners. Aries express their feelings openly and believe in giving their best to their loved ones, expecting equal appreciation in return.",
         health: "Naturally energetic and strong, but prone to head-related issues (migraines), high blood pressure, and stress-related exhaustion.",
-        image: "/assets/Screenshot 2026-04-24 150135.png",
+        image: "/assets/Screenshot 2026-04-24 150135.webp",
         
         fullGuide: "Aries is the very first sign in the zodiac cycle, symbolizing beginnings, energy, and fresh starts. It marks the start of the astrological year and aligns with the arrival of the spring season, bringing a sense of renewal and enthusiasm. People born under this sign are known for their active, bold, and energetic nature. Aries sets the pace for the entire zodiac wheel, acting as a driving force that initiates movement and progress.",
         
@@ -150,7 +150,7 @@ export const zodiacSigns: ZodiacSign[] = [
             lifestyle: "Aries individuals enjoy being in the spotlight and often take the lead in conversations or group activities. They are willing to invest extra effort to stay ahead and achieve quick success. However, their focus on personal goals may sometimes affect their relationships.",
             elementImpact: "As a Fire sign, Aries is full of energy, enthusiasm, and passion. Fire represents light, warmth, and transformation. They are vibrant, confident, and capable of spreading positivity wherever they go.",
             famousPersonalities: ["Lady Gaga", "Robert Downey Jr.", "Jackie Chan", "Elton John", "Leonardo da Vinci", "Maria Sharapova", "Mukesh Ambani", "Guru Nanak Dev", "Ajay Devgn"],
-            image: "/assets/Screenshot 2026-04-24 151738.png"
+            image: "/assets/Screenshot 2026-04-24 151738.webp"
         },
 
         traitsDetails: {
@@ -179,7 +179,7 @@ export const zodiacSigns: ZodiacSign[] = [
             fitness: ["Maintain regular workout routine", "Practice stress management like yoga", "Ensure proper rest to avoid burnout"],
             appearance: ["Prominent facial structure", "Well-shaped eyebrows", "Broad shoulders", "Strong bone structure", "Energetic body movements"],
             beauty: ["Red shades suit them best", "Bold makeup styles", "Defined eyebrows", "Confident posture"],
-            image: "/assets/Screenshot 2026-04-24 151804.png"
+            image: "/assets/Screenshot 2026-04-24 151804.webp"
         },
 
         loveDetails: {
@@ -188,7 +188,7 @@ export const zodiacSigns: ZodiacSign[] = [
             lessonsNeeded: ["Patience in relationships", "Trusting the right partner", "Emotional control", "Compromise"],
             personality: "Aries approach love with openness and sincerity. They do not believe in emotional games and express feelings directly. They are attentive, affectionate, and deeply loyal, but can be possessive.",
             trust: "Trust is paramount. Once broken, it is extremely difficult for Aries to rebuild. They seek loyalty, honesty, and emotional intensity from their partner.",
-            image: "/assets/Screenshot 2026-04-24 151850.png"
+            image: "/assets/Screenshot 2026-04-24 151850.webp"
         },
 
         careerDetails: {
@@ -280,7 +280,7 @@ export const zodiacSigns: ZodiacSign[] = [
         career: "Taurus individuals believe in building a steady and rewarding life through patience and consistent effort. They thrive in finance, healthcare, agriculture, and creative fields like design.",
         love: "Taurus individuals take relationships seriously and value honesty above all else. They are loyal, dependable, and deeply committed partners who value long-term stability.",
         health: "Naturally strong with good stamina, but recovery can be slow due to resistance to change. Sensitive areas include the throat, neck, and respiratory system.",
-        image: "/assets/Screenshot 2026-04-24 150357.png",
+        image: "/assets/Screenshot 2026-04-24 150357.webp",
         
         fullGuide: "Taurus is the second sign of the zodiac and is associated with stability, comfort, and material rewards. It governs the second house in astrology, which relates to wealth, values, and possessions. Known as one of the most grounded signs, Taurus acts as the stabilizing force in the zodiac cycle. This sign represents a deep appreciation for life’s pleasures—whether it’s good food, comfort, luxury, or emotional security. Taurus individuals believe in building a steady and rewarding life through patience and consistent effort.",
         
@@ -296,7 +296,7 @@ export const zodiacSigns: ZodiacSign[] = [
             lifestyle: "Taurus individuals are known for their simplicity, stability, and practical approach to life. They prefer steady progress rather than sudden changes. Their calm and composed nature makes them dependable and trustworthy.",
             elementImpact: "As a fixed Earth sign, Taurus is practical, grounded, and reliable. They face challenges with patience and realism rather than reacting impulsively. They are supportive and provide emotional stability to others.",
             famousPersonalities: ["Queen Elizabeth II", "George Clooney", "David Beckham", "Dwayne Johnson", "Robert Pattinson", "Madhuri Dixit", "Anushka Sharma", "Varun Dhawan", "Satyajit Ray"],
-            image: "/assets/image (2).png"
+            image: "/assets/image (2).webp"
         },
 
         traitsDetails: {
@@ -329,7 +329,7 @@ export const zodiacSigns: ZodiacSign[] = [
             fitness: ["Walking, yoga, or light workouts", "Spend time in nature to maintain mental peace", "Avoid long periods of inactivity", "Maintain a consistent daily routine"],
             appearance: ["Broad shoulders and sturdy build", "Strong neck and upper body", "Well-proportioned physique", "Calm and composed body language", "Graceful and steady movements"],
             beauty: ["Soft colors like blue, pink, and pastels", "High-quality and comfortable fabrics", "Floral patterns and subtle accessories", "Minimal yet classy jewelry", "Timeless fashion style"],
-            image: "/assets/image (1).png"
+            image: "/assets/image (1).webp"
         },
 
         loveDetails: {
@@ -338,7 +338,7 @@ export const zodiacSigns: ZodiacSign[] = [
             lessonsNeeded: ["Adaptability", "Forgiveness", "Patience in listening", "Openness to change"],
             personality: "Taurus individuals take relationships seriously and value honesty above all else. They are loyal, dependable, and deeply committed partners. They prefer to build relationships slowly and carefully.",
             trust: "Trust is extremely important to them. Even small lies can affect their feelings deeply, and they may find it hard to forgive once trust is broken.",
-            image: "/assets/image (3).png"
+            image: "/assets/image (3).webp"
         },
 
         careerDetails: {
@@ -430,7 +430,7 @@ export const zodiacSigns: ZodiacSign[] = [
         career: "Geminis thrive in dynamic environments where ideas and innovation are encouraged. They excel in fields like marketing, media, journalism, and networking.",
         love: "Geminis need intellectual stimulation in relationships. They are playful, communicative, and value variety, but take time to fully commit.",
         health: "Associated with the lungs and nervous system. Mental activity plays a major role, and stress or overthinking can lead to fatigue or anxiety.",
-        image: "/assets/image (4).png",
+        image: "/assets/image (4).webp",
         
         fullGuide: "Gemini is the third sign of the zodiac and is associated with the third house, which governs communication, intellect, and curiosity. This sign is known for its quick thinking, adaptability, and strong ability to express ideas. Represented by the symbol of the Twins, Gemini reflects duality in personality—showing different sides depending on the situation. This dual nature makes them fascinating, unpredictable, and highly engaging individuals. Being an air sign, Gemini thrives on ideas, conversations, and mental stimulation. They are naturally energetic, lively, and always eager to explore something new.",
         
@@ -446,7 +446,7 @@ export const zodiacSigns: ZodiacSign[] = [
             lifestyle: "Gemini individuals are lively, cheerful, and full of energy. They enjoy being around people and thrive in social environments. They are charming, engaging, and excellent at building connections. They avoid monotony at all costs.",
             elementImpact: "As a mutable air sign, Gemini is associated with intellect, ideas, and communication. This element gives them strong mental energy and creative thinking abilities, but can also make them restless and easily bored.",
             famousPersonalities: ["Johnny Depp", "Angelina Jolie", "Kanye West", "Natalie Portman", "Marilyn Monroe", "Donald Trump", "Morgan Freeman"],
-            image: "/assets/image (5).png"
+            image: "/assets/image (5).webp"
         },
 
         traitsDetails: {
@@ -477,7 +477,7 @@ export const zodiacSigns: ZodiacSign[] = [
             fitness: ["Breathing exercises and meditation", "Light physical activities like walking or yoga", "Maintain a proper sleep schedule", "Take regular breaks to relax the mind"],
             appearance: ["Slim and agile body structure", "Bright, expressive eyes", "Quick and energetic movements", "Long limbs and flexible posture", "A naturally youthful look regardless of age"],
             beauty: ["Bright colors like yellow and orange", "Experimenting with fashion trends", "Versatile wardrobe and breezy hairstyles", "Style that reflects their dynamic nature"],
-            image: "/assets/image (6).png"
+            image: "/assets/image (6).webp"
         },
 
         loveDetails: {
@@ -506,7 +506,7 @@ export const zodiacSigns: ZodiacSign[] = [
                 "Overthinking feelings",
                 "Getting bored in routine relationships"
             ],
-            image: "/assets/image (7).png"
+            image: "/assets/image (7).webp"
         },
 
         careerDetails: {
@@ -615,7 +615,7 @@ export const zodiacSigns: ZodiacSign[] = [
         career: "You excel in careers where care, creativity, and emotional intelligence are valued. Best career fields include Human Resources, Healthcare, Education, and Creative Arts.",
         love: "When it comes to love, you are deeply emotional and wholehearted. You don’t believe in half-hearted connections—when you love, you give everything.",
         health: "Cancer is closely connected with areas like the chest, stomach, digestion, and reproductive system. Your health is deeply influenced by your emotional state.",
-        image: "/assets/image (8).png",
+        image: "/assets/image (8).webp",
         
         fullGuide: "Cancer is the fourth sign of the zodiac and is known for its emotional depth and sensitivity. It represents care, protection, and strong emotional bonding. Often associated with a motherly nature, this sign naturally leans towards nurturing and supporting others. People born under Cancer tend to feel things deeply. Their world is guided more by emotions than logic, which makes them compassionate, intuitive, and highly connected to their loved ones.",
         
@@ -631,7 +631,7 @@ export const zodiacSigns: ZodiacSign[] = [
             lifestyle: "Socially, you are warm, polite, and easy to connect with. You prefer meaningful connections over superficial ones. Although you enjoy meeting people, you still value your personal space and comfort zone. You often look for emotional comfort when stressed, which can sometimes make you avoid change.",
             elementImpact: "As a water sign, Cancer is deeply connected to emotions and intuition. You feel emotions strongly, easily connect with others’ feelings, and seek harmony while avoiding conflict.",
             famousPersonalities: ["Princess Diana", "Selena Gomez", "Ariana Grande", "Tom Hanks", "Meryl Streep", "Elon Musk", "Priyanka Chopra", "Vin Diesel", "Malala Yousafzai", "Nikola Tesla", "Katrina Kaif", "Ranveer Singh"],
-            image: "/assets/image (9).png"
+            image: "/assets/image (9).webp"
         },
 
         traitsDetails: {
@@ -699,7 +699,7 @@ export const zodiacSigns: ZodiacSign[] = [
                 "Simple accessories like pearls elevate your elegance",
                 "Comforting fabrics like silk or soft textures"
             ],
-            image: "/assets/image (10).png"
+            image: "/assets/image (10).webp"
         },
 
         loveDetails: {
@@ -721,7 +721,7 @@ export const zodiacSigns: ZodiacSign[] = [
                 "Hold onto past emotional experiences",
                 "Retreat into yourself when things don’t feel right"
             ],
-            image: "/assets/image (11).png"
+            image: "/assets/image (11).webp"
         },
 
         careerDetails: {
@@ -836,7 +836,7 @@ export const zodiacSigns: ZodiacSign[] = [
         career: "Leos are natural leaders who thrive in roles that offer recognition and authority. They excel in leadership, entertainment, entrepreneurship, and creative fields.",
         love: "Leos are passionate, expressive, and deeply loyal partners. They love grandly and seek a relationship filled with admiration and warmth.",
         health: "Blessed with natural vitality and strength, Leo governs the heart and spine. They should stay active but avoid overexertion and stress.",
-        image: "/assets/image (16).png",
+        image: "/assets/image (16).webp",
 
         fullGuide: "Leo is the fifth sign of the zodiac and represents confidence, creativity, and bold self-expression. Symbolized by the lion, this sign carries a natural sense of authority and presence. You are someone who naturally stands out—whether it’s your personality, energy, or the way you carry yourself. There’s a strong desire within you to lead, inspire, and leave a lasting impression. Your energy is vibrant, magnetic, and hard to ignore.",
         
@@ -851,7 +851,7 @@ export const zodiacSigns: ZodiacSign[] = [
             houseImpact: "The fifth house adds playfulness and creativity to your personality. You enjoy fun, romance, and self-expression. You have a youthful and vibrant outlook on life and are naturally drawn to creative pursuits. This influence also connects you to love, passion, and the joy of living fully.",
             lifestyle: "As a fire sign, your energy is powerful, dynamic, and inspiring. You are confident and action-oriented, bring enthusiasm into everything you do, and motivate others with your passion. You thrive in environments where you can express yourself freely and take initiative.",
             famousPersonalities: ["Barack Obama", "Jennifer Lopez", "Madonna", "Chris Hemsworth", "Leonardo DiCaprio", "Selena Gomez"],
-            image: "/assets/image (13).png"
+            image: "/assets/image (13).webp"
         },
 
         traitsDetails: {
@@ -918,7 +918,7 @@ export const zodiacSigns: ZodiacSign[] = [
                 "Statement fashion that reflects individuality",
                 "Style that is bold, vibrant, and unforgettable"
             ],
-            image: "/assets/image (14).png"
+            image: "/assets/image (14).webp"
         },
 
         loveDetails: {
@@ -940,7 +940,7 @@ export const zodiacSigns: ZodiacSign[] = [
                 "Possessiveness when feeling insecure",
                 "Loss of interest if relationship feels dull"
             ],
-            image: "/assets/image (15).png"
+            image: "/assets/image (15).webp"
         },
 
         careerDetails: {
@@ -1050,7 +1050,7 @@ export const zodiacSigns: ZodiacSign[] = [
         career: "Virgos are detail-oriented and analytical. They excel in research, accounting, healthcare, and editing.",
         love: "In love, Virgos are dedicated and practical. They show their love through service and reliability.",
         health: "Virgo rules the digestive system. They should be mindful of diet-related issues and stress management.",
-        image: "/assets/image (17).png",
+        image: "/assets/image (17).webp",
 
         fullGuide: "Virgo is the sixth sign of the zodiac and is often considered the perfectionist of the zodiac wheel. This sign represents order, discipline, and a deep desire to improve everything it touches. Symbolized by the Maiden, Virgo carries an energy that is pure, thoughtful, and highly analytical. You are someone who believes in structure and clarity. You don’t like chaos or uncertainty—instead, you prefer planning, organizing, and refining things until they reach their best possible form. Your mind naturally focuses on details, making you highly observant and efficient in everything you do. Virgo energy is grounded and practical. You approach life with logic and realism, often relying on facts rather than emotions. This makes you a reliable individual who others trust when things need to be handled with precision. Virgo is a sign of intelligence, precision, and quiet strength. You may not always seek the spotlight, but your presence is felt through your work, your dedication, and your ability to make things better. When you learn to ease your inner pressure and embrace imperfection, your true potential becomes even more powerful—making you one of the most dependable and capable signs of the zodiac.",
 
@@ -1063,7 +1063,7 @@ export const zodiacSigns: ZodiacSign[] = [
             houseImpact: "The sixth house governs your daily habits, work ethic, and approach to self-improvement. It shapes your need for order, cleanliness, and consistency. You find comfort in routines and structured environments. Whether it’s your workspace, health habits, or daily schedule, you prefer things to be organized and predictable.",
             lifestyle: "Being an Earth sign, you are practical, stable, and grounded in reality. You believe in logic over fantasy and prefer dealing with what is real and achievable. You are highly observant and can quickly notice when something feels 'off.' This awareness helps you avoid mistakes and make better decisions.",
             famousPersonalities: ["Beyoncé", "Michael Jackson", "Zendaya", "Keanu Reeves", "Stephen King", "Agatha Christie", "Kobe Bryant", "Akshay Kumar", "Kareena Kapoor", "Freddie Mercury"],
-            image: "/assets/image (18).png"
+            image: "/assets/image (18).webp"
         },
 
         traitsDetails: {
@@ -1147,7 +1147,7 @@ export const zodiacSigns: ZodiacSign[] = [
                 "Difficulty expressing feelings openly",
                 "Being overly critical even with good intentions"
             ],
-            image: "/assets/image (19).png"
+            image: "/assets/image (19).webp"
         },
 
         careerDetails: {
@@ -1257,7 +1257,7 @@ export const zodiacSigns: ZodiacSign[] = [
         career: "Libras are diplomatic and have a keen sense of justice. They excel in law, diplomacy, art, and fashion.",
         love: "Libras value harmony and partnership. They are romantic and seek balance in their relationships.",
         health: "Libra rules the kidneys and lower back. They should drink plenty of water to support kidney function.",
-        image: "/assets/image (20).png",
+        image: "/assets/image (20).webp",
 
         fullGuide: "Libra is the seventh sign of the zodiac and symbolizes balance, harmony, and justice. Represented by the scales, it is the only zodiac sign associated with an inanimate object—highlighting its deep connection with fairness, logic, and equilibrium rather than raw instinct. Libra energy is all about restoring balance wherever it is disturbed. Whether it’s in relationships, environments, or decisions, you naturally seek to create peace and alignment. You are driven by a strong sense of ethics and a desire to maintain harmony in all aspects of life. You are not comfortable in extremes. Instead, you constantly aim to find the middle ground—the point where everything feels right. Libra is the embodiment of balance, grace, and fairness. You are someone who brings peace into chaos, clarity into confusion, and harmony into relationships. Your strength lies in your ability to understand both sides of every situation and create solutions that feel right for everyone involved. When you learn to balance your own needs with those of others, you unlock your true power—becoming not just a mediator, but a guide for harmony in every aspect of life.",
 
@@ -1270,7 +1270,7 @@ export const zodiacSigns: ZodiacSign[] = [
             houseImpact: "The seventh house governs relationships and partnerships. Its influence makes relationships a key focus in your life. You are naturally inclined to understand your partner's emotions and build meaningful, lasting bonds.",
             lifestyle: "As an Air sign, Libra is intellectual, communicative, and idea-driven. You thrive on conversations and mental stimulation. You bring change gently, often influencing others without force through your ability to negotiate.",
             famousPersonalities: ["Will Smith", "Kim Kardashian", "Serena Williams", "Bruno Mars", "Gwen Stefani", "Zac Efron", "Amitabh Bachchan", "Rekha", "Ranbir Kapoor"],
-            image: "/assets/image (20).png"
+            image: "/assets/image (20).webp"
         },
 
         traitsDetails: {
@@ -1332,7 +1332,7 @@ export const zodiacSigns: ZodiacSign[] = [
                 "Focus on harmony and sophistication",
                 "Natural elegance"
             ],
-            image: "/assets/image (20).png"
+            image: "/assets/image (20).webp"
         },
 
         loveDetails: {
@@ -1354,7 +1354,7 @@ export const zodiacSigns: ZodiacSign[] = [
                 "Dependence on partner for emotional balance",
                 "Struggling to express true feelings if they disrupt harmony"
             ],
-            image: "/assets/image (20).png"
+            image: "/assets/image (20).webp"
         },
 
         careerDetails: {
@@ -1463,7 +1463,7 @@ export const zodiacSigns: ZodiacSign[] = [
         career: "Scorpios thrive in competitive environments where they can use their intelligence and determination. They excel in investigative, medical, and strategic fields.",
         love: "Scorpios are intense and passionate lovers. They value honesty and emotional connection above all else and are deeply committed once trust is earned.",
         health: "Scorpio governs the reproductive organs and excretory system. Maintaining emotional balance is key for their physical well-being.",
-        image: "/assets/image (21).png",
+        image: "/assets/image (21).webp",
 
         fullGuide: "Scorpio is the eighth sign of the zodiac and is known for its intensity, strength, and magnetic personality. You are not someone who does things halfway—everything you feel, think, and pursue is deep, powerful, and full of passion. Your presence itself carries a sense of mystery that naturally draws people toward you. You are strong-willed, determined, and highly focused. Once you set your mind on something, you pursue it with complete dedication. You are ambitious and value stability and security in life. Your ability to stay committed and work tirelessly toward your goals makes you someone who can achieve great success. At the same time, you are highly intelligent and curious. You have a natural desire to understand things at a deeper level, which makes you observant and insightful. You don’t just accept things on the surface—you analyze, question, and seek the truth behind everything. Overall, Scorpio individuals are fearless, resilient, and driven. You don’t back down from challenges and continue to move forward with determination. Your emotional depth, strength, and magnetic personality make you one of the most powerful and intriguing signs of the zodiac.",
 
@@ -1476,7 +1476,7 @@ export const zodiacSigns: ZodiacSign[] = [
             houseImpact: "The eighth house governs transformation, shared resources, and hidden aspects of life. It makes you naturally inclined to explore the unknown and comfortable dealing with topics others avoid.",
             lifestyle: "As a Water sign, your emotions run deep and powerful. You are intuitive and sensitive, often understanding things without them being spoken. You tend to keep your emotions private, adding to your mystery.",
             famousPersonalities: ["Bill Gates", "Leonardo DiCaprio", "Anne Hathaway", "Ryan Gosling", "Katy Perry", "Shah Rukh Khan", "Aishwarya Rai", "Virat Kohli"],
-            image: "/assets/image (21).png"
+            image: "/assets/image (21).webp"
         },
 
         traitsDetails: {
@@ -1537,7 +1537,7 @@ export const zodiacSigns: ZodiacSign[] = [
                 "Bold expression and dramatic styles",
                 "Preference for black and burgundy tones"
             ],
-            image: "/assets/image (21).png"
+            image: "/assets/image (21).webp"
         },
 
         loveDetails: {
@@ -1559,7 +1559,7 @@ export const zodiacSigns: ZodiacSign[] = [
                 "Struggling to let go of past hurts",
                 "Testing partner's loyalty and intentions"
             ],
-            image: "/assets/image (21).png"
+            image: "/assets/image (21).webp"
         },
 
         careerDetails: {
@@ -1668,7 +1668,7 @@ export const zodiacSigns: ZodiacSign[] = [
         career: "Sagittarians thrive in careers that involve travel, communication, and exploration. They excel as teachers, philosophers, and motivational speakers.",
         love: "Sagittarius approaches love with a free spirit and an open heart. They value connection and communication, seeking liberating and adventurous partnerships.",
         health: "Sagittarius rules the hips, thighs, and liver. They should be mindful of over-indulgence and maintain an active lifestyle.",
-        image: "/assets/image (22).png",
+        image: "/assets/image (22).webp",
 
         fullGuide: "Sagittarius is the ninth sign of the zodiac and is widely known for its adventurous spirit, philosophical mindset, and boundless optimism. Represented by the Archer, this sign symbolizes a constant aim towards higher knowledge, truth, and exploration. The dual nature of half-man and half-horse reflects both intellectual wisdom and a strong instinct for freedom and movement. Ruled by Jupiter, the planet of expansion, wisdom, and abundance, Sagittarius individuals are naturally inclined towards growth—whether it is mental, spiritual, or physical. You are someone who seeks meaning in life and constantly looks beyond the obvious. You are not satisfied with surface-level understanding; instead, you aim to explore deeper truths and broader perspectives. Your deepest need is mental expansion. You are always seeking knowledge, truth, and experiences that broaden your understanding of life. From an astrological perspective, Sagittarius is associated with specific anatomical regions of the body. It governs the sacrum, hips, thighs, and the sciatic nerve, which supports movement and mobility. This connection further emphasizes your natural inclination towards activity, travel, and physical exploration.",
 
@@ -1681,7 +1681,7 @@ export const zodiacSigns: ZodiacSign[] = [
             houseImpact: "The Ninth House represents long-distance travel, higher education, philosophy, and exploration. It expands your horizons through exposure to new cultures and experiences.",
             lifestyle: "Being a Fire sign, you are full of energy, passion, and enthusiasm. You are spontaneous and often act on impulse, bringing positivity and excitement wherever you go.",
             famousPersonalities: ["Brad Pitt", "Britney Spears", "Bruce Lee", "Mark Twain", "Winston Churchill", "Beethoven", "Dilip Kumar", "John Abraham", "Tamannaah Bhatia"],
-            image: "/assets/image (22).png"
+            image: "/assets/image (22).webp"
         },
 
         traitsDetails: {
@@ -1742,7 +1742,7 @@ export const zodiacSigns: ZodiacSign[] = [
                 "Flattering styles like fitted jeans or sportswear",
                 "Vibrant colors like light purple"
             ],
-            image: "/assets/image (22).png"
+            image: "/assets/image (22).webp"
         },
 
         loveDetails: {
@@ -1764,7 +1764,7 @@ export const zodiacSigns: ZodiacSign[] = [
                 "Blunt communication causing misunderstandings",
                 "Lost in thoughts or idealist dream worlds"
             ],
-            image: "/assets/image (22).png"
+            image: "/assets/image (22).webp"
         },
 
         careerDetails: {
@@ -1873,7 +1873,7 @@ export const zodiacSigns: ZodiacSign[] = [
         career: "Capricorns are highly career-driven and excel in structured environments. They thrive in finance, management, law, and administrative roles.",
         love: "For Capricorn, love is about commitment, stability, and long-term security. They take relationships seriously and prioritize building a secure future.",
         health: "Capricorn rules the knees, bones, and joints. They generally enjoy strong longevity but should be mindful of joint health and internal balance.",
-        image: "/assets/image (23).png",
+        image: "/assets/image (23).webp",
 
         fullGuide: "Capricorn, represented by the steadily climbing Mountain Goat, is the 10th sign of the zodiac. This sign symbolizes ambition, perseverance, and a relentless drive toward success. You are someone who keeps moving forward, no matter how steep the path may seem. Capricorn is deeply connected with responsibility, discipline, and the practical side of life. You are naturally inclined toward building a stable and secure future through consistent effort and dedication. Ruled by Saturn, the planet of discipline, structure, and delayed rewards, your journey is unique—your true potential often unfolds over time, especially after your late 20s or early 30s. Every step you take is calculated and aligned with your long-term vision.",
 
@@ -1886,7 +1886,7 @@ export const zodiacSigns: ZodiacSign[] = [
             houseImpact: "The Tenth House shapes your professional life and social standing, driving your desire for recognition, authority, and respect in society.",
             lifestyle: "As an Earth sign, you believe in practicality and tangible results. You prefer planning everything in advance and dislike spontaneity, striving for realism over imagination.",
             famousPersonalities: ["Marilyn Monroe", "Elvis Presley", "Sir Isaac Newton", "Benjamin Franklin", "Denzel Washington", "Mohammed Rafi", "Mansur Ali Khan Pataudi", "Deepika Padukone", "Salman Khan", "Hrithik Roshan"],
-            image: "/assets/image (23).png"
+            image: "/assets/image (23).webp"
         },
 
         traitsDetails: {
@@ -1947,7 +1947,7 @@ export const zodiacSigns: ZodiacSign[] = [
                 "Regular grooming and polished pedicures",
                 "Sophisticated colors like glossy brown and coordinated nails"
             ],
-            image: "/assets/image (23).png"
+            image: "/assets/image (23).webp"
         },
 
         loveDetails: {
@@ -1969,7 +1969,7 @@ export const zodiacSigns: ZodiacSign[] = [
                 "Appearing cold or emotionally distant initially",
                 "Acting selfishly or rigidly under pressure"
             ],
-            image: "/assets/image (23).png"
+            image: "/assets/image (23).webp"
         },
 
         careerDetails: {
@@ -2078,7 +2078,7 @@ export const zodiacSigns: ZodiacSign[] = [
         career: "Aquarians thrive in innovative fields like technology, research, social causes, and creative industries. They value independence and intellectual stimulation.",
         love: "Aquarius approaches love through intellectual bonding and shared vision. They value freedom and individuality, often building a strong friendship first.",
         health: "Aquarius rules the ankles, circulatory system, and nervous system. They should be mindful of stress, anxiety, and maintaining a balanced lifestyle.",
-        image: "/assets/image (24).png",
+        image: "/assets/image (24).webp",
 
         fullGuide: "Aquarius, the eleventh sign of the zodiac, represents humanity, innovation, and forward-thinking vision. Individuals born under this sign are naturally inclined towards modern ideas, independence, and freedom. They are deeply fascinated by new-age concepts and unconventional paths. Ruled by Uranus and Saturn, they balance innovation with structure. Their rebellious nature is about breaking limitations and exploring new possibilities. Aquarius natives are often seen as visionaries who possess a unique ability to see the bigger picture and often feel connected to a larger humanitarian purpose.",
 
@@ -2091,7 +2091,7 @@ export const zodiacSigns: ZodiacSign[] = [
             houseImpact: "The Eleventh House represents your dreams, aspirations, and the support system of friendships that help you achieve an ideal future.",
             lifestyle: "As an Air sign, you prioritize intellect and communication. You rely on logic and reasoning, often valuing ideas and freedom more than material gains.",
             famousPersonalities: ["Subhash Chandra Bose", "Abraham Lincoln", "Charles Darwin", "Thomas Edison", "Albert Einstein", "Michael Jordan", "Oprah Winfrey", "Ellen DeGeneres", "Shakira", "Paris Hilton"],
-            image: "/assets/image (24).png"
+            image: "/assets/image (24).webp"
         },
 
         traitsDetails: {
@@ -2153,7 +2153,7 @@ export const zodiacSigns: ZodiacSign[] = [
                 "Fluorescent green as a lucky and personality-enhancing color",
                 "Practical outfits that allow freedom of movement"
             ],
-            image: "/assets/image (24).png"
+            image: "/assets/image (24).webp"
         },
 
         loveDetails: {
@@ -2175,7 +2175,7 @@ export const zodiacSigns: ZodiacSign[] = [
                 "Withdrawing when faced with emotional complications",
                 "Appearing absent-minded or detached to your partner"
             ],
-            image: "/assets/image (24).png"
+            image: "/assets/image (24).webp"
         },
 
         careerDetails: {
@@ -2285,7 +2285,7 @@ export const zodiacSigns: ZodiacSign[] = [
         career: "Pisces thrive in creative and compassionate fields like art, music, writing, counseling, and healing. They value meaning and purpose over mere financial gain.",
         love: "For Pisces, love is a spiritual surrender and soulful connection. They are deeply romantic, loyal, and giving, often prioritizing their partner's happiness above their own.",
         health: "Pisces rules the feet, respiratory system, and circulation. They have a delicate physical structure and their health is closely linked to their emotional state.",
-        image: "/assets/image (25).png",
+        image: "/assets/image (25).webp",
 
         fullGuide: "Pisces, known as Meena in Vedic astrology, is the 12th and final sign of the zodiac. Represented by two fish swimming in opposite directions, Pisces symbolizes duality, depth, and emotional complexity. Being the last sign, Pisces is believed to carry qualities of all the previous eleven zodiac signs. This makes them one of the most intuitive, compassionate, and emotionally rich personalities in astrology. Ruled by Neptune and Jupiter, they possess a strong spiritual inclination and a deep inner world shaped by dreams and higher consciousness.",
 
@@ -2298,7 +2298,7 @@ export const zodiacSigns: ZodiacSign[] = [
             houseImpact: "The Twelfth House represents the subconscious, spiritual liberation, and the unseen layers of life that you navigate intuitively.",
             lifestyle: "You prefer a calm, secure, and comforting environment. You value soulful connections, creativity, and spiritual awareness more than status.",
             famousPersonalities: ["Michelangelo", "Elizabeth Taylor", "Oprah Winfrey", "Bruce Willis", "George Washington", "Jon Bon Jovi", "Albert Einstein", "Rihanna", "Justin Bieber", "Drew Barrymore"],
-            image: "/assets/image (25).png"
+            image: "/assets/image (25).webp"
         },
 
         traitsDetails: {
@@ -2360,7 +2360,7 @@ export const zodiacSigns: ZodiacSign[] = [
                 "Dressing sense that often varies with emotional mood",
                 "Subtle beauty that lies in simplicity and mystery"
             ],
-            image: "/assets/image (25).png"
+            image: "/assets/image (25).webp"
         },
 
         loveDetails: {
@@ -2382,7 +2382,7 @@ export const zodiacSigns: ZodiacSign[] = [
                 "Confusing self-sacrifice with a healthy relationship",
                 "Neglecting your own needs for the sake of the partner"
             ],
-            image: "/assets/image (25).png"
+            image: "/assets/image (25).webp"
         },
 
         careerDetails: {

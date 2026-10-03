@@ -20,6 +20,7 @@ import { getApiUrl } from "@/utils/api";
 import { useAuth } from "@/context/AuthContext";
 import { getLoginUrl } from "@/utils/authRouting";
 import { useFormAbandonmentTracker } from "@/hooks/useFormAbandonmentTracker";
+import { isValidPhoneNumber, isValidEmail } from "@/utils/validation";
 
 interface BookingModalProps {
   isOpen: boolean;
@@ -66,26 +67,69 @@ const BookingModal = ({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setIsLoading(true);
 
-    // if (!user) {
-    //   setLoginPopUp(true);
-    //   setIsLoading(false);
-    //   return;
-    // }
+    const trimmedName = formData.name.trim();
+    if (!trimmedName) {
+      toast({
+        title: "Validation Error",
+        description: "Please enter your full name.",
+        variant: "destructive"
+      });
+      return;
+    }
+
+    if (!isValidPhoneNumber(formData.whatsapp, true)) {
+      toast({
+        title: "Validation Error",
+        description: "Please enter a valid WhatsApp / phone number.",
+        variant: "destructive"
+      });
+      return;
+    }
+
+    if (!isValidEmail(formData.email, false)) {
+      toast({
+        title: "Validation Error",
+        description: "Please enter a valid email address.",
+        variant: "destructive"
+      });
+      return;
+    }
+
+    const trimmedGotra = formData.gotra?.trim() || "";
+    if (trimmedGotra.length > 100) {
+      toast({
+        title: "Validation Error",
+        description: "Gotra must not exceed 100 characters.",
+        variant: "destructive"
+      });
+      return;
+    }
+
+    const trimmedMessage = formData.message?.trim() || "";
+    if (trimmedMessage.length > 500) {
+      toast({
+        title: "Validation Error",
+        description: "Special wish must not exceed 500 characters.",
+        variant: "destructive"
+      });
+      return;
+    }
+
+    setIsLoading(true);
 
     const bookingData = {
       type: "chadhava",
       serviceId: selectedOffering?.slug || selectedOffering?.id,
       serviceName: selectedOffering?.name,
       userDetails: {
-        name: formData.name,
-        whatsapp: formData.whatsapp,
-        email: formData.email,
+        name: trimmedName,
+        whatsapp: formData.whatsapp.trim(),
+        email: formData.email.trim(),
       },
       bookingDetails: {
-        gotra: formData.gotra,
-        message: formData.message,
+        gotra: trimmedGotra,
+        message: trimmedMessage,
       },
     };
 
@@ -225,7 +269,7 @@ const BookingModal = ({
                     onChange={(e) =>
                       setFormData({ ...formData, whatsapp: e.target.value })
                     }
-                    placeholder="91XXXXXXXXXX"
+                    placeholder="+91 98765 43210"
                     className="h-12 text-base border-[#FED7AA] focus:ring-[#FB923C] focus:border-[#FB923C] rounded-xl bg-white placeholder:text-gray-400 font-medium"
                   />
                 </div>
@@ -235,11 +279,10 @@ const BookingModal = ({
                     htmlFor="email"
                     className="text-[#9A3412] font-extrabold text-[12px] uppercase tracking-wide"
                   >
-                    Email Address*
+                    Email Address (Optional)
                   </Label>
                   <Input
                     id="email"
-                    required
                     type="email"
                     value={formData.email}
                     onChange={(e) =>

@@ -16,7 +16,7 @@ import { renderShareGuide } from '../components/shareGuide';
 
 const isHtml = (content?: string) => Boolean(content && /<[a-z][\s\S]*>/i.test(content));
 import { renderFooter, renderHeader } from '../shell';
-import { fetchApi, unwrap } from '../data';
+import { fetchApi, fetchApiDetailed, unwrap } from '../data';
 import { accordionItem } from './shared';
 import type { RenderResult } from '../types';
 
@@ -107,11 +107,16 @@ export const renderTempleDetail = async (
   pathname: string,
   search: string,
   canonical: string
-): Promise<RenderResult | null> => {
+): Promise<RenderResult | { status: 404 } | null> => {
   const slug = pathname.split('/')[2]?.replace(/\/+$/, '');
   if (!slug) return null;
 
-  const temple = unwrap<any>(await fetchApi(`/api/temples/${encodeURIComponent(slug)}`));
+  const raw = await fetchApiDetailed<any>(`/api/temples/${encodeURIComponent(slug)}`);
+  if (raw.status === 404 || (raw.data && raw.data.message?.toLowerCase().includes('not found'))) {
+    return { status: 404 };
+  }
+
+  const temple = unwrap<any>(raw.data);
   if (!temple || !temple.name) return null;
 
   const mappedSlug = temple.slug ? TEMPLE_TO_DARSHAN_SLUG_MAP[temple.slug] || temple.slug : slug;
@@ -130,6 +135,23 @@ export const renderTempleDetail = async (
     const darshanData = unwrap<any>(await fetchApi(`/api/darshan/${darshanMatch[1]}`));
     hasDarshanPage = !!(darshanData && !darshanData.message && darshanData.name);
   }
+
+  // National / Domestic Contextual CTA resolution
+  const isInternational = Boolean(temple.seoKeywords && String(temple.seoKeywords).toLowerCase().includes('international'));
+  const ctaTitle = temple.ctaTitle ? String(temple.ctaTitle).trim() : '';
+  const ctaText = temple.ctaText ? String(temple.ctaText).trim() : '';
+  const ctaDescription = temple.ctaDescription ? String(temple.ctaDescription).trim() : '';
+  const rawContextualCtaLink = temple.ctaLink ? String(temple.ctaLink).trim() : (temple.darshan_cta_url ? String(temple.darshan_cta_url).trim() : '');
+  const normalizedContextualCtaLink = getNormalizedRoute(rawContextualCtaLink);
+  const contextualCtaRoute = normalizedContextualCtaLink || `/darshan/${mappedSlug}`;
+
+  const isSafeCtaUrl = (url: string) => {
+    if (!url) return false;
+    const trimmed = url.trim().toLowerCase();
+    return !trimmed.startsWith('javascript:') && !trimmed.startsWith('data:') && !trimmed.startsWith('vbscript:');
+  };
+
+  const hasConfiguredCta = !isInternational && (ctaTitle.length > 0 || ctaText.length > 0) && isSafeCtaUrl(contextualCtaRoute);
 
   const apiCalls = darshanMatch ? 2 : 1;
 
@@ -307,6 +329,31 @@ export const renderTempleDetail = async (
                   : ''
               }
               ${
+                hasConfiguredCta
+                  ? `<div class="mt-12 mb-12 p-6 md:p-8 rounded-2xl border border-orange-200/70 bg-gradient-to-br from-orange-50/70 via-amber-50/40 to-white shadow-sm">
+                  ${
+                    ctaTitle
+                      ? `<h3 class="font-display text-2xl md:text-3xl font-bold text-gray-900 mb-3 tracking-tight">${esc(ctaTitle)}</h3>`
+                      : ''
+                  }
+                  ${
+                    ctaDescription
+                      ? `<p class="text-muted-foreground text-base md:text-lg leading-relaxed mb-6 max-w-2xl">${esc(ctaDescription)}</p>`
+                      : ''
+                  }
+                  <div>
+                    <a href="${attr(contextualCtaRoute)}"${contextualCtaRoute.startsWith('http') ? ' target="_blank" rel="noopener noreferrer"' : ''}>
+                      ${button(`<span>${esc(ctaText || ctaTitle || 'Plan Darshan')}</span>${icon.arrowRight('w-4 h-4 transition-transform group-hover:translate-x-1')}`, {
+                        size: 'lg',
+                        className:
+                          'bg-orange-600 hover:bg-orange-700 text-white rounded-xl px-6 py-3.5 font-semibold shadow-md inline-flex items-center gap-2 group transition-all',
+                      })}
+                    </a>
+                  </div>
+                </div>`
+                  : ''
+              }
+              ${
                 temple.faqs && temple.faqs.length > 0
                   ? `<div class="mt-12 mb-12">
                   <div class="flex items-center gap-4 mb-8">
@@ -409,7 +456,21 @@ export const renderTempleDetail = async (
                   }
                 </div>
                 ${temple.address ? infoBlock(icon.mapPin('w-5 h-5 text-primary mt-1'), 'Address', temple.address, 'h2') : ''}
-                ${temple.notableEvents ? infoBlock(icon.calendar('w-5 h-5 text-primary mt-1'), 'Notable Events', temple.notableEvents, 'h2') : ''}
+                ${
+                  temple.notableEvents
+                    ? isHtml(temple.notableEvents)
+                      ? `<div class="flex items-start gap-4 p-3 rounded-lg bg-orange-50 dark:bg-orange-950/20">
+                    ${icon.calendar('w-5 h-5 text-primary mt-1')}
+                    <div>
+                      <h2 class="font-semibold">Notable Events</h2>
+                      <div class="text-sm text-muted-foreground">
+                        ${sanitizeRichTextSsr(temple.notableEvents)}
+                      </div>
+                    </div>
+                  </div>`
+                      : infoBlock(icon.calendar('w-5 h-5 text-primary mt-1'), 'Notable Events', temple.notableEvents, 'h2')
+                    : ''
+                }
                 ${
                   temple.connectivity
                     ? `<div class="flex items-start gap-4 p-3 rounded-lg bg-orange-50 dark:bg-orange-950/20">
@@ -417,7 +478,11 @@ export const renderTempleDetail = async (
                     <div class="w-full">
                       <h2 class="font-semibold mb-1">How to Reach the Temple</h2>
                       <div class="text-sm text-muted-foreground space-y-2">
-                        ${linesToParagraphs(temple.connectivity)}
+                        ${
+                          isHtml(temple.connectivity)
+                            ? sanitizeRichTextSsr(temple.connectivity)
+                            : linesToParagraphs(temple.connectivity)
+                        }
                       </div>
                     </div>
                   </div>`

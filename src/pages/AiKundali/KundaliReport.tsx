@@ -49,9 +49,17 @@ import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
-import html2canvas from 'html2canvas';
-import jsPDF from 'jspdf';
 import { toast } from 'sonner';
+
+const loadPdfLibraries = async () => {
+    const [h2cModule, jspdfModule] = await Promise.all([
+        import('html2canvas'),
+        import('jspdf')
+    ]);
+    const html2canvas = (h2cModule.default || h2cModule) as unknown as typeof import('html2canvas').default;
+    const jsPDF = ((jspdfModule as any).jsPDF || (jspdfModule as any).default) as unknown as typeof import('jspdf').default;
+    return { html2canvas, jsPDF };
+};
 import AIPanditChat from '@/components/kundali/AIPanditChat';
 import KundaliChart from '@/components/kundali/KundaliChart';
 import PlanetaryTable from '@/components/kundali/PlanetaryTable';
@@ -205,9 +213,10 @@ const KundaliReport = () => {
                 // Fire event to expand sections invisibly
                 window.dispatchEvent(new CustomEvent('expand-all-sections', { detail: { expandAll: true } }));
                 await new Promise(resolve => setTimeout(resolve, 2000));
+                const element = reportRef.current;
+                const { html2canvas, jsPDF } = await loadPdfLibraries();
                 if (!reportRef.current || !isMounted) return;
 
-                const element = reportRef.current;
                 const canvas = await html2canvas(element, {
                     scale: 2,
                     useCORS: true,
@@ -323,6 +332,8 @@ const KundaliReport = () => {
 
         try {
             const element = reportRef.current;
+            const { html2canvas, jsPDF } = await loadPdfLibraries();
+            if (!reportRef.current) return;
 
             const canvas = await html2canvas(element, {
                 scale: 2,

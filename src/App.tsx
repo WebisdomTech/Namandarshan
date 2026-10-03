@@ -8,7 +8,7 @@ import { HelmetProvider } from "react-helmet-async";
 import RoutePageSchema from "@/seo/schema/RoutePageSchema";
 import { PageSchemaProvider } from "@/seo/schema/PageSchemaContext";
 import ScrollToTop from "./components/ScrollToTop";
-import FloatingActionButtons from "./components/layout/FloatingActionButtons";
+// import FloatingActionButtons from "./components/layout/FloatingActionButtons";
 import { AuthProvider } from "./context/AuthContext";
 import { SocketProvider } from "./context/SocketContext";
 import { WalletProvider } from "./context/WalletContext";
@@ -24,6 +24,7 @@ import MetaPixelTracker from "./components/common/MetaPixelTracker";
 import UtmTracker from "./components/common/UtmTracker";
 
 // Lazy 
+const FloatingActionButtons = React.lazy(() => import("./components/layout/FloatingActionButtons"));
 const KanwarYatra = React.lazy(() => import("./pages/Yatra/Kanwar Yatra/KanwarYatra"));
 const KanwarYatraRoutes = React.lazy(() => import("./pages/Yatra/Kanwar Yatra/KanwarYatraRoutes"));
 const AtHomeJalabhishek = React.lazy(() => import("./pages/Yatra/Kanwar Yatra/AtHomeJalabhishek"));
@@ -42,6 +43,12 @@ const PujaBooking = React.lazy(() => import("./pages/Puja/PujaBooking"));
 const Prasadam = React.lazy(() => import("./pages/Prasadam"));
 const PrasadamDetails = React.lazy(
   () => import("./pages/Prasadam/PrasadamDetails"),
+);
+const ProductListing = React.lazy(
+  () => import("./pages/Product"),
+);
+const ProductDetails = React.lazy(
+  () => import("./pages/Product/ProductDetails"),
 );
 const Cart = React.lazy(() => import("./pages/Cart"));
 const Checkout = React.lazy(() => import("./pages/Checkout"));
@@ -291,7 +298,17 @@ const Accommodation = React.lazy(() => import("./pages/Accommodation"));
 const AccommodationLanding = React.lazy(() => import("./pages/Accommodation/AccommodationLanding"));
 const AccommodationDetails = React.lazy(() => import("./pages/Accommodation/AccommodationDetails"));
 
-const queryClient = new QueryClient();
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      staleTime: 1000 * 60 * 5, // 5 minutes: cache data remains fresh, avoiding redundant refetches
+      gcTime: 1000 * 60 * 30, // 30 minutes: keep unused cache in memory
+      refetchOnWindowFocus: false, // disable automatic refetches when switching browser tabs
+      refetchOnMount: false, // avoid refetch on component remount if cache is fresh
+      retry: 1, // limit retry attempts on failed network requests
+    },
+  },
+});
 
 const TrailingSlashRedirect = () => {
   const location = useLocation();
@@ -368,7 +385,9 @@ const App = () => {
                           <Sonner />
                           <ScrollToTop />
                           <BackButtonListener />
-                          <FloatingActionButtons />
+                          <Suspense fallback={null}>
+                            <FloatingActionButtons />
+                          </Suspense>
                           <Suspense
                             fallback={
                               <div className="flex h-screen w-screen items-center justify-center">
@@ -509,6 +528,11 @@ const App = () => {
                                 <Route
                                   path="/prasadam/:slug"
                                   element={<PrasadamDetails />}
+                                />
+                                <Route path="/product" element={<ProductListing />} />
+                                <Route
+                                  path="/product/:slug"
+                                  element={<ProductDetails />}
                                 />
                                 <Route path="/cart" element={<Cart />} />
                                 <Route path="/checkout" element={<Checkout />} />
