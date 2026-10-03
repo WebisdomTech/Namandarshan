@@ -71,6 +71,7 @@ export const ENDPOINT_MAP: ReadonlyArray<readonly [string, string]> = [
   ["/api/blogs", "/v1/public/blogs"],
   ["/api/posts", "/v1/community/posts"],
   ["/api/polls", "/v1/community/polls"],
+  ["/api/my-ip", "/v1/public/visitor-ip"],
   ["/api/auth", "/v1/auth"],
   ["/ai/chat", "/v1/ai/assistant"],
   ["/api/ops", "/v1/staff/ops/resources"],
