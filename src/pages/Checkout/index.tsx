@@ -201,7 +201,7 @@ const Checkout = () => {
         setIsFetchingLocation(true);
         setPincodeError("");
         try {
-          const baseUrl = import.meta.env.DEV ? "http://localhost:5001" : getApiBaseUrl();
+          const baseUrl = getApiBaseUrl();
           const res = await fetch(`${baseUrl}/api/pincode/${formData.pincode}`);
 
           if (!res.ok) {
