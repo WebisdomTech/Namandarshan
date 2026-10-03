@@ -3,6 +3,7 @@
 /** [old prefix, new prefix], longest old prefix first. */
 export const ENDPOINT_MAP: ReadonlyArray<readonly [string, string]> = [
   ["/api/crm/whatsapp/notify-message", "/v1/webhooks/whatsapp-bot/message"],
+  ["/api/admin/delete-permissions", "/v1/staff/security/delete-permissions"],
   ["/api/crm/bookings/ai-kundali", "/v1/public/ai-kundali"],
   ["/api/razorpay-direct/webhook", "/v1/webhooks/razorpay"],
   ["/api/razorpay-direct-links", "/v1/staff/finance/payment-links"],
