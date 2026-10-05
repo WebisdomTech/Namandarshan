@@ -168,7 +168,7 @@ const Yatra = () => {
                     "Jagannath Puri Rath Yatra package",
                     "Vrindavan Mathura tour package 3 days"
                 ]}
-                description="Plan your pilgrimage with temple yatra packages and travel support. Namandarshan does not provide VIP Darshan but offers darshan assistance."
+                description="Plan your pilgrimage with temple yatra packages and travel support."
             />
             <Header />
             <AstroBookingModal

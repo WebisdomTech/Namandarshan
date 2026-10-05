@@ -31,8 +31,7 @@ const Index = () => {
 
       <SEO
         title="Temple Darshan Assistance & Online Puja | Naman Darshan"
-        description="Explore temple darshan assistance, online puja, prasadam, chadhava and yatra services. Namandarshan does not provide VIP Darshan but offers trusted darshan assistance.
-        "
+        description="Explore temple darshan assistance, online puja, prasadam, chadhava and yatra services across major temples in India."
         canonical="https://namandarshan.com/"
         keywords={[
           "darshan",

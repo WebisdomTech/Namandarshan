@@ -292,7 +292,7 @@ export const renderPrasadamListing = async (
       // Mirrors the <SEO> props on src/pages/Prasadam/index.tsx
       title: 'Temple Prasadam Online | Naman Darshan',
       description:
-        'Receive authentic temple prasadam from sacred temples. Namandarshan does not provide VIP Darshan but offers trusted darshan assistance.',
+        'Receive authentic temple prasadam from sacred temples.',
       keywords:
         'Prasadam Online, Temple Prasad, Home Delivery Prasad, Sacred Offerings, Tirupati Laddu',
       canonical,

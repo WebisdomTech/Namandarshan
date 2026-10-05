@@ -128,7 +128,7 @@ const Darshan = () => {
             <SEO
                 title="Temple Darshan Assistance & Timings | Naman Darshan"
                 keywords={["Get Assisted Darshan", "Skip the Queue", "Temple Entry Pass", "Darshan Booking India", "Special Darshan"]}
-                description="Find temple darshan timings, entry details and seva information. Namandarshan does not provide VIP Darshan but offers trusted darshan assistance."
+                description="Find temple darshan timings, entry details and seva information."
             />
             <Header />
             <main className="flex-grow pt-40 md:pt-48 lg:pt-52 pb-16">

@@ -386,7 +386,7 @@ export const renderPujaListing = async (
       // Mirrors the <SEO> props on src/pages/Puja/index.tsx
       title: 'Online Puja & Temple Rituals | Naman Darshan',
       description:
-        'Book online pujas performed by experienced priests. Namandarshan does not provide VIP Darshan but offers temple guidance and darshan assistance.',
+        'Book online pujas performed by experienced priests.',
       keywords: 'Online Puja, Vedic Rituals, E-Puja, Rudrabhishek Online, Hindu Ceremonies',
       canonical,
     },
