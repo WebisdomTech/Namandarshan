@@ -356,6 +356,12 @@ const BookingModal = ({ isOpen, onClose, title, type = "general", darshanType, s
                                 <p>For cancellations done prior to 30 days or more of the date of departure, 25% of the tour cost will be charged. Within 8 days, 100% cancellation charges apply.</p>
                                 <h4 className="font-bold text-stone-900">4. Responsibility</h4>
                                 <p>Namandarshan is responsible to complete your darshan but any loss of property or life during the travel or darshan is not the responsibility of Namandarshan.</p>
+                                {(type === "darshan" || type === "temple") && (
+                                    <>
+                                        <h4 className="font-bold text-stone-900">5. Our Role</h4>
+                                        <p>Namandarshan is a technology platform. We arrange your darshan on your behalf through independent service providers. We are not the temple or its management, and all darshan access remains subject to the temple's own rules.</p>
+                                    </>
+                                )}
                             </div>
                         ) : legalDialog === "privacy" ? (
                             <div className="space-y-4">
