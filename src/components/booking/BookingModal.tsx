@@ -13,6 +13,7 @@ import { getApiUrl } from "@/utils/api";
 import { useAuth } from "@/context/AuthContext";
 import { useFormAbandonmentTracker } from "@/hooks/useFormAbandonmentTracker";
 import { isValidPhoneNumber, isValidEmail } from "@/utils/validation";
+import { INTERMEDIARY_TERMS_HEADING, INTERMEDIARY_TERMS_PARAGRAPHS } from "@/utils/intermediaryTerms";
 
 interface BookingModalProps {
     isOpen: boolean;
@@ -23,9 +24,10 @@ interface BookingModalProps {
     serviceName?: string;
     serviceId?: string; // Slug for redirection
     initialRequest?: string;
+    termsContext?: "chadhava"; // opts a booking without its own `type` into the intermediary-role clause
 }
 
-const BookingModal = ({ isOpen, onClose, title, type = "general", darshanType, serviceName, serviceId, initialRequest }: BookingModalProps) => {
+const BookingModal = ({ isOpen, onClose, title, type = "general", darshanType, serviceName, serviceId, initialRequest, termsContext }: BookingModalProps) => {
     const { user } = useAuth();
     const [searchParams, setSearchParams] = useSearchParams();
     const navigate = useNavigate();
@@ -356,10 +358,12 @@ const BookingModal = ({ isOpen, onClose, title, type = "general", darshanType, s
                                 <p>For cancellations done prior to 30 days or more of the date of departure, 25% of the tour cost will be charged. Within 8 days, 100% cancellation charges apply.</p>
                                 <h4 className="font-bold text-stone-900">4. Responsibility</h4>
                                 <p>Namandarshan is responsible to complete your darshan but any loss of property or life during the travel or darshan is not the responsibility of Namandarshan.</p>
-                                {(type === "darshan" || type === "temple") && (
+                                {(type === "darshan" || termsContext === "chadhava") && (
                                     <>
-                                        <h4 className="font-bold text-stone-900">5. Our Role</h4>
-                                        <p>Namandarshan is a technology platform. We arrange your darshan on your behalf through independent service providers. We are not the temple or its management, and all darshan access remains subject to the temple's own rules.</p>
+                                        <h4 className="font-bold text-stone-900">5. {INTERMEDIARY_TERMS_HEADING}</h4>
+                                        {INTERMEDIARY_TERMS_PARAGRAPHS.map((text) => (
+                                            <p key={text}>{text}</p>
+                                        ))}
                                     </>
                                 )}
                             </div>

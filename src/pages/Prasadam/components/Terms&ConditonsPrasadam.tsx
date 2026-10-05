@@ -1,5 +1,6 @@
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import { INTERMEDIARY_TERMS_HEADING, INTERMEDIARY_TERMS_PARAGRAPHS } from "@/utils/intermediaryTerms";
 
 const PrasadamDisclaimer = () => {
     return (
@@ -39,6 +40,11 @@ const PrasadamDisclaimer = () => {
                         <p>
                             Delivery schedules are estimates based on standard courier logistics, temple timings, and external factors. Namandarshan is not responsible for delays caused by weather, logistical disruptions, or sudden closures at the temple premises.
                         </p>
+
+                        <h3 className="text-orange-900 p-4">6. {INTERMEDIARY_TERMS_HEADING}</h3>
+                        {INTERMEDIARY_TERMS_PARAGRAPHS.map((text) => (
+                            <p key={text}>{text}</p>
+                        ))}
 
                     </div>
                 </div>
