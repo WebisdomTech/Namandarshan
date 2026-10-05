@@ -96,7 +96,7 @@ export const renderHome = async (
         <div class="container mx-auto px-4">
           <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
             <a href="/darshan" class="p-6 rounded-2xl bg-amber-50/60 border border-amber-200/60 hover:shadow-md transition-all group">
-              <div class="w-12 h-12 mx-auto rounded-full bg-amber-100 flex items-center justify-center text-amber-700 mb-3 group-hover:scale-110 transition-transform">${icon.temple('w-6 h-6')}</div>
+              <div class="w-12 h-12 mx-auto rounded-full bg-amber-100 flex items-center justify-center text-amber-700 mb-3 group-hover:scale-110 transition-transform">${icon.building2('w-6 h-6')}</div>
               <h3 class="font-bold text-stone-900 text-base">Temple Darshan</h3>
               <p class="text-xs text-stone-600 mt-1">Guided darshan & coordination</p>
             </a>
@@ -229,7 +229,7 @@ ${content}
     head: {
       title: 'Temple Darshan Assistance & Online Puja | Naman Darshan',
       description:
-        'Explore temple darshan assistance, online puja, prasadam, chadhava and yatra services across major temples in India.',
+        'Book VIP temple darshan, online puja booking, prasad delivery and priority entry passes for major temples in India.',
       canonical,
       keywords:
         'darshan, Guided Darshan Assistance, Pandit Ji guidance, temple booking, online puja, Guided Darshan, temple entry pass',

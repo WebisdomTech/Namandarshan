@@ -31,7 +31,7 @@ const Index = () => {
 
       <SEO
         title="Temple Darshan Assistance & Online Puja | Naman Darshan"
-        description="Explore temple darshan assistance, online puja, prasadam, chadhava and yatra services across major temples in India."
+        description="Book VIP temple darshan, online puja booking, prasad delivery and priority entry passes for major temples in India."
         canonical="https://namandarshan.com/"
         keywords={[
           "darshan",
