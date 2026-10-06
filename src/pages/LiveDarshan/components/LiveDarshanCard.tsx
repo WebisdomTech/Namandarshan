@@ -41,7 +41,7 @@ const LiveDarshanCard = ({ slug, name, location, videoUrl, status, customImage }
                         to={`/live-darshan/${slug}`}
                         className="block w-full"
                     >
-                        <Button className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg text-md py-5">
+                        <Button className="w-full bg-[#f0601a] hover:bg-[#d9520f] text-white font-bold rounded-full text-sm py-5 shadow-md">
                             Explore
                         </Button>
                     </Link>

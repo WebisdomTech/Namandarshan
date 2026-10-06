@@ -82,21 +82,20 @@ const SEO = ({
             <link
                 rel="preload"
                 as="style"
-                href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&family=Tangerine:wght@700&display=swap"
+                href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400&family=Poppins:wght@300;400;500;600;700&family=Tangerine:wght@700&display=swap"
             />
+            {/* Helmet inserts this tag client-side (the SSR shell does not emit it), so it
+                never blocks first paint. The previous media="print" + onLoad swap never
+                fired through Helmet, which left the brand fonts permanently unapplied. */}
             <link
                 rel="stylesheet"
-                href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&family=Tangerine:wght@700&display=swap"
-                media="print"
-                onLoad={(e: any) => {
-                    if (e.target.media !== 'all') e.target.media = 'all';
-                }}
+                href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400&family=Poppins:wght@300;400;500;600;700&family=Tangerine:wght@700&display=swap"
             />
             <noscript>
                 {`
                     <link 
                         rel="stylesheet" 
-                        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&family=Tangerine:wght@700&display=swap" 
+                        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400&family=Poppins:wght@300;400;500;600;700&family=Tangerine:wght@700&display=swap" 
                     />
                 `}
             </noscript>

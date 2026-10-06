@@ -1,7 +1,9 @@
-﻿import Header from "@/components/layout/Header";
+import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import PujaCard from "./components/PujaCard";
+import diyaPair from "@/assets/home-decor/diya-pair.webp";
+import skyLanterns from "@/assets/home-decor/sky-lanterns.webp";
 import { useEffect, useState, useRef, useMemo } from "react";
 import { getApiUrl } from "@/utils/api";
 import Autoplay from "embla-carousel-autoplay";
@@ -198,6 +200,7 @@ const Puja = () => {
     const navigate = useNavigate();
     const [pujas, setPujas] = useState<any[]>([]);
     const [loading, setLoading] = useState(true);
+    const [loadError, setLoadError] = useState(false);
     const [searchQuery, setSearchQuery] = useState("");
     const [selectedCategory, setSelectedCategory] = useState("all");
     const [selectedTemple, setSelectedTemple] = useState("all");
@@ -217,11 +220,24 @@ const Puja = () => {
         fetch(getApiUrl("/api/pujas?fields=id,slug,title,image,description,about,location,timing,duration,isHome,isOnline,isTemple,price,category,problemAddressed,festival,temple"))
             .then(res => res.json())
             .then(data => {
-                setPujas(data);
+                // The list and filters below assume an array of puja objects with string
+                // title/description; a 404/500 body or malformed payload would otherwise crash the page.
+                if (!Array.isArray(data)) {
+                    console.error("Unexpected /api/pujas response:", data);
+                    setLoadError(true);
+                    setPujas([]);
+                } else {
+                    setPujas(
+                        data
+                            .filter((p) => p && typeof p === "object")
+                            .map((p) => ({ ...p, title: String(p.title ?? ""), description: String(p.description ?? "") }))
+                    );
+                }
                 setLoading(false);
             })
             .catch(err => {
                 console.error(err);
+                setLoadError(true);
                 setLoading(false);
             });
     }, []);
@@ -389,8 +405,8 @@ const Puja = () => {
             <main className="flex-grow pt-40 md:pt-48 lg:pt-52 pb-16"> {/* Adjusted padding to match fixed header height */}
 
                 {/* Hero Carousel Section */}
-                <div className="w-full mb-2 md:mb-8">
-                    <div className="relative w-full overflow-hidden shadow-lg border-y border-gray-100 mb-2 md:mb-10 bg-gray-50">
+                <div className="w-full mb-2 md:mb-10">
+                    <div className="relative w-full overflow-hidden shadow-lg border-y border-gray-100 bg-gray-50">
                         <Carousel
                             opts={{ loop: true, align: "start" }}
                             plugins={[Autoplay({ delay: 4000 })]}
@@ -501,9 +517,9 @@ const Puja = () => {
                     <div className="flex items-center justify-between mb-8">
                         <div className="h-1 flex-grow mr-6 bg-gradient-to-l from-orange-200 to-transparent rounded-full hidden md:block" />
                         <h2 className="font-display text-2xl md:text-3xl font-bold text-primary whitespace-nowrap flex items-center gap-2 shrink-0 justify-center w-full md:w-auto">
-                            <span>🕉️</span>
+                            <img src={diyaPair} alt="" aria-hidden="true" width={57} height={30} className="w-[39px] h-5 md:w-[57px] md:h-[30px] rounded-[45px] object-cover object-bottom" />
                             <span>Sacred Offerings</span>
-                            <span>🕉️</span>
+                            <img src={diyaPair} alt="" aria-hidden="true" width={57} height={30} className="w-[39px] h-5 md:w-[57px] md:h-[30px] rounded-[45px] object-cover object-bottom -scale-x-100" />
                         </h2>
                         <div className="h-1 flex-grow ml-6 bg-gradient-to-r from-orange-200 to-transparent rounded-full hidden md:block" />
                     </div>
@@ -512,7 +528,7 @@ const Puja = () => {
                     <div className="mb-10 w-full max-w-6xl mx-auto bg-white p-4 rounded-2xl shadow-md border border-stone-100">
                         <div className="flex flex-col lg:flex-row items-stretch gap-3 w-full min-w-0">
                             {/* Search Input */}
-                            <div className="relative flex-grow lg:flex-grow-[1.5] min-w-0">
+                            <div className="relative flex-grow lg:flex-[1_1_0%] min-w-0">
                                 <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-stone-400 h-4.5 w-4.5" />
                                 <input
                                     type="text"
@@ -524,7 +540,7 @@ const Puja = () => {
                             </div>
 
                             {/* Dropdowns Grid Wrapper for Mobile, Flex for Desktop */}
-                            <div className="grid grid-cols-2 lg:flex lg:flex-row lg:items-stretch lg:flex-grow gap-2.5 lg:gap-3 w-full lg:w-auto min-w-0">
+                            <div className="grid grid-cols-2 lg:flex lg:flex-row lg:items-stretch lg:flex-[1.2_1_0%] gap-2.5 lg:gap-3 w-full lg:w-auto min-w-0">
                                 {/* Deity Custom Dropdown Button */}
                                 <div className="col-span-1 w-full lg:flex-1 lg:min-w-[140px] relative min-w-0">
                                     <button
@@ -856,6 +872,11 @@ const Puja = () => {
                                 <PujaCard key={index} {...puja} />
                             ))}
                         </div>
+                    ) : loadError ? (
+                        <div className="text-center py-12 text-stone-500">
+                            We couldn't load pujas right now. Please refresh the page or{" "}
+                            <a href="tel:+919311973199" className="font-semibold text-[#D77E1E] hover:underline">call us</a>.
+                        </div>
                     ) : (
                         <div className="text-center py-12 text-stone-500">
                             No pujas found matching your criteria.
@@ -864,7 +885,9 @@ const Puja = () => {
                 </div>
 
                 {/* How Booking Works */}
-                <div className="bg-orange-50/50 py-16 mb-16">
+                <div className="relative bg-orange-50/50 py-16 mb-16">
+                    {/* Sky lanterns drifting over the section edge (Figma "Photoshop Asset 2") */}
+                    <img src={skyLanterns} alt="" aria-hidden="true" loading="lazy" decoding="async" width={194} height={130} className="pointer-events-none select-none absolute right-0 -top-[70px] w-[159px] md:right-[57px] md:-top-[118px] md:w-[194px] h-auto opacity-80" />
                     <div className="container mx-auto px-4 max-w-5xl">
                         <h2 className="font-display text-3xl font-bold text-primary mb-10">How Booking Works</h2>
 

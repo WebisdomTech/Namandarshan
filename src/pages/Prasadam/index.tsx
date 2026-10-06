@@ -6,6 +6,7 @@ import PrasadamCard from "./components/PrasadamCard";
 import { getApiUrl } from "@/utils/api";
 import { Loader2 } from "lucide-react";
 import FilterBar from "@/components/common/FilterBar";
+import PageHero from "@/components/common/PageHero";
 
 const Prasadam = () => {
     const [prasadams, setPrasadams] = useState([]);
@@ -61,17 +62,14 @@ const Prasadam = () => {
             <Header />
             <main className="flex-grow pt-44 md:pt-48 lg:pt-52 pb-16">
                 {/* Hero Section */}
-                <div className="bg-orange-50 py-16 mb-16">
-                    <div className="container mx-auto px-4 text-center">
-                        <h1 className="font-display text-4xl md:text-5xl font-bold text-stone-900 mb-6 text-center">
-                            Divine Prasadam Home Delivery
-                        </h1>
-                        <p className="text-xl text-stone-600 max-w-2xl mx-auto leading-relaxed">
-                            Sacred offerings from India’s holiest temples delivered to your doorstep. Experience the blessing of divine purity in every package.
-                        </p>
-                    </div>
-
-                </div>
+                <PageHero eyebrow="Temple Prasadam" className="mb-16" contentClassName="md:py-16">
+                    <h1 className="font-display text-4xl md:text-5xl font-bold text-[#30231d] mb-6 text-center">
+                        Divine Prasadam <span className="text-gradient-sacred">Home Delivery</span>
+                    </h1>
+                    <p className="text-xl text-[#30231d]/75 max-w-2xl mx-auto leading-relaxed">
+                        Sacred offerings from India’s holiest temples delivered to your doorstep. Experience the blessing of divine purity in every package.
+                    </p>
+                </PageHero>
 
                 {/* Prasadam Grid */}
                 <div className="container mx-auto px-4 mb-24">

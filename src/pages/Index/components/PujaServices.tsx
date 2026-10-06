@@ -2,6 +2,7 @@
 import { ArrowRight, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import pujaImg from "@/assets/puja-items.webp";
+import pujaBg from "@/assets/home-decor/puja-bg.webp";
 
 const PujaServices = () => {
   const pujaCategories = [
@@ -39,8 +40,17 @@ const PujaServices = () => {
   ];
 
   return (
-    <section className="py-16 md:py-24 bg-background">
-      <div className="container mx-auto px-4">
+    <section className="relative overflow-hidden py-16 md:py-24 bg-background">
+      {/* Temple / diya artwork */}
+      <img
+        src={pujaBg}
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        decoding="async"
+        className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover"
+      />
+      <div className="container relative mx-auto px-4">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* Left Content */}
           <div>

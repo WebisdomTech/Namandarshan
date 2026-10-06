@@ -9,6 +9,10 @@ import {
   Linkedin
 } from "lucide-react";
 import namanLogo from "@/assets/naman.webp";
+import footerBg from "@/assets/home-decor/footer-bg.webp";
+import skyLanterns from "@/assets/home-decor/sky-lanterns.webp";
+import garland from "@/assets/home-decor/garland.webp";
+import diyaPair from "@/assets/home-decor/diya-pair.webp";
 import { openWhatsApp } from "@/services/native";
 
 const Footer = () => {
@@ -43,9 +47,16 @@ const Footer = () => {
   ];
 
   return (
-    <footer className="bg-foreground text-white">
+    <footer className="relative overflow-hidden bg-[#30231d] text-white">
+      {/* Decorative artwork (purely presentational) */}
+      <div aria-hidden="true" className="pointer-events-none select-none absolute inset-0">
+        <img src={footerBg} alt="" loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover opacity-[0.17]" />
+        <img src={garland} alt="" loading="lazy" decoding="async" width={88} height={173} className="hidden lg:block absolute top-2 right-4 w-[88px] h-[173px]" />
+        <img src={skyLanterns} alt="" loading="lazy" decoding="async" width={294} height={196} className="hidden lg:block absolute bottom-11 right-0 w-[294px] h-auto opacity-80" />
+        <img src={diyaPair} alt="" loading="lazy" decoding="async" width={78} height={40} className="hidden lg:block absolute bottom-[88px] left-[69px] w-[78px] h-10 object-cover object-bottom" />
+      </div>
       {/* Main Footer */}
-      <div className="container mx-auto px-4 py-12 md:py-16">
+      <div className="container relative mx-auto px-4 py-12 md:py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
           {/* Brand Column */}
           <div className="space-y-6">
@@ -149,7 +160,7 @@ const Footer = () => {
       </div>
 
       {/* Bottom Bar */}
-      <div className="border-t border-white/10">
+      <div className="relative border-t border-white/10">
         <div className="container mx-auto px-4 py-6">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
             <p className="text-white/50 text-sm text-center">

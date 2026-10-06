@@ -1,4 +1,5 @@
-import { Star, Quote } from "lucide-react";
+import { Star } from "lucide-react";
+import testimonialsBg from "@/assets/home-decor/testimonials-bg.webp";
 import { useEffect, useState } from "react";
 import {
   Carousel,
@@ -28,12 +29,21 @@ const Testimonials = () => {
   }, [api]);
 
   return (
-    <section className="py-16 md:py-24 bg-secondary/30">
-      <div className="container mx-auto px-4">
+    <section className="relative overflow-hidden py-16 md:py-24 bg-secondary/30">
+      {/* Hanging diya artwork */}
+      <img
+        src={testimonialsBg}
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        decoding="async"
+        className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover object-top"
+      />
+      <div className="container relative mx-auto px-4">
         {/* Section Header */}
         <div className="text-center mb-12">
           <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4">
-            What Devotees Say
+            What Devotees <span className="text-gradient-sacred">Say</span>
           </h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
             Join lakhs of satisfied devotees who have experienced divine moments with us
@@ -53,12 +63,7 @@ const Testimonials = () => {
             <CarouselContent>
               {testimonials.map((testimonial) => (
                 <CarouselItem key={testimonial.id} className="md:basis-1/2 lg:basis-1/3 pl-6">
-                  <div className="bg-card rounded-2xl p-6 md:p-8 shadow-lg border border-border relative h-full flex flex-col">
-                    {/* Quote Icon */}
-                    <div className="absolute -top-0 right-6 w-10 h-10 rounded-full bg-primary flex items-center justify-center">
-                      <Quote className="w-5 h-5 text-primary-foreground fill-primary-foreground" />
-                    </div>
-
+                  <div className="bg-card/95 rounded-2xl p-6 md:p-8 shadow-md border border-border relative h-full flex flex-col">
                     {/* Rating */}
                     <div className="flex gap-1 mb-4">
                       {[...Array(testimonial.rating)].map((_, i) => (

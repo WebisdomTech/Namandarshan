@@ -1,4 +1,6 @@
 import { Shield, Clock, Heart, Award, Headphones, CreditCard } from "lucide-react";
+import whyBg from "@/assets/home-decor/why-bg.webp";
+import SectionEyebrow from "@/components/common/SectionEyebrow";
 
 const WhyChooseUs = () => {
   const features = [
@@ -35,10 +37,21 @@ const WhyChooseUs = () => {
   ];
 
   return (
-    <section className="py-16 md:py-24 bg-gradient-to-br from-primary/5 via-background to-accent/5">
-      <div className="container mx-auto px-4">
+    <section className="relative overflow-hidden py-16 md:py-24 bg-gradient-to-br from-primary/5 via-background to-accent/5">
+      {/* Hanging diya / petal artwork */}
+      <img
+        src={whyBg}
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        decoding="async"
+        className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover object-top"
+      />
+      <div className="container relative mx-auto px-4">
         {/* Section Header */}
         <div className="text-center mb-12">
+          {/* Mobile Figma frame has no eyebrow pill above this heading */}
+          <SectionEyebrow className="hidden md:inline-block mb-4">Why Choose Naman</SectionEyebrow>
           <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4">
             Why Choose <span className="text-gradient-sacred">Naman</span>
           </h2>
@@ -52,7 +65,7 @@ const WhyChooseUs = () => {
           {features.map((feature, index) => (
             <div
               key={feature.title}
-              className="group p-6 md:p-8 bg-card rounded-2xl border border-border hover:border-primary/30 hover:shadow-xl transition-all duration-500 card-hover"
+              className="group p-6 md:p-8 bg-card/90 backdrop-blur-sm rounded-2xl border border-border hover:border-primary/30 hover:shadow-xl transition-all duration-500 card-hover"
             >
               <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
                 <feature.icon className="w-7 h-7 text-primary" />

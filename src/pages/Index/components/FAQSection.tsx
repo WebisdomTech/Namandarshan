@@ -4,6 +4,7 @@ import {
     AccordionItem,
     AccordionTrigger,
 } from "@/components/ui/accordion";
+import faqBg from "@/assets/home-decor/faq-bg.webp";
 
 const FAQSection = () => {
     const faqs = [
@@ -38,22 +39,32 @@ const FAQSection = () => {
     ];
 
     return (
-        <section className="py-20 bg-slate-50">
-            <div className="container mx-auto px-4 max-w-4xl">
+        <section className="relative overflow-hidden py-20 bg-[#fbf3ea]">
+            {/* Misty river ghat artwork */}
+            <img
+                src={faqBg}
+                alt=""
+                aria-hidden="true"
+                loading="lazy"
+                decoding="async"
+                className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover"
+            />
+            <div className="container relative mx-auto px-4 max-w-4xl">
                 <div className="text-center mb-16">
-                    <h2 className="text-base font-bold text-orange-500 uppercase tracking-widest mb-3">Common Questions</h2>
-                    <h3 className="text-4xl md:text-5xl font-display font-bold text-primary">Frequently Asked Questions</h3>
-                    <div className="w-24 h-1.5 bg-orange-500 mx-auto mt-6 rounded-full"></div>
+                    <h2 className="text-base font-bold text-orange-500 uppercase tracking-widest mb-2 md:mb-3">Common Questions</h2>
+                    <h3 className="text-4xl leading-[2.75rem] md:text-5xl md:leading-none font-display font-bold text-[#1f2a44]">Frequently Asked <span className="text-[#c2410c]">Questions</span></h3>
+                    {/* Mobile-only divider bar from the mobile Figma frame */}
+                    <div className="md:hidden w-24 h-1.5 bg-orange-500 mx-auto mt-5 rounded-full" />
                 </div>
 
-                <div className="bg-white rounded-3xl shadow-xl shadow-slate-200/60 p-6 md:p-10 border border-slate-100">
+                <div className="bg-white rounded-3xl shadow-xl shadow-slate-200/60 p-6 border border-slate-100 md:bg-transparent md:rounded-none md:shadow-none md:p-0 md:px-10 md:border-0">
                     <Accordion type="single" collapsible className="w-full">
                         {faqs.map((faq, index) => (
-                            <AccordionItem key={index} value={`item-${index}`} className="border-b border-slate-100 last:border-0">
-                                <AccordionTrigger className="text-left text-lg md:text-xl font-bold text-slate-800 hover:text-orange-500 hover:no-underline py-6">
+                            <AccordionItem key={index} value={`item-${index}`} className="border-b border-[#30231d]/10 last:border-0">
+                                <AccordionTrigger className="text-left font-display text-lg leading-[26px] md:leading-7 font-semibold text-[#30231d] hover:text-orange-500 hover:no-underline py-[26px] md:py-4 [&>svg]:text-orange-500">
                                     <span>{faq.question}</span>
                                 </AccordionTrigger>
-                                <AccordionContent forceMount={true} className="text-slate-600 text-base md:text-lg leading-relaxed pb-6">
+                                <AccordionContent forceMount={true} className="text-[#30231d]/75 text-base leading-relaxed pb-5">
                                     {faq.answer}
                                 </AccordionContent>
                             </AccordionItem>

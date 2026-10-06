@@ -4,6 +4,7 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { useCart } from "@/context/CartContext";
 import { Plus, Minus, Trash2, ArrowRight, ShoppingBag } from "lucide-react";
+import cartBg from "@/assets/home-decor/cart-bg.webp";
 
 const Cart = () => {
   const { cartItems, updateQuantity, removeFromCart, cartSubtotal, cartTotalCount } = useCart();
@@ -24,17 +25,18 @@ const Cart = () => {
     <div className="min-h-screen flex flex-col bg-stone-50">
       <Header />
       <main className="flex-grow pt-56 md:pt-64 pb-24 relative overflow-hidden">
-        {/* Decorative Background Gradients */}
-        <div className="absolute top-0 left-0 w-full h-96 bg-gradient-to-b from-orange-50/50 to-transparent -z-10" />
-        <div className="absolute top-20 right-0 w-96 h-96 bg-orange-100/40 rounded-full blur-3xl -z-10" />
-        <div className="absolute top-40 left-10 w-72 h-72 bg-red-50/40 rounded-full blur-3xl -z-10" />
+        {/* Figma "KART" night-ghat artwork behind the page title, fading into the page */}
+        <div aria-hidden="true" className="pointer-events-none select-none absolute top-0 left-0 w-full h-[560px] md:h-[640px]">
+          <img src={cartBg} alt="" decoding="async" className="absolute inset-0 w-full h-full object-cover object-[center_70%]" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0b0d1f]/40 via-[#0b0d1f]/30 to-stone-50" />
+        </div>
 
         <div className="container mx-auto px-4 max-w-6xl relative z-10">
           <div className="text-center md:text-left mb-10">
-            <h1 className="font-display text-4xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-orange-600 to-red-600 mb-3">
+            <h1 className="font-display text-4xl md:text-5xl font-extrabold text-white drop-shadow-md mb-3">
               Your Cart
             </h1>
-            <p className="text-stone-500 text-lg">Review your items before checkout</p>
+            <p className="text-white/85 text-lg drop-shadow">Review your items before checkout</p>
           </div>
 
           {cartItems.length === 0 ? (

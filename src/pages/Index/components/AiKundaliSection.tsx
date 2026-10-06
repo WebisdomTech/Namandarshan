@@ -1,11 +1,14 @@
 import { Link } from "react-router-dom";
 import { Sparkles, ArrowRight, Zap, Gamepad2 } from "lucide-react";
+import aiKundaliBg from "@/assets/home-decor/aikundali-bg.webp";
 
 const AiKundaliSection = () => {
     return (
         <section className="relative py-20 md:py-28 overflow-hidden bg-[#0a0710]">
             {/* Dark cosmic background */}
             <div className="absolute inset-0 pointer-events-none select-none">
+                {/* Hanging diyas / mandala artwork */}
+                <img src={aiKundaliBg} alt="" aria-hidden="true" loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover" />
                 <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
 
                 {/* Glows */}
@@ -37,7 +40,7 @@ const AiKundaliSection = () => {
                         <Sparkles className="w-3.5 h-3.5" />
                         Next-Gen Vedic Tech
                     </div>
-                    <h2 className="text-4xl md:text-5xl font-black text-white leading-[1.15] mb-4">
+                    <h2 className="font-display text-4xl md:text-5xl font-black text-white leading-[1.15] mb-4">
                         Modern Tools for an{" "}
                         <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 via-amber-300 to-orange-400">
                             Ancient Science
@@ -54,7 +57,7 @@ const AiKundaliSection = () => {
                     {/* ─── TILE 1: AI KUNDALI ─── */}
                     <Link
                         to="/ai-kundali"
-                        className="group relative flex flex-col justify-between h-[480px] rounded-[2rem] border border-white/5 bg-white/[0.02] overflow-hidden transition-all duration-500 hover:border-orange-500/30 hover:bg-white/[0.04] hover:-translate-y-1"
+                        className="group relative flex flex-col justify-between h-[480px] rounded-[2rem] border border-white/60 bg-white/[0.02] backdrop-blur-[43px] overflow-hidden transition-all duration-500 hover:border-orange-500/30 hover:bg-white/[0.04] hover:-translate-y-1"
                     >
                         {/* Hover Gradient */}
                         <div className="absolute inset-0 bg-gradient-to-b from-orange-500/0 via-orange-500/0 to-orange-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
@@ -66,7 +69,7 @@ const AiKundaliSection = () => {
                                     <Zap className="w-7 h-7" />
                                 </div>
                                 <div>
-                                    <h3 className="text-2xl font-black text-white leading-tight">AI Kundali</h3>
+                                    <h3 className="font-display text-2xl font-black text-white leading-tight">AI Kundali</h3>
                                     <p className="font-devanagari text-orange-400/80 text-sm">जन्म कुण्डली · Free AI Report</p>
                                 </div>
                             </div>
@@ -112,7 +115,7 @@ const AiKundaliSection = () => {
                     {/* ─── TILE 2: SPIRITUAL GAME ─── */}
                     <Link
                         to="/game"
-                        className="group relative flex flex-col justify-between h-[480px] rounded-[2rem] border border-white/5 bg-white/[0.02] overflow-hidden transition-all duration-500 hover:border-indigo-500/30 hover:bg-white/[0.04] hover:-translate-y-1"
+                        className="group relative flex flex-col justify-between h-[480px] rounded-[2rem] border border-white/60 bg-white/[0.02] backdrop-blur-[43px] overflow-hidden transition-all duration-500 hover:border-indigo-500/30 hover:bg-white/[0.04] hover:-translate-y-1"
                     >
                         {/* Hover Gradient */}
                         <div className="absolute inset-0 bg-gradient-to-b from-indigo-500/0 via-indigo-500/0 to-indigo-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
@@ -124,7 +127,7 @@ const AiKundaliSection = () => {
                                     <Gamepad2 className="w-7 h-7" />
                                 </div>
                                 <div>
-                                    <h3 className="text-2xl font-black text-white leading-tight">Spiritual Quest</h3>
+                                    <h3 className="font-display text-2xl font-black text-white leading-tight">Spiritual Quest</h3>
                                     <p className="font-devanagari text-indigo-300/80 text-sm">धर्म यात्रा · Interactive Lore</p>
                                 </div>
                             </div>

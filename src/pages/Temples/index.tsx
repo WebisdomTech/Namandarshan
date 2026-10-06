@@ -9,6 +9,7 @@ import BookingModal from "@/components/booking/BookingModal";
 import TempleCard from "./components/TempleCard";
 import SEO from "@/components/SEO";
 import FilterBar from "@/components/common/FilterBar";
+import PageHero from "@/components/common/PageHero";
 import FeedbackFloating from "@/components/temples/FeedbackFloating";
 
 
@@ -142,23 +143,16 @@ const Temples = () => {
                     onClose={handleClose}
                     type="temple"
                 />
+                {/* Page Title */}
+                <PageHero eyebrow="Temple Directory" className="mb-10">
+                    <h1 className="font-display text-4xl md:text-5xl font-bold text-[#30231d] mb-2">
+                        Sacred Temples <span className="text-gradient-sacred">Worldwide</span>
+                    </h1>
+                    <p className="max-w-3xl mx-auto font-['Tangerine'] font-bold text-4xl md:text-6xl leading-tight text-[#e0763f]">
+                        Explore sacred places, seek blessings, and plan your spiritual visits to temples across the world.
+                    </p>
+                </PageHero>
                 <div className="container mx-auto px-4">
-                    {/* Page Title */}
-                    <div className="text-center mb-12">
-                        <h1 className="font-display text-4xl md:text-5xl font-bold text-primary mb-4 italic">
-                            Sacred Temples Worldwide
-                        </h1>
-                        <p className="max-w-4xl mx-auto mt-6" style={{
-                            fontFamily: "'Tangerine', sans-serif",
-                            fontSize: '75px',
-                            fontWeight: 800,
-                            color: '#e0763f',
-                            lineHeight: 1.2
-                        } as React.CSSProperties}>
-                            Explore sacred places, seek blessings, and plan your spiritual visits to temples across the world.
-                        </p>
-                    </div>
-
 
 
                     <FilterBar

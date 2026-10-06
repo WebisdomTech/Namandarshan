@@ -1,26 +1,26 @@
 import { Link } from "react-router-dom";
 import { Sparkles, ArrowRight } from "lucide-react";
+import aiYatraBg from "@/assets/home-decor/aiyatra-bg.webp";
 
 export const AiYatraBanner = () => {
     return (
-        <section className="py-4 bg-[#f8fafc] dark:bg-[#0a0710]">
+        <section className="py-4 lg:pt-[31.4px] lg:pb-[0.6px] bg-[#f8fafc] dark:bg-[#0a0710]">
             <div className="container mx-auto px-4 max-w-6xl">
                 <Link
                     to="/ai-yatra-planner"
                     className="group relative block w-full overflow-hidden rounded-2xl shadow-sm hover:shadow-md transition-all duration-300"
                     style={{ background: "linear-gradient(135deg, #7c3aed, #a855f7)" }}
                 >
-                    {/* Background Pattern SVG */}
-                    <div className="absolute inset-0 opacity-10 pointer-events-none">
-                        <svg className="absolute inset-0 w-full h-full" xmlns="http://www.w3.org/2000/svg">
-                            <defs>
-                                <pattern id="sacred-geo" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-                                    <path d="M 20 0 L 40 20 L 20 40 L 0 20 Z" fill="none" stroke="currentColor" strokeWidth="1" />
-                                </pattern>
-                            </defs>
-                            <rect width="100%" height="100%" fill="url(#sacred-geo)" />
-                        </svg>
-                    </div>
+                    {/* Festive diya / mandala artwork. On desktop the Figma layer is 1188x397 at
+                        (-34,-112) inside the 1120x192.6 banner, expressed here as percentages. */}
+                    <img
+                        src={aiYatraBg}
+                        alt=""
+                        aria-hidden="true"
+                        loading="lazy"
+                        decoding="async"
+                        className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover lg:inset-auto lg:left-[-3.04%] lg:top-[-58.15%] lg:w-[106.07%] lg:h-[206.13%] lg:max-w-none"
+                    />
 
                     {/* Content Container */}
                     <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between p-6 md:px-10 md:py-8 gap-6">
@@ -32,7 +32,7 @@ export const AiYatraBanner = () => {
                                 New Feature
                             </div>
 
-                            <h3 className="text-2xl md:text-3xl font-black text-white mb-2 leading-tight">
+                            <h3 className="font-display text-2xl md:text-3xl font-black text-white mb-2 leading-tight drop-shadow-sm">
                                 Plan Your Custom Yatra with AI
                             </h3>
 

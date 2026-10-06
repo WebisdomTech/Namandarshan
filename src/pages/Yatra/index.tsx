@@ -1,7 +1,8 @@
-﻿import { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
+import SectionEyebrow from "@/components/common/SectionEyebrow";
 import YatraPackageCard from "./components/YatraPackageCard";
 import RegionTabs from "./components/RegionTabs";
 import SpiritualReads from "./components/SpiritualReads";
@@ -177,31 +178,31 @@ const Yatra = () => {
             />
             <main className="flex-grow pt-40 md:pt-48 lg:pt-52 pb-16">
 
-                {/* New Hero Section */}
-                <div className="relative h-[450px] w-full mt-0 md:mt-0 flex items-center justify-center overflow-hidden">
+                {/* Sacred Hero Banner */}
+                <div className="relative h-[480px] w-full flex items-center justify-center overflow-hidden border-b border-[#eae0d7]">
                     <div className="absolute inset-0">
                         <img
                             src="/assets/hero-aarti.webp"
                             alt="Yatra Specials"
                             className="w-full h-full object-cover"
                         />
-                        <div className="absolute inset-0 bg-black/50" />
+                        {/* Sacred Devotional Gradient Overlay matching Figma Theme */}
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#30231d] via-[#30231d]/65 to-[#30231d]/40" />
                     </div>
 
-                    <div className="relative z-10 text-center text-white px-4">
-                        <div className="flex items-center justify-center gap-2 mb-3">
-                            <span className="text-yellow-400 text-xl">✨</span>
-                            <span className="font-medium tracking-wide uppercase text-sm md:text-base">Spiritual Journeys Await</span>
-                        </div>
-                        <h1 className="font-display text-3xl md:text-5xl lg:text-6xl font-bold mb-6 tracking-wide drop-shadow-lg leading-tight">
-                            Simplify Your <br /> <span className="text-orange-400">Guided Darshan</span> With Naman
+                    <div className="relative z-10 text-center text-white px-4 max-w-4xl mx-auto">
+                        <SectionEyebrow className="bg-white/15 text-amber-200 border border-white/20 mb-4 backdrop-blur-sm shadow-sm">
+                            Spiritual Journeys Await
+                        </SectionEyebrow>
+                        <h1 className="font-display text-3xl md:text-5xl lg:text-6xl font-bold mb-4 tracking-wide drop-shadow-lg leading-tight text-white">
+                            Simplify Your <br /> <span className="text-gradient-sacred">Guided Darshan</span> With Naman
                         </h1>
-                        <p className="text-base md:text-lg text-white/90 mb-8 max-w-xl mx-auto font-light leading-relaxed">
+                        <p className="font-['Tangerine'] font-bold text-3xl md:text-5xl leading-tight text-amber-200/95 drop-shadow mb-6 max-w-2xl mx-auto">
                             Personalized tours, comfortable transportation, and sacred rituals tailored for your peace of mind.
                         </p>
                         <button
                             onClick={() => document.getElementById('packages')?.scrollIntoView({ behavior: 'smooth' })}
-                            className="bg-primary hover:bg-primary/90 text-white px-8 py-3 rounded-full font-semibold transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-1 text-sm md:text-base"
+                            className="bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-600 hover:to-amber-700 text-white px-8 py-3.5 rounded-full font-bold transition-all shadow-lg shadow-orange-500/30 hover:shadow-xl transform hover:-translate-y-0.5 text-sm md:text-base uppercase tracking-wider"
                         >
                             Explore Packages
                         </button>
@@ -214,8 +215,10 @@ const Yatra = () => {
                 {/* Packages Grid */}
                 <div id="packages" className="container mx-auto px-4 mt-16">
                     <div className="text-center mb-10">
-                        <h2 className="font-display text-3xl font-bold text-primary">Trending Yatra Packages</h2>
-                        <div className="h-1 w-24 bg-gradient-to-r from-orange-400 to-red-500 mx-auto mt-4 rounded-full mb-6" />
+                        <SectionEyebrow className="mb-3">Holy Pilgrimages</SectionEyebrow>
+                        <h2 className="font-display text-3xl md:text-4xl font-bold text-[#30231d] mb-6">
+                            Trending <span className="text-gradient-sacred">Yatra Packages</span>
+                        </h2>
                         <Link to="/exclusive-temple-darshan-packeges">
                             <Button variant="outline" className="border-orange-500 text-orange-600 hover:bg-orange-50">
                                 View All Packages <ArrowRight className="ml-2 w-4 h-4" />

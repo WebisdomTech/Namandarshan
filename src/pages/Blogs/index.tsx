@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { ChevronRight, ArrowRight, UserCheck, Flower2, Gift, HandHeart, Search } from "lucide-react";
 import BookingModal from "@/components/booking/BookingModal";
 import SEO from "@/components/SEO";
+import PageHero from "@/components/common/PageHero";
 import { blogs } from "@/data/blogData";
 import { getApiUrl } from "@/utils/api";
 import { stripHtmlToText } from "@/utils/stripHtml";
@@ -111,17 +112,17 @@ const Blogs = () => {
                 description="Explore temples, darshan guides, puja services, prasad offerings, and spiritual blogs in one place."
                 keywords={["Temple Blogs", "Spiritual Stories", "Hindu Mythology", "Vedic Wisdom", "Pilgrimage Guide"]}
             />
+            {/* Page Header */}
+            <PageHero eyebrow="Spiritual Reads">
+                <h1 className="font-display text-4xl md:text-5xl font-bold text-[#30231d] mb-4">
+                    Our <span className="text-gradient-sacred">Blogs</span>
+                </h1>
+                <p className="text-lg text-[#30231d]/75 max-w-2xl mx-auto">
+                    Explore the divine history, legends, and mysteries of India's most sacred temples.
+                </p>
+                <div className="h-1 w-24 bg-gradient-to-r from-orange-400 to-red-500 mx-auto mt-6 rounded-full" />
+            </PageHero>
             <Container className="py-12">
-                {/* Page Header */}
-                <div className="text-center mb-8">
-                    <h1 className="font-display text-4xl md:text-5xl font-bold text-stone-900 mb-4">
-                        Our Blogs
-                    </h1>
-                    <p className="text-lg text-stone-600 max-w-2xl mx-auto">
-                        Explore the divine history, legends, and mysteries of India's most sacred temples.
-                    </p>
-                    <div className="h-1 w-24 bg-gradient-to-r from-orange-400 to-red-500 mx-auto mt-6 rounded-full" />
-                </div>
 
                 {/* Search Bar */}
                 <div className="max-w-2xl mx-auto mb-12 relative">

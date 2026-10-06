@@ -5,6 +5,7 @@ import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import DarshanCard from "./components/DarshanCard";
 import { getApiUrl } from "@/utils/api";
+import PageHero from "@/components/common/PageHero";
 import { MousePointerClick, CalendarCheck, Ticket, ArrowRight } from "lucide-react";
 import FilterBar from "@/components/common/FilterBar";
 
@@ -155,18 +156,14 @@ const Darshan = () => {
                 </div> */}
 
                 {/* Text Hero Section (Below Banner) */}
-                <div className="container mx-auto px-4 text-center mb-16 space-y-4">
-                    <span className="inline-block py-1 px-3 rounded-full bg-orange-100 text-orange-700 text-sm font-semibold tracking-wide uppercase mb-2">
-                        Guided Darshan Assistance
-                    </span>
-                    <h1 className="font-display text-4xl md:text-6xl font-bold text-primary mb-4 drop-shadow-sm">
-                        Guided Darshan Assistance
+                <PageHero eyebrow="Guided Darshan Assistance" className="mb-16">
+                    <h1 className="font-display text-4xl md:text-5xl font-bold text-[#30231d] mb-4">
+                        Guided Darshan <span className="text-gradient-sacred">Assistance</span>
                     </h1>
-                    <p className="max-w-3xl mx-auto text-lg md:text-xl text-muted-foreground leading-relaxed">
+                    <p className="max-w-3xl mx-auto text-lg md:text-xl text-[#30231d]/75 leading-relaxed">
                         A knowledgeable Pandit Ji will accompany you, guide you through the temple, and share insights about the temple's history and significance.
                     </p>
-
-                </div>
+                </PageHero>
 
                 {/* How it Works */}
                 <div className="container mx-auto px-4 mb-20">

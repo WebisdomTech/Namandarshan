@@ -6,6 +6,7 @@ import ayodhyaImg from "@/assets/ram_mandir_live.webp";
 import kedarnathImg from "@/assets/kedarnath.webp";
 import vrindavanImg from "@/assets/vrindavan.webp";
 import badrinathImg from "@/assets/badrinath.webp";
+import liveBg from "@/assets/home-decor/live-bg.webp";
 
 const LiveDarshan = () => {
   const [hoveredId, setHoveredId] = useState<string | null>(null);
@@ -117,17 +118,26 @@ const LiveDarshan = () => {
   );
 
   return (
-    <section className="py-16 md:py-24 bg-foreground text-white">
-      <div className="container mx-auto px-4">
+    <section className="relative overflow-hidden py-16 md:py-24 bg-[#30231d] text-white">
+      {/* Temple ghat / diya artwork */}
+      <img
+        src={liveBg}
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        decoding="async"
+        className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover opacity-70"
+      />
+      <div className="container relative mx-auto px-4">
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
           <div>
             <div className="flex items-center gap-3 mb-2">
               <span className="relative flex h-3 w-3">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-500 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-3 w-3 bg-red-500"></span>
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#44ef52] opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-3 w-3 bg-[#44ef52]"></span>
               </span>
-              <span className="text-red-400 font-semibold">LIVE NOW</span>
+              <span className="text-white font-semibold">LIVE NOW</span>
             </div>
             <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold">
               Live Darshan
@@ -173,19 +183,19 @@ const LiveDarshan = () => {
 
         {/* Stats */}
         <div className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-          <div className="p-6 rounded-xl bg-white/5 backdrop-blur-sm">
+          <div className="p-6 rounded-xl bg-black/35 backdrop-blur-[5px]">
             <p className="text-3xl md:text-4xl font-bold text-primary mb-1">50+</p>
             <p className="text-white/70 text-sm">Live Temples</p>
           </div>
-          <div className="p-6 rounded-xl bg-white/5 backdrop-blur-sm">
+          <div className="p-6 rounded-xl bg-black/35 backdrop-blur-[5px]">
             <p className="text-3xl md:text-4xl font-bold text-primary mb-1">24/7</p>
             <p className="text-white/70 text-sm">Streaming</p>
           </div>
-          <div className="p-6 rounded-xl bg-white/5 backdrop-blur-sm">
+          <div className="p-6 rounded-xl bg-black/35 backdrop-blur-[5px]">
             <p className="text-3xl md:text-4xl font-bold text-primary mb-1">5L+</p>
             <p className="text-white/70 text-sm">Daily Viewers</p>
           </div>
-          <div className="p-6 rounded-xl bg-white/5 backdrop-blur-sm">
+          <div className="p-6 rounded-xl bg-black/35 backdrop-blur-[5px]">
             <p className="text-3xl md:text-4xl font-bold text-primary mb-1">HD</p>
             <p className="text-white/70 text-sm">Quality Streams</p>
           </div>

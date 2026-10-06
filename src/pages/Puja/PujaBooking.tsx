@@ -31,15 +31,15 @@ const PujaBooking = () => {
                                 className="flex items-center justify-center gap-3 text-2xl md:text-3xl font-bold text-orange-600 hover:text-orange-700 transition-colors"
                             >
                                 <Phone className="w-6 h-6 md:w-8 md:h-8" />
-                                +91 98366 20564
+                                +91 93119 73199
                             </a>
 
                             <a
-                                href="mailto:sayanmullick4@gmail.com"
+                                href="mailto:support@namandarshan.com"
                                 className="flex items-center justify-center gap-3 text-xl md:text-2xl font-bold text-stone-700 hover:text-orange-600 transition-colors"
                             >
                                 <Mail className="w-6 h-6 md:w-8 md:h-8" />
-                                sayanmullick4@gmail.com
+                                support@namandarshan.com
                             </a>
                         </div>
                     </div>

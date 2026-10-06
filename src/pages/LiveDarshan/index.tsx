@@ -1,4 +1,5 @@
 import Header from "@/components/layout/Header";
+import PageHero from "@/components/common/PageHero";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import LiveDarshanCard from "./components/LiveDarshanCard";
@@ -27,11 +28,11 @@ const LiveDarshan = () => {
             <main className="flex-grow pt-40 md:pt-48 lg:pt-52 pb-16">
 
                 {/* Hero / Title Section */}
-                <div className="container mx-auto px-4 text-center mb-12">
-                    <h1 className="font-display text-3xl md:text-5xl font-bold text-red-900 mb-2 drop-shadow-sm">
+                <PageHero eyebrow="Live Now" className="mb-12">
+                    <h1 className="font-display text-3xl md:text-5xl font-bold text-[#30231d] mb-2">
                         🔴 Live Darshan – Choose Your Temple
                     </h1>
-                </div>
+                </PageHero>
 
                 {/* Live Grid */}
                 <div className="container mx-auto px-4 mb-20">

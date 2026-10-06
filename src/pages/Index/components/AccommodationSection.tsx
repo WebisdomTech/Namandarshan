@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
+import accommodationBg from "@/assets/home-decor/accommodation-bg.webp";
+import SectionEyebrow from "@/components/common/SectionEyebrow";
 
 const AccommodationSection = () => {
   const categories = [
@@ -54,17 +56,25 @@ const AccommodationSection = () => {
   ];
 
   return (
-    <section className="py-16 md:py-24 bg-stone-50 border-t border-stone-100">
-      <div className="container mx-auto px-4">
+    <section className="relative overflow-hidden py-16 md:py-24 bg-stone-50 border-t border-stone-100">
+      {/* Petal / mandala artwork */}
+      <img
+        src={accommodationBg}
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        decoding="async"
+        className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover opacity-25"
+      />
+      <div className="container relative mx-auto px-4">
         {/* Section Header */}
         <div className="text-center mb-16">
-          <span className="bg-[#D77E1E]/10 text-[#D77E1E] text-xs font-extrabold px-3.5 py-1.5 rounded-full uppercase tracking-wider">
-            Sacred Accommodation
-          </span>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold font-display text-stone-900 mt-4 tracking-tight">
+          <SectionEyebrow>Sacred Accommodation</SectionEyebrow>
+          {/* Mobile spacing/leading from the mobile Figma frame; md+ keeps the desktop values */}
+          <h2 className="text-3xl leading-[38px] md:text-4xl lg:text-5xl font-bold font-display text-stone-900 mt-2.5 md:mt-4 tracking-tight">
             Complete Your Spiritual Journey
           </h2>
-          <div className="h-1 w-24 bg-gradient-to-r from-orange-400 to-red-500 mx-auto mt-4 rounded-full mb-4" />
+          <div className="h-1 w-24 bg-gradient-to-r from-orange-400 to-red-500 mx-auto mt-3.5 md:mt-4 rounded-full mb-4" />
           <p className="text-stone-500 text-base md:text-lg max-w-xl mx-auto font-medium">
             Choose and compare verified stays located directly adjacent to temple holy steps.
           </p>

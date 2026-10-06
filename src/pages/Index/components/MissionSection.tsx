@@ -1,6 +1,8 @@
 import { Button } from "@/components/ui/button";
-import { ArrowRight } from "lucide-react";
 import { useEffect, useRef } from "react";
+import missionBg from "@/assets/home-decor/mission-bg.webp";
+import lotusOutline from "@/assets/home-decor/lotus-outline.webp";
+import clayDiya from "@/assets/home-decor/clay-diya.webp";
 
 const MissionSection = () => {
     const videoRef = useRef<HTMLVideoElement>(null);
@@ -29,8 +31,17 @@ const MissionSection = () => {
     }, []);
 
     return (
-        <section className="py-16 md:py-24 bg-secondary/30">
-            <div className="container mx-auto px-4">
+        <section className="relative overflow-hidden py-16 md:py-24 bg-[rgba(250,244,235,0.3)]">
+            {/* Decorative mandala / diya backdrop */}
+            <img
+                src={missionBg}
+                alt=""
+                aria-hidden="true"
+                loading="lazy"
+                decoding="async"
+                className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover opacity-90"
+            />
+            <div className="container relative mx-auto px-4">
                 {/* Section Heading */}
                 <div className="text-center mb-12">
                     <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-primary mb-4 section-title-center">
@@ -62,7 +73,7 @@ const MissionSection = () => {
 
                     {/* Content Column */}
                     <div className="space-y-6">
-                        <p className="text-lg text-foreground/80 leading-relaxed text-justify">
+                        <p className="text-lg text-foreground/80 leading-relaxed text-left">
                             At Namandarshan, we bridge the gap between devotion and destination. We are dedicated to simplifying India’s spiritual journeys by offering Guided Darshan Assistance, authentic Prasadam delivery, and detailed temple insights. We handle the logistics so you can focus entirely on your faith. Whether it is overcoming the barriers of distance or ensuring comfort for the elderly, we make sure the divine is always within your reach. Join our growing family of devotees and experience a pilgrimage that is as peaceful as the destination itself.
                         </p>
 
@@ -72,9 +83,10 @@ const MissionSection = () => {
                                 target="_blank"
                                 rel="noopener noreferrer"
                             >
-                                <Button size="lg" className="bg-green-600 hover:bg-green-700 text-white gap-2 text-lg px-8 rounded-full btn-glow">
+                                <Button size="lg" className="relative h-12 bg-[#ea580c] hover:bg-[#c2410c] text-white text-lg font-medium pl-9 pr-14 rounded-full shadow-md btn-glow">
+                                    <img src={lotusOutline} alt="" aria-hidden="true" width={22} height={24} className="pointer-events-none absolute left-2 top-1/2 -translate-y-1/2 w-[22px] h-6 object-cover" />
                                     Join Naman Parivar
-                                    <ArrowRight className="w-5 h-5" />
+                                    <img src={clayDiya} alt="" aria-hidden="true" width={40} height={40} className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 object-contain -scale-x-100" />
                                 </Button>
                             </a>
                         </div>

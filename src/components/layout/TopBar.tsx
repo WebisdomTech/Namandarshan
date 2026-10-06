@@ -1,5 +1,7 @@
 import { useState, useEffect } from "react";
 import { Phone, Mail, Linkedin, Instagram, Facebook, Youtube, ChevronDown, MessageCircle } from "lucide-react";
+import hangingDiya from "@/assets/home-decor/hanging-diya.webp";
+import lotusDiya from "@/assets/home-decor/lotus-diya.webp";
 import {
     DropdownMenu,
     DropdownMenuContent,
@@ -97,7 +99,9 @@ const TopBar = () => {
                             <span className="tabular-nums font-semibold tracking-tight">+91 87969 73199</span>
                         </a>
 
-                        <div className="hidden lg:block w-[1px] h-3 bg-primary-foreground/20"></div>
+                        <div className="hidden lg:block relative w-[1px] h-3 bg-primary-foreground/20">
+                            <img src={hangingDiya} alt="" aria-hidden="true" width={36} height={36} className="pointer-events-none select-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-9 h-9 max-w-none" />
+                        </div>
 
                         <a
                             href="mailto:support@namandarshan.com"
@@ -108,7 +112,9 @@ const TopBar = () => {
                             For Grievance: support@namandarshan.com
                         </span>
                         </a>
-                        <div className="hidden lg:block w-[1px] h-3 bg-primary-foreground/20"></div>
+                        <div className="hidden lg:block relative w-[1px] h-3 bg-primary-foreground/20">
+                            <img src={hangingDiya} alt="" aria-hidden="true" width={36} height={36} className="pointer-events-none select-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-9 h-9 max-w-none" />
+                        </div>
                         <a
                             href="mailto:sales@namandarshan.com"
                             className="flex items-center gap-1.5 hover:text-white/80 transition-colors group"
@@ -122,6 +128,7 @@ const TopBar = () => {
 
                     {/* Social Media Links */}
                     <div className="flex items-center gap-4 border-t border-white/10 md:border-t-0 pt-1.5 md:pt-0 w-full md:w-auto justify-center">
+                        <img src={lotusDiya} alt="" aria-hidden="true" width={44} height={44} className="pointer-events-none select-none hidden lg:block w-11 h-11 -my-3" />
                         <DropdownMenu>
                             <DropdownMenuTrigger className="flex items-center gap-1 hover:text-white/80 transition-colors focus:outline-none bg-white/10 px-2 py-0.5 rounded-full">
                                 <span className="text-[10px] md:text-xs">{language}</span>

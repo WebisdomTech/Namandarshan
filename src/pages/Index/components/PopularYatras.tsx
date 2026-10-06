@@ -6,6 +6,7 @@ import kedarnathImg from "@/assets/kedarnath.webp";
 import vrindavanImg from "@/assets/vrindavan.webp";
 import ayodhyaImg from "@/assets/ayodhya.webp";
 import badrinathImg from "@/assets/badrinath.webp";
+import packagesBg from "@/assets/home-decor/packages-bg.webp";
 
 const PopularYatras = () => {
   const yatras = [
@@ -48,8 +49,17 @@ const PopularYatras = () => {
   ];
 
   return (
-    <section className="py-16 md:py-24 bg-background">
-      <div className="container mx-auto px-4">
+    <section className="relative overflow-hidden py-16 md:py-24 bg-background">
+      {/* Hanging diyas / marigold artwork */}
+      <img
+        src={packagesBg}
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        decoding="async"
+        className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover opacity-70"
+      />
+      <div className="container relative mx-auto px-4">
         {/* Section Header */}
         <div className="text-center mb-12">
           <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4">
@@ -79,7 +89,7 @@ const PopularYatras = () => {
         {/* View All Button */}
         <div className="text-center mt-12">
           <Link to="/yatra">
-            <Button variant="outline" size="lg" className="gap-2">
+            <Button variant="outline" size="lg" className="gap-2 bg-[#fcfaf7] border-[#eae0d7] rounded-xl text-[#30231d]">
               View All Yatras
               <ArrowRight className="w-4 h-4" />
             </Button>
