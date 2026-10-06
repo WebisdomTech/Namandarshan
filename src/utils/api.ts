@@ -1,3 +1,4 @@
+import { translateEndpoint } from "./endpointMap.generated";
 // Local dev talks to the deployed API by default — the API's CORS allowlist
 // includes localhost origins. Point this back at http://localhost:5001 (or set
 // VITE_API_URL) when running the backend locally.
@@ -40,7 +41,7 @@ export const getApiUrl = (path: string) => {
         return path;
     }
     const base = getApiBaseUrl();
-    const endpoint = path.startsWith("/") ? path : `/${path}`;
+    const endpoint = translateEndpoint(path.startsWith("/") ? path : `/${path}`);
 
     return `${base}${endpoint}`;
 };

@@ -10,6 +10,7 @@ import AajKiTithiWidget from "./components/AajKiTithiWidget";
 const MissionSection = lazy(() => import("./components/MissionSection"));
 const PopularYatras = lazy(() => import("./components/PopularYatras"));
 const PremiumTemples = lazy(() => import("./components/PremiumTemples"));
+const TrendingProducts = lazy(() => import("./components/TrendingProducts"));
 const DailyAartiSection = lazy(() => import("./components/DailyAartiSection"));
 const LiveDarshan = lazy(() => import("./components/LiveDarshan"));
 const PujaServices = lazy(() => import("./components/PujaServices"));
@@ -30,8 +31,7 @@ const Index = () => {
 
       <SEO
         title="Temple Darshan Assistance & Online Puja | Naman Darshan"
-        description="Explore temple darshan assistance, online puja, prasadam, chadhava and yatra services. Namandarshan does not provide VIP Darshan but offers trusted darshan assistance.
-        "
+        description="Book VIP temple darshan, online puja booking, prasad delivery and priority entry passes for major temples in India."
         canonical="https://namandarshan.com/"
         keywords={[
           "darshan",
@@ -70,6 +70,12 @@ const Index = () => {
         <Suspense fallback={<div className="min-h-[400px]" />}>
           <RevealOnScroll>
             <PremiumTemples />
+          </RevealOnScroll>
+        </Suspense>
+
+        <Suspense fallback={<div className="min-h-[400px]" />}>
+          <RevealOnScroll>
+            <TrendingProducts />
           </RevealOnScroll>
         </Suspense>
 

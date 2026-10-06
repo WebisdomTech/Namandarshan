@@ -532,7 +532,7 @@ export const renderYatraListing = async (
       // Mirrors the <SEO> props on src/pages/Yatra/index.tsx
       title: 'Temple Yatra Packages Worldwide | Naman Darshan',
       description:
-        'Plan your pilgrimage with temple yatra packages and travel support. Namandarshan does not provide VIP Darshan but offers darshan assistance.',
+        'Plan your pilgrimage with temple yatra packages and travel support.',
       keywords: [
         'Hindu pilgrimage tour packages India',
         'Char Dham Yatra packages from Delhi',

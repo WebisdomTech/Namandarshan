@@ -1,10 +1,11 @@
-﻿import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { Camera, Image as ImageIcon, Loader2, LogOut, Star, Send } from "lucide-react";
 import Header from "@/components/layout/Header";
 import RechargeModal from "@/components/astrologer/RechargeModal";
 import SessionTimer from "@/components/session/sessionTimer";
 import { useAuth } from "@/context/AuthContext";
+import { getLoginUrl } from "@/utils/authRouting";
 import { useSocket } from "@/context/SocketContext";
 import { useWallet } from "@/context/WalletContext";
 import { canStartConsultation } from "@/utils/consultationAccess";
@@ -105,11 +106,17 @@ const AstroChat = ({ initialState, embedded = false, onExit }: AstroChatProps = 
   const location = useLocation();
   const state = initialState || location.state || {};
   const { socket, isConnected } = useSocket();
-  const { user } = useAuth();
+  const { user, isUserAuthenticated, isLoading: isAuthLoading } = useAuth();
   const { balance, isLoading: isWalletLoading, refreshBalance } = useWallet();
   const hasWalletBalance = canStartConsultation(balance, user);
   const isPandit = ["pandit", "astrologer"].includes(user?.role || "");
   const isFirstChat = state?.isFreeSession || (!user || (user as any).hasUsedFreeChat !== true);
+
+  useEffect(() => {
+    if (!isAuthLoading && !isUserAuthenticated) {
+      navigate(getLoginUrl(location), { replace: true });
+    }
+  }, [isAuthLoading, isUserAuthenticated, navigate, location]);
 
   const astrologer = useMemo(() => {
     const stateAstrologer = state?.astrologer || {};

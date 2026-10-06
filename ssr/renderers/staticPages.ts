@@ -10,12 +10,13 @@ import { renderFooter, renderHeader } from '../shell';
 import { renderShareGuide } from '../components/shareGuide';
 import { INDEX_HTML_DESCRIPTION, INDEX_HTML_TITLE } from '../components/layout';
 import type { RenderResult } from '../types';
+import { INTERMEDIARY_TERMS_HEADING, INTERMEDIARY_TERMS_PARAGRAPHS } from '../../src/utils/intermediaryTerms';
 
 /* ------------------------------------------------------------------ */
 /* /termsandconditionprasadam                                          */
 /* ------------------------------------------------------------------ */
 
-const PRASADAM_TERMS: Array<{ heading: string; body: string }> = [
+const PRASADAM_TERMS: Array<{ heading: string; body: string | string[] }> = [
   {
     heading: '1. Independent Service & No Official Affiliation',
     body: 'Namandarshan operates as an independent, private platform dedicated to providing information and assisting devotees in their spiritual journey. We are not affiliated with, endorsed by, or in any official association with any temple trust, board, or administrative body.',
@@ -35,6 +36,10 @@ const PRASADAM_TERMS: Array<{ heading: string; body: string }> = [
   {
     heading: '5. Delivery Timelines',
     body: 'Delivery schedules are estimates based on standard courier logistics, temple timings, and external factors. Namandarshan is not responsible for delays caused by weather, logistical disruptions, or sudden closures at the temple premises.',
+  },
+  {
+    heading: `6. ${INTERMEDIARY_TERMS_HEADING}`,
+    body: INTERMEDIARY_TERMS_PARAGRAPHS,
   },
 ];
 
@@ -57,9 +62,13 @@ export const renderPrasadamTerms = async (
 ${PRASADAM_TERMS.map(
   (section) => `
                         <h3 class="text-orange-900 p-4">${esc(section.heading)}</h3>
-                        <p>
-                            ${esc(section.body)}
-                        </p>
+${(Array.isArray(section.body) ? section.body : [section.body])
+  .map(
+    (text) => `                        <p>
+                            ${esc(text)}
+                        </p>`
+  )
+  .join('\n')}
 `
 ).join('')}
                     </div>

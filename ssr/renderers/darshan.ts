@@ -156,7 +156,7 @@ export const renderDarshanListing = async (
       // Mirrors the <SEO> props on src/pages/Darshan/index.tsx
       title: 'Temple Darshan Assistance & Timings | Naman Darshan',
       description:
-        'Find temple darshan timings, entry details and seva information. Namandarshan does not provide VIP Darshan but offers trusted darshan assistance.',
+        'Find temple darshan timings, entry details and seva information.',
       keywords:
         'Get Assisted Darshan, Skip the Queue, Temple Entry Pass, Darshan Booking India, Special Darshan',
       canonical,

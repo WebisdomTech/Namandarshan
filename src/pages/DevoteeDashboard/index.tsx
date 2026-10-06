@@ -1,5 +1,5 @@
-﻿import { useCallback, useEffect, useMemo, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
   AlertCircle,
   CalendarDays,
@@ -18,6 +18,7 @@ import Footer from "@/components/layout/Footer";
 import RechargeModal from "@/components/astrologer/RechargeModal";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/context/AuthContext";
+import { getLoginUrl } from "@/utils/authRouting";
 import { useWallet } from "@/context/WalletContext";
 import { canStartConsultation } from "@/utils/consultationAccess";
 import {
@@ -28,7 +29,6 @@ import {
 import { useSocket } from "@/context/SocketContext";
 import { getApiUrl } from "@/utils/api";
 
-const loginRedirect = `/login?mode=login&redirect=${encodeURIComponent("/devotee-dashboard")}`;
 const DEFAULT_AVATAR = "/assets/pandit-assistant.webp";
 
 const formatMoney = (amount: number) =>
@@ -36,6 +36,7 @@ const formatMoney = (amount: number) =>
 
 const DevoteeDashboard = () => {
   const navigate = useNavigate();
+  const location = useLocation();
   const { isUserAuthenticated, isLoading: isAuthLoading, user, refreshUser } = useAuth();
   
   useEffect(() => {
@@ -143,7 +144,7 @@ const DevoteeDashboard = () => {
 
   const ensureCanStart = () => {
     if (!isUserAuthenticated) {
-      navigate(loginRedirect);
+      navigate(getLoginUrl(location), { replace: true });
       return false;
     }
 

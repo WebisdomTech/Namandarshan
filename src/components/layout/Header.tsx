@@ -25,34 +25,45 @@ const Header = () => {
   const headerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const updateHeaderHeight = () => {
-      if (headerRef.current) {
-        const height = headerRef.current.offsetHeight;
-        document.documentElement.style.setProperty("--header-height", `${height}px`);
+    const setHeaderHeight = (height: number) => {
+      if (height > 0) {
+        document.documentElement.style.setProperty("--header-height", `${Math.round(height)}px`);
       }
     };
 
-    updateHeaderHeight();
+    // Initial read
+    if (headerRef.current) {
+      setHeaderHeight(headerRef.current.offsetHeight);
+    }
 
-    // Create a ResizeObserver to observe changes in header size dynamically
+    // Observe changes without forced reflow by reading blockSize from ResizeObserverEntry
     let resizeObserver: ResizeObserver | null = null;
     if (typeof ResizeObserver !== "undefined" && headerRef.current) {
-      resizeObserver = new ResizeObserver(() => {
-        updateHeaderHeight();
+      resizeObserver = new ResizeObserver((entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        const height = entry.borderBoxSize?.[0]?.blockSize ?? entry.contentRect?.height;
+        if (height) {
+          setHeaderHeight(height);
+        }
       });
       resizeObserver.observe(headerRef.current);
     } else {
-      window.addEventListener("resize", updateHeaderHeight);
+      const handleResize = () => {
+        if (headerRef.current) {
+          setHeaderHeight(headerRef.current.offsetHeight);
+        }
+      };
+      window.addEventListener("resize", handleResize);
+      return () => window.removeEventListener("resize", handleResize);
     }
 
     return () => {
       if (resizeObserver) {
         resizeObserver.disconnect();
-      } else {
-        window.removeEventListener("resize", updateHeaderHeight);
       }
     };
-  }, [isSearchOpen, isMenuOpen]);
+  }, []);
 
   const navLinks = [
     { name: "Temples", href: "/temples" },

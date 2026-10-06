@@ -44,6 +44,12 @@ const Prasadam = React.lazy(() => import("./pages/Prasadam"));
 const PrasadamDetails = React.lazy(
   () => import("./pages/Prasadam/PrasadamDetails"),
 );
+const ProductListing = React.lazy(
+  () => import("./pages/Product"),
+);
+const ProductDetails = React.lazy(
+  () => import("./pages/Product/ProductDetails"),
+);
 const Cart = React.lazy(() => import("./pages/Cart"));
 const Checkout = React.lazy(() => import("./pages/Checkout"));
 const Chadhava = React.lazy(() => import("./pages/Chadhava"));
@@ -344,7 +350,6 @@ const BookOpenBlocker = ({ children }: { children: React.ReactNode }) => {
 };
 
 const App = () => {
-  const AMPLIFY_URL = "https://main.d2j2dgxrbts39r.amplifyapp.com";
 
   return (
     <HelmetProvider>
@@ -522,6 +527,11 @@ const App = () => {
                                 <Route
                                   path="/prasadam/:slug"
                                   element={<PrasadamDetails />}
+                                />
+                                <Route path="/product" element={<ProductListing />} />
+                                <Route
+                                  path="/product/:slug"
+                                  element={<ProductDetails />}
                                 />
                                 <Route path="/cart" element={<Cart />} />
                                 <Route path="/checkout" element={<Checkout />} />
@@ -974,50 +984,6 @@ const App = () => {
                                 <Route
                                   path="/delete-account"
                                   element={<DeleteAccount />}
-                                />
-                                <Route
-                                  path="/crm"
-                                  element={
-                                    <ExternalRedirect url={`${AMPLIFY_URL}/crm`} />
-                                  }
-                                />
-                                <Route
-                                  path="/admin"
-                                  element={
-                                    <ExternalRedirect url={`${AMPLIFY_URL}/admin`} />
-                                  }
-                                />
-                                <Route
-                                  path="/admin/login"
-                                  element={
-                                    <ExternalRedirect
-                                      url={`${AMPLIFY_URL}/admin/login`}
-                                    />
-                                  }
-                                />
-                                <Route
-                                  path="/pandit-portal"
-                                  element={
-                                    <ExternalRedirect
-                                      url={`${AMPLIFY_URL}/pandit-portal`}
-                                    />
-                                  }
-                                />
-                                <Route
-                                  path="/pandit-portal/login"
-                                  element={
-                                    <ExternalRedirect
-                                      url={`${AMPLIFY_URL}/pandit-portal/login`}
-                                    />
-                                  }
-                                />
-                                <Route
-                                  path="/pandit-portal-admin"
-                                  element={
-                                    <ExternalRedirect
-                                      url={`${AMPLIFY_URL}/pandit-portal-admin`}
-                                    />
-                                  }
                                 />
                                 <Route path="/404" element={<NotFound />} />
                                 <Route path="*" element={<NotFound />} />
