@@ -431,7 +431,7 @@ export const renderMahashivratri = async (
                   <div class="flex items-center mt-6 pt-6 border-t border-[#d68c45]/20">
                     ${icon.phone('w-6 h-6 text-[#d68c45] mr-3')}
                     <span class="text-2xl font-bold text-white">
-                      +9187969 73199
+                      +91 93119 73199
                     </span>
                   </div>
                 </div>

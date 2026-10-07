@@ -4,14 +4,14 @@ import { renderTempleDetail } from '../../ssr/renderers/templeDetail';
 describe('Temple SSR Invalid-Slug 404 Verification', () => {
   it('returns valid RenderResult for an existing temple slug', async () => {
     const result = await renderTempleDetail(
-      '/temples/somnath-temple',
+      '/temples/shree-somnath-jyotirling-temple',
       '',
-      'https://namandarshan.com/temples/somnath-temple'
+      'https://namandarshan.com/temples/shree-somnath-jyotirling-temple'
     );
     expect(result).not.toBeNull();
     expect(result).not.toHaveProperty('status', 404);
     if (result && 'head' in result) {
-      expect(result.head.title).toContain('Somnath Temple');
+      expect(result.head.title).toContain('Somnath');
     }
   });
 

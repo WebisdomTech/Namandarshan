@@ -36,14 +36,14 @@ describe('site-wide identity graph', () => {
     const [org, site] = siteIdentityGraph()['@graph'];
 
     expect(org['@id']).toBe(SCHEMA_IDS.organization);
-    expect(org.name).toBe('Naman Darshan');
+    expect(org.name).toBe('Namandarshan');
     expect(org.legalName).toBe('Traininglobe Consultancy Pvt Ltd');
-    expect(org.telephone).toBe('+918796973199');
+    expect(org.telephone).toBe('+919311973199');
     expect(org.email).toBe('sales@namandarshan.com');
     expect(org.sameAs).toEqual(SITE.sameAs);
 
     expect(site['@id']).toBe(SCHEMA_IDS.website);
-    expect(site.name).toBe('Naman Darshan');
+    expect(site.name).toBe('Namandarshan');
     expect(site.publisher).toEqual({ '@id': SCHEMA_IDS.organization });
   });
 

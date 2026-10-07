@@ -1,4 +1,4 @@
-﻿import Header from "@/components/layout/Header";
+import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import { Link } from "react-router-dom";
@@ -491,7 +491,7 @@ const TrimbakeshwarJyotirlinga = () => {
                                                         Request Darshan Assistance Online
                                                     </button>
                                                 </Link>
-                                                <a href="https://wa.me/919311973199" target="_blank" rel="noopener noreferrer">
+                                                <a href="https://wa.me/918796973199" target="_blank" rel="noopener noreferrer">
                                                     <button className="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-6 rounded-lg shadow-md transition-all text-sm md:text-base flex items-center gap-2">
                                                         WhatsApp Support
                                                     </button>

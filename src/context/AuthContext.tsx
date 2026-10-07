@@ -234,15 +234,9 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         }
     };
 
-    const loginAdmin = (email: string, password?: string): boolean => {
-        if (email.toLowerCase() === 'admin@namandarshan.com' && password === 'admin123') {
-            const adminUser: User = { email, name: 'Admin', role: 'admin' };
-            setAdmin(adminUser);
-            setIsAdminAuthenticated(true);
-            localStorage.setItem('isAdminAuthenticated', 'true');
-            localStorage.setItem('admin', JSON.stringify(adminUser));
-            return true;
-        }
+    const loginAdmin = (_email: string, _password?: string): boolean => {
+        // Staff/Admin authentication is separated into the secure CRM/Admin portal.
+        // Hard-coded credentials have been removed to prevent security vulnerabilities.
         return false;
     };
 

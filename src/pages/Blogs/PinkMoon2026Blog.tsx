@@ -1,4 +1,4 @@
-﻿import Header from "@/components/layout/Header";
+import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import { Link } from "react-router-dom";
@@ -386,7 +386,7 @@ const PinkMoon2026Blog = () => {
                                         </div>
                                         <p className="text-center text-lg italic opacity-90 mb-10 font-light">"This ensures a smooth and peaceful spiritual experience, even during peak crowd days."</p>
                                         <div className="flex flex-col sm:flex-row gap-4 justify-center relative z-10">
-                                            <a href="https://wa.me/919311973199" target="_blank" rel="noopener noreferrer" className="inline-block bg-green-500 text-white font-bold text-lg px-10 py-4 rounded-full shadow-2xl hover:bg-green-600 transition-all transform hover:-translate-y-2 hover:scale-105 duration-300">
+                                            <a href="https://wa.me/918796973199" target="_blank" rel="noopener noreferrer" className="inline-block bg-green-500 text-white font-bold text-lg px-10 py-4 rounded-full shadow-2xl hover:bg-green-600 transition-all transform hover:-translate-y-2 hover:scale-105 duration-300">
                                                 Connect via WhatsApp
                                             </a>
                                         </div>

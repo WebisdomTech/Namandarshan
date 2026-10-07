@@ -1,4 +1,4 @@
-﻿import React from "react";
+import React from "react";
 import Layout from "../components/layout/Layout";
 import { Container } from "../components/ui/container";
 import templeLineArt from "@/assets/about/temple-line-art.gif";
@@ -158,7 +158,7 @@ const AboutUs = () => {
                                 </div>
 
                                 <div className="flex flex-col items-center gap-2">
-                                    <a href="mailto:sales_naman@namandarshan.com">
+                                    <a href="mailto:sales@namandarshan.com">
                                         <div className="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center backdrop-blur-sm cursor-pointer hover:bg-white/20 transition">
                                             <Mail className="w-6 h-6 text-orange-400" />
                                         </div>

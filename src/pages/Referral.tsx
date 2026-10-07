@@ -1,4 +1,4 @@
-﻿import { useState, useRef } from "react";
+import { useState, useRef } from "react";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { Button } from "@/components/ui/button";
@@ -9,7 +9,7 @@ import { Link } from "react-router-dom";
 import { Gift, ArrowRight, Heart, ShieldCheck, Flame, MapPin, Users, Check, Copy, Linkedin, Facebook, User, Mail, Sparkles, Star, Calendar, Video, Map as LucideMap, Shield, BadgeCheck, Clock, Quote } from "lucide-react";
 import { ShareGuide } from "@/components/common/ShareGuide";
 import RevealOnScroll from "@/components/ui/RevealOnScroll";
-import { getApiUrl } from "@/utils/api";
+import { getApiUrl, getAuthHeaders } from "@/utils/api";
 import { isValidEmail } from "@/utils/validation";
 import { Loader2 } from "lucide-react";
 import SEO from "@/components/SEO";
@@ -87,7 +87,7 @@ const Referral = () => {
         try {
             const response = await fetch(getApiUrl("/api/referrals/generate"), {
                 method: "POST",
-                headers: { "Content-Type": "application/json" },
+                headers: getAuthHeaders(true),
                 body: JSON.stringify({ email: userEmail, name: referrerName }),
             }).catch(() => {
                 // If fetch fails (server down), throw to catch block for local fallback

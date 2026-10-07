@@ -517,11 +517,10 @@ const HeroSection = () => {
               {visibleHeroSlides[currentSlide]?.supportingText && (
                 <p
                   key={`supporting-${currentSlide}`}
-                  className={`text-sm sm:text-base md:text-lg lg:text-xl font-normal text-white/90 max-w-3xl mx-auto mb-2 md:mb-4 transition-all duration-500 delay-150 px-4 whitespace-normal ${
-                    textVisible
+                  className={`text-sm sm:text-base md:text-lg lg:text-xl font-normal text-white/90 max-w-3xl mx-auto mb-2 md:mb-4 transition-all duration-500 delay-150 px-4 whitespace-normal ${textVisible
                       ? "opacity-100 translate-y-0"
                       : "opacity-0 translate-y-4"
-                  }`}
+                    }`}
                 >
                   {visibleHeroSlides[currentSlide]?.supportingText}
                 </p>

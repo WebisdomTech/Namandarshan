@@ -117,13 +117,14 @@ const PujaBookingModal = ({ isOpen, onClose, mode, bookingType = "Individual", p
 
         setIsLoading(true);
 
+        const userEmail = formData.email.trim() || `${formData.mobile.replace(/\D/g, "")}@devotee.namandarshan.com`;
         const bookingData = {
             type: "puja",
             serviceId,
             serviceName: pujaTitle || "Puja Booking",
             userDetails: {
                 name: trimmedName,
-                email: formData.email.trim(),
+                email: userEmail,
                 whatsapp: formData.mobile.trim(),
             },
             bookingDetails: {
@@ -131,7 +132,9 @@ const PujaBookingModal = ({ isOpen, onClose, mode, bookingType = "Individual", p
                 date: formData.date,
                 persons: validPersons,
                 message: trimmedMessage
-            }
+            },
+            referredBy: localStorage.getItem("naman_referral_code") || undefined,
+            source: localStorage.getItem("naman_referral_code") ? "referral" : "website"
         };
 
         try {

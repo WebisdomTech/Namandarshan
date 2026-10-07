@@ -2,6 +2,8 @@
 // One request per dataset per render, with a short abort budget so a slow
 // upstream degrades to the normal client-rendered shell instead of hanging the edge.
 
+import { getApiUrl } from '../src/utils/api';
+
 export const API_BASE = 'https://api.namandarshan.com';
 
 // The listing endpoints measure 2–3.5s cold (the /api/pujas payload is ~840KB), so
@@ -32,7 +34,7 @@ const fetchOnce = async <T>(path: string, timeoutMs: number): Promise<T | null> 
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
-    const res = await fetch(`${API_BASE}${path}`, {
+    const res = await fetch(getApiUrl(path), {
       headers: { Accept: 'application/json' },
       signal: controller.signal,
     });
@@ -64,7 +66,7 @@ export const fetchApiDetailed = async <T = any>(
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), timeout);
     try {
-      const res = await fetch(`${API_BASE}${path}`, {
+      const res = await fetch(getApiUrl(path), {
         headers: { Accept: 'application/json' },
         signal: controller.signal,
       });

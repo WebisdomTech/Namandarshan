@@ -5,7 +5,7 @@ import { ShareGuide } from "@/components/common/ShareGuide";
 import { Flame, Music2, Heart, BookOpen, ArrowRight, Search } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
-import { getApiUrl } from "@/utils/api";
+import { getApiUrl, extractDataArray } from "@/utils/api";
 
 const sampleAartis = [
   {
@@ -47,20 +47,25 @@ const AartiPage = () => {
 
   useEffect(() => {
     const fetchAarti = async () => {
-      let result = await fetch(getApiUrl("/api/aarti"), {
-        method: "GET",
-      });
-
-      let aarti = await result.json();
-
-      console.log(aarti.data);
-      setAarties(aarti.data);
+      try {
+        const result = await fetch(getApiUrl("/api/aarti"));
+        if (!result.ok) {
+          setAarties([]);
+          return;
+        }
+        const aarti = await result.json();
+        setAarties(extractDataArray(aarti));
+      } catch (err) {
+        console.error("Failed to load aartis:", err);
+        setAarties([]);
+      }
     };
 
     fetchAarti();
   }, []);
 
-  const filteredAarties = aarties.filter((aarti: any) => {
+  const safeAarties = Array.isArray(aarties) ? aarties : [];
+  const filteredAarties = safeAarties.filter((aarti: any) => {
     // 1. Search Query
     const searchLower = searchQuery.toLowerCase();
     const matchesSearch =

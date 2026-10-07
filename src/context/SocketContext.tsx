@@ -96,7 +96,10 @@ export const SocketProvider = ({ children }: { children: ReactNode }) => {
             socketServerOrigin = window.location.origin;
         }
 
+        const token = typeof window !== 'undefined' ? (localStorage.getItem('userToken') || localStorage.getItem('token') || '') : '';
         const socketInstance = io(socketServerOrigin, {
+            auth: { token },
+            extraHeaders: token ? { Authorization: `Bearer ${token}` } : undefined,
             reconnectionAttempts: 5,
             reconnectionDelay: 1000,
             transports: ['websocket', 'polling'], // Force try websocket first
@@ -128,8 +131,10 @@ export const SocketProvider = ({ children }: { children: ReactNode }) => {
 
         return () => {
             socketInstance.disconnect();
+            setSocket(null);
+            setIsConnected(false);
         };
-    }, [isUserAuthenticated, pathname, isExplicitlyRequested, socket]);
+    }, [isUserAuthenticated, pathname, isExplicitlyRequested]);
 
     return (
         <SocketContext.Provider value={{ socket, isConnected, requestConnection }}>

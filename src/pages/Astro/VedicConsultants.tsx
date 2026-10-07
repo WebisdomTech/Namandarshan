@@ -1,4 +1,4 @@
-﻿import React, { useCallback, useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { useSearchParams, useNavigate, useLocation, Link } from "react-router-dom";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
@@ -32,7 +32,7 @@ import {
   PanditProfile,
   startWalletConsultationSession,
 } from "@/utils/consultationSession";
-import { getApiUrl } from "@/utils/api";
+import { getApiUrl, getAuthHeaders, extractDataArray } from "@/utils/api";
 
 import { useSocket } from "@/context/SocketContext";
 
@@ -152,13 +152,14 @@ const VedicConsultants = () => {
     if (!isUserAuthenticated || !user?.email) return;
 
     setIsLoadingBookings(true);
-    fetch(getApiUrl(`/api/bookings/user/${encodeURIComponent(user.email)}`))
-      .then((res) => res.json())
+    fetch(getApiUrl(`/api/bookings/user/${encodeURIComponent(user.email)}`), {
+      headers: getAuthHeaders(),
+    })
+      .then((res) => (res.ok ? res.json() : []))
       .then((data) => {
-        if (Array.isArray(data)) {
-          const astroBookings = data.filter((b: any) => b.type === "astro");
-          setRecentBookings(astroBookings);
-        }
+        const bookingsList = extractDataArray(data);
+        const astroBookings = bookingsList.filter((b: any) => b.type === "astro");
+        setRecentBookings(astroBookings);
       })
       .catch((err) => console.error("Failed to load user bookings:", err))
       .finally(() => setIsLoadingBookings(false));

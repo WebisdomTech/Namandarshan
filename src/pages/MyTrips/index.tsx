@@ -21,7 +21,7 @@ import {
   Gamepad2,
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import { getApiUrl } from "@/utils/api";
+import { getApiUrl, getAuthHeaders, extractDataArray } from "@/utils/api";
 import { Link } from "react-router-dom";
 
 const MyTrips = () => {
@@ -40,14 +40,17 @@ const MyTrips = () => {
 
     if (user?.email) {
       // Use encodeURIComponent to handle special characters in email
-      fetch(getApiUrl(`/api/bookings/user/${encodeURIComponent(user.email)}`))
-        .then((res) => res.json())
+      fetch(getApiUrl(`/api/bookings/user/${encodeURIComponent(user.email)}`), {
+        headers: getAuthHeaders(),
+      })
+        .then((res) => (res.ok ? res.json() : []))
         .then((data) => {
-          setBookings(data);
+          setBookings(extractDataArray(data));
           setLoading(false);
         })
         .catch((err) => {
           console.error("Failed to fetch bookings:", err);
+          setBookings([]);
           setLoading(false);
         });
     } else {

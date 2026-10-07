@@ -72,9 +72,9 @@ const packageCard = (pkg: (typeof PACKAGES)[number]): string =>
                                               .join('')}
                                         </ul>
 
-                                        <a href="tel:+918796973199" class="inline-flex items-center justify-center gap-2 text-orange-600 font-bold hover:text-orange-700 transition-colors mb-4 text-xs md:text-sm">
+                                        <a href="tel:+919311973199" class="inline-flex items-center justify-center gap-2 text-orange-600 font-bold hover:text-orange-700 transition-colors mb-4 text-xs md:text-sm">
                                             ${icon.phone('w-4 h-4')}
-                                            +9187969 73199
+                                            +91 93119 73199
                                         </a>
 
                                         <button class="${attr(

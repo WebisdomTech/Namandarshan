@@ -11,7 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { toast } from "@/components/ui/use-toast";
-import { getApiUrl } from "@/utils/api";
+import { getApiUrl, extractDataArray } from "@/utils/api";
 import FilterBar from "@/components/common/FilterBar";
 import { isValidPhoneNumber } from "@/utils/validation";
 
@@ -36,10 +36,11 @@ const Chadhava = () => {
                 const response = await fetch(getApiUrl("/api/chadhava"));
                 if (response.ok) {
                     const data = await response.json();
-                    setOfferings(data);
+                    setOfferings(extractDataArray(data));
                 }
             } catch (error) {
                 console.error("Failed to fetch chadhava offerings:", error);
+                setOfferings([]);
             } finally {
                 setIsLoading(false);
             }
@@ -48,10 +49,12 @@ const Chadhava = () => {
         fetchOfferings();
     }, []);
 
-    // Extract unique temple names for filtering
-    const templeNames = Array.from(new Set(offerings.map(o => o.templeName))).sort();
+    const safeOfferings = Array.isArray(offerings) ? offerings : [];
 
-    const filteredOfferings = offerings.filter(offering => {
+    // Extract unique temple names for filtering
+    const templeNames = Array.from(new Set(safeOfferings.map(o => o.templeName))).sort();
+
+    const filteredOfferings = safeOfferings.filter(offering => {
         const matchesSearch = offering.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
             offering.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
             offering.templeName.toLowerCase().includes(searchQuery.toLowerCase());

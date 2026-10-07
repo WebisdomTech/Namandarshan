@@ -140,7 +140,7 @@ export const renderExclusivePackages = async (
                                 Our spiritual travel experts can help design a yatra that fits your schedule and preferences perfectly.
                             </p>
                             <a href="tel:+919311973199" class="inline-flex items-center gap-2 bg-white text-orange-600 px-8 py-4 rounded-full font-bold shadow-lg hover:shadow-xl hover:bg-orange-50 transition-all transform hover:-translate-y-1">
-                                <span class="text-xl">📞 +9187969 73199</span>
+                                <span class="text-xl">📞 +91 93119 73199</span>
                             </a>
                         </div>
                     </div>

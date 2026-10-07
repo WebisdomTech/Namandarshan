@@ -23,7 +23,7 @@ import {
 } from './indexSnippets';
 import { ENTRY_JS, ENTRY_CSS } from './bundleAssets';
 
-const LOGO_SRC = '/assets/naman-3UcdtI2V.webp';
+const LOGO_SRC = '/assets/naman-header-BqC4DKla.webp';
 
 /** Mirrors getLoginUrl() from src/utils/authRouting.ts for the logged-out header link. */
 export const loginHref = (pathname: string, search = ''): string => {
@@ -84,7 +84,7 @@ export const renderTopBar = (): string => `<div class="bg-primary text-primary-f
                             <a href="https://www.linkedin.com/company/naman-darshan/" target="_blank" rel="noopener noreferrer" class="hover:text-white/80 transition-colors p-1 hover:bg-white/10 rounded-full" aria-label="LinkedIn">${icon.linkedin('w-3.5 h-3.5 md:w-4 md:h-4')}</a>
                             <a href="https://www.instagram.com/namandarshanofficial/" target="_blank" rel="noopener noreferrer" class="hover:text-white/80 transition-colors p-1 hover:bg-white/10 rounded-full" aria-label="Instagram">${icon.instagram('w-3.5 h-3.5 md:w-4 md:h-4')}</a>
                             <a href="https://www.facebook.com/people/Naman-Darshan/61562897897801/" target="_blank" rel="noopener noreferrer" class="hover:text-white/80 transition-colors p-1 hover:bg-white/10 rounded-full" aria-label="Facebook">${icon.facebook('w-3.5 h-3.5 md:w-4 md:h-4')}</a>
-                            <a href="https://www.youtube.com/@Naman.Darshan?themeRefresh=1" target="_blank" rel="noopener noreferrer" class="hover:text-white/80 transition-colors p-1 hover:bg-white/10 rounded-full" aria-label="YouTube">${icon.youtube('w-3.5 h-3.5 md:w-4 md:h-4')}</a>
+                            <a href="https://www.youtube.com/@Naman.Darshan" target="_blank" rel="noopener noreferrer" class="hover:text-white/80 transition-colors p-1 hover:bg-white/10 rounded-full" aria-label="YouTube">${icon.youtube('w-3.5 h-3.5 md:w-4 md:h-4')}</a>
                         </div>
                     </div>
                     </div>
@@ -251,12 +251,12 @@ export const renderFooter = (): string => `<footer class="bg-foreground text-whi
               </span>
             </a>
             <p class="text-white/70 leading-relaxed">
-              Experience divine ease with Guided Darshan Assistance from Naman Darshan. A knowledgeable Pandit Ji will accompany you, guide you through the temple, and share insights about the temple's history and significance, prioritizing tranquility and reverence.
+              Experience divine ease with Guided Darshan Assistance from Namandarshan. A knowledgeable Pandit Ji will accompany you, guide you through the temple, and share insights about the temple's history and significance, prioritizing tranquility and reverence.
             </p>
             <div class="flex gap-4">
               <a href="https://www.facebook.com/people/Naman-Darshan/61562897897801/" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary transition-colors">${icon.facebook('w-5 h-5')}</a>
               <a href="https://www.instagram.com/namandarshanofficial/" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary transition-colors">${icon.instagram('w-5 h-5')}</a>
-              <a href="https://www.youtube.com/@Naman.Darshan?themeRefresh=1" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary transition-colors">${icon.youtube('w-5 h-5')}</a>
+              <a href="https://www.youtube.com/@Naman.Darshan" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary transition-colors">${icon.youtube('w-5 h-5')}</a>
               <a href="https://www.linkedin.com/company/naman-darshan/" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary transition-colors">${icon.linkedin('w-5 h-5')}</a>
             </div>
           </div>

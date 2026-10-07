@@ -25,10 +25,12 @@ export const getCRMUserId = (user?: any) => {
 };
 
 export const getCRMHeaders = (user?: any, includeContentType = false) => {
+    const token = localStorage.getItem("staffToken") || localStorage.getItem("crmToken") || localStorage.getItem("adminToken");
     const userId = getCRMUserId(user);
 
     return {
         ...(includeContentType ? { "Content-Type": "application/json" } : {}),
+        ...(token ? { "Authorization": `Bearer ${token}` } : {}),
         ...(userId ? { "x-user-id": userId } : {}),
     };
 };

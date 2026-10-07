@@ -34,7 +34,14 @@ const ThankYou = () => {
                 // 1. Fetch context if dynamic
                 if (category && slug && validCategories.includes(category)) {
                     try {
-                        const res = await fetch(getApiUrl(`/api/${category === 'temples' ? 'temples' : category + 's'}/${slug}`));
+                        let endpoint = `/api/${category}/${slug}`;
+                        if (category === 'temple' || category === 'temples') endpoint = `/api/temples/${slug}`;
+                        else if (category === 'darshan' || category === 'darshans') endpoint = `/api/darshan/${slug}`;
+                        else if (category === 'puja' || category === 'pujas') endpoint = `/api/pujas/${slug}`;
+                        else if (category === 'prasadam' || category === 'prasadams') endpoint = `/api/prasadams/${slug}`;
+                        else if (category === 'chadhava' || category === 'chadhavas') endpoint = `/api/chadhava/${slug}`;
+
+                        const res = await fetch(getApiUrl(endpoint));
                         if (res.ok) {
                             const json = await res.json();
                             const entityData = json.data || json;
@@ -50,7 +57,7 @@ const ThankYou = () => {
                 const [templesRes, pujasRes, darshansRes, prasadamsRes] = await Promise.allSettled([
                     fetch(getApiUrl("/api/temples")).then(r => r.json()),
                     fetch(getApiUrl("/api/pujas")).then(r => r.json()),
-                    fetch(getApiUrl("/api/darshans")).then(r => r.json()),
+                    fetch(getApiUrl("/api/darshan")).then(r => r.json()),
                     fetch(getApiUrl("/api/prasadams")).then(r => r.json())
                 ]);
 

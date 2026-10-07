@@ -1,9 +1,9 @@
-﻿import Header from "@/components/layout/Header";
+import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import PujaCard from "./components/PujaCard";
 import { useEffect, useState, useRef, useMemo } from "react";
-import { getApiUrl } from "@/utils/api";
+import { getApiUrl, extractDataArray } from "@/utils/api";
 import Autoplay from "embla-carousel-autoplay";
 import {
     Carousel,
@@ -215,18 +215,20 @@ const Puja = () => {
     useEffect(() => {
         setLoading(true);
         fetch(getApiUrl("/api/pujas?fields=id,slug,title,image,description,about,location,timing,duration,isHome,isOnline,isTemple,price,category,problemAddressed,festival,temple"))
-            .then(res => res.json())
+            .then(res => (res.ok ? res.json() : []))
             .then(data => {
-                setPujas(data);
+                setPujas(extractDataArray(data));
                 setLoading(false);
             })
             .catch(err => {
-                console.error(err);
+                console.error("Failed to load pujas:", err);
+                setPujas([]);
                 setLoading(false);
             });
     }, []);
 
     const dynamicFilterOptions = useMemo(() => {
+        const safePujas = Array.isArray(pujas) ? pujas : [];
         const categories = new Set<string>(["Popular Pujas", "Problem Based Pujas", "Festival Pujas", "Temple Wise Pujas"]);
         const problems = new Set<string>([
             "Debt, financial stagnancy", "Marriage obstacles", "Progeny / childlessness",
@@ -244,7 +246,7 @@ const Puja = () => {
             "Kedarnath", "Shakti Peeth"
         ]);
 
-        pujas.forEach(puja => {
+        safePujas.forEach(puja => {
             // Meta fallback logic exists further down, but for dynamic dropdowns we just pull what's strictly defined on the object or rely on defaults.
             if (puja.category) categories.add(puja.category);
             if (puja.problemAddressed) problems.add(puja.problemAddressed);
@@ -286,7 +288,8 @@ const Puja = () => {
         };
     };
 
-    const filteredPujas = pujas.filter(puja => {
+    const safePujas = Array.isArray(pujas) ? pujas : [];
+    const filteredPujas = safePujas.filter(puja => {
         const meta = getPujaMetadata(puja.id, puja.slug);
 
         // Exact title match gets priority and bypasses deity filters for superior search UX!
@@ -300,7 +303,7 @@ const Puja = () => {
         // Check if there are any applied filters
         const matchesDeity = isExactTitleSearchMatch || appliedDeities.length === 0 ||
             appliedDeities.some(filterName => {
-                const isExactPuja = pujas.some(p => p.title.toLowerCase() === filterName.toLowerCase());
+                const isExactPuja = safePujas.some(p => p.title.toLowerCase() === filterName.toLowerCase());
 
                 if (isExactPuja) {
                     return puja.title.toLowerCase() === filterName.toLowerCase();
@@ -598,7 +601,7 @@ const Puja = () => {
                                                 {/* Grid */}
                                                 <div className="overflow-y-auto pr-1 flex-grow scrollbar-thin scrollbar-thumb-stone-200">
                                                     <div className="grid gap-3 p-1 grid-cols-2 sm:grid-cols-3">
-                                                        {pujas
+                                                        {safePujas
                                                             .filter(p => p.title.toLowerCase().includes(modalSearchQuery.toLowerCase()))
                                                             .map((pujaItem) => {
                                                                 const isSelected = tempSelectedDeities.includes(pujaItem.title);
