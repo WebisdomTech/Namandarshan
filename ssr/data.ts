@@ -3,6 +3,8 @@ import { translateEndpoint } from '../src/utils/endpointMap.generated';
 // One request per dataset per render, with a short abort budget so a slow
 // upstream degrades to the normal client-rendered shell instead of hanging the edge.
 
+import { getApiUrl } from '../src/utils/api';
+
 export const API_BASE = 'https://api.namandarshan.com';
 
 // The listing endpoints measure 2–3.5s cold (the /api/pujas payload is ~840KB), so

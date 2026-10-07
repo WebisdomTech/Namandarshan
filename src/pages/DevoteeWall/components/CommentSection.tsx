@@ -118,8 +118,7 @@ const CommentSection: React.FC<CommentSectionProps> = ({
             const response = await fetch(getApiUrl(`/api/posts/${postId}/comment/${commentId}`), {
                 method: 'DELETE',
                 headers: {
-                    'Authorization': `Bearer ${localStorage.getItem('userToken')}`,
-                    'x-user-id': currentUserId || ''
+                    'Authorization': `Bearer ${localStorage.getItem('userToken')}`
                 }
             });
 

@@ -1,4 +1,4 @@
-﻿import Header from "@/components/layout/Header";
+import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import { Link } from "react-router-dom";
@@ -289,7 +289,7 @@ const SatyanarayanPoojaBlog = () => {
                                             <Link to="/puja" className="inline-block bg-white text-orange-700 font-bold text-lg px-12 py-4 rounded-full shadow-2xl hover:bg-orange-50 transform hover:-translate-y-2 transition-all duration-300 text-center">
                                                 Book Your Pooja
                                             </Link>
-                                            <a href="https://wa.me/919311973199" target="_blank" rel="noopener noreferrer" className="inline-block bg-green-500 text-white font-bold text-lg px-12 py-4 rounded-full shadow-2xl hover:bg-green-600 transform hover:-translate-y-2 transition-all duration-300 text-center">
+                                            <a href="https://wa.me/918796973199" target="_blank" rel="noopener noreferrer" className="inline-block bg-green-500 text-white font-bold text-lg px-12 py-4 rounded-full shadow-2xl hover:bg-green-600 transform hover:-translate-y-2 transition-all duration-300 text-center">
                                                 Connect on WhatsApp
                                             </a>
                                         </div>

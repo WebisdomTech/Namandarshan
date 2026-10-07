@@ -3,7 +3,7 @@ import { Camera, Send, X, Film } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
 import { useAuth } from "@/context/AuthContext";
-import { getApiUrl } from "@/utils/api";
+import { getApiUrl, getAuthHeaders } from "@/utils/api";
 
 interface PostCreationBoxProps {
     onUploadShortClick?: () => void;
@@ -156,6 +156,7 @@ const PostCreationBox: React.FC<PostCreationBoxProps> = ({ onUploadShortClick })
             const targetUrl = getApiUrl("/api/posts");
             const response = await fetch(targetUrl, {
                 method: "POST",
+                headers: getAuthHeaders(),
                 body: data
             });
 

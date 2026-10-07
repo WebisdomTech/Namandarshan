@@ -4,8 +4,12 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import DarshanCard from "./components/DarshanCard";
+<<<<<<< HEAD
 import { getApiUrl } from "@/utils/api";
 import PageHero from "@/components/common/PageHero";
+=======
+import { getApiUrl, extractDataArray } from "@/utils/api";
+>>>>>>> 3c7c79c27a78ae71ad4bb09bbe759752ed025164
 import { MousePointerClick, CalendarCheck, Ticket, ArrowRight } from "lucide-react";
 import FilterBar from "@/components/common/FilterBar";
 
@@ -49,24 +53,27 @@ const Darshan = () => {
 
     useEffect(() => {
         fetch(getApiUrl('/api/darshan'))
-            .then(res => res.json())
+            .then(res => (res.ok ? res.json() : []))
             .then(data => {
-                setDarshanTemples(data);
+                setDarshanTemples(extractDataArray(data));
                 setLoading(false);
             })
             .catch(err => {
                 console.error("Failed to fetch darshan temples:", err);
+                setDarshanTemples([]);
                 setLoading(false);
             });
     }, []);
 
+    const safeDarshans = Array.isArray(darshanTemples) ? darshanTemples : [];
+
     // Partition darshans into Domestic and International
     // Assuming backend returns seoKeywords. If not, we might need another way, but model has it.
     // If seoKeywords is missing, assume domestic.
-    const isInternationalDarshan = (d: any) => d.seoKeywords?.toLowerCase().includes("international");
+    const isInternationalDarshan = (d: any) => d?.seoKeywords?.toLowerCase().includes("international");
 
-    const internationalDarshans = darshanTemples.filter(isInternationalDarshan);
-    const domesticDarshans = darshanTemples.filter(d => !isInternationalDarshan(d));
+    const internationalDarshans = safeDarshans.filter(isInternationalDarshan);
+    const domesticDarshans = safeDarshans.filter(d => !isInternationalDarshan(d));
 
     // Extract unique states for domestic
     const states = Array.from(new Set(domesticDarshans.map(t => t.location?.split(',').pop()?.trim() || "Unknown"))).filter(s => s !== "Unknown").sort();

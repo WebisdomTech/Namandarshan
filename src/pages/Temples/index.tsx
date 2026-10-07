@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
-import { getApiUrl } from "@/utils/api";
+import { getApiUrl, extractDataArray } from "@/utils/api";
 import { Button } from "@/components/ui/button";
 import { Search, MapPin, Filter } from "lucide-react";
 import BookingModal from "@/components/booking/BookingModal";
@@ -45,17 +45,14 @@ const Temples = () => {
                 return res.json();
             })
             .then(data => {
-                if (Array.isArray(data)) {
-                    setTemples(data);
-                } else {
-                    console.error("API returned non-array:", data);
-                    setError("Invalid data received from server");
-                }
+                const list = extractDataArray(data);
+                setTemples(list);
                 setLoading(false);
             })
             .catch(err => {
                 console.error("Failed to fetch temples:", err);
                 setError(err.message || "Failed to load temples");
+                setTemples([]);
                 setLoading(false);
             });
     }, []);
@@ -70,9 +67,11 @@ const Temples = () => {
         return params.get("category") === "international" ? "all_international" : "all";
     });
 
+    const safeTemples = Array.isArray(temples) ? temples : [];
+
     // Partition temples into Domestic and International
-    const internationalTemples = temples.filter((t: any) => t.seoKeywords?.toLowerCase().includes("international"));
-    const domesticTemples = temples.filter((t: any) => !t.seoKeywords?.toLowerCase().includes("international"));
+    const internationalTemples = safeTemples.filter((t: any) => t.seoKeywords?.toLowerCase().includes("international"));
+    const domesticTemples = safeTemples.filter((t: any) => !t.seoKeywords?.toLowerCase().includes("international"));
 
     // Extract unique states (last part of location string) for domestic
     const states = Array.from(new Set(domesticTemples.map((temple: any) => temple.location?.split(',').pop()?.trim() || "Unknown")))
@@ -87,7 +86,7 @@ const Temples = () => {
         return parts[0]?.trim();
     }))).filter(Boolean).sort();
 
-    const filteredTemples = temples.filter((temple: any) => {
+    const filteredTemples = safeTemples.filter((temple: any) => {
         const isInternational = temple.seoKeywords?.toLowerCase().includes("international");
 
         // Search Filter

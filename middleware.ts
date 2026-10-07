@@ -524,12 +524,12 @@ export default async function middleware(request: Request) {
                                 </span>
                             </a>
                             <p class="text-white/70 leading-relaxed text-sm">
-                                Experience divine ease with Guided Darshan Assistance from Naman Darshan. A knowledgeable Pandit Ji will accompany you, guide you through the temple, and share insights about the temple's history and significance, prioritizing tranquility and reverence.
+                                Experience divine ease with Guided Darshan Assistance from Namandarshan. A knowledgeable Pandit Ji will accompany you, guide you through the temple, and share insights about the temple's history and significance, prioritizing tranquility and reverence.
                             </p>
                             <div class="flex gap-4">
                                 <a href="https://www.facebook.com/people/Naman-Darshan/61562897897801/" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-orange-500 transition-colors">Facebook</a>
                                 <a href="https://www.instagram.com/namandarshanofficial/" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-orange-500 transition-colors">Instagram</a>
-                                <a href="https://www.youtube.com/@Naman.Darshan?themeRefresh=1" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-orange-500 transition-colors">YouTube</a>
+                                <a href="https://www.youtube.com/@Naman.Darshan" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-orange-500 transition-colors">YouTube</a>
                                 <a href="https://www.linkedin.com/company/naman-darshan/" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-orange-500 transition-colors">LinkedIn</a>
                             </div>
                         </div>
@@ -572,8 +572,8 @@ export default async function middleware(request: Request) {
                     </div>
 
                     <div class="border-t border-white/10 mt-12 pt-8 text-center text-xs text-white/50">
-                        <p>Naman Darshan — Dedicated Temple Darshan & Pilgrimage Assistance</p>
-                        <p class="mt-2">Disclaimer: Naman Darshan is an independent facilitator and does NOT provide direct VIP Darshan from temple boards.</p>
+                        <p>Namandarshan — Dedicated Temple Darshan & Pilgrimage Assistance</p>
+                        <p class="mt-2">Disclaimer: Namandarshan is an independent facilitator and does NOT provide direct VIP Darshan from temple boards.</p>
                     </div>
                 </div>
             </footer>

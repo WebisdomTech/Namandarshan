@@ -201,8 +201,12 @@ const Checkout = () => {
         setIsFetchingLocation(true);
         setPincodeError("");
         try {
+<<<<<<< HEAD
+          const res = await fetch(getApiUrl(`/api/pincode/${formData.pincode}`));
+=======
           const baseUrl = getApiBaseUrl();
           const res = await fetch(`${baseUrl}/api/pincode/${formData.pincode}`);
+>>>>>>> 1dc602482f44cc76a79e17ac37f5814d87ef5e26
 
           if (!res.ok) {
             const errorData = await res.json();

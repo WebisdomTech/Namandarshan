@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Heart, MessageCircle, Share2, Music, Volume2, VolumeX, Play, Loader2, Edit3, X, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { getApiUrl } from "@/utils/api";
+import { getApiUrl, getAuthHeaders } from "@/utils/api";
 import CommentSection from "./CommentSection";
 
 interface Short {
@@ -101,7 +101,7 @@ const ShortVideo: React.FC<ShortVideoProps> = ({ short, onEnded, currentUserId, 
         try {
             const response = await fetch(getApiUrl(`/api/posts/${short._id || short.id}/like`), {
                 method: 'PATCH',
-                headers: { 'Content-Type': 'application/json' },
+                headers: getAuthHeaders(true),
                 body: JSON.stringify({ action })
             });
 

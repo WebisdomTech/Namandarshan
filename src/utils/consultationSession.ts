@@ -1,4 +1,4 @@
-import { getApiUrl, readJsonResponse } from "@/utils/api";
+import { getApiUrl, getAuthHeaders, readJsonResponse } from "@/utils/api";
 
 export type ConsultationMode = "chat" | "call";
 
@@ -101,27 +101,43 @@ const toDurationMinutes = (durationSeconds?: number) => {
 };
 
 export const fetchPanditProfiles = async () => {
-  const response = await fetch(getApiUrl("/api/pandit-dashboard/pandits"));
-  const data = await readJsonResponse<{ success?: boolean; message?: string; pandits?: PanditProfile[] }>(response);
-
-  if (!response.ok || data.success === false) {
-    throw new Error(data.message || "Unable to load pandits.");
+  try {
+    const response = await fetch(getApiUrl("/api/pandit-dashboard/pandits"), {
+      headers: getAuthHeaders(),
+    });
+    if (!response.ok) {
+      if (response.status === 401) {
+        console.warn("[consultationSession] Astrologer directory requires authentication under backend policy.");
+      }
+      return [];
+    }
+    const data = await readJsonResponse<{ success?: boolean; message?: string; pandits?: PanditProfile[] }>(response);
+    return data.pandits || [];
+  } catch (error) {
+    console.error("[consultationSession] Failed to fetch astrologers:", error);
+    return [];
   }
-
-  return data.pandits || [];
 };
 
 export const fetchPanditBusySession = async (panditId: string) => {
-  const response = await fetch(getApiUrl(`/api/pandit-dashboard/pandits/${encodeURIComponent(panditId)}/busy-session`));
-  const data = await readJsonResponse<{
-    success?: boolean;
-    isBusy?: boolean;
-    remainingSeconds?: number;
-    sessionEndsAt?: string | null;
-    durationMinutes?: number;
-  }>(response);
+  try {
+    const response = await fetch(
+      getApiUrl(`/api/pandit-dashboard/pandits/${encodeURIComponent(panditId)}/busy-session`),
+      { headers: getAuthHeaders() }
+    );
+    if (!response.ok) return {};
+    const data = await readJsonResponse<{
+      success?: boolean;
+      isBusy?: boolean;
+      remainingSeconds?: number;
+      sessionEndsAt?: string | null;
+      durationMinutes?: number;
+    }>(response);
 
-  return data;
+    return data;
+  } catch {
+    return {};
+  }
 };
 
 export const startWalletConsultationSession = async ({

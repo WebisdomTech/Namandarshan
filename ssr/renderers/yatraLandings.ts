@@ -63,7 +63,7 @@ const guidedDarshanCta = (): string =>
 const phoneLink = (className: string, iconClass: string): string =>
   `<a href="${PHONE_HREF_9311}" class="${attr(className)}">
                                             ${icon.phone(iconClass)}
-                                            +9187969 73199
+                                            +91 93119 73199
                                         </a>`;
 
 const inquireButton = (): string =>

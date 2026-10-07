@@ -1,5 +1,9 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
+<<<<<<< HEAD
+import { Link, useNavigate } from "react-router-dom";
+=======
 import { Link, useLocation, useNavigate } from "react-router-dom";
+>>>>>>> 1dc602482f44cc76a79e17ac37f5814d87ef5e26
 import {
   AlertCircle,
   CalendarDays,
@@ -27,7 +31,7 @@ import {
   startWalletConsultationSession,
 } from "@/utils/consultationSession";
 import { useSocket } from "@/context/SocketContext";
-import { getApiUrl } from "@/utils/api";
+import { getApiUrl, getAuthHeaders, extractDataArray } from "@/utils/api";
 
 const DEFAULT_AVATAR = "/assets/pandit-assistant.webp";
 
@@ -92,14 +96,14 @@ const DevoteeDashboard = () => {
     if (!isUserAuthenticated || !user?.email) return;
 
     setIsLoadingBookings(true);
-    fetch(getApiUrl(`/api/bookings/user/${encodeURIComponent(user.email)}`))
-      .then((res) => res.json())
+    fetch(getApiUrl(`/api/bookings/user/${encodeURIComponent(user.email)}`), {
+      headers: getAuthHeaders(),
+    })
+      .then((res) => (res.ok ? res.json() : []))
       .then((data) => {
-        if (Array.isArray(data)) {
-          // Filter to only astro consultations
-          const astroBookings = data.filter((b: any) => b.type === "astro");
-          setRecentBookings(astroBookings);
-        }
+        const bookingsList = extractDataArray(data);
+        const astroBookings = bookingsList.filter((b: any) => b.type === "astro");
+        setRecentBookings(astroBookings);
       })
       .catch((err) => console.error("Failed to load user bookings:", err))
       .finally(() => setIsLoadingBookings(false));

@@ -491,7 +491,7 @@ const Mahashivratri = () => {
                   <div className="flex items-center mt-6 pt-6 border-t border-[#d68c45]/20">
                     <Phone className="w-6 h-6 text-[#d68c45] mr-3" />
                     <span className="text-2xl font-bold text-white">
-                      +9187969 73199
+                      +91 93119 73199
                     </span>
                   </div>
                 </div>

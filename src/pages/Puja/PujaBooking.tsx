@@ -7,7 +7,7 @@ const PujaBooking = () => {
     return (
         <div className="min-h-screen flex flex-col bg-stone-50">
             <SEO 
-                title="Sacred Puja Services | Naman Darshan"
+                title="Sacred Puja Services | Namandarshan"
                 description="Arrange your sacred puja with Naman Darshan. We facilitate seamless spiritual ceremonies under guided expertise at major temples across India."
                 keywords={["Sacred Puja", "Online Puja Services", "Vedic Rituals", "Temple Ceremony"]}
             />
@@ -35,11 +35,19 @@ const PujaBooking = () => {
                             </a>
 
                             <a
+<<<<<<< HEAD
                                 href="mailto:support@namandarshan.com"
                                 className="flex items-center justify-center gap-3 text-xl md:text-2xl font-bold text-stone-700 hover:text-orange-600 transition-colors"
                             >
                                 <Mail className="w-6 h-6 md:w-8 md:h-8" />
                                 support@namandarshan.com
+=======
+                                href="mailto:sales@namandarshan.com"
+                                className="flex items-center justify-center gap-3 text-xl md:text-2xl font-bold text-stone-700 hover:text-orange-600 transition-colors"
+                            >
+                                <Mail className="w-6 h-6 md:w-8 md:h-8" />
+                                sales@namandarshan.com
+>>>>>>> 3c7c79c27a78ae71ad4bb09bbe759752ed025164
                             </a>
                         </div>
                     </div>

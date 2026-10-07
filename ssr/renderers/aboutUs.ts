@@ -175,7 +175,7 @@ export const renderAboutUs = async (
                                 </div>
 
                                 <div class="flex flex-col items-center gap-2">
-                                    <a href="mailto:sales_naman@namandarshan.com">
+                                    <a href="mailto:sales@namandarshan.com">
                                         <div class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center backdrop-blur-sm cursor-pointer hover:bg-white/20 transition">
                                             ${icon.mail('w-6 h-6 text-orange-400')}
                                         </div>

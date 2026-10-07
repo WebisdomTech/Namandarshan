@@ -174,7 +174,7 @@ const TopBar = () => {
                                 <Facebook className="w-3.5 h-3.5 md:w-4 md:h-4" />
                             </a>
                             <a
-                                href="https://www.youtube.com/@Naman.Darshan?themeRefresh=1"
+                                href="https://www.youtube.com/@Naman.Darshan"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="hover:text-white/80 transition-colors p-1 hover:bg-white/10 rounded-full"

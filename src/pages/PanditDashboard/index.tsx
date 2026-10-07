@@ -1,4 +1,4 @@
-﻿import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
+import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import {
   AlertCircle,
@@ -28,7 +28,7 @@ import {
 } from "lucide-react";
 import Cropper from "react-easy-crop";
 import { toast, Toaster } from "sonner";
-import { getApiUrl, readJsonResponse } from "@/utils/api";
+import { getApiUrl, getAuthHeaders, readJsonResponse } from "@/utils/api";
 import { useAuth } from "@/context/AuthContext";
 import { useSocket } from "@/context/SocketContext";
 import { useWallet } from "@/context/WalletContext";
@@ -420,6 +420,7 @@ const PanditDashboard = () => {
 
       const res = await fetch(getApiUrl("/api/upload"), {
         method: "POST",
+        headers: getAuthHeaders(),
         body,
       });
 

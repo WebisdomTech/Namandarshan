@@ -8,7 +8,7 @@ import { useNavigate, useLocation } from "react-router-dom";
 import { set } from "date-fns";
 import debounce from "lodash/debounce";
 import { useCallback } from "react";
-import { getApiUrl } from "@/utils/api";
+import { getApiUrl, getAuthHeaders } from "@/utils/api";
 import { getLoginUrl } from "@/utils/authRouting";
 import { loadRazorpay } from "@/utils/razorpay";
 
@@ -34,17 +34,21 @@ const BookNow = () => {
   );
 
   const updateQuantityAPI = async (orderId, itemId, serviceId, quantity) => {
-    await fetch(getApiUrl(`/api/orders/change-quantity/${serviceId}`), {
-      method: "PUT",
-      headers: { "Content-Type": "application/json", "x-user-id": user._id },
-      body: JSON.stringify({ quantity }),
-    });
+    try {
+      await fetch(getApiUrl(`/api/orders/change-quantity/${serviceId}`), {
+        method: "PUT",
+        headers: getAuthHeaders(true),
+        body: JSON.stringify({ quantity }),
+      });
 
-    await fetch(getApiUrl(`/api/package/update-item/${orderId}`), {
-      method: "PUT",
-      headers: { "Content-Type": "application/json", "x-user-id": user._id },
-      body: JSON.stringify({ itemId, quantity, userId: user._id }),
-    });
+      await fetch(getApiUrl(`/api/package/update-item/${orderId}`), {
+        method: "PUT",
+        headers: getAuthHeaders(true),
+        body: JSON.stringify({ itemId, quantity, userId: user?._id }),
+      });
+    } catch (err) {
+      console.error("Failed to update item quantity:", err);
+    }
   };
 
   useEffect(() => {
@@ -245,10 +249,7 @@ const BookNow = () => {
           try {
             await fetch(getApiUrl("/api/package/payment-failed"), {
               method: "POST",
-              headers: {
-                "Content-Type": "application/json",
-                "x-user-id": user._id,
-              },
+              headers: getAuthHeaders(true),
               body: JSON.stringify({
                 orderId: id,
                 error: response.error,

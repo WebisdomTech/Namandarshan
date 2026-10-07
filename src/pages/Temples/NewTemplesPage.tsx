@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
-import { getApiUrl } from "@/utils/api";
+import { getApiUrl, extractDataArray } from "@/utils/api";
 import SEO from "@/components/SEO";
 import TempleCard from "./components/TempleCard";
 import { Sparkles, ArrowRight, PlusCircle, MapPin, Calendar } from "lucide-react";
@@ -14,17 +14,14 @@ const NewTemplesPage = () => {
     const [error, setError] = useState("");
 
     useEffect(() => {
-        fetch(getApiUrl('/api/temples/new'))
+        fetch(getApiUrl('/api/temples'))
             .then(res => {
                 if (!res.ok) throw new Error(`HTTP Error: ${res.status}`);
                 return res.json();
             })
             .then(data => {
-                if (Array.isArray(data)) {
-                    setTemples(data);
-                } else {
-                    setError("Unable to load the sacred wall at this time.");
-                }
+                const list = extractDataArray(data);
+                setTemples([...list].reverse());
                 setLoading(false);
             })
             .catch(err => {

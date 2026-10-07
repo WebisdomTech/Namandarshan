@@ -375,8 +375,7 @@ const DevoteeWallPage: React.FC = () => {
             const response = await fetch(getApiUrl(`/api/posts/${id}`), {
                 method: 'DELETE',
                 headers: {
-                    'Authorization': `Bearer ${localStorage.getItem('userToken')}`,
-                    'x-user-id': user?._id || ''
+                    'Authorization': `Bearer ${localStorage.getItem('userToken')}`
                 }
             });
             if (response.ok) {
@@ -408,8 +407,7 @@ const DevoteeWallPage: React.FC = () => {
                 method: 'PATCH',
                 headers: {
                     'Content-Type': 'application/json',
-                    'Authorization': `Bearer ${localStorage.getItem('userToken')}`,
-                    'x-user-id': user?._id || ''
+                    'Authorization': `Bearer ${localStorage.getItem('userToken')}`
                 },
                 body: JSON.stringify({ description: editDescription })
             });

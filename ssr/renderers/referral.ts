@@ -16,7 +16,7 @@ import { buttonClass, cn } from '../ui';
 import { DEFAULT_SEO_DESCRIPTION, DEFAULT_SEO_TITLE } from '../components/layout';
 import type { RenderResult } from '../types';
 
-const NAMAN_LOGO = '/assets/naman-3UcdtI2V.webp';
+const NAMAN_LOGO = '/assets/naman-header-BqC4DKla.webp';
 const BASE_URL = 'https://namandarshan.com';
 
 const INPUT_BASE =

@@ -3,14 +3,14 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import PrasadamCard from "./components/PrasadamCard";
-import { getApiUrl } from "@/utils/api";
+import { getApiUrl, extractDataArray } from "@/utils/api";
 import { Loader2 } from "lucide-react";
 import FilterBar from "@/components/common/FilterBar";
 import PageHero from "@/components/common/PageHero";
 
 const Prasadam = () => {
-    const [prasadams, setPrasadams] = useState([]);
-    const [temples, setTemples] = useState([]);
+    const [prasadams, setPrasadams] = useState<any[]>([]);
+    const [temples, setTemples] = useState<any[]>([]);
     const [isLoading, setIsLoading] = useState(true);
     const [searchQuery, setSearchQuery] = useState("");
     const [selectedState, setSelectedState] = useState("all");
@@ -25,12 +25,12 @@ const Prasadam = () => {
 
                 if (prasadamsRes.ok) {
                     const data = await prasadamsRes.json();
-                    setPrasadams(data);
+                    setPrasadams(extractDataArray(data));
                 }
 
                 if (templesRes.ok) {
                     const tData = await templesRes.json();
-                    setTemples(tData);
+                    setTemples(extractDataArray(tData));
                 }
             } catch (error) {
                 console.error("Failed to fetch data:", error);
@@ -42,10 +42,12 @@ const Prasadam = () => {
         fetchData();
     }, []);
 
-    // Extract unique locations/states
-    const states = Array.from(new Set(prasadams.map((p: any) => p.location?.split(',').pop()?.trim() || "Unknown"))).filter(s => s !== "Unknown").sort();
+    const safePrasadams = Array.isArray(prasadams) ? prasadams : [];
 
-    const filteredPrasadams = prasadams.filter((item: any) => {
+    // Extract unique locations/states
+    const states = Array.from(new Set(safePrasadams.map((p: any) => p.location?.split(',').pop()?.trim() || "Unknown"))).filter(s => s !== "Unknown").sort();
+
+    const filteredPrasadams = safePrasadams.filter((item: any) => {
         const matchesSearch = item.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
             item.templeName.toLowerCase().includes(searchQuery.toLowerCase());
         const matchesState = selectedState === "all" || selectedState === "all_states" || item.location?.includes(selectedState);

@@ -31,15 +31,14 @@ export interface SiteIdentity {
 
 export const SITE: SiteIdentity = {
   url: 'https://namandarshan.com',
-  name: 'Naman Darshan',
+  name: 'Namandarshan',
   legalName: 'Traininglobe Consultancy Pvt Ltd',
 
-  // Stable public asset. Deliberately not the hashed /assets/naman-*.webp build
-  // artifact, whose filename changes on every rebuild of the source image.
-  logo: 'https://namandarshan.com/naman_logo.png',
+  // Authoritative brand header logo.
+  logo: 'https://namandarshan.com/assets/naman-header-BqC4DKla.webp',
 
-  // E.164. Rendered as "+91 87969 73199" in the TopBar.
-  telephone: '+918796973199',
+  // E.164 contact telephone number.
+  telephone: '+919311973199',
   email: 'sales@namandarshan.com',
 
   areaServed: 'IN',
