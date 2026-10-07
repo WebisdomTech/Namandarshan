@@ -576,7 +576,7 @@ const initializeRoutes = () => {
       if (data.faqs && Array.isArray(data.faqs)) {
         faqsHtml = "<h2>FAQs</h2>" + data.faqs.map((f) => `<h3>${f.question}</h3><p>${f.answer}</p>`).join("");
       }
-      
+
       const seoBody = `
         <div id="seo-content" style="display:none; visibility:hidden;">
           <h1>${data.name || title}</h1>

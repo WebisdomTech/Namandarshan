@@ -298,7 +298,12 @@ const PrasadamDetails = () => {
         setIsFetchingLocation(true);
         setPincodeError("");
         try {
+<<<<<<< HEAD
           const res = await fetch(getApiUrl(`/api/pincode/${formData.pincode}`));
+=======
+          const baseUrl = getApiBaseUrl();
+          const res = await fetch(`${baseUrl}/api/pincode/${formData.pincode}`);
+>>>>>>> 1dc602482f44cc76a79e17ac37f5814d87ef5e26
           const data = await res.json();
           if (data && data[0] && data[0].Status === "Success") {
             const postOffices = data[0].PostOffice;

@@ -8,12 +8,21 @@ const OrderConfirmation = () => {
   const location = useLocation();
   const { order, address, prasadam } = location.state || {};
 
-  if (!order || !prasadam) {
-    return <Navigate to="/prasadam" replace />;
+  if (!order) {
+    return <Navigate to="/product" replace />;
   }
 
+  const displayItem = prasadam || {
+    title: "NamanKart Devotional Essentials",
+    templeName: "NamanKart",
+    image: "https://cycle.in/cdn/shop/files/Puja-Oil-800x800.webp?v=1708682666",
+  };
+
   const handleWhatsApp = () => {
-    const message = `Namaste 🙏\n\nI have completed the payment for my booking.\n\n*Name:* ${address.name}\n*Prasadam:* ${prasadam.title}\n*Booking ID:* ${order._id}\n\nPlease confirm my booking and provide further details.`;
+    const itemTitle = displayItem.title || displayItem.name || "NamanKart Order";
+    const custName = address?.name || "Devotee";
+    const bookingId = order._id || "N/A";
+    const message = `Namaste 🙏\n\nI have completed my order.\n\n*Name:* ${custName}\n*Item:* ${itemTitle}\n*Booking ID:* ${bookingId}\n\nPlease confirm my order and provide delivery tracking details.`;
     window.open(`https://api.whatsapp.com/send/?phone=918796973199&text=${encodeURIComponent(message)}&type=phone_number&app_absent=0`, '_blank');
   };
 
@@ -33,7 +42,7 @@ const OrderConfirmation = () => {
                 Order Confirmed! 🎉
               </h1>
               <p className="text-stone-600 text-lg">
-                Your divine blessings from {prasadam.templeName} are on the way.
+                Your order {displayItem.templeName || displayItem.brand ? `from ${displayItem.templeName || displayItem.brand}` : ''} is on the way.
               </p>
               <p className="text-stone-900 font-bold mt-2">
                 Order ID: #{order._id?.slice(-8).toUpperCase() || "N/A"}
@@ -51,29 +60,43 @@ const OrderConfirmation = () => {
                   </h3>
                   <div className="bg-stone-50 rounded-2xl p-6 border border-stone-200">
                     <div className="flex gap-4 items-center">
-                      <img src={prasadam.image} alt={prasadam.title} className="w-20 h-20 rounded-xl object-cover shadow-sm" />
+                      {displayItem.image && (
+                        <img
+                          src={displayItem.image}
+                          alt={displayItem.title || displayItem.name}
+                          className="w-20 h-20 rounded-xl object-contain bg-white p-1 border shadow-sm shrink-0"
+                        />
+                      )}
                       <div>
-                        <p className="font-bold text-stone-900 text-lg">{prasadam.title}</p>
-                        <p className="text-stone-500 text-sm mt-1">{prasadam.templeName}</p>
-                        <p className="font-bold text-orange-600 mt-2">Qty: {order.quantity || 1}</p>
+                        <p className="font-bold text-stone-900 text-lg">
+                          {displayItem.title || displayItem.name}
+                        </p>
+                        <p className="text-stone-500 text-sm mt-1">
+                          {displayItem.templeName || displayItem.brand || "NamanKart"}
+                        </p>
+                        <p className="font-bold text-orange-600 mt-2">
+                          Qty: {order.quantity || 1}
+                        </p>
                       </div>
                     </div>
                   </div>
                 </div>
 
                 {/* Delivery Address */}
-                <div className="space-y-6">
-                  <h3 className="font-bold text-stone-900 text-xl flex items-center gap-2">
-                    <MapPin className="w-6 h-6 text-orange-600" />
-                    Delivery To
-                  </h3>
-                  <div className="bg-stone-50 rounded-2xl p-6 border border-stone-200 h-full">
-                    <p className="font-bold text-stone-900 text-lg">{address.name}</p>
-                    <p className="text-stone-600 mt-2 leading-relaxed">{address.address}</p>
-                    <p className="text-stone-600">{address.city}, {address.state} - {address.pincode}</p>
-                    <p className="text-stone-900 font-medium mt-4">Mobile: {address.mobile}</p>
+                {address && (
+                  <div className="space-y-6">
+                    <h3 className="font-bold text-stone-900 text-xl flex items-center gap-2">
+                      <MapPin className="w-6 h-6 text-orange-600" />
+                      Delivery To
+                    </h3>
+                    <div className="bg-stone-50 rounded-2xl p-6 border border-stone-200 h-full">
+                      <p className="font-bold text-stone-900 text-lg">{address.name}</p>
+                      <p className="text-stone-600 mt-2 leading-relaxed">{address.address}</p>
+                      <p className="text-stone-600">{address.city}, {address.state} - {address.pincode}</p>
+                      <p className="text-stone-900 font-medium mt-4">Mobile: {address.mobile}</p>
+                    </div>
                   </div>
-                </div>
+                )}
               </div>
 
               {/* Action Buttons */}
@@ -86,10 +109,10 @@ const OrderConfirmation = () => {
                   Track on WhatsApp
                 </button>
                 <Link
-                  to="/"
+                  to="/product"
                   className="bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold py-4 px-8 rounded-xl transition-all flex items-center justify-center gap-2"
                 >
-                  Return to Home
+                  Explore More Products
                   <ChevronRight className="w-5 h-5" />
                 </Link>
               </div>

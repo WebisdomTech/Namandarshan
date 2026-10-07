@@ -127,7 +127,7 @@ export const renderTemplesListing = async (
       // Mirrors the <SEO> props on src/pages/Temples/index.tsx
       title: 'Famous Hindu Temples Worldwide | Naman Darshan',
       description:
-        'Discover famous Hindu temples, timings, rituals and festivals. Namandarshan does not provide VIP Darshan but offers temple visit and darshan assistance.',
+        'Discover famous Hindu temples, timings, rituals and festivals.',
       keywords: 'Temples in India, Hindu Temples, Pilgrimage Sites, Temple List, Sacred Sites',
       canonical,
     },

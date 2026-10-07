@@ -1,8 +1,11 @@
-import { defineConfig } from "vite";
+import { defineConfig, loadEnv } from "vite";
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
 
 // https://vitejs.dev/config/
+// Dev proxy follows VITE_API_URL (e.g. http://localhost:5001 from .env.local); falls back to the live API when unset.
+const API_TARGET = loadEnv(process.env.NODE_ENV || "development", process.cwd(), "").VITE_API_URL || "https://api.namandarshan.com";
+
 export default defineConfig(({ mode }) => ({
   base: "/", // ✅ IMPORTANT FOR VERCEL SPA
 
@@ -18,8 +21,12 @@ export default defineConfig(({ mode }) => ({
     proxy: {
       // Dev proxy points at the deployed API. Swap to http://127.0.0.1:5001
       // when running the backend locally.
+      "/v1": {
+        target: API_TARGET,
+        changeOrigin: true,
+      },
       "/api": {
-        target: "https://api.namandarshan.com",
+        target: API_TARGET,
         changeOrigin: true,
       },
       "/sitemap.xml": {

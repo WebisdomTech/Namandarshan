@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useEffect, useState, useCallback, ReactNode } from "react";
+import { getSocketToken } from "../utils/apiSecurity";
 import { io, Socket } from "socket.io-client";
 import { getApiBaseUrl } from "@/utils/api";
 import { useAuth } from "./AuthContext";
@@ -98,8 +99,12 @@ export const SocketProvider = ({ children }: { children: ReactNode }) => {
 
         const token = typeof window !== 'undefined' ? (localStorage.getItem('userToken') || localStorage.getItem('token') || '') : '';
         const socketInstance = io(socketServerOrigin, {
+<<<<<<< HEAD
             auth: { token },
             extraHeaders: token ? { Authorization: `Bearer ${token}` } : undefined,
+=======
+            auth: (cb) => cb({ token: getSocketToken() }),
+>>>>>>> 1dc602482f44cc76a79e17ac37f5814d87ef5e26
             reconnectionAttempts: 5,
             reconnectionDelay: 1000,
             transports: ['websocket', 'polling'], // Force try websocket first

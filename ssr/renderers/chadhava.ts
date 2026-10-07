@@ -171,7 +171,7 @@ export const renderChadhavaListing = async (
       // Mirrors the <SEO> props on src/pages/Chadhava/index.tsx
       title: 'Temple Chadhava Online | Naman Darshan',
       description:
-        'Offer sacred chadhava online through trusted temple rituals. Namandarshan does not provide VIP Darshan but offers darshan assistance.',
+        'Offer sacred chadhava online through trusted temple rituals.',
       keywords:
         'Chadhava, Temple Offerings, Online Pooja, Hindu Rituals, Vedic Chadhava, Temple Donation',
       canonical,

@@ -104,7 +104,7 @@ const Chadhava = () => {
             <SEO
                 title="Temple Chadhava Online | Naman Darshan"
                 keywords={["Chadhava", "Temple Offerings", "Online Pooja", "Hindu Rituals", "Vedic Chadhava", "Temple Donation"]}
-                description="Offer sacred chadhava online through trusted temple rituals. Namandarshan does not provide VIP Darshan but offers darshan assistance."
+                description="Offer sacred chadhava online through trusted temple rituals."
             />
             <Header />
 
