@@ -1,17 +1,22 @@
 import Layout from "../components/layout/Layout";
 import { Container } from "../components/ui/container";
 import SEO from "@/components/SEO";
+import PageHero from "@/components/common/PageHero";
 
 const TermsConditions = () => {
     return (
         <Layout>
-            <SEO />
-            <Container className="py-12 md:py-20">
+            <SEO title="Terms & Conditions | Naman Darshan" description="Please read our terms and conditions carefully regarding our spiritual pilgrimage services." />
+            <PageHero eyebrow="Terms of Service" className="mb-4">
+                <h1 className="font-display text-4xl md:text-5xl font-bold text-[#30231d] mb-2">
+                    Terms & <span className="text-gradient-sacred">Conditions</span>
+                </h1>
+                <p className="max-w-3xl mx-auto font-['Tangerine'] font-bold text-4xl md:text-6xl leading-tight text-[#e0763f]">
+                    Please read our pilgrimage service guidelines and booking terms carefully.
+                </p>
+            </PageHero>
+            <Container className="py-8 md:py-14">
                 <div className="max-w-4xl mx-auto space-y-8">
-                    <div className="text-center space-y-4">
-                        <h1 className="font-display text-4xl md:text-5xl font-bold text-stone-900">Terms & Conditions</h1>
-                        <p className="text-xl text-stone-600">Please read our terms and conditions carefully.</p>
-                    </div>
 
                     <div className="prose prose-stone max-w-none text-stone-700">
                         <p className="leading-relaxed">

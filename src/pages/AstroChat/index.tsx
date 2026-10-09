@@ -19,7 +19,7 @@ import {
   resumeWalletConsultationSession,
 } from "@/utils/consultationSession";
 import { toast } from "sonner";
-import { getApiBaseUrl } from "@/utils/api";
+import { getApiBaseUrl, getApiUrl } from "@/utils/api";
 
 interface ChatMessage {
   id: string | number;
@@ -667,7 +667,7 @@ const AstroChat = ({ initialState, embedded = false, onExit }: AstroChatProps = 
     formData.append("file", file);
 
     try {
-      const response = await fetch(`${getApiBaseUrl()}/api/upload`, {
+      const response = await fetch(getApiUrl("/api/upload"), {
         method: "POST",
         body: formData,
       });

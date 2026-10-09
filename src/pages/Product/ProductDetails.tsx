@@ -72,8 +72,7 @@ const ProductDetails: React.FC = () => {
         setIsFetchingLocation(true);
         setPincodeError("");
         try {
-          const baseUrl = getApiBaseUrl();
-          const res = await fetch(`${baseUrl}/api/pincode/${formData.pincode}`);
+          const res = await fetch(getApiUrl(`/api/pincode/${formData.pincode}`));
           const data = await res.json();
           if (data && data[0] && data[0].Status === "Success") {
             const postOffices = data[0].PostOffice;

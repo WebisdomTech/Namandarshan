@@ -4,12 +4,8 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import DarshanCard from "./components/DarshanCard";
-<<<<<<< HEAD
-import { getApiUrl } from "@/utils/api";
-import PageHero from "@/components/common/PageHero";
-=======
 import { getApiUrl, extractDataArray } from "@/utils/api";
->>>>>>> 3c7c79c27a78ae71ad4bb09bbe759752ed025164
+import PageHero from "@/components/common/PageHero";
 import { MousePointerClick, CalendarCheck, Ticket, ArrowRight } from "lucide-react";
 import FilterBar from "@/components/common/FilterBar";
 

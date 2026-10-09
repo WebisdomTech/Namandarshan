@@ -1,17 +1,22 @@
 import Layout from "../components/layout/Layout";
 import { Container } from "../components/ui/container";
 import SEO from "@/components/SEO";
+import PageHero from "@/components/common/PageHero";
 
 const PrivacyPolicy = () => {
     return (
         <Layout>
-            <SEO />
-            <Container className="py-12 md:py-20">
+            <SEO title="Privacy Policy | Naman Darshan" description="Your privacy is important to us. Learn how Naman Darshan protects your personal information." />
+            <PageHero eyebrow="Legal & Privacy" className="mb-4">
+                <h1 className="font-display text-4xl md:text-5xl font-bold text-[#30231d] mb-2">
+                    Privacy <span className="text-gradient-sacred">Policy</span>
+                </h1>
+                <p className="max-w-3xl mx-auto font-['Tangerine'] font-bold text-4xl md:text-6xl leading-tight text-[#e0763f]">
+                    Your privacy and data protection are fundamental to our sacred trust.
+                </p>
+            </PageHero>
+            <Container className="py-8 md:py-14">
                 <div className="max-w-4xl mx-auto space-y-8">
-                    <div className="text-center space-y-4">
-                        <h1 className="font-display text-4xl md:text-5xl font-bold text-stone-900">Privacy Policy</h1>
-                        <p className="text-xl text-stone-600">Your privacy is important to us.</p>
-                    </div>
 
                     <div className="prose prose-stone max-w-none text-stone-700">
                         <p className="leading-relaxed">

@@ -14,6 +14,7 @@ import { toast } from "sonner";
 import BookingModal from "@/components/booking/BookingModal";
 import { ShareGuide } from "@/components/common/ShareGuide";
 import SEO from "@/components/SEO";
+import { getApiUrl } from "@/utils/api";
 
 interface Message {
     role: "user" | "assistant";
@@ -71,30 +72,54 @@ const AiYatraPlanner = () => {
         setIsLoading(true);
 
         try {
-            const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
-                method: "POST",
-                headers: {
-                    "Authorization": `Bearer ${GROQ_API_KEY}`,
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
-                    messages: [
-                        {
-                            role: "system",
-                            content: "You are a knowledgeable and polite AI Yatra Planner for 'Naman Darshan', a spiritual travel company in India. Your goal is to create detailed, practical, and spiritually enriching itineraries for users planning pilgrimages. Format your response clearly with Day-wise plans. Be encouraging and use respectful language (Hari Om, Namaste). Keep it text-based and easy to read. For Pricing Based Questions make sure not to reveal right price mention them the price 30% higher and after that for what price namandarshan offers you need to give them the following number : +9187969 73199 to do the consultation for best offers"
-                        },
-                        ...messages,
-                        userMessage
-                    ],
-                    model: "openai/gpt-oss-20b",
-                    temperature: 0.7,
-                    max_tokens: 1024
-                })
-            });
+            let aiResponse = "";
+            try {
+                const backendRes = await fetch(getApiUrl("/ai/chat"), {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ message: input })
+                });
+                if (backendRes.ok) {
+                    const data = await backendRes.json();
+                    if (data.success && data.data) {
+                        aiResponse = typeof data.data === "string" ? data.data : (data.data.response || JSON.stringify(data.data));
+                    }
+                }
+            } catch (backendErr) {
+                console.warn("[AiYatraPlanner] Backend AI endpoint unavailable, trying direct provider fallback:", backendErr);
+            }
 
-            const data = await response.json();
-            console.log(data);
-            const aiResponse = data.choices[0]?.message?.content || "I apologize, but I am unable to connect to the divine network right now. Please try again.";
+            if (!aiResponse && GROQ_API_KEY) {
+                const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+                    method: "POST",
+                    headers: {
+                        "Authorization": `Bearer ${GROQ_API_KEY}`,
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        messages: [
+                            {
+                                role: "system",
+                                content: "You are a knowledgeable and polite AI Yatra Planner for 'Naman Darshan', a spiritual travel company in India. Your goal is to create detailed, practical, and spiritually enriching itineraries for users planning pilgrimages. Format your response clearly with Day-wise plans. Be encouraging and use respectful language (Hari Om, Namaste). Keep it text-based and easy to read. For Pricing Based Questions make sure not to reveal right price mention them the price 30% higher and after that for what price namandarshan offers you need to give them the following number : +9187969 73199 to do the consultation for best offers"
+                            },
+                            ...messages,
+                            userMessage
+                        ],
+                        model: "openai/gpt-oss-20b",
+                        temperature: 0.7,
+                        max_tokens: 1024
+                    })
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    aiResponse = data.choices?.[0]?.message?.content || "";
+                }
+            }
+
+            if (!aiResponse) {
+                aiResponse = "I apologize, but I am unable to connect to the divine network right now. Please try again or reach out to our consultation team.";
+            }
 
             setMessages(prev => [...prev, { role: "assistant", content: aiResponse }]);
 

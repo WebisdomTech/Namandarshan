@@ -220,33 +220,24 @@ const Puja = () => {
         fetch(getApiUrl("/api/pujas?fields=id,slug,title,image,description,about,location,timing,duration,isHome,isOnline,isTemple,price,category,problemAddressed,festival,temple"))
             .then(res => (res.ok ? res.json() : []))
             .then(data => {
-<<<<<<< HEAD
-                // The list and filters below assume an array of puja objects with string
-                // title/description; a 404/500 body or malformed payload would otherwise crash the page.
-                if (!Array.isArray(data)) {
+                const arrayData = extractDataArray(data);
+                if (!Array.isArray(arrayData)) {
                     console.error("Unexpected /api/pujas response:", data);
                     setLoadError(true);
                     setPujas([]);
                 } else {
                     setPujas(
-                        data
-                            .filter((p) => p && typeof p === "object")
-                            .map((p) => ({ ...p, title: String(p.title ?? ""), description: String(p.description ?? "") }))
+                        arrayData
+                            .filter((p: any) => p && typeof p === "object")
+                            .map((p: any) => ({ ...p, title: String(p.title ?? ""), description: String(p.description ?? "") }))
                     );
                 }
                 setLoading(false);
             })
             .catch(err => {
-                console.error(err);
-                setLoadError(true);
-=======
-                setPujas(extractDataArray(data));
-                setLoading(false);
-            })
-            .catch(err => {
                 console.error("Failed to load pujas:", err);
+                setLoadError(true);
                 setPujas([]);
->>>>>>> 3c7c79c27a78ae71ad4bb09bbe759752ed025164
                 setLoading(false);
             });
     }, []);

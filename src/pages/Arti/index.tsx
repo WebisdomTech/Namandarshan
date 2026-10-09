@@ -1,6 +1,7 @@
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
+import PageHero from "@/components/common/PageHero";
 import { ShareGuide } from "@/components/common/ShareGuide";
 import { Flame, Music2, Heart, BookOpen, ArrowRight, Search } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -130,30 +131,14 @@ const AartiPage = () => {
         </div>
 
         {/* Hero Section */}
-        <div className="container mx-auto px-4 mb-16">
-          <div className="bg-gradient-to-r from-orange-600 via-orange-500 to-amber-500 rounded-[40px] overflow-hidden shadow-2xl relative">
-            <div className="absolute inset-0 opacity-10">
-              <div className="absolute top-10 left-10">
-                <Flame className="w-40 h-40 text-white" />
-              </div>
-            </div>
-
-            <div className="relative z-10 px-8 py-16 md:px-16 md:py-24 text-center text-white">
-              <div className="inline-flex items-center gap-2 bg-white/20 border border-white/20 px-5 py-2 rounded-full text-xs font-black uppercase tracking-[0.25em] mb-6">
-                <Music2 className="w-4 h-4" />
-                Divine Collection
-              </div>
-
-              <h1 className="text-4xl md:text-6xl font-black tracking-tight leading-tight mb-6">
-                Hindu Aarti, Bhajan Lyrics, Audio & Devotional Songs
-              </h1>
-
-              <p className="max-w-3xl mx-auto text-orange-50 text-lg leading-relaxed">
-                Explore thousands of Hindu bhajans, aarti lyrics, devotional songs, chalisas, mantras, audio and videos in Hindi and English for every deity and festival.
-              </p>
-            </div>
-          </div>
-        </div>
+        <PageHero eyebrow="Divine Melodies" className="mb-12">
+          <h1 className="font-display text-4xl md:text-5xl font-bold text-[#30231d] mb-4">
+            Hindu Aarti & <span className="text-gradient-sacred">Bhajan Lyrics</span>
+          </h1>
+          <p className="max-w-3xl mx-auto font-['Tangerine'] font-bold text-4xl md:text-6xl leading-tight text-[#e0763f]">
+            Explore sacred bhajans, aarti lyrics, devotional songs and mantras for every deity and festival.
+          </p>
+        </PageHero>
 
         {/* Stats */}
         <div className="container mx-auto px-4 mb-16">

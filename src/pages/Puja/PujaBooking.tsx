@@ -35,19 +35,11 @@ const PujaBooking = () => {
                             </a>
 
                             <a
-<<<<<<< HEAD
-                                href="mailto:support@namandarshan.com"
-                                className="flex items-center justify-center gap-3 text-xl md:text-2xl font-bold text-stone-700 hover:text-orange-600 transition-colors"
-                            >
-                                <Mail className="w-6 h-6 md:w-8 md:h-8" />
-                                support@namandarshan.com
-=======
                                 href="mailto:sales@namandarshan.com"
                                 className="flex items-center justify-center gap-3 text-xl md:text-2xl font-bold text-stone-700 hover:text-orange-600 transition-colors"
                             >
                                 <Mail className="w-6 h-6 md:w-8 md:h-8" />
                                 sales@namandarshan.com
->>>>>>> 3c7c79c27a78ae71ad4bb09bbe759752ed025164
                             </a>
                         </div>
                     </div>

@@ -61,7 +61,7 @@ const heroSlides: HeroSlide[] = [
     heading: "Light Up Your Diwali with Divine Blessings",
     supportingText: "Experience Sacred Darshan & Lakshmi Puja at India’s Revered Temples",
     cta: "Explore Diwali Puja",
-    path: "https://namandarshan.com/puja/maha-laxmi-mata-puja", // DIWALI CTA DESTINATION NOT VERIFIED — exact destination URL required
+    path: "/puja/maha-laxhmi-mata-puja",
     hideByNaman: true,
     style: {
       objectFit: "cover",

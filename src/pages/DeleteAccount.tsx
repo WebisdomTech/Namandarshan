@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import Layout from "../components/layout/Layout";
 import { Container } from "../components/ui/container";
 import SEO from "@/components/SEO";
+import PageHero from "@/components/common/PageHero";
 import { useAuth } from "@/context/AuthContext";
 import { getApiUrl } from "@/utils/api";
 import { Button } from "@/components/ui/button";
@@ -48,12 +49,16 @@ const DeleteAccount = () => {
     return (
         <Layout>
             <SEO title="Delete Account - Naman Darshan" description="Information and steps on how to delete your Naman Darshan account." />
-            <Container className="py-12 md:py-20">
+            <PageHero eyebrow="Account Privacy" className="mb-4">
+                <h1 className="font-display text-4xl md:text-5xl font-bold text-[#30231d] mb-2">
+                    Account <span className="text-gradient-sacred">Deletion</span>
+                </h1>
+                <p className="max-w-3xl mx-auto font-['Tangerine'] font-bold text-4xl md:text-6xl leading-tight text-[#e0763f]">
+                    Manage your data and account preferences securely.
+                </p>
+            </PageHero>
+            <Container className="py-8 md:py-14">
                 <div className="max-w-4xl mx-auto space-y-8">
-                    <div className="text-center space-y-4">
-                        <h1 className="font-display text-4xl md:text-5xl font-bold text-stone-900">Namandarshan Account Deletion</h1>
-                        <p className="text-xl text-stone-600">At Namandarshan, we respect your privacy and provide users with the ability to delete their account and associated personal data.</p>
-                    </div>
 
                     <div className="prose prose-stone max-w-none text-stone-700 space-y-6">
                         <h2 className="text-2xl font-bold text-stone-900 mt-8 mb-4">How to Delete Your Account</h2>

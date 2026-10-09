@@ -1,9 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-<<<<<<< HEAD
 import { Link, useNavigate } from "react-router-dom";
-=======
-import { Link, useLocation, useNavigate } from "react-router-dom";
->>>>>>> 1dc602482f44cc76a79e17ac37f5814d87ef5e26
 import {
   AlertCircle,
   CalendarDays,

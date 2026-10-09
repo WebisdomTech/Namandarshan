@@ -65,6 +65,10 @@ const ENDPOINT_MAP: Array<{ old: string; new: string }> = [
     { old: "/api/form-dumps", new: "/v1/analytics/form-abandonment" },
 
     // Pandit Portal
+    { old: "/api/pandit/assigned-devotees", new: "/v1/pandit/assigned-devotees" },
+    { old: "/api/pandit/my-payments", new: "/v1/pandit/my-payments" },
+    { old: "/api/pandit/service-progress", new: "/v1/pandit/service-progress" },
+    { old: "/api/pandit/register", new: "/v1/pandit/register" },
     { old: "/api/pandit-dashboard", new: "/v1/pandit/dashboard" },
     { old: "/api/pandit", new: "/v1/pandit/auth" },
 
@@ -143,11 +147,7 @@ export const getApiUrl = (path: string) => {
         return path;
     }
     const base = getApiBaseUrl();
-<<<<<<< HEAD
     const translated = translateApiPath(path);
-=======
-    const endpoint = translateEndpoint(path.startsWith("/") ? path : `/${path}`);
->>>>>>> 1dc602482f44cc76a79e17ac37f5814d87ef5e26
 
     return `${base}${translated}`;
 };

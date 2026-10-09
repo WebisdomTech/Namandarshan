@@ -1,17 +1,22 @@
 import Layout from "../components/layout/Layout";
 import { Container } from "../components/ui/container";
 import SEO from "@/components/SEO";
+import PageHero from "@/components/common/PageHero";
 
 const Disclaimer = () => {
     return (
         <Layout>
             <SEO title="Disclaimer - Naman Darshan" description="Please read our disclaimer regarding our independent facilitation services." />
-            <Container className="py-12 md:py-20">
+            <PageHero eyebrow="Important Notice" className="mb-4">
+                <h1 className="font-display text-4xl md:text-5xl font-bold text-[#30231d] mb-2">
+                    Service <span className="text-gradient-sacred">Disclaimer</span>
+                </h1>
+                <p className="max-w-3xl mx-auto font-['Tangerine'] font-bold text-4xl md:text-6xl leading-tight text-[#e0763f]">
+                    Clarification on our independent facilitation and darshan assistance services.
+                </p>
+            </PageHero>
+            <Container className="py-8 md:py-14">
                 <div className="max-w-4xl mx-auto space-y-8">
-                    <div className="text-center space-y-4">
-                        <h1 className="font-display text-4xl md:text-5xl font-bold text-stone-900">Disclaimer</h1>
-                        <p className="text-xl text-stone-600">Please read our service disclaimer carefully.</p>
-                    </div>
 
                     <div className="prose prose-stone max-w-none text-stone-700 space-y-6">
                         <p className="leading-relaxed text-lg">

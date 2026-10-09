@@ -43,7 +43,8 @@ const sectionLabels: Record<string, string> = {
 
 const PujaDetails = () => {
     const { slug: rawSlug } = useParams();
-    const slug = rawSlug ? rawSlug.replace(/\/+$/, "") : "";
+    const rawClean = rawSlug ? rawSlug.replace(/\/+$/, "") : "";
+    const slug = rawClean === "maha-laxmi-mata-puja" ? "maha-laxhmi-mata-puja" : rawClean;
     const navigate = useNavigate();
     const [puja, setPuja] = useState<any | null>(null);
     const corePujaName = getCorePujaName(puja?.title || '');

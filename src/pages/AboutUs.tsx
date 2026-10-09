@@ -9,6 +9,8 @@ import { Phone, Mail, Banknote } from "lucide-react";
 import { ShareGuide } from "@/components/common/ShareGuide";
 import SEO from "@/components/SEO";
 
+import PageHero from "@/components/common/PageHero";
+
 const AboutUs = () => {
     return (
         <Layout>
@@ -18,16 +20,14 @@ const AboutUs = () => {
                 keywords={["About Naman Darshan", "Temple Darshan Mission", "Spiritual Travel India", "Naman Guided Darshan Assistance Values"]}
             />
             {/* Hero Section */}
-            <div className="bg-stone-50 py-16 md:py-24 text-center">
-                <Container>
-                    <h1 className="font-display text-4xl md:text-6xl font-bold text-blue-900 mb-4 tracking-tight animate-fade-in-up">
-                        ABOUT NAMAN
-                    </h1>
-                    <p className="font-display text-3xl md:text-5xl text-orange-500 italic animate-fade-in-up delay-100">
-                        Your Gateway To Inner Peace
-                    </p>
-                </Container>
-            </div>
+            <PageHero eyebrow="Our Journey" className="mb-4">
+                <h1 className="font-display text-4xl md:text-6xl font-bold text-[#30231d] mb-3 tracking-tight">
+                    About <span className="text-gradient-sacred">Naman Darshan</span>
+                </h1>
+                <p className="max-w-3xl mx-auto font-['Tangerine'] font-bold text-4xl md:text-6xl leading-tight text-[#e0763f]">
+                    Your Gateway To Inner Peace & Spiritual Harmony
+                </p>
+            </PageHero>
 
             {/* Breadcrumbs and Share */}
             <Container className="py-8">

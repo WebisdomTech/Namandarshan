@@ -201,12 +201,7 @@ const Checkout = () => {
         setIsFetchingLocation(true);
         setPincodeError("");
         try {
-<<<<<<< HEAD
           const res = await fetch(getApiUrl(`/api/pincode/${formData.pincode}`));
-=======
-          const baseUrl = getApiBaseUrl();
-          const res = await fetch(`${baseUrl}/api/pincode/${formData.pincode}`);
->>>>>>> 1dc602482f44cc76a79e17ac37f5814d87ef5e26
 
           if (!res.ok) {
             const errorData = await res.json();
@@ -265,8 +260,7 @@ const Checkout = () => {
 
   const handlePayment = async (orderId: string, finalAmount: number, dbOrderId: string) => {
     try {
-      const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
-      const RAZORPAY_KEY = import.meta.env.VITE_RAZORPAY_KEY_ID || "rzp_live_SdL0jISVd4EE68";
+      const RAZORPAY_KEY = import.meta.env.VITE_RAZORPAY_KEY_ID || import.meta.env.VITE_RZP_KEY_ID || "";
 
       const options = {
         key: RAZORPAY_KEY,
