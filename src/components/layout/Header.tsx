@@ -72,6 +72,7 @@ const Header = () => {
     { name: "Yatra Packages", href: "/yatra" },
     { name: "Prasadam", href: "/prasadam" },
     { name: "Chadhava", href: "/chadhava" },
+    { name: "Occasions", href: "/occasions" },
   ];
 
   const handleLogout = () => {

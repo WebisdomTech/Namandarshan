@@ -297,6 +297,8 @@ const OmkareshwarJyotirling = React.lazy(() => import("./pages/Blogs/TwelveJyoti
 const Accommodation = React.lazy(() => import("./pages/Accommodation"));
 const AccommodationLanding = React.lazy(() => import("./pages/Accommodation/AccommodationLanding"));
 const AccommodationDetails = React.lazy(() => import("./pages/Accommodation/AccommodationDetails"));
+const Occasions = React.lazy(() => import("./pages/Occasions"));
+const OccasionDetail = React.lazy(() => import("./pages/Occasions/OccasionDetail"));
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -539,6 +541,12 @@ const App = () => {
                                   path="/order-confirmation"
                                   element={<OrderConfirmation />}
                                 />
+                                <Route path="/occasions" element={<Occasions />} />
+                                <Route path="/occasions/:slug" element={<OccasionDetail />} />
+                                <Route path="/occasion" element={<Navigate to="/occasions" replace />} />
+                                <Route path="/occasion/:slug" element={<OccasionDetail />} />
+                                <Route path="/festivals" element={<Occasions />} />
+                                <Route path="/festivals/:slug" element={<OccasionDetail />} />
                                 <Route path="/chadhava" element={<Chadhava />} />
                                 <Route path="/chadhava/36" element={<Navigate to="/chadhava/Maha-Swarnakarshana-Bhairavar-Homam-&-Dhanakarshana-Puja" replace />} />
                                 <Route
