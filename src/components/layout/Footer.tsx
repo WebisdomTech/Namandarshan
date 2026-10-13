@@ -116,6 +116,21 @@ const Footer = () => {
                 </li>
               ))}
             </ul>
+
+            {/* Our App */}
+            <div className="mt-8">
+              <h3 className="font-display text-xl font-semibold mb-4">Our App</h3>
+              <ul className="space-y-3">
+                <li>
+                  <Link
+                    to="/namandarshan-app"
+                    className="text-white/70 hover:text-primary transition-colors"
+                  >
+                    App
+                  </Link>
+                </li>
+              </ul>
+            </div>
           </div>
 
           {/* Services */}
@@ -153,6 +168,8 @@ const Footer = () => {
                 </li>
               ))}
             </ul>
+
+            
           </div>
 
 

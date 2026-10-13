@@ -13,16 +13,22 @@ import {
   HelpCircle, 
   BookOpen, 
   CheckCircle2, 
-  ArrowRight,
-  ChevronRight,
-  Flame,
-  Gift,
-  Eye,
-  Home
+  ArrowRight, 
+  ChevronRight, 
+  ChevronLeft,
+  Flame, 
+  Gift, 
+  Eye, 
+  Home,
+  Landmark,
+  Compass,
+  MapPin,
+  ShoppingBag
 } from "lucide-react";
 import { getApiUrl } from "@/utils/api";
 import { useToast } from "@/components/ui/use-toast";
 import { ShareGuide } from "@/components/common/ShareGuide";
+import { useCart } from "@/context/CartContext";
 
 interface FAQItem {
   question: string;
@@ -67,21 +73,28 @@ export interface OccasionProduct {
   occasion?: string;
   type?: string;
   link?: string;
+  location?: string;
 }
 
 const OccasionDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
   const navigate = useNavigate();
   const { toast } = useToast();
+  const { addToCart } = useCart();
 
   const [occasion, setOccasion] = useState<OccasionData | null>(null);
   const [prasadams, setPrasadams] = useState<OccasionProduct[]>([]);
   const [chadhavas, setChadhavas] = useState<OccasionProduct[]>([]);
   const [pujas, setPujas] = useState<OccasionProduct[]>([]);
+  const [temples, setTemples] = useState<OccasionProduct[]>([]);
   const [darshans, setDarshans] = useState<OccasionProduct[]>([]);
+  const [yatras, setYatras] = useState<OccasionProduct[]>([]);
   const [stays, setStays] = useState<OccasionProduct[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [wishlist, setWishlist] = useState<Record<string, boolean>>({});
+
+  // Active Category Filter: "all" by default, or specific category
+  const [activeCategory, setActiveCategory] = useState<string>("all");
 
   useEffect(() => {
     if (!slug) return;
@@ -119,7 +132,7 @@ const OccasionDetailPage: React.FC = () => {
         setIsLoading(false);
       }
 
-      // Fetch offerings & categorized products associated with this occasion
+      // Fetch offerings strictly tagged with this occasion from the database
       try {
         const offeringRes = await fetch(getApiUrl(`/api/occasions/${slug}/offerings`));
         const offeringJson = await offeringRes.json();
@@ -140,7 +153,8 @@ const OccasionDetailPage: React.FC = () => {
               image: p.image || "https://images.unsplash.com/photo-1601056758416-24e0f111005f?auto=format&fit=crop&w=600&q=80",
               category: "Puja Seva",
               type: "puja",
-              link: `/puja/${p.slug}`
+              link: `/puja/${p.slug}`,
+              location: p.templeName || "Sacred Shrine"
             })));
           } else {
             setPujas([]);
@@ -159,7 +173,8 @@ const OccasionDetailPage: React.FC = () => {
               image: pr.image || "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=600&q=80",
               category: "Prasadam",
               type: "prasadam",
-              link: `/prasadam/${pr.slug}`
+              link: `/prasadam/${pr.slug}`,
+              location: pr.templeName || pr.location || "Temple Blessed"
             })));
           } else {
             setPrasadams([]);
@@ -178,7 +193,8 @@ const OccasionDetailPage: React.FC = () => {
               image: ch.image || "https://images.unsplash.com/photo-1567157577867-05ccb1388e66?auto=format&fit=crop&w=600&q=80",
               category: "Chadhava Seva",
               type: "chadhava",
-              link: `/chadhava/${ch.slug}`
+              link: `/chadhava/${ch.slug}`,
+              location: ch.templeName || "Sacred Shrine"
             })));
           } else {
             setChadhavas([]);
@@ -197,19 +213,55 @@ const OccasionDetailPage: React.FC = () => {
               image: dr.image || "https://images.unsplash.com/photo-1514222709107-a180c68d72b4?auto=format&fit=crop&w=600&q=80",
               category: "VIP Darshan",
               type: "darshan",
-              link: `/darshan/${dr.slug}`
+              link: `/darshan/${dr.slug}`,
+              location: dr.templeName || dr.location || "Sacred Shrine"
             })));
           } else {
             setDarshans([]);
           }
 
-          const combinedStays = [
-            ...(Array.isArray(d.kanwarStays) ? d.kanwarStays : []),
-            ...(Array.isArray(d.accommodations) ? d.accommodations : [])
-          ];
+          if (Array.isArray(d.temples)) {
+            setTemples(d.temples.map((t: any) => ({
+              id: String(t._id || t.id),
+              title: t.name || t.title,
+              slug: t.slug,
+              price: 0,
+              originalPrice: 0,
+              discount: "Sacred Temple",
+              rating: 4.9,
+              reviewsCount: (t.reviews && t.reviews.length) || 28,
+              image: t.image || "https://images.unsplash.com/photo-1567157577867-05ccb1388e66?auto=format&fit=crop&w=600&q=80",
+              category: t.location || "Pilgrimage Shrine",
+              type: "temple",
+              link: `/temples/${t.slug || t.id}`,
+              location: t.location
+            })));
+          } else {
+            setTemples([]);
+          }
 
-          if (combinedStays.length > 0) {
-            setStays(combinedStays.map((st: any) => ({
+          if (Array.isArray(d.kanwarStays)) {
+            setYatras(d.kanwarStays.map((y: any) => ({
+              id: String(y._id || y.id),
+              title: y.name || y.title,
+              slug: y.slug,
+              price: y.price || 0,
+              originalPrice: y.price ? Math.round(y.price * 1.3) : 0,
+              discount: "Pilgrimage Yatra",
+              rating: 4.8,
+              reviewsCount: (y.reviews && y.reviews.length) || 10,
+              image: (y.images && y.images[0]) || y.image || "https://images.unsplash.com/photo-1544735716-392fe2489ffa?q=80&w=2070&auto=format&fit=crop",
+              category: y.location || "Yatra Route",
+              type: "yatra",
+              link: y.slug?.startsWith("/") ? y.slug : `/kanwar-yatra/${y.slug}`,
+              location: y.location
+            })));
+          } else {
+            setYatras([]);
+          }
+
+          if (Array.isArray(d.accommodations)) {
+            setStays(d.accommodations.map((st: any) => ({
               id: String(st._id || st.id),
               title: st.name || st.title,
               slug: st.slug,
@@ -221,7 +273,8 @@ const OccasionDetailPage: React.FC = () => {
               image: (st.images && st.images[0]) || st.image || "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=600&q=80",
               category: st.type || "Accommodation",
               type: "stay",
-              link: `/accommodation/${st.slug}`
+              link: `/accommodation/${st.slug}`,
+              location: st.location || "Pilgrimage Stay"
             })));
           } else {
             setStays([]);
@@ -241,7 +294,7 @@ const OccasionDetailPage: React.FC = () => {
     setWishlist((prev) => {
       const next = !prev[id];
       toast({
-        title: next ? "Added to Wishlist" : "Removed from Wishlist",
+        title: next ? "Added to Wishlist ❤️" : "Removed from Wishlist",
         description: next ? "Item saved to your sacred favorites." : "Item removed from favorites.",
       });
       return { ...prev, [id]: next };
@@ -251,9 +304,17 @@ const OccasionDetailPage: React.FC = () => {
   const handleAddToCart = (product: OccasionProduct, e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
+    addToCart({
+      id: product.id || product.slug,
+      title: product.title,
+      templeName: product.location || product.category || title,
+      image: product.image,
+      price: product.price || 501,
+      quantity: 1,
+    });
     toast({
-      title: "Added to Cart 🛒",
-      description: `${product.title} has been added to your cart.`,
+      title: "Added to Sacred Cart 🛒",
+      description: `${product.title} has been added to your order.`,
     });
   };
 
@@ -267,7 +328,15 @@ const OccasionDetailPage: React.FC = () => {
     }
   };
 
-  const title = occasion?.title || "Occasion";
+  const handleCategoryFilterClick = (categoryId: string) => {
+    setActiveCategory(categoryId);
+    const container = document.getElementById("occasion-offerings-container");
+    if (container) {
+      container.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
+  const title = occasion?.title || "Diwali";
   const heroImage =
     occasion?.image ||
     "https://images.unsplash.com/photo-1514222709107-a180c68d72b4?auto=format&fit=crop&w=1400&q=80";
@@ -277,181 +346,328 @@ const OccasionDetailPage: React.FC = () => {
   const subtitle =
     occasion?.heroSubtitle ||
     occasion?.description ||
-    `Celebrate ${title} with sacred Lakshmi-Ganesh puja essentials, brass diyas, and authentic puja samagri.`;
+    `Celebrate ${title} with authentic puja samagri, temple bhog, and blessed devotional sevas.`;
 
-  const totalOfferingsCount = prasadams.length + chadhavas.length + pujas.length + darshans.length + stays.length;
+  const totalOfferingsCount = prasadams.length + chadhavas.length + pujas.length + temples.length + darshans.length + yatras.length + stays.length;
 
-  // Reusable Product Card
-  const renderProductCard = (item: OccasionProduct) => (
-    <div
-      key={item.id}
-      className="group bg-white rounded-2xl border border-stone-200 shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden relative"
-    >
-      {/* Product Image Box */}
-      <div 
-        onClick={(e) => handleBuyNow(item, e)}
-        className="relative aspect-square w-full bg-stone-100 overflow-hidden cursor-pointer"
-      >
-        <img
-          src={item.image}
-          alt={item.title}
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-        />
+  // Exact button categories requested by user with dynamic occasion title
+  const categoryFilters = [
+    {
+      id: "all",
+      label: "All Sacred Products",
+      icon: <Sparkles className="w-4 h-4" />,
+      count: totalOfferingsCount
+    },
+    {
+      id: "prasadam",
+      label: `Prasadam for ${title}`,
+      icon: <Gift className="w-4 h-4" />,
+      count: prasadams.length
+    },
+    {
+      id: "puja",
+      label: `Puja for ${title}`,
+      icon: <Flame className="w-4 h-4" />,
+      count: pujas.length
+    },
+    {
+      id: "temple",
+      label: `Temple for ${title}`,
+      icon: <Landmark className="w-4 h-4" />,
+      count: temples.length
+    },
+    {
+      id: "darshan",
+      label: `Darshan for ${title}`,
+      icon: <Eye className="w-4 h-4" />,
+      count: darshans.length
+    },
+    {
+      id: "yatra",
+      label: `Yatras for ${title}`,
+      icon: <Compass className="w-4 h-4" />,
+      count: yatras.length
+    },
+    {
+      id: "chadhava",
+      label: `Chadhava for ${title}`,
+      icon: <Package className="w-4 h-4" />,
+      count: chadhavas.length
+    }
+  ];
 
-        {/* Category / Discount Badge on Top Left */}
-        <div className="absolute top-2.5 left-2.5 flex flex-col gap-1 z-10">
-          {item.category && (
-            <Badge className="bg-stone-900/80 backdrop-blur-xs text-white text-[10px] font-bold px-2 py-0.5 shadow-xs rounded-md border-0">
-              {item.category}
-            </Badge>
-          )}
-          {item.discount && (
-            <Badge className="bg-[#EA580C] hover:bg-[#C2410C] text-white text-[10px] font-extrabold uppercase px-2 py-0.5 shadow-xs rounded-md">
-              {item.discount}
-            </Badge>
-          )}
-        </div>
+  // Return items strictly according to the active category
+  const getFilteredItems = (): OccasionProduct[] => {
+    switch (activeCategory) {
+      case "prasadam":
+        return prasadams;
+      case "puja":
+        return pujas;
+      case "temple":
+        return temples;
+      case "darshan":
+        return darshans;
+      case "yatra":
+        return yatras;
+      case "chadhava":
+        return chadhavas;
+      case "all":
+      default:
+        return [
+          ...prasadams,
+          ...pujas,
+          ...chadhavas,
+          ...temples,
+          ...darshans,
+          ...yatras,
+          ...stays
+        ];
+    }
+  };
 
-        {/* Wishlist Heart on Top Right */}
-        <button
-          onClick={(e) => toggleWishlist(item.id, e)}
-          className="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center text-stone-700 hover:text-red-500 hover:bg-white transition-all shadow-xs z-10"
-          title="Add to Wishlist"
-        >
-          <Heart
-            className={`w-4 h-4 ${
-              wishlist[item.id] ? "fill-red-500 text-red-500" : ""
-            }`}
-          />
-        </button>
-      </div>
+  const filteredItems = getFilteredItems();
 
-      {/* Card Body */}
-      <div className="p-4 space-y-2 flex-grow flex flex-col justify-between">
-        <div className="space-y-1">
-          <h3 
-            onClick={(e) => handleBuyNow(item, e)}
-            className="text-sm font-bold text-stone-900 line-clamp-1 group-hover:text-[#EA580C] transition-colors cursor-pointer"
-          >
-            {item.title}
-          </h3>
+  const getActiveCategoryInfo = () => {
+    switch (activeCategory) {
+      case "prasadam":
+        return {
+          eyebrow: "SACRED BHOG & PRASAD",
+          title: `Prasadam for ${title}`,
+          subtitle: `Authentic temple-blessed bhog and prasad directly delivered to your home.`,
+          icon: <Gift className="w-5 h-5" />,
+          viewAllLink: "/prasadam",
+          viewAllText: "Explore All Prasadams"
+        };
+      case "puja":
+        return {
+          eyebrow: "VEDIC PUJA SEVA",
+          title: `Puja for ${title}`,
+          subtitle: `Book certified Vedic pandits for auspicious festival rituals and pujas.`,
+          icon: <Flame className="w-5 h-5" />,
+          viewAllLink: "/puja",
+          viewAllText: "Explore All Pujas"
+        };
+      case "temple":
+        return {
+          eyebrow: "SACRED SHRINES",
+          title: `Temple for ${title}`,
+          subtitle: `Holy pilgrimage shrines celebrating divine ${title} traditions.`,
+          icon: <Landmark className="w-5 h-5" />,
+          viewAllLink: "/temples",
+          viewAllText: "Explore All Temples"
+        };
+      case "darshan":
+        return {
+          eyebrow: "PRIORITY DARSHAN",
+          title: `Darshan for ${title}`,
+          subtitle: `Guided and assisted darshan passes at revered shrines across India.`,
+          icon: <Eye className="w-5 h-5" />,
+          viewAllLink: "/darshan",
+          viewAllText: "Explore All Darshans"
+        };
+      case "yatra":
+        return {
+          eyebrow: "PILGRIMAGE YATRAS",
+          title: `Yatras for ${title}`,
+          subtitle: `Guided pilgrimage yatras and festival tour packages.`,
+          icon: <Compass className="w-5 h-5" />,
+          viewAllLink: "/yatra",
+          viewAllText: "Explore All Yatras"
+        };
+      case "chadhava":
+        return {
+          eyebrow: "DEVOTIONAL OFFERINGS",
+          title: `Chadhava for ${title}`,
+          subtitle: `Sacred chunri, vastra, and offerings presented at holy temples.`,
+          icon: <Package className="w-5 h-5" />,
+          viewAllLink: "/chadhava",
+          viewAllText: "Explore All Chadhavas"
+        };
+      case "all":
+      default:
+        return {
+          eyebrow: "SACRED FESTIVAL COLLECTION",
+          title: `All Sacred Products for ${title}`,
+          subtitle: `Explore authentic pujas, prasad, and sacred offerings tagged for ${title}.`,
+          icon: <Sparkles className="w-5 h-5" />,
+          viewAllLink: undefined,
+          viewAllText: undefined
+        };
+    }
+  };
 
-          {/* Rating Pill */}
-          {item.rating && (
-            <div className="flex items-center gap-1.5 text-xs text-stone-500">
-              <span className="flex items-center gap-1 font-semibold text-amber-700">
-                <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-                {item.rating}
-              </span>
-              <span>•</span>
-              <span>{item.reviewsCount || 0} reviews</span>
-            </div>
-          )}
-        </div>
+  const activeCategoryInfo = getActiveCategoryInfo();
 
-        {/* Price Row */}
-        <div className="flex items-baseline gap-2 pt-1">
-          {item.price > 0 ? (
-            <>
-              <span className="text-base font-extrabold text-stone-900">
-                ₹{item.price?.toLocaleString("en-IN")}
-              </span>
-              {item.originalPrice && item.originalPrice > item.price && (
-                <span className="text-xs text-stone-400 line-through">
-                  ₹{item.originalPrice.toLocaleString("en-IN")}
-                </span>
-              )}
-            </>
-          ) : (
-            <span className="text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
-              Explore Details
-            </span>
-          )}
-        </div>
-
-        {/* Action Buttons */}
-        <div className="grid grid-cols-2 gap-2 pt-2">
-          <Button
-            onClick={(e) => handleAddToCart(item, e)}
-            className="bg-[#EA580C] hover:bg-[#C2410C] text-white font-bold text-xs rounded-xl py-2 shadow-xs"
-          >
-            Add to Cart
-          </Button>
-          <Button
-            onClick={(e) => handleBuyNow(item, e)}
-            className="bg-[#1E293B] hover:bg-[#0F172A] text-white font-bold text-xs rounded-xl py-2 shadow-xs"
-          >
-            {item.link ? "Book / View" : "Buy Now"}
-          </Button>
-        </div>
-      </div>
-    </div>
-  );
-
-  // Reusable Category Row Section
-  const renderCategoryRow = (
-    sectionTitle: string,
-    sectionSubtitle: string,
-    icon: React.ReactNode,
-    items: OccasionProduct[],
-    viewAllLink?: string,
-    viewAllText?: string
-  ) => {
-    if (!items || items.length === 0) return null;
+  // Reusable Single-Row Product Card
+  const renderProductCard = (item: OccasionProduct) => {
+    const isPrasadamOrChadhava = item.type === "prasadam" || item.type === "chadhava";
 
     return (
-      <section className="space-y-4 pt-2">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-stone-200/80 pb-3">
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-orange-100 text-[#EA580C] flex items-center justify-center shadow-xs">
-              {icon}
-            </div>
-            <div>
-              <h2 className="text-xl md:text-2xl font-display font-bold text-stone-900 flex items-center gap-2">
-                <span>{sectionTitle}</span>
-                <span className="text-xs font-semibold bg-orange-50 text-orange-800 border border-orange-200 px-2 py-0.5 rounded-full">
-                  {items.length}
-                </span>
-              </h2>
-              <p className="text-xs text-stone-500">{sectionSubtitle}</p>
-            </div>
+      <div
+        key={item.id}
+        className="group bg-white rounded-2xl border border-stone-200/90 shadow-2xs hover:shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden relative w-full"
+      >
+        {/* Product Image Box */}
+        <div 
+          onClick={(e) => handleBuyNow(item, e)}
+          className="relative aspect-[4/3] w-full bg-stone-100 overflow-hidden cursor-pointer"
+        >
+          <img
+            src={item.image}
+            alt={item.title}
+            loading="lazy"
+            decoding="async"
+            className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-600 ease-out"
+          />
+
+          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20" />
+
+          {/* Badges on Top Left */}
+          <div className="absolute top-2.5 left-2.5 flex flex-col gap-1 z-10">
+            {item.category && (
+              <Badge className="bg-stone-900/85 backdrop-blur-md text-white text-[10px] font-bold px-2 py-0.5 shadow-xs rounded-full border-0 tracking-wide">
+                {item.category}
+              </Badge>
+            )}
+            {item.discount && (
+              <Badge className="bg-gradient-to-r from-[#EA580C] to-amber-600 text-white text-[10px] font-extrabold uppercase px-2 py-0.5 shadow-xs rounded-full border-0">
+                {item.discount}
+              </Badge>
+            )}
           </div>
 
-          {viewAllLink && (
-            <Link 
-              to={viewAllLink}
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#EA580C] hover:text-[#C2410C] transition-colors self-start sm:self-auto bg-white px-3 py-1.5 rounded-lg border border-orange-200 shadow-2xs hover:bg-orange-50"
-            >
-              <span>{viewAllText || "Explore All"}</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
+          {/* Wishlist Heart on Top Right */}
+          <button
+            onClick={(e) => toggleWishlist(item.id, e)}
+            className="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-white/90 backdrop-blur-md flex items-center justify-center text-stone-700 hover:text-red-500 hover:bg-white transition-all shadow-xs z-10 group-hover:scale-105"
+            title="Add to Wishlist"
+            aria-label="Add to Wishlist"
+          >
+            <Heart
+              className={`w-4 h-4 transition-colors ${
+                wishlist[item.id] ? "fill-red-500 text-red-500" : ""
+              }`}
+            />
+          </button>
+
+          {/* Location badge on bottom left of image */}
+          {item.location && (
+            <div className="absolute bottom-2.5 left-2.5 z-10 flex items-center gap-1 text-[11px] font-medium text-white/95 drop-shadow-md">
+              <MapPin className="w-3.5 h-3.5 text-amber-300 shrink-0" />
+              <span className="truncate max-w-[220px]">{item.location}</span>
+            </div>
           )}
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 pt-1">
-          {items.map((item) => renderProductCard(item))}
+        {/* Card Body */}
+        <div className="p-4 space-y-3 flex-grow flex flex-col justify-between">
+          <div className="space-y-1.5">
+            {/* Rating pill */}
+            <div className="flex items-center justify-between text-xs text-stone-500">
+              <div className="flex items-center gap-1 font-semibold text-amber-700">
+                <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
+                <span>{item.rating || 4.9}</span>
+                <span className="text-stone-400 font-normal">({item.reviewsCount || 12})</span>
+              </div>
+              <span className="text-[10px] font-medium text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
+                Verified
+              </span>
+            </div>
+
+            {/* Title */}
+            <h3 
+              onClick={(e) => handleBuyNow(item, e)}
+              className="text-sm font-bold text-stone-900 line-clamp-2 leading-snug group-hover:text-[#EA580C] transition-colors cursor-pointer"
+              title={item.title}
+            >
+              {item.title}
+            </h3>
+          </div>
+
+          {/* Price & Action Section */}
+          <div className="space-y-2.5 pt-1 border-t border-stone-100">
+            {/* Price Row */}
+            <div className="flex items-baseline justify-between gap-2">
+              {item.price > 0 ? (
+                <div className="flex items-baseline gap-2">
+                  <span className="text-lg font-black text-stone-900 tracking-tight">
+                    ₹{item.price?.toLocaleString("en-IN")}
+                  </span>
+                  {item.originalPrice && item.originalPrice > item.price && (
+                    <span className="text-xs text-stone-400 line-through">
+                      ₹{item.originalPrice.toLocaleString("en-IN")}
+                    </span>
+                  )}
+                </div>
+              ) : (
+                <span className="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-200">
+                  {item.type === "darshan" ? "Darshan Seva" : item.type === "temple" ? "Temple Details" : "Sacred Seva"}
+                </span>
+              )}
+
+              {item.originalPrice && item.price > 0 && item.originalPrice > item.price && (
+                <span className="text-[10px] font-bold text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded border border-amber-200">
+                  {Math.round(((item.originalPrice - item.price) / item.originalPrice) * 100)}% OFF
+                </span>
+              )}
+            </div>
+
+            {/* Action Buttons */}
+            {isPrasadamOrChadhava ? (
+              <div className="grid grid-cols-2 gap-2">
+                <Button
+                  onClick={(e) => handleAddToCart(item, e)}
+                  variant="outline"
+                  className="border-orange-300 text-orange-600 hover:bg-orange-50 font-bold text-xs rounded-xl py-2 h-9 flex items-center justify-center gap-1 shadow-2xs"
+                >
+                  <ShoppingBag className="w-3.5 h-3.5" />
+                  <span>Cart</span>
+                </Button>
+                <Button
+                  onClick={(e) => handleBuyNow(item, e)}
+                  className="bg-gradient-to-r from-[#EA580C] to-amber-600 hover:from-[#C2410C] hover:to-amber-700 text-white font-bold text-xs rounded-xl py-2 h-9 shadow-xs flex items-center justify-center gap-1"
+                >
+                  <span>Order Now</span>
+                  <ArrowRight className="w-3 h-3" />
+                </Button>
+              </div>
+            ) : (
+              <Button
+                onClick={(e) => handleBuyNow(item, e)}
+                className="w-full bg-[#1E293B] hover:bg-[#0F172A] text-white font-bold text-xs rounded-xl py-2 h-9 shadow-xs flex items-center justify-center gap-1.5 transition-all group-hover:bg-[#EA580C]"
+              >
+                <span>
+                  {item.type === "puja" ? "Book Puja Seva" :
+                   item.type === "darshan" ? "Book VIP Darshan" :
+                   item.type === "temple" ? "Explore Temple" :
+                   item.type === "yatra" ? "View Yatra Details" : "View Details"}
+                </span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Button>
+            )}
+          </div>
         </div>
-      </section>
+      </div>
     );
   };
 
   return (
     <div className="min-h-screen flex flex-col bg-[#FDFBF7]">
       <SEO
-        title={occasion?.metaTitle || `${title} Puja Essentials & Sacred Samagri | NamanKart`}
+        title={occasion?.metaTitle || `${title} Puja Essentials, Prasad & Sacred Offerings | NamanDarshan`}
         description={
           occasion?.metaDescription ||
           occasion?.description ||
-          `Shop authentic ${title} puja kits, sacred samagri, brass idols, and spiritual essentials curated with Vedic rituals.`
+          `Shop authentic ${title} puja kits, sacred samagri, temples, and spiritual essentials curated with Vedic rituals.`
         }
         canonical={occasion?.canonicalUrl || `https://namandarshan.com/occasions/${slug}`}
-        keywords={[title, `${title} puja kit`, `${title} samagri`, "indian festivals", "namankart"]}
+        keywords={[title, `${title} puja kit`, `${title} samagri`, `${title} temple`, `${title} yatra`, "indian festivals", "namandarshan"]}
       />
 
       <Header />
 
       <main className="flex-grow pt-40 md:pt-48 lg:pt-52 pb-16">
-        <div className="container mx-auto px-4 max-w-7xl space-y-8">
+        <div className="container mx-auto px-4 max-w-7xl space-y-6 md:space-y-8">
           {/* Breadcrumb & Share */}
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
             <div className="flex items-center gap-2 text-sm text-stone-500 flex-wrap">
@@ -466,7 +682,7 @@ const OccasionDetailPage: React.FC = () => {
                 Occasions
               </Link>
               <ChevronRight className="w-4 h-4 text-stone-400 shrink-0" />
-              <span className="text-stone-900 font-medium">
+              <span className="text-stone-900 font-semibold">
                 {title}
               </span>
             </div>
@@ -476,7 +692,7 @@ const OccasionDetailPage: React.FC = () => {
             />
           </div>
 
-          {/* Hero Banner */}
+          {/* Hero Banner (The Image) */}
           <div className="relative overflow-hidden rounded-3xl min-h-[280px] md:min-h-[360px] flex items-center p-8 md:p-14 shadow-xl border border-stone-200">
             <div
               className="absolute inset-0 bg-cover bg-center transition-transform duration-700"
@@ -500,78 +716,120 @@ const OccasionDetailPage: React.FC = () => {
             </div>
           </div>
 
-          {/* CATEGORY ROWS */}
-
-          {/* 1. Sacred Prasadam Row */}
-          {prasadams.length > 0 && renderCategoryRow(
-            `Sacred Prasadam for ${title}`,
-            `Authentic temple-blessed bhog and prasad directly delivered to your home.`,
-            <Gift className="w-5 h-5" />,
-            prasadams,
-            "/prasadam",
-            "View All Prasadams"
-          )}
-
-          {/* 3. Chadhava Offerings Row */}
-          {chadhavas.length > 0 && renderCategoryRow(
-            `Chadhava & Sacred Offerings for ${title}`,
-            `Perform authentic sevas, chunri, vastra, and sacred offerings at sacred shrines.`,
-            <Flame className="w-5 h-5" />,
-            chadhavas,
-            "/chadhava",
-            "View All Chadhavas"
-          )}
-
-          {/* 4. Puja & Rituals Row */}
-          {pujas.length > 0 && renderCategoryRow(
-            `Pujas & Vedic Rituals for ${title}`,
-            `Book certified Vedic pandits for personalized online and offline festival pujas.`,
-            <Sparkles className="w-5 h-5" />,
-            pujas,
-            "/puja",
-            "View All Pujas"
-          )}
-
-          {/* 5. VIP Darshan Row */}
-          {darshans.length > 0 && renderCategoryRow(
-            `VIP Darshan & Temple Visits for ${title}`,
-            `Hassle-free guided and assisted darshan passes at revered shrines.`,
-            <Eye className="w-5 h-5" />,
-            darshans,
-            "/darshan",
-            "View All Darshans"
-          )}
-
-          {/* 6. Sacred Stays Row */}
-          {stays.length > 0 && renderCategoryRow(
-            `Sacred Stays & Accommodations`,
-            `Verified ashrams, dharamshalas, and hotels for your festival pilgrimage.`,
-            <Home className="w-5 h-5" />,
-            stays,
-            "/accommodation",
-            "View All Stays"
-          )}
-
-          {/* Empty State: If no offerings are mapped yet */}
-          {totalOfferingsCount === 0 && !isLoading && (
-            <div className="text-center py-16 px-4 bg-white rounded-3xl border border-stone-200/90 shadow-xs space-y-3">
-              <div className="w-12 h-12 rounded-full bg-orange-50 text-orange-600 flex items-center justify-center mx-auto border border-orange-100">
-                <Package className="w-6 h-6" />
-              </div>
-              <h3 className="text-base font-bold text-stone-900">
-                No Offerings Added For {title} Yet
-              </h3>
-              <p className="text-xs md:text-sm text-stone-500 max-w-md mx-auto">
-                Prasadams, Chadhavas, and Pujas tagged with this occasion in the Admin Console will appear here in dedicated category rows.
-              </p>
+          {/* 1. OPTION FILTER BUTTONS BELOW IMAGE AND ABOVE SACRED ROW */}
+          <div className="bg-white/95 backdrop-blur-md rounded-2xl p-2.5 sm:p-3 border border-stone-200/90 shadow-sm sticky top-20 md:top-24 z-20 transition-all">
+            <div className="flex items-center gap-2 overflow-x-auto scrollbar-none py-0.5 px-0.5">
+              {categoryFilters.map((cat) => {
+                const isActive = activeCategory === cat.id;
+                return (
+                  <button
+                    key={cat.id}
+                    onClick={() => handleCategoryFilterClick(cat.id)}
+                    className={`shrink-0 inline-flex items-center gap-2 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer ${
+                      isActive
+                        ? "bg-gradient-to-r from-[#EA580C] to-amber-600 text-white font-bold shadow-md shadow-orange-500/25 border border-orange-500 ring-2 ring-orange-400/30"
+                        : "bg-white text-stone-700 hover:text-[#EA580C] hover:bg-orange-50/70 border border-stone-200/90 hover:border-orange-300"
+                    }`}
+                  >
+                    <span className={isActive ? "text-amber-100" : "text-orange-500"}>
+                      {cat.icon}
+                    </span>
+                    <span className="whitespace-nowrap">{cat.label}</span>
+                    <span
+                      className={`text-[11px] font-bold px-2 py-0.5 rounded-full ${
+                        isActive
+                          ? "bg-white/20 text-white"
+                          : "bg-stone-100 text-stone-600 group-hover:bg-orange-100 group-hover:text-orange-700"
+                      }`}
+                    >
+                      {cat.count}
+                    </span>
+                  </button>
+                );
+              })}
             </div>
-          )}
+          </div>
+
+          {/* 2. SINGLE ROW FOR SACRED OFFERINGS */}
+          <section 
+            id="occasion-offerings-container"
+            className="bg-white/95 rounded-3xl p-5 sm:p-7 md:p-8 border border-stone-200/90 shadow-xs hover:shadow-md transition-all duration-300 relative overflow-hidden space-y-5 scroll-mt-36"
+          >
+            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-orange-500 via-amber-400 to-orange-400" />
+
+            {/* Single Row Header */}
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-stone-200/80 pb-4">
+              <div className="flex items-start sm:items-center gap-3.5">
+                <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#EA580C] to-amber-500 text-white flex items-center justify-center shadow-sm shadow-orange-500/20 shrink-0">
+                  {activeCategoryInfo.icon}
+                </div>
+                <div>
+                  <div className="flex items-center gap-2">
+                    <span className="text-[10px] font-extrabold uppercase tracking-wider text-orange-600 bg-orange-50 border border-orange-200 px-2 py-0.5 rounded-full">
+                      {activeCategoryInfo.eyebrow}
+                    </span>
+                    <span className="text-xs font-semibold bg-stone-100 text-stone-700 border border-stone-200 px-2 py-0.5 rounded-full flex items-center gap-1">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                      {filteredItems.length} {filteredItems.length === 1 ? "Option" : "Options"}
+                    </span>
+                  </div>
+                  <h2 className="text-xl sm:text-2xl font-display font-extrabold text-stone-900 tracking-tight mt-0.5">
+                    {activeCategoryInfo.title}
+                  </h2>
+                  <p className="text-xs sm:text-sm text-stone-500 mt-0.5 max-w-2xl">{activeCategoryInfo.subtitle}</p>
+                </div>
+              </div>
+
+              {/* View All Button */}
+              {activeCategoryInfo.viewAllLink && (
+                <div className="self-start sm:self-auto shrink-0 pt-1 sm:pt-0">
+                  <Link 
+                    to={activeCategoryInfo.viewAllLink}
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-orange-600 hover:text-white hover:bg-[#EA580C] transition-all bg-orange-50 px-3.5 py-1.5 rounded-full border border-orange-200 shadow-2xs group"
+                  >
+                    <span>{activeCategoryInfo.viewAllText || "Explore All"}</span>
+                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                  </Link>
+                </div>
+              )}
+            </div>
+
+            {/* Offerings Grid: Sits in one row, wraps to second row if multiple */}
+            {filteredItems.length > 0 ? (
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 pt-1">
+                {filteredItems.map((item) => renderProductCard(item))}
+              </div>
+            ) : (
+              <div className="text-center py-12 px-6 bg-stone-50/70 rounded-2xl border border-stone-200/80 space-y-3">
+                <div className="w-12 h-12 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center mx-auto border border-orange-100">
+                  <Package className="w-6 h-6" />
+                </div>
+                <h3 className="text-base font-bold text-stone-900">
+                  No {activeCategoryInfo.title} Added For {title} Yet
+                </h3>
+                <p className="text-xs sm:text-sm text-stone-500 max-w-md mx-auto">
+                  Items tagged with this occasion in the Admin Console will appear here automatically.
+                </p>
+                {activeCategory !== "all" && (
+                  <div className="pt-1">
+                    <Button
+                      onClick={() => handleCategoryFilterClick("all")}
+                      variant="outline"
+                      className="border-orange-300 text-orange-600 hover:bg-orange-50 text-xs font-semibold rounded-xl"
+                    >
+                      View All Sacred Products
+                    </Button>
+                  </div>
+                )}
+              </div>
+            )}
+          </section>
 
           {/* Editorial & Spiritual Context */}
           {(occasion?.aboutContext ||
             occasion?.significanceVirtues ||
             (occasion?.faqs && occasion.faqs.length > 0)) && (
-            <div className="bg-white rounded-3xl border border-stone-200 p-6 md:p-10 space-y-8 shadow-sm">
+            <div className="bg-white rounded-3xl border border-stone-200 p-6 md:p-10 space-y-8 shadow-xs">
               {/* About Context */}
               {occasion?.aboutContext && (
                 <div className="space-y-3">
