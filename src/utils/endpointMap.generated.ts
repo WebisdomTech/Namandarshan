@@ -50,6 +50,7 @@ export const ENDPOINT_MAP: ReadonlyArray<readonly [string, string]> = [
   ["/api/crm/email", "/v1/staff/crm/campaigns/email"],
   ["/api/ops/users", "/v1/staff/ops/users"],
   ["/api/chadhava", "/v1/public/chadhava-offerings"],
+  ["/api/occasions", "/v1/public/occasions"],
   ["/api/panchang", "/v1/public/panchang"],
   ["/api/bookings", "/v1/me/consultations"],
   ["/api/payments", "/v1/me/payments"],

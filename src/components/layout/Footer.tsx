@@ -39,7 +39,7 @@ const Footer = () => {
     { name: "News & Events", href: "/news-events" },
     { name: "Blogs", href: "/blogs" },
     { name: "Gallery", href: "/gallery" },
-    {name:"Media", href:"/media/aarti"},
+    { name: "Media", href: "/media/aarti" },
     { name: "Volunteer", href: "/volunteer" },
     { name: "Privacy Policy", href: "/privacy-policy" },
     { name: "Terms & Conditions", href: "/terms-conditions" },
@@ -116,6 +116,21 @@ const Footer = () => {
                 </li>
               ))}
             </ul>
+
+            {/* Our App */}
+            <div className="mt-8">
+              <h3 className="font-display text-xl font-semibold mb-4">Our App</h3>
+              <ul className="space-y-3">
+                <li>
+                  <Link
+                    to="/namandarshan-app"
+                    className="text-white/70 hover:text-primary transition-colors"
+                  >
+                    App
+                  </Link>
+                </li>
+              </ul>
+            </div>
           </div>
 
           {/* Services */}
@@ -153,6 +168,8 @@ const Footer = () => {
                 </li>
               ))}
             </ul>
+
+            
           </div>
 
 

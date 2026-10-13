@@ -68,6 +68,7 @@ const Header = () => {
   const navLinks = [
     { name: "Temples", href: "/temples" },
     { name: "Darshan", href: "/darshan" },
+    { name: "Occasions", href: "/occasions" },
     { name: "Puja", href: "/puja" },
     { name: "Yatra Packages", href: "/yatra" },
     { name: "Prasadam", href: "/prasadam" },
@@ -286,8 +287,19 @@ const Header = () => {
               Sanatan Wall
             </Link>
 
+            {/* Occasions Link */}
+            {/* <Link
+              to="/occasions"
+              className={`font-medium transition-colors ${location.pathname.startsWith("/occasions") || location.pathname.startsWith("/occasion/")
+                ? "text-divine-blue font-semibold"
+                : "text-primary-foreground hover:text-divine-blue"
+                }`}
+            >
+              Occasions
+            </Link> */}
+
             {/* App Link */}
-            <Link
+            {/* <Link
               to="/namandarshan-app"
               className={`font-medium transition-colors ${location.pathname === "/namandarshan-app"
                 ? "text-divine-blue font-semibold"
@@ -295,7 +307,7 @@ const Header = () => {
                 }`}
             >
               App
-            </Link>
+            </Link> */}
           </div>
         </div>
       </div>
@@ -439,7 +451,18 @@ const Header = () => {
               >
                 Sanatan Wall
               </Link>
-              <Link
+              {/* Mobile Occasions Link */}
+              {/* <Link
+                to="/occasions"
+                className={`text-lg font-medium py-2 px-4 ${location.pathname.startsWith("/occasions") || location.pathname.startsWith("/occasion/")
+                  ? "text-divine-blue bg-secondary"
+                  : "text-slate-800 hover:bg-secondary"
+                  }`}
+                onClick={() => setIsMenuOpen(false)}
+              >
+                Occasions
+              </Link> */}
+              {/* <Link
                 to="/namandarshan-app"
                 className={`text-lg font-medium py-2 px-4 ${location.pathname === "/namandarshan-app"
                   ? "text-divine-blue bg-secondary"
@@ -448,7 +471,7 @@ const Header = () => {
                 onClick={() => setIsMenuOpen(false)}
               >
                 App
-              </Link>
+              </Link> */}
 
               <hr className="my-2 border-border" />
               {isUserAuthenticated ? (
