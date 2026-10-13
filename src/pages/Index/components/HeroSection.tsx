@@ -28,13 +28,15 @@ interface HeroSlide {
   cta: string;
   path: string;
   style?: React.CSSProperties;
-  hideOverlay?: boolean;
+  hideOverlay?: boolean | "desktop";
   isExternal?: boolean;
   customButtonStyle?: React.CSSProperties;
   className?: string;
   imageClassName?: string;
   mobileImage?: string;
   hideByNaman?: boolean;
+  overlayClassName?: string;
+  alt?: string;
 }
 
 const heroSlides: HeroSlide[] = [
@@ -67,6 +69,27 @@ const heroSlides: HeroSlide[] = [
       objectFit: "cover",
       objectPosition: "center 30%",
     },
+  },
+  // NamanDarshan App Promotion Banner
+  {
+    image: "/assets/Home_page_banner/namandarshan-app-banner.webp",
+    mobileImage: "/assets/Home_page_banner/namandarshan-app-banner-mobile.webp",
+    alt: "NamanDarshan app promotion featuring live temple darshan, online puja, prasadam, and the Google Play download option",
+    tagline: "NAMANDARSHAN – SPIRITUAL & TEMPLE APP",
+    heading: "Discover Divine India with the NamanDarshan App",
+    supportingText:
+      "Enjoy Live Temple Darshan, Book Online Puja & Seva, Order Prasadam to Your Home, and Explore Your Spiritual Journey Anytime, Anywhere.",
+    cta: "Download the NamanDarshan App",
+    path: "https://play.google.com/store/apps/details?id=com.webisdom.namandarshan&pcampaignid=web_share",
+    isExternal: true,
+    hideOverlay: "desktop",
+    hideByNaman: true,
+    overlayClassName: "bg-gradient-to-b from-black/60 via-black/35 to-black/70 md:from-black/10 md:via-transparent md:to-black/25",
+    style: {
+      objectFit: "cover",
+      objectPosition: "center",
+    },
+    imageClassName: "object-cover object-center",
   },
   // Kanwar Yatra Banner (Preserved in heroSlides, filtered from homepage carousel via visibleHeroSlides)
   {
@@ -387,9 +410,11 @@ const HeroSection = () => {
               <img
                 src={slide.image}
                 alt={
-                  typeof slide.heading === "string"
-                    ? slide.heading
-                    : "Hero Section Background"
+                  slide.alt
+                    ? slide.alt
+                    : typeof slide.heading === "string"
+                      ? slide.heading
+                      : "Hero Section Background"
                 }
                 decoding={index === 0 ? "sync" : "async"}
                 className={`absolute inset-0 w-full h-full ${slide.imageClassName || "object-cover object-[center_35%]"}`}
@@ -401,9 +426,11 @@ const HeroSection = () => {
               />
             </picture>
             <div
-              className={`absolute inset-0 ${slide.heading === "International Temple Darshan"
-                ? "bg-black/10"
-                : "bg-gradient-to-b from-black/50 via-black/30 to-black/60"
+              className={`absolute inset-0 ${slide.overlayClassName
+                ? slide.overlayClassName
+                : slide.heading === "International Temple Darshan"
+                  ? "bg-black/10"
+                  : "bg-gradient-to-b from-black/50 via-black/30 to-black/60"
                 }`}
             />
           </div>
@@ -456,7 +483,7 @@ const HeroSection = () => {
         {/* Top spacer to lower the text slightly closer to center */}
         <div className="flex-[1.2] min-h-[4rem]" />
 
-        {!visibleHeroSlides[currentSlide]?.hideOverlay && (
+        {!visibleHeroSlides[currentSlide]?.hideOverlay ? (
           <div className="w-full max-w-[90%] md:max-w-7xl mx-auto text-center text-white px-4 shrink-0">
             {/* Official Partner Badge
             <div className="inline-flex items-center gap-3 bg-white/10 backdrop-blur-md border border-white/20 rounded-full px-5 py-2 mb-8 animate-fade-in-up">
@@ -529,6 +556,14 @@ const HeroSection = () => {
 
 
           </div>
+        ) : (
+          <div className="sr-only">
+            <p>{visibleHeroSlides[currentSlide]?.tagline}</p>
+            <h1>{visibleHeroSlides[currentSlide]?.heading}</h1>
+            {visibleHeroSlides[currentSlide]?.supportingText && (
+              <p>{visibleHeroSlides[currentSlide]?.supportingText}</p>
+            )}
+          </div>
         )}
 
         {/* Bottom spacer to provide minimum separation */}
@@ -539,24 +574,41 @@ const HeroSection = () => {
 
           {/* Unified CTA Button */}
           {visibleHeroSlides[currentSlide]?.cta && (
-            <Button
-              key={`cta-${currentSlide}`}
-              variant="hero"
-              size="lg"
-              className="w-full md:w-auto min-w-[180px] h-[60px] md:h-auto shadow-xl hover:scale-105 transition-transform"
-              onClick={() => {
-                const slidedata = visibleHeroSlides[currentSlide];
-                if (slidedata.path === "/international-temples") {
-                  navigate("/darshan?category=international#available-darshans");
-                } else if (slidedata.isExternal) {
-                  window.open(slidedata.path, "_blank");
-                } else if (slidedata.path) {
-                  navigate(slidedata.path);
-                }
-              }}
-            >
-              <span className="text-lg font-bold">{visibleHeroSlides[currentSlide]?.cta}</span>
-            </Button>
+            visibleHeroSlides[currentSlide]?.isExternal ? (
+              <Button
+                key={`cta-${currentSlide}`}
+                variant="hero"
+                size="lg"
+                className="w-full md:w-auto min-w-[180px] h-[60px] md:h-auto shadow-xl hover:scale-105 transition-transform"
+                asChild
+              >
+                <a
+                  href={visibleHeroSlides[currentSlide].path}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center text-lg font-bold"
+                >
+                  {visibleHeroSlides[currentSlide]?.cta}
+                </a>
+              </Button>
+            ) : (
+              <Button
+                key={`cta-${currentSlide}`}
+                variant="hero"
+                size="lg"
+                className="w-full md:w-auto min-w-[180px] h-[60px] md:h-auto shadow-xl hover:scale-105 transition-transform"
+                onClick={() => {
+                  const slidedata = visibleHeroSlides[currentSlide];
+                  if (slidedata.path === "/international-temples") {
+                    navigate("/darshan?category=international#available-darshans");
+                  } else if (slidedata.path) {
+                    navigate(slidedata.path);
+                  }
+                }}
+              >
+                <span className="text-lg font-bold">{visibleHeroSlides[currentSlide]?.cta}</span>
+              </Button>
+            )
           )}
 
           {/* Stats Cards */}
