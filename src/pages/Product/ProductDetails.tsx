@@ -131,6 +131,10 @@ const ProductDetails: React.FC = () => {
       toast.error("Please enter a valid mobile number (7-15 digits).");
       return;
     }
+    if (!isValidEmail(formData.email, false)) {
+      toast.error("Please enter a valid email address.");
+      return;
+    }
 
     addToCart({
       id: product.id,
@@ -155,6 +159,10 @@ const ProductDetails: React.FC = () => {
     }
     if (!isValidPhoneNumber(formData.mobile, true)) {
       toast.error("Please enter a valid mobile number (7-15 digits).");
+      return;
+    }
+    if (!isValidEmail(formData.email, false)) {
+      toast.error("Please enter a valid email address.");
       return;
     }
 
