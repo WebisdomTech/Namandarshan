@@ -135,7 +135,7 @@ const OccasionsPage: React.FC = () => {
 
       <main className="flex-grow pt-40 md:pt-48 lg:pt-52 pb-16">
         <div className="container mx-auto px-4 max-w-7xl space-y-8">
-          {/* Breadcrumb & Share */}
+          {/* Breadcr umb & Share */}
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
             <div className="flex items-center gap-2 text-sm text-stone-500 flex-wrap">
               <Link to="/" className="hover:text-orange-600 transition-colors">
