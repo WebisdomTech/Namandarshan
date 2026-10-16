@@ -9,7 +9,7 @@ import { User, Phone, Mail, Users, Calendar, MessageSquare } from "lucide-react"
 import { getApiUrl } from "@/utils/api";
 import { useAuth } from "@/context/AuthContext";
 import { useFormAbandonmentTracker } from "@/hooks/useFormAbandonmentTracker";
-import { isValidPhoneNumber, isValidEmail, isValidInteger } from "@/utils/validation";
+import { isValidPhoneNumber, isValidEmail, isValidInteger, normalizeDevoteeEmail } from "@/utils/validation";
 
 interface YatraBookingModalProps {
     isOpen: boolean;
@@ -86,13 +86,14 @@ const YatraBookingModal = ({ isOpen, onClose, serviceName }: YatraBookingModalPr
 
         setIsLoading(true);
 
+        const userEmail = normalizeDevoteeEmail(formData.email, formData.phone);
         const bookingData = {
             type: "yatra",
             serviceName: serviceName,
             userDetails: {
                 name: trimmedName,
                 mobile: formData.phone.trim(),
-                email: formData.email.trim()
+                email: userEmail
             },
             bookingDetails: {
                 people: Number(formData.people),

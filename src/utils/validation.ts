@@ -121,6 +121,21 @@ export function isValidEmail(value?: string | null, required = true): boolean {
 }
 
 /**
+ * Normalizes an optional devotee email for backend API contracts (e.g. /api/bookings)
+ * that require a non-empty userDetails.email string.
+ *
+ * If a devotee enters an email, returns the trimmed email.
+ * If empty, whitespace, null, or undefined, generates a deterministic synthetic devotee
+ * email using the devotee's phone number or fallback identifier to satisfy the backend contract.
+ */
+export function normalizeDevoteeEmail(email?: string | null, phoneOrIdentifier?: string | null): string {
+  const trimmed = typeof email === "string" ? email.trim() : "";
+  if (trimmed) return trimmed;
+  const digits = typeof phoneOrIdentifier === "string" ? phoneOrIdentifier.replace(/\D/g, "") : "";
+  return `${digits || "devotee"}@devotee.namandarshan.com`;
+}
+
+/**
  * Validates text fields (names, comments, descriptions).
  */
 export function isValidText(

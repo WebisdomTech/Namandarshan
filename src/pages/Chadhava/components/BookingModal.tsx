@@ -20,7 +20,7 @@ import { getApiUrl } from "@/utils/api";
 import { useAuth } from "@/context/AuthContext";
 import { getLoginUrl } from "@/utils/authRouting";
 import { useFormAbandonmentTracker } from "@/hooks/useFormAbandonmentTracker";
-import { isValidPhoneNumber, isValidEmail } from "@/utils/validation";
+import { isValidPhoneNumber, isValidEmail, normalizeDevoteeEmail } from "@/utils/validation";
 
 interface BookingModalProps {
   isOpen: boolean;
@@ -118,6 +118,7 @@ const BookingModal = ({
 
     setIsLoading(true);
 
+    const userEmail = normalizeDevoteeEmail(formData.email, formData.whatsapp);
     const bookingData = {
       type: "chadhava",
       serviceId: selectedOffering?.slug || selectedOffering?.id,
@@ -125,7 +126,7 @@ const BookingModal = ({
       userDetails: {
         name: trimmedName,
         whatsapp: formData.whatsapp.trim(),
-        email: formData.email.trim(),
+        email: userEmail,
       },
       bookingDetails: {
         gotra: trimmedGotra,

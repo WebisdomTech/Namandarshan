@@ -10,7 +10,7 @@ import { getApiUrl } from "@/utils/api";
 import { useAuth } from "@/context/AuthContext";
 import { useFormAbandonmentTracker } from "@/hooks/useFormAbandonmentTracker";
 import { toast } from "sonner";
-import { isValidEmail } from "@/utils/validation";
+import { isValidEmail, normalizeDevoteeEmail } from "@/utils/validation";
 
 interface AstroBookingModalProps {
     isOpen: boolean;
@@ -100,13 +100,14 @@ const AstroBookingModal = ({ isOpen, onClose }: AstroBookingModalProps) => {
 
         setIsLoading(true);
 
+        const userEmail = normalizeDevoteeEmail(formData.email, formData.phone);
         const bookingData = {
             type: "astro",
             serviceName: `Astro Consultation - ${formData.topic}`,
             userDetails: {
                 name: formData.name,
                 mobile: formData.phone,
-                email: formData.email
+                email: userEmail
             },
             bookingDetails: {
                 gender: formData.gender,

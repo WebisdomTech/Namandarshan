@@ -11,7 +11,7 @@ import { Loader2 } from "lucide-react";
 import { getApiUrl } from "@/utils/api";
 import { useAuth } from "@/context/AuthContext";
 import { useFormAbandonmentTracker } from "@/hooks/useFormAbandonmentTracker";
-import { isValidPhoneNumber, isValidEmail, isValidInteger } from "@/utils/validation";
+import { isValidPhoneNumber, isValidEmail, isValidInteger, normalizeDevoteeEmail } from "@/utils/validation";
 
 interface PujaBookingModalProps {
     isOpen: boolean;
@@ -117,7 +117,7 @@ const PujaBookingModal = ({ isOpen, onClose, mode, bookingType = "Individual", p
 
         setIsLoading(true);
 
-        const userEmail = formData.email.trim() || `${formData.mobile.replace(/\D/g, "")}@devotee.namandarshan.com`;
+        const userEmail = normalizeDevoteeEmail(formData.email, formData.mobile);
         const bookingData = {
             type: "puja",
             serviceId,

@@ -9,7 +9,7 @@ import { X, Lock, Loader2 } from "lucide-react";
 import { getApiUrl } from "@/utils/api";
 import { useAuth } from "@/context/AuthContext";
 import { useFormAbandonmentTracker } from "@/hooks/useFormAbandonmentTracker";
-import { isValidEmail } from "@/utils/validation";
+import { isValidEmail, normalizeDevoteeEmail } from "@/utils/validation";
 
 interface RequestServiceModalProps {
     isOpen: boolean;
@@ -60,13 +60,14 @@ const RequestServiceModal = ({ isOpen, onClose, templeName, serviceType }: Reque
 
         setIsLoading(true);
 
+        const userEmail = normalizeDevoteeEmail(formData.email, formData.phone);
         const bookingData = {
             type: serviceType.toLowerCase(),
             serviceName: `Request for ${serviceType} at ${templeName}`,
             userDetails: {
                 name: formData.name,
                 mobile: formData.phone,
-                email: formData.email // Use form (which matches user.email if auto-filled)
+                email: userEmail
             },
             referredBy: localStorage.getItem("naman_referral_code") || undefined,
             source: localStorage.getItem("naman_referral_code") ? "referral" : "website",

@@ -19,7 +19,7 @@ import { indianStates } from "@/utils/indianStates";
 import { useCart, CartItem } from "@/context/CartContext";
 import { useAuth } from "@/context/AuthContext";
 import { LoginModal } from "@/components/auth/LoginModal";
-import { isValidEmail, isValidPhoneNumber } from "@/utils/validation";
+import { isValidEmail, isValidPhoneNumber, normalizeDevoteeEmail } from "@/utils/validation";
 import { loadRazorpay } from "@/utils/razorpay";
 import { PRODUCTS_DATA } from "@/pages/Product/data";
 
@@ -402,7 +402,7 @@ const Checkout = () => {
       userDetails: {
         name: formData.name,
         mobile: formData.mobile,
-        email: formData.email,
+        email: normalizeDevoteeEmail(formData.email, formData.mobile),
         whatsapp: formData.whatsapp,
         address: formData.address,
         city: formData.city,

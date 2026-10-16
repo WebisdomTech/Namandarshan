@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { isValidEmail, isValidPhoneNumber } from "../utils/validation";
+import { isValidEmail, isValidPhoneNumber, normalizeDevoteeEmail } from "../utils/validation";
 
 describe("Optional Email vs Required Email Validation Suites", () => {
   describe("Core Email Utility Specification", () => {
@@ -145,60 +145,138 @@ describe("Optional Email vs Required Email Validation Suites", () => {
     });
   });
 
-  describe("Form-Specific Payload Preservation", () => {
-    it("preserves optional email in Puja inquiry payload or synthetic devotee email fallback", () => {
-      const buildPujaPayload = (formData: { name: string; mobile: string; email: string }) => {
-        const userEmail = formData.email.trim() || `${formData.mobile.replace(/\D/g, "")}@devotee.namandarshan.com`;
-        return {
-          type: "puja",
-          userDetails: {
-            name: formData.name.trim(),
-            email: userEmail,
-            whatsapp: formData.mobile.trim()
-          }
-        };
-      };
-
-      const withEmptyEmail = buildPujaPayload({
-        name: "Ramesh Kumar",
-        mobile: "+91 98765 43210",
-        email: ""
-      });
-      expect(withEmptyEmail.userDetails.email).toBe("919876543210@devotee.namandarshan.com");
-
-      const withCustomEmail = buildPujaPayload({
-        name: "Ramesh Kumar",
-        mobile: "+91 98765 43210",
-        email: "ramesh@example.com"
-      });
-      expect(withCustomEmail.userDetails.email).toBe("ramesh@example.com");
+  describe("Backend Contract Compatibility via normalizeDevoteeEmail", () => {
+    it("returns user email trimmed when provided", () => {
+      expect(normalizeDevoteeEmail("devotee@example.com", "9876543210")).toBe("devotee@example.com");
+      expect(normalizeDevoteeEmail("  bhakt@temple.org  ", "+91 98765 43210")).toBe("bhakt@temple.org");
     });
 
-    it("preserves empty email string in General Booking and Checkout payloads without breaking schema", () => {
-      const formData = {
-        name: "Sunita Devi",
-        whatsapp: "9876543210",
-        email: "",
-        date: "2026-11-15",
-        request: "Special morning darshan"
+    it("generates synthetic devotee email when email is empty, whitespace, null, or undefined", () => {
+      expect(normalizeDevoteeEmail("", "9876543210")).toBe("9876543210@devotee.namandarshan.com");
+      expect(normalizeDevoteeEmail("   ", "+91 98765-43210")).toBe("919876543210@devotee.namandarshan.com");
+      expect(normalizeDevoteeEmail(null, "8796973199")).toBe("8796973199@devotee.namandarshan.com");
+      expect(normalizeDevoteeEmail(undefined, "")).toBe("devotee@devotee.namandarshan.com");
+      expect(normalizeDevoteeEmail("", null)).toBe("devotee@devotee.namandarshan.com");
+    });
+
+    it("ensures all booking form payloads satisfy the backend /api/bookings requirement (!details.userDetails.email)", () => {
+      // Backend validation rule from api/routes/bookings.js:
+      const validateBackendRule = (payload: { type: string; userDetails: { email: string } }) => {
+        return Boolean(payload.type && payload.userDetails && payload.userDetails.email);
       };
 
-      const bookingPayload = {
+      // 1. BookingModal (Darshan / General)
+      const bookingModalPayload = {
         type: "darshan",
         userDetails: {
-          name: formData.name.trim(),
-          whatsapp: formData.whatsapp.trim(),
-          email: formData.email.trim()
-        },
-        bookingDetails: {
-          date: formData.date,
-          message: formData.request
+          name: "Sunita Devi",
+          whatsapp: "9876543210",
+          email: normalizeDevoteeEmail("", "9876543210")
         }
       };
+      expect(validateBackendRule(bookingModalPayload)).toBe(true);
+      expect(bookingModalPayload.userDetails.email).toBe("9876543210@devotee.namandarshan.com");
 
-      expect(bookingPayload.userDetails.email).toBe("");
-      expect(bookingPayload.userDetails.name).toBe("Sunita Devi");
-      expect(bookingPayload.userDetails.whatsapp).toBe("9876543210");
+      // 2. PujaBookingModal
+      const pujaPayload = {
+        type: "puja",
+        userDetails: {
+          name: "Ramesh Kumar",
+          whatsapp: "9876543210",
+          email: normalizeDevoteeEmail("", "9876543210")
+        }
+      };
+      expect(validateBackendRule(pujaPayload)).toBe(true);
+
+      // 3. AccommodationBookingModal
+      const accommodationPayload = {
+        type: "accommodation",
+        userDetails: {
+          name: "Vijay Sharma",
+          mobile: "9876543210",
+          email: normalizeDevoteeEmail("", "9876543210")
+        }
+      };
+      expect(validateBackendRule(accommodationPayload)).toBe(true);
+
+      // 4. YatraBookingModal
+      const yatraPayload = {
+        type: "yatra",
+        userDetails: {
+          name: "Kavita Rao",
+          mobile: "9876543210",
+          email: normalizeDevoteeEmail("", "9876543210")
+        }
+      };
+      expect(validateBackendRule(yatraPayload)).toBe(true);
+
+      // 5. AstroBookingModal
+      const astroPayload = {
+        type: "astro",
+        userDetails: {
+          name: "Amit Patel",
+          mobile: "9876543210",
+          email: normalizeDevoteeEmail("", "9876543210")
+        }
+      };
+      expect(validateBackendRule(astroPayload)).toBe(true);
+
+      // 6. RequestServiceModal
+      const servicePayload = {
+        type: "chadhava",
+        userDetails: {
+          name: "Deepa Verma",
+          mobile: "9876543210",
+          email: normalizeDevoteeEmail("", "9876543210")
+        }
+      };
+      expect(validateBackendRule(servicePayload)).toBe(true);
+
+      // 7. Chadhava BookingModal
+      const chadhavaPayload = {
+        type: "chadhava",
+        userDetails: {
+          name: "Nikhil Joshi",
+          whatsapp: "9876543210",
+          email: normalizeDevoteeEmail("", "9876543210")
+        }
+      };
+      expect(validateBackendRule(chadhavaPayload)).toBe(true);
+
+      // 8. Checkout (Commerce)
+      const checkoutPayload = {
+        type: "prasadam",
+        userDetails: {
+          name: "Priya Singh",
+          mobile: "9876543210",
+          email: normalizeDevoteeEmail("", "9876543210")
+        }
+      };
+      expect(validateBackendRule(checkoutPayload)).toBe(true);
+
+      // 9. PrasadamDetails
+      const prasadamPayload = {
+        type: "prasadam",
+        userDetails: {
+          name: "Manoj Tiwari",
+          mobile: "9876543210",
+          email: normalizeDevoteeEmail("", "9876543210")
+        }
+      };
+      expect(validateBackendRule(prasadamPayload)).toBe(true);
+    });
+
+    it("passes devotee custom email untouched when entered", () => {
+      const customEmail = "devotee.actual@gmail.com";
+      const payload = {
+        type: "darshan",
+        userDetails: {
+          name: "Sunita Devi",
+          whatsapp: "9876543210",
+          email: normalizeDevoteeEmail(customEmail, "9876543210")
+        }
+      };
+      expect(payload.userDetails.email).toBe("devotee.actual@gmail.com");
     });
   });
 });

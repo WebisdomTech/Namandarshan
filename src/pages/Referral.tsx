@@ -10,7 +10,7 @@ import { Gift, ArrowRight, Heart, ShieldCheck, Flame, MapPin, Users, Check, Copy
 import { ShareGuide } from "@/components/common/ShareGuide";
 import RevealOnScroll from "@/components/ui/RevealOnScroll";
 import { getApiUrl, getAuthHeaders } from "@/utils/api";
-import { isValidEmail } from "@/utils/validation";
+import { isValidEmail, normalizeDevoteeEmail } from "@/utils/validation";
 import { Loader2 } from "lucide-react";
 import SEO from "@/components/SEO";
 import namanLogo from "@/assets/naman.webp";
@@ -85,10 +85,11 @@ const Referral = () => {
 
         setIsGenerating(true);
         try {
+            const emailToSend = normalizeDevoteeEmail(userEmail, referrerName);
             const response = await fetch(getApiUrl("/api/referrals/generate"), {
                 method: "POST",
                 headers: getAuthHeaders(true),
-                body: JSON.stringify({ email: userEmail, name: referrerName }),
+                body: JSON.stringify({ email: emailToSend, name: referrerName }),
             }).catch(() => {
                 // If fetch fails (server down), throw to catch block for local fallback
                 throw new Error("Server unreachable");

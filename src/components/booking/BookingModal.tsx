@@ -12,7 +12,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { getApiUrl } from "@/utils/api";
 import { useAuth } from "@/context/AuthContext";
 import { useFormAbandonmentTracker } from "@/hooks/useFormAbandonmentTracker";
-import { isValidPhoneNumber, isValidEmail } from "@/utils/validation";
+import { isValidPhoneNumber, isValidEmail, normalizeDevoteeEmail } from "@/utils/validation";
 import { INTERMEDIARY_TERMS_HEADING, INTERMEDIARY_TERMS_PARAGRAPHS } from "@/utils/intermediaryTerms";
 
 interface BookingModalProps {
@@ -107,6 +107,7 @@ const BookingModal = ({ isOpen, onClose, title, type = "general", darshanType, s
 
         setIsLoading(true);
 
+        const userEmail = normalizeDevoteeEmail(formData.email, formData.whatsapp);
         const bookingData = {
             type,
             darshanType,
@@ -115,7 +116,7 @@ const BookingModal = ({ isOpen, onClose, title, type = "general", darshanType, s
             userDetails: {
                 name: trimmedName,
                 whatsapp: formData.whatsapp.trim(),
-                email: formData.email.trim()
+                email: userEmail
             },
             bookingDetails: {
                 date: formData.date,

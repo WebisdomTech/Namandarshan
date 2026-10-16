@@ -10,7 +10,7 @@ import { User, Phone, Mail, Calendar, Home, Users, Building, MessageSquare, Shie
 import { getApiUrl } from "@/utils/api";
 import { useAuth } from "@/context/AuthContext";
 import { useFormAbandonmentTracker } from "@/hooks/useFormAbandonmentTracker";
-import { isValidPhoneNumber, isValidEmail, isDateAfter } from "@/utils/validation";
+import { isValidPhoneNumber, isValidEmail, isDateAfter, normalizeDevoteeEmail } from "@/utils/validation";
 
 interface AccommodationBookingModalProps {
     isOpen: boolean;
@@ -118,6 +118,7 @@ const AccommodationBookingModal = ({
 
         setIsLoading(true);
 
+        const userEmail = normalizeDevoteeEmail(formData.email, formData.phone);
         const bookingData = {
             type: "accommodation",
             serviceName: serviceTitle,
@@ -125,7 +126,7 @@ const AccommodationBookingModal = ({
                 name: formData.name.trim(),
                 mobile: formData.phone.trim(),
                 whatsapp: formData.phone.trim(),
-                email: formData.email.trim()
+                email: userEmail
             },
             bookingDetails: {
                 temple: formData.temple,

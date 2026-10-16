@@ -39,7 +39,7 @@ import { indianStates } from "@/utils/indianStates";
 import { useCart } from "@/context/CartContext";
 import { usePageSchema } from "@/seo/schema/PageSchemaContext";
 import { ShoppingCart, Plus, Minus } from "lucide-react";
-import { isValidPhoneNumber, isValidEmail } from "@/utils/validation";
+import { isValidPhoneNumber, isValidEmail, normalizeDevoteeEmail } from "@/utils/validation";
 
 
 
@@ -469,7 +469,7 @@ const PrasadamDetails = () => {
       userDetails: {
         name: formData.name.trim(),
         mobile: formData.mobile.trim(),
-        email: formData.email.trim(),
+        email: normalizeDevoteeEmail(formData.email, formData.mobile),
         whatsapp: formData.whatsapp,
         address: formData.address,
         city: formData.city,
