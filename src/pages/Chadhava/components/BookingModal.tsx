@@ -130,6 +130,7 @@ const BookingModal = ({
       bookingDetails: {
         gotra: trimmedGotra,
         message: trimmedMessage,
+        amount: selectedOffering?.price || 1500,
       },
     };
 

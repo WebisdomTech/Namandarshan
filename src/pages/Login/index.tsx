@@ -1,4 +1,4 @@
-﻿import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useNavigate, useSearchParams, useLocation } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext";
 import Header from "@/components/layout/Header";
@@ -102,7 +102,7 @@ const Login = () => {
                 }
 
                 const res = await verifyOtp(trimmedEmail, normalizedOtp, accountRole);
-                if (res.success) handleSuccessfulAuth(accountRole);
+                if (res.success) handleSuccessfulAuth(res.role || accountRole);
                 else toast.error(res.message || "Invalid OTP.");
             }
         }
@@ -295,7 +295,7 @@ const Login = () => {
                                                     id="email"
                                                     type="email"
                                                     required
-                                                    placeholder="devotee@example.com"
+                                                    placeholder={accountRole === "pandit" ? "pandit@example.com" : "devotee@example.com"}
                                                     value={email}
                                                     onChange={(e) => {
                                                         setEmail(e.target.value);

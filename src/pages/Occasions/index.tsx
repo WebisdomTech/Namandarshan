@@ -29,7 +29,7 @@ const FALLBACK_OCCASIONS: OccasionItem[] = [
     slug: "diwali",
     description: "Celebrate the Festival of Lights with sacred Lakshmi-Ganesh puja samagri, brass diyas, and authentic puja kits.",
     icon: "🪔",
-    image: "https://images.unsplash.com/photo-1514222709107-a180c68d72b4?auto=format&fit=crop&w=800&q=80",
+    image: "/occasions/diwali.webp",
     isFeatured: true,
     hasBanner: true,
     targetLink: "/product?occasion=diwali",
@@ -39,6 +39,7 @@ const FALLBACK_OCCASIONS: OccasionItem[] = [
     slug: "navratri",
     description: "Honor Maa Durga across the nine divine days with authentic Navratri puja kits, chunri, akhand jyot, and havan samagri.",
     icon: "🔱",
+    image: "/occasions/navratri img.webp",
     isFeatured: true,
     targetLink: "/product?occasion=navratri",
   },
@@ -47,6 +48,7 @@ const FALLBACK_OCCASIONS: OccasionItem[] = [
     slug: "ganesh-chaturthi",
     description: "Welcome Lord Ganesha into your home with sacred brass Ganesha idols, puja thalis, modak bhog sets, and durva samagri.",
     icon: "🐘",
+    image: "/occasions/Ganesh Chaturthi.webp",
     isFeatured: true,
     targetLink: "/product?occasion=ganesh-chaturthi",
   },
@@ -55,6 +57,7 @@ const FALLBACK_OCCASIONS: OccasionItem[] = [
     slug: "janmashtami",
     description: "Celebrate the divine appearance of Bhagavan Shri Krishna with brass Laddu Gopal idols, jhula sets, and makhan handi decor.",
     icon: "🦚",
+    image: "/occasions/Janmashtami.webp",
     isFeatured: true,
     targetLink: "/product?occasion=janmashtami",
   },
@@ -63,6 +66,7 @@ const FALLBACK_OCCASIONS: OccasionItem[] = [
     slug: "gita-jayanti",
     description: "Commemorate the advent of Srimad Bhagavad Gita on Mokshada Ekadashi with sacred scripture stands, japa malas, and study sets.",
     icon: "📖",
+    image: "/occasions/Gita Jayanti.webp",
     isFeatured: false,
     targetLink: "/product?occasion=gita-jayanti",
   },
@@ -71,6 +75,7 @@ const FALLBACK_OCCASIONS: OccasionItem[] = [
     slug: "guru-purnima",
     description: "Venerate the sacred lineage of Gurus with pure wooden charan padukas, japa bags, yellow vastra, and offering thalis.",
     icon: "🙏",
+    image: "/occasions/Guru Purnima.webp",
     isFeatured: false,
     targetLink: "/product?occasion=guru-purnima",
   },
@@ -79,6 +84,7 @@ const FALLBACK_OCCASIONS: OccasionItem[] = [
     slug: "griha-pravesh",
     description: "Begin your new home journey with sacred Vedic housewarming puja thalis, Vastu shanti yantras, and mangal kalash sets.",
     icon: "🏡",
+    image: "/occasions/Griha Pravesh.webp",
     isFeatured: false,
     targetLink: "/product?occasion=griha-pravesh",
   },
@@ -87,6 +93,7 @@ const FALLBACK_OCCASIONS: OccasionItem[] = [
     slug: "vivah",
     description: "Sacred Hindu wedding sanskara and auspicious devotional gift sets for bride, groom, and divine blessings.",
     icon: "💍",
+    image: "/occasions/Vivah.webp",
     isFeatured: false,
     targetLink: "/product?occasion=vivah",
   },
@@ -128,7 +135,7 @@ const OccasionsPage: React.FC = () => {
 
       <main className="flex-grow pt-40 md:pt-48 lg:pt-52 pb-16">
         <div className="container mx-auto px-4 max-w-7xl space-y-8">
-          {/* Breadcrumb & Share */}
+          {/* Breadcr umb & Share */}
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
             <div className="flex items-center gap-2 text-sm text-stone-500 flex-wrap">
               <Link to="/" className="hover:text-orange-600 transition-colors">

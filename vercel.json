@@ -2431,6 +2431,30 @@
       "destination": "/index.html"
     },
     {
+      "source": "/occasions",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/occasions/:slug",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/occasion",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/occasion/:slug",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/festivals",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/festivals/:slug",
+      "destination": "/index.html"
+    },
+    {
       "source": "/chadhava",
       "destination": "/index.html"
     },
