@@ -63,7 +63,7 @@ export interface OccasionProduct {
   id: string;
   title: string;
   slug: string;
-  price: number;
+  price?: number;
   originalPrice?: number;
   discount?: string;
   rating?: number;
@@ -74,6 +74,10 @@ export interface OccasionProduct {
   type?: string;
   link?: string;
   location?: string;
+  badge?: string;
+  description?: string;
+  details?: string;
+  serviceTag?: string;
 }
 
 const OccasionDetailPage: React.FC = () => {
@@ -145,16 +149,17 @@ const OccasionDetailPage: React.FC = () => {
               id: String(p._id || p.id),
               title: p.title || p.name,
               slug: p.slug,
-              price: p.price || 1100,
-              originalPrice: p.price ? Math.round(p.price * 1.25) : 1500,
-              discount: "Special Puja",
               rating: 4.9,
               reviewsCount: (p.reviews && p.reviews.length) || 12,
               image: p.image || "https://images.unsplash.com/photo-1601056758416-24e0f111005f?auto=format&fit=crop&w=600&q=80",
               category: "Puja Seva",
               type: "puja",
               link: `/puja/${p.slug}`,
-              location: p.templeName || "Sacred Shrine"
+              location: p.templeName || p.location || "Sacred Shrine",
+              badge: "Vedic Ritual",
+              description: p.description || p.about || "Authentic Vedic puja conducted with consecrated samagri by certified pandits.",
+              details: p.duration ? `${p.duration} • Certified Vedic Pandits` : "Vedic Pandits • Authentic Rituals",
+              serviceTag: p.isOnline ? "Online & In-Person Seva" : "Temple Sanctified Puja"
             })));
           } else {
             setPujas([]);
@@ -165,16 +170,19 @@ const OccasionDetailPage: React.FC = () => {
               id: String(pr._id || pr.id),
               title: pr.title || pr.name,
               slug: pr.slug,
-              price: pr.price || 501,
-              originalPrice: pr.price ? Math.round(pr.price * 1.2) : 650,
-              discount: "Authentic Prasad",
               rating: 4.8,
               reviewsCount: (pr.reviews && pr.reviews.length) || 8,
               image: pr.image || "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=600&q=80",
               category: "Prasadam",
               type: "prasadam",
               link: `/prasadam/${pr.slug}`,
-              location: pr.templeName || pr.location || "Temple Blessed"
+              location: pr.templeName || pr.location || "Temple Blessed",
+              badge: "Authentic Prasad",
+              description: pr.description || "Sacred temple bhog offered directly to deities, hygienically packaged and home delivered.",
+              details: (pr.inclusions && pr.inclusions.length)
+                ? `Includes: ${pr.inclusions.map((i: any) => i.item || i).slice(0, 2).join(", ")}`
+                : "Pure Temple Bhog • Sacred Raksha Sutra",
+              serviceTag: "Sanctified & Pure Delivery"
             })));
           } else {
             setPrasadams([]);
@@ -185,16 +193,19 @@ const OccasionDetailPage: React.FC = () => {
               id: String(ch._id || ch.id),
               title: ch.name || ch.title,
               slug: ch.slug,
-              price: 251,
-              originalPrice: 350,
-              discount: "Sacred Offering",
               rating: 4.9,
               reviewsCount: (ch.reviews && ch.reviews.length) || 6,
               image: ch.image || "https://images.unsplash.com/photo-1567157577867-05ccb1388e66?auto=format&fit=crop&w=600&q=80",
               category: "Chadhava Seva",
               type: "chadhava",
               link: `/chadhava/${ch.slug}`,
-              location: ch.templeName || "Sacred Shrine"
+              location: ch.templeName || "Sacred Shrine",
+              badge: "Sacred Offering",
+              description: ch.description || ch.longDescription || "Divine chadhava offered directly at the sanctum sanctorum in your name.",
+              details: (ch.features && ch.features.length)
+                ? ch.features.slice(0, 2).join(" • ")
+                : "Sankalp in Your Name • Video Recording Included",
+              serviceTag: "Personalized Sankalp Included"
             })));
           } else {
             setChadhavas([]);
@@ -205,16 +216,17 @@ const OccasionDetailPage: React.FC = () => {
               id: String(dr._id || dr.id),
               title: dr.name || dr.title,
               slug: dr.slug,
-              price: 0,
-              originalPrice: 0,
-              discount: "VIP Darshan",
               rating: 4.9,
               reviewsCount: (dr.reviews && dr.reviews.length) || 15,
               image: dr.image || "https://images.unsplash.com/photo-1514222709107-a180c68d72b4?auto=format&fit=crop&w=600&q=80",
               category: "VIP Darshan",
               type: "darshan",
               link: `/darshan/${dr.slug}`,
-              location: dr.templeName || dr.location || "Sacred Shrine"
+              location: dr.templeName || dr.location || "Sacred Shrine",
+              badge: "VIP Assistance",
+              description: dr.description || "Assisted VIP temple entry with certified temple guides for a peaceful spiritual experience.",
+              details: dr.timing ? `Timings: ${dr.timing} • Pandit Assistance` : "Priority Line Entry • Dedicated Temple Guide",
+              serviceTag: "Assisted Temple Darshan"
             })));
           } else {
             setDarshans([]);
@@ -225,16 +237,17 @@ const OccasionDetailPage: React.FC = () => {
               id: String(t._id || t.id),
               title: t.name || t.title,
               slug: t.slug,
-              price: 0,
-              originalPrice: 0,
-              discount: "Sacred Temple",
               rating: 4.9,
               reviewsCount: (t.reviews && t.reviews.length) || 28,
               image: t.image || "https://images.unsplash.com/photo-1567157577867-05ccb1388e66?auto=format&fit=crop&w=600&q=80",
               category: t.location || "Pilgrimage Shrine",
               type: "temple",
               link: `/temples/${t.slug || t.id}`,
-              location: t.location
+              location: t.location,
+              badge: "Holy Shrine",
+              description: t.description || t.history || "Revered ancient temple of profound spiritual power, architecture, and Vedic heritage.",
+              details: t.deity ? `Primary Deity: ${t.deity}` : (t.location ? `Located in ${t.location}` : "Historic Vedic Pilgrimage"),
+              serviceTag: "Historic Vedic Shrine"
             })));
           } else {
             setTemples([]);
@@ -245,16 +258,17 @@ const OccasionDetailPage: React.FC = () => {
               id: String(y._id || y.id),
               title: y.name || y.title,
               slug: y.slug,
-              price: y.price || 0,
-              originalPrice: y.price ? Math.round(y.price * 1.3) : 0,
-              discount: "Pilgrimage Yatra",
               rating: 4.8,
               reviewsCount: (y.reviews && y.reviews.length) || 10,
               image: (y.images && y.images[0]) || y.image || "https://images.unsplash.com/photo-1544735716-392fe2489ffa?q=80&w=2070&auto=format&fit=crop",
               category: y.location || "Yatra Route",
               type: "yatra",
               link: y.slug?.startsWith("/") ? y.slug : `/kanwar-yatra/${y.slug}`,
-              location: y.location
+              location: y.location,
+              badge: "Pilgrimage Yatra",
+              description: y.description || "Organized devotional yatra package with verified amenities, safety, and sacred route guidance.",
+              details: y.duration ? `Duration: ${y.duration} • Verified Route` : "Guided Route • Devotee Care & Assistance",
+              serviceTag: "Guided Spiritual Yatra"
             })));
           } else {
             setYatras([]);
@@ -265,16 +279,17 @@ const OccasionDetailPage: React.FC = () => {
               id: String(st._id || st.id),
               title: st.name || st.title,
               slug: st.slug,
-              price: st.price || 999,
-              originalPrice: st.price ? Math.round(st.price * 1.3) : 1300,
-              discount: "Verified Stay",
               rating: 4.7,
               reviewsCount: (st.reviews && st.reviews.length) || 10,
               image: (st.images && st.images[0]) || st.image || "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=600&q=80",
               category: st.type || "Accommodation",
               type: "stay",
               link: `/accommodation/${st.slug}`,
-              location: st.location || "Pilgrimage Stay"
+              location: st.location || "Pilgrimage Stay",
+              badge: "Verified Stay",
+              description: st.description || "Peaceful, verified devotee accommodation located close to holy temple premises.",
+              details: st.type ? `${st.type} • Close to Sanctum` : "Verified Cleanliness • Near Temple Shrines",
+              serviceTag: "Verified Devotee Stay"
             })));
           } else {
             setStays([]);
@@ -500,12 +515,31 @@ const OccasionDetailPage: React.FC = () => {
 
   // Reusable Single-Row Product Card
   const renderProductCard = (item: OccasionProduct) => {
-    const isPrasadamOrChadhava = item.type === "prasadam" || item.type === "chadhava";
+    const getActionText = () => {
+      switch (item.type) {
+        case "puja":
+          return "View Puja Details";
+        case "prasadam":
+          return "View Prasad Details";
+        case "chadhava":
+          return "View Offering Details";
+        case "darshan":
+          return "View Darshan Details";
+        case "temple":
+          return "Explore Temple";
+        case "yatra":
+          return "View Yatra Details";
+        case "stay":
+          return "View Stay Details";
+        default:
+          return "View Details";
+      }
+    };
 
     return (
       <div
         key={item.id}
-        className="group bg-white rounded-2xl border border-stone-200/90 shadow-2xs hover:shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden relative w-full"
+        className="group bg-white rounded-2xl border border-stone-200/90 shadow-2xs hover:shadow-xl hover:border-orange-200 transition-all duration-300 flex flex-col justify-between overflow-hidden relative w-full"
       >
         {/* Product Image Box */}
         <div 
@@ -529,9 +563,9 @@ const OccasionDetailPage: React.FC = () => {
                 {item.category}
               </Badge>
             )}
-            {item.discount && (
+            {item.badge && (
               <Badge className="bg-gradient-to-r from-[#EA580C] to-amber-600 text-white text-[10px] font-extrabold uppercase px-2 py-0.5 shadow-xs rounded-full border-0">
-                {item.discount}
+                {item.badge}
               </Badge>
             )}
           </div>
@@ -561,7 +595,7 @@ const OccasionDetailPage: React.FC = () => {
 
         {/* Card Body */}
         <div className="p-4 space-y-3 flex-grow flex flex-col justify-between">
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             {/* Rating pill */}
             <div className="flex items-center justify-between text-xs text-stone-500">
               <div className="flex items-center gap-1 font-semibold text-amber-700">
@@ -570,7 +604,7 @@ const OccasionDetailPage: React.FC = () => {
                 <span className="text-stone-400 font-normal">({item.reviewsCount || 12})</span>
               </div>
               <span className="text-[10px] font-medium text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
-                Verified
+                Verified Seva
               </span>
             </div>
 
@@ -582,69 +616,44 @@ const OccasionDetailPage: React.FC = () => {
             >
               {item.title}
             </h3>
+
+            {/* Little Details: Service Description */}
+            {item.description && (
+              <p className="text-xs text-stone-600 line-clamp-2 leading-relaxed">
+                {item.description}
+              </p>
+            )}
+
+            {/* Little Details: Service Features / Specifics */}
+            {item.details && (
+              <div className="flex items-center gap-1.5 text-[11px] font-medium text-amber-800 bg-amber-50/80 px-2.5 py-1 rounded-lg border border-amber-200/60">
+                <Sparkles className="w-3 h-3 text-amber-600 shrink-0" />
+                <span className="truncate">{item.details}</span>
+              </div>
+            )}
           </div>
 
-          {/* Price & Action Section */}
-          <div className="space-y-2.5 pt-1 border-t border-stone-100">
-            {/* Price Row */}
-            <div className="flex items-baseline justify-between gap-2">
-              {item.price > 0 ? (
-                <div className="flex items-baseline gap-2">
-                  <span className="text-lg font-black text-stone-900 tracking-tight">
-                    ₹{item.price?.toLocaleString("en-IN")}
-                  </span>
-                  {item.originalPrice && item.originalPrice > item.price && (
-                    <span className="text-xs text-stone-400 line-through">
-                      ₹{item.originalPrice.toLocaleString("en-IN")}
-                    </span>
-                  )}
-                </div>
-              ) : (
-                <span className="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-200">
-                  {item.type === "darshan" ? "Darshan Seva" : item.type === "temple" ? "Temple Details" : "Sacred Seva"}
-                </span>
-              )}
-
-              {item.originalPrice && item.price > 0 && item.originalPrice > item.price && (
-                <span className="text-[10px] font-bold text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded border border-amber-200">
-                  {Math.round(((item.originalPrice - item.price) / item.originalPrice) * 100)}% OFF
-                </span>
-              )}
+          {/* Service Guarantee & Action Section (No Price Display) */}
+          <div className="space-y-2.5 pt-2 border-t border-stone-100">
+            {/* Service Guarantee badge instead of price */}
+            <div className="flex items-center justify-between text-xs">
+              <span className="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-700">
+                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                <span className="truncate">{item.serviceTag || "Authentic Temple Offering"}</span>
+              </span>
+              <span className="text-[10px] font-semibold text-stone-400 uppercase tracking-wider shrink-0">
+                {item.category || "Sacred Seva"}
+              </span>
             </div>
 
-            {/* Action Buttons */}
-            {isPrasadamOrChadhava ? (
-              <div className="grid grid-cols-2 gap-2">
-                <Button
-                  onClick={(e) => handleAddToCart(item, e)}
-                  variant="outline"
-                  className="border-orange-300 text-orange-600 hover:bg-orange-50 font-bold text-xs rounded-xl py-2 h-9 flex items-center justify-center gap-1 shadow-2xs"
-                >
-                  <ShoppingBag className="w-3.5 h-3.5" />
-                  <span>Cart</span>
-                </Button>
-                <Button
-                  onClick={(e) => handleBuyNow(item, e)}
-                  className="bg-gradient-to-r from-[#EA580C] to-amber-600 hover:from-[#C2410C] hover:to-amber-700 text-white font-bold text-xs rounded-xl py-2 h-9 shadow-xs flex items-center justify-center gap-1"
-                >
-                  <span>Order Now</span>
-                  <ArrowRight className="w-3 h-3" />
-                </Button>
-              </div>
-            ) : (
-              <Button
-                onClick={(e) => handleBuyNow(item, e)}
-                className="w-full bg-[#1E293B] hover:bg-[#0F172A] text-white font-bold text-xs rounded-xl py-2 h-9 shadow-xs flex items-center justify-center gap-1.5 transition-all group-hover:bg-[#EA580C]"
-              >
-                <span>
-                  {item.type === "puja" ? "Book Puja Seva" :
-                   item.type === "darshan" ? "Book VIP Darshan" :
-                   item.type === "temple" ? "Explore Temple" :
-                   item.type === "yatra" ? "View Yatra Details" : "View Details"}
-                </span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Button>
-            )}
+            {/* Action Button */}
+            <Button
+              onClick={(e) => handleBuyNow(item, e)}
+              className="w-full bg-[#1E293B] hover:bg-[#EA580C] text-white font-bold text-xs rounded-xl py-2 h-9 shadow-xs flex items-center justify-center gap-1.5 transition-all group-hover:bg-[#EA580C]"
+            >
+              <span>{getActionText()}</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Button>
           </div>
         </div>
       </div>
