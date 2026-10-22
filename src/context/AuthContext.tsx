@@ -40,7 +40,7 @@ interface AuthContextType {
     admin: User | null;
     isLoading: boolean;
     loginUser: (email: string, password?: string, role?: string) => Promise<AuthResult>;
-    signupUser: (email: string, password?: string, name?: string, role?: string) => Promise<AuthResult>;
+    signupUser: (email: string, password?: string, name?: string, role?: string, phone?: string) => Promise<AuthResult>;
     loginAdmin: (email: string, password?: string) => boolean; // Keeping mock admin for now or adjust later
     logoutUser: () => void;
     logoutAdmin: () => void;
@@ -118,12 +118,12 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         return { success: false, message: data.message || "Authentication failed" };
     };
 
-    const signupUser = async (email: string, password?: string, name?: string, role: string = 'user'): Promise<AuthResult> => {
+    const signupUser = async (email: string, password?: string, name?: string, role: string = 'user', phone: string = ''): Promise<AuthResult> => {
         try {
             const res = await fetch(getApiUrl('/api/auth/signup'), {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email, password, name, phone: '', role })
+                body: JSON.stringify({ email, password, name, phone, role })
             });
             const data = await res.json();
             return await handleAuthSuccess(data);

@@ -27,6 +27,7 @@ const Login = () => {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [name, setName] = useState("");
+    const [signupPhone, setSignupPhone] = useState("");
     const [otp, setOtp] = useState("");
     const [otpSent, setOtpSent] = useState(false);
     const [accountRole, setAccountRole] = useState<"user" | "pandit">(
@@ -128,7 +129,7 @@ const Login = () => {
             return;
         }
 
-        const res = await signupUser(trimmedEmail, password, trimmedName, accountRole);
+        const res = await signupUser(trimmedEmail, password, trimmedName, accountRole, signupPhone.trim());
         if (res.success) {
             toast.success("Account created successfully!");
             handleSuccessfulAuth(accountRole);
@@ -427,6 +428,17 @@ const Login = () => {
                                                     placeholder="devotee@example.com"
                                                     value={email}
                                                     onChange={(e) => setEmail(e.target.value)}
+                                                    className="bg-white"
+                                                />
+                                            </div>
+                                            <div className="space-y-2">
+                                                <Label htmlFor="signup-phone">Mobile Number</Label>
+                                                <Input
+                                                    id="signup-phone"
+                                                    type="tel"
+                                                    placeholder="10-digit mobile number"
+                                                    value={signupPhone}
+                                                    onChange={(e) => setSignupPhone(e.target.value.replace(/\D/g, "").slice(0, 10))}
                                                     className="bg-white"
                                                 />
                                             </div>

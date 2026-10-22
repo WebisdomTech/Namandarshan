@@ -6,6 +6,7 @@ import SEO from "@/components/SEO";
 import { ShareGuide } from "@/components/common/ShareGuide";
 import RechargeModal from "@/components/astrologer/RechargeModal";
 import { BusyChatRemainingModal } from "@/components/astrologer/BusyChatRemainingModal";
+import { DevoteeChatIntakeModal } from "@/components/astrologer/DevoteeChatIntakeModal";
 import { Button } from "@/components/ui/button";
 import {
   Star,
@@ -61,6 +62,7 @@ const VedicConsultants = () => {
   const [recentBookings, setRecentBookings] = useState<any[]>([]);
   const [isLoadingBookings, setIsLoadingBookings] = useState(false);
   const [selectedBusyPandit, setSelectedBusyPandit] = useState<PanditProfile | null>(null);
+  const [intakePandit, setIntakePandit] = useState<PanditProfile | null>(null);
 
   const firstName = user?.name?.split(" ")[0] || "Devotee";
 
@@ -213,7 +215,12 @@ const VedicConsultants = () => {
     return true;
   };
 
-  const startSession = async (pandit: PanditProfile) => {
+  const handleChatClick = (pandit: PanditProfile) => {
+    if (!requireAccess(pandit)) return;
+    setIntakePandit(pandit);
+  };
+
+  const startSession = async (pandit: PanditProfile, devoteeDetails?: { name?: string; mobile?: string }) => {
     if (!requireAccess(pandit)) return;
 
     setIsStartingId(`${pandit.id}-chat`);
@@ -225,6 +232,8 @@ const VedicConsultants = () => {
         pandit,
         mode: "chat",
         durationSeconds: maxSeconds,
+        name: devoteeDetails?.name,
+        mobile: devoteeDetails?.mobile,
       });
       const astrologer = {
         ...pandit,
@@ -623,7 +632,7 @@ const VedicConsultants = () => {
                               </button>
                             ) : (
                               <button
-                                onClick={() => startSession(pandit)}
+                                onClick={() => handleChatClick(pandit)}
                                 disabled={
                                   !canChat ||
                                   status === "offline" ||
@@ -679,7 +688,20 @@ const VedicConsultants = () => {
           pandit={selectedBusyPandit}
           onStartChat={(pandit) => {
             setSelectedBusyPandit(null);
-            startSession(pandit);
+            handleChatClick(pandit);
+          }}
+        />
+      )}
+
+      {/* Devotee Chat Intake Modal (Takes Name & Mobile before chat) */}
+      {intakePandit && (
+        <DevoteeChatIntakeModal
+          isOpen={Boolean(intakePandit)}
+          onClose={() => setIntakePandit(null)}
+          pandit={intakePandit}
+          onProceed={async ({ name, mobile, pandit }) => {
+            setIntakePandit(null);
+            await startSession(pandit, { name, mobile });
           }}
         />
       )}
