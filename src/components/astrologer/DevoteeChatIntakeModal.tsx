@@ -33,8 +33,8 @@ export const DevoteeChatIntakeModal: React.FC<DevoteeChatIntakeModalProps> = ({
       if (user?.name && user.name !== "User") {
         setName(user.name);
       }
-      if (user?.phone) {
-        setMobile(user.phone);
+      if (user?.phone || user?.mobile) {
+        setMobile(user.phone || user.mobile || "");
       }
       setError(null);
     }

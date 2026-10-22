@@ -635,6 +635,13 @@ const PrasadamDetails = () => {
     prasadam.title,
     prasadam.templeName,
   );
+  const isYadadri = Boolean(
+    prasadam?.slug?.toLowerCase().includes("yadadri") ||
+    prasadam?.id?.toLowerCase().includes("yadadri") ||
+    prasadam?.title?.toLowerCase().includes("yadadri") ||
+    prasadam?.templeName?.toLowerCase().includes("yadadri")
+  );
+  const basePrice = isYadadri ? 3999 : 501;
 
   return (
     <div className="min-h-screen flex flex-col bg-stone-50">
@@ -867,7 +874,7 @@ const PrasadamDetails = () => {
                         title: prasadam.title,
                         templeName: prasadam.templeName,
                         image: prasadam.image,
-                        price: 501,
+                        price: basePrice,
                         quantity,
                       });
 
@@ -922,7 +929,7 @@ const PrasadamDetails = () => {
                             title: prasadam.title,
                             templeName: prasadam.templeName,
                             image: prasadam.image,
-                            price: 501,
+                            price: basePrice,
                             quantity,
                           },
                           formData: {

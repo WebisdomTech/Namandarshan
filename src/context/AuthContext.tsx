@@ -1,10 +1,12 @@
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import { getApiUrl } from '@/utils/api';
 
-interface User {
+export interface User {
     _id?: string;
     email: string;
     name?: string;
+    phone?: string;
+    mobile?: string;
     role?: 'admin' | 'manager' | 'user' | 'astrologer' | 'pandit';
     password?: string;
     authProvider?: string;

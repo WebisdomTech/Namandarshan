@@ -10,10 +10,7 @@ const Cart = () => {
   const { cartItems, updateQuantity, removeFromCart, cartSubtotal, cartTotalCount } = useCart();
   const navigate = useNavigate();
 
-  // Pricing formula matches backend for Prasadams
-  const packagingFee = cartItems.length > 0 ? cartTotalCount * 99 : 0;
-  const deliveryFee = cartItems.length > 0 ? 99 : 0;
-  const totalAmount = cartSubtotal + packagingFee + deliveryFee;
+  const totalAmount = cartSubtotal;
 
   const handleCheckout = () => {
     // If the cart has items, we just navigate to checkout.
@@ -122,24 +119,17 @@ const Cart = () => {
                   
                   <div className="space-y-4 mb-8">
                     <div className="flex justify-between text-stone-600 font-medium">
-                      <span>Items ({cartTotalCount})</span>
-                      <span className="text-stone-900">₹{cartSubtotal}</span>
-                    </div>
-                    <div className="flex justify-between text-stone-600 font-medium">
-                      <span>Packaging & Handling</span>
-                      <span className="text-stone-900">₹{packagingFee}</span>
-                    </div>
-                    <div className="flex justify-between text-stone-600 font-medium">
-                      <span>Delivery Fee</span>
-                      <span className="text-stone-900">₹{deliveryFee}</span>
+                      <span>Items Subtotal ({cartTotalCount} {cartTotalCount === 1 ? 'item' : 'items'})</span>
+                      <span className="text-stone-900 font-semibold">₹{cartSubtotal.toLocaleString("en-IN")}</span>
                     </div>
                   </div>
                   
                   <div className="border-t-2 border-dashed border-stone-200 pt-6 mb-8">
                     <div className="flex justify-between items-center">
                       <span className="font-bold text-stone-900 text-xl">Total Amount</span>
-                      <span className="font-extrabold text-3xl text-transparent bg-clip-text bg-gradient-to-r from-orange-600 to-red-600">₹{totalAmount}</span>
+                      <span className="font-extrabold text-3xl text-transparent bg-clip-text bg-gradient-to-r from-orange-600 to-red-600">₹{cartSubtotal.toLocaleString("en-IN")}</span>
                     </div>
+                    <p className="text-xs text-stone-500 mt-2">Other charges will be calculated at checkout</p>
                   </div>
 
                   <button
