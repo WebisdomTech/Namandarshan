@@ -199,6 +199,7 @@ const ProductDetails: React.FC = () => {
       name: formData.name,
       mobile: formData.mobile,
       email: formData.email,
+      whatsapp: formData.mobile,
       address: formData.address,
       city: formData.city,
       state: formData.state,

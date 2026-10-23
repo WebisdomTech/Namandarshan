@@ -109,23 +109,32 @@ const Checkout = () => {
     }
   };
 
-  const [checkoutStep, setCheckoutStep] = useState(1);
+  const incomingAddress = location.state?.formData || location.state?.shippingAddress || {};
+  const isAddressPreFilled = Boolean(
+    incomingAddress.name?.trim() &&
+    incomingAddress.mobile?.trim() &&
+    incomingAddress.pincode?.trim() &&
+    incomingAddress.address?.trim() &&
+    incomingAddress.city?.trim() &&
+    incomingAddress.state?.trim()
+  );
+
+  const [checkoutStep, setCheckoutStep] = useState(isAddressPreFilled ? 2 : 1);
   const [isLoading, setIsLoading] = useState(false);
   const [agreed, setAgreed] = useState(true);
   const [savedAddresses, setSavedAddresses] = useState<any[]>([]);
   const [suggestedPrasadams, setSuggestedPrasadams] = useState<any[]>([]);
   const [suggestedAddons, setSuggestedAddons] = useState<any[]>([]);
 
-  const initialAddress = location.state?.formData || location.state?.shippingAddress || {};
   const [formData, setFormData] = useState({
-    name: initialAddress.name || "",
-    mobile: initialAddress.mobile || "",
-    email: initialAddress.email || "",
-    whatsapp: initialAddress.whatsapp || "",
-    pincode: initialAddress.pincode || "",
-    state: initialAddress.state || "",
-    city: initialAddress.city || "",
-    address: initialAddress.address || "",
+    name: incomingAddress.name || "",
+    mobile: incomingAddress.mobile || "",
+    email: incomingAddress.email || "",
+    whatsapp: incomingAddress.whatsapp || incomingAddress.mobile || "",
+    pincode: incomingAddress.pincode || "",
+    state: incomingAddress.state || "",
+    city: incomingAddress.city || "",
+    address: incomingAddress.address || "",
   });
 
   const [sameAsMobile, setSameAsMobile] = useState(false);
@@ -197,7 +206,7 @@ const Checkout = () => {
         setSavedAddresses(parsedAddresses);
 
         // Auto-fill form data if available and no state data was passed
-        if (parsedAddresses && parsedAddresses.length > 0 && !location.state?.formData?.mobile) {
+        if (parsedAddresses && parsedAddresses.length > 0 && !incomingAddress.mobile) {
           setFormData(prev => ({
             ...prev,
             ...parsedAddresses[0]
@@ -208,7 +217,7 @@ const Checkout = () => {
         console.error("Failed to parse saved addresses", e);
       }
     }
-  }, [location.state?.formData?.mobile]);
+  }, [incomingAddress.mobile]);
 
   useEffect(() => {
     if (sameAsMobile) {
@@ -303,34 +312,32 @@ const Checkout = () => {
             });
 
             if (verifyRes.ok) {
-              const bookingUpdateRes = await fetch(getApiUrl(`/api/bookings/${dbOrderId}/status`), {
+              await fetch(getApiUrl(`/api/bookings/${dbOrderId}/status`), {
                 method: "PUT",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
                   status: "confirmed",
                   paymentId: response.razorpay_payment_id,
                 }),
-              });
+              }).catch(() => null);
 
-              if (bookingUpdateRes.ok) {
-                // Save Address for next time
-                const updatedAddresses = [formData, ...savedAddresses.filter(a => a.mobile !== formData.mobile)].slice(0, 3);
-                localStorage.setItem("namandarshan_saved_addresses", JSON.stringify(updatedAddresses));
+              // Save Address for next time
+              const updatedAddresses = [formData, ...savedAddresses.filter(a => a.mobile !== formData.mobile)].slice(0, 3);
+              localStorage.setItem("namandarshan_saved_addresses", JSON.stringify(updatedAddresses));
 
-                // If it was a cart checkout, clear cart
-                if (!isBuyNowRef) {
-                  clearCart();
-                }
-
-                toast.success("Payment successful!");
-                navigate("/order-confirmation", {
-                  state: {
-                    order: { _id: dbOrderId, quantity: totalQuantity },
-                    address: formData,
-                    prasadam: checkoutItems[0] // passing the first one just for display in confirmation
-                  }
-                });
+              // If it was a cart checkout, clear cart
+              if (!isBuyNowRef) {
+                clearCart();
               }
+
+              toast.success("Payment successful!");
+              navigate("/order-confirmation", {
+                state: {
+                  order: { _id: dbOrderId, quantity: totalQuantity },
+                  address: formData,
+                  prasadam: checkoutItems[0] // passing the first one just for display in confirmation
+                }
+              });
             } else {
               toast.error("Payment verification failed.");
             }
