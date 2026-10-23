@@ -380,6 +380,8 @@ const AstroChat = ({ initialState, embedded = false, onExit }: AstroChatProps = 
           pandit: { id: astrologer.id, name: astrologer.name },
           mode: "chat",
           durationSeconds: initialSessionSeconds,
+          name: user?.name,
+          mobile: user?.phone || user?.mobile,
         });
 
         if (cancelled) {
@@ -775,6 +777,8 @@ const AstroChat = ({ initialState, embedded = false, onExit }: AstroChatProps = 
         pandit: { id: astrologer.id, name: astrologer.name },
         mode: "chat",
         durationSeconds: maxSeconds,
+        name: user?.name,
+        mobile: user?.phone || user?.mobile,
       });
 
       const isFree = Boolean((started.booking as any)?.isFreeSession || (started.session as any)?.isFreeSession);

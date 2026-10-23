@@ -19,6 +19,7 @@ interface LoginModalProps {
 export const LoginModal = ({ isOpen, onClose, onSuccess }: LoginModalProps) => {
   const [mode, setMode] = useState<"login" | "signup">("login");
   const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [isLoading, setIsLoading] = useState(false);
@@ -27,6 +28,7 @@ export const LoginModal = ({ isOpen, onClose, onSuccess }: LoginModalProps) => {
 
   const resetForm = () => {
     setName("");
+    setPhone("");
     setEmail("");
     setPassword("");
     setMode("login");
@@ -44,7 +46,7 @@ export const LoginModal = ({ isOpen, onClose, onSuccess }: LoginModalProps) => {
     if (mode === "login") {
       res = await loginUser(email.trim(), password, "user");
     } else {
-      res = await signupUser(email.trim(), password, name.trim(), "user");
+      res = await signupUser(email.trim(), password, name.trim(), "user", phone.trim());
     }
     setIsLoading(false);
     
@@ -95,17 +97,30 @@ export const LoginModal = ({ isOpen, onClose, onSuccess }: LoginModalProps) => {
         
         <form onSubmit={handleAuth} className="space-y-5">
           {mode === "signup" && (
-            <div className="space-y-2">
-              <Label htmlFor="name" className="text-stone-700 font-bold">Full Name</Label>
-              <Input 
-                id="name" 
-                placeholder="John Doe" 
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                required
-                className="h-12 rounded-xl bg-stone-50/50 border-stone-200 focus-visible:ring-orange-500 focus-visible:border-orange-500 transition-all"
-              />
-            </div>
+            <>
+              <div className="space-y-2">
+                <Label htmlFor="name" className="text-stone-700 font-bold">Full Name</Label>
+                <Input 
+                  id="name" 
+                  placeholder="John Doe" 
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  required
+                  className="h-12 rounded-xl bg-stone-50/50 border-stone-200 focus-visible:ring-orange-500 focus-visible:border-orange-500 transition-all"
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="signup-modal-phone" className="text-stone-700 font-bold">Mobile Number</Label>
+                <Input 
+                  id="signup-modal-phone" 
+                  type="tel"
+                  placeholder="10-digit mobile number" 
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value.replace(/\D/g, "").slice(0, 10))}
+                  className="h-12 rounded-xl bg-stone-50/50 border-stone-200 focus-visible:ring-orange-500 focus-visible:border-orange-500 transition-all"
+                />
+              </div>
+            </>
           )}
           
           <div className="space-y-2">

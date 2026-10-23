@@ -56,6 +56,7 @@ Allow: /wp-content/uploads/
 
 
 Sitemap: https://namandarshan.com/sitemap.xml
+Sitemap: https://namandarshan.com/sitemap-occasions.xml
 Sitemap: https://namandarshan.com/sitemap-yatra.xml
 Sitemap: https://namandarshan.com/sitemap-livedarshan.xml
 Sitemap: https://namandarshan.com/sitemap-astro.xml

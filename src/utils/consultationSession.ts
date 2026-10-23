@@ -145,11 +145,15 @@ export const startWalletConsultationSession = async ({
   mode,
   durationSeconds,
   concern,
+  name,
+  mobile,
 }: {
   pandit: Pick<PanditProfile, "id" | "name">;
   mode: ConsultationMode;
   durationSeconds?: number;
   concern?: string;
+  name?: string;
+  mobile?: string;
 }) => {
   const token = readUserToken();
   const durationMinutes = mode === "chat" ? 5 : toDurationMinutes(durationSeconds);
@@ -164,6 +168,8 @@ export const startWalletConsultationSession = async ({
       mode,
       durationMinutes,
       concern: concern || `Live ${mode} consultation`,
+      ...(name ? { name } : {}),
+      ...(mobile ? { mobile, phone: mobile } : {}),
     }),
   });
 

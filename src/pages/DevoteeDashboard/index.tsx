@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import {
   AlertCircle,
   CalendarDays,
@@ -26,6 +26,7 @@ import {
   PanditProfile,
   startWalletConsultationSession,
 } from "@/utils/consultationSession";
+import { DevoteeChatIntakeModal } from "@/components/astrologer/DevoteeChatIntakeModal";
 import { useSocket } from "@/context/SocketContext";
 import { getApiUrl, getAuthHeaders, extractDataArray } from "@/utils/api";
 
@@ -56,6 +57,7 @@ const DevoteeDashboard = () => {
   const [isStartingId, setIsStartingId] = useState<string | null>(null);
   const [recentBookings, setRecentBookings] = useState<any[]>([]);
   const [isLoadingBookings, setIsLoadingBookings] = useState(false);
+  const [intakePandit, setIntakePandit] = useState<PanditProfile | null>(null);
 
   const { socket } = useSocket();
   const hasWalletBalance = canStartConsultation(balance, user);
@@ -156,7 +158,7 @@ const DevoteeDashboard = () => {
     return true;
   };
 
-  const startSession = async (pandit: PanditProfile, mode: "chat" | "call") => {
+  const startSession = async (pandit: PanditProfile, mode: "chat" | "call", devoteeDetails?: { name?: string; mobile?: string }) => {
     if (!ensureCanStart()) return;
 
     setIsStartingId(`${pandit.id}-${mode}`);
@@ -166,6 +168,8 @@ const DevoteeDashboard = () => {
         pandit,
         mode,
         durationSeconds: 300,
+        name: devoteeDetails?.name,
+        mobile: devoteeDetails?.mobile,
       });
 
       const astrologer = {
@@ -518,7 +522,7 @@ const DevoteeDashboard = () => {
                           <Button
                             type="button"
                             disabled={!canChat || isStartingId === `${pandit.id}-chat`}
-                            onClick={() => startSession(pandit, "chat")}
+                            onClick={() => setIntakePandit(pandit)}
                             className="w-full rounded-lg font-bold text-sm bg-emerald-600 hover:bg-emerald-700 text-white"
                           >
                             <MessageCircle className="h-4 w-4 mr-2" />
@@ -547,6 +551,19 @@ const DevoteeDashboard = () => {
             refreshBalance();
           }}
           reasonMessage="Add money to start a chat or call with a pandit."
+        />
+      )}
+
+      {/* Devotee Chat Intake Modal (Takes Name & Mobile before chat) */}
+      {intakePandit && (
+        <DevoteeChatIntakeModal
+          isOpen={Boolean(intakePandit)}
+          onClose={() => setIntakePandit(null)}
+          pandit={intakePandit}
+          onProceed={async ({ name, mobile, pandit }) => {
+            setIntakePandit(null);
+            await startSession(pandit, "chat", { name, mobile });
+          }}
         />
       )}
 

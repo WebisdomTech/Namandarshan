@@ -7,13 +7,20 @@ import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
-import { MapPin, Loader2, ArrowRight, Trash2, Sparkles, ShieldCheck, Upload, FileText, X, ExternalLink, Plus, ShoppingBag } from "lucide-react";
+import { MapPin, Loader2, ArrowRight, Trash2, Sparkles, ShieldCheck, Upload, FileText, X, ExternalLink, Plus, ShoppingBag, Info, Receipt } from "lucide-react";
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+} from "@/components/ui/dialog";
 import { getApiUrl, getApiBaseUrl } from "@/utils/api";
 import { indianStates } from "@/utils/indianStates";
 import { useCart, CartItem } from "@/context/CartContext";
@@ -62,14 +69,17 @@ const Checkout = () => {
   const [aadhaarFile, setAadhaarFile] = useState<File | null>(null);
   const [aadhaarFileName, setAadhaarFileName] = useState("");
   const [aadhaarBase64, setAadhaarBase64] = useState("");
+  const [isOtherChargesOpen, setIsOtherChargesOpen] = useState(false);
 
   const totalQuantity = checkoutItems.reduce((acc, item) => acc + (item.quantity || 1), 0);
   const subtotal = checkoutItems.reduce((acc, item) => acc + (item.price * (item.quantity || 1)), 0);
 
-  const packagingFee = checkoutItems.length > 0 ? totalQuantity * 99 : 0;
-  const deliveryFee = checkoutItems.length > 0 ? 99 : 0;
+  // Other charges: ₹198 per quantity (contains service fee, packaging fee, delivery fee, and other charges)
+  const otherCharges = checkoutItems.length > 0 ? totalQuantity * 198 : 0;
+  const packagingFee = otherCharges;
+  const deliveryFee = 0;
   const aadhaarAddonFee = isAadhaarAddon ? 299 : 0;
-  const totalAmount = subtotal + packagingFee + deliveryFee + aadhaarAddonFee;
+  const totalAmount = subtotal + otherCharges + aadhaarAddonFee;
 
   const handleAadhaarFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files[0]) {
@@ -144,7 +154,7 @@ const Checkout = () => {
                 title: p.title,
                 templeName: p.templeName,
                 image: p.image,
-                price: 501,
+                price: (p.slug?.toLowerCase().includes("yadadri") || p.id?.toLowerCase().includes("yadadri") || p.title?.toLowerCase().includes("yadadri")) ? 3999 : 501,
                 quantity: 1,
               }))
               .filter((p: any) => !cartIds.includes(p.id));
@@ -394,6 +404,7 @@ const Checkout = () => {
         : checkoutItems.map(item => item.title).join(" + "),
       pricing: {
         subtotal,
+        otherCharges,
         packagingFee,
         deliveryFee,
         aadhaarAddonFee,
@@ -1109,16 +1120,23 @@ const Checkout = () => {
 
                             <div className="space-y-3 pt-2 px-2">
                               <div className="flex justify-between text-stone-600 font-medium">
-                                <span>Prasadam Offerings ({totalQuantity} x ₹501)</span>
-                                <span className="text-stone-800">₹{501 * totalQuantity}</span>
+                                <span>Items Subtotal ({totalQuantity} {totalQuantity === 1 ? 'item' : 'items'})</span>
+                                <span className="text-stone-800 font-semibold">₹{subtotal.toLocaleString("en-IN")}</span>
                               </div>
-                              <div className="flex justify-between text-stone-600 font-medium">
-                                <span>Packaging & Handling</span>
-                                <span className="text-stone-800">₹{packagingFee}</span>
-                              </div>
-                              <div className="flex justify-between text-stone-600 font-medium">
-                                <span>Delivery Fee</span>
-                                <span className="text-stone-800">₹{deliveryFee}</span>
+                              <div className="flex justify-between items-center text-stone-600 font-medium">
+                                <div className="flex items-center gap-1.5">
+                                  <span>Other Charges</span>
+                                  <button
+                                    type="button"
+                                    onClick={() => setIsOtherChargesOpen(true)}
+                                    className="inline-flex items-center gap-1 text-xs text-orange-600 hover:text-orange-700 hover:underline font-semibold cursor-pointer bg-orange-50 px-2.5 py-0.5 rounded-full border border-orange-200 transition-colors shadow-2xs"
+                                    title="Click to view breakdown"
+                                  >
+                                    <Info className="w-3.5 h-3.5" />
+                                    <span>Details</span>
+                                  </button>
+                                </div>
+                                <span className="text-stone-800 font-semibold">₹{otherCharges.toLocaleString("en-IN")}</span>
                               </div>
                               {isAadhaarAddon && (
                                 <div className="flex justify-between text-amber-700 font-medium animate-in fade-in duration-200">
@@ -1130,7 +1148,7 @@ const Checkout = () => {
 
                             <div className="border-t-2 border-stone-200/60 pt-6 px-2 flex justify-between items-center">
                               <span className="font-bold text-stone-900 text-xl">Total Payable</span>
-                              <span className="font-extrabold text-3xl text-transparent bg-clip-text bg-gradient-to-r from-orange-600 to-red-600">₹{totalAmount}</span>
+                              <span className="font-extrabold text-3xl text-transparent bg-clip-text bg-gradient-to-r from-orange-600 to-red-600">₹{totalAmount.toLocaleString("en-IN")}</span>
                             </div>
 
                             <div className="bg-amber-50/80 border border-amber-200/80 rounded-2xl p-4 flex items-start gap-3 text-amber-900 text-xs sm:text-sm">
@@ -1260,6 +1278,84 @@ const Checkout = () => {
         onClose={() => setIsLoginModalOpen(false)}
         onSuccess={() => processOrder()}
       />
+
+      {/* Other Charges Breakdown Modal */}
+      <Dialog open={isOtherChargesOpen} onOpenChange={setIsOtherChargesOpen}>
+        <DialogContent className="max-w-md rounded-3xl p-6 bg-white border border-stone-200 shadow-2xl">
+          <DialogHeader>
+            <DialogTitle className="text-xl font-bold text-stone-900 flex items-center gap-2">
+              <span className="p-2 rounded-xl bg-orange-100 text-orange-600">
+                <Receipt className="w-5 h-5" />
+              </span>
+              Other Charges Breakdown
+            </DialogTitle>
+            <DialogDescription className="text-xs text-stone-500 pt-1">
+              Mandatory service, packaging, delivery, and handling charges applicable on this order.
+            </DialogDescription>
+          </DialogHeader>
+
+          <div className="space-y-3 py-3">
+            <div className="bg-stone-50/80 rounded-2xl p-4 border border-stone-200/60 space-y-3">
+              <div className="flex items-start justify-between gap-3 text-sm">
+                <div className="flex gap-2.5 items-start">
+                  <div className="w-2 h-2 rounded-full bg-orange-500 mt-1.5 shrink-0" />
+                  <div>
+                    <p className="font-semibold text-stone-900">Service Fee</p>
+                    <p className="text-xs text-stone-500">Platform maintenance, order tracking & devotee assistance</p>
+                  </div>
+                </div>
+                <span className="text-xs font-semibold text-stone-700 shrink-0">Included</span>
+              </div>
+
+              <div className="flex items-start justify-between gap-3 text-sm">
+                <div className="flex gap-2.5 items-start">
+                  <div className="w-2 h-2 rounded-full bg-orange-500 mt-1.5 shrink-0" />
+                  <div>
+                    <p className="font-semibold text-stone-900">Packaging Fee</p>
+                    <p className="text-xs text-stone-500">Special moisture-sealed sacred packaging ensuring fresh prasadam</p>
+                  </div>
+                </div>
+                <span className="text-xs font-semibold text-stone-700 shrink-0">Included</span>
+              </div>
+
+              <div className="flex items-start justify-between gap-3 text-sm">
+                <div className="flex gap-2.5 items-start">
+                  <div className="w-2 h-2 rounded-full bg-orange-500 mt-1.5 shrink-0" />
+                  <div>
+                    <p className="font-semibold text-stone-900">Delivery Fee</p>
+                    <p className="text-xs text-stone-500">Secure sacred dispatch & doorstep delivery from the temple</p>
+                  </div>
+                </div>
+                <span className="text-xs font-semibold text-stone-700 shrink-0">Included</span>
+              </div>
+
+              <div className="flex items-start justify-between gap-3 text-sm">
+                <div className="flex gap-2.5 items-start">
+                  <div className="w-2 h-2 rounded-full bg-orange-500 mt-1.5 shrink-0" />
+                  <div>
+                    <p className="font-semibold text-stone-900">Other Charges</p>
+                    <p className="text-xs text-stone-500">Handling, temple coordination & operational charges</p>
+                  </div>
+                </div>
+                <span className="text-xs font-semibold text-stone-700 shrink-0">Included</span>
+              </div>
+            </div>
+
+            <div className="border-t border-stone-200/80 pt-3 px-1 flex justify-between items-center">
+              <span className="font-bold text-stone-900">Total Other Charges:</span>
+              <span className="font-extrabold text-xl text-orange-600">₹{otherCharges.toLocaleString("en-IN")}</span>
+            </div>
+          </div>
+
+          <Button
+            type="button"
+            onClick={() => setIsOtherChargesOpen(false)}
+            className="w-full rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold h-11"
+          >
+            Close
+          </Button>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 };
