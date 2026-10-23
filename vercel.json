@@ -2203,6 +2203,14 @@
   ],
   "rewrites": [
     {
+      "source": "/product",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/product/:slug",
+      "destination": "/index.html"
+    },
+    {
       "source": "/:category/:slug/thank-you",
       "destination": "/index.html"
     },

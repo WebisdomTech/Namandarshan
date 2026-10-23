@@ -71,8 +71,8 @@ RewriteRule ^(.*)/$ https://namandarshan.com/$1 [L,R=301]
 Redirect 301 /sitemap_index.xml https://namandarshan.com/sitemap.xml
 
 # Legacy WordPress Cleanup
-Redirect 410 /product/
 Redirect 404 /author/user/
+Redirect 410 /product/68e36caf94276/feed
 
 # Remove old sitemap files
 Redirect 404 /ttbm_guide-sitemap.xml
