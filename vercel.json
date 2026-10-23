@@ -1011,11 +1011,7 @@
       "destination": "/temples/neelkanth-mahadev-temple",
       "statusCode": 301
     },
-    {
-      "source": "/product/:match*",
-      "destination": "/temples",
-      "statusCode": 301
-    },
+
     {
       "source": "/airavatesvara-temple",
       "destination": "/temples/airavatesvara-temple",
