@@ -195,6 +195,16 @@ const ProductDetails: React.FC = () => {
     setIsSubmitting(false);
 
     // Navigate to checkout
+    const checkoutAddress = {
+      name: formData.name,
+      mobile: formData.mobile,
+      email: formData.email,
+      address: formData.address,
+      city: formData.city,
+      state: formData.state,
+      pincode: formData.pincode,
+    };
+
     navigate("/checkout", {
       state: {
         buyNowItem: {
@@ -204,16 +214,10 @@ const ProductDetails: React.FC = () => {
           image: product.image,
           price: product.price,
           quantity,
+          isProduct: true,
         },
-        shippingAddress: {
-          name: formData.name,
-          mobile: formData.mobile,
-          email: formData.email,
-          address: formData.address,
-          city: formData.city,
-          state: formData.state,
-          pincode: formData.pincode,
-        },
+        formData: checkoutAddress,
+        shippingAddress: checkoutAddress,
       },
     });
   };

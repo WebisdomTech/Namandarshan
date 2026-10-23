@@ -339,7 +339,26 @@ const OccasionDetailPage: React.FC = () => {
     if (product.link) {
       navigate(product.link);
     } else {
-      navigate("/checkout", { state: { product } });
+      const isProduct =
+        product.type === "product" ||
+        product.category?.toLowerCase().includes("product") ||
+        product.category?.toLowerCase().includes("kit") ||
+        product.category?.toLowerCase().includes("idol") ||
+        product.category?.toLowerCase().includes("mala") ||
+        product.category?.toLowerCase().includes("book") ||
+        !product.title.toLowerCase().includes("prasad");
+
+      const buyNowItem = {
+        id: product.id,
+        title: product.title,
+        templeName: product.location || product.category || title,
+        image: product.image,
+        price: product.price || 501,
+        quantity: 1,
+        isProduct,
+      };
+
+      navigate("/checkout", { state: { buyNowItem, product } });
     }
   };
 

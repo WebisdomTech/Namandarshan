@@ -462,10 +462,21 @@ const PrasadamDetails = () => {
     //   return;
     // }
 
+    const isYadadriPrasadam = Boolean(
+      (slug && slug.toLowerCase().includes("yadadri")) ||
+      (prasadam?.slug && prasadam.slug.toLowerCase().includes("yadadri")) ||
+      (prasadam?.id && prasadam.id.toLowerCase().includes("yadadri")) ||
+      (prasadam?.title && prasadam.title.toLowerCase().includes("yadadri")) ||
+      (prasadam?.templeName && prasadam.templeName.toLowerCase().includes("yadadri"))
+    );
+    const unitPrasadamPrice = isYadadriPrasadam ? 3999 : 501;
+
     const orderData = {
       type: "prasadam",
-      serviceId: slug,
+      serviceId: slug || prasadam.id,
       serviceName: prasadam.title,
+      price: unitPrasadamPrice,
+      quantity: quantity,
       userDetails: {
         name: formData.name.trim(),
         mobile: formData.mobile.trim(),
@@ -475,10 +486,9 @@ const PrasadamDetails = () => {
         city: formData.city,
         pincode: formData.pincode,
         state: formData.state,
-
       },
       bookingDetails: {
-        prasadamId: prasadam.id,
+        prasadamId: prasadam.id || slug,
         quantity: quantity,
       },
     };
@@ -501,11 +511,15 @@ const PrasadamDetails = () => {
           email: prasadamRes.userDetails.email,
           item: {
             type: "order",
+            id: prasadam.id || slug,
+            slug: slug || prasadam.slug || prasadam.id,
             serviceId: prasadamRes._id,
             serviceType: "prasadam",
-            quantity: prasadamRes.userDetails.quantity,
+            serviceName: prasadam.title,
+            title: prasadam.title,
+            price: unitPrasadamPrice,
+            quantity: quantity,
             pricing: prasadamRes.pricing,
-            serviceName: prasadamRes.prasadamTitle,
           },
         };
 
@@ -555,7 +569,7 @@ const PrasadamDetails = () => {
       if (res.ok) {
         const data = await res.json();
         const options = {
-          key: import.meta.env.VITE_RZP_KEY_ID,
+          key: data.key_id || data.key || import.meta.env.VITE_RZP_KEY_ID,
           amount: data.amount,
           currency: data.currency,
           name: "Namandarshan",

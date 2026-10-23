@@ -37,18 +37,28 @@ const Checkout = () => {
   const { user } = useAuth();
   const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
 
-  const isBuyNowRef = !!location.state?.buyNowItem;
+  const buyNowItemState = location.state?.buyNowItem || (location.state?.product ? {
+    id: location.state.product.id,
+    title: location.state.product.title,
+    templeName: location.state.product.location || location.state.product.category || "Sacred Offering",
+    image: location.state.product.image,
+    price: location.state.product.price || 501,
+    quantity: 1,
+    isProduct: PRODUCTS_DATA.some((p) => p.id === location.state.product.id) || !String(location.state.product.title).toLowerCase().includes("prasad"),
+  } : null);
+
+  const isBuyNowRef = !!buyNowItemState;
 
   const [checkoutItems, setCheckoutItems] = useState<CartItem[]>(
-    location.state?.buyNowItem ? [location.state.buyNowItem] : cartItems
+    buyNowItemState ? [buyNowItemState] : cartItems
   );
 
   // Sync with cartItems if NOT in buyNow mode and cart changes (e.g., loaded from storage)
   useEffect(() => {
-    if (!location.state?.buyNowItem) {
+    if (!buyNowItemState) {
       setCheckoutItems(cartItems);
     }
-  }, [cartItems, location.state?.buyNowItem]);
+  }, [cartItems, buyNowItemState]);
 
   // Restore pending checkout if redirected back from login
   useEffect(() => {
@@ -106,15 +116,16 @@ const Checkout = () => {
   const [suggestedPrasadams, setSuggestedPrasadams] = useState<any[]>([]);
   const [suggestedAddons, setSuggestedAddons] = useState<any[]>([]);
 
+  const initialAddress = location.state?.formData || location.state?.shippingAddress || {};
   const [formData, setFormData] = useState({
-    name: location.state?.formData?.name || "",
-    mobile: location.state?.formData?.mobile || "",
-    email: location.state?.formData?.email || "",
-    whatsapp: location.state?.formData?.whatsapp || "",
-    pincode: location.state?.formData?.pincode || "",
-    state: location.state?.formData?.state || "",
-    city: location.state?.formData?.city || "",
-    address: location.state?.formData?.address || "",
+    name: initialAddress.name || "",
+    mobile: initialAddress.mobile || "",
+    email: initialAddress.email || "",
+    whatsapp: initialAddress.whatsapp || "",
+    pincode: initialAddress.pincode || "",
+    state: initialAddress.state || "",
+    city: initialAddress.city || "",
+    address: initialAddress.address || "",
   });
 
   const [sameAsMobile, setSameAsMobile] = useState(false);
@@ -268,17 +279,17 @@ const Checkout = () => {
     setCheckoutStep(2);
   };
 
-  const handlePayment = async (orderId: string, finalAmount: number, dbOrderId: string) => {
+  const handlePayment = async (orderId: string, finalAmount: number, dbOrderId: string, gatewayKey?: string, orderAmountInPaise?: number) => {
     try {
-      const RAZORPAY_KEY = import.meta.env.VITE_RAZORPAY_KEY_ID || import.meta.env.VITE_RZP_KEY_ID || "";
+      const RAZORPAY_KEY = gatewayKey || import.meta.env.VITE_RAZORPAY_KEY_ID || import.meta.env.VITE_RZP_KEY_ID || "";
 
       const options = {
         key: RAZORPAY_KEY,
-        amount: finalAmount * 100,
+        amount: orderAmountInPaise || Math.round(finalAmount * 100),
         currency: "INR",
-        name: "Naman Darshan",
-        description: isBuyNowRef ? `Prasadam Booking - ${checkoutItems[0].title}` : `Cart Checkout`,
-        order_id: orderId,
+        description: isBuyNowRef
+          ? `${(checkoutItems[0] as any)?.isProduct ? "Product Order" : "Sacred Offering"} - ${checkoutItems[0]?.title}`
+          : `Cart Order (${checkoutItems.length} items)`,
         handler: async function (response: any) {
           try {
             const verifyRes = await fetch(getApiUrl("/api/package/verify-payment"), {
@@ -393,11 +404,15 @@ const Checkout = () => {
 
     const isProductItem = (item: CartItem) => PRODUCTS_DATA.some((p) => p.id === item.id) || !!(item as any).isProduct;
     const hasPrasadam = checkoutItems.some((item) => !isProductItem(item));
+    const hasProduct = checkoutItems.some(isProductItem);
     const prasadamItem = checkoutItems.find((item) => !isProductItem(item));
     const productAddons = checkoutItems.filter(isProductItem);
 
+    // Derive neutral/accurate order-level type without forcing pure prasadam when products exist
+    const orderType = (hasPrasadam && hasProduct) ? "package" : (hasPrasadam ? "prasadam" : "product");
+
     const orderData = {
-      type: hasPrasadam ? "prasadam" : "product",
+      type: orderType,
       serviceId: checkoutItems[0].id,
       serviceName: isBuyNowRef
         ? checkoutItems[0].title
@@ -422,15 +437,20 @@ const Checkout = () => {
       },
       bookingDetails: {
         prasadamId: prasadamItem ? prasadamItem.id : checkoutItems[0].id,
-        items: checkoutItems.map((item) => ({
-          id: item.id,
-          title: item.title,
-          templeName: item.templeName,
-          price: item.price,
-          quantity: item.quantity || 1,
-          image: item.image,
-          isProduct: isProductItem(item),
-        })),
+        items: checkoutItems.map((item) => {
+          const isProd = isProductItem(item);
+          return {
+            id: item.id,
+            title: item.title,
+            templeName: item.templeName,
+            price: item.price,
+            quantity: item.quantity || 1,
+            image: item.image,
+            isProduct: isProd,
+            serviceType: isProd ? "product" : "prasadam",
+            type: isProd ? "product" : "prasadam",
+          };
+        }),
         addons: productAddons.map((item) => ({
           id: item.id,
           title: item.title,
@@ -458,18 +478,32 @@ const Checkout = () => {
       if (res.ok) {
         const prasadamRes = await res.json();
 
+        const packageItems = checkoutItems.map((item) => {
+          const isProd = isProductItem(item);
+          return {
+            id: item.id,
+            slug: item.id,
+            productId: item.id,
+            serviceId: prasadamRes._id,
+            serviceType: isProd ? "product" : "prasadam",
+            type: "order",
+            isProduct: isProd,
+            title: item.title,
+            serviceName: item.title,
+            name: item.title,
+            price: item.price,
+            quantity: item.quantity || 1,
+            image: item.image,
+          };
+        });
+
         const packageData = {
           name: prasadamRes.userDetails.name,
           phoneNumber: prasadamRes.userDetails.mobile,
           email: prasadamRes.userDetails.email,
-          item: {
-            type: "order",
-            serviceId: prasadamRes._id,
-            serviceType: hasPrasadam ? "prasadam" : "product",
-            quantity: totalQuantity,
-            pricing: { ...prasadamRes.pricing, totalAmount },
-            serviceName: prasadamRes.serviceName,
-          },
+          item: packageItems[0],
+          items: packageItems,
+          totalAmount,
         };
 
         let packageRes = await fetch(getApiUrl("/api/package"), {
@@ -493,7 +527,7 @@ const Checkout = () => {
 
           if (paymentRes.ok) {
             const paymentData = await paymentRes.json();
-            handlePayment(paymentData.razorpayOrderId, totalAmount, prasadamRes._id);
+            handlePayment(paymentData.razorpayOrderId, totalAmount, prasadamRes._id, paymentData.key_id || paymentData.key, paymentData.amount);
           } else {
             toast.error("Failed to initialize payment gateway.");
           }
