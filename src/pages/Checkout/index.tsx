@@ -536,11 +536,19 @@ const Checkout = () => {
             const paymentData = await paymentRes.json();
             handlePayment(paymentData.razorpayOrderId, totalAmount, prasadamRes._id, paymentData.key_id || paymentData.key, paymentData.amount);
           } else {
-            toast.error("Failed to initialize payment gateway.");
+            const payErr = await paymentRes.json().catch(() => null);
+            console.error("Payment initialization failed:", paymentRes.status, payErr);
+            toast.error(payErr?.error || payErr?.message || "Failed to initialize payment gateway.");
           }
+        } else {
+          const pkgErr = await packageRes.json().catch(() => null);
+          console.error("Package creation failed:", packageRes.status, pkgErr);
+          toast.error(pkgErr?.message || pkgErr?.error || "Failed to process package order.");
         }
       } else {
-        toast.error("Failed to create booking.");
+        const errPayload = await res.json().catch(() => null);
+        console.error("Booking creation failed:", res.status, errPayload);
+        toast.error(errPayload?.error || errPayload?.message || "Failed to create booking.");
       }
     } catch (error) {
       console.error("Order submission error:", error);
