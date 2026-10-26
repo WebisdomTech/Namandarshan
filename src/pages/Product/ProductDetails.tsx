@@ -5,27 +5,21 @@ import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
 import {
   Star,
   ShoppingBag,
   ShoppingCart,
-  MapPin,
   CheckCircle2,
   ChevronRight,
   Plus,
   Minus,
   ShieldCheck,
   ArrowRight,
-  Sparkles,
 } from "lucide-react";
 import { PRODUCTS_DATA, ProductData } from "./data";
 import { useCart } from "@/context/CartContext";
 import { toast } from "sonner";
-import { getApiUrl, getApiBaseUrl } from "@/utils/api";
-import { isValidPhoneNumber, isValidEmail } from "@/utils/validation";
 import { ShareGuide } from "@/components/common/ShareGuide";
 
 const ProductDetails: React.FC = () => {
@@ -36,19 +30,6 @@ const ProductDetails: React.FC = () => {
 
   const [product, setProduct] = useState<ProductData | null>(null);
   const [quantity, setQuantity] = useState(1);
-  const [isSubmitting, setIsSubmitting] = useState(false);
-
-  const [formData, setFormData] = useState({
-    name: "",
-    mobile: "",
-    email: "",
-    pincode: "",
-    city: "",
-    state: "",
-    address: "",
-  });
-  const [pincodeError, setPincodeError] = useState("");
-  const [isFetchingLocation, setIsFetchingLocation] = useState(false);
 
   useEffect(() => {
     // Find matching product by slug or id
@@ -65,43 +46,6 @@ const ProductDetails: React.FC = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, [slug]);
 
-  // Auto-fetch city & state on pincode change
-  useEffect(() => {
-    const fetchPincodeDetails = async () => {
-      if (formData.pincode.length === 6) {
-        setIsFetchingLocation(true);
-        setPincodeError("");
-        try {
-          const res = await fetch(getApiUrl(`/api/pincode/${formData.pincode}`));
-          const data = await res.json();
-          if (data && data[0] && data[0].Status === "Success") {
-            const postOffices = data[0].PostOffice;
-            const state = postOffices[0].State;
-            const cities = Array.from(
-              new Set(
-                postOffices.map((po: any) => po.Block || po.District || po.Name)
-              )
-            );
-            setFormData((prev) => ({
-              ...prev,
-              state: state,
-              city: (cities[0] as string) || prev.city,
-            }));
-          } else {
-            setPincodeError("Pincode not found. Enter city & state manually.");
-          }
-        } catch (error) {
-          setPincodeError("Unable to fetch location details.");
-        } finally {
-          setIsFetchingLocation(false);
-        }
-      }
-    };
-
-    const timer = setTimeout(fetchPincodeDetails, 500);
-    return () => clearTimeout(timer);
-  }, [formData.pincode]);
-
   if (!product) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-stone-50">
@@ -116,26 +60,7 @@ const ProductDetails: React.FC = () => {
     );
   }
 
-  const handleInputChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => {
-    setFormData({ ...formData, [e.target.id]: e.target.value });
-  };
-
   const handleAddToCart = () => {
-    if (!formData.name.trim()) {
-      toast.error("Please enter your full name.");
-      return;
-    }
-    if (!isValidPhoneNumber(formData.mobile, true)) {
-      toast.error("Please enter a valid mobile number (7-15 digits).");
-      return;
-    }
-    if (!isValidEmail(formData.email, false)) {
-      toast.error("Please enter a valid email address.");
-      return;
-    }
-
     addToCart({
       id: product.id,
       title: product.name,
@@ -150,62 +75,7 @@ const ProductDetails: React.FC = () => {
     });
   };
 
-  const handleOrderNow = async (e: React.FormEvent) => {
-    e.preventDefault();
-
-    if (!formData.name.trim()) {
-      toast.error("Please enter your full name.");
-      return;
-    }
-    if (!isValidPhoneNumber(formData.mobile, true)) {
-      toast.error("Please enter a valid mobile number (7-15 digits).");
-      return;
-    }
-    if (!isValidEmail(formData.email, false)) {
-      toast.error("Please enter a valid email address.");
-      return;
-    }
-
-    setIsSubmitting(true);
-
-    try {
-      fetch(getApiUrl("/api/crm/leads/public"), {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          leadInformation: {
-            name: formData.name.trim(),
-            email: formData.email.trim(),
-            source: "namankart_product_page",
-          },
-          contactDetails: {
-            mobile: formData.mobile.trim(),
-          },
-          templeAndDate: {
-            temple: product.brand,
-            serviceType: "prasadam",
-          },
-          intent: "buy_now",
-        }),
-      }).catch((err) => console.error("Lead submission error", err));
-    } catch (err) {
-      console.error(err);
-    }
-
-    setIsSubmitting(false);
-
-    // Navigate to checkout
-    const checkoutAddress = {
-      name: formData.name,
-      mobile: formData.mobile,
-      email: formData.email,
-      whatsapp: formData.mobile,
-      address: formData.address,
-      city: formData.city,
-      state: formData.state,
-      pincode: formData.pincode,
-    };
-
+  const handleOrderNow = () => {
     navigate("/checkout", {
       state: {
         buyNowItem: {
@@ -217,8 +87,6 @@ const ProductDetails: React.FC = () => {
           quantity,
           isProduct: true,
         },
-        formData: checkoutAddress,
-        shippingAddress: checkoutAddress,
       },
     });
   };
@@ -380,7 +248,7 @@ const ProductDetails: React.FC = () => {
                   </p>
                 </div>
 
-                <form onSubmit={handleOrderNow} className="p-6 md:p-8 space-y-6">
+                <div className="p-6 md:p-8 space-y-6">
                   {/* Quantity Counter */}
                   <div>
                     <Label className="text-stone-700 font-bold text-xs uppercase tracking-wider mb-3 block">
@@ -407,119 +275,10 @@ const ProductDetails: React.FC = () => {
                     </div>
                   </div>
 
-                  {/* Customer Details Form */}
-                  <div className="space-y-4">
-                    <div className="space-y-2">
-                      <Label
-                        htmlFor="name"
-                        className="text-stone-700 font-bold text-xs uppercase tracking-wider"
-                      >
-                        Full Name *
-                      </Label>
-                      <Input
-                        id="name"
-                        value={formData.name}
-                        onChange={handleInputChange}
-                        className="h-12 rounded-xl bg-stone-50/50 border-stone-200 focus-visible:ring-amber-500"
-                        placeholder="Enter your full name"
-                      />
-                    </div>
-
-                    <div className="space-y-2">
-                      <Label
-                        htmlFor="mobile"
-                        className="text-stone-700 font-bold text-xs uppercase tracking-wider"
-                      >
-                        Mobile Number *
-                      </Label>
-                      <Input
-                        id="mobile"
-                        value={formData.mobile}
-                        onChange={handleInputChange}
-                        className="h-12 rounded-xl bg-stone-50/50 border-stone-200 focus-visible:ring-amber-500"
-                        placeholder="+91 98765 43210"
-                      />
-                    </div>
-
-                    <div className="space-y-2">
-                      <Label
-                        htmlFor="email"
-                        className="text-stone-700 font-bold text-xs uppercase tracking-wider"
-                      >
-                        Email Address (Optional)
-                      </Label>
-                      <Input
-                        id="email"
-                        type="email"
-                        value={formData.email}
-                        onChange={handleInputChange}
-                        className="h-12 rounded-xl bg-stone-50/50 border-stone-200 focus-visible:ring-amber-500"
-                        placeholder="Enter your email address"
-                      />
-                    </div>
-
-                    <div className="grid grid-cols-2 gap-4">
-                      <div className="space-y-2">
-                        <Label
-                          htmlFor="pincode"
-                          className="text-stone-700 font-bold text-xs uppercase tracking-wider"
-                        >
-                          Pincode
-                        </Label>
-                        <Input
-                          id="pincode"
-                          value={formData.pincode}
-                          onChange={handleInputChange}
-                          maxLength={6}
-                          className="h-12 rounded-xl bg-stone-50/50 border-stone-200 focus-visible:ring-amber-500"
-                          placeholder="6-digit pincode"
-                        />
-                      </div>
-                      <div className="space-y-2">
-                        <Label
-                          htmlFor="city"
-                          className="text-stone-700 font-bold text-xs uppercase tracking-wider"
-                        >
-                          City / District
-                        </Label>
-                        <Input
-                          id="city"
-                          value={formData.city}
-                          onChange={handleInputChange}
-                          className="h-12 rounded-xl bg-stone-50/50 border-stone-200 focus-visible:ring-amber-500"
-                          placeholder="City"
-                        />
-                      </div>
-                    </div>
-
-                    {pincodeError && (
-                      <p className="text-xs text-red-500 font-medium">
-                        {pincodeError}
-                      </p>
-                    )}
-
-                    <div className="space-y-2">
-                      <Label
-                        htmlFor="address"
-                        className="text-stone-700 font-bold text-xs uppercase tracking-wider"
-                      >
-                        Delivery Address
-                      </Label>
-                      <Textarea
-                        id="address"
-                        value={formData.address}
-                        onChange={handleInputChange}
-                        rows={3}
-                        className="rounded-xl bg-stone-50/50 border-stone-200 focus-visible:ring-amber-500"
-                        placeholder="Flat/House No., Colony, Street, Landmark"
-                      />
-                    </div>
-                  </div>
-
                   {/* Pricing Summary */}
                   <div className="pt-4 border-t border-stone-100 flex items-center justify-between">
                     <span className="text-sm font-semibold text-stone-600">
-                      Total Payable ({quantity} item):
+                      Total Payable ({quantity} item{quantity > 1 ? "s" : ""}):
                     </span>
                     <span className="text-2xl font-extrabold text-stone-900">
                       ₹{(product.price * quantity).toLocaleString("en-IN")}
@@ -539,15 +298,27 @@ const ProductDetails: React.FC = () => {
                     </Button>
 
                     <Button
-                      type="submit"
-                      disabled={isSubmitting}
+                      type="button"
+                      onClick={handleOrderNow}
                       className="h-14 rounded-xl font-bold bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 text-white shadow-lg shadow-orange-500/20 transition-all w-full text-sm gap-2"
                     >
                       <ShoppingBag className="w-4 h-4" />
                       Order Now
                     </Button>
                   </div>
-                </form>
+
+                  {/* Trust Highlights */}
+                  <div className="pt-4 border-t border-stone-100 space-y-2.5 text-xs text-stone-600">
+                    <div className="flex items-center gap-2">
+                      <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+                      <span>100% Genuine and authentic spiritual item</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                      <span>Safe, contactless doorstep delivery</span>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
