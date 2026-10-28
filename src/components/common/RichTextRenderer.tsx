@@ -27,9 +27,36 @@ const ALLOWED_TAGS = [
     'span',
     'a',
     'br',
+    'table',
+    'thead',
+    'tbody',
+    'tfoot',
+    'tr',
+    'th',
+    'td',
+    'img',
+    'div',
 ];
 
-const ALLOWED_ATTR = ['href', 'target', 'rel', 'style', 'class'];
+const ALLOWED_ATTR = [
+    'href',
+    'target',
+    'rel',
+    'style',
+    'class',
+    'src',
+    'alt',
+    'title',
+    'width',
+    'height',
+    'loading',
+    'colspan',
+    'rowspan',
+    'scope',
+    'border',
+    'cellpadding',
+    'cellspacing',
+];
 
 // Pre-configured DOMPurify hook to ensure all links have target="_blank" and rel="noopener noreferrer"
 // and to enforce safe URL protocols (http, https, mailto, tel)
@@ -108,7 +135,7 @@ export const RichTextRenderer: React.FC<RichTextRendererProps> = ({ content, cla
 
     return (
         <div
-            className={`prose prose-stone max-w-none text-inherit leading-relaxed [&_p]:mb-3 [&_p:last-child]:mb-0 [&_a]:text-orange-600 [&_a]:underline [&_a]:underline-offset-2 [&_a]:font-medium [&_a:hover]:text-orange-700 [&_a]:cursor-pointer [&_a]:transition-colors [&_a]:break-words [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:mb-3 [&_ol]:list-decimal [&_ol]:pl-5 [&_ol]:mb-3 [&_li]:mb-1 [&_blockquote]:border-l-4 [&_blockquote]:border-orange-500 [&_blockquote]:pl-4 [&_blockquote]:italic [&_blockquote]:my-3 [&_hr]:my-4 [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:mb-3 [&_h2]:mt-4 [&_h3]:text-xl [&_h3]:font-bold [&_h3]:mb-2 [&_h3]:mt-3 [&_h4]:text-lg [&_h4]:font-semibold [&_h4]:mb-2 ${className}`}
+            className={`prose prose-stone max-w-none text-inherit leading-relaxed [&_p]:mb-3 [&_p:last-child]:mb-0 [&_a]:text-orange-600 [&_a]:underline [&_a]:underline-offset-2 [&_a]:font-medium [&_a:hover]:text-orange-700 [&_a]:cursor-pointer [&_a]:transition-colors [&_a]:break-words [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:mb-3 [&_ol]:list-decimal [&_ol]:pl-5 [&_ol]:mb-3 [&_li]:mb-1 [&_blockquote]:border-l-4 [&_blockquote]:border-orange-500 [&_blockquote]:pl-4 [&_blockquote]:italic [&_blockquote]:my-3 [&_hr]:my-4 [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:mb-3 [&_h2]:mt-4 [&_h3]:text-xl [&_h3]:font-bold [&_h3]:mb-2 [&_h3]:mt-3 [&_h4]:text-lg [&_h4]:font-semibold [&_h4]:mb-2 [&_table]:w-full [&_table]:border-collapse [&_table]:my-4 [&_th]:border [&_th]:border-slate-200 [&_th]:bg-slate-100 [&_th]:p-3 [&_th]:text-left [&_th]:font-semibold [&_td]:border [&_td]:border-slate-200 [&_td]:p-3 [&_tr:nth-child(even)_td]:bg-slate-50/50 ${className}`}
             dangerouslySetInnerHTML={{ __html: sanitized }}
         />
     );

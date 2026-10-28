@@ -43,6 +43,17 @@ describe('SSR HTML Sanitizer (Edge Runtime)', () => {
         expect(output).toContain('<h2>Sub Title</h2>');
     });
 
+    it('preserves tables and table cell structure', () => {
+        const input = '<div class="blog-table-wrapper"><table class="blog-table"><thead><tr><th>City</th><th>Muhurat</th></tr></thead><tbody><tr><td>New Delhi</td><td>5:54 PM</td></tr></tbody></table></div>';
+        const output = sanitizeRichTextSsr(input);
+        expect(output).toContain('<table');
+        expect(output).toContain('<thead>');
+        expect(output).toContain('<th>City</th>');
+        expect(output).toContain('<tbody>');
+        expect(output).toContain('<td>New Delhi</td>');
+        expect(output).toContain('<td>5:54 PM</td>');
+    });
+
     it('stripHtmlToText safely extracts plain text and handles entities', () => {
         const input = '<p>Shri &amp; Ram &lt;Temple&gt; is <strong>sacred</strong></p>';
         const text = stripHtmlToText(input);

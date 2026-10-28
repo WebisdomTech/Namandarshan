@@ -79,6 +79,15 @@ const SSR_ALLOWED_TAGS = new Set([
   'span',
   'a',
   'br',
+  'table',
+  'thead',
+  'tbody',
+  'tfoot',
+  'tr',
+  'th',
+  'td',
+  'img',
+  'div',
 ]);
 
 /**
@@ -144,29 +153,69 @@ export const sanitizeRichTextSsr = (html: unknown): string => {
         const targetRel = isExternal ? ' target="_blank" rel="noopener noreferrer"' : '';
         allowedAttrsStr += ` href="${attr(href)}"${targetRel}`;
       }
-    } else if (tagName === 'span') {
-      const styleMatch = rawAttrs.match(/\bstyle\s*=\s*["']([^"']*)["']/i);
-      if (styleMatch) {
-        const styleContent = styleMatch[1];
-        // Allow only safe CSS rules: color, font-size, text-align
-        const safeDeclarations: string[] = [];
-        const declarations = styleContent.split(';');
-        for (const decl of declarations) {
-          const colonIdx = decl.indexOf(':');
-          if (colonIdx !== -1) {
-            const prop = decl.substring(0, colonIdx).trim().toLowerCase();
-            const val = decl.substring(colonIdx + 1).trim();
-            if (['color', 'font-size', 'text-align'].includes(prop)) {
-              // Ensure value doesn't contain url(), expression(), or javascript:
-              if (!/(url|expression|javascript)/i.test(val)) {
-                safeDeclarations.push(`${prop}: ${attr(val)}`);
-              }
-            }
+    } else if (tagName === 'img') {
+      const srcMatch = rawAttrs.match(/\bsrc\s*=\s*["']([^"']*)["']/i) || rawAttrs.match(/\bsrc\s*=\s*([^\s>]+)/i);
+      let src = srcMatch ? srcMatch[1].trim() : '';
+      const lowerSrc = src.toLowerCase();
+      if (
+        lowerSrc.startsWith('javascript:') ||
+        lowerSrc.startsWith('vbscript:') ||
+        lowerSrc.startsWith('data:') ||
+        lowerSrc.startsWith('file:')
+      ) {
+        src = '';
+      }
+      if (src) {
+        allowedAttrsStr += ` src="${attr(src)}"`;
+        const altMatch = rawAttrs.match(/\balt\s*=\s*["']([^"']*)["']/i);
+        if (altMatch) {
+          allowedAttrsStr += ` alt="${attr(altMatch[1])}"`;
+        }
+      }
+    }
+
+    // Common safe attributes: class
+    const classMatch = rawAttrs.match(/\bclass\s*=\s*["']([^"']*)["']/i);
+    if (classMatch) {
+      const safeClass = classMatch[1].replace(/[^a-zA-Z0-9_\-\s]/g, '').trim();
+      if (safeClass) {
+        allowedAttrsStr += ` class="${attr(safeClass)}"`;
+      }
+    }
+
+    // Table cell attributes
+    if (tagName === 'td' || tagName === 'th') {
+      const colspanMatch = rawAttrs.match(/\bcolspan\s*=\s*["']?(\d+)["']?/i);
+      if (colspanMatch) allowedAttrsStr += ` colspan="${colspanMatch[1]}"`;
+      const rowspanMatch = rawAttrs.match(/\browspan\s*=\s*["']?(\d+)["']?/i);
+      if (rowspanMatch) allowedAttrsStr += ` rowspan="${rowspanMatch[1]}"`;
+      const scopeMatch = rawAttrs.match(/\bscope\s*=\s*["'](col|row|colgroup|rowgroup)["']/i);
+      if (scopeMatch) allowedAttrsStr += ` scope="${scopeMatch[1]}"`;
+    }
+
+    // Safe inline style handling for formatting tags, span, div, table, th, td
+    const styleMatch = rawAttrs.match(/\bstyle\s*=\s*["']([^"']*)["']/i);
+    if (styleMatch) {
+      const styleContent = styleMatch[1];
+      const safeProps = [
+        'color', 'font-size', 'text-align', 'font-weight', 'background-color',
+        'width', 'max-width', 'min-width', 'border', 'border-collapse',
+        'padding', 'margin', 'margin-bottom', 'margin-top', 'border-radius', 'overflow-x'
+      ];
+      const safeDeclarations: string[] = [];
+      const declarations = styleContent.split(';');
+      for (const decl of declarations) {
+        const colonIdx = decl.indexOf(':');
+        if (colonIdx !== -1) {
+          const prop = decl.substring(0, colonIdx).trim().toLowerCase();
+          const val = decl.substring(colonIdx + 1).trim();
+          if (safeProps.includes(prop) && !/(url|expression|javascript)/i.test(val)) {
+            safeDeclarations.push(`${prop}: ${attr(val)}`);
           }
         }
-        if (safeDeclarations.length > 0) {
-          allowedAttrsStr += ` style="${safeDeclarations.join('; ')}"`;
-        }
+      }
+      if (safeDeclarations.length > 0) {
+        allowedAttrsStr += ` style="${safeDeclarations.join('; ')}"`;
       }
     }
 
