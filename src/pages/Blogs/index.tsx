@@ -71,13 +71,17 @@ const Blogs = () => {
                         .filter((b: any) => b && b.title && b.slug)
                         .map((b: any) => {
                             const dateObj = new Date(b.publishDate || b.createdAt || Date.now());
+                            const cleanSlug = String(b.slug || "")
+                                .replace(/^https?:\/\/[^/]+/i, "")
+                                .replace(/^\/?blogs?\//i, "")
+                                .replace(/^\/+|\/+$/g, "");
                             return {
                                 title: b.title,
                                 excerpt: b.excerpt || "",
                                 image: b.featuredImage || "",
                                 date: dateObj.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }),
                                 timestamp: dateObj.getTime(),
-                                link: `/blog/${b.slug}`,
+                                link: `/blog/${cleanSlug}`,
                                 readTime: b.readTime || "5 min read"
                             };
                         });

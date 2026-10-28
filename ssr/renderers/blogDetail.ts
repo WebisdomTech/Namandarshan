@@ -95,9 +95,10 @@ export const renderBlogDetail = async (
   search: string,
   canonical: string
 ): Promise<RenderResult | { status: 404 } | null> => {
-  const match = pathname.match(/^\/(?:blog|blogs)\/([^/]+)/);
+  const match = pathname.match(/^\/(?:blog|blogs)\/(.+)$/);
   if (!match) return null;
-  const slug = match[1];
+  const slug = match[1].replace(/^\/?blogs?\//i, "").replace(/^\/+|\/+$/g, "");
+  if (!slug) return null;
 
   let blog: BlogData | null = null;
   let isDynamic = false;

@@ -44,7 +44,7 @@ const renderTopBar = () => `<div class="bg-primary text-primary-foreground py-1 
                         <div class="hidden xs:block w-[1px] h-3 bg-primary-foreground/20"></div>
                         <a href="https://wa.me/918796973199" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 hover:text-white/80 transition-colors whitespace-nowrap group">
                             ${WHATSAPP_SVG}
-                            <span class="tabular-nums font-semibold tracking-tight">+91 87969 73199</span>
+                            <span class="tabular-nums font-semibold tracking-tight">+91 93119 73199</span>
                         </a>
                         <div class="hidden lg:block w-[1px] h-3 bg-primary-foreground/20"></div>
                         <a href="mailto:support@namandarshan.com" class="flex items-center gap-1.5 hover:text-white/80 transition-colors group">

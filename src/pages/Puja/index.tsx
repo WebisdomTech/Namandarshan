@@ -19,7 +19,7 @@ import {
     AccordionTrigger,
 } from "@/components/ui/accordion";
 import { useNavigate } from "react-router-dom";
-import { ShieldCheck, Video, Gift, Users, MessageCircle, Phone, Search, Filter, Check, X, ChevronDown, Moon, ShieldAlert, Crown, BookOpen, Eclipse, Scale, Coins, Sun, Flame, Sparkles, Heart, Star, MapPin } from "lucide-react";
+import { ShieldCheck, Video, Gift, Users, MessageCircle, Phone, Search, Filter, Check, X, ChevronDown, Moon, ShieldAlert, Crown, BookOpen, Eclipse, Scale, Coins, Sun, Flame, Sparkles, Heart, Star, MapPin, Globe, ArrowRight } from "lucide-react";
 import { openWhatsApp } from "@/services/native";
 
 // Reusable Premium Custom Select Component to prevent native browser select alignments and overflows
@@ -363,6 +363,15 @@ const Puja = () => {
 
     const heroSlides = [
         {
+            id: "diwali-lakshmi-ganesh-puja",
+            image: "/assets/diwali/diwali_puja_hero.jpg",
+            mobileImage: "/assets/Home_page_banner/Diwali_Mobile.webp",
+            subtitle: "DIWALI 2026 SPECIAL",
+            title: "Diwali Lakshmi-Ganesh Puja",
+            buttonText: "BOOK DIWALI PUJA",
+            isDiwali: true
+        },
+        {
             id: "shiv-rudrabhishek-puja",
             image: "/assets/shiv Rudrabhishek_Adobe illustrator (1).webp",
             mobileImage: "/assets/1.webp",
@@ -454,31 +463,50 @@ const Puja = () => {
                                                 </div>
 
                                                 {/* Double CTA Buttons */}
-                                                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 w-full sm:w-auto">
-                                                    {/* Primary CTA (Saffron) */}
-                                                    <button
-                                                        onClick={() => {
-                                                            const gridElement = document.getElementById("puja-grid");
-                                                            if (gridElement) {
-                                                                gridElement.scrollIntoView({ behavior: "smooth" });
-                                                            } else {
-                                                                window.scrollTo({ top: 700, behavior: "smooth" });
-                                                            }
-                                                        }}
-                                                        className="bg-[#D77E1E] hover:bg-orange-600 text-white text-xs md:text-sm lg:text-base font-bold py-3 px-6 md:py-3.5 md:px-8 rounded-xl shadow-lg hover:shadow-orange-500/30 transition-all transform hover:-translate-y-0.5 tracking-widest uppercase text-center shrink-0"
-                                                    >
-                                                        Book a Puja Now
-                                                    </button>
+                                                {(slide as any).isDiwali ? (
+                                                    <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto">
+                                                        <button
+                                                            onClick={() => navigate("/puja/diwali-lakshmi-puja")}
+                                                            className="bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 hover:from-amber-600 hover:to-orange-700 text-stone-950 text-xs md:text-sm font-black py-3 px-6 rounded-xl shadow-lg hover:shadow-orange-500/30 transition-all flex items-center justify-center gap-2 tracking-wider uppercase shrink-0"
+                                                        >
+                                                            <Flame className="w-4 h-4 text-stone-950" />
+                                                            <span>Diwali Puja (India)</span>
+                                                        </button>
+                                                        <button
+                                                            onClick={() => navigate("/puja/diwali-puja-nri")}
+                                                            className="bg-stone-900/90 hover:bg-stone-850 border border-amber-400/60 text-amber-200 text-xs md:text-sm font-bold py-3 px-6 rounded-xl shadow-lg transition-all flex items-center justify-center gap-2 tracking-wider uppercase shrink-0"
+                                                        >
+                                                            <Globe className="w-4 h-4 text-amber-400" />
+                                                            <span>Diwali Puja for NRI</span>
+                                                        </button>
+                                                    </div>
+                                                ) : (
+                                                    <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 w-full sm:w-auto">
+                                                        {/* Primary CTA (Saffron) */}
+                                                        <button
+                                                            onClick={() => {
+                                                                const gridElement = document.getElementById("puja-grid");
+                                                                if (gridElement) {
+                                                                    gridElement.scrollIntoView({ behavior: "smooth" });
+                                                                } else {
+                                                                    window.scrollTo({ top: 700, behavior: "smooth" });
+                                                                }
+                                                            }}
+                                                            className="bg-[#D77E1E] hover:bg-orange-600 text-white text-xs md:text-sm lg:text-base font-bold py-3 px-6 md:py-3.5 md:px-8 rounded-xl shadow-lg hover:shadow-orange-500/30 transition-all transform hover:-translate-y-0.5 tracking-widest uppercase text-center shrink-0"
+                                                        >
+                                                            Book a Puja Now
+                                                        </button>
 
-                                                    {/* Call Us CTA (Green) */}
-                                                    <a
-                                                        href="tel:+919311973199"
-                                                        className="bg-[#107050] hover:bg-[#0c5940] text-white text-xs md:text-sm lg:text-base font-bold py-3 px-6 md:py-3.5 md:px-8 rounded-xl shadow-lg hover:shadow-green-800/30 transition-all transform hover:-translate-y-0.5 tracking-widest uppercase text-center flex items-center justify-center gap-2 shrink-0"
-                                                    >
-                                                        <Phone className="w-4 h-4 md:w-5 md:h-5" />
-                                                        Call Us
-                                                    </a>
-                                                </div>
+                                                        {/* Call Us CTA (Green) */}
+                                                        <a
+                                                            href="tel:+919311973199"
+                                                            className="bg-[#107050] hover:bg-[#0c5940] text-white text-xs md:text-sm lg:text-base font-bold py-3 px-6 md:py-3.5 md:px-8 rounded-xl shadow-lg hover:shadow-green-800/30 transition-all transform hover:-translate-y-0.5 tracking-widest uppercase text-center flex items-center justify-center gap-2 shrink-0"
+                                                        >
+                                                            <Phone className="w-4 h-4 md:w-5 md:h-5" />
+                                                            Call Us
+                                                        </a>
+                                                    </div>
+                                                )}
                                             </div>
                                         </div>
                                     </CarouselItem>
@@ -513,6 +541,71 @@ const Puja = () => {
                     </div>
                 </div>
 
+                {/* Diwali 2026 Special Showcase Section with Two Buttons */}
+                <div className="container mx-auto px-4 mb-10">
+                    <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-stone-950 via-amber-950/90 to-stone-950 border-2 border-amber-500/50 p-6 md:p-8 shadow-2xl shadow-amber-950/30">
+                        <div className="absolute top-0 right-0 -translate-y-8 translate-x-8 w-64 h-64 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
+                        
+                        <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                            {/* Headline & Info */}
+                            <div className="space-y-2 max-w-2xl text-left">
+                                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-300 text-xs font-bold uppercase tracking-widest">
+                                    <Flame className="w-3.5 h-3.5 text-amber-400 animate-pulse" />
+                                    <span>Deepawali 2026 Sacred Pooja Bookings</span>
+                                </div>
+                                <h3 className="font-serif text-2xl md:text-3xl font-extrabold text-white">
+                                    Diwali Lakshmi-Ganesh Puja Services
+                                </h3>
+                                <p className="text-stone-300 text-xs md:text-sm leading-relaxed">
+                                    Book verified Vedic Pandits with authentic Samagri, Auspicious Sthir Lagna Muhurat, and personalized family/business Sankalp. Available <strong>In-Person at your doorstep</strong> across India or via <strong>2-Way Interactive HD Live Stream</strong> for NRI families worldwide.
+                                </p>
+                            </div>
+
+                            {/* Two Dedicated Action Buttons */}
+                            <div className="flex flex-col sm:flex-row items-stretch gap-3 shrink-0">
+                                {/* Button 1: India Page */}
+                                <button
+                                    onClick={() => navigate("/puja/diwali-lakshmi-puja")}
+                                    className="group relative px-6 py-4 rounded-2xl bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 hover:from-amber-600 hover:to-orange-700 text-stone-950 font-bold shadow-lg shadow-amber-600/30 transition-all transform hover:-translate-y-0.5 text-left flex items-center justify-between gap-4 border border-amber-400/50"
+                                >
+                                    <div className="space-y-0.5">
+                                        <div className="flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wide text-stone-950">
+                                            <Flame className="w-3.5 h-3.5 text-stone-950" />
+                                            <span>Domestic (India)</span>
+                                        </div>
+                                        <div className="text-sm md:text-base font-serif font-black text-stone-950">
+                                            Diwali Puja (India)
+                                        </div>
+                                        <div className="text-[11px] text-stone-900/80 font-medium">
+                                            Home & Business • ₹11,000 / ₹21,000 / ₹51,000
+                                        </div>
+                                    </div>
+                                    <ArrowRight className="w-5 h-5 text-stone-950 group-hover:translate-x-1 transition-transform shrink-0" />
+                                </button>
+
+                                {/* Button 2: NRI Page */}
+                                <button
+                                    onClick={() => navigate("/puja/diwali-puja-nri")}
+                                    className="group relative px-6 py-4 rounded-2xl bg-stone-900 hover:bg-stone-850 border-2 border-amber-500/60 hover:border-amber-400 text-white font-bold shadow-lg shadow-black/40 transition-all transform hover:-translate-y-0.5 text-left flex items-center justify-between gap-4"
+                                >
+                                    <div className="space-y-0.5">
+                                        <div className="flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wide text-amber-400">
+                                            <Globe className="w-3.5 h-3.5 text-amber-400" />
+                                            <span>Worldwide Diaspora</span>
+                                        </div>
+                                        <div className="text-sm md:text-base font-serif font-black text-amber-300">
+                                            Diwali Puja for NRI
+                                        </div>
+                                        <div className="text-[11px] text-stone-300 font-medium">
+                                            Singapore • UK • Canada • USA • UAE
+                                        </div>
+                                    </div>
+                                    <ArrowRight className="w-5 h-5 text-amber-400 group-hover:translate-x-1 transition-transform shrink-0" />
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
 
                 {/* Puja Grid */}
                 <div id="puja-grid" className="container mx-auto px-4 mb-24 scroll-mt-40">

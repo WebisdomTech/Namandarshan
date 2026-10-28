@@ -57,23 +57,34 @@ interface BlogData {
 
 const BlogTemplate = () => {
     const { slug } = useParams();
+    const cleanSlug = (slug || "")
+        .replace(/^https?:\/\/[^/]+/i, "")
+        .replace(/^\/?blogs?\//i, "")
+        .replace(/^\/+|\/+$/g, "");
+
     const [blog, setBlog] = useState<BlogData | null>(() => {
-        if (typeof window !== 'undefined' && (window as any).__INITIAL_BLOG_DATA__ && (window as any).__INITIAL_BLOG_DATA__.slug === slug) {
-            return (window as any).__INITIAL_BLOG_DATA__;
+        if (typeof window !== 'undefined' && (window as any).__INITIAL_BLOG_DATA__) {
+            const initialSlug = (window as any).__INITIAL_BLOG_DATA__.slug;
+            if (initialSlug === cleanSlug || initialSlug === slug) {
+                return (window as any).__INITIAL_BLOG_DATA__;
+            }
         }
         return null;
     });
     const [loading, setLoading] = useState(() => !blog);
     const [toc, setToc] = useState<{ id: string; text: string; }[]>(() => {
-        if (typeof window !== 'undefined' && (window as any).__INITIAL_BLOG_DATA__ && (window as any).__INITIAL_BLOG_DATA__.slug === slug) {
-            const initialContent = (window as any).__INITIAL_BLOG_DATA__.content || '';
-            const div = document.createElement('div');
-            div.innerHTML = initialContent;
-            const headings = div.querySelectorAll('h2');
-            return Array.from(headings).map((h, index) => {
-                const id = `heading-${index}`;
-                return { id, text: h.innerText };
-            });
+        if (typeof window !== 'undefined' && (window as any).__INITIAL_BLOG_DATA__) {
+            const initialSlug = (window as any).__INITIAL_BLOG_DATA__.slug;
+            if (initialSlug === cleanSlug || initialSlug === slug) {
+                const initialContent = (window as any).__INITIAL_BLOG_DATA__.content || '';
+                const div = document.createElement('div');
+                div.innerHTML = initialContent;
+                const headings = div.querySelectorAll('h2');
+                return Array.from(headings).map((h, index) => {
+                    const id = `heading-${index}`;
+                    return { id, text: h.innerText };
+                });
+            }
         }
         return [];
     });
@@ -93,7 +104,7 @@ const BlogTemplate = () => {
         blog
             ? {
                   pageType: "article" as const,
-                  canonical: `https://namandarshan.com/blog/${slug}`,
+                  canonical: `https://namandarshan.com/blog/${cleanSlug}`,
                   title: blog.title,
                   description: blog.seoDescription || blog.excerpt || blog.title,
                   image: blog.featuredImage ? (blog.featuredImage.startsWith('http') ? blog.featuredImage : `https://namandarshan.com${blog.featuredImage}`) : undefined,
@@ -116,7 +127,7 @@ const BlogTemplate = () => {
                   breadcrumbs: [
                       { name: "Home", url: "https://namandarshan.com/" },
                       { name: "Blog", url: "https://namandarshan.com/blog" },
-                      { name: blog.title, url: `https://namandarshan.com/blog/${slug}` },
+                      { name: blog.title, url: `https://namandarshan.com/blog/${cleanSlug}` },
                   ],
                   faqsVisible: Boolean(blog.faqs?.length),
                   faqs: blog.faqs || [],
@@ -125,14 +136,14 @@ const BlogTemplate = () => {
     );
 
     useEffect(() => {
-        if (!slug) return;
+        if (!cleanSlug) return;
         
         // If blog was already initialized from SSR, only fetch if slug changed
-        if (!blog || blog.slug !== slug) {
+        if (!blog || blog.slug !== cleanSlug) {
             setLoading(true);
             
             // Fetch current blog
-            fetch(getApiUrl(`/api/blogs/${slug}`))
+            fetch(getApiUrl(`/api/blogs/${cleanSlug}`))
                 .then(res => res.json())
                 .then(data => {
                     if (data.success) {
@@ -166,7 +177,7 @@ const BlogTemplate = () => {
             })
             .catch(err => console.error("Failed to fetch recent blogs:", err));
             
-    }, [slug]);
+    }, [cleanSlug]);
 
     const copyToClipboard = () => {
         navigator.clipboard.writeText(window.location.href);

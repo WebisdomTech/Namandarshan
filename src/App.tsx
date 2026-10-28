@@ -299,6 +299,8 @@ const AccommodationLanding = React.lazy(() => import("./pages/Accommodation/Acco
 const AccommodationDetails = React.lazy(() => import("./pages/Accommodation/AccommodationDetails"));
 const Occasions = React.lazy(() => import("./pages/Occasions"));
 const OccasionDetail = React.lazy(() => import("./pages/Occasions/OccasionDetail"));
+const DiwaliPujaIndia = React.lazy(() => import("./pages/DiwaliPuja/DiwaliPujaIndia"));
+const DiwaliPujaNRI = React.lazy(() => import("./pages/DiwaliPuja/DiwaliPujaNRI"));
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -409,6 +411,10 @@ const App = () => {
                                 <Route path="/kanwar-yatra-2026/stays/city/:city" element={<KanwarYatraStays />} />
                                 <Route path="/kanwar-yatra-2026/stays/:slug" element={<KanwarYatraStayDetails />} />
                                 <Route path="/" element={<Index />} />
+                                <Route path="/diwali-puja" element={<Navigate to="/puja/diwali-lakshmi-puja" replace />} />
+                                <Route path="/diwali-lakshmi-puja" element={<Navigate to="/puja/diwali-lakshmi-puja" replace />} />
+                                <Route path="/diwali-puja-for-nri" element={<Navigate to="/puja/diwali-puja-nri" replace />} />
+                                <Route path="/diwali-puja-nri" element={<Navigate to="/puja/diwali-puja-nri" replace />} />
                                 <Route path="/namandarshan-app" element={<EarlyAccess />} />
                                 <Route path="/app-early-access" element={<Navigate to="/namandarshan-app" replace />} />
                                 <Route
@@ -521,6 +527,10 @@ const App = () => {
                                   element={<AartiDetails />}
                                 ></Route>
                                 <Route path="/puja" element={<Puja />} />
+                                <Route path="/puja/diwali-lakshmi-puja" element={<DiwaliPujaIndia />} />
+                                <Route path="/puja/diwali-puja-nri" element={<DiwaliPujaNRI />} />
+                                <Route path="/puja/diwali-puja" element={<Navigate to="/puja/diwali-lakshmi-puja" replace />} />
+                                <Route path="/puja/diwali-puja-for-nri" element={<Navigate to="/puja/diwali-puja-nri" replace />} />
                                 <Route path="/puja/36" element={<Navigate to="/puja/shikharji-moksha-kalyanak-puja-online" replace />} />
                                 <Route path="/puja/:slug" element={<PujaDetails />} />
                                 <Route path="/puja/booking" element={<PujaBooking />} />
@@ -912,6 +922,7 @@ const App = () => {
                                   element={<VaidyanathJyotirlinga />}
                                 />
                                 <Route path="/blog/:slug" element={<BlogTemplate />} />
+                                <Route path="/blogs/:slug" element={<BlogTemplate />} />
                                 <Route path="/zodiac-signs" element={<ZodiacSigns />} />
                                 <Route
                                   path="/zodiac-signs/:slug"

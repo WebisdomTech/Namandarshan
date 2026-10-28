@@ -59,18 +59,24 @@ export const renderBlogsListing = async (
     if (rawData && rawData.success && Array.isArray(rawData.data)) {
       dynamicBlogsMapped = rawData.data
         .filter((b: any) => b && b.title && b.slug)
-        .map((b: any) => ({
-          title: b.title,
-          excerpt: b.excerpt,
-          image: b.featuredImage,
-          date: new Date(b.publishDate || b.createdAt).toLocaleDateString('en-IN', {
-            day: 'numeric',
-            month: 'long',
-            year: 'numeric',
-          }),
-          link: `/blog/${b.slug}`,
-          readTime: b.readTime,
-        }));
+        .map((b: any) => {
+          const cleanSlug = String(b.slug || "")
+            .replace(/^https?:\/\/[^/]+/i, "")
+            .replace(/^\/?blogs?\//i, "")
+            .replace(/^\/+|\/+$/g, "");
+          return {
+            title: b.title,
+            excerpt: b.excerpt,
+            image: b.featuredImage,
+            date: new Date(b.publishDate || b.createdAt).toLocaleDateString('en-IN', {
+              day: 'numeric',
+              month: 'long',
+              year: 'numeric',
+            }),
+            link: `/blog/${cleanSlug}`,
+            readTime: b.readTime,
+          };
+        });
     }
   } catch (err) {
     console.warn('API fetch error in blogs listing SSR:', err);
