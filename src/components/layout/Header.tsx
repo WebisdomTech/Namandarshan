@@ -118,7 +118,7 @@ const Header = () => {
             {/* Mobile Search Toggle */}
             <button
               onClick={() => setIsSearchOpen(!isSearchOpen)}
-              className="lg:hidden p-2 rounded-full hover:bg-secondary transition-colors"
+              className="lg:hidden p-2 text-stone-900 rounded-full hover:bg-secondary transition-colors"
             >
               <Search className="w-5 h-5" />
             </button>
@@ -147,7 +147,7 @@ const Header = () => {
               ) : isUserAuthenticated ? (
                 <>
                   <Link to="/my-trips">
-                    <Button variant="outline" size="sm" className="rounded-full gap-2">
+                    <Button variant="outline" size="sm" className="text-stone-900 rounded-full gap-2">
                       <User className="w-4 h-4" />
                       {user?.name || "My Account"}
                     </Button>
@@ -156,7 +156,7 @@ const Header = () => {
                     onClick={handleLogout}
                     variant="ghost"
                     size="icon"
-                    className="rounded-full hover:bg-red-100 hover:text-red-600"
+                    className="rounded-full text-stone-900 hover:bg-red-100 hover:text-red-600"
                     title="Logout"
                   >
                     <LogOut className="w-4 h-4" />
@@ -164,7 +164,7 @@ const Header = () => {
                 </>
               ) : (
                 <Link to={getLoginUrl(location)}>
-                  <Button variant="outline" size="sm" className="rounded-full gap-2">
+                  <Button variant="outline" size="sm" className="text-stone-900 rounded-full gap-2">
                     <User className="w-4 h-4" />
                     Login
                   </Button>
@@ -178,7 +178,7 @@ const Header = () => {
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               aria-label={isMenuOpen ? "Close menu" : "Open menu"}
               aria-expanded={isMenuOpen}
-              className="lg:hidden p-2 rounded-full hover:bg-secondary transition-colors"
+              className="lg:hidden p-2 rounded-full hover:bg-secondary text-stone-900 transition-colors"
             >
               {isMenuOpen ? <X className="w-5 h-5" aria-hidden="true" /> : <Menu className="w-5 h-5" aria-hidden="true" />}
             </button>
@@ -396,7 +396,6 @@ const Header = () => {
                   </Link>
                 );
               })}
-
 
 
               {/* Mobile Astro Links */}

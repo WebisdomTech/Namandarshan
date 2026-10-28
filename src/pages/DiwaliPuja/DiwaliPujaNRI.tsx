@@ -53,9 +53,12 @@ const DiwaliPujaNRI: React.FC = () => {
 
       <Header />
 
-      <main className="flex-grow pt-24 md:pt-28 pb-20 space-y-16 md:space-y-24">
+      <main 
+        className="flex-grow pb-20 space-y-16 md:space-y-24"
+        style={{ paddingTop: "var(--header-height, 164px)" }}
+      >
         {/* HERO SECTION FOR NRIS */}
-        <section className="relative overflow-hidden pt-6 pb-12 md:py-16 bg-gradient-to-b from-stone-900 via-stone-950 to-stone-950 border-b border-amber-500/20">
+        <section className="relative overflow-hidden pt-6 md:pt-8 pb-12 md:pb-16 bg-gradient-to-b from-stone-900 via-stone-950 to-stone-950 border-b border-amber-500/20">
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-amber-600/15 via-transparent to-transparent pointer-events-none" />
 
           <div className="container mx-auto px-4 relative z-10">

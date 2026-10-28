@@ -560,6 +560,13 @@
   }
 }
 
+/* Large Desktop initial --header-height estimate (TopBar ~36px + nav h-20 80px + secondary nav h-12 48px = 164px) */
+@media (min-width: 1024px) {
+  :root {
+    --header-height: 164px;
+  }
+}
+
 /* Hero Background Image Handling */
 .hero-bg-custom {
   background-size: cover;
