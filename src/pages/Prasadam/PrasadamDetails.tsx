@@ -8,6 +8,7 @@ import { MapPin, CheckCircle2, ShoppingBag, Loader2, ChevronRight, ShoppingCart,
 import { Button } from "@/components/ui/button";
 import { useState, useEffect } from "react";
 import { Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
 import { Link } from "react-router-dom";
 import PrasadamCard from "./components/PrasadamCard";
 import {
@@ -30,6 +31,7 @@ import { useAuth } from "@/context/AuthContext";
 import { getLoginUrl } from "@/utils/authRouting";
 import { useCart } from "@/context/CartContext";
 import { usePageSchema } from "@/seo/schema/PageSchemaContext";
+import { isValidPhoneNumber, isValidEmail } from "@/utils/validation";
 
 
 
@@ -217,6 +219,28 @@ const PrasadamDetails = () => {
   const [pageLoading, setPageLoading] = useState(true);
   const [loginPopUp, setLoginPopUp] = useState(false);
 
+  const [formData, setFormData] = useState({
+    name: "",
+    mobile: "",
+    email: "",
+    whatsapp: "",
+  });
+
+  useEffect(() => {
+    if (user) {
+      setFormData((prev) => ({
+        ...prev,
+        name: user.name || prev.name,
+        email: user.email || prev.email,
+        mobile: user.mobile || (user as any).phone || prev.mobile,
+      }));
+    }
+  }, [user]);
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setFormData((prev) => ({ ...prev, [e.target.id]: e.target.value }));
+  };
+
   useEffect(() => {
     if (slug === "the-most-traditional-and-sacred-offering-is-the-neelkanth-maha-prasad-dry-fruit-mishri--panchamrit-and-bael-patra-wood-apple-leaves-prasadam") {
       navigate("/prasadam/shree-neelkanth-mahadev-temple-bhang-prasad", { replace: true });
@@ -303,6 +327,41 @@ const PrasadamDetails = () => {
   const basePrice = isYadadri ? 3999 : 501;
 
   const handleAddToCart = () => {
+    if (!formData.name.trim()) {
+      toast.error("Please enter your full name.");
+      return;
+    }
+    if (!isValidPhoneNumber(formData.mobile, true)) {
+      toast.error("Please enter a valid mobile number (7-15 digits).");
+      return;
+    }
+    if (!isValidEmail(formData.email, false)) {
+      toast.error("Please enter a valid email address.");
+      return;
+    }
+
+    if (formData.name || formData.email || formData.mobile) {
+      fetch(getApiUrl("/api/crm/leads/public"), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          leadInformation: {
+            name: formData.name.trim() || "Unknown",
+            email: formData.email.trim(),
+            source: "website",
+          },
+          contactDetails: {
+            mobile: formData.mobile.trim() || "Unknown",
+          },
+          templeAndDate: {
+            temple: prasadam?.templeName || "Unknown",
+            serviceType: "prasadam",
+          },
+          intent: "add_to_cart",
+        }),
+      }).catch((err) => console.error("Lead submission failed", err));
+    }
+
     addToCart({
       id: prasadam.id || prasadam._id,
       title: prasadam.title,
@@ -318,6 +377,41 @@ const PrasadamDetails = () => {
   };
 
   const handleOrderNow = () => {
+    if (!formData.name.trim()) {
+      toast.error("Please enter your full name.");
+      return;
+    }
+    if (!isValidPhoneNumber(formData.mobile, true)) {
+      toast.error("Please enter a valid mobile number (7-15 digits).");
+      return;
+    }
+    if (!isValidEmail(formData.email, false)) {
+      toast.error("Please enter a valid email address.");
+      return;
+    }
+
+    if (formData.name || formData.email || formData.mobile) {
+      fetch(getApiUrl("/api/crm/leads/public"), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          leadInformation: {
+            name: formData.name.trim() || "Unknown",
+            email: formData.email.trim(),
+            source: "website",
+          },
+          contactDetails: {
+            mobile: formData.mobile.trim() || "Unknown",
+          },
+          templeAndDate: {
+            temple: prasadam?.templeName || "Unknown",
+            serviceType: "prasadam",
+          },
+          intent: "buy_now",
+        }),
+      }).catch((err) => console.error("Lead submission failed", err));
+    }
+
     navigate("/checkout", {
       state: {
         buyNowItem: {
@@ -327,6 +421,13 @@ const PrasadamDetails = () => {
           image: prasadam.image,
           price: basePrice,
           quantity,
+        },
+        formData: {
+          ...formData,
+          name: formData.name.trim(),
+          mobile: formData.mobile.trim(),
+          email: formData.email.trim(),
+          whatsapp: formData.whatsapp || formData.mobile.trim(),
         },
       },
     });
@@ -473,7 +574,7 @@ const PrasadamDetails = () => {
               )}
             </div>
 
-            {/* Right Column: Add to Cart / Buy Now */}
+            {/* Right Column: Form & Add to Cart / Buy Now */}
             <div className="lg:sticky lg:top-32 h-fit">
               <div className="bg-orange-50/30 rounded-3xl border border-orange-100 overflow-hidden shadow-xl">
                 {/* Header */}
@@ -501,15 +602,48 @@ const PrasadamDetails = () => {
                     </div>
                   </div>
 
-                  {/* Pricing Summary */}
-                  {/* <div className="pt-4 border-t border-stone-100 flex items-center justify-between">
-                    <span className="text-sm font-semibold text-stone-600">
-                      Total Payable ({quantity} box{quantity > 1 ? "es" : ""}):
-                    </span>
-                    <span className="text-2xl font-extrabold text-stone-900">
-                      ₹{(basePrice * quantity).toLocaleString("en-IN")}
-                    </span>
-                  </div> */}
+                  {/* Full Name */}
+                  <div className="space-y-2">
+                    <Label htmlFor="name" className="text-stone-700 font-bold text-xs uppercase tracking-wider">
+                      Full Name *
+                    </Label>
+                    <Input
+                      id="name"
+                      value={formData.name}
+                      onChange={handleInputChange}
+                      className="h-12 rounded-xl bg-stone-50/50 border-stone-200 focus-visible:ring-orange-500 focus-visible:border-orange-500"
+                      placeholder="Enter your full name"
+                    />
+                  </div>
+
+                  {/* Email Address */}
+                  <div className="space-y-2">
+                    <Label htmlFor="email" className="text-stone-700 font-bold text-xs uppercase tracking-wider">
+                      Email Address (Optional)
+                    </Label>
+                    <Input
+                      id="email"
+                      type="email"
+                      value={formData.email}
+                      onChange={handleInputChange}
+                      className="h-12 rounded-xl bg-stone-50/50 border-stone-200 focus-visible:ring-orange-500 focus-visible:border-orange-500"
+                      placeholder="Enter your email address"
+                    />
+                  </div>
+
+                  {/* Mobile Number */}
+                  <div className="space-y-2">
+                    <Label htmlFor="mobile" className="text-stone-700 font-bold text-xs uppercase tracking-wider">
+                      Mobile Number *
+                    </Label>
+                    <Input
+                      id="mobile"
+                      value={formData.mobile}
+                      onChange={handleInputChange}
+                      className="h-12 rounded-xl bg-stone-50/50 border-stone-200 focus-visible:ring-orange-500 focus-visible:border-orange-500"
+                      placeholder="+91 98765 43210"
+                    />
+                  </div>
 
                   <div className="pt-2 grid grid-cols-2 gap-4">
                     <Button
@@ -526,7 +660,7 @@ const PrasadamDetails = () => {
                       className="h-14 rounded-xl font-bold bg-orange-600 text-white hover:bg-orange-700 transition-colors shadow-lg shadow-orange-200 w-full flex justify-center items-center gap-2 text-sm"
                     >
                       <ShoppingBag className="w-4 h-4" />
-                      Order Now
+                      Buy Now
                     </Button>
                   </div>
 
@@ -561,7 +695,7 @@ const PrasadamDetails = () => {
               Devotee Experiences
             </h2>
             <div className="grid md:grid-cols-2 gap-6">
-              {prasadam.reviews.map((review, idx) => (
+              {prasadam.reviews.map((review: any, idx: number) => (
                 <div
                   key={idx}
                   className="bg-stone-50 p-6 rounded-3xl border border-stone-100"
@@ -609,7 +743,7 @@ const PrasadamDetails = () => {
               Common Questions About {prasadam.title}
             </h2>
             <Accordion type="single" collapsible className="w-full">
-              {prasadam.faqs.map((faq, idx) => (
+              {prasadam.faqs.map((faq: any, idx: number) => (
                 <AccordionItem
                   key={idx}
                   value={`item-${idx}`}
