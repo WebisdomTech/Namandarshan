@@ -86,11 +86,6 @@
       "statusCode": 301
     },
     {
-      "source": "/darshan/goa-gajah--the-mysticalelephant-cave-ofbali-vipdarshan",
-      "destination": "/darshan/goa-gajah-the-mystical-elephant-cave-of-bali-vipdarshan",
-      "statusCode": 301
-    },
-    {
       "source": "/darshan/badrinath-temple-vipdarshan",
       "destination": "/darshan/badrinath-temple-darshan-vipdarshan",
       "statusCode": 301
@@ -1149,7 +1144,7 @@
     },
     {
       "source": "/dwarkadhish-darshan",
-      "destination": "/temples/dwarkadhish-darshan-vipdarshan",
+      "destination": "/darshan/dwarkadhish-darshan-vipdarshan",
       "statusCode": 301
     },
     {
@@ -1499,7 +1494,7 @@
     },
     {
       "source": "/tour/trimbakeshwar-jyotirlinga",
-      "destination": "/temples/trimbakeshwar-jyotirlinga",
+      "destination": "/temples/trimbakeshwar-jyotirlinga-temple",
       "statusCode": 301
     },
     {

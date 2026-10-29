@@ -4,6 +4,9 @@ import { renderDocument } from './ssr/shell';
 import { SSR_CACHE_HEADERS } from './ssr/data';
 import { ssrDarshans } from './ssr/data/darshanFallbacks';
 import { DARSHAN_REDIRECTS } from './ssr/data/darshanRedirects';
+import { DARSHAN_ASSISTANCE_REDIRECTS } from './ssr/data/darshanAssistanceRedirects';
+import { LEGACY_404_REDIRECTS } from './ssr/data/legacyRedirects';
+import VALID_ROUTES from './ssr/data/validRoutes.json';
 import { getBaseTempleName, getDarshanSeoDescription, getDarshanSeoTitle } from './ssr/slug';
 import { isApprovedRobotsRoute } from './ssr/robots';
 import {
@@ -12,6 +15,15 @@ import {
     stripTrailingSlash,
     trimSegmentDashes,
 } from './ssr/path';
+
+// Param-free React Router paths (from scripts/generate-routes.js). A static page such as
+// /blog/omkareshwar-jyotirlinga sits under an SSR `/:slug` prefix but has no CMS record, so
+// an SSR "not found" must fall through to the SPA instead of returning a hard 404.
+const STATIC_SPA_PATHS = new Set(
+    (VALID_ROUTES as string[])
+        .filter(r => r.startsWith('^') && r.endsWith('$') && /^[A-Za-z0-9_/-]*$/.test(r.slice(1, -1)))
+        .map(r => r.slice(1, -1))
+);
 
 export const config = {
     // Use a simple catch-all matcher that path-to-regexp won't choke on.
@@ -72,8 +84,7 @@ export default async function middleware(request: Request) {
         '/darshan/jagannath-temple-vipdarshan': '/darshan/jagannath-puri-temple-darshan-vipdarshan',
         '/darshan/meenakshi-amman-vipdarshan': '/darshan/meenakshi-amman-darshan-vipdarshan',
         '/darshan/somnath-darshan': '/darshan/somnath-jyotirlinga-darshan-vipdarshan',
-        // 1. Goa Gajah legacy typo
-        '/darshan/goa-gajah--the-mysticalelephant-cave-ofbali-vipdarshan': '/darshan/goa-gajah-the-mystical-elephant-cave-of-bali-vipdarshan',
+        // 1. (removed) Goa Gajah: the "typo" slug is the live API record and sitemap URL
         // 2. Badrinath Temple VIP
         '/darshan/badrinath-temple-vipdarshan': '/darshan/badrinath-temple-darshan-vipdarshan',
         // 3. Mahapuja at Bhimashankar (trailing slash & slashless)
@@ -97,7 +108,7 @@ export default async function middleware(request: Request) {
         '/darshan/dwarkadhish-darshan-assistance': '/darshan/dwarkadhish-darshan-vipdarshan',
     };
 
-    const target301 = EXACT_301_REDIRECTS[url.pathname] || EXACT_301_REDIRECTS[path];
+    const target301 = EXACT_301_REDIRECTS[url.pathname] || EXACT_301_REDIRECTS[path] || LEGACY_404_REDIRECTS[path];
     if (target301) {
         const dest = new URL(`https://namandarshan.com${target301}`);
         dest.search = url.search;
@@ -105,7 +116,7 @@ export default async function middleware(request: Request) {
     }
 
     if (path.startsWith('/darshan/')) {
-        const targetVip = DARSHAN_REDIRECTS[path];
+        const targetVip = DARSHAN_REDIRECTS[path] || DARSHAN_ASSISTANCE_REDIRECTS[path];
         if (targetVip) {
             const dest = new URL(`https://namandarshan.com${targetVip}`);
             dest.search = url.search;
@@ -145,7 +156,7 @@ export default async function middleware(request: Request) {
                     return new Response(renderDocument(result as any), { status: 200, headers });
                 }
                 return new Response(renderDocument(result as any), { status: 200, headers: SSR_CACHE_HEADERS });
-            } else if (result && 'status' in result && result.status === 404) {
+            } else if (result && 'status' in result && result.status === 404 && !STATIC_SPA_PATHS.has(path)) {
                 // If the SSR renderer explicitly returns a 404 status, the dynamic route
                 // was confirmed not found by the API. We must return a strict 404.
                 try {

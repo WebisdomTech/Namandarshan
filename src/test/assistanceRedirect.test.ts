@@ -77,7 +77,8 @@ describe('Dwarkadhish assistance → VIP Darshan 301 redirect', () => {
   });
 
   it('does not redirect unrelated darshan assistance pages', async () => {
-    const res = await run('/darshan/guruvayur-temple-darshan-assistance');
+    // Audited duplicates are redirected explicitly; any other assistance slug must pass through.
+    const res = await run('/darshan/unaudited-example-temple-darshan-assistance');
     expect(res.status).not.toBe(301);
     expect(res.headers.get('location')).toBeNull();
   });
