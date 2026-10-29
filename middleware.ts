@@ -93,6 +93,8 @@ export default async function middleware(request: Request) {
         '/travel-category/belur-math': '/temples/belur-math-temple',
         // 10. Vaishno Devi Temple
         '/travel/vaishno-devi-temple': '/temples/vaishno-devi-temple',
+        // 12. Retired Dwarkadhish assistance page (mirrors vercel.json so it redirects in 1 hop)
+        '/darshan/dwarkadhish-darshan-assistance': '/darshan/dwarkadhish-darshan-vipdarshan',
     };
 
     const target301 = EXACT_301_REDIRECTS[url.pathname] || EXACT_301_REDIRECTS[path];
