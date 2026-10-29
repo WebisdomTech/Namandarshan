@@ -502,14 +502,14 @@ const PrasadamDetails = () => {
                   </div>
 
                   {/* Pricing Summary */}
-                  <div className="pt-4 border-t border-stone-100 flex items-center justify-between">
+                  {/* <div className="pt-4 border-t border-stone-100 flex items-center justify-between">
                     <span className="text-sm font-semibold text-stone-600">
                       Total Payable ({quantity} box{quantity > 1 ? "es" : ""}):
                     </span>
                     <span className="text-2xl font-extrabold text-stone-900">
                       ₹{(basePrice * quantity).toLocaleString("en-IN")}
                     </span>
-                  </div>
+                  </div> */}
 
                   <div className="pt-2 grid grid-cols-2 gap-4">
                     <Button
