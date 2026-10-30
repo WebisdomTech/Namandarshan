@@ -91,6 +91,22 @@ export const ENTRY_CSS: string = ${JSON.stringify(entryCss || '/assets/index.css
   } catch (err) {
     console.warn('[sync-bundle-assets] Note: Could not copy fallback.html:', err.message);
   }
+
+  // 5. Ensure root-level rss.xml is synced to public/ and dist/
+  const rootRss = path.join(ROOT, 'rss.xml');
+  const publicRss = path.join(ROOT, 'public', 'rss.xml');
+  const distRss = path.join(DIST, 'rss.xml');
+  if (fs.existsSync(rootRss)) {
+    try {
+      fs.copyFileSync(rootRss, publicRss);
+      if (fs.existsSync(DIST)) {
+        fs.copyFileSync(rootRss, distRss);
+      }
+      console.log('[sync-bundle-assets] Synced rss.xml to public and dist');
+    } catch (err) {
+      console.warn('[sync-bundle-assets] Note: Could not sync rss.xml:', err.message);
+    }
+  }
 }
 
 syncBundleAssets();
