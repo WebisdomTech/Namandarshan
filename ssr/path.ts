@@ -36,4 +36,4 @@ export const isNumericIdPath = (pathname: string): boolean => /\/\d+\/?$/.test(p
 
 /** The absolute canonical URL for an already-normalised path. */
 export const canonicalUrlFor = (normalizedPath: string): string =>
-  `https://namandarshan.com${normalizedPath === '' ? '/' : normalizedPath}`;
+  `https://namandarshan.com${normalizedPath === '' || normalizedPath === '/' ? '' : normalizedPath}`;

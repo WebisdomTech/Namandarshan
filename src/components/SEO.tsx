@@ -36,7 +36,7 @@ const SEO = ({
     // The actual <link rel="canonical"> is now injected via Vercel Edge Middleware
     const getCanonicalUrl = (): string | null => {
         let path = location.pathname;
-        if (!path) return 'https://namandarshan.com/';
+        if (!path) return 'https://namandarshan.com';
 
         // Clean leading/trailing dashes from path segments only (not within slug)
         path = path.split('/').map(segment => {
@@ -54,7 +54,7 @@ const SEO = ({
             cleanPath = cleanPath.slice(0, -1);
         }
 
-        return `https://namandarshan.com${cleanPath === '' ? '/' : cleanPath}`;
+        return `https://namandarshan.com${cleanPath === '' || cleanPath === '/' ? '' : cleanPath}`;
     };
 
     // Ignore the `url` prop and always enforce self-canonicalization unless `canonical` is explicitly provided
@@ -63,7 +63,9 @@ const SEO = ({
         if (!canonicalUrl.startsWith('http')) {
             canonicalUrl = `https://namandarshan.com${canonicalUrl.startsWith('/') ? '' : '/'}${canonicalUrl}`;
         }
-        if (canonicalUrl !== 'https://namandarshan.com/' && canonicalUrl.endsWith('/')) {
+        if (canonicalUrl === 'https://namandarshan.com/') {
+            canonicalUrl = 'https://namandarshan.com';
+        } else if (canonicalUrl.endsWith('/')) {
             canonicalUrl = canonicalUrl.slice(0, -1);
         }
     }
@@ -102,14 +104,14 @@ const SEO = ({
 
             {/* Open Graph / Facebook */}
             <meta property="og:type" content="website" />
-            <meta property="og:url" content={canonicalUrl || 'https://namandarshan.com/'} />
+            <meta property="og:url" content={canonicalUrl || 'https://namandarshan.com'} />
             <meta property="og:title" content={fullTitle} />
             <meta property="og:description" content={metaDescription} />
             <meta property="og:image" content={image} />
 
             {/* Twitter */}
             <meta property="twitter:card" content="summary_large_image" />
-            <meta property="twitter:url" content={canonicalUrl || 'https://namandarshan.com/'} />
+            <meta property="twitter:url" content={canonicalUrl || 'https://namandarshan.com'} />
             <meta property="twitter:title" content={fullTitle} />
             <meta property="twitter:description" content={metaDescription} />
             <meta property="twitter:image" content={image} />

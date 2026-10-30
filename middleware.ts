@@ -82,6 +82,7 @@ export default async function middleware(request: Request) {
         '/prasadam/sri-peddamma-thalli-prasad-prasadam': '/prasadam/sri-peddamma-thalli-prasad--prasadam',
         '/darshan/jagannath-temple-vipdarshan/': '/darshan/jagannath-puri-temple-darshan-vipdarshan',
         '/darshan/jagannath-temple-vipdarshan': '/darshan/jagannath-puri-temple-darshan-vipdarshan',
+        '/darshan/jagannath-temple-darshan-vipdarshan': '/darshan/jagannath-puri-temple-darshan-vipdarshan',
         '/darshan/meenakshi-amman-vipdarshan': '/darshan/meenakshi-amman-darshan-vipdarshan',
         '/darshan/somnath-darshan': '/darshan/somnath-jyotirlinga-darshan-vipdarshan',
         // 1. (removed) Goa Gajah: the "typo" slug is the live API record and sitemap URL
