@@ -33,7 +33,9 @@ frontend:
         - npm test
         # generate-routes.js → vite build → sync-bundle-assets.mjs (see package.json)
         - npm run build
-        # Prerender public routes into dist/__ssg (reads the public API; no secrets used)
+        # Prerender public routes into dist/__ssg (reads the public API). Set SSG_BUILD_TOKEN
+        # (Console env var, no VITE_ prefix) to the API server's value, or the API's per-IP
+        # rate limit stretches this step past the build timeout.
         - npm run prerender:ssg
         # Sitemaps from the verified route inventory (overwrites the copies from public/)
         - npm run sitemaps:generate
