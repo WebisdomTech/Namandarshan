@@ -19,7 +19,7 @@
 # Build-time env vars (VITE_*) are read from Amplify Console → Environment variables
 # and inlined by Vite. Never put values in this file.
 version: 1
-frontend:even no
+frontend:
   phases:
     preBuild:
       commands:
