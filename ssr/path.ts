@@ -34,6 +34,30 @@ export const normalizeRequestPath = (pathname: string): string =>
 /** Legacy numeric-id paths (e.g. /temples/50) are left un-canonicalised. */
 export const isNumericIdPath = (pathname: string): boolean => /\/\d+\/?$/.test(pathname);
 
+/**
+ * Alias routes that render the same page as another route (see src/App.tsx). Each
+ * alias declares the primary URL — the one listed in the sitemaps — as canonical,
+ * instead of every alias claiming to be canonical itself. Keep in sync with
+ * CANONICAL_ALIASES in src/components/SEO.tsx.
+ */
+export const CANONICAL_ALIASES: Record<string, string> = {
+  '/ai-kundli': '/ai-kundali',
+  '/AIkundali': '/ai-kundali',
+  '/hindu-calendar': '/aaj-ki-tithi',
+  '/naman-calendar': '/aaj-ki-tithi',
+  '/app-early-access': '/namandarshan-app',
+  '/blog/shirdi-yatra': '/shirdi-yatra',
+  '/puja/shiv-rudrabhishek-puja': '/puja/shiv-rudrabhishek',
+  // Static-JSON blog keys that duplicate a listed blog URL (same title, description and body).
+  '/blog/index': '/blog',
+  '/blog/mathurahurangablog': '/blog/mathura-janmabhoomi-huranga-2026-darshan-guide',
+  '/blog/legend-of-kedarnath': '/blogs/legend-of-kedarnath',
+  '/festivals': '/occasions',
+  '/occasion': '/occasions',
+};
+
 /** The absolute canonical URL for an already-normalised path. */
-export const canonicalUrlFor = (normalizedPath: string): string =>
-  `https://namandarshan.com${normalizedPath === '' || normalizedPath === '/' ? '' : normalizedPath}`;
+export const canonicalUrlFor = (normalizedPath: string): string => {
+  const path = CANONICAL_ALIASES[normalizedPath] ?? normalizedPath;
+  return `https://namandarshan.com${path === '' || path === '/' ? '' : path}`;
+};

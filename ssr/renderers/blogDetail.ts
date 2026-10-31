@@ -120,12 +120,20 @@ export const renderBlogDetail = async (
   // 2. Fallback to static blog content dictionary if dynamic API returned 404
   if (!blog && (staticBlogContents as any)[slug]) {
     const staticData = (staticBlogContents as any)[slug];
+    // Some entries carry the template placeholders "Blog" / "Blog Description" instead of
+    // real SEO fields; treat those as unset so the title and content are used instead.
+    const placeholder = (v: unknown) => (typeof v === 'string' && /^blog( description)?$/i.test(v.trim()) ? undefined : v);
     blog = {
       title: staticData.title,
       slug,
       content: staticData.content,
-      seoTitle: staticData.seoTitle,
-      seoDescription: staticData.seoDescription,
+      seoTitle: placeholder(staticData.seoTitle) as string | undefined,
+      seoDescription: placeholder(staticData.seoDescription) as string | undefined,
+      // Only feeds the meta description fallback below: the first real paragraph (the
+      // content opens with table-of-contents markup).
+      excerpt: ([...String(staticData.content).matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)]
+        .map((m) => stripHtmlToText(m[1]).trim())
+        .find((t) => t.length > 60) || '').slice(0, 160),
       author: 'Naman Darshan Team',
       publishDate: '2026-02-01',
       readTime: '10 min read',

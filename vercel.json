@@ -623,6 +623,76 @@
       "statusCode": 301
     },
     {
+      "source": "/blog/legend-of-kedarnath",
+      "destination": "/blogs/legend-of-kedarnath",
+      "statusCode": 301
+    },
+    {
+      "source": "/ai-kundli",
+      "destination": "/ai-kundali",
+      "statusCode": 301
+    },
+    {
+      "source": "/AIkundali",
+      "destination": "/ai-kundali",
+      "statusCode": 301
+    },
+    {
+      "source": "/hindu-calendar",
+      "destination": "/aaj-ki-tithi",
+      "statusCode": 301
+    },
+    {
+      "source": "/naman-calendar",
+      "destination": "/aaj-ki-tithi",
+      "statusCode": 301
+    },
+    {
+      "source": "/app-early-access",
+      "destination": "/namandarshan-app",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/shirdi-yatra",
+      "destination": "/shirdi-yatra",
+      "statusCode": 301
+    },
+    {
+      "source": "/puja/shiv-rudrabhishek-puja",
+      "destination": "/puja/shiv-rudrabhishek",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/index",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/mathurahurangablog",
+      "destination": "/blog/mathura-janmabhoomi-huranga-2026-darshan-guide",
+      "statusCode": 301
+    },
+    {
+      "source": "/festivals",
+      "destination": "/occasions",
+      "statusCode": 301
+    },
+    {
+      "source": "/festivals/:slug",
+      "destination": "/occasions/:slug",
+      "statusCode": 301
+    },
+    {
+      "source": "/occasion",
+      "destination": "/occasions",
+      "statusCode": 301
+    },
+    {
+      "source": "/occasion/:slug",
+      "destination": "/occasions/:slug",
+      "statusCode": 301
+    },
+    {
       "source": "/darshan/dwarkadhish-darshan-assistance",
       "destination": "/darshan/dwarkadhish-darshan-vipdarshan",
       "statusCode": 301

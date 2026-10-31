@@ -1,8 +1,10 @@
 // Generates AWS Amplify Hosting custom rules (rewrites & redirects) from the
 // Vercel configuration that production currently runs on.
 //
-// Usage: node scripts/gen-amplify-rules.cjs [outFile]
+// Usage: node scripts/gen-amplify-rules.cjs [outFile] [ssgManifest]
 //   outFile defaults to amplify-custom-rules.json in the project root.
+//   ssgManifest defaults to dist/__ssg/manifest.json (written by scripts/prerender-ssg.mjs);
+//   without it the prerendered-page rewrites (step 6) are left out.
 //   Apply the result in Amplify Console → Hosting → Rewrites and redirects, then
 //   check it with scripts/validate-amplify-rules.cjs.
 //
@@ -14,12 +16,15 @@
 //                                       LEGACY_404_REDIRECTS, DARSHAN_* maps)
 //   4. vercel.json rewrites to /api/gone (410) -> Amplify 404
 //   5. /login/ -> /login
-//   6. SPA fallback (everything without a file extension -> /index.html)
+//   6. prerendered pages: /<path> -> /__ssg/<path>.html (200), plus /<path>/ -> /<path> (301);
+//      routes the renderer confirmed missing -> 404
+//   7. SPA fallback (everything without a file extension -> /index.html)
 const fs = require('fs');
 const path = require('path');
 
 const repoRoot = path.resolve(__dirname, '..');
 const outFile = path.resolve(process.argv[2] || path.join(repoRoot, 'amplify-custom-rules.json'));
+const ssgManifestFile = path.resolve(process.argv[3] || path.join(repoRoot, 'dist', '__ssg', 'manifest.json'));
 const ts = require('typescript');
 const read = (p) => fs.readFileSync(path.join(repoRoot, p), 'utf8');
 
@@ -87,11 +92,13 @@ const add = (source, target, status, origin) => {
   rules.push(rule);
   bySource.set(source, { target, origin });
 };
-// A literal (param-free) redirect also gets its trailing-slash twin: on Vercel,
-// middleware stripped the slash and then redirected, so `/foo/` reached the same target.
+// A redirect also gets its trailing-slash twin: on Vercel, middleware stripped the
+// slash and then redirected (and path matching ignored it), so `/foo/` reached the same target.
 const addRedirect = (source, target, origin) => {
   add(source, target, '301', origin);
-  if (!/[<>]/.test(source) && source !== '/') {
+  // Placeholder sources get one too (`/festivals/<slug>/`); a trailing <*> already
+  // matches the slash.
+  if (!source.endsWith('<*>') && source !== '/') {
     const twin = source.endsWith('/') ? source.slice(0, -1) : `${source}/`;
     // An explicitly configured source always beats a generated twin.
     if (twin !== target && !explicitSources.has(twin)) add(twin, target, '301', `${origin} (slash variant)`);
@@ -114,8 +121,10 @@ const tables = [
 for (const r of vercel.redirects) explicitSources.add(toAmplifyPath(r.source));
 for (const [, table] of tables) for (const src of Object.keys(table)) explicitSources.add(src);
 
-// 1. www -> apex
-add('https://www.namandarshan.com/<*>', 'https://namandarshan.com/<*>', '301', 'middleware.ts www redirect');
+// 1. www -> apex. Amplify ignores domain sources that carry a path (such as
+// https://www.namandarshan.com/<*>) without reporting an error; a domain-only source
+// redirects every path, which Amplify appends to the target automatically.
+add('https://www.namandarshan.com', 'https://namandarshan.com', '301', 'middleware.ts www redirect');
 
 // 2. vercel.json redirects
 for (const r of vercel.redirects) {
@@ -156,8 +165,42 @@ for (const r of rules) {
   if (t !== r.target) { collapsed.push(`${r.source}: ${r.target} -> ${t}`); r.target = t; }
 }
 
-// 5. SPA fallback last
+// 6. Prerendered pages. The SPA fallback below would otherwise answer these paths with
+// the bare shell. Each route gets an explicit rewrite to its file, so a route that was
+// not prerendered (new content since the build, API failure) still reaches the SPA.
+let ssgRoutes = 0, ssgNotFound = 0;
+// Param-free React Router paths: an SSR "not found" for one of these falls through to the SPA
+// (middleware.ts STATIC_SPA_PATHS), so it must not become a 404 rule.
+const STATIC_SPA_PATHS = new Set(JSON.parse(read('ssr/data/validRoutes.json'))
+  .filter((r) => r.startsWith('^') && r.endsWith('$') && /^[A-Za-z0-9_/-]*$/.test(r.slice(1, -1)))
+  .map((r) => r.slice(1, -1)));
+if (fs.existsSync(ssgManifestFile)) {
+  const manifest = JSON.parse(fs.readFileSync(ssgManifestFile, 'utf8'));
+  for (const r of manifest.routes) {
+    if (bySource.has(r.path)) { skipped.push({ source: r.path, target: r.file, origin: 'ssg', reason: 'source already has a rule' }); continue; }
+    add(r.path, r.file, '200', 'prerendered page (scripts/prerender-ssg.mjs)');
+    // Unicode slugs: the manifest holds the percent-encoded path. Whether Amplify matches
+    // sources against the encoded or the decoded request path is not documented, so both
+    // spellings get the rewrite.
+    if (r.path.includes('%')) {
+      const decoded = decodeURIComponent(r.path);
+      if (decoded !== r.path && !/\s/.test(decoded)) add(decoded, r.file, '200', 'prerendered page (decoded spelling)');
+    }
+    // middleware.ts redirected slash-terminated URLs to the slashless canonical.
+    if (r.path !== '/' && !explicitSources.has(`${r.path}/`)) add(`${r.path}/`, r.path, '301', 'prerendered page (slash variant)');
+    ssgRoutes++;
+  }
+  // Routes the renderer confirmed missing (API 404). middleware.ts answered these with a
+  // real 404; without a rule Amplify would serve the SPA shell with 200 (a soft 404).
+  for (const p of manifest.notFound) {
+    if (!bySource.has(p) && !STATIC_SPA_PATHS.has(p)) { add(p, GONE.target, '404', 'prerender: renderer 404'); ssgNotFound++; }
+  }
+} else {
+  console.warn(`[gen-amplify-rules] ${ssgManifestFile} not found; prerendered-page rewrites omitted (run npm run build && npm run prerender:ssg).`);
+}
+
+// 7. SPA fallback last
 add(SPA_FALLBACK_SOURCE, '/index.html', '200', 'SPA fallback');
 
 fs.writeFileSync(outFile, JSON.stringify(rules, null, 2) + '\n');
-console.log(JSON.stringify({ total: rules.length, tableCounts, vercelRedirects: vercel.redirects.length, skipped, collapsed }, null, 2));
+console.log(JSON.stringify({ total: rules.length, ssgRoutes, ssgNotFound, tableCounts, vercelRedirects: vercel.redirects.length, skipped, collapsed }, null, 2));

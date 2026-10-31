@@ -1,4 +1,5 @@
 import Header from "@/components/layout/Header";
+import SEO from "@/components/SEO";
 import Footer from "@/components/layout/Footer";
 import { Link } from "react-router-dom";
 import { ChevronRight } from "lucide-react";
@@ -29,6 +30,10 @@ const ShirdiPromisesBlog = () => {
 
     return (
         <div className="min-h-screen bg-slate-50">
+            <SEO
+                title="Shirdi Sai Baba’s 11 Promises (11 Vachan)"
+                description="Read about Shirdi Sai Baba’s 11 Promises (11 Vachan) on Naman Darshan."
+            />
             <Header />
             <main className="pt-36 md:pt-48 lg:pt-52 pb-16">
                 <div className="container mx-auto px-4">

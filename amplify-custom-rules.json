@@ -1,7 +1,7 @@
 [
   {
-    "source": "https://www.namandarshan.com/<*>",
-    "target": "https://namandarshan.com/<*>",
+    "source": "https://www.namandarshan.com",
+    "target": "https://namandarshan.com",
     "status": "301"
   },
   {
@@ -760,6 +760,146 @@
     "status": "301"
   },
   {
+    "source": "/blog/legend-of-kedarnath",
+    "target": "/blogs/legend-of-kedarnath",
+    "status": "301"
+  },
+  {
+    "source": "/blog/legend-of-kedarnath/",
+    "target": "/blogs/legend-of-kedarnath",
+    "status": "301"
+  },
+  {
+    "source": "/ai-kundli",
+    "target": "/ai-kundali",
+    "status": "301"
+  },
+  {
+    "source": "/ai-kundli/",
+    "target": "/ai-kundali",
+    "status": "301"
+  },
+  {
+    "source": "/AIkundali",
+    "target": "/ai-kundali",
+    "status": "301"
+  },
+  {
+    "source": "/AIkundali/",
+    "target": "/ai-kundali",
+    "status": "301"
+  },
+  {
+    "source": "/hindu-calendar",
+    "target": "/aaj-ki-tithi",
+    "status": "301"
+  },
+  {
+    "source": "/hindu-calendar/",
+    "target": "/aaj-ki-tithi",
+    "status": "301"
+  },
+  {
+    "source": "/naman-calendar",
+    "target": "/aaj-ki-tithi",
+    "status": "301"
+  },
+  {
+    "source": "/naman-calendar/",
+    "target": "/aaj-ki-tithi",
+    "status": "301"
+  },
+  {
+    "source": "/app-early-access",
+    "target": "/namandarshan-app",
+    "status": "301"
+  },
+  {
+    "source": "/app-early-access/",
+    "target": "/namandarshan-app",
+    "status": "301"
+  },
+  {
+    "source": "/blog/shirdi-yatra",
+    "target": "/shirdi-yatra",
+    "status": "301"
+  },
+  {
+    "source": "/blog/shirdi-yatra/",
+    "target": "/shirdi-yatra",
+    "status": "301"
+  },
+  {
+    "source": "/puja/shiv-rudrabhishek-puja",
+    "target": "/puja/shiv-rudrabhishek",
+    "status": "301"
+  },
+  {
+    "source": "/puja/shiv-rudrabhishek-puja/",
+    "target": "/puja/shiv-rudrabhishek",
+    "status": "301"
+  },
+  {
+    "source": "/blog/index",
+    "target": "/blog",
+    "status": "301"
+  },
+  {
+    "source": "/blog/index/",
+    "target": "/blog",
+    "status": "301"
+  },
+  {
+    "source": "/blog/mathurahurangablog",
+    "target": "/blog/mathura-janmabhoomi-huranga-2026-darshan-guide",
+    "status": "301"
+  },
+  {
+    "source": "/blog/mathurahurangablog/",
+    "target": "/blog/mathura-janmabhoomi-huranga-2026-darshan-guide",
+    "status": "301"
+  },
+  {
+    "source": "/festivals",
+    "target": "/occasions",
+    "status": "301"
+  },
+  {
+    "source": "/festivals/",
+    "target": "/occasions",
+    "status": "301"
+  },
+  {
+    "source": "/festivals/<slug>",
+    "target": "/occasions/<slug>",
+    "status": "301"
+  },
+  {
+    "source": "/festivals/<slug>/",
+    "target": "/occasions/<slug>",
+    "status": "301"
+  },
+  {
+    "source": "/occasion",
+    "target": "/occasions",
+    "status": "301"
+  },
+  {
+    "source": "/occasion/",
+    "target": "/occasions",
+    "status": "301"
+  },
+  {
+    "source": "/occasion/<slug>",
+    "target": "/occasions/<slug>",
+    "status": "301"
+  },
+  {
+    "source": "/occasion/<slug>/",
+    "target": "/occasions/<slug>",
+    "status": "301"
+  },
+  {
     "source": "/darshan/dwarkadhish-darshan-assistance",
     "target": "/darshan/dwarkadhish-darshan-vipdarshan",
     "status": "301"
@@ -1075,6 +1215,11 @@
     "status": "301"
   },
   {
+    "source": "/media/aarti/<slug>/",
+    "target": "/bhajan-aarti",
+    "status": "301"
+  },
+  {
     "source": "/media/aarti",
     "target": "/bhajan-aarti",
     "status": "301"
@@ -1090,12 +1235,27 @@
     "status": "301"
   },
   {
+    "source": "/accommodation/hotel/detail/<dharamshala_name>/",
+    "target": "/yatra/hotels",
+    "status": "301"
+  },
+  {
     "source": "/accommodation/hotel/<temple_name>/<dharamshala_name>",
     "target": "/yatra/hotels",
     "status": "301"
   },
   {
+    "source": "/accommodation/hotel/<temple_name>/<dharamshala_name>/",
+    "target": "/yatra/hotels",
+    "status": "301"
+  },
+  {
     "source": "/accommodation/hotel/<slug>",
+    "target": "/yatra/hotels",
+    "status": "301"
+  },
+  {
+    "source": "/accommodation/hotel/<slug>/",
     "target": "/yatra/hotels",
     "status": "301"
   },
@@ -1115,12 +1275,27 @@
     "status": "301"
   },
   {
+    "source": "/accommodation/ashram/detail/<dharamshala_name>/",
+    "target": "/yatra/ashrams",
+    "status": "301"
+  },
+  {
     "source": "/accommodation/ashram/<temple_name>/<dharamshala_name>",
     "target": "/yatra/ashrams",
     "status": "301"
   },
   {
+    "source": "/accommodation/ashram/<temple_name>/<dharamshala_name>/",
+    "target": "/yatra/ashrams",
+    "status": "301"
+  },
+  {
     "source": "/accommodation/ashram/<slug>",
+    "target": "/yatra/ashrams",
+    "status": "301"
+  },
+  {
+    "source": "/accommodation/ashram/<slug>/",
     "target": "/yatra/ashrams",
     "status": "301"
   },
@@ -1140,12 +1315,27 @@
     "status": "301"
   },
   {
+    "source": "/accommodation/dharamshala/detail/<dharamshala_name>/",
+    "target": "/yatra/dharamshalas",
+    "status": "301"
+  },
+  {
     "source": "/accommodation/dharamshala/<temple_name>/<dharamshala_name>",
     "target": "/yatra/dharamshalas",
     "status": "301"
   },
   {
+    "source": "/accommodation/dharamshala/<temple_name>/<dharamshala_name>/",
+    "target": "/yatra/dharamshalas",
+    "status": "301"
+  },
+  {
     "source": "/accommodation/dharamshala/<slug>",
+    "target": "/yatra/dharamshalas",
+    "status": "301"
+  },
+  {
+    "source": "/accommodation/dharamshala/<slug>/",
     "target": "/yatra/dharamshalas",
     "status": "301"
   },
@@ -5541,6 +5731,5501 @@
   },
   {
     "source": "/pandit-portal-admin",
+    "target": "/404.html",
+    "status": "404"
+  },
+  {
+    "source": "/",
+    "target": "/__ssg/index.html",
+    "status": "200"
+  },
+  {
+    "source": "/aaj-ki-tithi",
+    "target": "/__ssg/aaj-ki-tithi.html",
+    "status": "200"
+  },
+  {
+    "source": "/aaj-ki-tithi/",
+    "target": "/aaj-ki-tithi",
+    "status": "301"
+  },
+  {
+    "source": "/about-us",
+    "target": "/__ssg/about-us.html",
+    "status": "200"
+  },
+  {
+    "source": "/about-us/",
+    "target": "/about-us",
+    "status": "301"
+  },
+  {
+    "source": "/ai-kundali",
+    "target": "/__ssg/ai-kundali.html",
+    "status": "200"
+  },
+  {
+    "source": "/ai-kundali/",
+    "target": "/ai-kundali",
+    "status": "301"
+  },
+  {
+    "source": "/ai-yatra-planner",
+    "target": "/__ssg/ai-yatra-planner.html",
+    "status": "200"
+  },
+  {
+    "source": "/ai-yatra-planner/",
+    "target": "/ai-yatra-planner",
+    "status": "301"
+  },
+  {
+    "source": "/astro-call",
+    "target": "/__ssg/astro-call.html",
+    "status": "200"
+  },
+  {
+    "source": "/astro-call/",
+    "target": "/astro-call",
+    "status": "301"
+  },
+  {
+    "source": "/astro-naman",
+    "target": "/__ssg/astro-naman.html",
+    "status": "200"
+  },
+  {
+    "source": "/astro-naman/",
+    "target": "/astro-naman",
+    "status": "301"
+  },
+  {
+    "source": "/ayodhya-yatra",
+    "target": "/__ssg/ayodhya-yatra.html",
+    "status": "200"
+  },
+  {
+    "source": "/ayodhya-yatra/",
+    "target": "/ayodhya-yatra",
+    "status": "301"
+  },
+  {
+    "source": "/bhajan-aarti",
+    "target": "/__ssg/bhajan-aarti.html",
+    "status": "200"
+  },
+  {
+    "source": "/bhajan-aarti/",
+    "target": "/bhajan-aarti",
+    "status": "301"
+  },
+  {
+    "source": "/bhajan-aarti/%E0%A4%B6%E0%A4%BF%E0%A4%B5-%E0%A4%9C%E0%A5%80-%E0%A4%95%E0%A5%80-%E0%A4%86%E0%A4%B0%E0%A4%A4%E0%A5%80%E2%80%93%E0%A5%90-%E0%A4%9C%E0%A4%AF-%E0%A4%B6%E0%A4%BF%E0%A4%B5-%E0%A4%93%E0%A4%82%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A4%BE-Lyrics",
+    "target": "/__ssg/_encoded/2c5734dd65042736fe87.html",
+    "status": "200"
+  },
+  {
+    "source": "/bhajan-aarti/शिव-जी-की-आरती–ॐ-जय-शिव-ओंकारा-Lyrics",
+    "target": "/__ssg/_encoded/2c5734dd65042736fe87.html",
+    "status": "200"
+  },
+  {
+    "source": "/bhajan-aarti/%E0%A4%B6%E0%A4%BF%E0%A4%B5-%E0%A4%9C%E0%A5%80-%E0%A4%95%E0%A5%80-%E0%A4%86%E0%A4%B0%E0%A4%A4%E0%A5%80%E2%80%93%E0%A5%90-%E0%A4%9C%E0%A4%AF-%E0%A4%B6%E0%A4%BF%E0%A4%B5-%E0%A4%93%E0%A4%82%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A4%BE-Lyrics/",
+    "target": "/bhajan-aarti/%E0%A4%B6%E0%A4%BF%E0%A4%B5-%E0%A4%9C%E0%A5%80-%E0%A4%95%E0%A5%80-%E0%A4%86%E0%A4%B0%E0%A4%A4%E0%A5%80%E2%80%93%E0%A5%90-%E0%A4%9C%E0%A4%AF-%E0%A4%B6%E0%A4%BF%E0%A4%B5-%E0%A4%93%E0%A4%82%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A4%BE-Lyrics",
+    "status": "301"
+  },
+  {
+    "source": "/bhajan-aarti/%E0%A5%90-%E0%A4%9C%E0%A4%AF-%E0%A4%9C%E0%A4%97%E0%A4%A6%E0%A5%80%E0%A4%B6-%E0%A4%B9%E0%A4%B0%E0%A5%87-%E0%A4%86%E0%A4%B0%E0%A4%A4%E0%A5%80",
+    "target": "/__ssg/_encoded/6b8119640ff99bbbad7a.html",
+    "status": "200"
+  },
+  {
+    "source": "/bhajan-aarti/ॐ-जय-जगदीश-हरे-आरती",
+    "target": "/__ssg/_encoded/6b8119640ff99bbbad7a.html",
+    "status": "200"
+  },
+  {
+    "source": "/bhajan-aarti/%E0%A5%90-%E0%A4%9C%E0%A4%AF-%E0%A4%9C%E0%A4%97%E0%A4%A6%E0%A5%80%E0%A4%B6-%E0%A4%B9%E0%A4%B0%E0%A5%87-%E0%A4%86%E0%A4%B0%E0%A4%A4%E0%A5%80/",
+    "target": "/bhajan-aarti/%E0%A5%90-%E0%A4%9C%E0%A4%AF-%E0%A4%9C%E0%A4%97%E0%A4%A6%E0%A5%80%E0%A4%B6-%E0%A4%B9%E0%A4%B0%E0%A5%87-%E0%A4%86%E0%A4%B0%E0%A4%A4%E0%A5%80",
+    "status": "301"
+  },
+  {
+    "source": "/bhajan-aarti/bhaye-pragat-kripala-deendayala-lyrics",
+    "target": "/__ssg/bhajan-aarti/bhaye-pragat-kripala-deendayala-lyrics.html",
+    "status": "200"
+  },
+  {
+    "source": "/bhajan-aarti/bhaye-pragat-kripala-deendayala-lyrics/",
+    "target": "/bhajan-aarti/bhaye-pragat-kripala-deendayala-lyrics",
+    "status": "301"
+  },
+  {
+    "source": "/bhajan-aarti/durga-maa-jai-ambe-gauri-aarti-lyrics",
+    "target": "/__ssg/bhajan-aarti/durga-maa-jai-ambe-gauri-aarti-lyrics.html",
+    "status": "200"
+  },
+  {
+    "source": "/bhajan-aarti/durga-maa-jai-ambe-gauri-aarti-lyrics/",
+    "target": "/bhajan-aarti/durga-maa-jai-ambe-gauri-aarti-lyrics",
+    "status": "301"
+  },
+  {
+    "source": "/bhajan-aarti/ganesha-aarti",
+    "target": "/__ssg/bhajan-aarti/ganesha-aarti.html",
+    "status": "200"
+  },
+  {
+    "source": "/bhajan-aarti/ganesha-aarti/",
+    "target": "/bhajan-aarti/ganesha-aarti",
+    "status": "301"
+  },
+  {
+    "source": "/bhajan-aarti/hanuman-chalisa-hindi-lyrics",
+    "target": "/__ssg/bhajan-aarti/hanuman-chalisa-hindi-lyrics.html",
+    "status": "200"
+  },
+  {
+    "source": "/bhajan-aarti/hanuman-chalisa-hindi-lyrics/",
+    "target": "/bhajan-aarti/hanuman-chalisa-hindi-lyrics",
+    "status": "301"
+  },
+  {
+    "source": "/bhajan-aarti/jai-santoshi-mata-aarti",
+    "target": "/__ssg/bhajan-aarti/jai-santoshi-mata-aarti.html",
+    "status": "200"
+  },
+  {
+    "source": "/bhajan-aarti/jai-santoshi-mata-aarti/",
+    "target": "/bhajan-aarti/jai-santoshi-mata-aarti",
+    "status": "301"
+  },
+  {
+    "source": "/bhajan-aarti/lakshmi-chalisa",
+    "target": "/__ssg/bhajan-aarti/lakshmi-chalisa.html",
+    "status": "200"
+  },
+  {
+    "source": "/bhajan-aarti/lakshmi-chalisa/",
+    "target": "/bhajan-aarti/lakshmi-chalisa",
+    "status": "301"
+  },
+  {
+    "source": "/bhajan-aarti/lakshmi-ji-aarti",
+    "target": "/__ssg/bhajan-aarti/lakshmi-ji-aarti.html",
+    "status": "200"
+  },
+  {
+    "source": "/bhajan-aarti/lakshmi-ji-aarti/",
+    "target": "/bhajan-aarti/lakshmi-ji-aarti",
+    "status": "301"
+  },
+  {
+    "source": "/bhajan-aarti/maa-durga-ke-shaktishali-mantra-arth-aur-labh",
+    "target": "/__ssg/bhajan-aarti/maa-durga-ke-shaktishali-mantra-arth-aur-labh.html",
+    "status": "200"
+  },
+  {
+    "source": "/bhajan-aarti/maa-durga-ke-shaktishali-mantra-arth-aur-labh/",
+    "target": "/bhajan-aarti/maa-durga-ke-shaktishali-mantra-arth-aur-labh",
+    "status": "301"
+  },
+  {
+    "source": "/bhajan-aarti/maa-saraswati-aarti-hindi-lyrics",
+    "target": "/__ssg/bhajan-aarti/maa-saraswati-aarti-hindi-lyrics.html",
+    "status": "200"
+  },
+  {
+    "source": "/bhajan-aarti/maa-saraswati-aarti-hindi-lyrics/",
+    "target": "/bhajan-aarti/maa-saraswati-aarti-hindi-lyrics",
+    "status": "301"
+  },
+  {
+    "source": "/bhajan-aarti/raghupati-raghav-raja-ram-lyrics",
+    "target": "/__ssg/bhajan-aarti/raghupati-raghav-raja-ram-lyrics.html",
+    "status": "200"
+  },
+  {
+    "source": "/bhajan-aarti/raghupati-raghav-raja-ram-lyrics/",
+    "target": "/bhajan-aarti/raghupati-raghav-raja-ram-lyrics",
+    "status": "301"
+  },
+  {
+    "source": "/bhajan-aarti/sankat-mochan-hanuman-ashtak",
+    "target": "/__ssg/bhajan-aarti/sankat-mochan-hanuman-ashtak.html",
+    "status": "200"
+  },
+  {
+    "source": "/bhajan-aarti/sankat-mochan-hanuman-ashtak/",
+    "target": "/bhajan-aarti/sankat-mochan-hanuman-ashtak",
+    "status": "301"
+  },
+  {
+    "source": "/bhajan-aarti/santoshi-mata-chalisa-lyrics-hindi-hinglish",
+    "target": "/__ssg/bhajan-aarti/santoshi-mata-chalisa-lyrics-hindi-hinglish.html",
+    "status": "200"
+  },
+  {
+    "source": "/bhajan-aarti/santoshi-mata-chalisa-lyrics-hindi-hinglish/",
+    "target": "/bhajan-aarti/santoshi-mata-chalisa-lyrics-hindi-hinglish",
+    "status": "301"
+  },
+  {
+    "source": "/bhajan-aarti/shiv-chalisa",
+    "target": "/__ssg/bhajan-aarti/shiv-chalisa.html",
+    "status": "200"
+  },
+  {
+    "source": "/bhajan-aarti/shiv-chalisa/",
+    "target": "/bhajan-aarti/shiv-chalisa",
+    "status": "301"
+  },
+  {
+    "source": "/bhajan-aarti/shri-durga-chalisa",
+    "target": "/__ssg/bhajan-aarti/shri-durga-chalisa.html",
+    "status": "200"
+  },
+  {
+    "source": "/bhajan-aarti/shri-durga-chalisa/",
+    "target": "/bhajan-aarti/shri-durga-chalisa",
+    "status": "301"
+  },
+  {
+    "source": "/bhajan-aarti/shri-ganesh-chalisa-hindi-lyrics",
+    "target": "/__ssg/bhajan-aarti/shri-ganesh-chalisa-hindi-lyrics.html",
+    "status": "200"
+  },
+  {
+    "source": "/bhajan-aarti/shri-ganesh-chalisa-hindi-lyrics/",
+    "target": "/bhajan-aarti/shri-ganesh-chalisa-hindi-lyrics",
+    "status": "301"
+  },
+  {
+    "source": "/bhajan-aarti/shri-hanuman-ji-ki-aarti-lyrics-hindi",
+    "target": "/__ssg/bhajan-aarti/shri-hanuman-ji-ki-aarti-lyrics-hindi.html",
+    "status": "200"
+  },
+  {
+    "source": "/bhajan-aarti/shri-hanuman-ji-ki-aarti-lyrics-hindi/",
+    "target": "/bhajan-aarti/shri-hanuman-ji-ki-aarti-lyrics-hindi",
+    "status": "301"
+  },
+  {
+    "source": "/bhajan-aarti/shri-ram-chalisa",
+    "target": "/__ssg/bhajan-aarti/shri-ram-chalisa.html",
+    "status": "200"
+  },
+  {
+    "source": "/bhajan-aarti/shri-ram-chalisa/",
+    "target": "/bhajan-aarti/shri-ram-chalisa",
+    "status": "301"
+  },
+  {
+    "source": "/bhajan-aarti/shri-ram-stuti-shri-ramachandra-kripalu-bhajman-lyrics",
+    "target": "/__ssg/bhajan-aarti/shri-ram-stuti-shri-ramachandra-kripalu-bhajman-lyrics.html",
+    "status": "200"
+  },
+  {
+    "source": "/bhajan-aarti/shri-ram-stuti-shri-ramachandra-kripalu-bhajman-lyrics/",
+    "target": "/bhajan-aarti/shri-ram-stuti-shri-ramachandra-kripalu-bhajman-lyrics",
+    "status": "301"
+  },
+  {
+    "source": "/bhajan-aarti/shri-ramayan-ji-ki-aarti-lyrics",
+    "target": "/__ssg/bhajan-aarti/shri-ramayan-ji-ki-aarti-lyrics.html",
+    "status": "200"
+  },
+  {
+    "source": "/bhajan-aarti/shri-ramayan-ji-ki-aarti-lyrics/",
+    "target": "/bhajan-aarti/shri-ramayan-ji-ki-aarti-lyrics",
+    "status": "301"
+  },
+  {
+    "source": "/bhajan-aarti/sukhkarta-dukhharta-varta-vighnachi-lyrics-hindi",
+    "target": "/__ssg/bhajan-aarti/sukhkarta-dukhharta-varta-vighnachi-lyrics-hindi.html",
+    "status": "200"
+  },
+  {
+    "source": "/bhajan-aarti/sukhkarta-dukhharta-varta-vighnachi-lyrics-hindi/",
+    "target": "/bhajan-aarti/sukhkarta-dukhharta-varta-vighnachi-lyrics-hindi",
+    "status": "301"
+  },
+  {
+    "source": "/blog",
+    "target": "/__ssg/blog.html",
+    "status": "200"
+  },
+  {
+    "source": "/blog/",
+    "target": "/blog",
+    "status": "301"
+  },
+  {
+    "source": "/blog/april-full-moon-2026-pink-moon-guide",
+    "target": "/__ssg/blog/april-full-moon-2026-pink-moon-guide.html",
+    "status": "200"
+  },
+  {
+    "source": "/blog/april-full-moon-2026-pink-moon-guide/",
+    "target": "/blog/april-full-moon-2026-pink-moon-guide",
+    "status": "301"
+  },
+  {
+    "source": "/blog/bankey-bihari-temple-darshan-update-2026-reforms",
+    "target": "/__ssg/blog/bankey-bihari-temple-darshan-update-2026-reforms.html",
+    "status": "200"
+  },
+  {
+    "source": "/blog/bankey-bihari-temple-darshan-update-2026-reforms/",
+    "target": "/blog/bankey-bihari-temple-darshan-update-2026-reforms",
+    "status": "301"
+  },
+  {
+    "source": "/blog/buddha-purnima-2026-guide",
+    "target": "/__ssg/blog/buddha-purnima-2026-guide.html",
+    "status": "200"
+  },
+  {
+    "source": "/blog/buddha-purnima-2026-guide/",
+    "target": "/blog/buddha-purnima-2026-guide",
+    "status": "301"
+  },
+  {
+    "source": "/blog/chaitra-navratri-2026-dates-muhurat-rituals",
+    "target": "/__ssg/blog/chaitra-navratri-2026-dates-muhurat-rituals.html",
+    "status": "200"
+  },
+  {
+    "source": "/blog/chaitra-navratri-2026-dates-muhurat-rituals/",
+    "target": "/blog/chaitra-navratri-2026-dates-muhurat-rituals",
+    "status": "301"
+  },
+  {
+    "source": "/blog/chardham-yatra-medical-tips-packing-guide",
+    "target": "/__ssg/blog/chardham-yatra-medical-tips-packing-guide.html",
+    "status": "200"
+  },
+  {
+    "source": "/blog/chardham-yatra-medical-tips-packing-guide/",
+    "target": "/blog/chardham-yatra-medical-tips-packing-guide",
+    "status": "301"
+  },
+  {
+    "source": "/blog/chhadimar-holi-gokul-2026-darshan-guide-tips",
+    "target": "/__ssg/blog/chhadimar-holi-gokul-2026-darshan-guide-tips.html",
+    "status": "200"
+  },
+  {
+    "source": "/blog/chhadimar-holi-gokul-2026-darshan-guide-tips/",
+    "target": "/blog/chhadimar-holi-gokul-2026-darshan-guide-tips",
+    "status": "301"
+  },
+  {
+    "source": "/blog/dauji-huranga-2026-baldeo-darshan-guide-tips",
+    "target": "/__ssg/blog/dauji-huranga-2026-baldeo-darshan-guide-tips.html",
+    "status": "200"
+  },
+  {
+    "source": "/blog/dauji-huranga-2026-baldeo-darshan-guide-tips/",
+    "target": "/blog/dauji-huranga-2026-baldeo-darshan-guide-tips",
+    "status": "301"
+  },
+  {
+    "source": "/blog/diwali-2026-date-significance-traditions-complete-guide-region-wise",
+    "target": "/__ssg/blog/diwali-2026-date-significance-traditions-complete-guide-region-wise.html",
+    "status": "200"
+  },
+  {
+    "source": "/blog/diwali-2026-date-significance-traditions-complete-guide-region-wise/",
+    "target": "/blog/diwali-2026-date-significance-traditions-complete-guide-region-wise",
+    "status": "301"
+  },
+  {
+    "source": "/blog/Everything-You-Should-Know-About-the-12-Jyotirlingas-of-Lord-Shiva-and-Their-Spiritual-Significance",
+    "target": "/__ssg/blog/Everything-You-Should-Know-About-the-12-Jyotirlingas-of-Lord-Shiva-and-Their-Spiritual-Significance.html",
+    "status": "200"
+  },
+  {
+    "source": "/blog/Everything-You-Should-Know-About-the-12-Jyotirlingas-of-Lord-Shiva-and-Their-Spiritual-Significance/",
+    "target": "/blog/Everything-You-Should-Know-About-the-12-Jyotirlingas-of-Lord-Shiva-and-Their-Spiritual-Significance",
+    "status": "301"
+  },
+  {
+    "source": "/blog/golden-temple-amritsar-history-langar-guide",
+    "target": "/__ssg/blog/golden-temple-amritsar-history-langar-guide.html",
+    "status": "200"
+  },
+  {
+    "source": "/blog/golden-temple-amritsar-history-langar-guide/",
+    "target": "/blog/golden-temple-amritsar-history-langar-guide",
+    "status": "301"
+  },
+  {
+    "source": "/blog/graha-shanti-puja-planetary-balance-guide",
+    "target": "/__ssg/blog/graha-shanti-puja-planetary-balance-guide.html",
+    "status": "200"
+  },
+  {
+    "source": "/blog/graha-shanti-puja-planetary-balance-guide/",
+    "target": "/blog/graha-shanti-puja-planetary-balance-guide",
+    "status": "301"
+  },
+  {
+    "source": "/blog/hanuman-jayanti-2026-date-puja-rituals",
+    "target": "/__ssg/blog/hanuman-jayanti-2026-date-puja-rituals.html",
+    "status": "200"
+  },
+  {
+    "source": "/blog/hanuman-jayanti-2026-date-puja-rituals/",
+    "target": "/blog/hanuman-jayanti-2026-date-puja-rituals",
+    "status": "301"
+  },
+  {
+    "source": "/blog/holi-2026-history-significance-rituals",
+    "target": "/__ssg/blog/holi-2026-history-significance-rituals.html",
+    "status": "200"
+  },
+  {
+    "source": "/blog/holi-2026-history-significance-rituals/",
+    "target": "/blog/holi-2026-history-significance-rituals",
+    "status": "301"
+  },
+  {
+    "source": "/blog/kashi-vishwanath-moksha-ganga-aarti-guide",
+    "target": "/__ssg/blog/kashi-vishwanath-moksha-ganga-aarti-guide.html",
+    "status": "200"
+  },
+  {
+    "source": "/blog/kashi-vishwanath-moksha-ganga-aarti-guide/",
+    "target": "/blog/kashi-vishwanath-moksha-ganga-aarti-guide",
+    "status": "301"
+  },
+  {
+    "source": "/blog/kedarnath-temple-yatra-history-legend",
+    "target": "/__ssg/blog/kedarnath-temple-yatra-history-legend.html",
+    "status": "200"
+  },
+  {
+    "source": "/blog/kedarnath-temple-yatra-history-legend/",
+    "target": "/blog/kedarnath-temple-yatra-history-legend",
+    "status": "301"
+  },
+  {
+    "source": "/blog/krishna-janmashtami-2026-date-puja-rituals",
+    "target": "/__ssg/blog/krishna-janmashtami-2026-date-puja-rituals.html",
+    "status": "200"
+  },
+  {
+    "source": "/blog/krishna-janmashtami-2026-date-puja-rituals/",
+    "target": "/blog/krishna-janmashtami-2026-date-puja-rituals",
+    "status": "301"
+  },
+  {
+    "source": "/blog/laddu-mar-holi-barsana-guide",
+    "target": "/__ssg/blog/laddu-mar-holi-barsana-guide.html",
+    "status": "200"
+  },
+  {
+    "source": "/blog/laddu-mar-holi-barsana-guide/",
+    "target": "/blog/laddu-mar-holi-barsana-guide",
+    "status": "301"
+  },
+  {
+    "source": "/blog/lathmar-holi-barsana-2026-darshan-guide",
+    "target": "/__ssg/blog/lathmar-holi-barsana-2026-darshan-guide.html",
+    "status": "200"
+  },
+  {
+    "source": "/blog/lathmar-holi-barsana-2026-darshan-guide/",
+    "target": "/blog/lathmar-holi-barsana-2026-darshan-guide",
+    "status": "301"
+  },
+  {
+    "source": "/blog/mahakaleshwar-ujjain-jyotirlinga-bhasma-aarti",
+    "target": "/__ssg/blog/mahakaleshwar-ujjain-jyotirlinga-bhasma-aarti.html",
+    "status": "200"
+  },
+  {
+    "source": "/blog/mahakaleshwar-ujjain-jyotirlinga-bhasma-aarti/",
+    "target": "/blog/mahakaleshwar-ujjain-jyotirlinga-bhasma-aarti",
+    "status": "301"
+  },
+  {
+    "source": "/blog/mathura-janmabhoomi-huranga-2026-darshan-guide",
+    "target": "/__ssg/blog/mathura-janmabhoomi-huranga-2026-darshan-guide.html",
+    "status": "200"
+  },
+  {
+    "source": "/blog/mathura-janmabhoomi-huranga-2026-darshan-guide/",
+    "target": "/blog/mathura-janmabhoomi-huranga-2026-darshan-guide",
+    "status": "301"
+  },
+  {
+    "source": "/blog/nandgaon-lathmar-holi-2026-darshan-guide",
+    "target": "/__ssg/blog/nandgaon-lathmar-holi-2026-darshan-guide.html",
+    "status": "200"
+  },
+  {
+    "source": "/blog/nandgaon-lathmar-holi-2026-darshan-guide/",
+    "target": "/blog/nandgaon-lathmar-holi-2026-darshan-guide",
+    "status": "301"
+  },
+  {
+    "source": "/blog/phag-nimantran-barsana-holi-guide",
+    "target": "/__ssg/blog/phag-nimantran-barsana-holi-guide.html",
+    "status": "200"
+  },
+  {
+    "source": "/blog/phag-nimantran-barsana-holi-guide/",
+    "target": "/blog/phag-nimantran-barsana-holi-guide",
+    "status": "301"
+  },
+  {
+    "source": "/blog/phalen-gaon-ki-holi-2026-fire-ritual-travel-guide-tips",
+    "target": "/__ssg/blog/phalen-gaon-ki-holi-2026-fire-ritual-travel-guide-tips.html",
+    "status": "200"
+  },
+  {
+    "source": "/blog/phalen-gaon-ki-holi-2026-fire-ritual-travel-guide-tips/",
+    "target": "/blog/phalen-gaon-ki-holi-2026-fire-ritual-travel-guide-tips",
+    "status": "301"
+  },
+  {
+    "source": "/blog/ram-mandir-ayodhya-history-darshan-guide",
+    "target": "/__ssg/blog/ram-mandir-ayodhya-history-darshan-guide.html",
+    "status": "200"
+  },
+  {
+    "source": "/blog/ram-mandir-ayodhya-history-darshan-guide/",
+    "target": "/blog/ram-mandir-ayodhya-history-darshan-guide",
+    "status": "301"
+  },
+  {
+    "source": "/blog/rangbharni-ekadashi-vrindavan-2026-darshan-guide",
+    "target": "/__ssg/blog/rangbharni-ekadashi-vrindavan-2026-darshan-guide.html",
+    "status": "200"
+  },
+  {
+    "source": "/blog/rangbharni-ekadashi-vrindavan-2026-darshan-guide/",
+    "target": "/blog/rangbharni-ekadashi-vrindavan-2026-darshan-guide",
+    "status": "301"
+  },
+  {
+    "source": "/blog/sabarimala-case-explained-complete-story-legal-battle",
+    "target": "/__ssg/blog/sabarimala-case-explained-complete-story-legal-battle.html",
+    "status": "200"
+  },
+  {
+    "source": "/blog/sabarimala-case-explained-complete-story-legal-battle/",
+    "target": "/blog/sabarimala-case-explained-complete-story-legal-battle",
+    "status": "301"
+  },
+  {
+    "source": "/blog/satyanarayan-pooja-peace-positivity-guide",
+    "target": "/__ssg/blog/satyanarayan-pooja-peace-positivity-guide.html",
+    "status": "200"
+  },
+  {
+    "source": "/blog/satyanarayan-pooja-peace-positivity-guide/",
+    "target": "/blog/satyanarayan-pooja-peace-positivity-guide",
+    "status": "301"
+  },
+  {
+    "source": "/blog/shirdi-sai-baba-11-vachan-promises-meaning",
+    "target": "/__ssg/blog/shirdi-sai-baba-11-vachan-promises-meaning.html",
+    "status": "200"
+  },
+  {
+    "source": "/blog/shirdi-sai-baba-11-vachan-promises-meaning/",
+    "target": "/blog/shirdi-sai-baba-11-vachan-promises-meaning",
+    "status": "301"
+  },
+  {
+    "source": "/blog/shukra-gochar-april-2026-venus-in-taurus",
+    "target": "/__ssg/blog/shukra-gochar-april-2026-venus-in-taurus.html",
+    "status": "200"
+  },
+  {
+    "source": "/blog/shukra-gochar-april-2026-venus-in-taurus/",
+    "target": "/blog/shukra-gochar-april-2026-venus-in-taurus",
+    "status": "301"
+  },
+  {
+    "source": "/blog/sun-sign-vs-moon-sign-difference",
+    "target": "/__ssg/blog/sun-sign-vs-moon-sign-difference.html",
+    "status": "200"
+  },
+  {
+    "source": "/blog/sun-sign-vs-moon-sign-difference/",
+    "target": "/blog/sun-sign-vs-moon-sign-difference",
+    "status": "301"
+  },
+  {
+    "source": "/blog/tirupati-balaji-darshan-booking-laddu-mystery",
+    "target": "/__ssg/blog/tirupati-balaji-darshan-booking-laddu-mystery.html",
+    "status": "200"
+  },
+  {
+    "source": "/blog/tirupati-balaji-darshan-booking-laddu-mystery/",
+    "target": "/blog/tirupati-balaji-darshan-booking-laddu-mystery",
+    "status": "301"
+  },
+  {
+    "source": "/blog/vastu-shanti-puja-new-home-guide",
+    "target": "/__ssg/blog/vastu-shanti-puja-new-home-guide.html",
+    "status": "200"
+  },
+  {
+    "source": "/blog/vastu-shanti-puja-new-home-guide/",
+    "target": "/blog/vastu-shanti-puja-new-home-guide",
+    "status": "301"
+  },
+  {
+    "source": "/blog/vastu-shastra-guide-home",
+    "target": "/__ssg/blog/vastu-shastra-guide-home.html",
+    "status": "200"
+  },
+  {
+    "source": "/blog/vastu-shastra-guide-home/",
+    "target": "/blog/vastu-shastra-guide-home",
+    "status": "301"
+  },
+  {
+    "source": "/blog/vedic-astrology-predictions-global-tensions-2026",
+    "target": "/__ssg/blog/vedic-astrology-predictions-global-tensions-2026.html",
+    "status": "200"
+  },
+  {
+    "source": "/blog/vedic-astrology-predictions-global-tensions-2026/",
+    "target": "/blog/vedic-astrology-predictions-global-tensions-2026",
+    "status": "301"
+  },
+  {
+    "source": "/blog/vedic-astrology-temple-remedies",
+    "target": "/__ssg/blog/vedic-astrology-temple-remedies.html",
+    "status": "200"
+  },
+  {
+    "source": "/blog/vedic-astrology-temple-remedies/",
+    "target": "/blog/vedic-astrology-temple-remedies",
+    "status": "301"
+  },
+  {
+    "source": "/blog/vedic-vs-western-astrology-difference",
+    "target": "/__ssg/blog/vedic-vs-western-astrology-difference.html",
+    "status": "200"
+  },
+  {
+    "source": "/blog/vedic-vs-western-astrology-difference/",
+    "target": "/blog/vedic-vs-western-astrology-difference",
+    "status": "301"
+  },
+  {
+    "source": "/blogs/legend-of-kedarnath",
+    "target": "/__ssg/blogs/legend-of-kedarnath.html",
+    "status": "200"
+  },
+  {
+    "source": "/blogs/legend-of-kedarnath/",
+    "target": "/blogs/legend-of-kedarnath",
+    "status": "301"
+  },
+  {
+    "source": "/blogs/mysteries-of-jagannath-puri",
+    "target": "/__ssg/blogs/mysteries-of-jagannath-puri.html",
+    "status": "200"
+  },
+  {
+    "source": "/blogs/mysteries-of-jagannath-puri/",
+    "target": "/blogs/mysteries-of-jagannath-puri",
+    "status": "301"
+  },
+  {
+    "source": "/chadhava",
+    "target": "/__ssg/chadhava.html",
+    "status": "200"
+  },
+  {
+    "source": "/chadhava/",
+    "target": "/chadhava",
+    "status": "301"
+  },
+  {
+    "source": "/chadhava/akshat-chadhava-soniji-ki-nasiyan-temple-ajmer",
+    "target": "/__ssg/chadhava/akshat-chadhava-soniji-ki-nasiyan-temple-ajmer.html",
+    "status": "200"
+  },
+  {
+    "source": "/chadhava/akshat-chadhava-soniji-ki-nasiyan-temple-ajmer/",
+    "target": "/chadhava/akshat-chadhava-soniji-ki-nasiyan-temple-ajmer",
+    "status": "301"
+  },
+  {
+    "source": "/chadhava/badrinath-maha-abhishek--shringar-seva-royal-morning-offering-chadhava",
+    "target": "/__ssg/chadhava/badrinath-maha-abhishek--shringar-seva-royal-morning-offering-chadhava.html",
+    "status": "200"
+  },
+  {
+    "source": "/chadhava/badrinath-maha-abhishek--shringar-seva-royal-morning-offering-chadhava/",
+    "target": "/chadhava/badrinath-maha-abhishek--shringar-seva-royal-morning-offering-chadhava",
+    "status": "301"
+  },
+  {
+    "source": "/chadhava/brahmin-panda-seva",
+    "target": "/__ssg/chadhava/brahmin-panda-seva.html",
+    "status": "200"
+  },
+  {
+    "source": "/chadhava/brahmin-panda-seva/",
+    "target": "/chadhava/brahmin-panda-seva",
+    "status": "301"
+  },
+  {
+    "source": "/chadhava/chadawa-offerings-at-brihadeeswarar-temple-chadhava",
+    "target": "/__ssg/chadhava/chadawa-offerings-at-brihadeeswarar-temple-chadhava.html",
+    "status": "200"
+  },
+  {
+    "source": "/chadhava/chadawa-offerings-at-brihadeeswarar-temple-chadhava/",
+    "target": "/chadhava/chadawa-offerings-at-brihadeeswarar-temple-chadhava",
+    "status": "301"
+  },
+  {
+    "source": "/chadhava/devi-prasadam-linga-bhairavi-sacred-offering-chadhava",
+    "target": "/__ssg/chadhava/devi-prasadam-linga-bhairavi-sacred-offering-chadhava.html",
+    "status": "200"
+  },
+  {
+    "source": "/chadhava/devi-prasadam-linga-bhairavi-sacred-offering-chadhava/",
+    "target": "/chadhava/devi-prasadam-linga-bhairavi-sacred-offering-chadhava",
+    "status": "301"
+  },
+  {
+    "source": "/chadhava/girnar-jain-temple-akshat-chadhava",
+    "target": "/__ssg/chadhava/girnar-jain-temple-akshat-chadhava.html",
+    "status": "200"
+  },
+  {
+    "source": "/chadhava/girnar-jain-temple-akshat-chadhava/",
+    "target": "/chadhava/girnar-jain-temple-akshat-chadhava",
+    "status": "301"
+  },
+  {
+    "source": "/chadhava/hatheesing-jain-temple-akshat-chadhava",
+    "target": "/__ssg/chadhava/hatheesing-jain-temple-akshat-chadhava.html",
+    "status": "200"
+  },
+  {
+    "source": "/chadhava/hatheesing-jain-temple-akshat-chadhava/",
+    "target": "/chadhava/hatheesing-jain-temple-akshat-chadhava",
+    "status": "301"
+  },
+  {
+    "source": "/chadhava/jal-mandir-pawapuri-akshat-chadhava",
+    "target": "/__ssg/chadhava/jal-mandir-pawapuri-akshat-chadhava.html",
+    "status": "200"
+  },
+  {
+    "source": "/chadhava/jal-mandir-pawapuri-akshat-chadhava/",
+    "target": "/chadhava/jal-mandir-pawapuri-akshat-chadhava",
+    "status": "301"
+  },
+  {
+    "source": "/chadhava/jogulamba-devi-abhishekam--kumkuma-archana-seva-chadhava",
+    "target": "/__ssg/chadhava/jogulamba-devi-abhishekam--kumkuma-archana-seva-chadhava.html",
+    "status": "200"
+  },
+  {
+    "source": "/chadhava/jogulamba-devi-abhishekam--kumkuma-archana-seva-chadhava/",
+    "target": "/chadhava/jogulamba-devi-abhishekam--kumkuma-archana-seva-chadhava",
+    "status": "301"
+  },
+  {
+    "source": "/chadhava/jyotirlinga-chadhava-chadhava",
+    "target": "/__ssg/chadhava/jyotirlinga-chadhava-chadhava.html",
+    "status": "200"
+  },
+  {
+    "source": "/chadhava/jyotirlinga-chadhava-chadhava/",
+    "target": "/chadhava/jyotirlinga-chadhava-chadhava",
+    "status": "301"
+  },
+  {
+    "source": "/chadhava/kashi-vishwanath-mahadev-chadawa--jalabhishek-chadhava",
+    "target": "/__ssg/chadhava/kashi-vishwanath-mahadev-chadawa--jalabhishek-chadhava.html",
+    "status": "200"
+  },
+  {
+    "source": "/chadhava/kashi-vishwanath-mahadev-chadawa--jalabhishek-chadhava/",
+    "target": "/chadhava/kashi-vishwanath-mahadev-chadawa--jalabhishek-chadhava",
+    "status": "301"
+  },
+  {
+    "source": "/chadhava/khatu-shyam-aaradhana-chadhava",
+    "target": "/__ssg/chadhava/khatu-shyam-aaradhana-chadhava.html",
+    "status": "200"
+  },
+  {
+    "source": "/chadhava/khatu-shyam-aaradhana-chadhava/",
+    "target": "/chadhava/khatu-shyam-aaradhana-chadhava",
+    "status": "301"
+  },
+  {
+    "source": "/chadhava/kundali-grah-shanti-chadhava",
+    "target": "/__ssg/chadhava/kundali-grah-shanti-chadhava.html",
+    "status": "200"
+  },
+  {
+    "source": "/chadhava/kundali-grah-shanti-chadhava/",
+    "target": "/chadhava/kundali-grah-shanti-chadhava",
+    "status": "301"
+  },
+  {
+    "source": "/chadhava/maa-ganga-divya-abhishekam--samarpana-seva-chadhava",
+    "target": "/__ssg/chadhava/maa-ganga-divya-abhishekam--samarpana-seva-chadhava.html",
+    "status": "200"
+  },
+  {
+    "source": "/chadhava/maa-ganga-divya-abhishekam--samarpana-seva-chadhava/",
+    "target": "/chadhava/maa-ganga-divya-abhishekam--samarpana-seva-chadhava",
+    "status": "301"
+  },
+  {
+    "source": "/chadhava/maa-jhandewali-aadi-shakti-shringar--bhog-seva-chadhava",
+    "target": "/__ssg/chadhava/maa-jhandewali-aadi-shakti-shringar--bhog-seva-chadhava.html",
+    "status": "200"
+  },
+  {
+    "source": "/chadhava/maa-jhandewali-aadi-shakti-shringar--bhog-seva-chadhava/",
+    "target": "/chadhava/maa-jhandewali-aadi-shakti-shringar--bhog-seva-chadhava",
+    "status": "301"
+  },
+  {
+    "source": "/chadhava/maa-kalka-shringar--bhog-seva-inclusive-of-priority-darshan-chadhava",
+    "target": "/__ssg/chadhava/maa-kalka-shringar--bhog-seva-inclusive-of-priority-darshan-chadhava.html",
+    "status": "200"
+  },
+  {
+    "source": "/chadhava/maa-kalka-shringar--bhog-seva-inclusive-of-priority-darshan-chadhava/",
+    "target": "/chadhava/maa-kalka-shringar--bhog-seva-inclusive-of-priority-darshan-chadhava",
+    "status": "301"
+  },
+  {
+    "source": "/chadhava/maa-tripureshwari-shringar--maha-bhog-seva-chadhava",
+    "target": "/__ssg/chadhava/maa-tripureshwari-shringar--maha-bhog-seva-chadhava.html",
+    "status": "200"
+  },
+  {
+    "source": "/chadhava/maa-tripureshwari-shringar--maha-bhog-seva-chadhava/",
+    "target": "/chadhava/maa-tripureshwari-shringar--maha-bhog-seva-chadhava",
+    "status": "301"
+  },
+  {
+    "source": "/chadhava/maghi-purnima-snan-chadhava",
+    "target": "/__ssg/chadhava/maghi-purnima-snan-chadhava.html",
+    "status": "200"
+  },
+  {
+    "source": "/chadhava/maghi-purnima-snan-chadhava/",
+    "target": "/chadhava/maghi-purnima-snan-chadhava",
+    "status": "301"
+  },
+  {
+    "source": "/chadhava/maha-shivratri-seva-chadhava",
+    "target": "/__ssg/chadhava/maha-shivratri-seva-chadhava.html",
+    "status": "200"
+  },
+  {
+    "source": "/chadhava/maha-shivratri-seva-chadhava/",
+    "target": "/chadhava/maha-shivratri-seva-chadhava",
+    "status": "301"
+  },
+  {
+    "source": "/chadhava/mangalnath-mahadev-chadhava",
+    "target": "/__ssg/chadhava/mangalnath-mahadev-chadhava.html",
+    "status": "200"
+  },
+  {
+    "source": "/chadhava/mangalnath-mahadev-chadhava/",
+    "target": "/chadhava/mangalnath-mahadev-chadhava",
+    "status": "301"
+  },
+  {
+    "source": "/chadhava/moolavirat-abhishekam--nitya-archana-seva-chadhava",
+    "target": "/__ssg/chadhava/moolavirat-abhishekam--nitya-archana-seva-chadhava.html",
+    "status": "200"
+  },
+  {
+    "source": "/chadhava/moolavirat-abhishekam--nitya-archana-seva-chadhava/",
+    "target": "/chadhava/moolavirat-abhishekam--nitya-archana-seva-chadhava",
+    "status": "301"
+  },
+  {
+    "source": "/chadhava/nitya-panakala-nivedana--shanti-archana-chadhava",
+    "target": "/__ssg/chadhava/nitya-panakala-nivedana--shanti-archana-chadhava.html",
+    "status": "200"
+  },
+  {
+    "source": "/chadhava/nitya-panakala-nivedana--shanti-archana-chadhava/",
+    "target": "/chadhava/nitya-panakala-nivedana--shanti-archana-chadhava",
+    "status": "301"
+  },
+  {
+    "source": "/chadhava/pradakshina-and-coconut-samarpana-chadhava",
+    "target": "/__ssg/chadhava/pradakshina-and-coconut-samarpana-chadhava.html",
+    "status": "200"
+  },
+  {
+    "source": "/chadhava/pradakshina-and-coconut-samarpana-chadhava/",
+    "target": "/chadhava/pradakshina-and-coconut-samarpana-chadhava",
+    "status": "301"
+  },
+  {
+    "source": "/chadhava/prithvi-lingam-abhishekam--annadhanam-seva-chadhava",
+    "target": "/__ssg/chadhava/prithvi-lingam-abhishekam--annadhanam-seva-chadhava.html",
+    "status": "200"
+  },
+  {
+    "source": "/chadhava/prithvi-lingam-abhishekam--annadhanam-seva-chadhava/",
+    "target": "/chadhava/prithvi-lingam-abhishekam--annadhanam-seva-chadhava",
+    "status": "301"
+  },
+  {
+    "source": "/chadhava/puja-shri-digambar-jain-lal-mandir-delhi",
+    "target": "/__ssg/chadhava/puja-shri-digambar-jain-lal-mandir-delhi.html",
+    "status": "200"
+  },
+  {
+    "source": "/chadhava/puja-shri-digambar-jain-lal-mandir-delhi/",
+    "target": "/chadhava/puja-shri-digambar-jain-lal-mandir-delhi",
+    "status": "301"
+  },
+  {
+    "source": "/chadhava/sanghiji-temple-akshat-chadhava",
+    "target": "/__ssg/chadhava/sanghiji-temple-akshat-chadhava.html",
+    "status": "200"
+  },
+  {
+    "source": "/chadhava/sanghiji-temple-akshat-chadhava/",
+    "target": "/chadhava/sanghiji-temple-akshat-chadhava",
+    "status": "301"
+  },
+  {
+    "source": "/chadhava/shiv-mantra-jaap-chadhava",
+    "target": "/__ssg/chadhava/shiv-mantra-jaap-chadhava.html",
+    "status": "200"
+  },
+  {
+    "source": "/chadhava/shiv-mantra-jaap-chadhava/",
+    "target": "/chadhava/shiv-mantra-jaap-chadhava",
+    "status": "301"
+  },
+  {
+    "source": "/chadhava/shree-krishna-janmabhoomi-chadawa--makhan-bhog-offering-chadhava",
+    "target": "/__ssg/chadhava/shree-krishna-janmabhoomi-chadawa--makhan-bhog-offering-chadhava.html",
+    "status": "200"
+  },
+  {
+    "source": "/chadhava/shree-krishna-janmabhoomi-chadawa--makhan-bhog-offering-chadhava/",
+    "target": "/chadhava/shree-krishna-janmabhoomi-chadawa--makhan-bhog-offering-chadhava",
+    "status": "301"
+  },
+  {
+    "source": "/chadhava/shree-manjunatha-swamy-rudrabhisheka--annadana-seva-chadhava",
+    "target": "/__ssg/chadhava/shree-manjunatha-swamy-rudrabhisheka--annadana-seva-chadhava.html",
+    "status": "200"
+  },
+  {
+    "source": "/chadhava/shree-manjunatha-swamy-rudrabhisheka--annadana-seva-chadhava/",
+    "target": "/chadhava/shree-manjunatha-swamy-rudrabhisheka--annadana-seva-chadhava",
+    "status": "301"
+  },
+  {
+    "source": "/chadhava/shri-ram-lalla-virajman-chadawa--arpan-chadhava",
+    "target": "/__ssg/chadhava/shri-ram-lalla-virajman-chadawa--arpan-chadhava.html",
+    "status": "200"
+  },
+  {
+    "source": "/chadhava/shri-ram-lalla-virajman-chadawa--arpan-chadhava/",
+    "target": "/chadhava/shri-ram-lalla-virajman-chadawa--arpan-chadhava",
+    "status": "301"
+  },
+  {
+    "source": "/chadhava/shri-somnath-mahadev-divine-chadawa--pujan-chadhava",
+    "target": "/__ssg/chadhava/shri-somnath-mahadev-divine-chadawa--pujan-chadhava.html",
+    "status": "200"
+  },
+  {
+    "source": "/chadhava/shri-somnath-mahadev-divine-chadawa--pujan-chadhava/",
+    "target": "/chadhava/shri-somnath-mahadev-divine-chadawa--pujan-chadhava",
+    "status": "301"
+  },
+  {
+    "source": "/chadhava/shri-trimbakeshwar-mahakalyan-chadhawa--abhishek-seva-chadhava",
+    "target": "/__ssg/chadhava/shri-trimbakeshwar-mahakalyan-chadhawa--abhishek-seva-chadhava.html",
+    "status": "200"
+  },
+  {
+    "source": "/chadhava/shri-trimbakeshwar-mahakalyan-chadhawa--abhishek-seva-chadhava/",
+    "target": "/chadhava/shri-trimbakeshwar-mahakalyan-chadhawa--abhishek-seva-chadhava",
+    "status": "301"
+  },
+  {
+    "source": "/chadhava/sri-amaralingeswara-swamy-maha-rudrabhishekam--vip-darshan-seva-chadhava",
+    "target": "/__ssg/chadhava/sri-amaralingeswara-swamy-maha-rudrabhishekam--vip-darshan-seva-chadhava.html",
+    "status": "200"
+  },
+  {
+    "source": "/chadhava/sri-amaralingeswara-swamy-maha-rudrabhishekam--vip-darshan-seva-chadhava/",
+    "target": "/chadhava/sri-amaralingeswara-swamy-maha-rudrabhishekam--vip-darshan-seva-chadhava",
+    "status": "301"
+  },
+  {
+    "source": "/chadhava/sri-chhote-radha-raman-shahji-divine-chadawa-chadhava",
+    "target": "/__ssg/chadhava/sri-chhote-radha-raman-shahji-divine-chadawa-chadhava.html",
+    "status": "200"
+  },
+  {
+    "source": "/chadhava/sri-chhote-radha-raman-shahji-divine-chadawa-chadhava/",
+    "target": "/chadhava/sri-chhote-radha-raman-shahji-divine-chadawa-chadhava",
+    "status": "301"
+  },
+  {
+    "source": "/chadhava/sri-jagannath-mahaprabhu-chadawa--mahaprasad-seva-chadhava",
+    "target": "/__ssg/chadhava/sri-jagannath-mahaprabhu-chadawa--mahaprasad-seva-chadhava.html",
+    "status": "200"
+  },
+  {
+    "source": "/chadhava/sri-jagannath-mahaprabhu-chadawa--mahaprasad-seva-chadhava/",
+    "target": "/chadhava/sri-jagannath-mahaprabhu-chadawa--mahaprasad-seva-chadhava",
+    "status": "301"
+  },
+  {
+    "source": "/chadhava/sri-koteswara-siddeshwara-swamy-abhishek--shivalinga-pratista-seva-chadhava",
+    "target": "/__ssg/chadhava/sri-koteswara-siddeshwara-swamy-abhishek--shivalinga-pratista-seva-chadhava.html",
+    "status": "200"
+  },
+  {
+    "source": "/chadhava/sri-koteswara-siddeshwara-swamy-abhishek--shivalinga-pratista-seva-chadhava/",
+    "target": "/chadhava/sri-koteswara-siddeshwara-swamy-abhishek--shivalinga-pratista-seva-chadhava",
+    "status": "301"
+  },
+  {
+    "source": "/chadhava/sri-male-mahadeshwara-rudrabhisheka--kamsaale-kanike-seva-chadhava",
+    "target": "/__ssg/chadhava/sri-male-mahadeshwara-rudrabhisheka--kamsaale-kanike-seva-chadhava.html",
+    "status": "200"
+  },
+  {
+    "source": "/chadhava/sri-male-mahadeshwara-rudrabhisheka--kamsaale-kanike-seva-chadhava/",
+    "target": "/chadhava/sri-male-mahadeshwara-rudrabhisheka--kamsaale-kanike-seva-chadhava",
+    "status": "301"
+  },
+  {
+    "source": "/chadhava/sri-nageshwar-jyotirlinga-chadawa--raksha-arpan-chadhava",
+    "target": "/__ssg/chadhava/sri-nageshwar-jyotirlinga-chadawa--raksha-arpan-chadhava.html",
+    "status": "200"
+  },
+  {
+    "source": "/chadhava/sri-nageshwar-jyotirlinga-chadawa--raksha-arpan-chadhava/",
+    "target": "/chadhava/sri-nageshwar-jyotirlinga-chadawa--raksha-arpan-chadhava",
+    "status": "301"
+  },
+  {
+    "source": "/chadhava/sri-penusila-lakshmi-narasimha-swamy-kalyanotsavam--abhisheka-seva-chadhava",
+    "target": "/__ssg/chadhava/sri-penusila-lakshmi-narasimha-swamy-kalyanotsavam--abhisheka-seva-chadhava.html",
+    "status": "200"
+  },
+  {
+    "source": "/chadhava/sri-penusila-lakshmi-narasimha-swamy-kalyanotsavam--abhisheka-seva-chadhava/",
+    "target": "/chadhava/sri-penusila-lakshmi-narasimha-swamy-kalyanotsavam--abhisheka-seva-chadhava",
+    "status": "301"
+  },
+  {
+    "source": "/chadhava/sri-punyalingeswara-swamy-dwadasha-jyothirlinga-archana--annadhanam-seva-chadhava",
+    "target": "/__ssg/chadhava/sri-punyalingeswara-swamy-dwadasha-jyothirlinga-archana--annadhanam-seva-chadhava.html",
+    "status": "200"
+  },
+  {
+    "source": "/chadhava/sri-punyalingeswara-swamy-dwadasha-jyothirlinga-archana--annadhanam-seva-chadhava/",
+    "target": "/chadhava/sri-punyalingeswara-swamy-dwadasha-jyothirlinga-archana--annadhanam-seva-chadhava",
+    "status": "301"
+  },
+  {
+    "source": "/chadhava/sri-radha-krishna-prem-chadawa--shringar-seva-chadhava",
+    "target": "/__ssg/chadhava/sri-radha-krishna-prem-chadawa--shringar-seva-chadhava.html",
+    "status": "200"
+  },
+  {
+    "source": "/chadhava/sri-radha-krishna-prem-chadawa--shringar-seva-chadhava/",
+    "target": "/chadhava/sri-radha-krishna-prem-chadawa--shringar-seva-chadhava",
+    "status": "301"
+  },
+  {
+    "source": "/chadhava/sri-rangji-divine-chadawa--sharanagati-offering-chadhava",
+    "target": "/__ssg/chadhava/sri-rangji-divine-chadawa--sharanagati-offering-chadhava.html",
+    "status": "200"
+  },
+  {
+    "source": "/chadhava/sri-rangji-divine-chadawa--sharanagati-offering-chadhava/",
+    "target": "/chadhava/sri-rangji-divine-chadawa--sharanagati-offering-chadhava",
+    "status": "301"
+  },
+  {
+    "source": "/chadhava/sri-varaha-lakshmi-narasimha-swamy-nitya-kalyanam--nijaroopa-darshan-seva-chadhava",
+    "target": "/__ssg/chadhava/sri-varaha-lakshmi-narasimha-swamy-nitya-kalyanam--nijaroopa-darshan-seva-chadhava.html",
+    "status": "200"
+  },
+  {
+    "source": "/chadhava/sri-varaha-lakshmi-narasimha-swamy-nitya-kalyanam--nijaroopa-darshan-seva-chadhava/",
+    "target": "/chadhava/sri-varaha-lakshmi-narasimha-swamy-nitya-kalyanam--nijaroopa-darshan-seva-chadhava",
+    "status": "301"
+  },
+  {
+    "source": "/chadhava/triple-devi-blessings-chadhava",
+    "target": "/__ssg/chadhava/triple-devi-blessings-chadhava.html",
+    "status": "200"
+  },
+  {
+    "source": "/chadhava/triple-devi-blessings-chadhava/",
+    "target": "/chadhava/triple-devi-blessings-chadhava",
+    "status": "301"
+  },
+  {
+    "source": "/chadhava/vodi-biyyam--shakaambari-offering-chadhava",
+    "target": "/__ssg/chadhava/vodi-biyyam--shakaambari-offering-chadhava.html",
+    "status": "200"
+  },
+  {
+    "source": "/chadhava/vodi-biyyam--shakaambari-offering-chadhava/",
+    "target": "/chadhava/vodi-biyyam--shakaambari-offering-chadhava",
+    "status": "301"
+  },
+  {
+    "source": "/chadhava/yadadri-nitya-kainkaryam--archana-seva-chadhava",
+    "target": "/__ssg/chadhava/yadadri-nitya-kainkaryam--archana-seva-chadhava.html",
+    "status": "200"
+  },
+  {
+    "source": "/chadhava/yadadri-nitya-kainkaryam--archana-seva-chadhava/",
+    "target": "/chadhava/yadadri-nitya-kainkaryam--archana-seva-chadhava",
+    "status": "301"
+  },
+  {
+    "source": "/char-dham-yatra",
+    "target": "/__ssg/char-dham-yatra.html",
+    "status": "200"
+  },
+  {
+    "source": "/char-dham-yatra/",
+    "target": "/char-dham-yatra",
+    "status": "301"
+  },
+  {
+    "source": "/char-dham-yatra-helicopter-dehradun",
+    "target": "/__ssg/char-dham-yatra-helicopter-dehradun.html",
+    "status": "200"
+  },
+  {
+    "source": "/char-dham-yatra-helicopter-dehradun/",
+    "target": "/char-dham-yatra-helicopter-dehradun",
+    "status": "301"
+  },
+  {
+    "source": "/consultation",
+    "target": "/__ssg/consultation.html",
+    "status": "200"
+  },
+  {
+    "source": "/consultation/",
+    "target": "/consultation",
+    "status": "301"
+  },
+  {
+    "source": "/daily-aarti",
+    "target": "/__ssg/daily-aarti.html",
+    "status": "200"
+  },
+  {
+    "source": "/daily-aarti/",
+    "target": "/daily-aarti",
+    "status": "301"
+  },
+  {
+    "source": "/darshan",
+    "target": "/__ssg/darshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/",
+    "target": "/darshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/adiyogi-shiva-temple-vipdarshan",
+    "target": "/__ssg/darshan/adiyogi-shiva-temple-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/adiyogi-shiva-temple-vipdarshan/",
+    "target": "/darshan/adiyogi-shiva-temple-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/airavatesvara-temple-darasuram-darshan-assistance-vipdarshan",
+    "target": "/__ssg/darshan/airavatesvara-temple-darasuram-darshan-assistance-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/airavatesvara-temple-darasuram-darshan-assistance-vipdarshan/",
+    "target": "/darshan/airavatesvara-temple-darasuram-darshan-assistance-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/alampur-jogulamba-temple-vipdarshan",
+    "target": "/__ssg/darshan/alampur-jogulamba-temple-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/alampur-jogulamba-temple-vipdarshan/",
+    "target": "/darshan/alampur-jogulamba-temple-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/amaralingeswara-swamy-temple-amaravati-darshan-assistance-vipdarshan",
+    "target": "/__ssg/darshan/amaralingeswara-swamy-temple-amaravati-darshan-assistance-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/amaralingeswara-swamy-temple-amaravati-darshan-assistance-vipdarshan/",
+    "target": "/darshan/amaralingeswara-swamy-temple-amaravati-darshan-assistance-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/annavaram-satyanarayana-swamy-temple-darshan-assistance-vipdarshan",
+    "target": "/__ssg/darshan/annavaram-satyanarayana-swamy-temple-darshan-assistance-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/annavaram-satyanarayana-swamy-temple-darshan-assistance-vipdarshan/",
+    "target": "/darshan/annavaram-satyanarayana-swamy-temple-darshan-assistance-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/awakening-at-borobudur-temple-vipdarshan",
+    "target": "/__ssg/darshan/awakening-at-borobudur-temple-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/awakening-at-borobudur-temple-vipdarshan/",
+    "target": "/darshan/awakening-at-borobudur-temple-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/badrinath-temple-darshan-vipdarshan",
+    "target": "/__ssg/darshan/badrinath-temple-darshan-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/badrinath-temple-darshan-vipdarshan/",
+    "target": "/darshan/badrinath-temple-darshan-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/baidyanath-dham-temple-darshan-vipdarshan",
+    "target": "/__ssg/darshan/baidyanath-dham-temple-darshan-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/baidyanath-dham-temple-darshan-vipdarshan/",
+    "target": "/darshan/baidyanath-dham-temple-darshan-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/banke-bihari-temple-vrindavan-vipdarshan",
+    "target": "/__ssg/darshan/banke-bihari-temple-vrindavan-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/banke-bihari-temple-vrindavan-vipdarshan/",
+    "target": "/darshan/banke-bihari-temple-vrindavan-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/baps-hindu-mandir-abu-dhabi-vipdarshan",
+    "target": "/__ssg/darshan/baps-hindu-mandir-abu-dhabi-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/baps-hindu-mandir-abu-dhabi-vipdarshan/",
+    "target": "/darshan/baps-hindu-mandir-abu-dhabi-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/belur-chennakesava-temple-vipdarshan",
+    "target": "/__ssg/darshan/belur-chennakesava-temple-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/belur-chennakesava-temple-vipdarshan/",
+    "target": "/darshan/belur-chennakesava-temple-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/belur-math-howrah-darshan-assistance-vipdarshan",
+    "target": "/__ssg/darshan/belur-math-howrah-darshan-assistance-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/belur-math-howrah-darshan-assistance-vipdarshan/",
+    "target": "/darshan/belur-math-howrah-darshan-assistance-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/besakih-great-temple-vipdarshan",
+    "target": "/__ssg/darshan/besakih-great-temple-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/besakih-great-temple-vipdarshan/",
+    "target": "/darshan/besakih-great-temple-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/bhimashankar-temple-vipdarshan",
+    "target": "/__ssg/darshan/bhimashankar-temple-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/bhimashankar-temple-vipdarshan/",
+    "target": "/darshan/bhimashankar-temple-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/birla-mandir-hyderabad-darshan-assistance-vipdarshan",
+    "target": "/__ssg/darshan/birla-mandir-hyderabad-darshan-assistance-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/birla-mandir-hyderabad-darshan-assistance-vipdarshan/",
+    "target": "/darshan/birla-mandir-hyderabad-darshan-assistance-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/brihadeswara-temple-vipdarshan",
+    "target": "/__ssg/darshan/brihadeswara-temple-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/brihadeswara-temple-vipdarshan/",
+    "target": "/darshan/brihadeswara-temple-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/chamundeshwari-temple-mysuru-darshan-assistance-vipdarshan",
+    "target": "/__ssg/darshan/chamundeshwari-temple-mysuru-darshan-assistance-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/chamundeshwari-temple-mysuru-darshan-assistance-vipdarshan/",
+    "target": "/darshan/chamundeshwari-temple-mysuru-darshan-assistance-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/chilkur-balaji-temple-visa-balaji-vipdarshan",
+    "target": "/__ssg/darshan/chilkur-balaji-temple-visa-balaji-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/chilkur-balaji-temple-visa-balaji-vipdarshan/",
+    "target": "/darshan/chilkur-balaji-temple-visa-balaji-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/dakshineswar-kali-temple-darshan-vipdarshan",
+    "target": "/__ssg/darshan/dakshineswar-kali-temple-darshan-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/dakshineswar-kali-temple-darshan-vipdarshan/",
+    "target": "/darshan/dakshineswar-kali-temple-darshan-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/divine-darshan-at-nathdwara-shrinathji-temple-vipdarshan",
+    "target": "/__ssg/darshan/divine-darshan-at-nathdwara-shrinathji-temple-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/divine-darshan-at-nathdwara-shrinathji-temple-vipdarshan/",
+    "target": "/darshan/divine-darshan-at-nathdwara-shrinathji-temple-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/divine-darshan-at-shree-krishna-janmabhoomi-vipdarshan",
+    "target": "/__ssg/darshan/divine-darshan-at-shree-krishna-janmabhoomi-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/divine-darshan-at-shree-krishna-janmabhoomi-vipdarshan/",
+    "target": "/darshan/divine-darshan-at-shree-krishna-janmabhoomi-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/divine-darshan-at-shri-shantadurga-temple-vipdarshan",
+    "target": "/__ssg/darshan/divine-darshan-at-shri-shantadurga-temple-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/divine-darshan-at-shri-shantadurga-temple-vipdarshan/",
+    "target": "/darshan/divine-darshan-at-shri-shantadurga-temple-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/divine-darshan-at-sri-peddamma-thalli-temple-vipdarshan",
+    "target": "/__ssg/darshan/divine-darshan-at-sri-peddamma-thalli-temple-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/divine-darshan-at-sri-peddamma-thalli-temple-vipdarshan/",
+    "target": "/darshan/divine-darshan-at-sri-peddamma-thalli-temple-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/dwarkadhish-darshan-vipdarshan",
+    "target": "/__ssg/darshan/dwarkadhish-darshan-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/dwarkadhish-darshan-vipdarshan/",
+    "target": "/darshan/dwarkadhish-darshan-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/ekambareswarar-temple-kanchipuram-darshan-assistance-vipdarshan",
+    "target": "/__ssg/darshan/ekambareswarar-temple-kanchipuram-darshan-assistance-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/ekambareswarar-temple-kanchipuram-darshan-assistance-vipdarshan/",
+    "target": "/darshan/ekambareswarar-temple-kanchipuram-darshan-assistance-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/gangotri-temple-vipdarshan",
+    "target": "/__ssg/darshan/gangotri-temple-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/gangotri-temple-vipdarshan/",
+    "target": "/darshan/gangotri-temple-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/girnar-jain-temples-junagadh-darshan-assistance-vipdarshan",
+    "target": "/__ssg/darshan/girnar-jain-temples-junagadh-darshan-assistance-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/girnar-jain-temples-junagadh-darshan-assistance-vipdarshan/",
+    "target": "/darshan/girnar-jain-temples-junagadh-darshan-assistance-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/gnana-saraswathi-temple-vipdarshan",
+    "target": "/__ssg/darshan/gnana-saraswathi-temple-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/gnana-saraswathi-temple-vipdarshan/",
+    "target": "/darshan/gnana-saraswathi-temple-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/goa-gajah--the-mysticalelephant-cave-ofbali-vipdarshan",
+    "target": "/__ssg/darshan/goa-gajah--the-mysticalelephant-cave-ofbali-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/goa-gajah--the-mysticalelephant-cave-ofbali-vipdarshan/",
+    "target": "/darshan/goa-gajah--the-mysticalelephant-cave-ofbali-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/gokul-chaurasi-khamba-temple-darshan-assistance-vipdarshan",
+    "target": "/__ssg/darshan/gokul-chaurasi-khamba-temple-darshan-assistance-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/gokul-chaurasi-khamba-temple-darshan-assistance-vipdarshan/",
+    "target": "/darshan/gokul-chaurasi-khamba-temple-darshan-assistance-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/golden-temple-amritsar-vipdarshan",
+    "target": "/__ssg/darshan/golden-temple-amritsar-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/golden-temple-amritsar-vipdarshan/",
+    "target": "/darshan/golden-temple-amritsar-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/gomateshwara-temple-shravanabelagola-darshan-assistance-vipdarshan",
+    "target": "/__ssg/darshan/gomateshwara-temple-shravanabelagola-darshan-assistance-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/gomateshwara-temple-shravanabelagola-darshan-assistance-vipdarshan/",
+    "target": "/darshan/gomateshwara-temple-shravanabelagola-darshan-assistance-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/govind-dev-ji-temple-jaipur-darshan-assistance-vipdarshan",
+    "target": "/__ssg/darshan/govind-dev-ji-temple-jaipur-darshan-assistance-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/govind-dev-ji-temple-jaipur-darshan-assistance-vipdarshan/",
+    "target": "/darshan/govind-dev-ji-temple-jaipur-darshan-assistance-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/guptar-ghat-ayodhya-darshan-assistance-vipdarshan",
+    "target": "/__ssg/darshan/guptar-ghat-ayodhya-darshan-assistance-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/guptar-ghat-ayodhya-darshan-assistance-vipdarshan/",
+    "target": "/darshan/guptar-ghat-ayodhya-darshan-assistance-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/guruvayur-temple-darshan-assistance-vipdarshan",
+    "target": "/__ssg/darshan/guruvayur-temple-darshan-assistance-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/guruvayur-temple-darshan-assistance-vipdarshan/",
+    "target": "/darshan/guruvayur-temple-darshan-assistance-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/hanuman-garhi-temple-ayodhya-darshan-assistance-vipdarshan",
+    "target": "/__ssg/darshan/hanuman-garhi-temple-ayodhya-darshan-assistance-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/hanuman-garhi-temple-ayodhya-darshan-assistance-vipdarshan/",
+    "target": "/darshan/hanuman-garhi-temple-ayodhya-darshan-assistance-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/hatheesing-jain-temple-ahmedabad-darshan-assistance-vipdarshan",
+    "target": "/__ssg/darshan/hatheesing-jain-temple-ahmedabad-darshan-assistance-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/hatheesing-jain-temple-ahmedabad-darshan-assistance-vipdarshan/",
+    "target": "/darshan/hatheesing-jain-temple-ahmedabad-darshan-assistance-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/iskcon-mayapur-darshan-assistance-vipdarshan",
+    "target": "/__ssg/darshan/iskcon-mayapur-darshan-assistance-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/iskcon-mayapur-darshan-assistance-vipdarshan/",
+    "target": "/darshan/iskcon-mayapur-darshan-assistance-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/iskcon-temple-bangalore-vipdarshan",
+    "target": "/__ssg/darshan/iskcon-temple-bangalore-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/iskcon-temple-bangalore-vipdarshan/",
+    "target": "/darshan/iskcon-temple-bangalore-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/jagannath-puri-temple-darshan-vipdarshan",
+    "target": "/__ssg/darshan/jagannath-puri-temple-darshan-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/jagannath-puri-temple-darshan-vipdarshan/",
+    "target": "/darshan/jagannath-puri-temple-darshan-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/jakhoo-temple-shimla-darshan-assistance-vipdarshan",
+    "target": "/__ssg/darshan/jakhoo-temple-shimla-darshan-assistance-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/jakhoo-temple-shimla-darshan-assistance-vipdarshan/",
+    "target": "/darshan/jakhoo-temple-shimla-darshan-assistance-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/jal-mandir-pawapuri-darshan-assistance-vipdarshan",
+    "target": "/__ssg/darshan/jal-mandir-pawapuri-darshan-assistance-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/jal-mandir-pawapuri-darshan-assistance-vipdarshan/",
+    "target": "/darshan/jal-mandir-pawapuri-darshan-assistance-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/janaki-mandir-janakpur-darshan-assistance-vipdarshan",
+    "target": "/__ssg/darshan/janaki-mandir-janakpur-darshan-assistance-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/janaki-mandir-janakpur-darshan-assistance-vipdarshan/",
+    "target": "/darshan/janaki-mandir-janakpur-darshan-assistance-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/jhandewalan-temple-new-delhi-darshan-assistance-vipdarshan",
+    "target": "/__ssg/darshan/jhandewalan-temple-new-delhi-darshan-assistance-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/jhandewalan-temple-new-delhi-darshan-assistance-vipdarshan/",
+    "target": "/darshan/jhandewalan-temple-new-delhi-darshan-assistance-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/jwala-ji-temple-vipdarshan",
+    "target": "/__ssg/darshan/jwala-ji-temple-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/jwala-ji-temple-vipdarshan/",
+    "target": "/darshan/jwala-ji-temple-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/kalaram-temple-panchavati-nashik-darshan-assistance-vipdarshan",
+    "target": "/__ssg/darshan/kalaram-temple-panchavati-nashik-darshan-assistance-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/kalaram-temple-panchavati-nashik-darshan-assistance-vipdarshan/",
+    "target": "/darshan/kalaram-temple-panchavati-nashik-darshan-assistance-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/kalighat-kali-temple-darshan-vipdarshan",
+    "target": "/__ssg/darshan/kalighat-kali-temple-darshan-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/kalighat-kali-temple-darshan-vipdarshan/",
+    "target": "/darshan/kalighat-kali-temple-darshan-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/kalkaji-mandir-new-delhi-darshan-assistance-vipdarshan",
+    "target": "/__ssg/darshan/kalkaji-mandir-new-delhi-darshan-assistance-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/kalkaji-mandir-new-delhi-darshan-assistance-vipdarshan/",
+    "target": "/darshan/kalkaji-mandir-new-delhi-darshan-assistance-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/kamakhya-temple-vipdarshan",
+    "target": "/__ssg/darshan/kamakhya-temple-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/kamakhya-temple-vipdarshan/",
+    "target": "/darshan/kamakhya-temple-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/kanak-bhawan-ayodhya-darshan-assistance-vipdarshan",
+    "target": "/__ssg/darshan/kanak-bhawan-ayodhya-darshan-assistance-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/kanak-bhawan-ayodhya-darshan-assistance-vipdarshan/",
+    "target": "/darshan/kanak-bhawan-ayodhya-darshan-assistance-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/kanyakumari-bhagavathy-amman-temple-darshan-assistance-vipdarshan",
+    "target": "/__ssg/darshan/kanyakumari-bhagavathy-amman-temple-darshan-assistance-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/kanyakumari-bhagavathy-amman-temple-darshan-assistance-vipdarshan/",
+    "target": "/darshan/kanyakumari-bhagavathy-amman-temple-darshan-assistance-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/kashi-vishwanath-temple-vipdarshan",
+    "target": "/__ssg/darshan/kashi-vishwanath-temple-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/kashi-vishwanath-temple-vipdarshan/",
+    "target": "/darshan/kashi-vishwanath-temple-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/kedarnath-dham-vipdarshan",
+    "target": "/__ssg/darshan/kedarnath-dham-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/kedarnath-dham-vipdarshan/",
+    "target": "/darshan/kedarnath-dham-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/khatu-shyam-ji-temple-vipdarshan",
+    "target": "/__ssg/darshan/khatu-shyam-ji-temple-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/khatu-shyam-ji-temple-vipdarshan/",
+    "target": "/darshan/khatu-shyam-ji-temple-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/kotilingala-temple-jagtial-darshan-assistance-vipdarshan",
+    "target": "/__ssg/darshan/kotilingala-temple-jagtial-darshan-assistance-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/kotilingala-temple-jagtial-darshan-assistance-vipdarshan/",
+    "target": "/darshan/kotilingala-temple-jagtial-darshan-assistance-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/kulpakji-jain-temple-kolanupaka-darshan-assistance-vipdarshan",
+    "target": "/__ssg/darshan/kulpakji-jain-temple-kolanupaka-darshan-assistance-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/kulpakji-jain-temple-kolanupaka-darshan-assistance-vipdarshan/",
+    "target": "/darshan/kulpakji-jain-temple-kolanupaka-darshan-assistance-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/laxminarayan-temple-birla-mandir-delhi-darshan-assistance-vipdarshan",
+    "target": "/__ssg/darshan/laxminarayan-temple-birla-mandir-delhi-darshan-assistance-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/laxminarayan-temple-birla-mandir-delhi-darshan-assistance-vipdarshan/",
+    "target": "/darshan/laxminarayan-temple-birla-mandir-delhi-darshan-assistance-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/linga-bhairavi-temple-coimbatore-darshan-assistance-vipdarshan",
+    "target": "/__ssg/darshan/linga-bhairavi-temple-coimbatore-darshan-assistance-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/linga-bhairavi-temple-coimbatore-darshan-assistance-vipdarshan/",
+    "target": "/darshan/linga-bhairavi-temple-coimbatore-darshan-assistance-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/lingaraj-temple-vipdarshan",
+    "target": "/__ssg/darshan/lingaraj-temple-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/lingaraj-temple-vipdarshan/",
+    "target": "/darshan/lingaraj-temple-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/lodhurva-jain-temple-jaisalmer-darshan-assistance-vipdarshan",
+    "target": "/__ssg/darshan/lodhurva-jain-temple-jaisalmer-darshan-assistance-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/lodhurva-jain-temple-jaisalmer-darshan-assistance-vipdarshan/",
+    "target": "/darshan/lodhurva-jain-temple-jaisalmer-darshan-assistance-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/madan-mohan-temple-vrindavan-darshan-assistance-vipdarshan",
+    "target": "/__ssg/darshan/madan-mohan-temple-vrindavan-darshan-assistance-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/madan-mohan-temple-vrindavan-darshan-assistance-vipdarshan/",
+    "target": "/darshan/madan-mohan-temple-vrindavan-darshan-assistance-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/mahakaleshwar-jyotirlinga-ujjain-vipdarshan",
+    "target": "/__ssg/darshan/mahakaleshwar-jyotirlinga-ujjain-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/mahakaleshwar-jyotirlinga-ujjain-vipdarshan/",
+    "target": "/darshan/mahakaleshwar-jyotirlinga-ujjain-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/mahanandi-temple-vipdarshan",
+    "target": "/__ssg/darshan/mahanandi-temple-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/mahanandi-temple-vipdarshan/",
+    "target": "/darshan/mahanandi-temple-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/male-mahadeshwara-hills-vipdarshan",
+    "target": "/__ssg/darshan/male-mahadeshwara-hills-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/male-mahadeshwara-hills-vipdarshan/",
+    "target": "/darshan/male-mahadeshwara-hills-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/malyadri-lakshmi-narasimha-swamy-temple-malakonda-darshan-assistance-vipdarshan",
+    "target": "/__ssg/darshan/malyadri-lakshmi-narasimha-swamy-temple-malakonda-darshan-assistance-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/malyadri-lakshmi-narasimha-swamy-temple-malakonda-darshan-assistance-vipdarshan/",
+    "target": "/darshan/malyadri-lakshmi-narasimha-swamy-temple-malakonda-darshan-assistance-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/manakamana-temple-gorkha-darshan-assistance-vipdarshan",
+    "target": "/__ssg/darshan/manakamana-temple-gorkha-darshan-assistance-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/manakamana-temple-gorkha-darshan-assistance-vipdarshan/",
+    "target": "/darshan/manakamana-temple-gorkha-darshan-assistance-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/mansa-devi-temple-vipdarshan",
+    "target": "/__ssg/darshan/mansa-devi-temple-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/mansa-devi-temple-vipdarshan/",
+    "target": "/darshan/mansa-devi-temple-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/mata-vaishno-devi-vipdarshan",
+    "target": "/__ssg/darshan/mata-vaishno-devi-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/mata-vaishno-devi-vipdarshan/",
+    "target": "/darshan/mata-vaishno-devi-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/meenakshi-amman-darshan-vipdarshan",
+    "target": "/__ssg/darshan/meenakshi-amman-darshan-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/meenakshi-amman-darshan-vipdarshan/",
+    "target": "/darshan/meenakshi-amman-darshan-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/mehandipur-balaji-temple-darshan-assistance-vipdarshan",
+    "target": "/__ssg/darshan/mehandipur-balaji-temple-darshan-assistance-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/mehandipur-balaji-temple-darshan-assistance-vipdarshan/",
+    "target": "/darshan/mehandipur-balaji-temple-darshan-assistance-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/muktinath-temple-mustang-darshan-assistance-vipdarshan",
+    "target": "/__ssg/darshan/muktinath-temple-mustang-darshan-assistance-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/muktinath-temple-mustang-darshan-assistance-vipdarshan/",
+    "target": "/darshan/muktinath-temple-mustang-darshan-assistance-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/nageshwar-jyotirlinga-temple-vipdarshan",
+    "target": "/__ssg/darshan/nageshwar-jyotirlinga-temple-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/nageshwar-jyotirlinga-temple-vipdarshan/",
+    "target": "/darshan/nageshwar-jyotirlinga-temple-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/nageshwarnath-temple-ayodhya-darshan-assistance-vipdarshan",
+    "target": "/__ssg/darshan/nageshwarnath-temple-ayodhya-darshan-assistance-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/nageshwarnath-temple-ayodhya-darshan-assistance-vipdarshan/",
+    "target": "/darshan/nageshwarnath-temple-ayodhya-darshan-assistance-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/nand-bhavan-temple-nandgaon-darshan-assistance-vipdarshan",
+    "target": "/__ssg/darshan/nand-bhavan-temple-nandgaon-darshan-assistance-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/nand-bhavan-temple-nandgaon-darshan-assistance-vipdarshan/",
+    "target": "/darshan/nand-bhavan-temple-nandgaon-darshan-assistance-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/neelkanth-mahadev-temple-rishikesh-darshan-assistance-vipdarshan",
+    "target": "/__ssg/darshan/neelkanth-mahadev-temple-rishikesh-darshan-assistance-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/neelkanth-mahadev-temple-rishikesh-darshan-assistance-vipdarshan/",
+    "target": "/darshan/neelkanth-mahadev-temple-rishikesh-darshan-assistance-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/omkareshwar-jyotirlinga-darshan-vipdarshan",
+    "target": "/__ssg/darshan/omkareshwar-jyotirlinga-darshan-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/omkareshwar-jyotirlinga-darshan-vipdarshan/",
+    "target": "/darshan/omkareshwar-jyotirlinga-darshan-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/padmanabhaswamy-temple-vipdarshan",
+    "target": "/__ssg/darshan/padmanabhaswamy-temple-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/padmanabhaswamy-temple-vipdarshan/",
+    "target": "/darshan/padmanabhaswamy-temple-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/palani-murugan-temple-darshan-assistance-vipdarshan",
+    "target": "/__ssg/darshan/palani-murugan-temple-darshan-assistance-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/palani-murugan-temple-darshan-assistance-vipdarshan/",
+    "target": "/darshan/palani-murugan-temple-darshan-assistance-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/palitana-jain-tirth-shatrunjaya-darshan-assistance-vipdarshan",
+    "target": "/__ssg/darshan/palitana-jain-tirth-shatrunjaya-darshan-assistance-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/palitana-jain-tirth-shatrunjaya-darshan-assistance-vipdarshan/",
+    "target": "/darshan/palitana-jain-tirth-shatrunjaya-darshan-assistance-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/panakala-lakshmi-narasimha-swamy-temple-mangalagiri-darshan-assistance-vipdarshan",
+    "target": "/__ssg/darshan/panakala-lakshmi-narasimha-swamy-temple-mangalagiri-darshan-assistance-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/panakala-lakshmi-narasimha-swamy-temple-mangalagiri-darshan-assistance-vipdarshan/",
+    "target": "/darshan/panakala-lakshmi-narasimha-swamy-temple-mangalagiri-darshan-assistance-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/parasnath-digambar-jain-temple-kolkata-darshan-assistance-vipdarshan",
+    "target": "/__ssg/darshan/parasnath-digambar-jain-temple-kolkata-darshan-assistance-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/parasnath-digambar-jain-temple-kolkata-darshan-assistance-vipdarshan/",
+    "target": "/darshan/parasnath-digambar-jain-temple-kolkata-darshan-assistance-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/pashupatinath-temple-kathmandu-darshan-assistance-vipdarshan",
+    "target": "/__ssg/darshan/pashupatinath-temple-kathmandu-darshan-assistance-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/pashupatinath-temple-kathmandu-darshan-assistance-vipdarshan/",
+    "target": "/darshan/pashupatinath-temple-kathmandu-darshan-assistance-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/penchalakona-lakshmi-narasimha-swamy-temple-darshan-assistance-vipdarshan",
+    "target": "/__ssg/darshan/penchalakona-lakshmi-narasimha-swamy-temple-darshan-assistance-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/penchalakona-lakshmi-narasimha-swamy-temple-darshan-assistance-vipdarshan/",
+    "target": "/darshan/penchalakona-lakshmi-narasimha-swamy-temple-darshan-assistance-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/prambanan-temple-vipdarshan",
+    "target": "/__ssg/darshan/prambanan-temple-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/prambanan-temple-vipdarshan/",
+    "target": "/darshan/prambanan-temple-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/prem-mandir-vrindavan-darshan-assistance-vipdarshan",
+    "target": "/__ssg/darshan/prem-mandir-vrindavan-darshan-assistance-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/prem-mandir-vrindavan-darshan-assistance-vipdarshan/",
+    "target": "/darshan/prem-mandir-vrindavan-darshan-assistance-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/punyalingeswara-swamy-kshetram-choutuppal-darshan-assistance-vipdarshan",
+    "target": "/__ssg/darshan/punyalingeswara-swamy-kshetram-choutuppal-darshan-assistance-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/punyalingeswara-swamy-kshetram-choutuppal-darshan-assistance-vipdarshan/",
+    "target": "/darshan/punyalingeswara-swamy-kshetram-choutuppal-darshan-assistance-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/pura-ulundanu-bratan--thefloating-temple-ofbali-vipdarshan",
+    "target": "/__ssg/darshan/pura-ulundanu-bratan--thefloating-temple-ofbali-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/pura-ulundanu-bratan--thefloating-temple-ofbali-vipdarshan/",
+    "target": "/darshan/pura-ulundanu-bratan--thefloating-temple-ofbali-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/radha-raman-temple-vrindavan-darshan-assistance-vipdarshan",
+    "target": "/__ssg/darshan/radha-raman-temple-vrindavan-darshan-assistance-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/radha-raman-temple-vrindavan-darshan-assistance-vipdarshan/",
+    "target": "/darshan/radha-raman-temple-vrindavan-darshan-assistance-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/radha-rani-temple-barsana-darshan-assistance-vipdarshan",
+    "target": "/__ssg/darshan/radha-rani-temple-barsana-darshan-assistance-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/radha-rani-temple-barsana-darshan-assistance-vipdarshan/",
+    "target": "/darshan/radha-rani-temple-barsana-darshan-assistance-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/raghunath-temple-jammu-darshan-assistance-vipdarshan",
+    "target": "/__ssg/darshan/raghunath-temple-jammu-darshan-assistance-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/raghunath-temple-jammu-darshan-assistance-vipdarshan/",
+    "target": "/darshan/raghunath-temple-jammu-darshan-assistance-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/ram-mandir-bhubaneswar-darshan-assistance-vipdarshan",
+    "target": "/__ssg/darshan/ram-mandir-bhubaneswar-darshan-assistance-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/ram-mandir-bhubaneswar-darshan-assistance-vipdarshan/",
+    "target": "/darshan/ram-mandir-bhubaneswar-darshan-assistance-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/ram-mandir-darshan-vipdarshan",
+    "target": "/__ssg/darshan/ram-mandir-darshan-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/ram-mandir-darshan-vipdarshan/",
+    "target": "/darshan/ram-mandir-darshan-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/ramanathaswamy-temple-rameswaram-darshan-assistance-vipdarshan",
+    "target": "/__ssg/darshan/ramanathaswamy-temple-rameswaram-darshan-assistance-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/ramanathaswamy-temple-rameswaram-darshan-assistance-vipdarshan/",
+    "target": "/darshan/ramanathaswamy-temple-rameswaram-darshan-assistance-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/ranakpur-jain-temple-pali-darshan-assistance-vipdarshan",
+    "target": "/__ssg/darshan/ranakpur-jain-temple-pali-darshan-assistance-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/ranakpur-jain-temple-pali-darshan-assistance-vipdarshan/",
+    "target": "/darshan/ranakpur-jain-temple-pali-darshan-assistance-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/ranganathaswamy-temple-srirangam-darshan-assistance-vipdarshan",
+    "target": "/__ssg/darshan/ranganathaswamy-temple-srirangam-darshan-assistance-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/ranganathaswamy-temple-srirangam-darshan-assistance-vipdarshan/",
+    "target": "/darshan/ranganathaswamy-temple-srirangam-darshan-assistance-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/rangji-temple-vipdarshan",
+    "target": "/__ssg/darshan/rangji-temple-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/rangji-temple-vipdarshan/",
+    "target": "/darshan/rangji-temple-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/sabarimala-sastha-temple-pathanamthitta-vipdarshan",
+    "target": "/__ssg/darshan/sabarimala-sastha-temple-pathanamthitta-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/sabarimala-sastha-temple-pathanamthitta-vipdarshan/",
+    "target": "/darshan/sabarimala-sastha-temple-pathanamthitta-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/salasar-dham-mandir-vipdarshan",
+    "target": "/__ssg/darshan/salasar-dham-mandir-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/salasar-dham-mandir-vipdarshan/",
+    "target": "/darshan/salasar-dham-mandir-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/sammed-shikharji-giridih-darshan-assistance-vipdarshan",
+    "target": "/__ssg/darshan/sammed-shikharji-giridih-darshan-assistance-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/sammed-shikharji-giridih-darshan-assistance-vipdarshan/",
+    "target": "/darshan/sammed-shikharji-giridih-darshan-assistance-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/sanghiji-jain-temple-sanganer-darshan-assistance-vipdarshan",
+    "target": "/__ssg/darshan/sanghiji-jain-temple-sanganer-darshan-assistance-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/sanghiji-jain-temple-sanganer-darshan-assistance-vipdarshan/",
+    "target": "/darshan/sanghiji-jain-temple-sanganer-darshan-assistance-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/shahji-temple-vipdarshan",
+    "target": "/__ssg/darshan/shahji-temple-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/shahji-temple-vipdarshan/",
+    "target": "/darshan/shahji-temple-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/sheetla-mata-mandir-gurugram-darshan-assistance-vipdarshan",
+    "target": "/__ssg/darshan/sheetla-mata-mandir-gurugram-darshan-assistance-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/sheetla-mata-mandir-gurugram-darshan-assistance-vipdarshan/",
+    "target": "/darshan/sheetla-mata-mandir-gurugram-darshan-assistance-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/shirdi-sai-baba-temple-vipdarshan",
+    "target": "/__ssg/darshan/shirdi-sai-baba-temple-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/shirdi-sai-baba-temple-vipdarshan/",
+    "target": "/darshan/shirdi-sai-baba-temple-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/shiva-and-krishna-temple-bur-dubai-vipdarshan",
+    "target": "/__ssg/darshan/shiva-and-krishna-temple-bur-dubai-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/shiva-and-krishna-temple-bur-dubai-vipdarshan/",
+    "target": "/darshan/shiva-and-krishna-temple-bur-dubai-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/shri-digambar-jain-lal-mandir-chandni-chowk-darshan-assistance-vipdarshan",
+    "target": "/__ssg/darshan/shri-digambar-jain-lal-mandir-chandni-chowk-darshan-assistance-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/shri-digambar-jain-lal-mandir-chandni-chowk-darshan-assistance-vipdarshan/",
+    "target": "/darshan/shri-digambar-jain-lal-mandir-chandni-chowk-darshan-assistance-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/shri-krishna-haveli-vipdarshan",
+    "target": "/__ssg/darshan/shri-krishna-haveli-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/shri-krishna-haveli-vipdarshan/",
+    "target": "/darshan/shri-krishna-haveli-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/shri-kshetra-dharmasthala-darshan-assistance-vipdarshan",
+    "target": "/__ssg/darshan/shri-kshetra-dharmasthala-darshan-assistance-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/shri-kshetra-dharmasthala-darshan-assistance-vipdarshan/",
+    "target": "/darshan/shri-kshetra-dharmasthala-darshan-assistance-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/shri-naina-devi-temple-vipdarshan",
+    "target": "/__ssg/darshan/shri-naina-devi-temple-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/shri-naina-devi-temple-vipdarshan/",
+    "target": "/darshan/shri-naina-devi-temple-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/shri-siddhivinayak-ganapati-temple-vipdarshan",
+    "target": "/__ssg/darshan/shri-siddhivinayak-ganapati-temple-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/shri-siddhivinayak-ganapati-temple-vipdarshan/",
+    "target": "/darshan/shri-siddhivinayak-ganapati-temple-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/simhachalam-temple-vipdarshan",
+    "target": "/__ssg/darshan/simhachalam-temple-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/simhachalam-temple-vipdarshan/",
+    "target": "/darshan/simhachalam-temple-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/somnath-jyotirlinga-darshan-vipdarshan",
+    "target": "/__ssg/darshan/somnath-jyotirlinga-darshan-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/somnath-jyotirlinga-darshan-vipdarshan/",
+    "target": "/darshan/somnath-jyotirlinga-darshan-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/soniji-ki-nasiyan-ajmer-darshan-assistance-vipdarshan",
+    "target": "/__ssg/darshan/soniji-ki-nasiyan-ajmer-darshan-assistance-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/soniji-ki-nasiyan-ajmer-darshan-assistance-vipdarshan/",
+    "target": "/darshan/soniji-ki-nasiyan-ajmer-darshan-assistance-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/sri-durga-malleswara-swamy-varla-devasthanam-vipdarshan",
+    "target": "/__ssg/darshan/sri-durga-malleswara-swamy-varla-devasthanam-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/sri-durga-malleswara-swamy-varla-devasthanam-vipdarshan/",
+    "target": "/darshan/sri-durga-malleswara-swamy-varla-devasthanam-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/sri-lakshmi-narasimha-swamy-devasthanam-vipdarshan",
+    "target": "/__ssg/darshan/sri-lakshmi-narasimha-swamy-devasthanam-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/sri-lakshmi-narasimha-swamy-devasthanam-vipdarshan/",
+    "target": "/darshan/sri-lakshmi-narasimha-swamy-devasthanam-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/sri-potuluri-veera-brahmendra-swamy-matam-vipdarshan",
+    "target": "/__ssg/darshan/sri-potuluri-veera-brahmendra-swamy-matam-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/sri-potuluri-veera-brahmendra-swamy-matam-vipdarshan/",
+    "target": "/darshan/sri-potuluri-veera-brahmendra-swamy-matam-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/sri-sita-ramachandraswamy-temple-vipdarshan",
+    "target": "/__ssg/darshan/sri-sita-ramachandraswamy-temple-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/sri-sita-ramachandraswamy-temple-vipdarshan/",
+    "target": "/darshan/sri-sita-ramachandraswamy-temple-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/srikalahasti-temple-vipdarshan",
+    "target": "/__ssg/darshan/srikalahasti-temple-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/srikalahasti-temple-vipdarshan/",
+    "target": "/darshan/srikalahasti-temple-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/sringeri-sharada-peetham-darshan-assistance-vipdarshan",
+    "target": "/__ssg/darshan/sringeri-sharada-peetham-darshan-assistance-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/sringeri-sharada-peetham-darshan-assistance-vipdarshan/",
+    "target": "/darshan/sringeri-sharada-peetham-darshan-assistance-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/swaminarayan-akshardham-gandhinagar-darshan-assistance-vipdarshan",
+    "target": "/__ssg/darshan/swaminarayan-akshardham-gandhinagar-darshan-assistance-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/swaminarayan-akshardham-gandhinagar-darshan-assistance-vipdarshan/",
+    "target": "/darshan/swaminarayan-akshardham-gandhinagar-darshan-assistance-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/swaminarayan-akshardham-vipdarshan",
+    "target": "/__ssg/darshan/swaminarayan-akshardham-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/swaminarayan-akshardham-vipdarshan/",
+    "target": "/darshan/swaminarayan-akshardham-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/swarnakarshana-bairavar-temple-kelambakkam-darshan-assistance-vipdarshan",
+    "target": "/__ssg/darshan/swarnakarshana-bairavar-temple-kelambakkam-darshan-assistance-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/swarnakarshana-bairavar-temple-kelambakkam-darshan-assistance-vipdarshan/",
+    "target": "/darshan/swarnakarshana-bairavar-temple-kelambakkam-darshan-assistance-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/tambdi-surla-mahadev-temple-vipdarshan",
+    "target": "/__ssg/darshan/tambdi-surla-mahadev-temple-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/tambdi-surla-mahadev-temple-vipdarshan/",
+    "target": "/darshan/tambdi-surla-mahadev-temple-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/tanah-lot-temple-vipdarshan",
+    "target": "/__ssg/darshan/tanah-lot-temple-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/tanah-lot-temple-vipdarshan/",
+    "target": "/darshan/tanah-lot-temple-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/tara-temple-tarapith-darshan-assistance-vipdarshan",
+    "target": "/__ssg/darshan/tara-temple-tarapith-darshan-assistance-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/tara-temple-tarapith-darshan-assistance-vipdarshan/",
+    "target": "/darshan/tara-temple-tarapith-darshan-assistance-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/thillai-nataraja-temple-chidambaram-darshan-assistance-vipdarshan",
+    "target": "/__ssg/darshan/thillai-nataraja-temple-chidambaram-darshan-assistance-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/thillai-nataraja-temple-chidambaram-darshan-assistance-vipdarshan/",
+    "target": "/darshan/thillai-nataraja-temple-chidambaram-darshan-assistance-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/tirupati-balaji-temple-vipdarshan",
+    "target": "/__ssg/darshan/tirupati-balaji-temple-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/tirupati-balaji-temple-vipdarshan/",
+    "target": "/darshan/tirupati-balaji-temple-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/trikoteswara-swamy-temple-kotappakonda-darshan-assistance-vipdarshan",
+    "target": "/__ssg/darshan/trikoteswara-swamy-temple-kotappakonda-darshan-assistance-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/trikoteswara-swamy-temple-kotappakonda-darshan-assistance-vipdarshan/",
+    "target": "/darshan/trikoteswara-swamy-temple-kotappakonda-darshan-assistance-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/trimbakeshwar-jyotirlinga-vipdarshan",
+    "target": "/__ssg/darshan/trimbakeshwar-jyotirlinga-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/trimbakeshwar-jyotirlinga-vipdarshan/",
+    "target": "/darshan/trimbakeshwar-jyotirlinga-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/trinetra-ganesha-temple-vipdarshan",
+    "target": "/__ssg/darshan/trinetra-ganesha-temple-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/trinetra-ganesha-temple-vipdarshan/",
+    "target": "/darshan/trinetra-ganesha-temple-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/tripura-sundari-temple-matabari-udaipur-darshan-assistance-vipdarshan",
+    "target": "/__ssg/darshan/tripura-sundari-temple-matabari-udaipur-darshan-assistance-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/tripura-sundari-temple-matabari-udaipur-darshan-assistance-vipdarshan/",
+    "target": "/darshan/tripura-sundari-temple-matabari-udaipur-darshan-assistance-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/udupi-sri-krishna-matha-darshan-assistance-vipdarshan",
+    "target": "/__ssg/darshan/udupi-sri-krishna-matha-darshan-assistance-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/udupi-sri-krishna-matha-darshan-assistance-vipdarshan/",
+    "target": "/darshan/udupi-sri-krishna-matha-darshan-assistance-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/uluwatu-temple-bali-vipdarshan",
+    "target": "/__ssg/darshan/uluwatu-temple-bali-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/uluwatu-temple-bali-vipdarshan/",
+    "target": "/darshan/uluwatu-temple-bali-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/varadharaja-perumal-temple-kanchipuram-darshan-assistance-vipdarshan",
+    "target": "/__ssg/darshan/varadharaja-perumal-temple-kanchipuram-darshan-assistance-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/varadharaja-perumal-temple-kanchipuram-darshan-assistance-vipdarshan/",
+    "target": "/darshan/varadharaja-perumal-temple-kanchipuram-darshan-assistance-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/varasiddhi-vinayaka-swamy-temple-kanipakam-darshan-assistance-vipdarshan",
+    "target": "/__ssg/darshan/varasiddhi-vinayaka-swamy-temple-kanipakam-darshan-assistance-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/varasiddhi-vinayaka-swamy-temple-kanipakam-darshan-assistance-vipdarshan/",
+    "target": "/darshan/varasiddhi-vinayaka-swamy-temple-kanipakam-darshan-assistance-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/vindhyachal-vindhyavasini-temple-darshan-assistance-vipdarshan",
+    "target": "/__ssg/darshan/vindhyachal-vindhyavasini-temple-darshan-assistance-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/vindhyachal-vindhyavasini-temple-darshan-assistance-vipdarshan/",
+    "target": "/darshan/vindhyachal-vindhyavasini-temple-darshan-assistance-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/virupaksha-temple-hampi-darshan-assistance-vipdarshan",
+    "target": "/__ssg/darshan/virupaksha-temple-hampi-darshan-assistance-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/virupaksha-temple-hampi-darshan-assistance-vipdarshan/",
+    "target": "/darshan/virupaksha-temple-hampi-darshan-assistance-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/vontimitta-kodandarama-swamy-temple-vipdarshan",
+    "target": "/__ssg/darshan/vontimitta-kodandarama-swamy-temple-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/vontimitta-kodandarama-swamy-temple-vipdarshan/",
+    "target": "/darshan/vontimitta-kodandarama-swamy-temple-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/yaganti-uma-maheswara-temple-vipdarshan",
+    "target": "/__ssg/darshan/yaganti-uma-maheswara-temple-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/yaganti-uma-maheswara-temple-vipdarshan/",
+    "target": "/darshan/yaganti-uma-maheswara-temple-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/darshan/yamunotri-temple-vipdarshan",
+    "target": "/__ssg/darshan/yamunotri-temple-vipdarshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/darshan/yamunotri-temple-vipdarshan/",
+    "target": "/darshan/yamunotri-temple-vipdarshan",
+    "status": "301"
+  },
+  {
+    "source": "/devotee-wall",
+    "target": "/__ssg/devotee-wall.html",
+    "status": "200"
+  },
+  {
+    "source": "/devotee-wall/",
+    "target": "/devotee-wall",
+    "status": "301"
+  },
+  {
+    "source": "/disclaimer",
+    "target": "/__ssg/disclaimer.html",
+    "status": "200"
+  },
+  {
+    "source": "/disclaimer/",
+    "target": "/disclaimer",
+    "status": "301"
+  },
+  {
+    "source": "/exclusive-temple-darshan-packeges",
+    "target": "/__ssg/exclusive-temple-darshan-packeges.html",
+    "status": "200"
+  },
+  {
+    "source": "/exclusive-temple-darshan-packeges/",
+    "target": "/exclusive-temple-darshan-packeges",
+    "status": "301"
+  },
+  {
+    "source": "/gallery",
+    "target": "/__ssg/gallery.html",
+    "status": "200"
+  },
+  {
+    "source": "/gallery/",
+    "target": "/gallery",
+    "status": "301"
+  },
+  {
+    "source": "/game",
+    "target": "/__ssg/game.html",
+    "status": "200"
+  },
+  {
+    "source": "/game/",
+    "target": "/game",
+    "status": "301"
+  },
+  {
+    "source": "/international-temples",
+    "target": "/__ssg/international-temples.html",
+    "status": "200"
+  },
+  {
+    "source": "/international-temples/",
+    "target": "/international-temples",
+    "status": "301"
+  },
+  {
+    "source": "/jagannath-yatra",
+    "target": "/__ssg/jagannath-yatra.html",
+    "status": "200"
+  },
+  {
+    "source": "/jagannath-yatra/",
+    "target": "/jagannath-yatra",
+    "status": "301"
+  },
+  {
+    "source": "/kanwar-yatra",
+    "target": "/__ssg/kanwar-yatra.html",
+    "status": "200"
+  },
+  {
+    "source": "/kanwar-yatra/",
+    "target": "/kanwar-yatra",
+    "status": "301"
+  },
+  {
+    "source": "/kanwar-yatra-2026/at-home-jalabhishek",
+    "target": "/__ssg/kanwar-yatra-2026/at-home-jalabhishek.html",
+    "status": "200"
+  },
+  {
+    "source": "/kanwar-yatra-2026/at-home-jalabhishek/",
+    "target": "/kanwar-yatra-2026/at-home-jalabhishek",
+    "status": "301"
+  },
+  {
+    "source": "/kanwar-yatra-2026/dates",
+    "target": "/__ssg/kanwar-yatra-2026/dates.html",
+    "status": "200"
+  },
+  {
+    "source": "/kanwar-yatra-2026/dates/",
+    "target": "/kanwar-yatra-2026/dates",
+    "status": "301"
+  },
+  {
+    "source": "/kanwar-yatra-2026/routes",
+    "target": "/__ssg/kanwar-yatra-2026/routes.html",
+    "status": "200"
+  },
+  {
+    "source": "/kanwar-yatra-2026/routes/",
+    "target": "/kanwar-yatra-2026/routes",
+    "status": "301"
+  },
+  {
+    "source": "/kanwar-yatra-2026/samagri",
+    "target": "/__ssg/kanwar-yatra-2026/samagri.html",
+    "status": "200"
+  },
+  {
+    "source": "/kanwar-yatra-2026/samagri/",
+    "target": "/kanwar-yatra-2026/samagri",
+    "status": "301"
+  },
+  {
+    "source": "/kedarnath-yatra",
+    "target": "/__ssg/kedarnath-yatra.html",
+    "status": "200"
+  },
+  {
+    "source": "/kedarnath-yatra/",
+    "target": "/kedarnath-yatra",
+    "status": "301"
+  },
+  {
+    "source": "/live-darshan",
+    "target": "/__ssg/live-darshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/live-darshan/",
+    "target": "/live-darshan",
+    "status": "301"
+  },
+  {
+    "source": "/live-darshan/badrinath-temple",
+    "target": "/__ssg/live-darshan/badrinath-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/live-darshan/badrinath-temple/",
+    "target": "/live-darshan/badrinath-temple",
+    "status": "301"
+  },
+  {
+    "source": "/live-darshan/golden-temple",
+    "target": "/__ssg/live-darshan/golden-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/live-darshan/golden-temple/",
+    "target": "/live-darshan/golden-temple",
+    "status": "301"
+  },
+  {
+    "source": "/live-darshan/jagannath-temple",
+    "target": "/__ssg/live-darshan/jagannath-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/live-darshan/jagannath-temple/",
+    "target": "/live-darshan/jagannath-temple",
+    "status": "301"
+  },
+  {
+    "source": "/live-darshan/kashi-vishwanath",
+    "target": "/__ssg/live-darshan/kashi-vishwanath.html",
+    "status": "200"
+  },
+  {
+    "source": "/live-darshan/kashi-vishwanath/",
+    "target": "/live-darshan/kashi-vishwanath",
+    "status": "301"
+  },
+  {
+    "source": "/live-darshan/kedarnath-temple",
+    "target": "/__ssg/live-darshan/kedarnath-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/live-darshan/kedarnath-temple/",
+    "target": "/live-darshan/kedarnath-temple",
+    "status": "301"
+  },
+  {
+    "source": "/live-darshan/mahakaleshwar",
+    "target": "/__ssg/live-darshan/mahakaleshwar.html",
+    "status": "200"
+  },
+  {
+    "source": "/live-darshan/mahakaleshwar/",
+    "target": "/live-darshan/mahakaleshwar",
+    "status": "301"
+  },
+  {
+    "source": "/live-darshan/ram-mandir",
+    "target": "/__ssg/live-darshan/ram-mandir.html",
+    "status": "200"
+  },
+  {
+    "source": "/live-darshan/ram-mandir/",
+    "target": "/live-darshan/ram-mandir",
+    "status": "301"
+  },
+  {
+    "source": "/live-darshan/salasar-dham",
+    "target": "/__ssg/live-darshan/salasar-dham.html",
+    "status": "200"
+  },
+  {
+    "source": "/live-darshan/salasar-dham/",
+    "target": "/live-darshan/salasar-dham",
+    "status": "301"
+  },
+  {
+    "source": "/live-darshan/somnath-temple",
+    "target": "/__ssg/live-darshan/somnath-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/live-darshan/somnath-temple/",
+    "target": "/live-darshan/somnath-temple",
+    "status": "301"
+  },
+  {
+    "source": "/live-darshan/tirupati-balaji",
+    "target": "/__ssg/live-darshan/tirupati-balaji.html",
+    "status": "200"
+  },
+  {
+    "source": "/live-darshan/tirupati-balaji/",
+    "target": "/live-darshan/tirupati-balaji",
+    "status": "301"
+  },
+  {
+    "source": "/live-darshan/vaishno-devi",
+    "target": "/__ssg/live-darshan/vaishno-devi.html",
+    "status": "200"
+  },
+  {
+    "source": "/live-darshan/vaishno-devi/",
+    "target": "/live-darshan/vaishno-devi",
+    "status": "301"
+  },
+  {
+    "source": "/mahashivratari",
+    "target": "/__ssg/mahashivratari.html",
+    "status": "200"
+  },
+  {
+    "source": "/mahashivratari/",
+    "target": "/mahashivratari",
+    "status": "301"
+  },
+  {
+    "source": "/namandarshan-app",
+    "target": "/__ssg/namandarshan-app.html",
+    "status": "200"
+  },
+  {
+    "source": "/namandarshan-app/",
+    "target": "/namandarshan-app",
+    "status": "301"
+  },
+  {
+    "source": "/news-events",
+    "target": "/__ssg/news-events.html",
+    "status": "200"
+  },
+  {
+    "source": "/news-events/",
+    "target": "/news-events",
+    "status": "301"
+  },
+  {
+    "source": "/news-events/golden-temple-renovation",
+    "target": "/__ssg/news-events/golden-temple-renovation.html",
+    "status": "200"
+  },
+  {
+    "source": "/news-events/golden-temple-renovation/",
+    "target": "/news-events/golden-temple-renovation",
+    "status": "301"
+  },
+  {
+    "source": "/news-events/padmanabhaswamy-treasure-limit",
+    "target": "/__ssg/news-events/padmanabhaswamy-treasure-limit.html",
+    "status": "200"
+  },
+  {
+    "source": "/news-events/padmanabhaswamy-treasure-limit/",
+    "target": "/news-events/padmanabhaswamy-treasure-limit",
+    "status": "301"
+  },
+  {
+    "source": "/news-events/vaishno-devi-ropeway",
+    "target": "/__ssg/news-events/vaishno-devi-ropeway.html",
+    "status": "200"
+  },
+  {
+    "source": "/news-events/vaishno-devi-ropeway/",
+    "target": "/news-events/vaishno-devi-ropeway",
+    "status": "301"
+  },
+  {
+    "source": "/occasions",
+    "target": "/__ssg/occasions.html",
+    "status": "200"
+  },
+  {
+    "source": "/occasions/",
+    "target": "/occasions",
+    "status": "301"
+  },
+  {
+    "source": "/occasions/diwali",
+    "target": "/__ssg/occasions/diwali.html",
+    "status": "200"
+  },
+  {
+    "source": "/occasions/diwali/",
+    "target": "/occasions/diwali",
+    "status": "301"
+  },
+  {
+    "source": "/occasions/ganesh-chaturthi",
+    "target": "/__ssg/occasions/ganesh-chaturthi.html",
+    "status": "200"
+  },
+  {
+    "source": "/occasions/ganesh-chaturthi/",
+    "target": "/occasions/ganesh-chaturthi",
+    "status": "301"
+  },
+  {
+    "source": "/occasions/gita-jayanti",
+    "target": "/__ssg/occasions/gita-jayanti.html",
+    "status": "200"
+  },
+  {
+    "source": "/occasions/gita-jayanti/",
+    "target": "/occasions/gita-jayanti",
+    "status": "301"
+  },
+  {
+    "source": "/occasions/griha-pravesh",
+    "target": "/__ssg/occasions/griha-pravesh.html",
+    "status": "200"
+  },
+  {
+    "source": "/occasions/griha-pravesh/",
+    "target": "/occasions/griha-pravesh",
+    "status": "301"
+  },
+  {
+    "source": "/occasions/guru-purnima",
+    "target": "/__ssg/occasions/guru-purnima.html",
+    "status": "200"
+  },
+  {
+    "source": "/occasions/guru-purnima/",
+    "target": "/occasions/guru-purnima",
+    "status": "301"
+  },
+  {
+    "source": "/occasions/janmashtami",
+    "target": "/__ssg/occasions/janmashtami.html",
+    "status": "200"
+  },
+  {
+    "source": "/occasions/janmashtami/",
+    "target": "/occasions/janmashtami",
+    "status": "301"
+  },
+  {
+    "source": "/occasions/navratri",
+    "target": "/__ssg/occasions/navratri.html",
+    "status": "200"
+  },
+  {
+    "source": "/occasions/navratri/",
+    "target": "/occasions/navratri",
+    "status": "301"
+  },
+  {
+    "source": "/occasions/vivah",
+    "target": "/__ssg/occasions/vivah.html",
+    "status": "200"
+  },
+  {
+    "source": "/occasions/vivah/",
+    "target": "/occasions/vivah",
+    "status": "301"
+  },
+  {
+    "source": "/prasadam",
+    "target": "/__ssg/prasadam.html",
+    "status": "200"
+  },
+  {
+    "source": "/prasadam/",
+    "target": "/prasadam",
+    "status": "301"
+  },
+  {
+    "source": "/prasadam/al-mandir-pawapuri-prasadam-online-nirvana-ladoo-prasadam",
+    "target": "/__ssg/prasadam/al-mandir-pawapuri-prasadam-online-nirvana-ladoo-prasadam.html",
+    "status": "200"
+  },
+  {
+    "source": "/prasadam/al-mandir-pawapuri-prasadam-online-nirvana-ladoo-prasadam/",
+    "target": "/prasadam/al-mandir-pawapuri-prasadam-online-nirvana-ladoo-prasadam",
+    "status": "301"
+  },
+  {
+    "source": "/prasadam/chhappan-bhog-shahi-malpua",
+    "target": "/__ssg/prasadam/chhappan-bhog-shahi-malpua.html",
+    "status": "200"
+  },
+  {
+    "source": "/prasadam/chhappan-bhog-shahi-malpua/",
+    "target": "/prasadam/chhappan-bhog-shahi-malpua",
+    "status": "301"
+  },
+  {
+    "source": "/prasadam/divine-mahaprasadam-of-shri-krishna-janmabhoomi-prasadam",
+    "target": "/__ssg/prasadam/divine-mahaprasadam-of-shri-krishna-janmabhoomi-prasadam.html",
+    "status": "200"
+  },
+  {
+    "source": "/prasadam/divine-mahaprasadam-of-shri-krishna-janmabhoomi-prasadam/",
+    "target": "/prasadam/divine-mahaprasadam-of-shri-krishna-janmabhoomi-prasadam",
+    "status": "301"
+  },
+  {
+    "source": "/prasadam/ganga-mahaprasad-or-panchmewa-prasad-prasadam",
+    "target": "/__ssg/prasadam/ganga-mahaprasad-or-panchmewa-prasad-prasadam.html",
+    "status": "200"
+  },
+  {
+    "source": "/prasadam/ganga-mahaprasad-or-panchmewa-prasad-prasadam/",
+    "target": "/prasadam/ganga-mahaprasad-or-panchmewa-prasad-prasadam",
+    "status": "301"
+  },
+  {
+    "source": "/prasadam/girnar-jain-temple-prasadam-online-prasadam",
+    "target": "/__ssg/prasadam/girnar-jain-temple-prasadam-online-prasadam.html",
+    "status": "200"
+  },
+  {
+    "source": "/prasadam/girnar-jain-temple-prasadam-online-prasadam/",
+    "target": "/prasadam/girnar-jain-temple-prasadam-online-prasadam",
+    "status": "301"
+  },
+  {
+    "source": "/prasadam/gomateshwara-temple-prasadam-online",
+    "target": "/__ssg/prasadam/gomateshwara-temple-prasadam-online.html",
+    "status": "200"
+  },
+  {
+    "source": "/prasadam/gomateshwara-temple-prasadam-online/",
+    "target": "/prasadam/gomateshwara-temple-prasadam-online",
+    "status": "301"
+  },
+  {
+    "source": "/prasadam/jagannath-puri-khaja-temple",
+    "target": "/__ssg/prasadam/jagannath-puri-khaja-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/prasadam/jagannath-puri-khaja-temple/",
+    "target": "/prasadam/jagannath-puri-khaja-temple",
+    "status": "301"
+  },
+  {
+    "source": "/prasadam/jakhoo-temple-prasadam-online",
+    "target": "/__ssg/prasadam/jakhoo-temple-prasadam-online.html",
+    "status": "200"
+  },
+  {
+    "source": "/prasadam/jakhoo-temple-prasadam-online/",
+    "target": "/prasadam/jakhoo-temple-prasadam-online",
+    "status": "301"
+  },
+  {
+    "source": "/prasadam/kashi-vishwanath-prasad-prasadam",
+    "target": "/__ssg/prasadam/kashi-vishwanath-prasad-prasadam.html",
+    "status": "200"
+  },
+  {
+    "source": "/prasadam/kashi-vishwanath-prasad-prasadam/",
+    "target": "/prasadam/kashi-vishwanath-prasad-prasadam",
+    "status": "301"
+  },
+  {
+    "source": "/prasadam/kulpakji-prasadam-online",
+    "target": "/__ssg/prasadam/kulpakji-prasadam-online.html",
+    "status": "200"
+  },
+  {
+    "source": "/prasadam/kulpakji-prasadam-online/",
+    "target": "/prasadam/kulpakji-prasadam-online",
+    "status": "301"
+  },
+  {
+    "source": "/prasadam/laddu-prasadam--pulihora--prasadam",
+    "target": "/__ssg/prasadam/laddu-prasadam--pulihora--prasadam.html",
+    "status": "200"
+  },
+  {
+    "source": "/prasadam/laddu-prasadam--pulihora--prasadam/",
+    "target": "/prasadam/laddu-prasadam--pulihora--prasadam",
+    "status": "301"
+  },
+  {
+    "source": "/prasadam/lodhurva-jain-temple-prasadam-online-prasadam",
+    "target": "/__ssg/prasadam/lodhurva-jain-temple-prasadam-online-prasadam.html",
+    "status": "200"
+  },
+  {
+    "source": "/prasadam/lodhurva-jain-temple-prasadam-online-prasadam/",
+    "target": "/prasadam/lodhurva-jain-temple-prasadam-online-prasadam",
+    "status": "301"
+  },
+  {
+    "source": "/prasadam/maa-kalka-bhog-prasadam",
+    "target": "/__ssg/prasadam/maa-kalka-bhog-prasadam.html",
+    "status": "200"
+  },
+  {
+    "source": "/prasadam/maa-kalka-bhog-prasadam/",
+    "target": "/prasadam/maa-kalka-bhog-prasadam",
+    "status": "301"
+  },
+  {
+    "source": "/prasadam/maa-vindhyavasini-prasadam-online",
+    "target": "/__ssg/prasadam/maa-vindhyavasini-prasadam-online.html",
+    "status": "200"
+  },
+  {
+    "source": "/prasadam/maa-vindhyavasini-prasadam-online/",
+    "target": "/prasadam/maa-vindhyavasini-prasadam-online",
+    "status": "301"
+  },
+  {
+    "source": "/prasadam/mahakaleshwar-prasad-prasadam",
+    "target": "/__ssg/prasadam/mahakaleshwar-prasad-prasadam.html",
+    "status": "200"
+  },
+  {
+    "source": "/prasadam/mahakaleshwar-prasad-prasadam/",
+    "target": "/prasadam/mahakaleshwar-prasad-prasadam",
+    "status": "301"
+  },
+  {
+    "source": "/prasadam/mata-jhandewali-bhog-prasad-prasadam",
+    "target": "/__ssg/prasadam/mata-jhandewali-bhog-prasad-prasadam.html",
+    "status": "200"
+  },
+  {
+    "source": "/prasadam/mata-jhandewali-bhog-prasad-prasadam/",
+    "target": "/prasadam/mata-jhandewali-bhog-prasad-prasadam",
+    "status": "301"
+  },
+  {
+    "source": "/prasadam/mata-vaishno-devi",
+    "target": "/__ssg/prasadam/mata-vaishno-devi.html",
+    "status": "200"
+  },
+  {
+    "source": "/prasadam/mata-vaishno-devi/",
+    "target": "/prasadam/mata-vaishno-devi",
+    "status": "301"
+  },
+  {
+    "source": "/prasadam/nageshwar-mahadev-ladoo--bhasma-prasadam",
+    "target": "/__ssg/prasadam/nageshwar-mahadev-ladoo--bhasma-prasadam.html",
+    "status": "200"
+  },
+  {
+    "source": "/prasadam/nageshwar-mahadev-ladoo--bhasma-prasadam/",
+    "target": "/prasadam/nageshwar-mahadev-ladoo--bhasma-prasadam",
+    "status": "301"
+  },
+  {
+    "source": "/prasadam/panakam-sacred-jaggery-drink-prasadam",
+    "target": "/__ssg/prasadam/panakam-sacred-jaggery-drink-prasadam.html",
+    "status": "200"
+  },
+  {
+    "source": "/prasadam/panakam-sacred-jaggery-drink-prasadam/",
+    "target": "/prasadam/panakam-sacred-jaggery-drink-prasadam",
+    "status": "301"
+  },
+  {
+    "source": "/prasadam/penchalakona-lakshmi-narasimha-swamy-temple-prasadam",
+    "target": "/__ssg/prasadam/penchalakona-lakshmi-narasimha-swamy-temple-prasadam.html",
+    "status": "200"
+  },
+  {
+    "source": "/prasadam/penchalakona-lakshmi-narasimha-swamy-temple-prasadam/",
+    "target": "/prasadam/penchalakona-lakshmi-narasimha-swamy-temple-prasadam",
+    "status": "301"
+  },
+  {
+    "source": "/prasadam/prasad-at-brihadeeswarar-temple-prasadam",
+    "target": "/__ssg/prasadam/prasad-at-brihadeeswarar-temple-prasadam.html",
+    "status": "200"
+  },
+  {
+    "source": "/prasadam/prasad-at-brihadeeswarar-temple-prasadam/",
+    "target": "/prasadam/prasad-at-brihadeeswarar-temple-prasadam",
+    "status": "301"
+  },
+  {
+    "source": "/prasadam/prem-mandir-peda--ladoo-braj-mahaprasadam-prasadam",
+    "target": "/__ssg/prasadam/prem-mandir-peda--ladoo-braj-mahaprasadam-prasadam.html",
+    "status": "200"
+  },
+  {
+    "source": "/prasadam/prem-mandir-peda--ladoo-braj-mahaprasadam-prasadam/",
+    "target": "/prasadam/prem-mandir-peda--ladoo-braj-mahaprasadam-prasadam",
+    "status": "301"
+  },
+  {
+    "source": "/prasadam/punya-prasadam-pulihora--daddojanam-prasadam",
+    "target": "/__ssg/prasadam/punya-prasadam-pulihora--daddojanam-prasadam.html",
+    "status": "200"
+  },
+  {
+    "source": "/prasadam/punya-prasadam-pulihora--daddojanam-prasadam/",
+    "target": "/prasadam/punya-prasadam-pulihora--daddojanam-prasadam",
+    "status": "301"
+  },
+  {
+    "source": "/prasadam/ram-mandir-prasad-prasadam",
+    "target": "/__ssg/prasadam/ram-mandir-prasad-prasadam.html",
+    "status": "200"
+  },
+  {
+    "source": "/prasadam/ram-mandir-prasad-prasadam/",
+    "target": "/prasadam/ram-mandir-prasad-prasadam",
+    "status": "301"
+  },
+  {
+    "source": "/prasadam/ranakpur-jain-temple-prasadam-online-jain-thali-prasadam",
+    "target": "/__ssg/prasadam/ranakpur-jain-temple-prasadam-online-jain-thali-prasadam.html",
+    "status": "200"
+  },
+  {
+    "source": "/prasadam/ranakpur-jain-temple-prasadam-online-jain-thali-prasadam/",
+    "target": "/prasadam/ranakpur-jain-temple-prasadam-online-jain-thali-prasadam",
+    "status": "301"
+  },
+  {
+    "source": "/prasadam/rangji-temple-prasadam",
+    "target": "/__ssg/prasadam/rangji-temple-prasadam.html",
+    "status": "200"
+  },
+  {
+    "source": "/prasadam/rangji-temple-prasadam/",
+    "target": "/prasadam/rangji-temple-prasadam",
+    "status": "301"
+  },
+  {
+    "source": "/prasadam/sacred-laddu-and-pulihora-tamarind-rice-note-devotees-also-traditionally-prepare-sweet-pongal-chakkara-pongali-as-a-personal-offering-at-the-temple-premises-prasadam",
+    "target": "/__ssg/prasadam/sacred-laddu-and-pulihora-tamarind-rice-note-devotees-also-traditionally-prepare-sweet-pongal-chakkara-pongali-as-a-personal-offering-at-the-temple-premises-prasadam.html",
+    "status": "200"
+  },
+  {
+    "source": "/prasadam/sacred-laddu-and-pulihora-tamarind-rice-note-devotees-also-traditionally-prepare-sweet-pongal-chakkara-pongali-as-a-personal-offering-at-the-temple-premises-prasadam/",
+    "target": "/prasadam/sacred-laddu-and-pulihora-tamarind-rice-note-devotees-also-traditionally-prepare-sweet-pongal-chakkara-pongali-as-a-personal-offering-at-the-temple-premises-prasadam",
+    "status": "301"
+  },
+  {
+    "source": "/prasadam/sanghji-temple-prasadam",
+    "target": "/__ssg/prasadam/sanghji-temple-prasadam.html",
+    "status": "200"
+  },
+  {
+    "source": "/prasadam/sanghji-temple-prasadam/",
+    "target": "/prasadam/sanghji-temple-prasadam",
+    "status": "301"
+  },
+  {
+    "source": "/prasadam/sheetla-mata-prasadam-online",
+    "target": "/__ssg/prasadam/sheetla-mata-prasadam-online.html",
+    "status": "200"
+  },
+  {
+    "source": "/prasadam/sheetla-mata-prasadam-online/",
+    "target": "/prasadam/sheetla-mata-prasadam-online",
+    "status": "301"
+  },
+  {
+    "source": "/prasadam/shikharji-temple-prasadam-online-ladoo-shuddh-satvik-bhog",
+    "target": "/__ssg/prasadam/shikharji-temple-prasadam-online-ladoo-shuddh-satvik-bhog.html",
+    "status": "200"
+  },
+  {
+    "source": "/prasadam/shikharji-temple-prasadam-online-ladoo-shuddh-satvik-bhog/",
+    "target": "/prasadam/shikharji-temple-prasadam-online-ladoo-shuddh-satvik-bhog",
+    "status": "301"
+  },
+  {
+    "source": "/prasadam/shree-neelkanth-mahadev-temple-bhang-prasad",
+    "target": "/__ssg/prasadam/shree-neelkanth-mahadev-temple-bhang-prasad.html",
+    "status": "200"
+  },
+  {
+    "source": "/prasadam/shree-neelkanth-mahadev-temple-bhang-prasad/",
+    "target": "/prasadam/shree-neelkanth-mahadev-temple-bhang-prasad",
+    "status": "301"
+  },
+  {
+    "source": "/prasadam/shri-digambar-jain-lal-mandir-prasadam-online-shuddha-ashtadravya-prasadam",
+    "target": "/__ssg/prasadam/shri-digambar-jain-lal-mandir-prasadam-online-shuddha-ashtadravya-prasadam.html",
+    "status": "200"
+  },
+  {
+    "source": "/prasadam/shri-digambar-jain-lal-mandir-prasadam-online-shuddha-ashtadravya-prasadam/",
+    "target": "/prasadam/shri-digambar-jain-lal-mandir-prasadam-online-shuddha-ashtadravya-prasadam",
+    "status": "301"
+  },
+  {
+    "source": "/prasadam/shri-hatheesing-jain-temple-prasadam",
+    "target": "/__ssg/prasadam/shri-hatheesing-jain-temple-prasadam.html",
+    "status": "200"
+  },
+  {
+    "source": "/prasadam/shri-hatheesing-jain-temple-prasadam/",
+    "target": "/prasadam/shri-hatheesing-jain-temple-prasadam",
+    "status": "301"
+  },
+  {
+    "source": "/prasadam/somnath-mahaprasad-magas-ladoo-prasadam",
+    "target": "/__ssg/prasadam/somnath-mahaprasad-magas-ladoo-prasadam.html",
+    "status": "200"
+  },
+  {
+    "source": "/prasadam/somnath-mahaprasad-magas-ladoo-prasadam/",
+    "target": "/prasadam/somnath-mahaprasad-magas-ladoo-prasadam",
+    "status": "301"
+  },
+  {
+    "source": "/prasadam/soniji-ki-nasiyan-prasadam-online-shuddha-jain-mishri-mawa-dry-fruit-bhog-prasadam",
+    "target": "/__ssg/prasadam/soniji-ki-nasiyan-prasadam-online-shuddha-jain-mishri-mawa-dry-fruit-bhog-prasadam.html",
+    "status": "200"
+  },
+  {
+    "source": "/prasadam/soniji-ki-nasiyan-prasadam-online-shuddha-jain-mishri-mawa-dry-fruit-bhog-prasadam/",
+    "target": "/prasadam/soniji-ki-nasiyan-prasadam-online-shuddha-jain-mishri-mawa-dry-fruit-bhog-prasadam",
+    "status": "301"
+  },
+  {
+    "source": "/prasadam/sri-peddamma-thalli-prasad--prasadam",
+    "target": "/__ssg/prasadam/sri-peddamma-thalli-prasad--prasadam.html",
+    "status": "200"
+  },
+  {
+    "source": "/prasadam/sri-peddamma-thalli-prasad--prasadam/",
+    "target": "/prasadam/sri-peddamma-thalli-prasad--prasadam",
+    "status": "301"
+  },
+  {
+    "source": "/prasadam/sri-trikoteswara-swamy-laddu-prasadam",
+    "target": "/__ssg/prasadam/sri-trikoteswara-swamy-laddu-prasadam.html",
+    "status": "200"
+  },
+  {
+    "source": "/prasadam/sri-trikoteswara-swamy-laddu-prasadam/",
+    "target": "/prasadam/sri-trikoteswara-swamy-laddu-prasadam",
+    "status": "301"
+  },
+  {
+    "source": "/prasadam/swarna-akarshana-bhairavar-maha-prasadam",
+    "target": "/__ssg/prasadam/swarna-akarshana-bhairavar-maha-prasadam.html",
+    "status": "200"
+  },
+  {
+    "source": "/prasadam/swarna-akarshana-bhairavar-maha-prasadam/",
+    "target": "/prasadam/swarna-akarshana-bhairavar-maha-prasadam",
+    "status": "301"
+  },
+  {
+    "source": "/prasadam/the-most-revered-offering-here-is-the-prithvi-lingam-neivedyam-typically-featuring-the-kanchipuram-kovil-idli-and-ladduboondi-distributed-to-devotees-prasadam",
+    "target": "/__ssg/prasadam/the-most-revered-offering-here-is-the-prithvi-lingam-neivedyam-typically-featuring-the-kanchipuram-kovil-idli-and-ladduboondi-distributed-to-devotees-prasadam.html",
+    "status": "200"
+  },
+  {
+    "source": "/prasadam/the-most-revered-offering-here-is-the-prithvi-lingam-neivedyam-typically-featuring-the-kanchipuram-kovil-idli-and-ladduboondi-distributed-to-devotees-prasadam/",
+    "target": "/prasadam/the-most-revered-offering-here-is-the-prithvi-lingam-neivedyam-typically-featuring-the-kanchipuram-kovil-idli-and-ladduboondi-distributed-to-devotees-prasadam",
+    "status": "301"
+  },
+  {
+    "source": "/prasadam/the-most-revered-offering-is-the-van-tulsi--chana-prasad-holy-basil-and-raw-gram-along-with-the-royal-kesar-bhat-saffron-rice-prasadam",
+    "target": "/__ssg/prasadam/the-most-revered-offering-is-the-van-tulsi--chana-prasad-holy-basil-and-raw-gram-along-with-the-royal-kesar-bhat-saffron-rice-prasadam.html",
+    "status": "200"
+  },
+  {
+    "source": "/prasadam/the-most-revered-offering-is-the-van-tulsi--chana-prasad-holy-basil-and-raw-gram-along-with-the-royal-kesar-bhat-saffron-rice-prasadam/",
+    "target": "/prasadam/the-most-revered-offering-is-the-van-tulsi--chana-prasad-holy-basil-and-raw-gram-along-with-the-royal-kesar-bhat-saffron-rice-prasadam",
+    "status": "301"
+  },
+  {
+    "source": "/prasadam/the-most-sought-after-offerings-are-the-simhachalam-laddu-and-the-iconic-pulihora-tamarind-rice-prasadam",
+    "target": "/__ssg/prasadam/the-most-sought-after-offerings-are-the-simhachalam-laddu-and-the-iconic-pulihora-tamarind-rice-prasadam.html",
+    "status": "200"
+  },
+  {
+    "source": "/prasadam/the-most-sought-after-offerings-are-the-simhachalam-laddu-and-the-iconic-pulihora-tamarind-rice-prasadam/",
+    "target": "/prasadam/the-most-sought-after-offerings-are-the-simhachalam-laddu-and-the-iconic-pulihora-tamarind-rice-prasadam",
+    "status": "301"
+  },
+  {
+    "source": "/prasadam/the-most-sought-after-sacred-offerings-are-the-laddu-prasadam-and-the-pulihora-tamarind-rice-additionally-the-temple-provides-anandam-prasadam-free-annadanam-meal-to-all-visiting-devotees-prasadam",
+    "target": "/__ssg/prasadam/the-most-sought-after-sacred-offerings-are-the-laddu-prasadam-and-the-pulihora-tamarind-rice-additionally-the-temple-provides-anandam-prasadam-free-annadanam-meal-to-all-visiting-devotees-prasadam.html",
+    "status": "200"
+  },
+  {
+    "source": "/prasadam/the-most-sought-after-sacred-offerings-are-the-laddu-prasadam-and-the-pulihora-tamarind-rice-additionally-the-temple-provides-anandam-prasadam-free-annadanam-meal-to-all-visiting-devotees-prasadam/",
+    "target": "/prasadam/the-most-sought-after-sacred-offerings-are-the-laddu-prasadam-and-the-pulihora-tamarind-rice-additionally-the-temple-provides-anandam-prasadam-free-annadanam-meal-to-all-visiting-devotees-prasadam",
+    "status": "301"
+  },
+  {
+    "source": "/prasadam/the-most-sought-after-takeaway-offering-is-the-mm-hills-laddu-additionally-the-temple-is-famous-for-its-daily-anna-dasoha-free-meal-service-prasadam",
+    "target": "/__ssg/prasadam/the-most-sought-after-takeaway-offering-is-the-mm-hills-laddu-additionally-the-temple-is-famous-for-its-daily-anna-dasoha-free-meal-service-prasadam.html",
+    "status": "200"
+  },
+  {
+    "source": "/prasadam/the-most-sought-after-takeaway-offering-is-the-mm-hills-laddu-additionally-the-temple-is-famous-for-its-daily-anna-dasoha-free-meal-service-prasadam/",
+    "target": "/prasadam/the-most-sought-after-takeaway-offering-is-the-mm-hills-laddu-additionally-the-temple-is-famous-for-its-daily-anna-dasoha-free-meal-service-prasadam",
+    "status": "301"
+  },
+  {
+    "source": "/prasadam/the-primary-and-most-sought-after-prasadam-is-the-kanipakam-laddu-additionally-the-temple-is-famous-for-its-chakkara-pongali-sweet-pongal-and-the-sacred-theertham-holy-water-from-the-perennial-well-prasadam",
+    "target": "/__ssg/prasadam/the-primary-and-most-sought-after-prasadam-is-the-kanipakam-laddu-additionally-the-temple-is-famous-for-its-chakkara-pongali-sweet-pongal-and-the-sacred-theertham-holy-water-from-the-perennial-well-prasadam.html",
+    "status": "200"
+  },
+  {
+    "source": "/prasadam/the-primary-and-most-sought-after-prasadam-is-the-kanipakam-laddu-additionally-the-temple-is-famous-for-its-chakkara-pongali-sweet-pongal-and-the-sacred-theertham-holy-water-from-the-perennial-well-prasadam/",
+    "target": "/prasadam/the-primary-and-most-sought-after-prasadam-is-the-kanipakam-laddu-additionally-the-temple-is-famous-for-its-chakkara-pongali-sweet-pongal-and-the-sacred-theertham-holy-water-from-the-perennial-well-prasadam",
+    "status": "301"
+  },
+  {
+    "source": "/prasadam/the-primary-offerings-at-the-temple-are-annaprasadam-the-holy-meal-and-the-take-home-panchakhajaya-dry-sweet-prasadam",
+    "target": "/__ssg/prasadam/the-primary-offerings-at-the-temple-are-annaprasadam-the-holy-meal-and-the-take-home-panchakhajaya-dry-sweet-prasadam.html",
+    "status": "200"
+  },
+  {
+    "source": "/prasadam/the-primary-offerings-at-the-temple-are-annaprasadam-the-holy-meal-and-the-take-home-panchakhajaya-dry-sweet-prasadam/",
+    "target": "/prasadam/the-primary-offerings-at-the-temple-are-annaprasadam-the-holy-meal-and-the-take-home-panchakhajaya-dry-sweet-prasadam",
+    "status": "301"
+  },
+  {
+    "source": "/prasadam/the-primary-sacred-offering-is-the-swarna-akarshana-bhairavar-maha-prasadam-which-typically-includes-panakam-jaggery-based-elixir-and-urad-dal-vadai-black-lentil-fritters-prasadam",
+    "target": "/__ssg/prasadam/the-primary-sacred-offering-is-the-swarna-akarshana-bhairavar-maha-prasadam-which-typically-includes-panakam-jaggery-based-elixir-and-urad-dal-vadai-black-lentil-fritters-prasadam.html",
+    "status": "200"
+  },
+  {
+    "source": "/prasadam/the-primary-sacred-offering-is-the-swarna-akarshana-bhairavar-maha-prasadam-which-typically-includes-panakam-jaggery-based-elixir-and-urad-dal-vadai-black-lentil-fritters-prasadam/",
+    "target": "/prasadam/the-primary-sacred-offering-is-the-swarna-akarshana-bhairavar-maha-prasadam-which-typically-includes-panakam-jaggery-based-elixir-and-urad-dal-vadai-black-lentil-fritters-prasadam",
+    "status": "301"
+  },
+  {
+    "source": "/prasadam/the-sacred-offering-at-this-shakti-peeth-is-primarily-known-as-mata-ka-bhog-or-naina-devi-bhog-prasad-prasadam",
+    "target": "/__ssg/prasadam/the-sacred-offering-at-this-shakti-peeth-is-primarily-known-as-mata-ka-bhog-or-naina-devi-bhog-prasad-prasadam.html",
+    "status": "200"
+  },
+  {
+    "source": "/prasadam/the-sacred-offering-at-this-shakti-peeth-is-primarily-known-as-mata-ka-bhog-or-naina-devi-bhog-prasad-prasadam/",
+    "target": "/prasadam/the-sacred-offering-at-this-shakti-peeth-is-primarily-known-as-mata-ka-bhog-or-naina-devi-bhog-prasad-prasadam",
+    "status": "301"
+  },
+  {
+    "source": "/prasadam/tirupati-balaji-laddu-prasadam",
+    "target": "/__ssg/prasadam/tirupati-balaji-laddu-prasadam.html",
+    "status": "200"
+  },
+  {
+    "source": "/prasadam/tirupati-balaji-laddu-prasadam/",
+    "target": "/prasadam/tirupati-balaji-laddu-prasadam",
+    "status": "301"
+  },
+  {
+    "source": "/prasadam/trimbakeshwar-divya-prasadam",
+    "target": "/__ssg/prasadam/trimbakeshwar-divya-prasadam.html",
+    "status": "200"
+  },
+  {
+    "source": "/prasadam/trimbakeshwar-divya-prasadam/",
+    "target": "/prasadam/trimbakeshwar-divya-prasadam",
+    "status": "301"
+  },
+  {
+    "source": "/prasadam/yadadri-laddu-prasadam-also-highly-sought-after-yadadri-pulihora-prasadam",
+    "target": "/__ssg/prasadam/yadadri-laddu-prasadam-also-highly-sought-after-yadadri-pulihora-prasadam.html",
+    "status": "200"
+  },
+  {
+    "source": "/prasadam/yadadri-laddu-prasadam-also-highly-sought-after-yadadri-pulihora-prasadam/",
+    "target": "/prasadam/yadadri-laddu-prasadam-also-highly-sought-after-yadadri-pulihora-prasadam",
+    "status": "301"
+  },
+  {
+    "source": "/privacy-policy",
+    "target": "/__ssg/privacy-policy.html",
+    "status": "200"
+  },
+  {
+    "source": "/privacy-policy/",
+    "target": "/privacy-policy",
+    "status": "301"
+  },
+  {
+    "source": "/product",
+    "target": "/__ssg/product.html",
+    "status": "200"
+  },
+  {
+    "source": "/product/",
+    "target": "/product",
+    "status": "301"
+  },
+  {
+    "source": "/puja",
+    "target": "/__ssg/puja.html",
+    "status": "200"
+  },
+  {
+    "source": "/puja/",
+    "target": "/puja",
+    "status": "301"
+  },
+  {
+    "source": "/puja/badrinath-maha-abhishek-puja-vip-darshan-booking",
+    "target": "/__ssg/puja/badrinath-maha-abhishek-puja-vip-darshan-booking.html",
+    "status": "200"
+  },
+  {
+    "source": "/puja/badrinath-maha-abhishek-puja-vip-darshan-booking/",
+    "target": "/puja/badrinath-maha-abhishek-puja-vip-darshan-booking",
+    "status": "301"
+  },
+  {
+    "source": "/puja/dharmasthala-shata-rudrabhisheka-vip-darshan",
+    "target": "/__ssg/puja/dharmasthala-shata-rudrabhisheka-vip-darshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/puja/dharmasthala-shata-rudrabhisheka-vip-darshan/",
+    "target": "/puja/dharmasthala-shata-rudrabhisheka-vip-darshan",
+    "status": "301"
+  },
+  {
+    "source": "/puja/dwadasa-jyotirlinga-abhishekam-vip-darshan",
+    "target": "/__ssg/puja/dwadasa-jyotirlinga-abhishekam-vip-darshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/puja/dwadasa-jyotirlinga-abhishekam-vip-darshan/",
+    "target": "/puja/dwadasa-jyotirlinga-abhishekam-vip-darshan",
+    "status": "301"
+  },
+  {
+    "source": "/puja/ekambareswarar-temple-puja-kanchipuram",
+    "target": "/__ssg/puja/ekambareswarar-temple-puja-kanchipuram.html",
+    "status": "200"
+  },
+  {
+    "source": "/puja/ekambareswarar-temple-puja-kanchipuram/",
+    "target": "/puja/ekambareswarar-temple-puja-kanchipuram",
+    "status": "301"
+  },
+  {
+    "source": "/puja/ganesh-puja",
+    "target": "/__ssg/puja/ganesh-puja.html",
+    "status": "200"
+  },
+  {
+    "source": "/puja/ganesh-puja/",
+    "target": "/puja/ganesh-puja",
+    "status": "301"
+  },
+  {
+    "source": "/puja/Ganga-Pujan-and-Bhagirathi-Shila-Abhishek",
+    "target": "/__ssg/puja/Ganga-Pujan-and-Bhagirathi-Shila-Abhishek.html",
+    "status": "200"
+  },
+  {
+    "source": "/puja/Ganga-Pujan-and-Bhagirathi-Shila-Abhishek/",
+    "target": "/puja/Ganga-Pujan-and-Bhagirathi-Shila-Abhishek",
+    "status": "301"
+  },
+  {
+    "source": "/puja/girnar-jain-temple-neminath-abhishek-puja",
+    "target": "/__ssg/puja/girnar-jain-temple-neminath-abhishek-puja.html",
+    "status": "200"
+  },
+  {
+    "source": "/puja/girnar-jain-temple-neminath-abhishek-puja/",
+    "target": "/puja/girnar-jain-temple-neminath-abhishek-puja",
+    "status": "301"
+  },
+  {
+    "source": "/puja/gomateshwara-abhisheka-puja-online-gomateshwara-temple",
+    "target": "/__ssg/puja/gomateshwara-abhisheka-puja-online-gomateshwara-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/puja/gomateshwara-abhisheka-puja-online-gomateshwara-temple/",
+    "target": "/puja/gomateshwara-abhisheka-puja-online-gomateshwara-temple",
+    "status": "301"
+  },
+  {
+    "source": "/puja/hatheesing-jain-temple-parshvanath-abhishek-puja",
+    "target": "/__ssg/puja/hatheesing-jain-temple-parshvanath-abhishek-puja.html",
+    "status": "200"
+  },
+  {
+    "source": "/puja/hatheesing-jain-temple-parshvanath-abhishek-puja/",
+    "target": "/puja/hatheesing-jain-temple-parshvanath-abhishek-puja",
+    "status": "301"
+  },
+  {
+    "source": "/puja/jal-mandir-jain-puja-online-booking",
+    "target": "/__ssg/puja/jal-mandir-jain-puja-online-booking.html",
+    "status": "200"
+  },
+  {
+    "source": "/puja/jal-mandir-jain-puja-online-booking/",
+    "target": "/puja/jal-mandir-jain-puja-online-booking",
+    "status": "301"
+  },
+  {
+    "source": "/puja/jhandewalan-temple-puja",
+    "target": "/__ssg/puja/jhandewalan-temple-puja.html",
+    "status": "200"
+  },
+  {
+    "source": "/puja/jhandewalan-temple-puja/",
+    "target": "/puja/jhandewalan-temple-puja",
+    "status": "301"
+  },
+  {
+    "source": "/puja/kalkaji-mandir-puja",
+    "target": "/__ssg/puja/kalkaji-mandir-puja.html",
+    "status": "200"
+  },
+  {
+    "source": "/puja/kalkaji-mandir-puja/",
+    "target": "/puja/kalkaji-mandir-puja",
+    "status": "301"
+  },
+  {
+    "source": "/puja/Khatu-Shyam-Ji-puja",
+    "target": "/__ssg/puja/Khatu-Shyam-Ji-puja.html",
+    "status": "200"
+  },
+  {
+    "source": "/puja/Khatu-Shyam-Ji-puja/",
+    "target": "/puja/Khatu-Shyam-Ji-puja",
+    "status": "301"
+  },
+  {
+    "source": "/puja/kotappakonda-trikoteswara-swamy-rudrabhishekam-puja",
+    "target": "/__ssg/puja/kotappakonda-trikoteswara-swamy-rudrabhishekam-puja.html",
+    "status": "200"
+  },
+  {
+    "source": "/puja/kotappakonda-trikoteswara-swamy-rudrabhishekam-puja/",
+    "target": "/puja/kotappakonda-trikoteswara-swamy-rudrabhishekam-puja",
+    "status": "301"
+  },
+  {
+    "source": "/puja/kotilingala-koteswara-swamy-abhisheka-vip-darshan",
+    "target": "/__ssg/puja/kotilingala-koteswara-swamy-abhisheka-vip-darshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/puja/kotilingala-koteswara-swamy-abhisheka-vip-darshan/",
+    "target": "/puja/kotilingala-koteswara-swamy-abhisheka-vip-darshan",
+    "status": "301"
+  },
+  {
+    "source": "/puja/linga-bhairavi-devi-abhishekam-puja",
+    "target": "/__ssg/puja/linga-bhairavi-devi-abhishekam-puja.html",
+    "status": "200"
+  },
+  {
+    "source": "/puja/linga-bhairavi-devi-abhishekam-puja/",
+    "target": "/puja/linga-bhairavi-devi-abhishekam-puja",
+    "status": "301"
+  },
+  {
+    "source": "/puja/lodhurva-jain-temple-parshvanath-abhishek-puja",
+    "target": "/__ssg/puja/lodhurva-jain-temple-parshvanath-abhishek-puja.html",
+    "status": "200"
+  },
+  {
+    "source": "/puja/lodhurva-jain-temple-parshvanath-abhishek-puja/",
+    "target": "/puja/lodhurva-jain-temple-parshvanath-abhishek-puja",
+    "status": "301"
+  },
+  {
+    "source": "/puja/maha-laxhmi-mata-puja",
+    "target": "/__ssg/puja/maha-laxhmi-mata-puja.html",
+    "status": "200"
+  },
+  {
+    "source": "/puja/maha-laxhmi-mata-puja/",
+    "target": "/puja/maha-laxhmi-mata-puja",
+    "status": "301"
+  },
+  {
+    "source": "/puja/maha-laxmi-mata-puja",
+    "target": "/__ssg/puja/maha-laxmi-mata-puja.html",
+    "status": "200"
+  },
+  {
+    "source": "/puja/maha-laxmi-mata-puja/",
+    "target": "/puja/maha-laxmi-mata-puja",
+    "status": "301"
+  },
+  {
+    "source": "/puja/maha-shakti-tridevi-puja",
+    "target": "/__ssg/puja/maha-shakti-tridevi-puja.html",
+    "status": "200"
+  },
+  {
+    "source": "/puja/maha-shakti-tridevi-puja/",
+    "target": "/puja/maha-shakti-tridevi-puja",
+    "status": "301"
+  },
+  {
+    "source": "/puja/mm-hills-maharudrabhisheka-seva",
+    "target": "/__ssg/puja/mm-hills-maharudrabhisheka-seva.html",
+    "status": "200"
+  },
+  {
+    "source": "/puja/mm-hills-maharudrabhisheka-seva/",
+    "target": "/puja/mm-hills-maharudrabhisheka-seva",
+    "status": "301"
+  },
+  {
+    "source": "/puja/neelkanth-mahadev-maha-rudrabhishek-puja-vip-darshan",
+    "target": "/__ssg/puja/neelkanth-mahadev-maha-rudrabhishek-puja-vip-darshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/puja/neelkanth-mahadev-maha-rudrabhishek-puja-vip-darshan/",
+    "target": "/puja/neelkanth-mahadev-maha-rudrabhishek-puja-vip-darshan",
+    "status": "301"
+  },
+  {
+    "source": "/puja/panakala-lakshmi-narasimha-swamy-temple-puja",
+    "target": "/__ssg/puja/panakala-lakshmi-narasimha-swamy-temple-puja.html",
+    "status": "200"
+  },
+  {
+    "source": "/puja/panakala-lakshmi-narasimha-swamy-temple-puja/",
+    "target": "/puja/panakala-lakshmi-narasimha-swamy-temple-puja",
+    "status": "301"
+  },
+  {
+    "source": "/puja/panchamrut-abhishek-puja",
+    "target": "/__ssg/puja/panchamrut-abhishek-puja.html",
+    "status": "200"
+  },
+  {
+    "source": "/puja/panchamrut-abhishek-puja/",
+    "target": "/puja/panchamrut-abhishek-puja",
+    "status": "301"
+  },
+  {
+    "source": "/puja/Penchalakona-Lakshmi-Narasimha-swamy-Nithyakalyanotsavam",
+    "target": "/__ssg/puja/Penchalakona-Lakshmi-Narasimha-swamy-Nithyakalyanotsavam.html",
+    "status": "200"
+  },
+  {
+    "source": "/puja/Penchalakona-Lakshmi-Narasimha-swamy-Nithyakalyanotsavam/",
+    "target": "/puja/Penchalakona-Lakshmi-Narasimha-swamy-Nithyakalyanotsavam",
+    "status": "301"
+  },
+  {
+    "source": "/puja/Prem-Mandir-puja",
+    "target": "/__ssg/puja/Prem-Mandir-puja.html",
+    "status": "200"
+  },
+  {
+    "source": "/puja/Prem-Mandir-puja/",
+    "target": "/puja/Prem-Mandir-puja",
+    "status": "301"
+  },
+  {
+    "source": "/puja/ranakpur-jain-temple-puja-booking-rajasthan",
+    "target": "/__ssg/puja/ranakpur-jain-temple-puja-booking-rajasthan.html",
+    "status": "200"
+  },
+  {
+    "source": "/puja/ranakpur-jain-temple-puja-booking-rajasthan/",
+    "target": "/puja/ranakpur-jain-temple-puja-booking-rajasthan",
+    "status": "301"
+  },
+  {
+    "source": "/puja/rudrabhishek-puja",
+    "target": "/__ssg/puja/rudrabhishek-puja.html",
+    "status": "200"
+  },
+  {
+    "source": "/puja/rudrabhishek-puja/",
+    "target": "/puja/rudrabhishek-puja",
+    "status": "301"
+  },
+  {
+    "source": "/puja/sanghiji-temple-shanti-vidhan-puja",
+    "target": "/__ssg/puja/sanghiji-temple-shanti-vidhan-puja.html",
+    "status": "200"
+  },
+  {
+    "source": "/puja/sanghiji-temple-shanti-vidhan-puja/",
+    "target": "/puja/sanghiji-temple-shanti-vidhan-puja",
+    "status": "301"
+  },
+  {
+    "source": "/puja/Santhanaprapthi-and-Jwala-Narasimha-Shanti-Puja-Malakonda",
+    "target": "/__ssg/puja/Santhanaprapthi-and-Jwala-Narasimha-Shanti-Puja-Malakonda.html",
+    "status": "200"
+  },
+  {
+    "source": "/puja/Santhanaprapthi-and-Jwala-Narasimha-Shanti-Puja-Malakonda/",
+    "target": "/puja/Santhanaprapthi-and-Jwala-Narasimha-Shanti-Puja-Malakonda",
+    "status": "301"
+  },
+  {
+    "source": "/puja/Sathya-Pramanam-Oath-of-Truth",
+    "target": "/__ssg/puja/Sathya-Pramanam-Oath-of-Truth.html",
+    "status": "200"
+  },
+  {
+    "source": "/puja/Sathya-Pramanam-Oath-of-Truth/",
+    "target": "/puja/Sathya-Pramanam-Oath-of-Truth",
+    "status": "301"
+  },
+  {
+    "source": "/puja/shikharji-moksha-kalyanak-puja-online",
+    "target": "/__ssg/puja/shikharji-moksha-kalyanak-puja-online.html",
+    "status": "200"
+  },
+  {
+    "source": "/puja/shikharji-moksha-kalyanak-puja-online/",
+    "target": "/puja/shikharji-moksha-kalyanak-puja-online",
+    "status": "301"
+  },
+  {
+    "source": "/puja/shiv-rudrabhishek",
+    "target": "/__ssg/puja/shiv-rudrabhishek.html",
+    "status": "200"
+  },
+  {
+    "source": "/puja/shiv-rudrabhishek/",
+    "target": "/puja/shiv-rudrabhishek",
+    "status": "301"
+  },
+  {
+    "source": "/puja/shiv-rudrabhishek-online-puja",
+    "target": "/__ssg/puja/shiv-rudrabhishek-online-puja.html",
+    "status": "200"
+  },
+  {
+    "source": "/puja/shiv-rudrabhishek-online-puja/",
+    "target": "/puja/shiv-rudrabhishek-online-puja",
+    "status": "301"
+  },
+  {
+    "source": "/puja/shodashopachar-puja",
+    "target": "/__ssg/puja/shodashopachar-puja.html",
+    "status": "200"
+  },
+  {
+    "source": "/puja/shodashopachar-puja/",
+    "target": "/puja/shodashopachar-puja",
+    "status": "301"
+  },
+  {
+    "source": "/puja/shoroshi-tripura-sundari-shringar-akhanda-deep-puja",
+    "target": "/__ssg/puja/shoroshi-tripura-sundari-shringar-akhanda-deep-puja.html",
+    "status": "200"
+  },
+  {
+    "source": "/puja/shoroshi-tripura-sundari-shringar-akhanda-deep-puja/",
+    "target": "/puja/shoroshi-tripura-sundari-shringar-akhanda-deep-puja",
+    "status": "301"
+  },
+  {
+    "source": "/puja/shri-digambar-jain-lal-mandir-puja-delhi",
+    "target": "/__ssg/puja/shri-digambar-jain-lal-mandir-puja-delhi.html",
+    "status": "200"
+  },
+  {
+    "source": "/puja/shri-digambar-jain-lal-mandir-puja-delhi/",
+    "target": "/puja/shri-digambar-jain-lal-mandir-puja-delhi",
+    "status": "301"
+  },
+  {
+    "source": "/puja/Shri-Krishna-Janmabhoomi-puja",
+    "target": "/__ssg/puja/Shri-Krishna-Janmabhoomi-puja.html",
+    "status": "200"
+  },
+  {
+    "source": "/puja/Shri-Krishna-Janmabhoomi-puja/",
+    "target": "/puja/Shri-Krishna-Janmabhoomi-puja",
+    "status": "301"
+  },
+  {
+    "source": "/puja/shri-naina-devi-ji-temple-bilaspur-himachal-pradesh",
+    "target": "/__ssg/puja/shri-naina-devi-ji-temple-bilaspur-himachal-pradesh.html",
+    "status": "200"
+  },
+  {
+    "source": "/puja/shri-naina-devi-ji-temple-bilaspur-himachal-pradesh/",
+    "target": "/puja/shri-naina-devi-ji-temple-bilaspur-himachal-pradesh",
+    "status": "301"
+  },
+  {
+    "source": "/puja/simhachalam-nijaroopa-darshan-chandanotsavam",
+    "target": "/__ssg/puja/simhachalam-nijaroopa-darshan-chandanotsavam.html",
+    "status": "200"
+  },
+  {
+    "source": "/puja/simhachalam-nijaroopa-darshan-chandanotsavam/",
+    "target": "/puja/simhachalam-nijaroopa-darshan-chandanotsavam",
+    "status": "301"
+  },
+  {
+    "source": "/puja/soniji-ki-nasiyan-temple-puja-ajmer-rajasthan",
+    "target": "/__ssg/puja/soniji-ki-nasiyan-temple-puja-ajmer-rajasthan.html",
+    "status": "200"
+  },
+  {
+    "source": "/puja/soniji-ki-nasiyan-temple-puja-ajmer-rajasthan/",
+    "target": "/puja/soniji-ki-nasiyan-temple-puja-ajmer-rajasthan",
+    "status": "301"
+  },
+  {
+    "source": "/puja/Sri-Jogulamba-Chandi-Homam",
+    "target": "/__ssg/puja/Sri-Jogulamba-Chandi-Homam.html",
+    "status": "200"
+  },
+  {
+    "source": "/puja/Sri-Jogulamba-Chandi-Homam/",
+    "target": "/puja/Sri-Jogulamba-Chandi-Homam",
+    "status": "301"
+  },
+  {
+    "source": "/puja/sri-jogulamba-chandi-homam-vip-darshan",
+    "target": "/__ssg/puja/sri-jogulamba-chandi-homam-vip-darshan.html",
+    "status": "200"
+  },
+  {
+    "source": "/puja/sri-jogulamba-chandi-homam-vip-darshan/",
+    "target": "/puja/sri-jogulamba-chandi-homam-vip-darshan",
+    "status": "301"
+  },
+  {
+    "source": "/puja/sunderkand-paath-ayodhya-booking",
+    "target": "/__ssg/puja/sunderkand-paath-ayodhya-booking.html",
+    "status": "200"
+  },
+  {
+    "source": "/puja/sunderkand-paath-ayodhya-booking/",
+    "target": "/puja/sunderkand-paath-ayodhya-booking",
+    "status": "301"
+  },
+  {
+    "source": "/puja/swarnakarshana-bhairavar-maha-homam-puja",
+    "target": "/__ssg/puja/swarnakarshana-bhairavar-maha-homam-puja.html",
+    "status": "200"
+  },
+  {
+    "source": "/puja/swarnakarshana-bhairavar-maha-homam-puja/",
+    "target": "/puja/swarnakarshana-bhairavar-maha-homam-puja",
+    "status": "301"
+  },
+  {
+    "source": "/puja/yadadri-sudarshana-narasimha-homam",
+    "target": "/__ssg/puja/yadadri-sudarshana-narasimha-homam.html",
+    "status": "200"
+  },
+  {
+    "source": "/puja/yadadri-sudarshana-narasimha-homam/",
+    "target": "/puja/yadadri-sudarshana-narasimha-homam",
+    "status": "301"
+  },
+  {
+    "source": "/referral",
+    "target": "/__ssg/referral.html",
+    "status": "200"
+  },
+  {
+    "source": "/referral/",
+    "target": "/referral",
+    "status": "301"
+  },
+  {
+    "source": "/shirdi-yatra",
+    "target": "/__ssg/shirdi-yatra.html",
+    "status": "200"
+  },
+  {
+    "source": "/shirdi-yatra/",
+    "target": "/shirdi-yatra",
+    "status": "301"
+  },
+  {
+    "source": "/temples",
+    "target": "/__ssg/temples.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/",
+    "target": "/temples",
+    "status": "301"
+  },
+  {
+    "source": "/temples/adiyogi-shiva-temple",
+    "target": "/__ssg/temples/adiyogi-shiva-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/adiyogi-shiva-temple/",
+    "target": "/temples/adiyogi-shiva-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/airavatesvara-temple",
+    "target": "/__ssg/temples/airavatesvara-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/airavatesvara-temple/",
+    "target": "/temples/airavatesvara-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/alampur-jogulamba-temple",
+    "target": "/__ssg/temples/alampur-jogulamba-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/alampur-jogulamba-temple/",
+    "target": "/temples/alampur-jogulamba-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/amaralingeswara-swamy-temple",
+    "target": "/__ssg/temples/amaralingeswara-swamy-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/amaralingeswara-swamy-temple/",
+    "target": "/temples/amaralingeswara-swamy-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/annavaram-sri-satyanarayana-swamy-temple",
+    "target": "/__ssg/temples/annavaram-sri-satyanarayana-swamy-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/annavaram-sri-satyanarayana-swamy-temple/",
+    "target": "/temples/annavaram-sri-satyanarayana-swamy-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/badrinath-temple",
+    "target": "/__ssg/temples/badrinath-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/badrinath-temple/",
+    "target": "/temples/badrinath-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/banke-bihari-temple",
+    "target": "/__ssg/temples/banke-bihari-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/banke-bihari-temple/",
+    "target": "/temples/banke-bihari-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/belur-math-temple",
+    "target": "/__ssg/temples/belur-math-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/belur-math-temple/",
+    "target": "/temples/belur-math-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/besakih-great-temple-the-mother-temple-of-bali-temple",
+    "target": "/__ssg/temples/besakih-great-temple-the-mother-temple-of-bali-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/besakih-great-temple-the-mother-temple-of-bali-temple/",
+    "target": "/temples/besakih-great-temple-the-mother-temple-of-bali-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/bhimashankar-jyotirlinga-temple",
+    "target": "/__ssg/temples/bhimashankar-jyotirlinga-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/bhimashankar-jyotirlinga-temple/",
+    "target": "/temples/bhimashankar-jyotirlinga-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/birla-mandir-temple",
+    "target": "/__ssg/temples/birla-mandir-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/birla-mandir-temple/",
+    "target": "/temples/birla-mandir-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/brihadeswara-temple-the-great-living-chola-marvel-temple",
+    "target": "/__ssg/temples/brihadeswara-temple-the-great-living-chola-marvel-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/brihadeswara-temple-the-great-living-chola-marvel-temple/",
+    "target": "/temples/brihadeswara-temple-the-great-living-chola-marvel-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/chamundeshwari-temple",
+    "target": "/__ssg/temples/chamundeshwari-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/chamundeshwari-temple/",
+    "target": "/temples/chamundeshwari-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/chilkur-balaji-temple-visa-balaji-temple",
+    "target": "/__ssg/temples/chilkur-balaji-temple-visa-balaji-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/chilkur-balaji-temple-visa-balaji-temple/",
+    "target": "/temples/chilkur-balaji-temple-visa-balaji-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/dakshineswar-kali-temple",
+    "target": "/__ssg/temples/dakshineswar-kali-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/dakshineswar-kali-temple/",
+    "target": "/temples/dakshineswar-kali-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/dwarkadhish-temple",
+    "target": "/__ssg/temples/dwarkadhish-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/dwarkadhish-temple/",
+    "target": "/temples/dwarkadhish-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/ekambareswarar-temple-temple",
+    "target": "/__ssg/temples/ekambareswarar-temple-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/ekambareswarar-temple-temple/",
+    "target": "/temples/ekambareswarar-temple-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/gangotri-temple",
+    "target": "/__ssg/temples/gangotri-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/gangotri-temple/",
+    "target": "/temples/gangotri-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/girnar-jain-temples-temple",
+    "target": "/__ssg/temples/girnar-jain-temples-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/girnar-jain-temples-temple/",
+    "target": "/temples/girnar-jain-temples-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/gokul-chaurasi-khamba-temple",
+    "target": "/__ssg/temples/gokul-chaurasi-khamba-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/gokul-chaurasi-khamba-temple/",
+    "target": "/temples/gokul-chaurasi-khamba-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/gomateshwara-temple",
+    "target": "/__ssg/temples/gomateshwara-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/gomateshwara-temple/",
+    "target": "/temples/gomateshwara-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/govind-dev-ji-temple",
+    "target": "/__ssg/temples/govind-dev-ji-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/govind-dev-ji-temple/",
+    "target": "/temples/govind-dev-ji-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/guptar-ghat-ayodhya-temple",
+    "target": "/__ssg/temples/guptar-ghat-ayodhya-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/guptar-ghat-ayodhya-temple/",
+    "target": "/temples/guptar-ghat-ayodhya-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/guruvayur-temple",
+    "target": "/__ssg/temples/guruvayur-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/guruvayur-temple/",
+    "target": "/temples/guruvayur-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/hanuman-garhi-temple-first-darshan-before-ram-lalla-temple",
+    "target": "/__ssg/temples/hanuman-garhi-temple-first-darshan-before-ram-lalla-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/hanuman-garhi-temple-first-darshan-before-ram-lalla-temple/",
+    "target": "/temples/hanuman-garhi-temple-first-darshan-before-ram-lalla-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/hatheesing-jain-temple",
+    "target": "/__ssg/temples/hatheesing-jain-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/hatheesing-jain-temple/",
+    "target": "/temples/hatheesing-jain-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/iskcon-temple",
+    "target": "/__ssg/temples/iskcon-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/iskcon-temple/",
+    "target": "/temples/iskcon-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/jagannath-temple",
+    "target": "/__ssg/temples/jagannath-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/jagannath-temple/",
+    "target": "/temples/jagannath-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/jakhoo-temple",
+    "target": "/__ssg/temples/jakhoo-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/jakhoo-temple/",
+    "target": "/temples/jakhoo-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/jal-mandir-temple",
+    "target": "/__ssg/temples/jal-mandir-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/jal-mandir-temple/",
+    "target": "/temples/jal-mandir-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/jhandewalan-temple",
+    "target": "/__ssg/temples/jhandewalan-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/jhandewalan-temple/",
+    "target": "/temples/jhandewalan-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/kalaram-temple-maharashtra-temple",
+    "target": "/__ssg/temples/kalaram-temple-maharashtra-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/kalaram-temple-maharashtra-temple/",
+    "target": "/temples/kalaram-temple-maharashtra-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/kalighat-kali-temple",
+    "target": "/__ssg/temples/kalighat-kali-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/kalighat-kali-temple/",
+    "target": "/temples/kalighat-kali-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/kanak-bhawan-sita-ram-royal-darbar-temple",
+    "target": "/__ssg/temples/kanak-bhawan-sita-ram-royal-darbar-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/kanak-bhawan-sita-ram-royal-darbar-temple/",
+    "target": "/temples/kanak-bhawan-sita-ram-royal-darbar-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/kanyakumari-bhagavathy-amman-temple",
+    "target": "/__ssg/temples/kanyakumari-bhagavathy-amman-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/kanyakumari-bhagavathy-amman-temple/",
+    "target": "/temples/kanyakumari-bhagavathy-amman-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/kashi-vishwanath-temple",
+    "target": "/__ssg/temples/kashi-vishwanath-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/kashi-vishwanath-temple/",
+    "target": "/temples/kashi-vishwanath-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/kedarnath-temple",
+    "target": "/__ssg/temples/kedarnath-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/kedarnath-temple/",
+    "target": "/temples/kedarnath-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/khatu-shyam-ji-temple-rajasthan-complete-guide-for-devotees-temple",
+    "target": "/__ssg/temples/khatu-shyam-ji-temple-rajasthan-complete-guide-for-devotees-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/khatu-shyam-ji-temple-rajasthan-complete-guide-for-devotees-temple/",
+    "target": "/temples/khatu-shyam-ji-temple-rajasthan-complete-guide-for-devotees-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/kotilingala-temple",
+    "target": "/__ssg/temples/kotilingala-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/kotilingala-temple/",
+    "target": "/temples/kotilingala-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/kulpakji-temple",
+    "target": "/__ssg/temples/kulpakji-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/kulpakji-temple/",
+    "target": "/temples/kulpakji-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/laxminarayan-temple-birla-mandir-temple",
+    "target": "/__ssg/temples/laxminarayan-temple-birla-mandir-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/laxminarayan-temple-birla-mandir-temple/",
+    "target": "/temples/laxminarayan-temple-birla-mandir-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/linga-bhairavi-temple",
+    "target": "/__ssg/temples/linga-bhairavi-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/linga-bhairavi-temple/",
+    "target": "/temples/linga-bhairavi-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/lingaraj-temple",
+    "target": "/__ssg/temples/lingaraj-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/lingaraj-temple/",
+    "target": "/temples/lingaraj-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/lodhurva-jain-temple",
+    "target": "/__ssg/temples/lodhurva-jain-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/lodhurva-jain-temple/",
+    "target": "/temples/lodhurva-jain-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/madan-mohan-temple",
+    "target": "/__ssg/temples/madan-mohan-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/madan-mohan-temple/",
+    "target": "/temples/madan-mohan-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/mahakaleshwar-jyotirlinga-temple",
+    "target": "/__ssg/temples/mahakaleshwar-jyotirlinga-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/mahakaleshwar-jyotirlinga-temple/",
+    "target": "/temples/mahakaleshwar-jyotirlinga-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/manakamana-temple",
+    "target": "/__ssg/temples/manakamana-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/manakamana-temple/",
+    "target": "/temples/manakamana-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/mata-janaki-temple",
+    "target": "/__ssg/temples/mata-janaki-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/mata-janaki-temple/",
+    "target": "/temples/mata-janaki-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/mata-tripura-sundari-temple-matabari-temple",
+    "target": "/__ssg/temples/mata-tripura-sundari-temple-matabari-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/mata-tripura-sundari-temple-matabari-temple/",
+    "target": "/temples/mata-tripura-sundari-temple-matabari-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/meenakshi-temple",
+    "target": "/__ssg/temples/meenakshi-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/meenakshi-temple/",
+    "target": "/temples/meenakshi-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/mehandipur-balaji-temple",
+    "target": "/__ssg/temples/mehandipur-balaji-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/mehandipur-balaji-temple/",
+    "target": "/temples/mehandipur-balaji-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/nageshwar-jyotirlinga-temple",
+    "target": "/__ssg/temples/nageshwar-jyotirlinga-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/nageshwar-jyotirlinga-temple/",
+    "target": "/temples/nageshwar-jyotirlinga-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/nageshwarnath-temple-ayodhya-temple",
+    "target": "/__ssg/temples/nageshwarnath-temple-ayodhya-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/nageshwarnath-temple-ayodhya-temple/",
+    "target": "/temples/nageshwarnath-temple-ayodhya-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/naina-devi-temple",
+    "target": "/__ssg/temples/naina-devi-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/naina-devi-temple/",
+    "target": "/temples/naina-devi-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/nand-bhavan-temple-huranga-holi-temple",
+    "target": "/__ssg/temples/nand-bhavan-temple-huranga-holi-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/nand-bhavan-temple-huranga-holi-temple/",
+    "target": "/temples/nand-bhavan-temple-huranga-holi-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/nathdwara-shrinathji-temple",
+    "target": "/__ssg/temples/nathdwara-shrinathji-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/nathdwara-shrinathji-temple/",
+    "target": "/temples/nathdwara-shrinathji-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/neelkanth-mahadev-temple",
+    "target": "/__ssg/temples/neelkanth-mahadev-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/neelkanth-mahadev-temple/",
+    "target": "/temples/neelkanth-mahadev-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/omkareshwar-temple",
+    "target": "/__ssg/temples/omkareshwar-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/omkareshwar-temple/",
+    "target": "/temples/omkareshwar-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/padmanabhaswamy-temple",
+    "target": "/__ssg/temples/padmanabhaswamy-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/padmanabhaswamy-temple/",
+    "target": "/temples/padmanabhaswamy-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/palani-murugan-temple",
+    "target": "/__ssg/temples/palani-murugan-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/palani-murugan-temple/",
+    "target": "/temples/palani-murugan-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/palitana-jain-tirth-temple",
+    "target": "/__ssg/temples/palitana-jain-tirth-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/palitana-jain-tirth-temple/",
+    "target": "/temples/palitana-jain-tirth-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/parasnath-digambar-jain-temple",
+    "target": "/__ssg/temples/parasnath-digambar-jain-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/parasnath-digambar-jain-temple/",
+    "target": "/temples/parasnath-digambar-jain-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/penchalakona-lakshmi-narasimha-swamy-temple",
+    "target": "/__ssg/temples/penchalakona-lakshmi-narasimha-swamy-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/penchalakona-lakshmi-narasimha-swamy-temple/",
+    "target": "/temples/penchalakona-lakshmi-narasimha-swamy-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/prem-mandir-temple",
+    "target": "/__ssg/temples/prem-mandir-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/prem-mandir-temple/",
+    "target": "/temples/prem-mandir-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/radha-raman-temple",
+    "target": "/__ssg/temples/radha-raman-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/radha-raman-temple/",
+    "target": "/temples/radha-raman-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/raghunath-temple-jammu-kashmir-temple",
+    "target": "/__ssg/temples/raghunath-temple-jammu-kashmir-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/raghunath-temple-jammu-kashmir-temple/",
+    "target": "/temples/raghunath-temple-jammu-kashmir-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/ram-janmabhoomi-temple",
+    "target": "/__ssg/temples/ram-janmabhoomi-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/ram-janmabhoomi-temple/",
+    "target": "/temples/ram-janmabhoomi-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/ram-mandir-odisha-temple",
+    "target": "/__ssg/temples/ram-mandir-odisha-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/ram-mandir-odisha-temple/",
+    "target": "/temples/ram-mandir-odisha-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/ramanathaswamy-temple",
+    "target": "/__ssg/temples/ramanathaswamy-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/ramanathaswamy-temple/",
+    "target": "/temples/ramanathaswamy-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/ranakpur-jain-temple",
+    "target": "/__ssg/temples/ranakpur-jain-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/ranakpur-jain-temple/",
+    "target": "/temples/ranakpur-jain-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/ranganathaswamy-temple",
+    "target": "/__ssg/temples/ranganathaswamy-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/ranganathaswamy-temple/",
+    "target": "/temples/ranganathaswamy-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/rangji-temple",
+    "target": "/__ssg/temples/rangji-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/rangji-temple/",
+    "target": "/temples/rangji-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/sabarimala-temple",
+    "target": "/__ssg/temples/sabarimala-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/sabarimala-temple/",
+    "target": "/temples/sabarimala-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/sacred-darshan-at-muktinath-temple",
+    "target": "/__ssg/temples/sacred-darshan-at-muktinath-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/sacred-darshan-at-muktinath-temple/",
+    "target": "/temples/sacred-darshan-at-muktinath-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/sacred-darshan-at-pashupatinath-temple",
+    "target": "/__ssg/temples/sacred-darshan-at-pashupatinath-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/sacred-darshan-at-pashupatinath-temple/",
+    "target": "/temples/sacred-darshan-at-pashupatinath-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/sai-baba-mandir-temple",
+    "target": "/__ssg/temples/sai-baba-mandir-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/sai-baba-mandir-temple/",
+    "target": "/temples/sai-baba-mandir-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/salasar-dham-temple",
+    "target": "/__ssg/temples/salasar-dham-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/salasar-dham-temple/",
+    "target": "/temples/salasar-dham-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/sanghiji-temple-temple",
+    "target": "/__ssg/temples/sanghiji-temple-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/sanghiji-temple-temple/",
+    "target": "/temples/sanghiji-temple-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/shahji-temple",
+    "target": "/__ssg/temples/shahji-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/shahji-temple/",
+    "target": "/temples/shahji-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/sheetla-mata-temple",
+    "target": "/__ssg/temples/sheetla-mata-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/sheetla-mata-temple/",
+    "target": "/temples/sheetla-mata-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/shikharji-temple",
+    "target": "/__ssg/temples/shikharji-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/shikharji-temple/",
+    "target": "/temples/shikharji-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/shree-krishna-janmabhoomi-temple",
+    "target": "/__ssg/temples/shree-krishna-janmabhoomi-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/shree-krishna-janmabhoomi-temple/",
+    "target": "/temples/shree-krishna-janmabhoomi-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/shree-shantadurga-temple-yatra-temple",
+    "target": "/__ssg/temples/shree-shantadurga-temple-yatra-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/shree-shantadurga-temple-yatra-temple/",
+    "target": "/temples/shree-shantadurga-temple-yatra-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/shree-somnath-jyotirling-temple",
+    "target": "/__ssg/temples/shree-somnath-jyotirling-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/shree-somnath-jyotirling-temple/",
+    "target": "/temples/shree-somnath-jyotirling-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/shri-digambar-jain-lal-mandir-temple",
+    "target": "/__ssg/temples/shri-digambar-jain-lal-mandir-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/shri-digambar-jain-lal-mandir-temple/",
+    "target": "/temples/shri-digambar-jain-lal-mandir-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/shri-kalkaji-mandir-temple",
+    "target": "/__ssg/temples/shri-kalkaji-mandir-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/shri-kalkaji-mandir-temple/",
+    "target": "/temples/shri-kalkaji-mandir-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/shri-kshetra-dharmasthala-temple",
+    "target": "/__ssg/temples/shri-kshetra-dharmasthala-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/shri-kshetra-dharmasthala-temple/",
+    "target": "/temples/shri-kshetra-dharmasthala-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/shri-radha-rani-temple",
+    "target": "/__ssg/temples/shri-radha-rani-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/shri-radha-rani-temple/",
+    "target": "/temples/shri-radha-rani-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/siddhivinayak-temple",
+    "target": "/__ssg/temples/siddhivinayak-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/siddhivinayak-temple/",
+    "target": "/temples/siddhivinayak-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/sita-ramachandraswamy-temple-telangana-temple",
+    "target": "/__ssg/temples/sita-ramachandraswamy-temple-telangana-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/sita-ramachandraswamy-temple-telangana-temple/",
+    "target": "/temples/sita-ramachandraswamy-temple-telangana-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/soniji-ki-nasiyan-temple",
+    "target": "/__ssg/temples/soniji-ki-nasiyan-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/soniji-ki-nasiyan-temple/",
+    "target": "/temples/soniji-ki-nasiyan-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/sri-lakshmi-narasimha-swamy-temple",
+    "target": "/__ssg/temples/sri-lakshmi-narasimha-swamy-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/sri-lakshmi-narasimha-swamy-temple/",
+    "target": "/temples/sri-lakshmi-narasimha-swamy-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/sri-male-mahadeshwara-swamy-temple",
+    "target": "/__ssg/temples/sri-male-mahadeshwara-swamy-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/sri-male-mahadeshwara-swamy-temple/",
+    "target": "/temples/sri-male-mahadeshwara-swamy-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/sri-malyadri-lakshmi-narasimha-swamy-temple",
+    "target": "/__ssg/temples/sri-malyadri-lakshmi-narasimha-swamy-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/sri-malyadri-lakshmi-narasimha-swamy-temple/",
+    "target": "/temples/sri-malyadri-lakshmi-narasimha-swamy-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/sri-panakala-narasimha-swamy-temple",
+    "target": "/__ssg/temples/sri-panakala-narasimha-swamy-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/sri-panakala-narasimha-swamy-temple/",
+    "target": "/temples/sri-panakala-narasimha-swamy-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/sri-peddamma-thalli-temple",
+    "target": "/__ssg/temples/sri-peddamma-thalli-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/sri-peddamma-thalli-temple/",
+    "target": "/temples/sri-peddamma-thalli-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/sri-punyalingeswara-swamy-kshetram-temple",
+    "target": "/__ssg/temples/sri-punyalingeswara-swamy-kshetram-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/sri-punyalingeswara-swamy-kshetram-temple/",
+    "target": "/temples/sri-punyalingeswara-swamy-kshetram-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/sri-trikoteswara-swamy-temple",
+    "target": "/__ssg/temples/sri-trikoteswara-swamy-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/sri-trikoteswara-swamy-temple/",
+    "target": "/temples/sri-trikoteswara-swamy-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/sri-varaha-lakshmi-narasimha-swamy-temple",
+    "target": "/__ssg/temples/sri-varaha-lakshmi-narasimha-swamy-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/sri-varaha-lakshmi-narasimha-swamy-temple/",
+    "target": "/temples/sri-varaha-lakshmi-narasimha-swamy-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/sri-varasiddhi-vinayaka-swamy-temple",
+    "target": "/__ssg/temples/sri-varasiddhi-vinayaka-swamy-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/sri-varasiddhi-vinayaka-swamy-temple/",
+    "target": "/temples/sri-varasiddhi-vinayaka-swamy-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/sri-venkateswara-swami-temple",
+    "target": "/__ssg/temples/sri-venkateswara-swami-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/sri-venkateswara-swami-temple/",
+    "target": "/temples/sri-venkateswara-swami-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/sringeri-sharada-peetham-temple",
+    "target": "/__ssg/temples/sringeri-sharada-peetham-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/sringeri-sharada-peetham-temple/",
+    "target": "/temples/sringeri-sharada-peetham-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/swaminarayan-akshardham-gandhinagar-temple",
+    "target": "/__ssg/temples/swaminarayan-akshardham-gandhinagar-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/swaminarayan-akshardham-gandhinagar-temple/",
+    "target": "/temples/swaminarayan-akshardham-gandhinagar-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/swaminarayan-akshardham-mandir-temple",
+    "target": "/__ssg/temples/swaminarayan-akshardham-mandir-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/swaminarayan-akshardham-mandir-temple/",
+    "target": "/temples/swaminarayan-akshardham-mandir-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/swarnakarahana-bairavar-temple",
+    "target": "/__ssg/temples/swarnakarahana-bairavar-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/swarnakarahana-bairavar-temple/",
+    "target": "/temples/swarnakarahana-bairavar-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/swarnakarshana-bhairavar-temple",
+    "target": "/__ssg/temples/swarnakarshana-bhairavar-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/swarnakarshana-bhairavar-temple/",
+    "target": "/temples/swarnakarshana-bhairavar-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/tara-temple",
+    "target": "/__ssg/temples/tara-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/tara-temple/",
+    "target": "/temples/tara-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/the-golden-temple",
+    "target": "/__ssg/temples/the-golden-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/the-golden-temple/",
+    "target": "/temples/the-golden-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/the-kamakhya-temple",
+    "target": "/__ssg/temples/the-kamakhya-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/the-kamakhya-temple/",
+    "target": "/temples/the-kamakhya-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/thillai-nataraja-temple",
+    "target": "/__ssg/temples/thillai-nataraja-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/thillai-nataraja-temple/",
+    "target": "/temples/thillai-nataraja-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/trimbakeshwar-jyotirlinga-temple",
+    "target": "/__ssg/temples/trimbakeshwar-jyotirlinga-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/trimbakeshwar-jyotirlinga-temple/",
+    "target": "/temples/trimbakeshwar-jyotirlinga-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/trinetra-ganesh-temple",
+    "target": "/__ssg/temples/trinetra-ganesh-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/trinetra-ganesh-temple/",
+    "target": "/temples/trinetra-ganesh-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/udupi-sri-krishna-matha-temple",
+    "target": "/__ssg/temples/udupi-sri-krishna-matha-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/udupi-sri-krishna-matha-temple/",
+    "target": "/temples/udupi-sri-krishna-matha-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/vaishno-devi-temple",
+    "target": "/__ssg/temples/vaishno-devi-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/vaishno-devi-temple/",
+    "target": "/temples/vaishno-devi-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/varadharaja-perumal-temple",
+    "target": "/__ssg/temples/varadharaja-perumal-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/varadharaja-perumal-temple/",
+    "target": "/temples/varadharaja-perumal-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/vindhya-vasani-temple",
+    "target": "/__ssg/temples/vindhya-vasani-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/vindhya-vasani-temple/",
+    "target": "/temples/vindhya-vasani-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/vindhyachal-temple",
+    "target": "/__ssg/temples/vindhyachal-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/vindhyachal-temple/",
+    "target": "/temples/vindhyachal-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/virupaksha-temple",
+    "target": "/__ssg/temples/virupaksha-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/virupaksha-temple/",
+    "target": "/temples/virupaksha-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/vontimitta-ram-mandir-a-sacred-abode-of-lord-rama-in-andhra-pradesh-temple",
+    "target": "/__ssg/temples/vontimitta-ram-mandir-a-sacred-abode-of-lord-rama-in-andhra-pradesh-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/vontimitta-ram-mandir-a-sacred-abode-of-lord-rama-in-andhra-pradesh-temple/",
+    "target": "/temples/vontimitta-ram-mandir-a-sacred-abode-of-lord-rama-in-andhra-pradesh-temple",
+    "status": "301"
+  },
+  {
+    "source": "/temples/yamunotri-temple",
+    "target": "/__ssg/temples/yamunotri-temple.html",
+    "status": "200"
+  },
+  {
+    "source": "/temples/yamunotri-temple/",
+    "target": "/temples/yamunotri-temple",
+    "status": "301"
+  },
+  {
+    "source": "/terms-conditions",
+    "target": "/__ssg/terms-conditions.html",
+    "status": "200"
+  },
+  {
+    "source": "/terms-conditions/",
+    "target": "/terms-conditions",
+    "status": "301"
+  },
+  {
+    "source": "/termsandconditionprasadam",
+    "target": "/__ssg/termsandconditionprasadam.html",
+    "status": "200"
+  },
+  {
+    "source": "/termsandconditionprasadam/",
+    "target": "/termsandconditionprasadam",
+    "status": "301"
+  },
+  {
+    "source": "/vedic-consultants",
+    "target": "/__ssg/vedic-consultants.html",
+    "status": "200"
+  },
+  {
+    "source": "/vedic-consultants/",
+    "target": "/vedic-consultants",
+    "status": "301"
+  },
+  {
+    "source": "/volunteer",
+    "target": "/__ssg/volunteer.html",
+    "status": "200"
+  },
+  {
+    "source": "/volunteer/",
+    "target": "/volunteer",
+    "status": "301"
+  },
+  {
+    "source": "/vrindavan-yatra",
+    "target": "/__ssg/vrindavan-yatra.html",
+    "status": "200"
+  },
+  {
+    "source": "/vrindavan-yatra/",
+    "target": "/vrindavan-yatra",
+    "status": "301"
+  },
+  {
+    "source": "/yatra",
+    "target": "/__ssg/yatra.html",
+    "status": "200"
+  },
+  {
+    "source": "/yatra/",
+    "target": "/yatra",
+    "status": "301"
+  },
+  {
+    "source": "/yatra/ashrams",
+    "target": "/__ssg/yatra/ashrams.html",
+    "status": "200"
+  },
+  {
+    "source": "/yatra/ashrams/",
+    "target": "/yatra/ashrams",
+    "status": "301"
+  },
+  {
+    "source": "/yatra/dharamshalas",
+    "target": "/__ssg/yatra/dharamshalas.html",
+    "status": "200"
+  },
+  {
+    "source": "/yatra/dharamshalas/",
+    "target": "/yatra/dharamshalas",
+    "status": "301"
+  },
+  {
+    "source": "/yatra/hotels",
+    "target": "/__ssg/yatra/hotels.html",
+    "status": "200"
+  },
+  {
+    "source": "/yatra/hotels/",
+    "target": "/yatra/hotels",
+    "status": "301"
+  },
+  {
+    "source": "/zodiac-signs",
+    "target": "/__ssg/zodiac-signs.html",
+    "status": "200"
+  },
+  {
+    "source": "/zodiac-signs/",
+    "target": "/zodiac-signs",
+    "status": "301"
+  },
+  {
+    "source": "/zodiac-signs/aquarius",
+    "target": "/__ssg/zodiac-signs/aquarius.html",
+    "status": "200"
+  },
+  {
+    "source": "/zodiac-signs/aquarius/",
+    "target": "/zodiac-signs/aquarius",
+    "status": "301"
+  },
+  {
+    "source": "/zodiac-signs/aries",
+    "target": "/__ssg/zodiac-signs/aries.html",
+    "status": "200"
+  },
+  {
+    "source": "/zodiac-signs/aries/",
+    "target": "/zodiac-signs/aries",
+    "status": "301"
+  },
+  {
+    "source": "/zodiac-signs/cancer",
+    "target": "/__ssg/zodiac-signs/cancer.html",
+    "status": "200"
+  },
+  {
+    "source": "/zodiac-signs/cancer/",
+    "target": "/zodiac-signs/cancer",
+    "status": "301"
+  },
+  {
+    "source": "/zodiac-signs/capricorn",
+    "target": "/__ssg/zodiac-signs/capricorn.html",
+    "status": "200"
+  },
+  {
+    "source": "/zodiac-signs/capricorn/",
+    "target": "/zodiac-signs/capricorn",
+    "status": "301"
+  },
+  {
+    "source": "/zodiac-signs/gemini",
+    "target": "/__ssg/zodiac-signs/gemini.html",
+    "status": "200"
+  },
+  {
+    "source": "/zodiac-signs/gemini/",
+    "target": "/zodiac-signs/gemini",
+    "status": "301"
+  },
+  {
+    "source": "/zodiac-signs/leo",
+    "target": "/__ssg/zodiac-signs/leo.html",
+    "status": "200"
+  },
+  {
+    "source": "/zodiac-signs/leo/",
+    "target": "/zodiac-signs/leo",
+    "status": "301"
+  },
+  {
+    "source": "/zodiac-signs/libra",
+    "target": "/__ssg/zodiac-signs/libra.html",
+    "status": "200"
+  },
+  {
+    "source": "/zodiac-signs/libra/",
+    "target": "/zodiac-signs/libra",
+    "status": "301"
+  },
+  {
+    "source": "/zodiac-signs/pisces",
+    "target": "/__ssg/zodiac-signs/pisces.html",
+    "status": "200"
+  },
+  {
+    "source": "/zodiac-signs/pisces/",
+    "target": "/zodiac-signs/pisces",
+    "status": "301"
+  },
+  {
+    "source": "/zodiac-signs/sagittarius",
+    "target": "/__ssg/zodiac-signs/sagittarius.html",
+    "status": "200"
+  },
+  {
+    "source": "/zodiac-signs/sagittarius/",
+    "target": "/zodiac-signs/sagittarius",
+    "status": "301"
+  },
+  {
+    "source": "/zodiac-signs/scorpio",
+    "target": "/__ssg/zodiac-signs/scorpio.html",
+    "status": "200"
+  },
+  {
+    "source": "/zodiac-signs/scorpio/",
+    "target": "/zodiac-signs/scorpio",
+    "status": "301"
+  },
+  {
+    "source": "/zodiac-signs/taurus",
+    "target": "/__ssg/zodiac-signs/taurus.html",
+    "status": "200"
+  },
+  {
+    "source": "/zodiac-signs/taurus/",
+    "target": "/zodiac-signs/taurus",
+    "status": "301"
+  },
+  {
+    "source": "/zodiac-signs/virgo",
+    "target": "/__ssg/zodiac-signs/virgo.html",
+    "status": "200"
+  },
+  {
+    "source": "/zodiac-signs/virgo/",
+    "target": "/zodiac-signs/virgo",
+    "status": "301"
+  },
+  {
+    "source": "/chadhava/gomateshwara-temple-akshat-chadhava",
+    "target": "/404.html",
+    "status": "404"
+  },
+  {
+    "source": "/yatra/hotels/mahakaleshwar/eklavya-palace-accommodation",
+    "target": "/404.html",
+    "status": "404"
+  },
+  {
+    "source": "/yatra/hotels/mahakaleshwar/hotel-mahakal-avantika-palace-accommodation",
+    "target": "/404.html",
+    "status": "404"
+  },
+  {
+    "source": "/yatra/hotels/mahakaleshwar/hotel-nandi-accommodation",
+    "target": "/404.html",
+    "status": "404"
+  },
+  {
+    "source": "/yatra/hotels/mahakaleshwar/hotel-shipra-avenue-accommodation",
+    "target": "/404.html",
+    "status": "404"
+  },
+  {
+    "source": "/yatra/hotels/mahakaleshwar/hotel-shivanjali-palace-accommodation",
     "target": "/404.html",
     "status": "404"
   },

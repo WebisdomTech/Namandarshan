@@ -67,6 +67,8 @@ import { renderKundaliReport } from './renderers/kundaliReport.js';
 import { renderHinduCalendar } from './renderers/hinduCalendar.js';
 import { renderGame } from './renderers/game.js';
 import { renderHome } from './renderers/home.js';
+import { renderOccasionDetail, renderOccasionsListing } from './renderers/occasions.js';
+import { renderProductListing } from './renderers/productListing.js';
 
 interface RouteEntry {
   /** Exact path, or a prefix with `:slug` for a single dynamic segment. */
@@ -135,6 +137,7 @@ const ROUTES: RouteEntry[] = [
   { pattern: '/consultation', render: renderConsultation },
   { pattern: '/international-temples', render: renderInternationalTemple },
   { pattern: '/international-temples/:slug', render: renderInternationalTemple },
+  { pattern: '/namandarshan-app', render: renderEarlyAccess },
   { pattern: '/app-early-access', render: renderEarlyAccess },
   { pattern: '/mahashivratari', render: renderMahashivratri },
   { pattern: '/referral', render: renderReferral },
@@ -183,6 +186,9 @@ const ROUTES: RouteEntry[] = [
   { pattern: '/hindu-calendar', render: renderHinduCalendar },
   { pattern: '/naman-calendar', render: renderHinduCalendar },
   { pattern: '/game', render: renderGame },
+  { pattern: '/occasions', render: renderOccasionsListing },
+  { pattern: '/occasions/:slug', render: renderOccasionDetail },
+  { pattern: '/product', render: renderProductListing },
 ];
 
 export interface MatchedRoute {
