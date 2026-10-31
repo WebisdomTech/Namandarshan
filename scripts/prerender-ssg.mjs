@@ -23,6 +23,11 @@ const FETCH_RETRIES = positiveInt(process.env.SSG_FETCH_RETRIES, 3);
 const MAX_RATE_LIMIT_WAIT_MS = positiveInt(process.env.SSG_MAX_RATE_LIMIT_WAIT_MS, 10 * 60 * 1000);
 const RESUME_SPREAD_MS = positiveInt(process.env.SSG_RESUME_SPREAD_MS, 1500);
 const SSG_TOKEN = process.env.SSG_BUILD_TOKEN || '';
+// The API's nginx front answers bursts above ~20 requests with 429 (no Retry-After), while a
+// steady 8 requests/s measured clean. Spacing requests evenly avoids those 429s entirely.
+const API_RPS = positiveInt(process.env.SSG_API_RPS, 8);
+// The SSR renderers call the production API by its fixed address; SSG_API_ORIGIN redirects them.
+const PROD_API_ORIGIN = 'https://api.namandarshan.com';
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const routeContext = new AsyncLocalStorage();
 const TEMPORARY = new Set(['rate-limited', 'server-error', 'timeout', 'network']);
@@ -78,8 +83,10 @@ async function discover(registrySource) {
       for (const childUrl of childUrls) {
         let child;
         try { child = new URL(childUrl, `${API_ORIGIN}/`); } catch { continue; }
-        // Only fetch sitemap URLs hosted by the configured API origin.
-        if (child.origin !== API_ORIGIN || !child.pathname.endsWith('.xml')) continue;
+        // The index names its children on the site host (https://namandarshan.com/sitemap-x.xml),
+        // but the API serves the database-driven copies itself: always fetch them from API_ORIGIN.
+        if (!/^\/[\w.-]+\.xml$/.test(child.pathname)) continue;
+        child = new URL(child.pathname, `${API_ORIGIN}/`);
         try {
           const xml = await fetchWithTimeout(child.href);
           for (const loc of locs(xml)) add(loc, `api/${path.basename(child.pathname)}`);
@@ -205,6 +212,15 @@ function installApiFetch() {
   const cache = new Map();
   let pausedUntil = 0;
   let unexplained429s = 0;
+  let nextSlot = 0;
+
+  // One request start per 1000/API_RPS ms across all workers.
+  const takeSlot = async () => {
+    const now = Date.now();
+    const at = Math.max(now, nextSlot);
+    nextSlot = at + 1000 / API_RPS;
+    if (at > now) await sleep(at - now);
+  };
 
   const load = async (url, init) => {
     const { signal: _ignoredSignal, ...rest } = init;
@@ -218,6 +234,7 @@ function installApiFetch() {
     for (let attempt = 1; attempt <= FETCH_RETRIES; attempt++) {
       const delay = pausedUntil - Date.now();
       if (delay > 0) await sleep(delay + Math.random() * RESUME_SPREAD_MS);
+      await takeSlot();
       apiStats.requests++;
       let response;
       try {
@@ -265,7 +282,8 @@ function installApiFetch() {
   };
 
   globalThis.fetch = async (input, init = {}) => {
-    const url = typeof input === 'string' || input instanceof URL ? String(input) : input.url;
+    let url = typeof input === 'string' || input instanceof URL ? String(input) : input.url;
+    if (API_ORIGIN !== PROD_API_ORIGIN && url.startsWith(`${PROD_API_ORIGIN}/`)) url = API_ORIGIN + url.slice(PROD_API_ORIGIN.length);
     const method = (init.method || (typeof input === 'object' && input.method) || 'GET').toUpperCase();
     if (method !== 'GET' || !url.startsWith(`${API_ORIGIN}/`)) return realFetch(input, init);
 
@@ -291,7 +309,7 @@ function validateHtml(html, entryJs, canonical) {
 async function main() {
   console.log('[ssg] Starting static generation');
   console.log(`[ssg] Root: ${ROOT}`);
-  console.log(`[ssg] Concurrency: ${CONCURRENCY}; route attempts: ${ROUTE_ATTEMPTS}; API timeout: ${FETCH_TIMEOUT_MS}ms`);
+  console.log(`[ssg] Concurrency: ${CONCURRENCY}; API ${API_ORIGIN} at ${API_RPS} req/s; route attempts: ${ROUTE_ATTEMPTS}; API timeout: ${FETCH_TIMEOUT_MS}ms`);
 
   if (!fs.existsSync(path.join(DIST, 'index.html'))) {
     throw new Error('dist/index.html not found. Run `npm run build` first.');
