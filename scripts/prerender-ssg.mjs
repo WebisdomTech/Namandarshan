@@ -11,6 +11,9 @@
 // Env:
 //   SSG_SKIP_API_DISCOVERY=1  only use the repo sitemaps + static registry routes
 //   SSG_CONCURRENCY=4         parallel renders (the API rate-limits bursts)
+//   SSG_BUILD_TOKEN=<secret>  same value as the API server's SSG_BUILD_TOKEN; exempts the
+//                             build's public reads from the per-IP limit (no VITE_ prefix:
+//                             it must never reach the browser bundle)
 //   SSG_EXTRA_ROUTES=<file>   optional newline-separated paths/URLs to consider as well
 //
 // Output (all under dist/__ssg/):
@@ -163,7 +166,11 @@ const fileFor = (p) => {
 // where one request renders one page and any failure degrades to the SPA shell. At
 // build time a failure must not be mistaken for a deleted record, so every API GET:
 //  - is fetched once per build when it succeeds or returns a definite answer (2xx/4xx);
-//  - waits out 429 Retry-After (all API calls pause together) within a total budget;
+//  - sends X-SSG-Token = SSG_BUILD_TOKEN when set, which the API exempts from its global
+//    per-IP limit for public reads (Namandarshan-Backend api/middleware/security.js);
+//  - waits out a 429 (all API calls pause together) within a total budget: Retry-After,
+//    else X-RateLimit-Reset, else a short growing backoff (a proxy burst limit sends
+//    neither), and the paused requests resume spread out instead of all at once;
 //  - retries timeouts, network errors and 5xx with exponential backoff;
 //  - is recorded against the route being rendered, so a page whose renderer returned
 //    nothing can be told apart: 404, empty data, or a temporary failure to retry.
@@ -172,6 +179,8 @@ const fileFor = (p) => {
 const MAX_RATE_LIMIT_WAIT_MS = Number(process.env.SSG_MAX_RATE_LIMIT_WAIT_MS || 40 * 60 * 1000);
 const FETCH_TIMEOUT_MS = Number(process.env.SSG_FETCH_TIMEOUT_MS || 30000);
 const FETCH_RETRIES = 3;
+const SSG_TOKEN = process.env.SSG_BUILD_TOKEN || '';
+const RESUME_SPREAD_MS = 2000;
 const apiStats = { requests: 0, cacheHits: 0, rateLimited: 0, waitedMs: 0, retried: 0 };
 const routeContext = new AsyncLocalStorage();
 const TEMPORARY = new Set(['rate-limited', 'server-error', 'timeout', 'network']);
@@ -191,19 +200,31 @@ const classify = (status, body) => {
   return 'ok';
 };
 
+/** How long a 429 asks us to wait, or null when it does not say. */
+const rateLimitWaitMs = (res) => {
+  const retryAfter = Number(res.headers.get('retry-after'));
+  if (retryAfter > 0) return retryAfter * 1000;
+  const reset = Number(res.headers.get('x-ratelimit-reset')); // epoch seconds (express-rate-limit)
+  if (reset > 0) return Math.max(0, reset * 1000 - Date.now());
+  return null;
+};
+
 function installApiFetch() {
   const realFetch = globalThis.fetch;
   const cache = new Map();
   let pausedUntil = 0;
+  let unexplained429s = 0; // consecutive 429s without a wait hint
 
   const load = async (url, init) => {
     const { signal, ...rest } = init;
+    const headers = new Headers(rest.headers);
+    if (SSG_TOKEN) headers.set('X-SSG-Token', SSG_TOKEN);
     for (let attempt = 1; ; attempt++) {
-      if (pausedUntil > Date.now()) await sleep(pausedUntil - Date.now());
+      if (pausedUntil > Date.now()) await sleep(pausedUntil - Date.now() + Math.random() * RESUME_SPREAD_MS);
       apiStats.requests++;
       let res;
       try {
-        res = await realFetch(url, { ...rest, signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
+        res = await realFetch(url, { ...rest, headers, signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
       } catch (e) {
         const kind = e?.name === 'TimeoutError' ? 'timeout' : 'network';
         if (attempt < FETCH_RETRIES) { apiStats.retried++; await sleep(1000 * 2 ** (attempt - 1)); continue; }
@@ -211,7 +232,9 @@ function installApiFetch() {
       }
       if (res.status === 429) {
         apiStats.rateLimited++;
-        const until = Date.now() + (Number(res.headers.get('retry-after')) || 60) * 1000 + 1000;
+        const hinted = rateLimitWaitMs(res);
+        const waitMs = hinted ?? Math.min(60000, 2000 * 2 ** unexplained429s++);
+        const until = Date.now() + waitMs + 1000;
         // Concurrent requests hit the same window; only the extension counts.
         const extension = Math.max(0, until - Math.max(pausedUntil, Date.now()));
         if (apiStats.waitedMs + extension > MAX_RATE_LIMIT_WAIT_MS) return { status: 429, kind: 'rate-limited', headers: [], body: '' };
@@ -222,6 +245,7 @@ function installApiFetch() {
         }
         continue;
       }
+      unexplained429s = 0;
       const body = await res.text();
       if (res.status >= 500 && attempt < FETCH_RETRIES) { apiStats.retried++; await sleep(1000 * 2 ** (attempt - 1)); continue; }
       return { status: res.status, kind: classify(res.status, body), headers: [...res.headers], body };
@@ -250,6 +274,7 @@ async function main() {
   }
 
   installApiFetch();
+  if (!SSG_TOKEN) console.warn('[ssg] SSG_BUILD_TOKEN is not set; the API per-IP rate limit applies to this build');
   const vite = await createViteServer({ root: ROOT, server: { middlewareMode: true }, appType: 'custom', logLevel: 'error' });
   const { matchSsrRoute } = await vite.ssrLoadModule('/ssr/registry.ts');
   const { renderDocument } = await vite.ssrLoadModule('/ssr/shell.ts');
