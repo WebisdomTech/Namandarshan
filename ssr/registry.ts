@@ -4,69 +4,69 @@
 // Anything not matched falls through to the normal SPA response, which keeps
 // admin, auth, dashboard, checkout, cart, booking and API routes untouched.
 
-import type { SsrRenderer } from './types';
-import { renderTemplesListing } from './renderers/temples';
-import { renderDarshanListing } from './renderers/darshan';
-import { renderPrasadamListing } from './renderers/prasadam';
-import { renderChadhavaListing } from './renderers/chadhava';
-import { renderPujaListing } from './renderers/puja';
-import { renderYatraListing } from './renderers/yatra';
-import { renderChadhavaDetail } from './renderers/chadhavaDetail';
-import { renderTempleDetail } from './renderers/templeDetail';
-import { renderPujaDetail } from './renderers/pujaDetail';
-import { renderPrasadamDetail } from './renderers/prasadamDetail';
-import { renderDarshanDetail } from './renderers/darshanDetail';
+import type { SsrRenderer } from './types.js';
+import { renderTemplesListing } from './renderers/temples.js';
+import { renderDarshanListing } from './renderers/darshan.js';
+import { renderPrasadamListing } from './renderers/prasadam.js';
+import { renderChadhavaListing } from './renderers/chadhava.js';
+import { renderPujaListing } from './renderers/puja.js';
+import { renderYatraListing } from './renderers/yatra.js';
+import { renderChadhavaDetail } from './renderers/chadhavaDetail.js';
+import { renderTempleDetail } from './renderers/templeDetail.js';
+import { renderPujaDetail } from './renderers/pujaDetail.js';
+import { renderPrasadamDetail } from './renderers/prasadamDetail.js';
+import { renderDarshanDetail } from './renderers/darshanDetail.js';
 
-import { renderBlogsListing } from './renderers/blogs';
-import { renderBlogDetail } from './renderers/blogDetail';
-import { renderDisclaimer, renderPrivacyPolicy, renderTermsConditions } from './renderers/legal';
-import { renderAboutUs } from './renderers/aboutUs';
-import { renderGallery } from './renderers/gallery';
-import { renderKedarnathYatra } from './renderers/kedarnathYatra';
-import { renderJagannathYatra } from './renderers/jagannathYatra';
-import { renderHelicopterCharDham } from './renderers/helicopterCharDham';
-import { renderZodiacSignsListing } from './renderers/zodiacSigns';
-import { renderZodiacSignDetail } from './renderers/zodiacSignDetail';
-import { renderLiveDarshanListing } from './renderers/liveDarshan';
-import { renderLiveDarshanDetail } from './renderers/liveDarshanDetail';
-import { renderNewsDetail, renderNewsEventsListing } from './renderers/newsEvents';
-import { renderExclusivePackages } from './renderers/exclusivePackages';
-import { renderDailyAarti, renderPrasadamTerms } from './renderers/staticPages';
-import { renderArtiListing } from './renderers/arti';
-import { renderAartiDetail } from './renderers/aartiDetail';
-import { renderConsultation } from './renderers/consultation';
-import { renderInternationalTemple } from './renderers/internationalTemples';
-import { renderEarlyAccess } from './renderers/earlyAccess';
-import { renderMahashivratri } from './renderers/mahashivratri';
-import { renderReferral } from './renderers/referral';
-import { renderAccommodationLanding } from './renderers/accommodationLanding';
-import { renderAccommodationListing } from './renderers/accommodationListing';
-import { renderAccommodationDetail } from './renderers/accommodationDetail';
-import { renderKanwarSamagri } from './renderers/kanwarSamagri';
-import { renderKanwarJalabhishek } from './renderers/kanwarJalabhishek';
-import { renderKanwarDates } from './renderers/kanwarDates';
-import { renderKanwarRoutes } from './renderers/kanwarRoutes';
-import { renderKanwarYatra } from './renderers/kanwarMain';
-import { renderKanwarStays } from './renderers/kanwarStays';
-import { renderKanwarStayDetail } from './renderers/kanwarStayDetail';
+import { renderBlogsListing } from './renderers/blogs.js';
+import { renderBlogDetail } from './renderers/blogDetail.js';
+import { renderDisclaimer, renderPrivacyPolicy, renderTermsConditions } from './renderers/legal.js';
+import { renderAboutUs } from './renderers/aboutUs.js';
+import { renderGallery } from './renderers/gallery.js';
+import { renderKedarnathYatra } from './renderers/kedarnathYatra.js';
+import { renderJagannathYatra } from './renderers/jagannathYatra.js';
+import { renderHelicopterCharDham } from './renderers/helicopterCharDham.js';
+import { renderZodiacSignsListing } from './renderers/zodiacSigns.js';
+import { renderZodiacSignDetail } from './renderers/zodiacSignDetail.js';
+import { renderLiveDarshanListing } from './renderers/liveDarshan.js';
+import { renderLiveDarshanDetail } from './renderers/liveDarshanDetail.js';
+import { renderNewsDetail, renderNewsEventsListing } from './renderers/newsEvents.js';
+import { renderExclusivePackages } from './renderers/exclusivePackages.js';
+import { renderDailyAarti, renderPrasadamTerms } from './renderers/staticPages.js';
+import { renderArtiListing } from './renderers/arti.js';
+import { renderAartiDetail } from './renderers/aartiDetail.js';
+import { renderConsultation } from './renderers/consultation.js';
+import { renderInternationalTemple } from './renderers/internationalTemples.js';
+import { renderEarlyAccess } from './renderers/earlyAccess.js';
+import { renderMahashivratri } from './renderers/mahashivratri.js';
+import { renderReferral } from './renderers/referral.js';
+import { renderAccommodationLanding } from './renderers/accommodationLanding.js';
+import { renderAccommodationListing } from './renderers/accommodationListing.js';
+import { renderAccommodationDetail } from './renderers/accommodationDetail.js';
+import { renderKanwarSamagri } from './renderers/kanwarSamagri.js';
+import { renderKanwarJalabhishek } from './renderers/kanwarJalabhishek.js';
+import { renderKanwarDates } from './renderers/kanwarDates.js';
+import { renderKanwarRoutes } from './renderers/kanwarRoutes.js';
+import { renderKanwarYatra } from './renderers/kanwarMain.js';
+import { renderKanwarStays } from './renderers/kanwarStays.js';
+import { renderKanwarStayDetail } from './renderers/kanwarStayDetail.js';
 import {
   renderAyodhyaYatra,
   renderCharDhamYatra,
   renderShirdiYatra,
   renderVrindavanYatra,
-} from './renderers/yatraLandings';
-import { renderAiYatraPlanner } from './renderers/aiYatraPlanner';
-import { renderDevoteeWall } from './renderers/devoteeWall';
-import { renderVolunteer } from './renderers/volunteer';
-import { renderAstro } from './renderers/astro';
-import { renderAstroCall } from './renderers/astroCall';
-import { renderAstroChat } from './renderers/astroChat';
-import { renderVedicConsultants } from './renderers/vedicConsultants';
-import { renderAiKundali } from './renderers/aiKundali';
-import { renderKundaliReport } from './renderers/kundaliReport';
-import { renderHinduCalendar } from './renderers/hinduCalendar';
-import { renderGame } from './renderers/game';
-import { renderHome } from './renderers/home';
+} from './renderers/yatraLandings.js';
+import { renderAiYatraPlanner } from './renderers/aiYatraPlanner.js';
+import { renderDevoteeWall } from './renderers/devoteeWall.js';
+import { renderVolunteer } from './renderers/volunteer.js';
+import { renderAstro } from './renderers/astro.js';
+import { renderAstroCall } from './renderers/astroCall.js';
+import { renderAstroChat } from './renderers/astroChat.js';
+import { renderVedicConsultants } from './renderers/vedicConsultants.js';
+import { renderAiKundali } from './renderers/aiKundali.js';
+import { renderKundaliReport } from './renderers/kundaliReport.js';
+import { renderHinduCalendar } from './renderers/hinduCalendar.js';
+import { renderGame } from './renderers/game.js';
+import { renderHome } from './renderers/home.js';
 
 interface RouteEntry {
   /** Exact path, or a prefix with `:slug` for a single dynamic segment. */

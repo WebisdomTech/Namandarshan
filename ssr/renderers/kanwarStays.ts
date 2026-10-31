@@ -10,11 +10,11 @@
 // one renderer covers them and derives the active city from the path — the same
 // way the component derives it from its prop or route param.
 
-import { fetchApi, unwrap } from '../data';
-import { attr, esc } from '../html';
-import { icon, sized } from '../icons';
-import { renderFooter, renderHeader } from '../shell';
-import type { RenderResult } from '../types';
+import { fetchApi, unwrap } from '../data.js';
+import { attr, esc } from '../html.js';
+import { icon, sized } from '../icons.js';
+import { renderFooter, renderHeader } from '../shell.js';
+import type { RenderResult } from '../types.js';
 
 interface Stay {
   _id: string;

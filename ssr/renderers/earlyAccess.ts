@@ -5,11 +5,11 @@
 // panel). The submit button is disabled because `!email` is true. Sharing is all
 // imperative (navigator.share / window.open), so it contributes no links.
 
-import { attr, esc } from '../html';
-import { icon } from '../icons';
-import { layout } from '../components/layout';
-import { buttonClass, cn } from '../ui';
-import type { RenderResult } from '../types';
+import { attr, esc } from '../html.js';
+import { icon } from '../icons.js';
+import { layout } from '../components/layout.js';
+import { buttonClass, cn } from '../ui.js';
+import type { RenderResult } from '../types.js';
 
 // Vite asset import, pinned to the built content-hashed filename. Vite emits the
 // URL percent-encoded because the source filename contains spaces.

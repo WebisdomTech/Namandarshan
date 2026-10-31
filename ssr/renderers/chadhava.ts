@@ -8,13 +8,13 @@
 // it stays a <button> here — turning it into an <a> would put links in the server
 // HTML that the hydrated DOM does not have.
 
-import { attr, esc, mapJoin } from '../html';
-import { icon } from '../icons';
-import { button, card, cardContent, cardFooter } from '../ui';
-import { renderFilterBar } from '../components/filterBar';
-import { renderFooter, renderHeader } from '../shell';
-import { asArray, fetchApi } from '../data';
-import type { RenderResult } from '../types';
+import { attr, esc, mapJoin } from '../html.js';
+import { icon } from '../icons.js';
+import { button, card, cardContent, cardFooter } from '../ui.js';
+import { renderFilterBar } from '../components/filterBar.js';
+import { renderFooter, renderHeader } from '../shell.js';
+import { asArray, fetchApi } from '../data.js';
+import type { RenderResult } from '../types.js';
 
 interface Offering {
   id: string | number;

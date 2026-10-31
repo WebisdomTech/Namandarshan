@@ -4,8 +4,8 @@
 // in the CSR components themselves; they are written once here so the renderers
 // stay in step with each other.
 
-import { attr, esc } from '../html';
-import { icon, sized } from '../icons';
+import { attr, esc } from '../html.js';
+import { icon, sized } from '../icons.js';
 
 export interface KanwarQuickLink {
   iconSvg: string;

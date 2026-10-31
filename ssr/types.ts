@@ -1,4 +1,4 @@
-import type { DocumentHead } from './shell';
+import type { DocumentHead } from './shell.js';
 
 export interface RenderResult {
   head: DocumentHead;

@@ -5,9 +5,9 @@
 // Keeping them here means a page renderer mirrors only its own markup and picks
 // up the shared chrome (Header/Footer) exactly as the React tree does.
 
-import { attr } from '../html';
-import { cn } from '../ui';
-import { renderFooter, renderHeader } from '../shell';
+import { attr } from '../html.js';
+import { cn } from '../ui.js';
+import { renderFooter, renderHeader } from '../shell.js';
 
 /** src/components/ui/container.tsx */
 export const container = (content: string, className = ''): string =>

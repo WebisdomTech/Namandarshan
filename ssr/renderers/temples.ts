@@ -8,14 +8,14 @@
 // `selectedInternational` from `?category=international`, so the server honours
 // the same initial URL state.
 
-import { attr, esc, mapJoin, stripHtmlToText } from '../html';
-import { icon } from '../icons';
-import { button } from '../ui';
-import { renderFilterBar } from '../components/filterBar';
-import { renderFooter, renderHeader } from '../shell';
-import { asArray, fetchApi } from '../data';
-import { generateSlug } from '../slug';
-import type { RenderResult } from '../types';
+import { attr, esc, mapJoin, stripHtmlToText } from '../html.js';
+import { icon } from '../icons.js';
+import { button } from '../ui.js';
+import { renderFilterBar } from '../components/filterBar.js';
+import { renderFooter, renderHeader } from '../shell.js';
+import { asArray, fetchApi } from '../data.js';
+import { generateSlug } from '../slug.js';
+import type { RenderResult } from '../types.js';
 
 export interface Temple {
   id: number | string;

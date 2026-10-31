@@ -1,8 +1,8 @@
-import { esc } from '../html';
-import { container, layout } from '../components/layout';
-import { renderShareGuide } from '../components/shareGuide';
-import { icon } from '../icons';
-import type { RenderResult } from '../types';
+import { esc } from '../html.js';
+import { container, layout } from '../components/layout.js';
+import { renderShareGuide } from '../components/shareGuide.js';
+import { icon } from '../icons.js';
+import type { RenderResult } from '../types.js';
 
 export const renderAiYatraPlanner = async (
   pathname: string,

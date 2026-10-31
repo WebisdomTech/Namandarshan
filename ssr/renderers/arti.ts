@@ -5,12 +5,12 @@
 // If the API is unavailable the renderer returns null and the route falls back
 // to the normal client-rendered shell.
 
-import { attr, esc } from '../html';
-import { icon } from '../icons';
-import { renderFooter, renderHeader } from '../shell';
-import { renderShareGuide } from '../components/shareGuide';
-import { fetchApi } from '../data';
-import type { RenderResult } from '../types';
+import { attr, esc } from '../html.js';
+import { icon } from '../icons.js';
+import { renderFooter, renderHeader } from '../shell.js';
+import { renderShareGuide } from '../components/shareGuide.js';
+import { fetchApi } from '../data.js';
+import type { RenderResult } from '../types.js';
 
 interface Aarti {
   slug: string;

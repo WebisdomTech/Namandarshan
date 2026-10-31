@@ -6,11 +6,11 @@
 // The four images are Vite asset imports, so they resolve to hashed filenames in
 // the build. They are pinned here the same way the logo is pinned in ssr/shell.ts.
 
-import { esc } from '../html';
-import { container, layout } from '../components/layout';
-import { renderShareGuide } from '../components/shareGuide';
-import { icon } from '../icons';
-import type { RenderResult } from '../types';
+import { esc } from '../html.js';
+import { container, layout } from '../components/layout.js';
+import { renderShareGuide } from '../components/shareGuide.js';
+import { icon } from '../icons.js';
+import type { RenderResult } from '../types.js';
 
 const TEMPLE_LINE_ART = '/assets/temple-line-art-Duc3C84L.gif';
 const PRAYER_HANDS = '/assets/prayer-hands-1P25TDeB.png';

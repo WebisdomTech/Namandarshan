@@ -5,13 +5,13 @@
 //   API      GET /api/prasadams and GET /api/temples (the card resolves temple slugs
 //            against the real temple list, so both are needed to produce the same hrefs)
 
-import { attr, esc, mapJoin } from '../html';
-import { icon } from '../icons';
-import { badge, button } from '../ui';
-import { renderFilterBar } from '../components/filterBar';
-import { renderFooter, renderHeader } from '../shell';
-import { asArray, fetchApi } from '../data';
-import type { RenderResult } from '../types';
+import { attr, esc, mapJoin } from '../html.js';
+import { icon } from '../icons.js';
+import { badge, button } from '../ui.js';
+import { renderFilterBar } from '../components/filterBar.js';
+import { renderFooter, renderHeader } from '../shell.js';
+import { asArray, fetchApi } from '../data.js';
+import type { RenderResult } from '../types.js';
 
 interface Prasadam {
   id: string | number;

@@ -3,22 +3,22 @@
 // Source of truth: src/pages/Darshan/DarshanBookingPage.tsx
 // API: GET /api/darshan/:slug (with fallback to ssrDarshans)
 
-import { attr, esc, jsonForScript, mapJoin, sanitizeRichTextSsr } from '../html';
-import { icon } from '../icons';
-import { button } from '../ui';
-import { renderFooter, renderHeader } from '../shell';
-import { renderShareGuide } from '../components/shareGuide';
-import { fetchApi, fetchApiDetailed, unwrap } from '../data';
-import { accordionItem } from './shared';
+import { attr, esc, jsonForScript, mapJoin, sanitizeRichTextSsr } from '../html.js';
+import { icon } from '../icons.js';
+import { button } from '../ui.js';
+import { renderFooter, renderHeader } from '../shell.js';
+import { renderShareGuide } from '../components/shareGuide.js';
+import { fetchApi, fetchApiDetailed, unwrap } from '../data.js';
+import { accordionItem } from './shared.js';
 import {
   formatDarshanName,
   getBaseTempleName,
   getDarshanSeoDescription,
   getDarshanSeoTitle,
-} from '../slug';
-import { ssrDarshans } from '../data/darshanFallbacks';
-import { liveChannels } from '../../src/data/liveDarshanData';
-import type { RenderResult } from '../types';
+} from '../slug.js';
+import { ssrDarshans } from '../data/darshanFallbacks.js';
+import { liveChannels } from '../../src/data/liveDarshanData.js';
+import type { RenderResult } from '../types.js';
 
 const TESTIMONIALS_SAMPLE = [
   {

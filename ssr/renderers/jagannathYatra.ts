@@ -4,12 +4,12 @@
 // modal gated on `showFullAdvisory`, which is false on first paint and therefore
 // absent from the server markup. The <BookingModal> is a closed Radix dialog.
 
-import { attr, esc } from '../html';
-import { icon } from '../icons';
-import { renderFooter, renderHeader } from '../shell';
-import { renderShareGuide } from '../components/shareGuide';
-import { buttonClass } from '../ui';
-import type { RenderResult } from '../types';
+import { attr, esc } from '../html.js';
+import { icon } from '../icons.js';
+import { renderFooter, renderHeader } from '../shell.js';
+import { renderShareGuide } from '../components/shareGuide.js';
+import { buttonClass } from '../ui.js';
+import type { RenderResult } from '../types.js';
 
 const PACKAGES = [
   {

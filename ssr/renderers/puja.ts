@@ -12,12 +12,12 @@
 //  - PujaCard's CTA is a <button> that navigates imperatively, not a link — kept as a
 //    button so the server and client link sets agree.
 
-import { attr, esc, mapJoin } from '../html';
-import { icon } from '../icons';
-import { button, cn } from '../ui';
-import { renderFooter, renderHeader } from '../shell';
-import { asArray, fetchApi } from '../data';
-import type { RenderResult } from '../types';
+import { attr, esc, mapJoin } from '../html.js';
+import { icon } from '../icons.js';
+import { button, cn } from '../ui.js';
+import { renderFooter, renderHeader } from '../shell.js';
+import { asArray, fetchApi } from '../data.js';
+import type { RenderResult } from '../types.js';
 
 interface Puja {
   id: string | number;

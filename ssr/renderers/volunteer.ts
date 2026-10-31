@@ -1,7 +1,7 @@
-import { esc } from '../html';
-import { container, layout } from '../components/layout';
-import { icon } from '../icons';
-import type { RenderResult } from '../types';
+import { esc } from '../html.js';
+import { container, layout } from '../components/layout.js';
+import { icon } from '../icons.js';
+import type { RenderResult } from '../types.js';
 
 const VOLUNTEER_IMG = '/assets/Volunteerimg.png';
 

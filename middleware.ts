@@ -1,20 +1,20 @@
 import { next } from '@vercel/edge';
-import { matchSsrRoute } from './ssr/registry';
-import { renderDocument } from './ssr/shell';
-import { SSR_CACHE_HEADERS } from './ssr/data';
-import { ssrDarshans } from './ssr/data/darshanFallbacks';
-import { DARSHAN_REDIRECTS } from './ssr/data/darshanRedirects';
-import { DARSHAN_ASSISTANCE_REDIRECTS } from './ssr/data/darshanAssistanceRedirects';
-import { LEGACY_404_REDIRECTS } from './ssr/data/legacyRedirects';
+import { matchSsrRoute } from './ssr/registry.js';
+import { renderDocument } from './ssr/shell.js';
+import { SSR_CACHE_HEADERS } from './ssr/data.js';
+import { ssrDarshans } from './ssr/data/darshanFallbacks.js';
+import { DARSHAN_REDIRECTS } from './ssr/data/darshanRedirects.js';
+import { DARSHAN_ASSISTANCE_REDIRECTS } from './ssr/data/darshanAssistanceRedirects.js';
+import { LEGACY_404_REDIRECTS } from './ssr/data/legacyRedirects.js';
 import VALID_ROUTES from './ssr/data/validRoutes.json';
-import { getBaseTempleName, getDarshanSeoDescription, getDarshanSeoTitle } from './ssr/slug';
-import { isApprovedRobotsRoute } from './ssr/robots';
+import { getBaseTempleName, getDarshanSeoDescription, getDarshanSeoTitle } from './ssr/slug.js';
+import { isApprovedRobotsRoute } from './ssr/robots.js';
 import {
     canonicalUrlFor,
     isNumericIdPath,
     stripTrailingSlash,
     trimSegmentDashes,
-} from './ssr/path';
+} from './ssr/path.js';
 
 // Param-free React Router paths (from scripts/generate-routes.js). A static page such as
 // /blog/omkareshwar-jyotirlinga sits under an SSR `/:slug` prefix but has no CMS record, so

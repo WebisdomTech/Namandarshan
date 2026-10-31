@@ -3,12 +3,12 @@
 // Source of truth: src/pages/Blogs/index.tsx
 // API: GET /api/blogs?limit=1000, combined with src/data/blogData.ts
 
-import { attr, esc, stripHtmlToText } from '../html';
-import { icon } from '../icons';
-import { renderFooter, renderHeader } from '../shell';
-import { fetchApi } from '../data';
-import { staticBlogsSsr } from '../data/blogDataSsr';
-import type { RenderResult } from '../types';
+import { attr, esc, stripHtmlToText } from '../html.js';
+import { icon } from '../icons.js';
+import { renderFooter, renderHeader } from '../shell.js';
+import { fetchApi } from '../data.js';
+import { staticBlogsSsr } from '../data/blogDataSsr.js';
+import type { RenderResult } from '../types.js';
 
 const SIDEBAR_LINKS = [
   {

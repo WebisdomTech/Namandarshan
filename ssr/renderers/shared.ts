@@ -1,8 +1,8 @@
 // Fragments shared by more than one detail-page renderer.
 
-import { attr, esc, sanitizeRichTextSsr } from '../html';
-import { icon } from '../icons';
-import { cn } from '../ui';
+import { attr, esc, sanitizeRichTextSsr } from '../html.js';
+import { icon } from '../icons.js';
+import { cn } from '../ui.js';
 
 /**
  * A closed Radix accordion item, matching src/components/ui/accordion.tsx.

@@ -1,10 +1,10 @@
-import { attr, esc, sanitizeRichTextSsr, stripHtmlToText } from '../html';
-import { icon } from '../icons';
-import { renderShareGuide } from '../components/shareGuide';
-import { renderFooter, renderHeader } from '../shell';
-import { fetchApi } from '../data';
-import { accordionItem } from './shared';
-import type { RenderResult } from '../types';
+import { attr, esc, sanitizeRichTextSsr, stripHtmlToText } from '../html.js';
+import { icon } from '../icons.js';
+import { renderShareGuide } from '../components/shareGuide.js';
+import { renderFooter, renderHeader } from '../shell.js';
+import { fetchApi } from '../data.js';
+import { accordionItem } from './shared.js';
+import type { RenderResult } from '../types.js';
 
 export const renderAartiDetail = async (
   pathname: string,

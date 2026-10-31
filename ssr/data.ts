@@ -1,9 +1,9 @@
 // Server-side access to the same API the React pages call.
-import { translateEndpoint } from '../src/utils/endpointMap.generated';
+import { translateEndpoint } from '../src/utils/endpointMap.generated.js';
 // One request per dataset per render, with a short abort budget so a slow
 // upstream degrades to the normal client-rendered shell instead of hanging the edge.
 
-import { getApiUrl } from '../src/utils/api';
+import { getApiUrl } from '../src/utils/api.js';
 
 export const API_BASE = 'https://api.namandarshan.com';
 

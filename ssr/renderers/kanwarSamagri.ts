@@ -5,11 +5,11 @@
 // modal, a Radix dialog that renders nothing while closed. Every list below is a
 // transcription of the module-level constants in that file.
 
-import { attr, esc } from '../html';
-import { icon, sized, withStroke } from '../icons';
-import { renderFooter, renderHeader } from '../shell';
-import { exploreByTopic, quickLinksSidebar, type KanwarQuickLink } from './kanwarShared';
-import type { RenderResult } from '../types';
+import { attr, esc } from '../html.js';
+import { icon, sized, withStroke } from '../icons.js';
+import { renderFooter, renderHeader } from '../shell.js';
+import { exploreByTopic, quickLinksSidebar, type KanwarQuickLink } from './kanwarShared.js';
+import type { RenderResult } from '../types.js';
 
 const SECTIONS = [
   { id: 'essentials', label: 'Essentials' },

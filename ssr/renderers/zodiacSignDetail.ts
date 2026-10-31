@@ -8,12 +8,12 @@
 // as in the browser. An unknown slug returns null so the existing client-side
 // "Zodiac Sign Not Found" view keeps handling it.
 
-import { attr, esc } from '../html';
-import { icon } from '../icons';
-import { renderFooter, renderHeader } from '../shell';
-import { renderShareGuide } from '../components/shareGuide';
-import type { RenderResult } from '../types';
-import { zodiacSigns } from '../../src/data/zodiacData';
+import { attr, esc } from '../html.js';
+import { icon } from '../icons.js';
+import { renderFooter, renderHeader } from '../shell.js';
+import { renderShareGuide } from '../components/shareGuide.js';
+import type { RenderResult } from '../types.js';
+import { zodiacSigns } from '../../src/data/zodiacData.js';
 
 type Sign = (typeof zodiacSigns)[number];
 

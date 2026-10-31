@@ -13,16 +13,16 @@
 // server emits a stable first-three slice; making it match would require the
 // component to stop randomising (or to take the list from the server).
 
-import { attr, esc, mapJoin, sanitizeRichTextSsr, stripHtmlToText } from '../html';
-import { icon } from '../icons';
-import { button } from '../ui';
-import { renderShareGuide } from '../components/shareGuide';
-import { renderFooter, renderHeader } from '../shell';
-import { renderTempleCard, type Temple } from './temples';
-import { fetchApi, fetchApiDetailed, unwrap, asArray } from '../data';
-import { accordionItem } from './shared';
-import type { RenderResult } from '../types';
-import { getCorePujaName, processPujaHtml } from '../../src/utils/pujaUtils';
+import { attr, esc, mapJoin, sanitizeRichTextSsr, stripHtmlToText } from '../html.js';
+import { icon } from '../icons.js';
+import { button } from '../ui.js';
+import { renderShareGuide } from '../components/shareGuide.js';
+import { renderFooter, renderHeader } from '../shell.js';
+import { renderTempleCard, type Temple } from './temples.js';
+import { fetchApi, fetchApiDetailed, unwrap, asArray } from '../data.js';
+import { accordionItem } from './shared.js';
+import type { RenderResult } from '../types.js';
+import { getCorePujaName, processPujaHtml } from '../../src/utils/pujaUtils.js';
 
 const RELATED_IMAGE_MAP: Record<string, string> = {
   'shiv-rudrabhishek-puja':

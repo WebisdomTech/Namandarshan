@@ -1,12 +1,12 @@
 // SSR renderer for the Homepage ('/')
 // Source of truth: src/pages/Index/index.tsx + src/pages/Index/components/*
 
-import { attr, esc } from '../html';
-import { renderFooter, renderHeader } from '../shell';
-import { icon } from '../icons';
-import { button } from '../ui';
-import type { RenderResult } from '../types';
-import { PRODUCTS_DATA as TRENDING_PRODUCTS } from '../../src/pages/Product/data';
+import { attr, esc } from '../html.js';
+import { renderFooter, renderHeader } from '../shell.js';
+import { icon } from '../icons.js';
+import { button } from '../ui.js';
+import type { RenderResult } from '../types.js';
+import { PRODUCTS_DATA as TRENDING_PRODUCTS } from '../../src/pages/Product/data.js';
 
 export const renderHome = async (
   pathname: string,

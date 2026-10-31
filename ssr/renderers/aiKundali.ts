@@ -1,6 +1,6 @@
-import { esc } from '../html';
-import { container, layout } from '../components/layout';
-import type { RenderResult } from '../types';
+import { esc } from '../html.js';
+import { container, layout } from '../components/layout.js';
+import type { RenderResult } from '../types.js';
 
 export const renderAiKundali = async (
   pathname: string,

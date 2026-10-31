@@ -7,14 +7,14 @@
 // `?category=international` seeds the international filter, matching the page's
 // useState initialiser.
 
-import { attr, esc, mapJoin } from '../html';
-import { icon } from '../icons';
-import { button } from '../ui';
-import { renderFilterBar } from '../components/filterBar';
-import { renderFooter, renderHeader } from '../shell';
-import { asArray, fetchApi } from '../data';
-import { formatDarshanName, generateSlug } from '../slug';
-import type { RenderResult } from '../types';
+import { attr, esc, mapJoin } from '../html.js';
+import { icon } from '../icons.js';
+import { button } from '../ui.js';
+import { renderFilterBar } from '../components/filterBar.js';
+import { renderFooter, renderHeader } from '../shell.js';
+import { asArray, fetchApi } from '../data.js';
+import { formatDarshanName, generateSlug } from '../slug.js';
+import type { RenderResult } from '../types.js';
 
 interface DarshanTemple {
   id: number | string;

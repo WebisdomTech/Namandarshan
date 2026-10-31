@@ -9,10 +9,10 @@
 // Anything conditional on client state (mobile menu, mobile search, auth-dependent
 // links, Radix portals) is rendered in its initial/closed form, exactly as React does.
 
-import { attr, esc } from './html';
-import { icon } from './icons';
-import { pageSchemaFor } from './pageRecord';
-import type { PageRecord } from '../src/seo/schema/buildPageSchema';
+import { attr, esc } from './html.js';
+import { icon } from './icons.js';
+import { pageSchemaFor } from './pageRecord.js';
+import type { PageRecord } from '../src/seo/schema/buildPageSchema.js';
 import {
   CSP,
   GTM_NOSCRIPT,
@@ -20,8 +20,8 @@ import {
   META_PIXEL_NOSCRIPT,
   META_PIXEL_SNIPPET,
   SITE_JSON_LD,
-} from './indexSnippets';
-import { ENTRY_JS, ENTRY_CSS } from './bundleAssets';
+} from './indexSnippets.js';
+import { ENTRY_JS, ENTRY_CSS } from './bundleAssets.js';
 
 const LOGO_SRC = '/assets/naman-header-BqC4DKla.webp';
 

@@ -11,10 +11,10 @@
 // clear button, all temples pass the filter), showAllTemples is false (first six
 // temples only), every FAQ is collapsed, and the booking modal is closed.
 
-import { attr, esc } from '../html';
-import { renderFooter, renderHeader } from '../shell';
-import { fetchApi } from '../data';
-import type { RenderResult } from '../types';
+import { attr, esc } from '../html.js';
+import { renderFooter, renderHeader } from '../shell.js';
+import { fetchApi } from '../data.js';
+import type { RenderResult } from '../types.js';
 
 export type AccommodationType = 'Hotel' | 'Ashram' | 'Dharamshala';
 

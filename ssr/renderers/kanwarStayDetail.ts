@@ -6,12 +6,12 @@
 // fully derivable from the record. An unknown slug falls through to the SPA,
 // which owns the "Accommodation Not Found" screen.
 
-import { fetchApi, unwrap } from '../data';
-import { attr, esc, sanitizeRichTextSsr, stripHtmlToText } from '../html';
-import { icon, sized } from '../icons';
-import { renderFooter, renderHeader } from '../shell';
-import { accordionItem } from './shared';
-import type { RenderResult } from '../types';
+import { fetchApi, unwrap } from '../data.js';
+import { attr, esc, sanitizeRichTextSsr, stripHtmlToText } from '../html.js';
+import { icon, sized } from '../icons.js';
+import { renderFooter, renderHeader } from '../shell.js';
+import { accordionItem } from './shared.js';
+import type { RenderResult } from '../types.js';
 
 interface RoomType {
   typeName?: string;

@@ -5,11 +5,11 @@
 // the ?form= booking modal (a Radix dialog, closed) and `showFullAdvisory`
 // (false, so the advisory popup is absent from the initial tree).
 
-import { attr, esc } from '../html';
-import { icon, sized } from '../icons';
-import { renderFooter, renderHeader } from '../shell';
-import { exploreByTopic } from './kanwarShared';
-import type { RenderResult } from '../types';
+import { attr, esc } from '../html.js';
+import { icon, sized } from '../icons.js';
+import { renderFooter, renderHeader } from '../shell.js';
+import { exploreByTopic } from './kanwarShared.js';
+import type { RenderResult } from '../types.js';
 
 const WHITE = ' style="color: rgb(255, 255, 255);"';
 

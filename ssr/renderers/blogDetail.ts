@@ -4,11 +4,11 @@
 //   dynamic blog: src/pages/Blogs/BlogTemplate.tsx + GET /api/blogs/:slug
 //   static blogs:  src/pages/Blogs/*.tsx + src/data/blogData.ts
 
-import { attr, esc, sanitizeRichTextSsr, stripHtmlToText } from '../html';
-import { icon } from '../icons';
-import { renderFooter, renderHeader } from '../shell';
-import { fetchApi, fetchApiDetailed } from '../data';
-import type { RenderResult } from '../types';
+import { attr, esc, sanitizeRichTextSsr, stripHtmlToText } from '../html.js';
+import { icon } from '../icons.js';
+import { renderFooter, renderHeader } from '../shell.js';
+import { fetchApi, fetchApiDetailed } from '../data.js';
+import type { RenderResult } from '../types.js';
 
 interface BlogData {
   _id?: string;

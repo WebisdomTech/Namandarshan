@@ -8,14 +8,14 @@
 // middleware.ts, which described a different layout to the one the component
 // actually renders. It works for every chadhava slug rather than one.
 
-import { attr, esc, jsonForScript, mapJoin } from '../html';
-import { icon } from '../icons';
-import { button, cn } from '../ui';
-import { renderShareGuide } from '../components/shareGuide';
-import { renderFooter, renderHeader } from '../shell';
-import { asArray, fetchApiDetailed, fetchApi, unwrap } from '../data';
-import { accordionItem } from './shared';
-import type { RenderResult } from '../types';
+import { attr, esc, jsonForScript, mapJoin } from '../html.js';
+import { icon } from '../icons.js';
+import { button, cn } from '../ui.js';
+import { renderShareGuide } from '../components/shareGuide.js';
+import { renderFooter, renderHeader } from '../shell.js';
+import { asArray, fetchApiDetailed, fetchApi, unwrap } from '../data.js';
+import { accordionItem } from './shared.js';
+import type { RenderResult } from '../types.js';
 
 interface Offering {
   id: string | number;

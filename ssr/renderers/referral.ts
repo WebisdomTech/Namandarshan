@@ -8,13 +8,13 @@
 // The page derives its share message from `window.location.origin`; the server
 // uses the production origin, which is what a visitor on namandarshan.com sees.
 
-import { attr, esc } from '../html';
-import { icon } from '../icons';
-import { renderFooter, renderHeader } from '../shell';
-import { renderShareGuide } from '../components/shareGuide';
-import { buttonClass, cn } from '../ui';
-import { DEFAULT_SEO_DESCRIPTION, DEFAULT_SEO_TITLE } from '../components/layout';
-import type { RenderResult } from '../types';
+import { attr, esc } from '../html.js';
+import { icon } from '../icons.js';
+import { renderFooter, renderHeader } from '../shell.js';
+import { renderShareGuide } from '../components/shareGuide.js';
+import { buttonClass, cn } from '../ui.js';
+import { DEFAULT_SEO_DESCRIPTION, DEFAULT_SEO_TITLE } from '../components/layout.js';
+import type { RenderResult } from '../types.js';
 
 const NAMAN_LOGO = '/assets/naman-header-BqC4DKla.webp';
 const BASE_URL = 'https://namandarshan.com';

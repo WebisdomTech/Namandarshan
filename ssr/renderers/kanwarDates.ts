@@ -4,11 +4,11 @@
 // Fully hardcoded; the only client state is the ?form= booking modal, a Radix
 // dialog that renders nothing while closed.
 
-import { attr, esc } from '../html';
-import { icon, sized } from '../icons';
-import { renderFooter, renderHeader } from '../shell';
-import { accommodationsSidebar } from './kanwarShared';
-import type { RenderResult } from '../types';
+import { attr, esc } from '../html.js';
+import { icon, sized } from '../icons.js';
+import { renderFooter, renderHeader } from '../shell.js';
+import { accommodationsSidebar } from './kanwarShared.js';
+import type { RenderResult } from '../types.js';
 
 const KEY_DATES: Array<[string, string, string]> = [
   ['🗓️', 'Yatra Starts', '30 Jul 2026'],
