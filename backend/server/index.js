@@ -4,6 +4,7 @@ const helmet = require("helmet");
 const compression = require("compression");
 const morgan = require("morgan");
 const rateLimit = require("express-rate-limit");
+const crypto = require("node:crypto");
 const PORT = process.env.PORT || 5001;
 const path = require("path");
 const dns = require("dns");
@@ -313,6 +314,7 @@ app.use(
       "X-Requested-With",
       "x-user-id",
       "x-admin-request",
+      "X-SSG-Token",
     ],
   }),
 );
@@ -334,9 +336,20 @@ app.use(morgan("dev"));
 app.use(compression());
 
 // Global Rate Limiting
+const isSsgBuildRequest = (req) => {
+  const expectedToken = process.env.SSG_BUILD_TOKEN;
+  const providedToken = req.get("X-SSG-Token");
+  if (req.method !== "GET" || !expectedToken || !providedToken) return false;
+
+  const expected = Buffer.from(expectedToken);
+  const provided = Buffer.from(providedToken);
+  return expected.length === provided.length && crypto.timingSafeEqual(expected, provided);
+};
+
 const limiter = rateLimit({
   windowMs: 15 * 60 * 1000, // 15 minutes
   max: 1000, // Limit each IP to 1000 requests per windowMs
+  skip: isSsgBuildRequest,
   message: {
     success: false,
     message:
