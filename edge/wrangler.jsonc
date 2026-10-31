@@ -1,0 +1,6 @@
+{
+  "name": "namandarshan-edge",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-10-30",  "compatibility_flags": ["nodejs_compat"],
+  "vars": { "ORIGIN": "https://main.d3688oblgkddoo.amplifyapp.com" }
+}
