@@ -15,7 +15,12 @@
     "test:watch": "vitest",
     "test:e2e": "npx playwright test",
     "test:e2e:ui": "npx playwright test --ui",
+<<<<<<< HEAD
     "ssr": "node scripts/ssr-server.mjs"
+=======
+    "amplify:rules": "node scripts/gen-amplify-rules.cjs",
+    "amplify:rules:validate": "node scripts/validate-amplify-rules.cjs"
+>>>>>>> 7d692b3 (amplify)
   },
   "dependencies": {
     "@capacitor/android": "^8.1.0",

@@ -1,16 +1,33 @@
+# AWS Amplify Hosting build spec — static SPA (Vite 5 + React 18).
+#
+# Amplify serves dist/ as static files. The Vercel Edge Middleware (middleware.ts:
+# edge SSR, legacy 301 maps, canonical Link header, www/trailing-slash redirects)
+# and the Vercel function api/gone.js have no equivalent here; redirects and the
+# SPA fallback must be configured under Amplify Console → Hosting → Rewrites and
+# redirects, not in this file.
+#
+# Build-time env vars (VITE_*) are read from Amplify Console → Environment variables
+# and inlined by Vite. Never put values in this file.
 version: 1
 frontend:
   phases:
     preBuild:
       commands:
-        - npm ci
+        # Match local/CI toolchain; @capacitor/cli in devDependencies requires Node >= 22.
+        - nvm install 22
+        - node --version && npm --version
+        - npm ci --cache .npm --prefer-offline
     build:
       commands:
+        # generate-routes.js → vite build → sync-bundle-assets.mjs (see package.json)
         - npm run build
   artifacts:
     baseDirectory: dist
     files:
       - '**/*'
+  cache:
+    paths:
+      - .npm/**/*
   customHeaders:
     # ── Security headers for all routes ──────────────────────────────────────
     - pattern: '**/*'
@@ -34,3 +51,8 @@ frontend:
       headers:
         - key: 'Cache-Control'
           value: 'public, max-age=31536000, immutable'
+    # ── RSS feed (mirrors vercel.json /rss.xml header) ───────────────────────
+    - pattern: '/rss.xml'
+      headers:
+        - key: 'Cache-Control'
+          value: 'public, max-age=3600, s-maxage=3600'
