@@ -6,7 +6,7 @@ import { ssrDarshans } from './ssr/data/darshanFallbacks.js';
 import { DARSHAN_REDIRECTS } from './ssr/data/darshanRedirects.js';
 import { DARSHAN_ASSISTANCE_REDIRECTS } from './ssr/data/darshanAssistanceRedirects.js';
 import { LEGACY_404_REDIRECTS } from './ssr/data/legacyRedirects.js';
-import VALID_ROUTES from './ssr/data/validRoutes.json';
+import VALID_ROUTES from './ssr/data/validRoutes.json' with { type: 'json' };
 import { getBaseTempleName, getDarshanSeoDescription, getDarshanSeoTitle } from './ssr/slug.js';
 import { isApprovedRobotsRoute } from './ssr/robots.js';
 import {

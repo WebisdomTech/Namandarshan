@@ -88,7 +88,7 @@ function extractTocAndProcessContent(htmlContent: string): { processedContent: s
   return { processedContent, toc };
 }
 
-import staticBlogContents from '../data/staticBlogContents.json';
+import staticBlogContents from '../data/staticBlogContents.json' with { type: 'json' };
 
 export const renderBlogDetail = async (
   pathname: string,

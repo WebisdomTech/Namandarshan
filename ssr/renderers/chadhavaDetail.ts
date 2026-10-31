@@ -277,8 +277,8 @@ export const renderChadhavaDetail = async (
       image: offering.image,
       page: {
         pageType: 'pujaDetail',
-        title: offering.title,
-        service: { name: offering.title, description: offering.description || undefined },
+        title: offering.name,
+        service: { name: offering.name, description: offering.description || undefined },
       },
     },
     body,
