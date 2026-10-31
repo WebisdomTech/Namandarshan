@@ -50,6 +50,9 @@ customRules:
   - source: "/mehandipur-balaji-temple/"
     target: "/temples/mehandipur-balaji-temple"
     status: 301
+  - source: "/temples/sri-koteswara-siddeshwara-swamy-temple"
+    target: "/temples/sri-trikoteswara-swamy-temple"
+    status: 301
   - source: "/lingaraj-temple-bhubaneswar-odisha/"
     target: "/temples/lingaraj-temple"
     status: 301
