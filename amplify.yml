@@ -2,9 +2,19 @@
 #
 # Amplify serves dist/ as static files. The Vercel Edge Middleware (middleware.ts:
 # edge SSR, legacy 301 maps, canonical Link header, www/trailing-slash redirects)
-# and the Vercel function api/gone.js have no equivalent here; redirects and the
-# SPA fallback must be configured under Amplify Console → Hosting → Rewrites and
-# redirects, not in this file.
+# and the Vercel function api/gone.js do not run here. Instead:
+#  - scripts/prerender-ssg.mjs runs the same SSR renderers at build time and writes
+#    dist/__ssg/<path>.html for every public route (title, description, canonical,
+#    Open Graph, JSON-LD and page content in the initial HTML);
+#  - redirects, the prerendered-page rewrites and the SPA fallback are configured under
+#    Amplify Console → Hosting → Rewrites and redirects, not in this file. Each build
+#    writes the matching rule set to dist/__ssg/amplify-custom-rules.json; re-apply it
+#    in the Console when the set of prerendered routes changes.
+#
+# Order matters: the prerender reads the hashed bundle names that `npm run build`
+# syncs into ssr/bundleAssets.ts, and the sitemaps are generated from the prerender's
+# route inventory. The build fails (keeping the current deployment live) if the
+# generated pages, sitemaps or rules do not verify.
 #
 # Build-time env vars (VITE_*) are read from Amplify Console → Environment variables
 # and inlined by Vite. Never put values in this file.
@@ -19,8 +29,19 @@ frontend:
         - npm ci --cache .npm --prefer-offline
     build:
       commands:
+        # Existing unit tests
+        - npm test
         # generate-routes.js → vite build → sync-bundle-assets.mjs (see package.json)
         - npm run build
+        # Prerender public routes into dist/__ssg (reads the public API; no secrets used)
+        - npm run prerender:ssg
+        # Sitemaps from the verified route inventory (overwrites the copies from public/)
+        - npm run sitemaps:generate
+        # Titles, canonicals, content, sitemap uniqueness/eligibility
+        - npm run verify:ssg
+        # Rewrite/redirect rules matching this build, for the Amplify Console
+        - node scripts/gen-amplify-rules.cjs dist/__ssg/amplify-custom-rules.json
+        - node scripts/validate-amplify-rules.cjs dist/__ssg/amplify-custom-rules.json dist
   artifacts:
     baseDirectory: dist
     files:

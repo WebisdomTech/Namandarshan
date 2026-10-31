@@ -1,4 +1,5 @@
 import Header from "@/components/layout/Header";
+import SEO from "@/components/SEO";
 import Footer from "@/components/layout/Footer";
 import { Link } from "react-router-dom";
 import { ChevronRight, Clock } from "lucide-react";
@@ -32,6 +33,10 @@ const GoldenTempleBlog = () => {
 
     return (
         <div className="min-h-screen bg-slate-50">
+            <SEO
+                title="Golden Temple Yatra: The Shining Jewel of Amritsar"
+                description="Read about Golden Temple Yatra: The Shining Jewel of Amritsar on Naman Darshan."
+            />
             <Header />
             <main className="pt-36 md:pt-48 lg:pt-52 pb-12">
                 <div className="container mx-auto px-4">

@@ -12,6 +12,24 @@ interface SEOProps {
     canonical?: string;
 }
 
+// Alias routes declare their primary URL as canonical. Keep in sync with
+// CANONICAL_ALIASES in ssr/path.ts, which the server-rendered/prerendered HTML uses.
+const CANONICAL_ALIASES: Record<string, string> = {
+    '/ai-kundli': '/ai-kundali',
+    '/AIkundali': '/ai-kundali',
+    '/hindu-calendar': '/aaj-ki-tithi',
+    '/naman-calendar': '/aaj-ki-tithi',
+    '/app-early-access': '/namandarshan-app',
+    '/blog/shirdi-yatra': '/shirdi-yatra',
+    '/puja/shiv-rudrabhishek-puja': '/puja/shiv-rudrabhishek',
+    // Static-JSON blog keys that duplicate a listed blog URL (same title, description and body).
+    '/blog/index': '/blog',
+    '/blog/mathurahurangablog': '/blog/mathura-janmabhoomi-huranga-2026-darshan-guide',
+    '/blog/legend-of-kedarnath': '/blogs/legend-of-kedarnath',
+    '/festivals': '/occasions',
+    '/occasion': '/occasions',
+};
+
 const SEO = ({
     title,
     description,
@@ -33,7 +51,9 @@ const SEO = ({
     const location = useLocation();
 
     // Enforce strict self-canonicalization for Open Graph and Twitter tags
-    // The actual <link rel="canonical"> is now injected via Vercel Edge Middleware
+    // The initial-HTML <link rel="canonical"> comes from the SSR shell (ssr/shell.ts), served by
+    // the Vercel edge middleware or, on Amplify, prerendered by scripts/prerender-ssg.mjs.
+    // This tag (data-rh) replaces it after hydration with the same value.
     const getCanonicalUrl = (): string | null => {
         let path = location.pathname;
         if (!path) return 'https://namandarshan.com';
@@ -53,6 +73,8 @@ const SEO = ({
         if (cleanPath !== '/' && cleanPath.endsWith('/')) {
             cleanPath = cleanPath.slice(0, -1);
         }
+
+        cleanPath = CANONICAL_ALIASES[cleanPath] ?? cleanPath;
 
         return `https://namandarshan.com${cleanPath === '' || cleanPath === '/' ? '' : cleanPath}`;
     };

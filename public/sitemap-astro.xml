@@ -1,79 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
-  <url>
-    <loc>https://namandarshan.com/astro-naman</loc>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://namandarshan.com/vedic-consultants</loc>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://namandarshan.com/zodiac-signs</loc>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://namandarshan.com/zodiac-signs/aries</loc>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://namandarshan.com/zodiac-signs/taurus</loc>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://namandarshan.com/zodiac-signs/gemini</loc>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://namandarshan.com/zodiac-signs/cancer</loc>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://namandarshan.com/zodiac-signs/leo</loc>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://namandarshan.com/zodiac-signs/virgo</loc>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://namandarshan.com/zodiac-signs/libra</loc>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://namandarshan.com/zodiac-signs/scorpio</loc>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://namandarshan.com/zodiac-signs/sagittarius</loc>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://namandarshan.com/zodiac-signs/capricorn</loc>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://namandarshan.com/zodiac-signs/aquarius</loc>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://namandarshan.com/zodiac-signs/pisces</loc>
-    <priority>0.8</priority>
-  </url>
-
+  <url><loc>https://namandarshan.com/astro-naman</loc><priority>0.8</priority></url>
+  <url><loc>https://namandarshan.com/vedic-consultants</loc><priority>0.8</priority></url>
+  <url><loc>https://namandarshan.com/zodiac-signs</loc><priority>0.8</priority></url>
+  <url><loc>https://namandarshan.com/zodiac-signs/aries</loc><priority>0.8</priority></url>
+  <url><loc>https://namandarshan.com/zodiac-signs/taurus</loc><priority>0.8</priority></url>
+  <url><loc>https://namandarshan.com/zodiac-signs/gemini</loc><priority>0.8</priority></url>
+  <url><loc>https://namandarshan.com/zodiac-signs/cancer</loc><priority>0.8</priority></url>
+  <url><loc>https://namandarshan.com/zodiac-signs/leo</loc><priority>0.8</priority></url>
+  <url><loc>https://namandarshan.com/zodiac-signs/virgo</loc><priority>0.8</priority></url>
+  <url><loc>https://namandarshan.com/zodiac-signs/libra</loc><priority>0.8</priority></url>
+  <url><loc>https://namandarshan.com/zodiac-signs/scorpio</loc><priority>0.8</priority></url>
+  <url><loc>https://namandarshan.com/zodiac-signs/sagittarius</loc><priority>0.8</priority></url>
+  <url><loc>https://namandarshan.com/zodiac-signs/capricorn</loc><priority>0.8</priority></url>
+  <url><loc>https://namandarshan.com/zodiac-signs/aquarius</loc><priority>0.8</priority></url>
+  <url><loc>https://namandarshan.com/zodiac-signs/pisces</loc><priority>0.8</priority></url>
+  <url><loc>https://namandarshan.com/astro-call</loc><priority>0.8</priority></url>
 </urlset>
