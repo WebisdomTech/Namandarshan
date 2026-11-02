@@ -131,6 +131,12 @@ export const DiwaliBookingModal: React.FC<DiwaliBookingModalProps> = ({
     let paymentInitiated = false;
 
     try {
+      // Never open an order-less payment: Razorpay cannot auto-capture payments without an Order ID.
+      // Throwing here falls through to the existing "payment pending" fallback below.
+      if (!razorpayOrderId || typeof razorpayOrderId !== "string" || !razorpayOrderId.startsWith("order_")) {
+        throw new Error("Razorpay order id missing from create-payment response.");
+      }
+
       await loadRazorpay();
 
       if (typeof (window as any).Razorpay === "function") {
@@ -138,6 +144,7 @@ export const DiwaliBookingModal: React.FC<DiwaliBookingModalProps> = ({
           key: RAZORPAY_KEY,
           amount: amountInPaise,
           currency: "INR",
+          order_id: razorpayOrderId,
           name: "Naman Darshan",
           description: `${packageToPay.name} - Diwali Lakshmi-Ganesh Puja`,
           image: "https://namandarshan.com/assets/icons/icon-192.webp",
@@ -200,10 +207,6 @@ export const DiwaliBookingModal: React.FC<DiwaliBookingModalProps> = ({
             }
           }
         };
-
-        if (razorpayOrderId) {
-          options.order_id = razorpayOrderId;
-        }
 
         const rzp = new (window as any).Razorpay(options);
         rzp.on("payment.failed", function (response: any) {

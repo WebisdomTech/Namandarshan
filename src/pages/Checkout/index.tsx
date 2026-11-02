@@ -288,7 +288,15 @@ const Checkout = () => {
     setCheckoutStep(2);
   };
 
-  const handlePayment = async (orderId: string, finalAmount: number, dbOrderId: string, gatewayKey?: string, orderAmountInPaise?: number) => {
+  // Returns true only when the Razorpay modal was actually opened.
+  const handlePayment = async (orderId: string, finalAmount: number, dbOrderId: string, gatewayKey?: string, orderAmountInPaise?: number): Promise<boolean> => {
+    // Never open an order-less payment: Razorpay cannot auto-capture payments without an Order ID.
+    if (!orderId || typeof orderId !== "string" || !orderId.startsWith("order_")) {
+      console.error("Razorpay order id missing from create-payment response.");
+      toast.error("Failed to initialize payment gateway. Please try again.");
+      return false;
+    }
+
     try {
       const RAZORPAY_KEY = gatewayKey || import.meta.env.VITE_RAZORPAY_KEY_ID || import.meta.env.VITE_RZP_KEY_ID || "";
 
@@ -296,6 +304,7 @@ const Checkout = () => {
         key: RAZORPAY_KEY,
         amount: orderAmountInPaise || Math.round(finalAmount * 100),
         currency: "INR",
+        order_id: orderId,
         description: isBuyNowRef
           ? `${(checkoutItems[0] as any)?.isProduct ? "Product Order" : "Sacred Offering"} - ${checkoutItems[0]?.title}`
           : `Cart Order (${checkoutItems.length} items)`,
@@ -340,11 +349,17 @@ const Checkout = () => {
               });
             } else {
               toast.error("Payment verification failed.");
+              setIsLoading(false);
             }
           } catch (error) {
             console.error("Payment verification error:", error);
             toast.error("Something went wrong verifying payment.");
+            setIsLoading(false);
           }
+        },
+        modal: {
+          // Re-enable the pay button only once the Razorpay modal is closed.
+          ondismiss: () => setIsLoading(false),
         },
         prefill: {
           name: formData.name,
@@ -369,9 +384,11 @@ const Checkout = () => {
       });
 
       rzp.open();
+      return true;
     } catch (error) {
       console.error("Razorpay integration error:", error);
       toast.error("Could not load payment gateway.");
+      return false;
     }
   };
 
@@ -408,6 +425,8 @@ const Checkout = () => {
     }
 
     setIsLoading(true);
+    // While the Razorpay modal is open, keep the button disabled; modal callbacks reset it.
+    let paymentModalOpened = false;
 
     const isProductItem = (item: CartItem) => PRODUCTS_DATA.some((p) => p.id === item.id) || !!(item as any).isProduct;
     const hasPrasadam = checkoutItems.some((item) => !isProductItem(item));
@@ -534,7 +553,7 @@ const Checkout = () => {
 
           if (paymentRes.ok) {
             const paymentData = await paymentRes.json();
-            handlePayment(paymentData.razorpayOrderId, totalAmount, prasadamRes._id, paymentData.key_id || paymentData.key, paymentData.amount);
+            paymentModalOpened = await handlePayment(paymentData.razorpayOrderId, totalAmount, prasadamRes._id, paymentData.key_id || paymentData.key, paymentData.amount);
           } else {
             const payErr = await paymentRes.json().catch(() => null);
             console.error("Payment initialization failed:", paymentRes.status, payErr);
@@ -554,7 +573,9 @@ const Checkout = () => {
       console.error("Order submission error:", error);
       toast.error("An error occurred during checkout.");
     } finally {
-      setIsLoading(false);
+      if (!paymentModalOpened) {
+        setIsLoading(false);
+      }
     }
   };
 
