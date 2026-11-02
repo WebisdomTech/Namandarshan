@@ -441,7 +441,7 @@ export function buildPageSchema(
 
     case 'article':
       graph.push(
-        baseWebPage(page, canonical, 'article'),
+        baseWebPage(page, canonical),
         crumbs(),
         articleNode(page, canonical),
         faqNode(page, canonical)
