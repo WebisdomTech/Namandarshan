@@ -360,24 +360,9 @@ const Checkout = () => {
           }
         },
         modal: {
-          // Re-enable the pay button only once the Razorpay modal is closed.
-          ondismiss: () => setIsLoading(false),
-        },
-        prefill: {
-          name: formData.name,
-          email: formData.email,
-          contact: formData.mobile,
-        },
-        theme: { color: "#ea580c" },
-        method: {
-          upi: true,
-          cards: true,
-          netbanking: true,
-          wallet: true,
-          paylater: true
-        },
-        modal: {
           ondismiss: function () {
+            // Re-enable the pay button only once the Razorpay modal is closed.
+            setIsLoading(false);
             toast.error("Payment cancelled.");
             // Report cancellation to backend so lead status / amount updates to unsuccessful (red)
             if (dbOrderId) {
@@ -401,8 +386,21 @@ const Checkout = () => {
                 }),
               }).catch(() => null);
             }
-          }
-        }
+          },
+        },
+        prefill: {
+          name: formData.name,
+          email: formData.email,
+          contact: formData.mobile,
+        },
+        theme: { color: "#ea580c" },
+        method: {
+          upi: true,
+          cards: true,
+          netbanking: true,
+          wallet: true,
+          paylater: true
+        },
       };
 
       await loadRazorpay();
