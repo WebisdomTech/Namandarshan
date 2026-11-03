@@ -193,6 +193,23 @@ const BookNow = () => {
           theme: {
             color: "#ff0000",
           },
+          modal: {
+            ondismiss: function () {
+              console.log("Payment dismissed/cancelled by user");
+              toast.error("Payment cancelled.");
+              const cancelId = data.packageId || id;
+              if (cancelId) {
+                fetch(getApiUrl("/api/package/payment-failed"), {
+                  method: "POST",
+                  headers: getAuthHeaders(true),
+                  body: JSON.stringify({
+                    orderId: cancelId,
+                    error: "Payment cancelled by devotee",
+                  }),
+                }).catch((err) => console.error("Failed to update failure status", err));
+              }
+            },
+          },
           handler: function (response) {
 
 

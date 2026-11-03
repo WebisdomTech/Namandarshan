@@ -194,6 +194,18 @@ export const DiwaliBookingModal: React.FC<DiwaliBookingModalProps> = ({
           modal: {
             ondismiss: function () {
               setIsProcessing(false);
+              toast.error("Payment cancelled.");
+              if (dbOrderId && !dbOrderId.startsWith("ND-DWL-")) {
+                fetch(getApiUrl(`/api/bookings/${dbOrderId}/status`), {
+                  method: "PUT",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({
+                    status: "failed",
+                    paymentStatus: "failed",
+                    error: "Payment cancelled by devotee",
+                  })
+                }).catch(() => null);
+              }
               // Lead is already created in CRM, record pending payment pass state
               setBookingSuccess({
                 ...payload,
@@ -212,6 +224,19 @@ export const DiwaliBookingModal: React.FC<DiwaliBookingModalProps> = ({
         rzp.on("payment.failed", function (response: any) {
           console.error("Razorpay failure:", response.error);
           toast.error(response?.error?.description || "Payment failed. Your request is registered and our team will assist you.");
+          if (dbOrderId && !dbOrderId.startsWith("ND-DWL-")) {
+            fetch(getApiUrl(`/api/bookings/${dbOrderId}/status`), {
+              method: "PUT",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                status: "failed",
+                paymentStatus: "failed",
+                error: response?.error?.description || "Payment failed",
+                razorpayOrderId: response?.error?.metadata?.order_id,
+                paymentId: response?.error?.metadata?.payment_id,
+              })
+            }).catch(() => null);
+          }
           setIsProcessing(false);
           setBookingSuccess({
             ...payload,

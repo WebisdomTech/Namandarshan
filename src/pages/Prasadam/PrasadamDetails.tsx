@@ -341,6 +341,7 @@ const PrasadamDetails = () => {
     }
 
     if (formData.name || formData.email || formData.mobile) {
+      const itemTotal = basePrice * quantity;
       fetch(getApiUrl("/api/crm/leads/public"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -358,6 +359,30 @@ const PrasadamDetails = () => {
             serviceType: "prasadam",
           },
           intent: "add_to_cart",
+          bookingDetails: {
+            amount: itemTotal,
+            quantity: quantity,
+            prasadamId: prasadam?.id || prasadam?._id,
+            items: [
+              {
+                id: prasadam?.id || prasadam?._id,
+                title: prasadam?.title,
+                price: basePrice,
+                quantity: quantity,
+              }
+            ]
+          },
+          revenue: itemTotal,
+          pricing: {
+            subtotal: itemTotal,
+            totalAmount: itemTotal,
+          },
+          paymentTracking: {
+            totalAmount: itemTotal,
+            paidAmount: 0,
+            remainingAmount: itemTotal,
+            panditPayoutStatus: "pending",
+          },
         }),
       }).catch((err) => console.error("Lead submission failed", err));
     }
@@ -391,6 +416,7 @@ const PrasadamDetails = () => {
     }
 
     if (formData.name || formData.email || formData.mobile) {
+      const itemTotal = basePrice * quantity;
       fetch(getApiUrl("/api/crm/leads/public"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -408,6 +434,30 @@ const PrasadamDetails = () => {
             serviceType: "prasadam",
           },
           intent: "buy_now",
+          bookingDetails: {
+            amount: itemTotal,
+            quantity: quantity,
+            prasadamId: prasadam?.id || prasadam?._id,
+            items: [
+              {
+                id: prasadam?.id || prasadam?._id,
+                title: prasadam?.title,
+                price: basePrice,
+                quantity: quantity,
+              }
+            ]
+          },
+          revenue: itemTotal,
+          pricing: {
+            subtotal: itemTotal,
+            totalAmount: itemTotal,
+          },
+          paymentTracking: {
+            totalAmount: itemTotal,
+            paidAmount: 0,
+            remainingAmount: itemTotal,
+            panditPayoutStatus: "pending",
+          },
         }),
       }).catch((err) => console.error("Lead submission failed", err));
     }

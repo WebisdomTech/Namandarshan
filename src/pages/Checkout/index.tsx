@@ -326,7 +326,9 @@ const Checkout = () => {
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
                   status: "confirmed",
+                  paymentStatus: "paid",
                   paymentId: response.razorpay_payment_id,
+                  razorpayOrderId: response.razorpay_order_id,
                 }),
               }).catch(() => null);
 
@@ -373,6 +375,33 @@ const Checkout = () => {
           netbanking: true,
           wallet: true,
           paylater: true
+        },
+        modal: {
+          ondismiss: function () {
+            toast.error("Payment cancelled.");
+            // Report cancellation to backend so lead status / amount updates to unsuccessful (red)
+            if (dbOrderId) {
+              fetch(getApiUrl(`/api/bookings/${dbOrderId}/status`), {
+                method: "PUT",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  status: "failed",
+                  paymentStatus: "failed",
+                  error: "Payment cancelled by devotee",
+                }),
+              }).catch((err) => console.error("Error reporting payment cancellation:", err));
+            }
+            if (formData.mobile) {
+              fetch(getApiUrl("/api/package/payment-failed"), {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  orderId: formData.mobile,
+                  error: "Payment cancelled by devotee",
+                }),
+              }).catch(() => null);
+            }
+          }
         }
       };
 
@@ -380,7 +409,31 @@ const Checkout = () => {
       const rzp = new (window as any).Razorpay(options);
 
       rzp.on('payment.failed', function (response: any) {
-        toast.error(`Payment failed: ${response.error.description}`);
+        toast.error(`Payment failed: ${response.error?.description || "Payment failed"}`);
+        // Report failure to backend so lead status / amount updates to unsuccessful (red)
+        if (dbOrderId) {
+          fetch(getApiUrl(`/api/bookings/${dbOrderId}/status`), {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              status: "failed",
+              paymentStatus: "failed",
+              error: response.error?.description || "Payment failed",
+              razorpayOrderId: response.error?.metadata?.order_id,
+              paymentId: response.error?.metadata?.payment_id,
+            }),
+          }).catch((err) => console.error("Error reporting payment failure:", err));
+        }
+        if (formData.mobile) {
+          fetch(getApiUrl("/api/package/payment-failed"), {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              orderId: formData.mobile,
+              error: response.error?.description || "Payment failed",
+            }),
+          }).catch(() => null);
+        }
       });
 
       rzp.open();
