@@ -4,7 +4,7 @@
 //   dynamic blog: src/pages/Blogs/BlogTemplate.tsx + GET /api/blogs/:slug
 //   static blogs:  src/pages/Blogs/*.tsx + src/data/blogData.ts
 
-import { attr, esc, sanitizeRichTextSsr, stripHtmlToText } from '../html.js';
+import { attr, esc, jsonForScript, sanitizeRichTextSsr, stripHtmlToText } from '../html.js';
 import { icon } from '../icons.js';
 import { renderFooter, renderHeader } from '../shell.js';
 import { fetchApi, fetchApiDetailed } from '../data.js';
@@ -385,8 +385,12 @@ export const renderBlogDetail = async (
         faqsVisible: Boolean(blog.faqs && blog.faqs.length),
         faqs: blog.faqs,
       },
+      // Admin CMS JSON-LD. When valid it is the page's only structured data.
+      manualSchema: isDynamic ? blog.structuredData : undefined,
     },
     body,
-    bootstrap: isDynamic ? `window.__INITIAL_BLOG_DATA__ = ${JSON.stringify(blog)};` : undefined,
+    // jsonForScript: CMS fields (structuredData holds a whole "<script>…</script>")
+    // must not be able to close this bootstrap tag early.
+    bootstrap: isDynamic ? `window.__INITIAL_BLOG_DATA__ = ${jsonForScript(blog)};` : undefined,
   };
 };

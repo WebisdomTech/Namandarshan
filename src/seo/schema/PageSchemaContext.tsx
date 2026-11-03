@@ -23,9 +23,16 @@ import { useLocation } from 'react-router-dom';
 import type { PageRecord } from './buildPageSchema';
 import { normalisePath } from './routeClassifier';
 
+/**
+ * What a route publishes: content for the generated graph, plus — for records
+ * with an Admin CMS `structuredData` field — that raw value as `manualSchema`.
+ * A valid manual schema replaces the generated graph (see manualSchema.ts).
+ */
+export type PublishedPage = Partial<PageRecord> & { manualSchema?: unknown };
+
 interface Entry {
   path: string;
-  page: Partial<PageRecord>;
+  page: PublishedPage;
 }
 
 interface ContextValue {
@@ -47,7 +54,7 @@ export const PageSchemaProvider = ({ children }: { children: ReactNode }) => {
 };
 
 /** Read the override for the current path, ignoring anything left by another route. */
-export const usePublishedPageSchema = (pathname: string): Partial<PageRecord> | null => {
+export const usePublishedPageSchema = (pathname: string): PublishedPage | null => {
   const { entry } = useContext(PageSchemaContext);
   if (!entry) return null;
   return entry.path === normalisePath(pathname) ? entry.page : null;
@@ -62,7 +69,7 @@ export const usePublishedPageSchema = (pathname: string): Partial<PageRecord> | 
  * The record is compared by value, so callers can pass a fresh object literal on
  * every render without causing an update loop.
  */
-export const usePageSchema = (page: Partial<PageRecord> | null | undefined): void => {
+export const usePageSchema = (page: PublishedPage | null | undefined): void => {
   const { publish } = useContext(PageSchemaContext);
   const { pathname } = useLocation();
 

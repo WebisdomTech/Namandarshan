@@ -14,6 +14,11 @@ import { icon } from './icons.js';
 import { pageSchemaFor } from './pageRecord.js';
 import type { PageRecord } from '../src/seo/schema/buildPageSchema.js';
 import {
+  parseManualSchema,
+  renderManualSchemaInvalidMarker,
+  renderManualSchemaScripts,
+} from '../src/seo/schema/manualSchema.js';
+import {
   CSP,
   GTM_NOSCRIPT,
   GTM_SNIPPET,
@@ -352,6 +357,13 @@ export interface DocumentHead {
    */
   page?: Partial<PageRecord>;
   /**
+   * The record's manually authored JSON-LD (Admin CMS `structuredData`), passed
+   * through untouched. When it is valid it replaces the generated graph entirely;
+   * when it is present but invalid the page ships no JSON-LD at all. Leave it
+   * undefined for routes that have no manual schema field.
+   */
+  manualSchema?: unknown;
+  /**
    * @deprecated No longer read. <SEO> no longer emits a per-page Organization
    * block, so there is nothing left for a page to opt out of. Kept so existing
    * renderers that still pass it keep type-checking.
@@ -365,7 +377,16 @@ export interface DocumentHead {
  * than sitting alongside it. Routes with no record (noindex, or no canonical) fall
  * back to the identity alone.
  */
-const pageJsonLd = (head: DocumentHead): string => pageSchemaFor(head) || SITE_JSON_LD;
+const pageJsonLd = (head: DocumentHead): string => {
+  const manual = parseManualSchema(head.manualSchema);
+  if (manual.status === 'valid') return renderManualSchemaScripts(manual.blocks);
+  if (manual.status === 'invalid') {
+    // Never substitute the generated graph for a broken manual one.
+    console.warn(`[schema] invalid manual JSON-LD for ${head.canonical}: ${manual.error}`);
+    return renderManualSchemaInvalidMarker();
+  }
+  return pageSchemaFor(head) || SITE_JSON_LD;
+};
 
 export interface DocumentOptions {
   head: DocumentHead;

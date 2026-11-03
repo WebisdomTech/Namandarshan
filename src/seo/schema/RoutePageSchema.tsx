@@ -12,6 +12,7 @@
 // A route with richer content (a service, an author, visible FAQs) passes it via
 // `page`; those fields are merged over the URL-derived defaults.
 
+import { useEffect, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useLocation } from 'react-router-dom';
 
@@ -20,6 +21,14 @@ import {
   serializeSchema,
   type PageRecord,
 } from './buildPageSchema';
+import {
+  MANUAL_SCHEMA_ATTR,
+  MANUAL_SCHEMA_INVALID_META,
+  MANUAL_SCHEMA_VALUE,
+  manualSchemaId,
+  parseManualSchema,
+  type ManualSchema,
+} from './manualSchema';
 import { usePublishedPageSchema } from './PageSchemaContext';
 import { breadcrumbsFor, classifyRoute, normalisePath } from './routeClassifier';
 import { SITE } from './siteIdentity';
@@ -30,6 +39,45 @@ interface RoutePageSchemaProps {
   title?: string;
   description?: string;
 }
+
+type ServerManual = { path: string; schema: ManualSchema } | null;
+let serverManual: ServerManual | undefined;
+
+/**
+ * Reads the manual JSON-LD the edge renderer put in <head> for the URL this
+ * document was served at. Captured once, on the first render, before Helmet has
+ * touched the head, so later renders see the same blocks.
+ */
+export const captureServerManualSchema = (doc: Document, pathname: string): ServerManual => {
+  if (doc.querySelector(`meta[name="${MANUAL_SCHEMA_INVALID_META}"]`)) {
+    return { path: normalisePath(pathname), schema: { status: 'invalid', error: 'server' } };
+  }
+  const nodes = Array.from(
+    doc.head.querySelectorAll<HTMLScriptElement>(
+      `script[type="application/ld+json"][${MANUAL_SCHEMA_ATTR}="${MANUAL_SCHEMA_VALUE}"]`
+    )
+  );
+  if (!nodes.length) return null;
+  return {
+    path: normalisePath(pathname),
+    schema: { status: 'valid', blocks: nodes.map((n) => n.textContent || '') },
+  };
+};
+
+const serverManualSchemaFor = (path: string): ManualSchema => {
+  if (serverManual === undefined) {
+    serverManual =
+      typeof document === 'undefined'
+        ? null
+        : captureServerManualSchema(document, window.location.pathname);
+  }
+  return serverManual && serverManual.path === path ? serverManual.schema : { status: 'none' };
+};
+
+/** Test hook: forget the captured server copy. */
+export const resetServerManualSchemaCapture = (): void => {
+  serverManual = undefined;
+};
 
 /** Mirrors the canonical rule in SEO.tsx: absolute, no trailing slash except root. */
 const canonicalFor = (pathname: string): string | null => {
@@ -46,6 +94,17 @@ const RoutePageSchema = ({ page, title, description }: RoutePageSchemaProps) => 
   // Product without rendering a second graph.
   const published = usePublishedPageSchema(pathname);
 
+  // react-helmet-async (2.0.5) registers a <Helmet> in a page-global list during
+  // render and only unregisters it on unmount. A render React throws away — every
+  // hydration of the hand-written SSR markup is one (see src/main.tsx) — therefore
+  // leaves its JSON-LD in <head> for the rest of the page's life: the stale partial
+  // graph seen next to the real one in production. Rendering the Helmet only once
+  // mounted means a discarded render never registers one. Until then the server's
+  // JSON-LD stays in place untouched.
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  if (!mounted) return null;
+
   const canonical = canonicalFor(pathname);
   if (!canonical) return null;
 
@@ -53,14 +112,42 @@ const RoutePageSchema = ({ page, title, description }: RoutePageSchemaProps) => 
   const overrides = { ...published, ...page };
   const leafName = overrides.title || title;
 
-  const record: PageRecord = {
+  let record: PageRecord = {
     pageType: classifyRoute(path),
     canonical,
     title,
     description,
     breadcrumbs: breadcrumbsFor(path, leafName, SITE.url),
-    ...overrides,
   };
+
+  // A record with Admin CMS JSON-LD ships that and nothing else. Until the route
+  // has published its record, the copy the server already rendered for this URL
+  // stands in, so no generated graph is ever emitted for a manual-schema page —
+  // not even by a render React later discards during hydration.
+  const manual =
+    published && 'manualSchema' in published
+      ? parseManualSchema(published.manualSchema)
+      : serverManualSchemaFor(path);
+  if (manual.status === 'valid') {
+    return (
+      <Helmet>
+        {manual.blocks.map((json, i) => (
+          <script
+            key={manualSchemaId(i)}
+            id={manualSchemaId(i)}
+            type="application/ld+json"
+            {...{ [MANUAL_SCHEMA_ATTR]: MANUAL_SCHEMA_VALUE }}
+          >
+            {json}
+          </script>
+        ))}
+      </Helmet>
+    );
+  }
+  if (manual.status === 'invalid') return null;
+
+  const { manualSchema: _ignored, ...contentOverrides } = overrides;
+  record = { ...record, ...contentOverrides };
 
   let json = '';
   try {

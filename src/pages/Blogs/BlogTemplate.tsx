@@ -131,6 +131,8 @@ const BlogTemplate = () => {
                   ],
                   faqsVisible: Boolean(blog.faqs?.length),
                   faqs: blog.faqs || [],
+                  // Admin CMS JSON-LD; when valid it replaces the generated graph.
+                  manualSchema: blog.structuredData ?? null,
               }
             : null
     );
