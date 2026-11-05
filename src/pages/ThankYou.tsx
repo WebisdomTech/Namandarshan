@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useLocation, useNavigate, Link, useParams } from "react-router-dom";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import { Helmet } from "react-helmet-async";
 import SEO from "@/components/SEO";
 import namanLogo from "@/assets/naman.webp";
 import { Button } from "@/components/ui/button";
@@ -23,6 +24,21 @@ const ThankYou = () => {
     const [relatedDarshans, setRelatedDarshans] = useState<any[]>([]);
     const [relatedPrasadams, setRelatedPrasadams] = useState<any[]>([]);
     const { logActivity } = useUserActivity();
+
+    useEffect(() => {
+        // Trigger Google Ads conversion / config tag on mount (handles SPA client-side navigations)
+        if (typeof window !== "undefined") {
+            const win = window as any;
+            win.dataLayer = win.dataLayer || [];
+            if (!win.gtag) {
+                win.gtag = function () {
+                    win.dataLayer.push(arguments);
+                };
+            }
+            win.gtag('js', new Date());
+            win.gtag('config', 'AW-18547998765');
+        }
+    }, []);
 
 
 
@@ -114,6 +130,20 @@ const ThankYou = () => {
                 title="Booking Successful | Naman Darshan"
                 description="Thank you for your submission. We will process your request shortly."
             />
+            <Helmet>
+                {/* Google tag (gtag.js) */}
+                <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18547998765" />
+                <script>
+                    {`
+                        window.dataLayer = window.dataLayer || [];
+                        function gtag(){dataLayer.push(arguments);}
+                        gtag('js', new Date());
+
+                        gtag('config', 'AW-18547998765');
+                    `}
+                </script>
+            </Helmet>
+
             {/* Minimal Header */}
             <header className="bg-white/80 backdrop-blur-md border-b border-orange-100/50 py-3 md:py-5 flex-shrink-0 sticky top-0 z-50">
                 <div className="container mx-auto px-4 flex justify-between items-center">
