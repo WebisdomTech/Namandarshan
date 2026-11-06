@@ -1,0 +1,167 @@
+{
+  "total": 20,
+  "presentInSitemap": [
+    {
+      "row": 1,
+      "sourceGscUrl": "https://namandarshan.com/prasadam/kashi-vishwanath",
+      "workingUrl": "https://namandarshan.com/prasadam/kashi-vishwanath-prasad-prasadam",
+      "cleanUrl": "https://namandarshan.com/prasadam/kashi-vishwanath-prasad-prasadam",
+      "inSitemap": true,
+      "sitemapFile": "sitemap-prasadam.xml"
+    },
+    {
+      "row": 2,
+      "sourceGscUrl": "https://namandarshan.com/temples/sri-koteswara-siddeshwara-swamy-temple",
+      "workingUrl": "https://namandarshan.com/temples/sri-trikoteswara-swamy-temple",
+      "cleanUrl": "https://namandarshan.com/temples/sri-trikoteswara-swamy-temple",
+      "inSitemap": true,
+      "sitemapFile": "sitemap-temples.xml"
+    },
+    {
+      "row": 11,
+      "sourceGscUrl": "https://namandarshan.com/darshan/nageshwarnath-temple-ayodhya-temple",
+      "workingUrl": "https://namandarshan.com/darshan/nageshwar-jyotirlinga-temple-vipdarshan",
+      "cleanUrl": "https://namandarshan.com/darshan/nageshwar-jyotirlinga-temple-vipdarshan",
+      "inSitemap": true,
+      "sitemapFile": "sitemap-darshan.xml"
+    },
+    {
+      "row": 12,
+      "sourceGscUrl": "https://namandarshan.com/prasadam/mahakaleshwar-ujjain",
+      "workingUrl": "https://namandarshan.com/prasadam/mahakaleshwar-prasad-prasadam",
+      "cleanUrl": "https://namandarshan.com/prasadam/mahakaleshwar-prasad-prasadam",
+      "inSitemap": true,
+      "sitemapFile": "sitemap-prasadam.xml"
+    },
+    {
+      "row": 14,
+      "sourceGscUrl": "https://namandarshan.com/darshan/hanuman-garhi-temple-first-darshan-before-ram-lalla-temple",
+      "workingUrl": "https://namandarshan.com/darshan/hanuman-garhi-temple-ayodhya-darshan-assistance-vipdarshan",
+      "cleanUrl": "https://namandarshan.com/darshan/hanuman-garhi-temple-ayodhya-darshan-assistance-vipdarshan",
+      "inSitemap": true,
+      "sitemapFile": "sitemap-darshan.xml"
+    },
+    {
+      "row": 16,
+      "sourceGscUrl": "https://namandarshan.com/darshan/virupaksha-temple",
+      "workingUrl": "https://namandarshan.com/darshan/virupaksha-temple-hampi-darshan-assistance-vipdarshan",
+      "cleanUrl": "https://namandarshan.com/darshan/virupaksha-temple-hampi-darshan-assistance-vipdarshan",
+      "inSitemap": true,
+      "sitemapFile": "sitemap-darshan.xml"
+    },
+    {
+      "row": 20,
+      "sourceGscUrl": "https://namandarshan.com/darshan/mansa-devi-temple-vipdarshan",
+      "workingUrl": "https://namandarshan.com/darshan/mansa-devi-temple-vipdarshan",
+      "cleanUrl": "https://namandarshan.com/darshan/mansa-devi-temple-vipdarshan",
+      "inSitemap": true,
+      "sitemapFile": "sitemap-darshan.xml"
+    },
+    {
+      "row": 21,
+      "sourceGscUrl": "https://namandarshan.com/temples/jhandewalan-temple",
+      "workingUrl": "https://namandarshan.com/temples/jhandewalan-temple",
+      "cleanUrl": "https://namandarshan.com/temples/jhandewalan-temple",
+      "inSitemap": true,
+      "sitemapFile": "sitemap-temples.xml"
+    },
+    {
+      "row": 23,
+      "sourceGscUrl": "https://namandarshan.com/temples/shri-kshetra-dharmasthala-temple/",
+      "workingUrl": "https://namandarshan.com/temples/shri-kshetra-dharmasthala-temple/",
+      "cleanUrl": "https://namandarshan.com/temples/shri-kshetra-dharmasthala-temple",
+      "inSitemap": true,
+      "sitemapFile": "sitemap-temples.xml"
+    },
+    {
+      "row": 25,
+      "sourceGscUrl": "https://namandarshan.com/temples/shikharji-temple",
+      "workingUrl": "https://namandarshan.com/temples/shikharji-temple",
+      "cleanUrl": "https://namandarshan.com/temples/shikharji-temple",
+      "inSitemap": true,
+      "sitemapFile": "sitemap-temples.xml"
+    },
+    {
+      "row": 27,
+      "sourceGscUrl": "https://namandarshan.com/temples/sacred-darshan-at-muktinath-temple",
+      "workingUrl": "https://namandarshan.com/temples/sacred-darshan-at-muktinath-temple",
+      "cleanUrl": "https://namandarshan.com/temples/sacred-darshan-at-muktinath-temple",
+      "inSitemap": true,
+      "sitemapFile": "sitemap-temples.xml"
+    },
+    {
+      "row": 32,
+      "sourceGscUrl": "https://namandarshan.com/temples/shri-naina-devi-ji",
+      "workingUrl": "https://namandarshan.com/temples/naina-devi-temple",
+      "cleanUrl": "https://namandarshan.com/temples/naina-devi-temple",
+      "inSitemap": true,
+      "sitemapFile": "sitemap-temples.xml"
+    },
+    {
+      "row": 33,
+      "sourceGscUrl": "https://namandarshan.com/temples/penchalakona-lakshmi-narasimha-swamy-temple",
+      "workingUrl": "https://namandarshan.com/temples/penchalakona-lakshmi-narasimha-swamy-temple",
+      "cleanUrl": "https://namandarshan.com/temples/penchalakona-lakshmi-narasimha-swamy-temple",
+      "inSitemap": true,
+      "sitemapFile": "sitemap-temples.xml"
+    },
+    {
+      "row": 34,
+      "sourceGscUrl": "https://namandarshan.com/darshan/shri-naina-devi-ji",
+      "workingUrl": "https://namandarshan.com/darshan/shri-naina-devi-temple-vipdarshan",
+      "cleanUrl": "https://namandarshan.com/darshan/shri-naina-devi-temple-vipdarshan",
+      "inSitemap": true,
+      "sitemapFile": "sitemap-darshan.xml"
+    },
+    {
+      "row": 35,
+      "sourceGscUrl": "https://namandarshan.com/dwarkadhish-darshan",
+      "workingUrl": "https://namandarshan.com/darshan/dwarkadhish-darshan-vipdarshan",
+      "cleanUrl": "https://namandarshan.com/darshan/dwarkadhish-darshan-vipdarshan",
+      "inSitemap": true,
+      "sitemapFile": "sitemap-darshan.xml"
+    },
+    {
+      "row": 36,
+      "sourceGscUrl": "https://namandarshan.com/darshan/shree-somnath-jyotirlinga",
+      "workingUrl": "https://namandarshan.com/darshan/somnath-jyotirlinga-darshan-vipdarshan",
+      "cleanUrl": "https://namandarshan.com/darshan/somnath-jyotirlinga-darshan-vipdarshan",
+      "inSitemap": true,
+      "sitemapFile": "sitemap-darshan.xml"
+    },
+    {
+      "row": 38,
+      "sourceGscUrl": "https://namandarshan.com/temples/tirumala-venkateswara-temple",
+      "workingUrl": "https://namandarshan.com/temples/sri-venkateswara-swami-temple",
+      "cleanUrl": "https://namandarshan.com/temples/sri-venkateswara-swami-temple",
+      "inSitemap": true,
+      "sitemapFile": "sitemap-temples.xml"
+    },
+    {
+      "row": 40,
+      "sourceGscUrl": "https://namandarshan.com/live-darshan-tirupati-balaji",
+      "workingUrl": "https://namandarshan.com/live-darshan/tirupati-balaji",
+      "cleanUrl": "https://namandarshan.com/live-darshan/tirupati-balaji",
+      "inSitemap": true,
+      "sitemapFile": "sitemap-livedarshan.xml"
+    },
+    {
+      "row": 41,
+      "sourceGscUrl": "https://namandarshan.com/darshan/sri-punyalingeswara-swamy-kshetram-temple",
+      "workingUrl": "https://namandarshan.com/darshan/punyalingeswara-swamy-kshetram-choutuppal-darshan-assistance-vipdarshan",
+      "cleanUrl": "https://namandarshan.com/darshan/punyalingeswara-swamy-kshetram-choutuppal-darshan-assistance-vipdarshan",
+      "inSitemap": true,
+      "sitemapFile": "sitemap-darshan.xml"
+    }
+  ],
+  "missingFromSitemap": [
+    {
+      "row": 22,
+      "sourceGscUrl": "https://namandarshan.com/temples/shri-kshetra-dharmasthala-manjunatha-swamy",
+      "workingUrl": "https://namandarshan.com/temples/shri-kshetra-dharmasthala-manjunatha-swamy",
+      "cleanUrl": "https://namandarshan.com/temples/shri-kshetra-dharmasthala-manjunatha-swamy",
+      "inSitemap": false,
+      "sitemapFile": null
+    }
+  ]
+}

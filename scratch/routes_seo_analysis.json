@@ -1,0 +1,1642 @@
+[
+  {
+    "path": "/kanwar-yatra",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/kanwar-yatra-2026/routes",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/kanwar-yatra-2026/dates",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/kanwar-yatra-2026/samagri",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/kanwar-yatra-2026/at-home-jalabhishek",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/kanwar-yatra-2026/stays",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/kanwar-yatra-2026/stays/haridwar",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/kanwar-yatra-2026/stays/deoghar",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/kanwar-yatra-2026/stays/city/:city",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/kanwar-yatra-2026/stays/:slug",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/diwali-puja",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/diwali-lakshmi-puja",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/diwali-puja-for-nri",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/diwali-puja-nri",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/namandarshan-app",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/app-early-access",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/exclusive-temple-darshan-packeges",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/referral",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/termsandconditionprasadam",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/ai-yatra-planner",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/daily-aarti",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/aaj-ki-tithi",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/hindu-calendar",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/naman-calendar",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/ai-kundali",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/ai-kundli",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/AIkundali",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/ai-kundali/report",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/yatra",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/shirdi-yatra",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/char-dham-yatra",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/kedarnath-yatra",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/ayodhya-yatra",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/vrindavan-yatra",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/jagannath-yatra",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/char-dham-yatra-helicopter-dehradun",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/booking",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/temples",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/temples/:slug",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/suggest-temple",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/temples/new",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/devotee-wall",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/profile",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/volunteer",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/darshan",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/darshan/:slug",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/nested",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "temple",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "darshan",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "puja",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "chadwa",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "prasadam",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/media/aarti",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/media/aarti/:slug",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/bhajan-aarti",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/bhajan-aarti/:slug",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/puja",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/puja/diwali-lakshmi-puja",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/puja/diwali-puja-nri",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/puja/diwali-puja",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/puja/diwali-puja-for-nri",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/puja/36",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/puja/:slug",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/puja/booking",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/prasadam",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/prasadam/73",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/prasadam/:slug",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/product",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/product/:slug",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/cart",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/checkout",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/order-confirmation",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/occasions",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/occasions/:slug",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/occasion",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/occasion/:slug",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/festivals",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/festivals/:slug",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/chadhava",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/chadhava/36",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/chadhava/:slug",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/accommodation/dharamshala/:temple_name/:dharamshala_name",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/yatra/dharamshalas/:temple_name/:dharamshala_name",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/accommodation/hotel/:temple_name/:dharamshala_name",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/yatra/hotels/:temple_name/:dharamshala_name",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/accommodation/ashram/:temple_name/:dharamshala_name",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/yatra/ashrams/:temple_name/:dharamshala_name",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/accommodation/:category/detail/:dharamshala_name",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/accommodation/hotel/detail/:dharamshala_name",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/yatra/hotels/detail/:dharamshala_name",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/accommodation/ashram/detail/:dharamshala_name",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/yatra/ashrams/detail/:dharamshala_name",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/accommodation/dharamshala/detail/:dharamshala_name",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/yatra/dharamshalas/detail/:dharamshala_name",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/accommodation/dharamshala/:slug",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/yatra/dharamshalas/:slug",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/accommodation/hotel/:slug",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/yatra/hotels/:slug",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/accommodation/ashram/:slug",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/yatra/ashrams/:slug",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/accommodation/dharamshala",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/yatra/dharamshalas",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/accommodation/hotel",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/yatra/hotels",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/accommodation/ashram",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/yatra/ashrams",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/accommodation",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/dharamshala",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/astro-naman",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/astro-call",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/astro-chat",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/devotee-dashboard",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/pandit-dashboard",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/wallet",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/pandit-portal",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/pandit-portal/login",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/astro/:tab?",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/vedic-consultants",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/thank-you",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/live-darshan",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/live-darshan/:slug",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/my-trips",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/login",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/reset-password/:token",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/blogs",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/blog",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/consultation",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/blog/shirdi-yatra",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/blogs/legend-of-kedarnath",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/blogs/mysteries-of-jagannath-puri",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/blog/kedarnath-temple-yatra-history-legend",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/blog/ram-mandir-ayodhya-history-darshan-guide",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/blog/tirupati-balaji-darshan-booking-laddu-mystery",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/blog/golden-temple-amritsar-history-langar-guide",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/blog/chardham-yatra-medical-tips-packing-guide",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/blog/kashi-vishwanath-moksha-ganga-aarti-guide",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/blog/mahakaleshwar-ujjain-jyotirlinga-bhasma-aarti",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/blog/shirdi-sai-baba-11-vachan-promises-meaning",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/blog/vedic-astrology-temple-remedies",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/blog/holi-2026-history-significance-rituals",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/blog/hanuman-jayanti-2026-date-puja-rituals",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/blog/chaitra-navratri-2026-dates-muhurat-rituals",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/blog/krishna-janmashtami-2026-date-puja-rituals",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/blog/april-full-moon-2026-pink-moon-guide",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/blog/satyanarayan-pooja-peace-positivity-guide",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/blog/vastu-shanti-puja-new-home-guide",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/blog/vastu-shastra-guide-home",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/blog/graha-shanti-puja-planetary-balance-guide",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/blog/sabarimala-case-explained-complete-story-legal-battle",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/blog/Everything-You-Should-Know-About-the-12-Jyotirlingas-of-Lord-Shiva-and-Their-Spiritual-Significance",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/blog/mallikarjuna-jyotirlinga",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/blog/omkareshwar-jyotirlinga",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/blog/grishneshwar-jyotirlinga",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/blog/rameshwaram-jyotirlinga",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/blog/kashiVishwanath-jyotirlinga",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/blog/phag-nimantran-barsana-holi-guide",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/blog/laddu-mar-holi-barsana-guide",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/blog/lathmar-holi-barsana-2026-darshan-guide",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/blog/nandgaon-lathmar-holi-2026-darshan-guide",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/blog/rangbharni-ekadashi-vrindavan-2026-darshan-guide",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/blog/mathura-janmabhoomi-huranga-2026-darshan-guide",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/blog/chhadimar-holi-gokul-2026-darshan-guide-tips",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/blog/phalen-gaon-ki-holi-2026-fire-ritual-travel-guide-tips",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/blog/dauji-huranga-2026-baldeo-darshan-guide-tips",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/blog/sun-sign-vs-moon-sign-difference",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/blog/vedic-vs-western-astrology-difference",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/blog/vedic-astrology-predictions-global-tensions-2026",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/blog/shukra-gochar-april-2026-venus-in-taurus",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/blog/bankey-bihari-temple-darshan-update-2026-reforms",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/blog/buddha-purnima-2026-guide",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/blog/mahakaleshwar-jyotirlinga-ujjain-guide",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/blog/somnath-jyotirlinga-gujarat-guide",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/blog/trimbakeshwar-jyotirlinga-nashik-guide",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/blog/bhimashankar-jyotirlinga-guide",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/blog/kedarnath-jyotirlinga-guide",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/blog/nageshwar-jyotirlinga-guide",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/blog/vaidyanath-jyotirlinga-guide",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/blog/:slug",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/blogs/:slug",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/zodiac-signs",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/zodiac-signs/:slug",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/game",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/mahashivratari",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/international-temples",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/international-temples/:slug",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/about-us",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/news-events",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/news-events/:slug",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/gallery",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/terms-conditions",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/privacy-policy",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/disclaimer",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/thank-you",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/temples/thank-you",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/yatra/thank-you",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/puja/thank-you",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/darshan/thank-you",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/prasadam/thank-you",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/accommodation/thank-you",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/:category/thank-you",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/:category/:slug/thank-you",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/delete-account",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "/404",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  },
+  {
+    "path": "*",
+    "elementStr": "",
+    "isRedirect": false,
+    "rawImport": null,
+    "fullPath": null,
+    "seoStatus": "NO_FILE_FOUND"
+  }
+]

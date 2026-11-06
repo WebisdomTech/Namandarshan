@@ -474,6 +474,12 @@ const BlogTemplate = () => {
                                             margin-bottom: 1.5rem;
                                             color: #4A4A4F;
                                         }
+                                        .blog-content ol {
+                                            list-style-type: decimal;
+                                            padding-left: 1.5rem;
+                                            margin-bottom: 1.5rem;
+                                            color: #4A4A4F;
+                                        }
                                         .blog-content li {
                                             margin-bottom: 0.5rem;
                                         }

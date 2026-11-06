@@ -1,0 +1,998 @@
+[
+  {
+    "path": "/kanwar-yatra",
+    "component": "KanwarYatra",
+    "importPath": "./pages/Yatra/Kanwar Yatra/KanwarYatra"
+  },
+  {
+    "path": "/kanwar-yatra-2026/routes",
+    "component": "KanwarYatraRoutes",
+    "importPath": "./pages/Yatra/Kanwar Yatra/KanwarYatraRoutes"
+  },
+  {
+    "path": "/kanwar-yatra-2026/dates",
+    "component": "KanwarYatraDates",
+    "importPath": "./pages/Yatra/Kanwar Yatra/KanwarYatraDates"
+  },
+  {
+    "path": "/kanwar-yatra-2026/samagri",
+    "component": "KanwarYatraSamagri",
+    "importPath": "./pages/Yatra/Kanwar Yatra/KanwarYatraSamagri"
+  },
+  {
+    "path": "/kanwar-yatra-2026/at-home-jalabhishek",
+    "component": "AtHomeJalabhishek",
+    "importPath": "./pages/Yatra/Kanwar Yatra/AtHomeJalabhishek"
+  },
+  {
+    "path": "/kanwar-yatra-2026/stays",
+    "component": "KanwarYatraStays",
+    "importPath": "./pages/Yatra/Kanwar Yatra/KanwarYatraStays"
+  },
+  {
+    "path": "/kanwar-yatra-2026/stays/haridwar",
+    "component": "KanwarYatraStays",
+    "importPath": "./pages/Yatra/Kanwar Yatra/KanwarYatraStays"
+  },
+  {
+    "path": "/kanwar-yatra-2026/stays/deoghar",
+    "component": "KanwarYatraStays",
+    "importPath": "./pages/Yatra/Kanwar Yatra/KanwarYatraStays"
+  },
+  {
+    "path": "/kanwar-yatra-2026/stays/city/:city",
+    "component": "KanwarYatraStays",
+    "importPath": "./pages/Yatra/Kanwar Yatra/KanwarYatraStays"
+  },
+  {
+    "path": "/kanwar-yatra-2026/stays/:slug",
+    "component": "KanwarYatraStayDetails",
+    "importPath": "./pages/Yatra/Kanwar Yatra/KanwarYatraStayDetails"
+  },
+  {
+    "path": "/",
+    "component": "Index",
+    "importPath": "./pages/Index"
+  },
+  {
+    "path": "/diwali-puja",
+    "component": "Navigate"
+  },
+  {
+    "path": "/diwali-lakshmi-puja",
+    "component": "Navigate"
+  },
+  {
+    "path": "/diwali-puja-for-nri",
+    "component": "Navigate"
+  },
+  {
+    "path": "/diwali-puja-nri",
+    "component": "Navigate"
+  },
+  {
+    "path": "/namandarshan-app",
+    "component": "EarlyAccess",
+    "importPath": "./pages/EarlyAccess"
+  },
+  {
+    "path": "/app-early-access",
+    "component": "Navigate"
+  },
+  {
+    "path": "/exclusive-temple-darshan-packeges",
+    "component": "ExclusivePackages",
+    "importPath": "./pages/ExclusivePackages"
+  },
+  {
+    "path": "/referral",
+    "component": "Referral",
+    "importPath": "./pages/Referral"
+  },
+  {
+    "path": "/termsandconditionprasadam",
+    "component": "TermsConditionsPrasadam",
+    "importPath": "./pages/Prasadam/components/Terms&ConditonsPrasadam"
+  },
+  {
+    "path": "/ai-yatra-planner",
+    "component": "AiYatraPlanner",
+    "importPath": "./pages/AiYatraPlanner"
+  },
+  {
+    "path": "/daily-aarti",
+    "component": "DailyAarti",
+    "importPath": "./pages/DailyAarti"
+  },
+  {
+    "path": "/aaj-ki-tithi",
+    "component": "HinduCalendar",
+    "importPath": "./pages/HinduCalendar"
+  },
+  {
+    "path": "/hindu-calendar",
+    "component": "HinduCalendar",
+    "importPath": "./pages/HinduCalendar"
+  },
+  {
+    "path": "/naman-calendar",
+    "component": "HinduCalendar",
+    "importPath": "./pages/HinduCalendar"
+  },
+  {
+    "path": "/ai-kundali",
+    "component": "AiKundali",
+    "importPath": "./pages/AiKundali"
+  },
+  {
+    "path": "/ai-kundli",
+    "component": "AiKundali",
+    "importPath": "./pages/AiKundali"
+  },
+  {
+    "path": "/AIkundali",
+    "component": "AiKundali",
+    "importPath": "./pages/AiKundali"
+  },
+  {
+    "path": "/ai-kundali/report",
+    "component": "KundaliReport",
+    "importPath": "./pages/AiKundali/KundaliReport"
+  },
+  {
+    "path": "/yatra",
+    "component": "Yatra",
+    "importPath": "./pages/Yatra"
+  },
+  {
+    "path": "/shirdi-yatra",
+    "component": "ShirdiYatra",
+    "importPath": "./pages/Yatra/ShirdiYatra"
+  },
+  {
+    "path": "/char-dham-yatra",
+    "component": "CharDhamYatra",
+    "importPath": "./pages/Yatra/CharDhamYatra"
+  },
+  {
+    "path": "/kedarnath-yatra",
+    "component": "KedarnathYatra",
+    "importPath": "./pages/Yatra/KedarnathYatra"
+  },
+  {
+    "path": "/ayodhya-yatra",
+    "component": "AyodhyaYatra",
+    "importPath": "./pages/Yatra/AyodhyaYatra"
+  },
+  {
+    "path": "/vrindavan-yatra",
+    "component": "VrindavanYatra",
+    "importPath": "./pages/Yatra/VrindavanYatra"
+  },
+  {
+    "path": "/jagannath-yatra",
+    "component": "JagannathYatra",
+    "importPath": "./pages/Yatra/JagannathYatra"
+  },
+  {
+    "path": "/char-dham-yatra-helicopter-dehradun",
+    "component": "HelicopterCharDham",
+    "importPath": "./pages/Yatra/HelicopterCharDham"
+  },
+  {
+    "path": "/booking",
+    "component": "BookNowPage",
+    "importPath": "./pages/BookNow"
+  },
+  {
+    "path": "/temples",
+    "component": "Temples",
+    "importPath": "./pages/Temples"
+  },
+  {
+    "path": "/temples/:slug",
+    "component": "TempleDetails",
+    "importPath": "./pages/Temples/TempleDetails"
+  },
+  {
+    "path": "/suggest-temple",
+    "component": "SuggestTemple",
+    "importPath": "./pages/Temples/SuggestTemple"
+  },
+  {
+    "path": "/temples/new",
+    "component": "NewTemplesPage",
+    "importPath": "./pages/Temples/NewTemplesPage"
+  },
+  {
+    "path": "/devotee-wall",
+    "component": "DevoteeWallPage",
+    "importPath": "./pages/DevoteeWall/DevoteeWallPage"
+  },
+  {
+    "path": "/profile",
+    "component": "ProfilePage",
+    "importPath": "./pages/DevoteeWall/ProfilePage"
+  },
+  {
+    "path": "/volunteer",
+    "component": "VolunteerPage",
+    "importPath": "./pages/Volunteers/VoluenteerPage"
+  },
+  {
+    "path": "/darshan",
+    "component": "Darshan",
+    "importPath": "./pages/Darshan"
+  },
+  {
+    "path": "/darshan/:slug",
+    "component": "DarshanBookingPage",
+    "importPath": "./pages/Darshan/DarshanBookingPage"
+  },
+  {
+    "path": "/nested",
+    "component": "DarshanNestedLayout",
+    "importPath": "./pages/Darshan/NestedDarshan/DarshanNestedLayout"
+  },
+  {
+    "path": "temple",
+    "component": "TempleSection",
+    "importPath": "./pages/Darshan/NestedDarshan/sections/TempleSection"
+  },
+  {
+    "path": "darshan",
+    "component": "DarshanSection",
+    "importPath": "./pages/Darshan/NestedDarshan/sections/DarshanSection"
+  },
+  {
+    "path": "puja",
+    "component": "PujaSection",
+    "importPath": "./pages/Darshan/NestedDarshan/sections/PujaSection"
+  },
+  {
+    "path": "chadwa",
+    "component": "ChadhavaSection",
+    "importPath": "./pages/Darshan/NestedDarshan/sections/ChadhavaSection"
+  },
+  {
+    "path": "prasadam",
+    "component": "PrasadamSection",
+    "importPath": "./pages/Darshan/NestedDarshan/sections/PrasadamSection"
+  },
+  {
+    "path": "/media/aarti",
+    "component": "Navigate"
+  },
+  {
+    "path": "/media/aarti/:slug",
+    "component": "ParamsRedirect"
+  },
+  {
+    "path": "/bhajan-aarti",
+    "component": "Arti",
+    "importPath": "./pages/Arti"
+  },
+  {
+    "path": "/bhajan-aarti/:slug",
+    "component": "AartiDetails",
+    "importPath": "./pages/Arti/ArtiDetails"
+  },
+  {
+    "path": "/puja",
+    "component": "Puja",
+    "importPath": "./pages/Puja"
+  },
+  {
+    "path": "/puja/diwali-lakshmi-puja",
+    "component": "DiwaliPujaIndia",
+    "importPath": "./pages/DiwaliPuja/DiwaliPujaIndia"
+  },
+  {
+    "path": "/puja/diwali-puja-nri",
+    "component": "DiwaliPujaNRI",
+    "importPath": "./pages/DiwaliPuja/DiwaliPujaNRI"
+  },
+  {
+    "path": "/puja/diwali-puja",
+    "component": "Navigate"
+  },
+  {
+    "path": "/puja/diwali-puja-for-nri",
+    "component": "Navigate"
+  },
+  {
+    "path": "/puja/36",
+    "component": "Navigate"
+  },
+  {
+    "path": "/puja/:slug",
+    "component": "PujaDetails",
+    "importPath": "./pages/Puja/PujaDetails"
+  },
+  {
+    "path": "/puja/booking",
+    "component": "PujaBooking",
+    "importPath": "./pages/Puja/PujaBooking"
+  },
+  {
+    "path": "/prasadam",
+    "component": "Prasadam",
+    "importPath": "./pages/Prasadam"
+  },
+  {
+    "path": "/prasadam/73",
+    "component": "Navigate"
+  },
+  {
+    "path": "/prasadam/:slug",
+    "component": "PrasadamDetails",
+    "importPath": "./pages/Prasadam/PrasadamDetails"
+  },
+  {
+    "path": "/product",
+    "component": "ProductListing",
+    "importPath": "./pages/Product"
+  },
+  {
+    "path": "/product/:slug",
+    "component": "ProductDetails",
+    "importPath": "./pages/Product/ProductDetails"
+  },
+  {
+    "path": "/cart",
+    "component": "Cart",
+    "importPath": "./pages/Cart"
+  },
+  {
+    "path": "/checkout",
+    "component": "Checkout",
+    "importPath": "./pages/Checkout"
+  },
+  {
+    "path": "/order-confirmation",
+    "component": "OrderConfirmation",
+    "importPath": "./pages/OrderConfirmation"
+  },
+  {
+    "path": "/occasions",
+    "component": "Occasions",
+    "importPath": "./pages/Occasions"
+  },
+  {
+    "path": "/occasions/:slug",
+    "component": "OccasionDetail",
+    "importPath": "./pages/Occasions/OccasionDetail"
+  },
+  {
+    "path": "/occasion",
+    "component": "Navigate"
+  },
+  {
+    "path": "/occasion/:slug",
+    "component": "OccasionDetail",
+    "importPath": "./pages/Occasions/OccasionDetail"
+  },
+  {
+    "path": "/festivals",
+    "component": "Occasions",
+    "importPath": "./pages/Occasions"
+  },
+  {
+    "path": "/festivals/:slug",
+    "component": "OccasionDetail",
+    "importPath": "./pages/Occasions/OccasionDetail"
+  },
+  {
+    "path": "/chadhava",
+    "component": "Chadhava",
+    "importPath": "./pages/Chadhava"
+  },
+  {
+    "path": "/chadhava/36",
+    "component": "Navigate"
+  },
+  {
+    "path": "/chadhava/:slug",
+    "component": "ChadhavaDetails",
+    "importPath": "./pages/Chadhava/ChadhavaDetails"
+  },
+  {
+    "path": "/accommodation/dharamshala/:temple_name/:dharamshala_name",
+    "component": "ParamsRedirect"
+  },
+  {
+    "path": "/yatra/dharamshalas/:temple_name/:dharamshala_name",
+    "component": "AccommodationDetails",
+    "importPath": "./pages/Accommodation/AccommodationDetails"
+  },
+  {
+    "path": "/accommodation/hotel/:temple_name/:dharamshala_name",
+    "component": "ParamsRedirect"
+  },
+  {
+    "path": "/yatra/hotels/:temple_name/:dharamshala_name",
+    "component": "AccommodationDetails",
+    "importPath": "./pages/Accommodation/AccommodationDetails"
+  },
+  {
+    "path": "/accommodation/ashram/:temple_name/:dharamshala_name",
+    "component": "ParamsRedirect"
+  },
+  {
+    "path": "/yatra/ashrams/:temple_name/:dharamshala_name",
+    "component": "AccommodationDetails",
+    "importPath": "./pages/Accommodation/AccommodationDetails"
+  },
+  {
+    "path": "/accommodation/:category/detail/:dharamshala_name",
+    "component": "AccommodationDetails",
+    "importPath": "./pages/Accommodation/AccommodationDetails"
+  },
+  {
+    "path": "/accommodation/hotel/detail/:dharamshala_name",
+    "component": "ParamsRedirect"
+  },
+  {
+    "path": "/yatra/hotels/detail/:dharamshala_name",
+    "component": "AccommodationDetails",
+    "importPath": "./pages/Accommodation/AccommodationDetails"
+  },
+  {
+    "path": "/accommodation/ashram/detail/:dharamshala_name",
+    "component": "ParamsRedirect"
+  },
+  {
+    "path": "/yatra/ashrams/detail/:dharamshala_name",
+    "component": "AccommodationDetails",
+    "importPath": "./pages/Accommodation/AccommodationDetails"
+  },
+  {
+    "path": "/accommodation/dharamshala/detail/:dharamshala_name",
+    "component": "ParamsRedirect"
+  },
+  {
+    "path": "/yatra/dharamshalas/detail/:dharamshala_name",
+    "component": "AccommodationDetails",
+    "importPath": "./pages/Accommodation/AccommodationDetails"
+  },
+  {
+    "path": "/accommodation/dharamshala/:slug",
+    "component": "ParamsRedirect"
+  },
+  {
+    "path": "/yatra/dharamshalas/:slug",
+    "component": "Accommodation",
+    "importPath": "./pages/Accommodation"
+  },
+  {
+    "path": "/accommodation/hotel/:slug",
+    "component": "ParamsRedirect"
+  },
+  {
+    "path": "/yatra/hotels/:slug",
+    "component": "Accommodation",
+    "importPath": "./pages/Accommodation"
+  },
+  {
+    "path": "/accommodation/ashram/:slug",
+    "component": "ParamsRedirect"
+  },
+  {
+    "path": "/yatra/ashrams/:slug",
+    "component": "Accommodation",
+    "importPath": "./pages/Accommodation"
+  },
+  {
+    "path": "/accommodation/dharamshala",
+    "component": "Navigate"
+  },
+  {
+    "path": "/yatra/dharamshalas",
+    "component": "AccommodationLanding",
+    "importPath": "./pages/Accommodation/AccommodationLanding"
+  },
+  {
+    "path": "/accommodation/hotel",
+    "component": "Navigate"
+  },
+  {
+    "path": "/yatra/hotels",
+    "component": "AccommodationLanding",
+    "importPath": "./pages/Accommodation/AccommodationLanding"
+  },
+  {
+    "path": "/accommodation/ashram",
+    "component": "Navigate"
+  },
+  {
+    "path": "/yatra/ashrams",
+    "component": "AccommodationLanding",
+    "importPath": "./pages/Accommodation/AccommodationLanding"
+  },
+  {
+    "path": "/accommodation",
+    "component": "Navigate"
+  },
+  {
+    "path": "/dharamshala",
+    "component": "Navigate"
+  },
+  {
+    "path": "/astro-naman",
+    "component": "Astro",
+    "importPath": "./pages/Astro"
+  },
+  {
+    "path": "/astro-call",
+    "component": "AstroCall",
+    "importPath": "./pages/AstroCall"
+  },
+  {
+    "path": "/astro-chat",
+    "component": "AstroChat",
+    "importPath": "./pages/AstroChat"
+  },
+  {
+    "path": "/devotee-dashboard",
+    "component": "DevoteeDashboard",
+    "importPath": "./pages/DevoteeDashboard"
+  },
+  {
+    "path": "/pandit-dashboard",
+    "component": "PanditDashboard",
+    "importPath": "./pages/PanditDashboard"
+  },
+  {
+    "path": "/wallet",
+    "component": "Wallet",
+    "importPath": "./pages/Wallet"
+  },
+  {
+    "path": "/pandit-portal",
+    "component": "Navigate"
+  },
+  {
+    "path": "/pandit-portal/login",
+    "component": "Navigate"
+  },
+  {
+    "path": "/astro/:tab?",
+    "component": "VedicConsultants",
+    "importPath": "./pages/Astro/VedicConsultants"
+  },
+  {
+    "path": "/vedic-consultants",
+    "component": "VedicConsultants",
+    "importPath": "./pages/Astro/VedicConsultants"
+  },
+  {
+    "path": "/thank-you",
+    "component": "ThankYou",
+    "importPath": "./pages/ThankYou"
+  },
+  {
+    "path": "/live-darshan",
+    "component": "LiveDarshan",
+    "importPath": "./pages/LiveDarshan"
+  },
+  {
+    "path": "/live-darshan/:slug",
+    "component": "LiveDarshanDetail",
+    "importPath": "./pages/LiveDarshan/LiveDarshanDetail"
+  },
+  {
+    "path": "/my-trips",
+    "component": "MyTrips",
+    "importPath": "./pages/MyTrips"
+  },
+  {
+    "path": "/login",
+    "component": "Login",
+    "importPath": "./pages/Login"
+  },
+  {
+    "path": "/reset-password/:token",
+    "component": "ResetPassword",
+    "importPath": "./pages/Login/ResetPassword"
+  },
+  {
+    "path": "/blogs",
+    "component": "Blogs",
+    "importPath": "./pages/Blogs"
+  },
+  {
+    "path": "/blog",
+    "component": "Blogs",
+    "importPath": "./pages/Blogs"
+  },
+  {
+    "path": "/consultation",
+    "component": "Consultation",
+    "importPath": "./pages/Consultation/Consultation"
+  },
+  {
+    "path": "/blog/shirdi-yatra",
+    "component": "ShirdiYatra",
+    "importPath": "./pages/Yatra/ShirdiYatra"
+  },
+  {
+    "path": "/blogs/legend-of-kedarnath",
+    "component": "KedarnathLegend",
+    "importPath": "./pages/Blogs/KedarnathLegend"
+  },
+  {
+    "path": "/blogs/mysteries-of-jagannath-puri",
+    "component": "JagannathMystery",
+    "importPath": "./pages/Blogs/JagannathMystery"
+  },
+  {
+    "path": "/blog/kedarnath-temple-yatra-history-legend",
+    "component": "KedarnathBlog",
+    "importPath": "./pages/Blogs/KedarnathBlog"
+  },
+  {
+    "path": "/blog/ram-mandir-ayodhya-history-darshan-guide",
+    "component": "RamMandirBlog",
+    "importPath": "./pages/Blogs/RamMandirBlog"
+  },
+  {
+    "path": "/blog/tirupati-balaji-darshan-booking-laddu-mystery",
+    "component": "TirupatiBlog",
+    "importPath": "./pages/Blogs/TirupatiBlog"
+  },
+  {
+    "path": "/blog/golden-temple-amritsar-history-langar-guide",
+    "component": "GoldenTempleBlog",
+    "importPath": "./pages/Blogs/GoldenTempleBlog"
+  },
+  {
+    "path": "/blog/chardham-yatra-medical-tips-packing-guide",
+    "component": "ChardhamBlog",
+    "importPath": "./pages/Blogs/ChardhamBlog"
+  },
+  {
+    "path": "/blog/kashi-vishwanath-moksha-ganga-aarti-guide",
+    "component": "KashiBlog",
+    "importPath": "./pages/Blogs/KashiBlog"
+  },
+  {
+    "path": "/blog/mahakaleshwar-ujjain-jyotirlinga-bhasma-aarti",
+    "component": "MahakaleshwarBlog",
+    "importPath": "./pages/Blogs/MahakaleshwarBlog"
+  },
+  {
+    "path": "/blog/shirdi-sai-baba-11-vachan-promises-meaning",
+    "component": "ShirdiPromisesBlog",
+    "importPath": "./pages/Blogs/ShirdiPromisesBlog"
+  },
+  {
+    "path": "/blog/vedic-astrology-temple-remedies",
+    "component": "VedicAstrologyBlog",
+    "importPath": "./pages/Blogs/VedicAstrologyBlog"
+  },
+  {
+    "path": "/blog/holi-2026-history-significance-rituals",
+    "component": "Holi2026Blog",
+    "importPath": "./pages/Blogs/Holi2026Blog"
+  },
+  {
+    "path": "/blog/hanuman-jayanti-2026-date-puja-rituals",
+    "component": "HanumanJayanti2026Blog",
+    "importPath": "./pages/Blogs/HanumanJayanti2026Blog"
+  },
+  {
+    "path": "/blog/chaitra-navratri-2026-dates-muhurat-rituals",
+    "component": "ChaitraNavratri2026Blog",
+    "importPath": "./pages/Blogs/ChaitraNavratri2026Blog"
+  },
+  {
+    "path": "/blog/krishna-janmashtami-2026-date-puja-rituals",
+    "component": "KrishnaJanmashtami2026Blog",
+    "importPath": "./pages/Blogs/KrishnaJanmashtami2026Blog"
+  },
+  {
+    "path": "/blog/april-full-moon-2026-pink-moon-guide",
+    "component": "PinkMoon2026Blog",
+    "importPath": "./pages/Blogs/PinkMoon2026Blog"
+  },
+  {
+    "path": "/blog/satyanarayan-pooja-peace-positivity-guide",
+    "component": "SatyanarayanPoojaBlog",
+    "importPath": "./pages/Blogs/SatyanarayanPoojaBlog"
+  },
+  {
+    "path": "/blog/vastu-shanti-puja-new-home-guide",
+    "component": "VastuShantiPujaBlog",
+    "importPath": "./pages/Blogs/VastuShantiPujaBlog"
+  },
+  {
+    "path": "/blog/vastu-shastra-guide-home",
+    "component": "VastuShastraBlog",
+    "importPath": "./pages/Blogs/VastuShastra"
+  },
+  {
+    "path": "/blog/graha-shanti-puja-planetary-balance-guide",
+    "component": "GrahaShantiPujaBlog",
+    "importPath": "./pages/Blogs/GrahaShantiPujaBlog"
+  },
+  {
+    "path": "/blog/sabarimala-case-explained-complete-story-legal-battle",
+    "component": "SabarimalaCaseBlog",
+    "importPath": "./pages/Blogs/SabarimalaCaseBlog"
+  },
+  {
+    "path": "/blog/Everything-You-Should-Know-About-the-12-Jyotirlingas-of-Lord-Shiva-and-Their-Spiritual-Significance",
+    "component": "JyotirLing",
+    "importPath": "./pages/Blogs/JyotirlingaBlog"
+  },
+  {
+    "path": "/blog/mallikarjuna-jyotirlinga",
+    "component": "MallikarjunaJyotirlinga",
+    "importPath": "./pages/Blogs/TwelveJyotirlingas/MallikarjunaJyotirlinga"
+  },
+  {
+    "path": "/blog/omkareshwar-jyotirlinga",
+    "component": "OmkareshwarJyotirling",
+    "importPath": "./pages/Blogs/TwelveJyotirlingas/OmkareshwarJyotirling"
+  },
+  {
+    "path": "/blog/grishneshwar-jyotirlinga",
+    "component": "GrishneshwarJyotirling",
+    "importPath": "./pages/Blogs/TwelveJyotirlingas/GrishneshwarJyotirlinga"
+  },
+  {
+    "path": "/blog/rameshwaram-jyotirlinga",
+    "component": "RameshwaramJyotirlinga",
+    "importPath": "./pages/Blogs/TwelveJyotirlingas/RameshwaramJyotirlinga"
+  },
+  {
+    "path": "/blog/kashiVishwanath-jyotirlinga",
+    "component": "KashiVishwanathJyotirlinga",
+    "importPath": "./pages/Blogs/TwelveJyotirlingas/KashiVishwanathJyotirlinga"
+  },
+  {
+    "path": "/blog/phag-nimantran-barsana-holi-guide",
+    "component": "PhagNimantranBlog",
+    "importPath": "./pages/Blogs/PhagNimantranBlog"
+  },
+  {
+    "path": "/blog/laddu-mar-holi-barsana-guide",
+    "component": "LadduMarHoliBlog",
+    "importPath": "./pages/Blogs/LadduMarHoliBlog"
+  },
+  {
+    "path": "/blog/lathmar-holi-barsana-2026-darshan-guide",
+    "component": "LathmarHoliBlog",
+    "importPath": "@/pages/Blogs/LathmarHoliBlog"
+  },
+  {
+    "path": "/blog/nandgaon-lathmar-holi-2026-darshan-guide",
+    "component": "NandgaonLathmarHoliBlog",
+    "importPath": "@/pages/Blogs/NandgaonLathmarHoliBlog"
+  },
+  {
+    "path": "/blog/rangbharni-ekadashi-vrindavan-2026-darshan-guide",
+    "component": "RangbharniEkadashiBlog",
+    "importPath": "@/pages/Blogs/RangbharniEkadashiBlog"
+  },
+  {
+    "path": "/blog/mathura-janmabhoomi-huranga-2026-darshan-guide",
+    "component": "MathuraJanmabhoomiBlog",
+    "importPath": "@/pages/Blogs/MathuraJanmabhoomiBlog"
+  },
+  {
+    "path": "/blog/chhadimar-holi-gokul-2026-darshan-guide-tips",
+    "component": "GokulChhadimarHoliBlog",
+    "importPath": "@/pages/Blogs/GokulChhadimarHoliBlog"
+  },
+  {
+    "path": "/blog/phalen-gaon-ki-holi-2026-fire-ritual-travel-guide-tips",
+    "component": "PhalenGaonHoliBlog",
+    "importPath": "@/pages/Blogs/PhalenGaonHoliBlog"
+  },
+  {
+    "path": "/blog/dauji-huranga-2026-baldeo-darshan-guide-tips",
+    "component": "DaujiHurangaBlog",
+    "importPath": "@/pages/Blogs/DaujiHurangaBlog"
+  },
+  {
+    "path": "/blog/sun-sign-vs-moon-sign-difference",
+    "component": "SunMoonSignBlog",
+    "importPath": "./pages/Blogs/SunMoonSignBlog"
+  },
+  {
+    "path": "/blog/vedic-vs-western-astrology-difference",
+    "component": "AstrologyComparisonBlog",
+    "importPath": "./pages/Blogs/AstrologyComparisonBlog"
+  },
+  {
+    "path": "/blog/vedic-astrology-predictions-global-tensions-2026",
+    "component": "GlobalTensions2026Blog",
+    "importPath": "./pages/Blogs/GlobalTensions2026Blog"
+  },
+  {
+    "path": "/blog/shukra-gochar-april-2026-venus-in-taurus",
+    "component": "ShukraGocharApril2026Blog",
+    "importPath": "./pages/Blogs/ShukraGocharApril2026Blog"
+  },
+  {
+    "path": "/blog/bankey-bihari-temple-darshan-update-2026-reforms",
+    "component": "BankeyBihariDarshan2026Blog",
+    "importPath": "./pages/Blogs/BankeyBihariDarshan2026Blog"
+  },
+  {
+    "path": "/blog/buddha-purnima-2026-guide",
+    "component": "BuddhaPurnima2026Blog",
+    "importPath": "./pages/Blogs/BuddhaPurnima2026Blog"
+  },
+  {
+    "path": "/blog/mahakaleshwar-jyotirlinga-ujjain-guide",
+    "component": "MahakaleshwarJyotirlinga",
+    "importPath": "./pages/Blogs/TwelveJyotirlingas/MahakaleshwarJyotirlinga"
+  },
+  {
+    "path": "/blog/somnath-jyotirlinga-gujarat-guide",
+    "component": "SomnathJyotrilinga",
+    "importPath": "./pages/Blogs/TwelveJyotirlingas/SomnathJyotrilinga"
+  },
+  {
+    "path": "/blog/trimbakeshwar-jyotirlinga-nashik-guide",
+    "component": "TrimbakeshwarJyotirlinga",
+    "importPath": "./pages/Blogs/TwelveJyotirlingas/TrimbakeshwarJyotirlinga"
+  },
+  {
+    "path": "/blog/bhimashankar-jyotirlinga-guide",
+    "component": "BhimashankarJyotirlinga",
+    "importPath": "./pages/Blogs/TwelveJyotirlingas/BhimashankarJyotirlinga"
+  },
+  {
+    "path": "/blog/kedarnath-jyotirlinga-guide",
+    "component": "KedarnathJyotirlinga",
+    "importPath": "./pages/Blogs/TwelveJyotirlingas/KedarnathJyotirlinga"
+  },
+  {
+    "path": "/blog/nageshwar-jyotirlinga-guide",
+    "component": "NageshwarJyotirlinga",
+    "importPath": "./pages/Blogs/TwelveJyotirlingas/NageshwarJyotirlinga"
+  },
+  {
+    "path": "/blog/vaidyanath-jyotirlinga-guide",
+    "component": "VaidyanathJyotirlinga",
+    "importPath": "./pages/Blogs/TwelveJyotirlingas/VaidyanathJyotirlinga"
+  },
+  {
+    "path": "/blog/:slug",
+    "component": "BlogTemplate",
+    "importPath": "./pages/Blogs/BlogTemplate"
+  },
+  {
+    "path": "/blogs/:slug",
+    "component": "BlogTemplate",
+    "importPath": "./pages/Blogs/BlogTemplate"
+  },
+  {
+    "path": "/zodiac-signs",
+    "component": "ZodiacSigns",
+    "importPath": "./pages/ZodiacSigns"
+  },
+  {
+    "path": "/zodiac-signs/:slug",
+    "component": "ZodiacSignDetail",
+    "importPath": "./pages/ZodiacSigns/ZodiacSignDetail"
+  },
+  {
+    "path": "/game",
+    "component": "Game",
+    "importPath": "./pages/Game"
+  },
+  {
+    "path": "/mahashivratari",
+    "component": "Mahashivratri",
+    "importPath": "./pages/Mahashivratari"
+  },
+  {
+    "path": "/international-temples",
+    "component": "InternationalTemple",
+    "importPath": "./pages/InternationalTemple"
+  },
+  {
+    "path": "/international-temples/:slug",
+    "component": "InternationalTemple",
+    "importPath": "./pages/InternationalTemple"
+  },
+  {
+    "path": "/about-us",
+    "component": "AboutUs",
+    "importPath": "./pages/AboutUs"
+  },
+  {
+    "path": "/news-events",
+    "component": "NewsEvents",
+    "importPath": "./pages/NewsEvents"
+  },
+  {
+    "path": "/news-events/:slug",
+    "component": "NewsDetail",
+    "importPath": "./pages/NewsEvents/NewsDetail"
+  },
+  {
+    "path": "/gallery",
+    "component": "Gallery",
+    "importPath": "./pages/Gallery"
+  },
+  {
+    "path": "/terms-conditions",
+    "component": "TermsConditions",
+    "importPath": "./pages/TermsConditions"
+  },
+  {
+    "path": "/privacy-policy",
+    "component": "PrivacyPolicy",
+    "importPath": "./pages/PrivacyPolicy"
+  },
+  {
+    "path": "/disclaimer",
+    "component": "Disclaimer",
+    "importPath": "./pages/Disclaimer"
+  },
+  {
+    "path": "/thank-you",
+    "component": "ThankYou",
+    "importPath": "./pages/ThankYou"
+  },
+  {
+    "path": "/temples/thank-you",
+    "component": "ThankYou",
+    "importPath": "./pages/ThankYou"
+  },
+  {
+    "path": "/yatra/thank-you",
+    "component": "ThankYou",
+    "importPath": "./pages/ThankYou"
+  },
+  {
+    "path": "/puja/thank-you",
+    "component": "ThankYou",
+    "importPath": "./pages/ThankYou"
+  },
+  {
+    "path": "/darshan/thank-you",
+    "component": "ThankYou",
+    "importPath": "./pages/ThankYou"
+  },
+  {
+    "path": "/prasadam/thank-you",
+    "component": "ThankYou",
+    "importPath": "./pages/ThankYou"
+  },
+  {
+    "path": "/accommodation/thank-you",
+    "component": "ThankYou",
+    "importPath": "./pages/ThankYou"
+  },
+  {
+    "path": "/:category/thank-you",
+    "component": "ThankYou",
+    "importPath": "./pages/ThankYou"
+  },
+  {
+    "path": "/:category/:slug/thank-you",
+    "component": "ThankYou",
+    "importPath": "./pages/ThankYou"
+  },
+  {
+    "path": "/delete-account",
+    "component": "DeleteAccount",
+    "importPath": "./pages/DeleteAccount"
+  },
+  {
+    "path": "/404",
+    "component": "NotFound",
+    "importPath": "./pages/NotFound"
+  },
+  {
+    "path": "*",
+    "component": "NotFound",
+    "importPath": "./pages/NotFound"
+  }
+]

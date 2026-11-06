@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>NamanDarshan - Frontend SEO Metadata Audit Report</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap');
+
+    @page {
+      size: A4 portrait;
+      margin: 18mm 16mm 20mm 16mm;
+      @bottom-right {
+        content: counter(page);
+        font-family: 'Inter', sans-serif;
+        font-size: 9pt;
+        color: #64748B;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #1E293B;
+      background: #FFFFFF;
+      font-size: 10pt;
+      line-height: 1.5;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* Cover / Header Section */
+    .header-container {
+      border-bottom: 2px solid #E2E8F0;
+      padding-bottom: 18px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .brand-title {
+      font-size: 24pt;
+      font-weight: 800;
+      color: #0F172A;
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-title span {
+      color: #EA580C;
+    }
+
+    .doc-subtitle {
+      font-size: 12pt;
+      font-weight: 600;
+      color: #475569;
+      margin-top: 4px;
+    }
+
+    .meta-box {
+      text-align: right;
+      font-size: 8.5pt;
+      color: #64748B;
+      line-height: 1.4;
+    }
+
+    .meta-box strong {
+      color: #0F172A;
+    }
+
+    .badge-confidential {
+      display: inline-block;
+      background: #FEF2F2;
+      color: #DC2626;
+      border: 1px solid #FECACA;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 7.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+
+    /* Metrics Grid */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .metric-card {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 8px;
+      padding: 12px 14px;
+      position: relative;
+    }
+
+    .metric-card.critical {
+      border-left: 4px solid #DC2626;
+      background: #FFFBFB;
+    }
+
+    .metric-card.warning {
+      border-left: 4px solid #F59E0B;
+      background: #FFFDF9;
+    }
+
+    .metric-card.info {
+      border-left: 4px solid #3B82F6;
+      background: #F8FAFC;
+    }
+
+    .metric-card.success {
+      border-left: 4px solid #10B981;
+      background: #F0FDF4;
+    }
+
+    .metric-label {
+      font-size: 7.5pt;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: #64748B;
+      margin-bottom: 4px;
+    }
+
+    .metric-value {
+      font-size: 18pt;
+      font-weight: 800;
+      color: #0F172A;
+      line-height: 1.1;
+    }
+
+    .metric-sub {
+      font-size: 7.5pt;
+      color: #94A3B8;
+      margin-top: 3px;
+    }
+
+    /* Section Headings */
+    h2.section-title {
+      font-size: 13pt;
+      font-weight: 700;
+      color: #0F172A;
+      margin: 22px 0 10px 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1.5px solid #E2E8F0;
+      padding-bottom: 6px;
+    }
+
+    h3.category-subtitle {
+      font-size: 10.5pt;
+      font-weight: 700;
+      color: #334155;
+      margin: 14px 0 8px 0;
+    }
+
+    p.section-intro {
+      font-size: 9pt;
+      color: #475569;
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 16px;
+      font-size: 8pt;
+      page-break-inside: auto;
+    }
+
+    tr {
+      page-break-inside: avoid;
+      page-break-after: auto;
+    }
+
+    th {
+      background: #F1F5F9;
+      color: #334155;
+      font-weight: 700;
+      text-align: left;
+      padding: 7px 9px;
+      border: 1px solid #CBD5E1;
+      text-transform: uppercase;
+      font-size: 7pt;
+      letter-spacing: 0.4px;
+    }
+
+    td {
+      padding: 6px 9px;
+      border: 1px solid #E2E8F0;
+      vertical-align: top;
+      color: #334155;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #F8FAFC;
+    }
+
+    .path-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      color: #0F172A;
+      font-weight: 600;
+      font-size: 7.5pt;
+      background: #F1F5F9;
+      padding: 2px 4px;
+      border-radius: 3px;
+      word-break: break-all;
+    }
+
+    .file-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      color: #64748B;
+      font-size: 7pt;
+      margin-top: 2px;
+      word-break: break-all;
+    }
+
+    /* Badges */
+    .status-badge {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-size: 6.8pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+    }
+
+    .badge-missing {
+      background: #FEE2E2;
+      color: #B91C1C;
+      border: 1px solid #FECACA;
+    }
+
+    .badge-fallback {
+      background: #FEF3C7;
+      color: #B45309;
+      border: 1px solid #FDE68A;
+    }
+
+    .badge-partial {
+      background: #E0E7FF;
+      color: #4338CA;
+      border: 1px solid #C7D2FE;
+    }
+
+    .badge-success {
+      background: #DCFCE7;
+      color: #15803D;
+      border: 1px solid #BBF7D0;
+    }
+
+    /* Callout Boxes */
+    .callout {
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin: 12px 0;
+      font-size: 8.5pt;
+      line-height: 1.45;
+    }
+
+    .callout-warning {
+      background: #FFFBEB;
+      border-left: 4px solid #F59E0B;
+      color: #92400E;
+    }
+
+    .callout-danger {
+      background: #FEF2F2;
+      border-left: 4px solid #EF4444;
+      color: #991B1B;
+    }
+
+    .callout-info {
+      background: #EFF6FF;
+      border-left: 4px solid #3B82F6;
+      color: #1E40AF;
+    }
+
+    .callout strong {
+      font-weight: 700;
+    }
+
+    .page-break {
+      page-break-before: always;
+    }
+
+    /* Code Snippet Box */
+    .code-box {
+      background: #0F172A;
+      color: #E2E8F0;
+      padding: 12px 16px;
+      border-radius: 6px;
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 7.5pt;
+      line-height: 1.4;
+      margin: 10px 0 16px 0;
+      overflow-x: auto;
+    }
+
+    .code-box .keyword { color: #F43F5E; }
+    .code-box .string { color: #34D399; }
+    .code-box .attr { color: #38BDF8; }
+    .code-box .tag { color: #FBBF24; }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <div class="header-container">
+    <div>
+      <div class="brand-title">Naman<span>Darshan</span></div>
+      <div class="doc-subtitle">Frontend SEO Metadata Audit & Missing Tags Report</div>
+    </div>
+    <div class="meta-box">
+      <div class="badge-confidential">Confidential / Internal Report</div><br>
+      <strong>Audit Date:</strong> November 5, 2026<br>
+      <strong>Audited App:</strong> React SPA (<code>/namandarshan/src</code>)<br>
+      <strong>Scope:</strong> Routes in <code>App.tsx</code> & Page Components
+    </div>
+  </div>
+
+  <!-- Metrics Grid -->
+  <div class="metrics-grid">
+    <div class="metric-card critical">
+      <div class="metric-label">Zero SEO Pages</div>
+      <div class="metric-value">14</div>
+      <div class="metric-sub">No title, desc, or tags at all</div>
+    </div>
+    <div class="metric-card warning">
+      <div class="metric-label">Blank Fallback SEO</div>
+      <div class="metric-value">2</div>
+      <div class="metric-sub">&lt;SEO /&gt; with no props</div>
+    </div>
+    <div class="metric-card info">
+      <div class="metric-label">Missing Desc / Tags</div>
+      <div class="metric-value">28</div>
+      <div class="metric-sub">5 missing desc, 23 missing tags</div>
+    </div>
+    <div class="metric-card success">
+      <div class="metric-label">Fully Optimized</div>
+      <div class="metric-value">92</div>
+      <div class="metric-sub">Custom title, desc & tags</div>
+    </div>
+  </div>
+
+  <!-- Executive Summary -->
+  <h2 class="section-title">1. Executive Summary & Impact Analysis</h2>
+  <p class="section-intro">
+    This technical SEO audit covers all <strong>205 routes</strong> defined in <code>namandarshan/src/App.tsx</code> and <strong>141 unique page components</strong> located in <code>src/pages</code>. 
+    In modern Single Page Applications (SPAs), dynamic <code>&lt;title&gt;</code>, <code>&lt;meta name="description"&gt;</code>, and <code>&lt;meta name="keywords"&gt;</code> tags are managed client-side via <code>react-helmet-async</code> through the reusable <code>&lt;SEO /&gt;</code> component.
+  </p>
+
+  <div class="callout callout-danger">
+    <strong>Key Risk: Client-Side Meta Leakage in SPA Navigations</strong><br>
+    When a user or search bot navigates to a route that does not declare an <code>&lt;SEO /&gt;</code> or <code>&lt;Helmet&gt;</code> component, the browser <strong>retains the previous page's title and description</strong>. For example, navigating from the homepage to a blog or checkout retains the homepage's metadata, misleading search engine crawlers and degrading Click-Through Rate (CTR) in Search Engine Results Pages (SERPs).
+  </div>
+
+  <table style="margin-top: 10px;">
+    <thead>
+      <tr>
+        <th style="width: 25%;">Category</th>
+        <th style="width: 15%;">Component Count</th>
+        <th style="width: 20%;">Severity</th>
+        <th style="width: 40%;">Primary Issue</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Category 1: Zero SEO</strong></td>
+        <td>14 components</td>
+        <td><span class="status-badge badge-missing">Critical</span></td>
+        <td>No <code>&lt;SEO&gt;</code>, <code>&lt;Helmet&gt;</code>, or <code>document.title</code> implemented.</td>
+      </tr>
+      <tr>
+        <td><strong>Category 2: Blank &lt;SEO /&gt;</strong></td>
+        <td>2 components</td>
+        <td><span class="status-badge badge-fallback">High</span></td>
+        <td>Renders <code>&lt;SEO /&gt;</code> with empty props; inherits generic site fallback.</td>
+      </tr>
+      <tr>
+        <td><strong>Category 3: Title Only</strong></td>
+        <td>5 components</td>
+        <td><span class="status-badge badge-fallback">High</span></td>
+        <td>Passes custom <code>title</code> only; missing meta description and keywords.</td>
+      </tr>
+      <tr>
+        <td><strong>Category 4: Missing Keywords Only</strong></td>
+        <td>23 components</td>
+        <td><span class="status-badge badge-partial">Medium</span></td>
+        <td>Title and description exist, but meta keywords/tags are missing.</td>
+      </tr>
+      <tr>
+        <td><strong>Category 5: Nested Route Sections</strong></td>
+        <td>5 child components</td>
+        <td><span class="status-badge badge-success">Inherited</span></td>
+        <td>Inherits dynamic SEO metadata from parent <code>DarshanNestedLayout</code>.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Page Break to Category 1 & 2 -->
+  <div class="page-break"></div>
+
+  <!-- Category 1 -->
+  <h2 class="section-title">2. Category 1: Pages Completely Missing All Metadata (Zero SEO)</h2>
+  <p class="section-intro">
+    The following 14 components lack any SEO wrapper or title declaration. The 4 blog articles in this list represent an <strong>immediate organic traffic leak</strong> as they cannot rank properly for high-intent search queries.
+  </p>
+
+  <h3 class="category-subtitle">A. High-Value Blog Articles (Immediate Organic Impact)</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 32%;">Route Path</th>
+        <th style="width: 30%;">Component & Source File</th>
+        <th style="width: 15%;">Missing Tags</th>
+        <th style="width: 23%;">Recommended Target Title</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="path-code">/blogs/legend-of-kedarnath</span></td>
+        <td><strong>KedarnathLegend</strong><div class="file-code">src/pages/Blogs/KedarnathLegend.tsx</div></td>
+        <td><span class="status-badge badge-missing">Title + Desc + Tags</span></td>
+        <td>Legend of Kedarnath: History, Myth & Significance</td>
+      </tr>
+      <tr>
+        <td><span class="path-code">/blog/golden-temple-amritsar-history-langar-guide</span></td>
+        <td><strong>GoldenTempleBlog</strong><div class="file-code">src/pages/Blogs/GoldenTempleBlog.tsx</div></td>
+        <td><span class="status-badge badge-missing">Title + Desc + Tags</span></td>
+        <td>Golden Temple Amritsar: History, Langar & Visitor Guide</td>
+      </tr>
+      <tr>
+        <td><span class="path-code">/blog/kashi-vishwanath-moksha-ganga-aarti-guide</span></td>
+        <td><strong>KashiBlog</strong><div class="file-code">src/pages/Blogs/KashiBlog.tsx</div></td>
+        <td><span class="status-badge badge-missing">Title + Desc + Tags</span></td>
+        <td>Kashi Vishwanath: Moksha, Ganga Aarti & Darshan Guide</td>
+      </tr>
+      <tr>
+        <td><span class="path-code">/blog/shirdi-sai-baba-11-vachan-promises-meaning</span></td>
+        <td><strong>ShirdiPromisesBlog</strong><div class="file-code">src/pages/Blogs/ShirdiPromisesBlog.tsx</div></td>
+        <td><span class="status-badge badge-missing">Title + Desc + Tags</span></td>
+        <td>Shirdi Sai Baba: 11 Vachan Promises & Spiritual Meaning</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3 class="category-subtitle">B. Transactional & E-Commerce Routes</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 25%;">Route Path</th>
+        <th style="width: 32%;">Component & Source File</th>
+        <th style="width: 15%;">Status</th>
+        <th style="width: 28%;">Recommended Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="path-code">/cart</span></td>
+        <td><strong>Cart</strong><div class="file-code">src/pages/Cart/index.tsx</div></td>
+        <td><span class="status-badge badge-missing">Missing All</span></td>
+        <td>Add <code>&lt;SEO title="Shopping Cart | NamanDarshan" /&gt;</code></td>
+      </tr>
+      <tr>
+        <td><span class="path-code">/checkout</span></td>
+        <td><strong>Checkout</strong><div class="file-code">src/pages/Checkout/index.tsx</div></td>
+        <td><span class="status-badge badge-missing">Missing All</span></td>
+        <td>Add <code>&lt;SEO title="Checkout | NamanDarshan" /&gt;</code></td>
+      </tr>
+      <tr>
+        <td><span class="path-code">/order-confirmation</span></td>
+        <td><strong>OrderConfirmation</strong><div class="file-code">src/pages/OrderConfirmation/index.tsx</div></td>
+        <td><span class="status-badge badge-missing">Missing All</span></td>
+        <td>Add <code>&lt;SEO title="Order Confirmed | NamanDarshan" /&gt;</code></td>
+      </tr>
+      <tr>
+        <td><span class="path-code">/booking</span></td>
+        <td><strong>BookNowPage</strong><div class="file-code">src/pages/BookNow/index.tsx</div></td>
+        <td><span class="status-badge badge-missing">Missing All</span></td>
+        <td>Add <code>&lt;SEO title="Book Puja & Darshan | NamanDarshan" /&gt;</code></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3 class="category-subtitle">C. Portals, Dashboards & Legal</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 25%;">Route Path</th>
+        <th style="width: 32%;">Component & Source File</th>
+        <th style="width: 15%;">Status</th>
+        <th style="width: 28%;">Recommended Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="path-code">/devotee-dashboard</span></td>
+        <td><strong>DevoteeDashboard</strong><div class="file-code">src/pages/DevoteeDashboard/index.tsx</div></td>
+        <td><span class="status-badge badge-missing">Missing All</span></td>
+        <td>Add Title & Set robots to <code>noindex, nofollow</code></td>
+      </tr>
+      <tr>
+        <td><span class="path-code">/pandit-dashboard</span></td>
+        <td><strong>PanditDashboard</strong><div class="file-code">src/pages/PanditDashboard/index.tsx</div></td>
+        <td><span class="status-badge badge-missing">Missing All</span></td>
+        <td>Add Title & Set robots to <code>noindex, nofollow</code></td>
+      </tr>
+      <tr>
+        <td><span class="path-code">/wallet</span></td>
+        <td><strong>Wallet</strong><div class="file-code">src/pages/Wallet/index.tsx</div></td>
+        <td><span class="status-badge badge-missing">Missing All</span></td>
+        <td>Add Title & Set robots to <code>noindex, nofollow</code></td>
+      </tr>
+      <tr>
+        <td><span class="path-code">/astro-call</span></td>
+        <td><strong>AstroCall</strong><div class="file-code">src/pages/AstroCall/index.tsx</div></td>
+        <td><span class="status-badge badge-missing">Missing All</span></td>
+        <td>Add Title: "Vedic Astro Consultation Call"</td>
+      </tr>
+      <tr>
+        <td><span class="path-code">/astro-chat</span></td>
+        <td><strong>AstroChat</strong><div class="file-code">src/pages/AstroChat/index.tsx</div></td>
+        <td><span class="status-badge badge-missing">Missing All</span></td>
+        <td>Add Title: "Live Vedic Astrology Chat"</td>
+      </tr>
+      <tr>
+        <td><span class="path-code">/termsandconditionprasadam</span></td>
+        <td><strong>TermsConditionsPrasadam</strong><div class="file-code">src/pages/Prasadam/components/Terms&ConditonsPrasadam.tsx</div></td>
+        <td><span class="status-badge badge-missing">Missing All</span></td>
+        <td>Add Title: "Prasadam Terms & Conditions"</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Category 2 -->
+  <h2 class="section-title">3. Category 2: Pages Using Blank &lt;SEO /&gt; (Generic Fallback)</h2>
+  <p class="section-intro">
+    These pages import and render <code>&lt;SEO /&gt;</code> without props. Consequently, they display the generic root fallback: <em>"Namandarshan - Your Gateway to Divine India"</em>.
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 30%;">Route Path</th>
+        <th style="width: 30%;">Component & File</th>
+        <th style="width: 15%;">Current State</th>
+        <th style="width: 25%;">Required Props to Add</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="path-code">/exclusive-temple-darshan-packeges</span></td>
+        <td><strong>ExclusivePackages</strong><div class="file-code">src/pages/ExclusivePackages.tsx (Line 86)</div></td>
+        <td><span class="status-badge badge-fallback">Generic Fallback</span></td>
+        <td>Pass custom <code>title</code>, <code>description</code> & <code>keywords</code> for VIP packages.</td>
+      </tr>
+      <tr>
+        <td><span class="path-code">/referral</span></td>
+        <td><strong>Referral</strong><div class="file-code">src/pages/Referral.tsx (Line 246)</div></td>
+        <td><span class="status-badge badge-fallback">Generic Fallback</span></td>
+        <td>Pass custom <code>title</code>, <code>description</code> & <code>keywords</code> for referral rewards.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Page Break to Category 3 & 4 -->
+  <div class="page-break"></div>
+
+  <!-- Category 3 -->
+  <h2 class="section-title">4. Category 3: Pages Missing Description & Meta Tags (Title Only)</h2>
+  <p class="section-intro">
+    These pages pass a custom <code>title</code> to <code>&lt;SEO /&gt;</code>, but omit <code>description</code> and <code>keywords</code>, causing search engines to auto-generate snippets from raw UI text.
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 32%;">Route Paths</th>
+        <th style="width: 28%;">Component & File</th>
+        <th style="width: 22%;">Current Title</th>
+        <th style="width: 18%;">Missing Elements</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>
+          <span class="path-code">/yatra/dharamshalas</span><br>
+          <span class="path-code">/yatra/hotels</span><br>
+          <span class="path-code">/yatra/ashrams</span>
+        </td>
+        <td><strong>AccommodationLanding</strong><div class="file-code">src/pages/Accommodation/AccommodationLanding.tsx</div></td>
+        <td>Find [Hotels/Ashrams/Dharamshalas] Near Your Temple | Naman Darshan</td>
+        <td><span class="status-badge badge-missing">Missing Desc & Tags</span></td>
+      </tr>
+      <tr>
+        <td>
+          <span class="path-code">/yatra/dharamshalas/:slug</span><br>
+          <span class="path-code">/yatra/hotels/:slug</span><br>
+          <span class="path-code">/yatra/ashrams/:slug</span>
+        </td>
+        <td><strong>Accommodation</strong><div class="file-code">src/pages/Accommodation/index.tsx</div></td>
+        <td>Compare & Book [Type] Near [Temple] | Naman Darshan</td>
+        <td><span class="status-badge badge-missing">Missing Desc & Tags</span></td>
+      </tr>
+      <tr>
+        <td><span class="path-code">/my-trips</span></td>
+        <td><strong>MyTrips</strong><div class="file-code">src/pages/MyTrips/index.tsx</div></td>
+        <td>My Account</td>
+        <td><span class="status-badge badge-missing">Missing Desc & Tags</span></td>
+      </tr>
+      <tr>
+        <td><span class="path-code">/login</span></td>
+        <td><strong>Login</strong><div class="file-code">src/pages/Login/index.tsx</div></td>
+        <td>Forgot Password</td>
+        <td><span class="status-badge badge-missing">Missing Desc & Tags</span></td>
+      </tr>
+      <tr>
+        <td><span class="path-code">/reset-password/:token</span></td>
+        <td><strong>ResetPassword</strong><div class="file-code">src/pages/Login/ResetPassword.tsx</div></td>
+        <td>Reset Password</td>
+        <td><span class="status-badge badge-missing">Missing Desc & Tags</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Category 4 -->
+  <h2 class="section-title">5. Category 4: Pages Missing Meta Tags / Keywords Only</h2>
+  <p class="section-intro">
+    These <strong>23 page components</strong> possess well-crafted meta titles and descriptions, but are missing target <code>keywords</code> / tags in their <code>&lt;SEO /&gt;</code> component calls.
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 28%;">Route Path</th>
+        <th style="width: 32%;">Component & File</th>
+        <th style="width: 25%;">Configured Title</th>
+        <th style="width: 15%;">Missing</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="path-code">/thank-you</span> (all 8 variants)</td>
+        <td><strong>ThankYou</strong><div class="file-code">src/pages/ThankYou.tsx</div></td>
+        <td>Booking Successful | Naman Darshan</td>
+        <td><span class="status-badge badge-partial">Keywords Only</span></td>
+      </tr>
+      <tr>
+        <td><span class="path-code">/404</span>, <span class="path-code">*</span></td>
+        <td><strong>NotFound</strong><div class="file-code">src/pages/NotFound.tsx</div></td>
+        <td>Page Not Found - Naman Darshan</td>
+        <td><span class="status-badge badge-partial">Keywords Only</span></td>
+      </tr>
+      <tr>
+        <td><span class="path-code">/suggest-temple</span></td>
+        <td><strong>SuggestTemple</strong><div class="file-code">src/pages/Temples/SuggestTemple.tsx</div></td>
+        <td>Suggest a Temple | NamanDarshan</td>
+        <td><span class="status-badge badge-partial">Keywords Only</span></td>
+      </tr>
+      <tr>
+        <td><span class="path-code">/temples/new</span></td>
+        <td><strong>NewTemplesPage</strong><div class="file-code">src/pages/Temples/NewTemplesPage.tsx</div></td>
+        <td>Temples | Naman Darshan</td>
+        <td><span class="status-badge badge-partial">Keywords Only</span></td>
+      </tr>
+      <tr>
+        <td><span class="path-code">/devotee-wall</span></td>
+        <td><strong>DevoteeWallPage</strong><div class="file-code">src/pages/DevoteeWall/DevoteeWallPage.tsx</div></td>
+        <td>Devotee Wall - Naman Darshan</td>
+        <td><span class="status-badge badge-partial">Keywords Only</span></td>
+      </tr>
+      <tr>
+        <td><span class="path-code">/profile</span></td>
+        <td><strong>ProfilePage</strong><div class="file-code">src/pages/DevoteeWall/ProfilePage.tsx</div></td>
+        <td>User Profile - Naman Darshan</td>
+        <td><span class="status-badge badge-partial">Keywords Only</span></td>
+      </tr>
+      <tr>
+        <td><span class="path-code">/volunteer</span></td>
+        <td><strong>VolunteerPage</strong><div class="file-code">src/pages/Volunteers/VoluenteerPage.tsx</div></td>
+        <td>Become a Naman Darshan Volunteer</td>
+        <td><span class="status-badge badge-partial">Keywords Only</span></td>
+      </tr>
+      <tr>
+        <td><span class="path-code">/consultation</span></td>
+        <td><strong>Consultation</strong><div class="file-code">src/pages/Consultation/Consultation.tsx</div></td>
+        <td>Book Vedic Puja Consultation</td>
+        <td><span class="status-badge badge-partial">Keywords Only</span></td>
+      </tr>
+      <tr>
+        <td><span class="path-code">/namandarshan-app</span></td>
+        <td><strong>EarlyAccess</strong><div class="file-code">src/pages/EarlyAccess/index.tsx</div></td>
+        <td>Naman Darshan App - Early Access</td>
+        <td><span class="status-badge badge-partial">Keywords Only</span></td>
+      </tr>
+      <tr>
+        <td><span class="path-code">/gallery</span></td>
+        <td><strong>Gallery</strong><div class="file-code">src/pages/Gallery.tsx</div></td>
+        <td>Sacred Gallery | NamanDarshan</td>
+        <td><span class="status-badge badge-partial">Keywords Only</span></td>
+      </tr>
+      <tr>
+        <td><span class="path-code">/news-events</span></td>
+        <td><strong>NewsEvents</strong><div class="file-code">src/pages/NewsEvents.tsx</div></td>
+        <td>Spiritual News & Events | NamanDarshan</td>
+        <td><span class="status-badge badge-partial">Keywords Only</span></td>
+      </tr>
+      <tr>
+        <td><span class="path-code">/news-events/:slug</span></td>
+        <td><strong>NewsDetail</strong><div class="file-code">src/pages/NewsEvents/NewsDetail.tsx</div></td>
+        <td>Dynamic News Title | NamanDarshan</td>
+        <td><span class="status-badge badge-partial">Keywords Only</span></td>
+      </tr>
+      <tr>
+        <td><span class="path-code">/terms-conditions</span></td>
+        <td><strong>TermsConditions</strong><div class="file-code">src/pages/TermsConditions.tsx</div></td>
+        <td>Terms & Conditions | NamanDarshan</td>
+        <td><span class="status-badge badge-partial">Keywords Only</span></td>
+      </tr>
+      <tr>
+        <td><span class="path-code">/privacy-policy</span></td>
+        <td><strong>PrivacyPolicy</strong><div class="file-code">src/pages/PrivacyPolicy.tsx</div></td>
+        <td>Privacy Policy | NamanDarshan</td>
+        <td><span class="status-badge badge-partial">Keywords Only</span></td>
+      </tr>
+      <tr>
+        <td><span class="path-code">/disclaimer</span></td>
+        <td><strong>Disclaimer</strong><div class="file-code">src/pages/Disclaimer.tsx</div></td>
+        <td>Disclaimer | NamanDarshan</td>
+        <td><span class="status-badge badge-partial">Keywords Only</span></td>
+      </tr>
+      <tr>
+        <td><span class="path-code">/delete-account</span></td>
+        <td><strong>DeleteAccount</strong><div class="file-code">src/pages/DeleteAccount.tsx</div></td>
+        <td>Delete Account | Naman Darshan</td>
+        <td><span class="status-badge badge-partial">Keywords Only</span></td>
+      </tr>
+      <tr>
+        <td><span class="path-code">/game</span></td>
+        <td><strong>Game</strong><div class="file-code">src/pages/Game.tsx</div></td>
+        <td>Sanatan Trivia Game - Test Your Devotion</td>
+        <td><span class="status-badge badge-partial">Keywords Only</span></td>
+      </tr>
+      <tr>
+        <td><span class="path-code">/kanwar-yatra-2026/stays/:slug</span></td>
+        <td><strong>KanwarYatraStayDetails</strong><div class="file-code">src/pages/Yatra/Kanwar Yatra/KanwarYatraStayDetails.tsx</div></td>
+        <td>[Stay Name] - Kanwar Yatra Accommodation</td>
+        <td><span class="status-badge badge-partial">Keywords Only</span></td>
+      </tr>
+      <tr>
+        <td><span class="path-code">/blogs/mysteries-of-jagannath-puri</span></td>
+        <td><strong>JagannathMystery</strong><div class="file-code">src/pages/Blogs/JagannathMystery.tsx</div></td>
+        <td>Unsolved Mysteries of Jagannath Temple</td>
+        <td><span class="status-badge badge-partial">Keywords Only</span></td>
+      </tr>
+      <tr>
+        <td><span class="path-code">/blog/chardham-yatra-medical-tips...</span></td>
+        <td><strong>ChardhamBlog</strong><div class="file-code">src/pages/Blogs/ChardhamBlog.tsx</div></td>
+        <td>Char Dham Yatra Medical Preparation Guide</td>
+        <td><span class="status-badge badge-partial">Keywords Only</span></td>
+      </tr>
+      <tr>
+        <td><span class="path-code">/blog/mahakaleshwar-ujjain...</span></td>
+        <td><strong>MahakaleshwarBlog</strong><div class="file-code">src/pages/Blogs/MahakaleshwarBlog.tsx</div></td>
+        <td>Mahakaleshwar Bhasma Aarti Booking Guide</td>
+        <td><span class="status-badge badge-partial">Keywords Only</span></td>
+      </tr>
+      <tr>
+        <td><span class="path-code">/blog/mahakaleshwar-jyotirlinga...</span></td>
+        <td><strong>MahakaleshwarJyotirlinga</strong><div class="file-code">src/pages/Blogs/TwelveJyotirlingas/...</div></td>
+        <td>Mahakaleshwar Jyotirlinga Ujjain Guide</td>
+        <td><span class="status-badge badge-partial">Keywords Only</span></td>
+      </tr>
+      <tr>
+        <td><span class="path-code">/blog/somnath-jyotirlinga-gujarat...</span></td>
+        <td><strong>SomnathJyotrilinga</strong><div class="file-code">src/pages/Blogs/TwelveJyotirlingas/...</div></td>
+        <td>Somnath Jyotirlinga Gujarat Guide</td>
+        <td><span class="status-badge badge-partial">Keywords Only</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Page Break to Recommendations -->
+  <div class="page-break"></div>
+
+  <!-- Recommendations & Standard Code Implementation -->
+  <h2 class="section-title">6. Implementation Roadmap & Technical Guide</h2>
+  <p class="section-intro">
+    Standardizing SEO across the React frontend is straightforward using the existing <code>&lt;SEO /&gt;</code> component (<code>src/components/SEO.tsx</code>). Follow this 3-tier action plan:
+  </p>
+
+  <div class="callout callout-info">
+    <strong>Standard Implementation Pattern</strong><br>
+    Import the SEO component at the top of the page and place it as the first element inside the returned JSX:
+  </div>
+
+  <div class="code-box">
+<span class="keyword">import</span> React <span class="keyword">from</span> <span class="string">'react'</span>;
+<span class="keyword">import</span> SEO <span class="keyword">from</span> <span class="string">'@/components/SEO'</span>;
+
+<span class="keyword">const</span> <span class="tag">GoldenTempleBlog</span> = () => {
+  <span class="keyword">return</span> (
+    &lt;<span class="tag">div</span> <span class="attr">className</span>=<span class="string">"min-h-screen bg-stone-50"</span>&gt;
+      &lt;<span class="tag">SEO</span>
+        <span class="attr">title</span>=<span class="string">"Golden Temple Amritsar: History, Langar Timings & Visitor Guide | NamanDarshan"</span>
+        <span class="attr">description</span>=<span class="string">"Complete pilgrimage guide to Sri Harmandir Sahib (Golden Temple) in Amritsar. Learn about langar seva, sacred sarovar, darshan timings and nearby holy sites."</span>
+        <span class="attr">keywords</span>={[
+          <span class="string">"golden temple amritsar"</span>,
+          <span class="string">"harmandir sahib darshan"</span>,
+          <span class="string">"amritsar langar timings"</span>,
+          <span class="string">"golden temple history"</span>,
+          <span class="string">"amritsar pilgrimage guide"</span>
+        ]}
+      /&gt;
+      {<span class="comment">/* Rest of page content */</span>}
+    &lt;/<span class="tag">div</span>&gt;
+  );
+};
+  </div>
+
+  <h3 class="category-subtitle">Recommended Execution Timeline</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 20%;">Phase</th>
+        <th style="width: 45%;">Target Scope</th>
+        <th style="width: 20%;">Target Duration</th>
+        <th style="width: 15%;">Priority</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Sprint 1: Critical Organic Fixes</strong></td>
+        <td>
+          • Add full <code>&lt;SEO /&gt;</code> to the 4 missing Blog pages.<br>
+          • Add custom title, desc & keywords to <code>ExclusivePackages.tsx</code> and <code>Referral.tsx</code>.
+        </td>
+        <td>1 - 2 Days</td>
+        <td><span class="status-badge badge-missing">P0 - Blocker</span></td>
+      </tr>
+      <tr>
+        <td><strong>Sprint 2: Flow & Landing Pages</strong></td>
+        <td>
+          • Add meta descriptions and tags to <code>AccommodationLanding.tsx</code> and <code>Accommodation/index.tsx</code>.<br>
+          • Add basic titles to <code>/cart</code>, <code>/checkout</code>, and <code>/order-confirmation</code>.
+        </td>
+        <td>2 - 3 Days</td>
+        <td><span class="status-badge badge-fallback">P1 - High</span></td>
+      </tr>
+      <tr>
+        <td><strong>Sprint 3: Keyword Enrichment & Hygiene</strong></td>
+        <td>
+          • Populate <code>keywords</code> arrays for Category 4 pages (ThankYou, Legal, Wall, Volunteers).<br>
+          • Delete or archive orphaned legacy directory <code>src/pages/FooterPages/</code>.
+        </td>
+        <td>2 Days</td>
+        <td><span class="status-badge badge-partial">P2 - Medium</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div style="margin-top: 25px; padding-top: 12px; border-top: 1px solid #E2E8F0; display: flex; justify-content: space-between; font-size: 7.5pt; color: #94A3B8;">
+    <span>Report generated via Antigravity Automated Codebase Audit</span>
+    <span>Document Ref: ND-SEO-2026-V1</span>
+    <span>Page 4 of 4</span>
+  </div>
+
+</body>
+</html>

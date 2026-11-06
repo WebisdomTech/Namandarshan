@@ -1,0 +1,4052 @@
+[
+  {
+    "file": "AboutUs.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Accommodation/AccommodationDetails.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Accommodation/AccommodationLanding.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Accommodation/index.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "AiKundali/index.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "AiKundali/KundaliReport.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "AiYatraPlanner/index.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Arti/ArtiDetails.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Arti/index.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Astro/components/AstroCard.tsx",
+    "isComponent": true,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Astro/index.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Astro/VedicConsultants.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "AstroCall/index.tsx",
+    "isComponent": false,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "AstroCall/WebRTCCall.tsx",
+    "isComponent": false,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "AstroChat/index.tsx",
+    "isComponent": false,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Blogs/AstrologyComparisonBlog.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Blogs/BankeyBihariDarshan2026Blog.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Blogs/BlogTemplate.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Blogs/BuddhaPurnima2026Blog.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Blogs/ChaitraNavratri2026Blog.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Blogs/ChardhamBlog.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Blogs/DaujiHurangaBlog.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Blogs/GlobalTensions2026Blog.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Blogs/GokulChhadimarHoliBlog.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Blogs/GokulHoliBlog.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Blogs/GoldenTempleBlog.tsx",
+    "isComponent": false,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Blogs/GrahaShantiPujaBlog.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Blogs/HanumanJayanti2026Blog.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Blogs/Holi2026Blog.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Blogs/index.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Blogs/JagannathMystery.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Blogs/JyotirlingaBlog.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": true,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Blogs/KashiBlog.tsx",
+    "isComponent": false,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Blogs/KedarnathBlog.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Blogs/KedarnathLegend.tsx",
+    "isComponent": false,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Blogs/KrishnaJanmashtami2026Blog.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Blogs/LadduMarHoliBlog.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": true,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Blogs/LathmarHoliBlog.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": true,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Blogs/MahakaleshwarBlog.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Blogs/MathuraHurangaBlog.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Blogs/MathuraJanmabhoomiBlog.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Blogs/NandgaonLathmarHoliBlog.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": true,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Blogs/PhagNimantranBlog.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": true,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Blogs/PhalenGaonHoliBlog.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Blogs/PhalenHoliBlog.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Blogs/PinkMoon2026Blog.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Blogs/RamMandirBlog.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Blogs/RangbharniEkadashiBlog.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": true,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Blogs/SabarimalaCaseBlog.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": true,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Blogs/SatyanarayanPoojaBlog.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Blogs/ShirdiPromisesBlog.tsx",
+    "isComponent": false,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Blogs/ShukraGocharApril2026Blog.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Blogs/SunMoonSignBlog.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": true,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Blogs/TirupatiBlog.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Blogs/TwelveJyotirlingas/BhimashankarJyotirlinga.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Blogs/TwelveJyotirlingas/GrishneshwarJyotirlinga.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Blogs/TwelveJyotirlingas/KashiVishwanathJyotirlinga.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Blogs/TwelveJyotirlingas/KedarnathJyotirlinga.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Blogs/TwelveJyotirlingas/MahakaleshwarJyotirlinga.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Blogs/TwelveJyotirlingas/MallikarjunaJyotirlinga.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Blogs/TwelveJyotirlingas/NageshwarJyotirlinga.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Blogs/TwelveJyotirlingas/OmkareshwarJyotirling.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Blogs/TwelveJyotirlingas/RameshwaramJyotirlinga.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Blogs/TwelveJyotirlingas/SomnathJyotrilinga.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Blogs/TwelveJyotirlingas/TrimbakeshwarJyotirlinga.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Blogs/TwelveJyotirlingas/VaidyanathJyotirlinga.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Blogs/VastuShantiPujaBlog.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Blogs/VastuShastra.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Blogs/VedicAstrologyBlog.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "BookNow/index.tsx",
+    "isComponent": false,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Cart/index.tsx",
+    "isComponent": false,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Chadhava/ChadhavaDetails.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Chadhava/components/BookingModal.tsx",
+    "isComponent": true,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Chadhava/components/ChadhavaCard.tsx",
+    "isComponent": true,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Chadhava/index.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Checkout/index.tsx",
+    "isComponent": false,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Consultation/Consultation.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "DailyAarti/HanumanStotras.tsx",
+    "isComponent": false,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "DailyAarti/index.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Darshan/components/DarshanCard.tsx",
+    "isComponent": true,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Darshan/DarshanBookingPage.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": true,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Darshan/index.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Darshan/NestedDarshan/DarshanNestedLayout.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": true,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Darshan/NestedDarshan/sections/ChadhavaSection.tsx",
+    "isComponent": true,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Darshan/NestedDarshan/sections/DarshanSection.tsx",
+    "isComponent": true,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Darshan/NestedDarshan/sections/PrasadamSection.tsx",
+    "isComponent": true,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Darshan/NestedDarshan/sections/PujaSection.tsx",
+    "isComponent": true,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Darshan/NestedDarshan/sections/TempleSection.tsx",
+    "isComponent": true,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "DeleteAccount.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "DevoteeDashboard/index.tsx",
+    "isComponent": false,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "DevoteeWall/components/CommentModal.tsx",
+    "isComponent": true,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "DevoteeWall/components/CommentSection.tsx",
+    "isComponent": true,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "DevoteeWall/components/DevoteeContributionCard.tsx",
+    "isComponent": true,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "DevoteeWall/components/PollWidget.tsx",
+    "isComponent": true,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "DevoteeWall/components/PostCreationBox.tsx",
+    "isComponent": true,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "DevoteeWall/components/RealDevoteeSidebar.tsx",
+    "isComponent": true,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "DevoteeWall/components/ShareWaveMenu.tsx",
+    "isComponent": true,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "DevoteeWall/components/ShortCard.tsx",
+    "isComponent": true,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "DevoteeWall/components/ShortsViewer.tsx",
+    "isComponent": true,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "DevoteeWall/components/SidebarReviewCarousel.tsx",
+    "isComponent": true,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "DevoteeWall/components/UploadShortModal.tsx",
+    "isComponent": true,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "DevoteeWall/DevoteeWallPage.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "DevoteeWall/ProfilePage.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Disclaimer.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "DiwaliPuja/components/DiwaliBookingModal.tsx",
+    "isComponent": true,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "DiwaliPuja/components/DiwaliMantraGuide.tsx",
+    "isComponent": true,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "DiwaliPuja/components/DiwaliPricingSection.tsx",
+    "isComponent": true,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "DiwaliPuja/components/DiwaliSamagriChecklist.tsx",
+    "isComponent": true,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "DiwaliPuja/components/DiwaliVidhiTimeline.tsx",
+    "isComponent": true,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "DiwaliPuja/DiwaliPujaIndia.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "DiwaliPuja/DiwaliPujaNRI.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "EarlyAccess/index.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "ExclusivePackages.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "FooterPages/AboutUs.tsx",
+    "isComponent": false,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "FooterPages/Gallery.tsx",
+    "isComponent": false,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "FooterPages/NewsEvents.tsx",
+    "isComponent": false,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "FooterPages/PrivacyPolicy.tsx",
+    "isComponent": false,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "FooterPages/TermsConditions.tsx",
+    "isComponent": false,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Gallery.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Game.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "HinduCalendar/index.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Index/components/AajKiTithiWidget.tsx",
+    "isComponent": true,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Index/components/AccommodationSection.tsx",
+    "isComponent": true,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Index/components/AiKundaliSection.tsx",
+    "isComponent": true,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Index/components/AiYatraBanner.tsx",
+    "isComponent": true,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Index/components/CTASection.tsx",
+    "isComponent": true,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Index/components/DailyAartiSection.tsx",
+    "isComponent": true,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Index/components/FAQSection.tsx",
+    "isComponent": true,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Index/components/HeroSection.tsx",
+    "isComponent": true,
+    "hasSEO": false,
+    "hasHelmet": true,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Index/components/LiveDarshan.tsx",
+    "isComponent": true,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Index/components/MissionSection.tsx",
+    "isComponent": true,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Index/components/PopularYatras.tsx",
+    "isComponent": true,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Index/components/PremiumTemples.tsx",
+    "isComponent": true,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Index/components/PujaServices.tsx",
+    "isComponent": true,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Index/components/SpiritualReads.tsx",
+    "isComponent": true,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Index/components/Testimonials.tsx",
+    "isComponent": true,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Index/components/TrendingProducts.tsx",
+    "isComponent": true,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Index/components/WhyChooseUs.tsx",
+    "isComponent": true,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Index/index.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "InternationalTemple.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "LiveDarshan/components/LiveDarshanCard.tsx",
+    "isComponent": true,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "LiveDarshan/index.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "LiveDarshan/LiveDarshanDetail.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Login/index.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Login/ResetPassword.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Mahashivratari.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "MyTrips/index.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "NewsEvents/NewsDetail.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "NewsEvents.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "NotFound/index.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "NotFound.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Occasions/index.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Occasions/OccasionDetail.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "OrderConfirmation/index.tsx",
+    "isComponent": false,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "PanditDashboard/components/AnalyticsCharts.tsx",
+    "isComponent": true,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "PanditDashboard/components/BookingsSection.tsx",
+    "isComponent": true,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "PanditDashboard/components/DashboardHero.tsx",
+    "isComponent": true,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "PanditDashboard/components/DashboardLayout.tsx",
+    "isComponent": true,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "PanditDashboard/components/HelpSection.tsx",
+    "isComponent": true,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "PanditDashboard/components/IncomingRequestPopup.tsx",
+    "isComponent": true,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "PanditDashboard/components/NotificationsSection.tsx",
+    "isComponent": true,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "PanditDashboard/components/ProfileCards.tsx",
+    "isComponent": true,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "PanditDashboard/components/ReviewsSection.tsx",
+    "isComponent": true,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "PanditDashboard/components/ScheduleSection.tsx",
+    "isComponent": true,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "PanditDashboard/components/WalletPayouts.tsx",
+    "isComponent": true,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "PanditDashboard/index.tsx",
+    "isComponent": false,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Prasadam/components/PrasadamCard.tsx",
+    "isComponent": true,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Prasadam/components/Terms&ConditonsPrasadam.tsx",
+    "isComponent": true,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Prasadam/index.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Prasadam/PrasadamDetails.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "PrivacyPolicy.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Product/index.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Product/ProductDetails.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Puja/components/PujaBenefits.tsx",
+    "isComponent": true,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Puja/components/PujaCard.tsx",
+    "isComponent": true,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Puja/components/PujaGlory.tsx",
+    "isComponent": true,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Puja/components/PujaMuhurat.tsx",
+    "isComponent": true,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Puja/components/PujaPricingTiers.tsx",
+    "isComponent": true,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Puja/components/PujaTempleDetails.tsx",
+    "isComponent": true,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Puja/components/PujaTestimonials.tsx",
+    "isComponent": true,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Puja/components/PujaWhoShouldDo.tsx",
+    "isComponent": true,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Puja/components/RelatedPujas.tsx",
+    "isComponent": true,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Puja/components/SacredRitualProcess.tsx",
+    "isComponent": true,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Puja/components/StickyBookingCTA.tsx",
+    "isComponent": true,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Puja/index.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Puja/PujaBooking.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Puja/PujaDetails.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Referral.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Temples/components/TempleCard.tsx",
+    "isComponent": true,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Temples/index.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Temples/NewTemplesPage.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Temples/SuggestTemple.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": true,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Temples/TempleDetails.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "TermsConditions.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "ThankYou.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": true,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Volunteers/VoluenteerPage.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Wallet/index.tsx",
+    "isComponent": false,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Yatra/AyodhyaYatra.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Yatra/CharDhamYatra.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Yatra/components/accommodation/AccommodationSection.tsx",
+    "isComponent": true,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Yatra/components/accommodation/StayCard.tsx",
+    "isComponent": true,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Yatra/components/accommodation/StayDetailsModal.tsx",
+    "isComponent": true,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Yatra/components/RegionTabs.tsx",
+    "isComponent": true,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Yatra/components/SpiritualReads.tsx",
+    "isComponent": true,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Yatra/components/StateDestinationMap.tsx",
+    "isComponent": true,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Yatra/components/TempleNetworkCard.tsx",
+    "isComponent": true,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Yatra/components/TempleSearch.tsx",
+    "isComponent": true,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Yatra/components/YatraPackageCard.tsx",
+    "isComponent": true,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Yatra/HelicopterCharDham.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Yatra/index.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Yatra/JagannathYatra.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Yatra/Kanwar Yatra/AtHomeJalabhishek.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Yatra/Kanwar Yatra/KanwarYatra.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Yatra/Kanwar Yatra/KanwarYatraDates.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Yatra/Kanwar Yatra/KanwarYatraRoutes.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Yatra/Kanwar Yatra/KanwarYatraSamagri.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Yatra/Kanwar Yatra/KanwarYatraStayDetails.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": true,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Yatra/Kanwar Yatra/KanwarYatraStays.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Yatra/KedarnathYatra.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Yatra/ShirdiYatra.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "Yatra/VrindavanYatra.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "ZodiacSigns/components/ZodiacFinder.tsx",
+    "isComponent": true,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "ZodiacSigns/components/ZodiacSignGrid.tsx",
+    "isComponent": true,
+    "hasSEO": false,
+    "hasHelmet": false,
+    "hasTitle": false,
+    "hasDesc": false,
+    "hasKeywords": false,
+    "details": {
+      "hasSeoTitle": false,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": false,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": false,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "ZodiacSigns/index.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  },
+  {
+    "file": "ZodiacSigns/ZodiacSignDetail.tsx",
+    "isComponent": false,
+    "hasSEO": true,
+    "hasHelmet": false,
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasKeywords": true,
+    "details": {
+      "hasSeoTitle": true,
+      "hasHelmetTitle": false,
+      "hasDocTitle": false,
+      "hasSeoDesc": true,
+      "hasHelmetDesc": false,
+      "hasSeoKeywords": true,
+      "hasHelmetKeywords": false
+    }
+  }
+]

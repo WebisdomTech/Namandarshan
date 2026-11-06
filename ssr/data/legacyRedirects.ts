@@ -11,6 +11,7 @@ export const LEGACY_404_REDIRECTS: Record<string, string> = {
     '/prasadam/jagannath-puri-khaja': '/prasadam/jagannath-puri-khaja-temple',
 
     // Temples (rows 32, 33, 39, 135)
+    '/temples/sri-koteswara-siddeshwara-swamy-temple': '/temples/sri-trikoteswara-swamy-temple',
     '/temples/jhandewalan-mandir-delhi-temple': '/temples/jhandewalan-temple',
     '/temples/shri-naina-devi-ji': '/temples/naina-devi-temple',
     '/temples/tirumala-venkateswara-temple': '/temples/sri-venkateswara-swami-temple',

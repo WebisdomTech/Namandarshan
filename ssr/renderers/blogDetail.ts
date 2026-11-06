@@ -242,7 +242,7 @@ export const renderBlogDetail = async (
                 : ''
             }
 
-            <div class="prose prose-stone max-w-none prose-headings:font-display prose-headings:font-bold prose-h2:text-2xl md:prose-h2:text-3xl prose-h2:text-stone-900 prose-h2:mt-10 prose-h2:mb-4 prose-p:text-stone-700 prose-p:leading-relaxed prose-p:mb-6 prose-li:text-stone-700 prose-img:rounded-xl prose-a:text-orange-600 hover:prose-a:underline font-serif text-base md:text-lg">
+            <div class="prose prose-stone max-w-none prose-headings:font-display prose-headings:font-bold prose-h2:text-2xl md:prose-h2:text-3xl prose-h2:text-stone-900 prose-h2:mt-10 prose-h2:mb-4 prose-p:text-stone-700 prose-p:leading-relaxed prose-p:mb-6 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:mb-6 [&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:mb-6 [&_li]:mb-2 [&_li]:text-stone-700 prose-li:text-stone-700 prose-img:rounded-xl prose-a:text-orange-600 hover:prose-a:underline font-serif text-base md:text-lg">
               ${sanitizeRichTextSsr(processedContent)}
             </div>
 

@@ -509,6 +509,9 @@ customRules:
   - source: "/temples/47"
     target: "/temples"
     status: 301
+    source: "/temples/sri-koteswara-siddeshwara-swamy-temple"
+    target: "/temples/sri-trikoteswara-swamy-temple"
+    status: 301
   - source: "/travel/ram-janmabhoomi-2-2-2"
     target: "/temples/ram-janmabhoomi-temple"
     status: 301

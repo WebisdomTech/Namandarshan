@@ -691,6 +691,11 @@
       "statusCode": 301
     },
     {
+      "source": "/temples/sri-koteswara-siddeshwara-swamy-temple",
+      "destination": "/temples/sri-trikoteswara-swamy-temple",
+      "statusCode": 301
+    },
+    {
       "source": "/prasadam/the-most-traditional-and-sacred-offering-is-the-neelkanth-maha-prasad-dry-fruit-mishri--panchamrit-and-bael-patra-wood-apple-leaves-prasadam",
       "destination": "/prasadam/shree-neelkanth-mahadev-temple-bhang-prasad",
       "statusCode": 301
