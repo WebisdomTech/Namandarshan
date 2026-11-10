@@ -13,6 +13,7 @@ export const LEGACY_404_REDIRECTS: Record<string, string> = {
     // Temples (rows 32, 33, 39, 135)
     '/temples/sri-koteswara-siddeshwara-swamy-temple': '/temples/sri-trikoteswara-swamy-temple',
     '/temples/jhandewalan-mandir-delhi-temple': '/temples/jhandewalan-temple',
+    '/temples/jhandewalan': '/temples/jhandewalan-temple',
     '/temples/shri-naina-devi-ji': '/temples/naina-devi-temple',
     '/temples/tirumala-venkateswara-temple': '/temples/sri-venkateswara-swami-temple',
     '/travel/sri-venkateswara-swami-temple': '/temples/sri-venkateswara-swami-temple',

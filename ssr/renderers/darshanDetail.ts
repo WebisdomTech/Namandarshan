@@ -177,7 +177,7 @@ export const renderDarshanDetail = async (
                 <span class="text-3xl">🕉</span>About ${esc(darshanName)}
             </h2>
             <div class="space-y-6 text-lg text-gray-700 leading-relaxed">
-                ${historyText ? `<div class="whitespace-pre-line">${sanitizeRichTextSsr(historyText)}</div>` : (descriptionText ? `<div class="whitespace-pre-line">${sanitizeRichTextSsr(descriptionText)}</div>` : '')}
+                ${historyText ? (/<[a-z][\s\S]*>/i.test(historyText) ? `<div>${sanitizeRichTextSsr(historyText)}</div>` : `<div class="whitespace-pre-line">${sanitizeRichTextSsr(historyText)}</div>`) : (descriptionText ? (/<[a-z][\s\S]*>/i.test(descriptionText) ? `<div>${sanitizeRichTextSsr(descriptionText)}</div>` : `<div class="whitespace-pre-line">${sanitizeRichTextSsr(descriptionText)}</div>`) : '')}
             </div>
         </section>
 
@@ -187,7 +187,7 @@ export const renderDarshanDetail = async (
                 ${icon.clock('w-8 h-8')}
                 ${esc(baseTempleName)} Darshan & Seva Timings
             </h2>
-            ${scheduleText ? `<div class="text-lg text-gray-700 mb-8 max-w-4xl leading-relaxed whitespace-pre-line">${sanitizeRichTextSsr(scheduleText)}</div>` : ''}
+            ${scheduleText ? (/<[a-z][\s\S]*>/i.test(scheduleText) ? `<div class="text-lg text-gray-700 mb-8 max-w-4xl leading-relaxed">${sanitizeRichTextSsr(scheduleText)}</div>` : `<div class="text-lg text-gray-700 mb-8 max-w-4xl leading-relaxed whitespace-pre-line">${sanitizeRichTextSsr(scheduleText)}</div>`) : ''}
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
                 <div>
                     ${(!temple.scheduleSummer?.length && !temple.scheduleWinter?.length) ? `

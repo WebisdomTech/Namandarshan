@@ -736,6 +736,11 @@
       "statusCode": 301
     },
     {
+      "source": "/temples/jhandewalan",
+      "destination": "/temples/jhandewalan-temple",
+      "statusCode": 301
+    },
+    {
       "source": "/temples/jhandewalan-mandir-delhi",
       "destination": "/temples/jhandewalan-temple",
       "statusCode": 301

@@ -1,4 +1,4 @@
-﻿import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 
 import { useParams, Link, useSearchParams, useLocation, useNavigate } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
@@ -35,6 +35,17 @@ import { formatDarshanName, getBaseTempleName, getDarshanSeoDescription, getDars
 import { usePageSchema } from "@/seo/schema/PageSchemaContext";
 
 import InternationalTemple from "../InternationalTemple";
+
+const containsHtml = (str: string): boolean => /<[a-z][\s\S]*>/i.test(str);
+
+const renderDarshanFormattedText = (content: string | undefined | null, className?: string) => {
+    if (!content) return null;
+    const trimmed = content.trim();
+    if (containsHtml(trimmed)) {
+        return <RichTextRenderer content={trimmed} className={className} />;
+    }
+    return <LinkifiedText text={trimmed} className={className ? `whitespace-pre-line ${className}` : "whitespace-pre-line"} />;
+};
 
 const DarshanBookingPage = () => {
     const { slug: rawSlug } = useParams();
@@ -462,7 +473,7 @@ const DarshanBookingPage = () => {
                     <div className="space-y-6 text-lg text-gray-700 leading-relaxed">
                         {/* <p className="whitespace-pre-line">{temple.description}</p> */}
                         {temple.historyArchitectureDesc && (
-                            <LinkifiedText text={temple.historyArchitectureDesc} className="whitespace-pre-line" />
+                            renderDarshanFormattedText(temple.historyArchitectureDesc)
                         )}
 
                       
@@ -477,7 +488,7 @@ const DarshanBookingPage = () => {
                     </h2>
 
                     {temple.scheduleDescription && (
-                        <LinkifiedText text={temple.scheduleDescription} className="text-lg text-gray-700 mb-8 max-w-4xl leading-relaxed" />
+                        renderDarshanFormattedText(temple.scheduleDescription, "text-lg text-gray-700 mb-8 max-w-4xl leading-relaxed")
                     )}
 
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
@@ -664,7 +675,7 @@ const DarshanBookingPage = () => {
                             {temple.significance.points && temple.significance.points.length > 0 && (
                                 <ul className="list-disc pl-6 space-y-2">
                                     {temple.significance.points.map((point: string, idx: number) => (
-                                        <li key={idx}><LinkifiedText text={point} /></li>
+                                        <li key={idx}>{renderDarshanFormattedText(point)}</li>
                                     ))}
                                 </ul>
                             )}
@@ -785,7 +796,7 @@ const DarshanBookingPage = () => {
                                         </div>
                                         <div className="pt-1">
                                             <h3 className="font-bold text-xl text-gray-900 mb-2">{step.step}</h3>
-                                            <LinkifiedText text={step.description} className="text-gray-600" />
+                                            {renderDarshanFormattedText(step.description, "text-gray-600")}
                                         </div>
                                     </div>
                                 ))}

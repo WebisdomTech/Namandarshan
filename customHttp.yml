@@ -134,6 +134,9 @@ customRules:
   - source: "/shree-neelkanth-mahadev"
     target: "/temples/neelkanth-mahadev-temple"
     status: 301
+  - source: "/temples/jhandewalan"
+    target: "/temples/jhandewalan-temple"
+    status: 301
   - source: "/temples/jhandewalan-mandir-delhi"
     target: "/temples/jhandewalan-temple"
     status: 301
