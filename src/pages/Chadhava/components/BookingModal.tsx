@@ -171,6 +171,16 @@ const BookingModal = ({
         if (packageRes.ok) {
           const order = await packageRes.json();
 
+          if (chadhavaDetails.userDetails?.whatsapp) {
+            localStorage.setItem("phoneNumber", chadhavaDetails.userDetails.whatsapp);
+          }
+          if (chadhavaDetails.userDetails?.name) {
+            localStorage.setItem("devotee_name", chadhavaDetails.userDetails.name);
+          }
+          if (chadhavaDetails.userDetails?.email) {
+            localStorage.setItem("devotee_email", chadhavaDetails.userDetails.email);
+          }
+
           toast({
             title: "Offering Confirmed! 🙏",
             description: `Your chadhava request for ${selectedOffering?.name} has been received.`,

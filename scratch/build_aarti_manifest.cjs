@@ -768,7 +768,7 @@ const canonicalHymns = [
     seoKeywords: ['jai santoshi mata', 'santoshi mata aarti', 'friday aarti', 'santoshi mata lyrics']
   },
   {
-    slug: 'santoshi-mata-chalisa-lyrics-hindi-hinglish',
+    slug: 'santoshi-mata-chalisa-lyrics-hindi-english',
     title: { hindi: 'सन्तोषी माता चालीसा', english: 'Santoshi Mata Chalisa' },
     deity: { hindi: 'माँ सन्तोषी', english: 'Goddess Santoshi' },
     type: 'aarti',

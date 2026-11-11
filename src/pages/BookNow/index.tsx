@@ -53,7 +53,8 @@ const BookNow = () => {
 
   useEffect(() => {
     let fetchBookingDetails = async () => {
-      const phoneNumber = localStorage.getItem("phoneNumber");
+      const phoneNumber = localStorage.getItem("phoneNumber") || user?.phone || user?.mobile || id;
+      if (!phoneNumber) return;
       let res = await fetch(getApiUrl(`/api/package/${phoneNumber}`), {
         method: "GET",
         headers: { "Content-Type": "application/json" },
@@ -66,7 +67,7 @@ const BookNow = () => {
       }
     };
     fetchBookingDetails();
-  }, []);
+  }, [user, id]);
 
   // useEffect(() => {
   //   if (!user || !orderDetail) return;
@@ -161,15 +162,19 @@ const BookNow = () => {
   const handleBuyNow = async (e: React.FormEvent) => {
     e.preventDefault();
 
+    if (!orderDetail || !orderDetail.items || orderDetail.items.length === 0) {
+      toast.error("Your booking package is empty. Please select a service before proceeding.");
+      return;
+    }
+
+    const phoneNumber = localStorage.getItem("phoneNumber") || user?.phone || user?.mobile || orderDetail?.phoneNumber || id;
+    if (!phoneNumber) {
+      toast.error("Please log in or enter your mobile number to continue.");
+      return;
+    }
+
     setIsLoading(true);
     try {
-      // console.log("Submitting Order Data:", orderData);
-      // const res = await fetch(getApiUrl("/api/orders"), {
-      //     method: "POST",
-      //     headers: { "Content-Type": "application/json" },
-      //     body: JSON.stringify(orderData)
-      // });
-      let phoneNumber = localStorage.getItem("phoneNumber");
       console.log("Calling Create Payment API for Package ID");
       const res = await fetch(getApiUrl(`/api/package/${phoneNumber}/create-payment`), {
         method: "POST",
@@ -178,24 +183,38 @@ const BookNow = () => {
 
       if (res.ok) {
         const data = await res.json();
+
+        const devoteeName = user?.name || orderDetail?.name || localStorage.getItem("devotee_name") || "";
+        const devoteeEmail = user?.email || orderDetail?.email || localStorage.getItem("devotee_email") || "";
+        const devoteeContact = user?.phone || user?.mobile || orderDetail?.phoneNumber || phoneNumber || "";
+
+        const selectedServiceNames = orderDetail?.items
+          ?.map((item: any) => item.serviceName || item.title || item.name || item.serviceType)
+          .filter(Boolean)
+          .join(", ");
+
+        const serviceDescription = selectedServiceNames || "Booking Payment";
+        const rzpKey = data.key_id || import.meta.env.VITE_RAZORPAY_KEY_ID || import.meta.env.VITE_RZP_KEY_ID;
+
         const options = {
-          key: import.meta.env.VITE_RZP_KEY_ID,
+          key: rzpKey,
           amount: data.amount,
-          currency: data.currency,
+          currency: data.currency || "INR",
           name: "Namandarshan",
-          description: "Booking Payment",
+          description: serviceDescription.length > 255 ? serviceDescription.slice(0, 252) + "..." : serviceDescription,
           order_id: data.razorpayOrderId,
           prefill: {
-            name: "Your Name",
-            email: "your.email@example.com",
-            contact: "9999999999",
+            ...(devoteeName ? { name: devoteeName } : {}),
+            ...(devoteeEmail ? { email: devoteeEmail } : {}),
+            ...(devoteeContact ? { contact: devoteeContact } : {}),
           },
           theme: {
-            color: "#ff0000",
+            color: "#ea580c",
           },
           modal: {
             ondismiss: function () {
               console.log("Payment dismissed/cancelled by user");
+              setIsLoading(false);
               toast.error("Payment cancelled.");
               const cancelId = data.packageId || id;
               if (cancelId) {
@@ -210,17 +229,8 @@ const BookNow = () => {
               }
             },
           },
-          handler: function (response) {
-
-
-            console.log("=== HANDLER FIRED ===");
-            console.log(response);
-
-            console.log(
-              "Verify URL:",
-              getApiUrl("/api/package/verify-payment"),
-            );
-
+          handler: function (response: any) {
+            console.log("=== HANDLER FIRED ===", response);
 
             fetch(getApiUrl("/api/package/verify-payment"), {
               method: "POST",
@@ -235,58 +245,61 @@ const BookNow = () => {
               }),
             })
               .then((res) => res.json())
-              .then((data) => {
-                if (data.success) {
+              .then((verifyData) => {
+                setIsLoading(false);
+                if (verifyData.success) {
+                  const serviceLabel = selectedServiceNames ? `Booking for ${selectedServiceNames}` : "Booking";
+                  toast.success(`${serviceLabel} placed successfully!`);
                   navigate("/thank-you", {
                     state: {
                       whatsappLink: `https://api.whatsapp.com/send/?phone=918796973199&text=${encodeURIComponent(
-                        `Namaste 🙏\n\nI have completed the payment for my booking.\n\n*Name:* ${data.order.name}\n*Booking ID:* ${data.order._id}\n\nPlease confirm my booking and provide further details.`,
+                        `Namaste 🙏\n\nI have completed the payment for my booking.\n\n*Name:* ${verifyData.order?.name || devoteeName}\n*Booking ID:* ${verifyData.order?._id || data.packageId}\n\nPlease confirm my booking and provide further details.`,
                       )}&type=phone_number&app_absent=0`,
                       returnUrl: `/`,
                     },
                     replace: true,
                   });
                 } else {
-                  alert("Payment verification failed");
+                  toast.error(verifyData.error || verifyData.message || "Payment verification failed");
                 }
               })
               .catch((error) => {
                 console.error("Error:", error);
-                alert("Error verifying payment");
+                setIsLoading(false);
+                toast.error("Error verifying payment");
               });
           },
         };
 
         await loadRazorpay();
-        const rzp = new window.Razorpay(options);
+        const rzp = new (window as any).Razorpay(options);
 
-        rzp.on("payment.failed", async function (response) {
+        rzp.on("payment.failed", async function (response: any) {
           console.log("Payment Failed:", response);
+          setIsLoading(false);
 
           try {
             await fetch(getApiUrl("/api/package/payment-failed"), {
               method: "POST",
               headers: getAuthHeaders(true),
               body: JSON.stringify({
-                orderId: id,
+                orderId: data.packageId || id,
                 error: response.error,
-                razorpay_order_id: (response.error as any).metadata?.order_id,
-                razorpay_payment_id: (response.error as any).metadata?.payment_id,
+                razorpay_order_id: response.error?.metadata?.order_id,
+                razorpay_payment_id: response.error?.metadata?.payment_id,
               }),
             });
 
-            alert("Payment failed. Try again.");
+            toast.error(response.error?.description || "Payment failed. Try again.");
           } catch (err) {
             console.error("Failed to update failure status", err);
+            toast.error("Payment failed. Try again.");
           }
         });
-        let result = rzp.open();
 
-        toast.success(
-          `Order for ${orderDetail && orderDetail.items[0].quantity} packs of ${orderDetail && orderDetail.items[0].title
-          } placed successfully!`,
-        );
+        rzp.open();
       } else {
+        setIsLoading(false);
         const errorData = await res.json();
         console.error("Order failed:", errorData);
         toast.error(
@@ -361,9 +374,12 @@ const BookNow = () => {
                     className="flex justify-between items-center border rounded-2xl p-6"
                   >
                     <div>
-                      <h3 className="text-xl font-semibold">
-                        {item.serviceType || "Service"}
+                      <h3 className="text-xl font-semibold capitalize">
+                        {item.serviceName || item.title || item.name || item.serviceType || "Service"}
                       </h3>
+                      {item.templeName && (
+                        <p className="text-sm text-stone-500 mt-1">{item.templeName}</p>
+                      )}
 
                       {item.type === "order" && (
                         <div className="flex flex-col gap-2 mt-2">
@@ -433,7 +449,7 @@ const BookNow = () => {
                     {/* RIGHT SIDE: price + delete */}
                     <div className="flex items-center gap-6">
                       <p className="text-2xl font-bold text-orange-600">
-                        {/* ₹{item.pricing.totalAmount || item.price} */}
+                        ₹{item.pricing?.totalAmount || item.price || 0}
                       </p>
 
                       {/* Delete Button */}
@@ -524,10 +540,11 @@ const BookNow = () => {
                 </div>
 
                 <Button
-                  className="w-full mt-8 h-14 text-lg rounded-2xl bg-orange-600 hover:bg-orange-700"
+                  className="w-full mt-8 h-14 text-lg rounded-2xl bg-orange-600 hover:bg-orange-700 disabled:opacity-50"
                   onClick={handleBuyNow}
+                  disabled={isLoading}
                 >
-                  BUY NOW
+                  {isLoading ? "Processing..." : "BUY NOW"}
                 </Button>
 
                 <p className="text-xs text-center text-stone-500 mt-4">

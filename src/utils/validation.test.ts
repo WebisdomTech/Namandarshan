@@ -91,6 +91,9 @@ describe("Validation Utility Tests", () => {
     it("enforces maximum length bounds", () => {
       expect(isValidText("a".repeat(501), { maxLength: 500 })).toBe(false);
       expect(isValidText("a".repeat(500), { maxLength: 500 })).toBe(true);
+      expect(isValidText("", 1000)).toBe(true);
+      expect(isValidText("hello", 1000)).toBe(true);
+      expect(isValidText("a".repeat(1001), 1000)).toBe(false);
     });
   });
 

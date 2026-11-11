@@ -110,7 +110,7 @@ const publicDomainHymns = {
     author: 'Traditional Vrat Lore',
     rights: 'PUBLIC_DOMAIN'
   },
-  'santoshi-mata-chalisa-lyrics-hindi-hinglish': {
+  'santoshi-mata-chalisa-lyrics-hindi-english': {
     title: { hindi: 'सन्तोषी माता चालीसा', english: 'Santoshi Mata Chalisa' },
     deity: { hindi: 'माँ सन्तोषी', english: 'Goddess Santoshi' },
     type: 'aarti',

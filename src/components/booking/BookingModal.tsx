@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { useSearchParams, useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog";
@@ -14,6 +14,13 @@ import { useAuth } from "@/context/AuthContext";
 import { useFormAbandonmentTracker } from "@/hooks/useFormAbandonmentTracker";
 import { isValidPhoneNumber, isValidEmail, normalizeDevoteeEmail } from "@/utils/validation";
 import { INTERMEDIARY_TERMS_HEADING, INTERMEDIARY_TERMS_PARAGRAPHS } from "@/utils/intermediaryTerms";
+
+const formatDateToYYYYMMDD = (d: Date) => {
+    const year = d.getFullYear();
+    const month = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    return `${year}-${month}-${day}`;
+};
 
 interface BookingModalProps {
     isOpen: boolean;
@@ -41,6 +48,14 @@ const BookingModal = ({ isOpen, onClose, title, type = "general", darshanType, s
         termsAccepted: true
     });
 
+    const { minDate, maxDate } = useMemo(() => {
+        const today = new Date();
+        const max = new Date(today.getFullYear() + 10, today.getMonth(), today.getDate());
+        return {
+            minDate: formatDateToYYYYMMDD(today),
+            maxDate: formatDateToYYYYMMDD(max)
+        };
+    }, []);
 
     const { markConverted } = useFormAbandonmentTracker({
         isOpen,
@@ -97,6 +112,28 @@ const BookingModal = ({ isOpen, onClose, title, type = "general", darshanType, s
 
         if (!formData.date) {
             toast.error("Please select a preferred date.");
+            return;
+        }
+
+        const dateRegex = /^\d{4}-\d{2}-\d{2}$/;
+        if (!dateRegex.test(formData.date)) {
+            toast.error("Please enter a valid date in the format YYYY-MM-DD.");
+            return;
+        }
+
+        const parsedDate = new Date(formData.date);
+        if (isNaN(parsedDate.getTime())) {
+            toast.error("Please enter a valid date.");
+            return;
+        }
+
+        if (formData.date < minDate) {
+            toast.error("Preferred date cannot be in the past.");
+            return;
+        }
+
+        if (formData.date > maxDate) {
+            toast.error("Preferred date must be within the next 10 years.");
             return;
         }
 
@@ -244,13 +281,24 @@ const BookingModal = ({ isOpen, onClose, title, type = "general", darshanType, s
                                     <Input
                                         id="date"
                                         type="date"
-                                        min={new Date().toISOString().split("T")[0]}
+                                        min={minDate}
+                                        max={maxDate}
                                         value={formData.date}
                                         onPointerDown={(e) => e.stopPropagation()}
-                                        onChange={(e) => setFormData({ ...formData, date: e.target.value })}
+                                        onChange={(e) => {
+                                            const val = e.target.value;
+                                            if (val) {
+                                                const parts = val.split("-");
+                                                if (parts[0] && parts[0].length > 4) {
+                                                    return;
+                                                }
+                                            }
+                                            setFormData({ ...formData, date: val });
+                                        }}
                                         className={`h-12 border-orange-200 rounded-xl focus:border-orange-500 focus:ring-orange-500 text-base bg-orange-50/30 ${!formData.date ? 'text-gray-400' : 'text-gray-900'}`}
                                         required
                                     />
+                                    <p className="text-[10px] text-stone-400 ml-1 italic">Select a date between today and 10 years ahead</p>
                                 </div>
 
                                 <div className="space-y-1.5">

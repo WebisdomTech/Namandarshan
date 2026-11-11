@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useMemo } from "react";
 import { useSearchParams, useNavigate } from "react-router-dom";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
@@ -11,6 +11,13 @@ import { useAuth } from "@/context/AuthContext";
 import { useFormAbandonmentTracker } from "@/hooks/useFormAbandonmentTracker";
 import { toast } from "sonner";
 import { isValidEmail, normalizeDevoteeEmail } from "@/utils/validation";
+
+const formatDateToYYYYMMDD = (d: Date) => {
+    const year = d.getFullYear();
+    const month = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    return `${year}-${month}-${day}`;
+};
 
 interface AstroBookingModalProps {
     isOpen: boolean;
@@ -88,6 +95,15 @@ const AstroBookingModal = ({ isOpen, onClose }: AstroBookingModalProps) => {
 
 
 
+    const { minDate, maxDate } = useMemo(() => {
+        const today = new Date();
+        const max = new Date(today.getFullYear() + 10, today.getMonth(), today.getDate());
+        return {
+            minDate: formatDateToYYYYMMDD(today),
+            maxDate: formatDateToYYYYMMDD(max)
+        };
+    }, []);
+
     const [isLoading, setIsLoading] = useState(false);
 
     const handleSubmit = async (e: React.FormEvent) => {
@@ -96,6 +112,22 @@ const AstroBookingModal = ({ isOpen, onClose }: AstroBookingModalProps) => {
         if (!isValidEmail(formData.email, false)) {
             toast.error("Please enter a valid email address.");
             return;
+        }
+
+        if (formData.appointmentDate) {
+            const dateRegex = /^\d{4}-\d{2}-\d{2}$/;
+            if (!dateRegex.test(formData.appointmentDate)) {
+                toast.error("Please enter a valid appointment date.");
+                return;
+            }
+            if (formData.appointmentDate < minDate) {
+                toast.error("Appointment date cannot be in the past.");
+                return;
+            }
+            if (formData.appointmentDate > maxDate) {
+                toast.error("Appointment date must be within the next 10 years.");
+                return;
+            }
         }
 
         setIsLoading(true);
@@ -312,10 +344,19 @@ const AstroBookingModal = ({ isOpen, onClose }: AstroBookingModalProps) => {
                                 </div>
                                 <Input
                                     type="date"
+                                    min={minDate}
+                                    max={maxDate}
                                     value={formData.appointmentDate}
                                     onPointerDown={(e) => e.stopPropagation()}
                                     placeholder="dd/mm/yyyy"
-                                    onChange={(e) => handleChange("appointmentDate", e.target.value)}
+                                    onChange={(e) => {
+                                        const val = e.target.value;
+                                        if (val) {
+                                            const parts = val.split("-");
+                                            if (parts[0] && parts[0].length > 4) return;
+                                        }
+                                        handleChange("appointmentDate", val);
+                                    }}
                                     className="pl-10 h-11 bg-orange-50/50 border-orange-100 focus:border-orange-500 focus:ring-orange-500 rounded-lg"
                                     required
                                 />

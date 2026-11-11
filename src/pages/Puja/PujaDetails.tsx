@@ -123,6 +123,10 @@ const PujaDetails = () => {
             navigate("/puja/shikharji-moksha-kalyanak-puja-online", { replace: true });
             return;
         }
+        if (slug === "sunderkand-path-puja") {
+            navigate("/puja/sunderkand-paath-ayodhya-booking", { replace: true });
+            return;
+        }
         setLoading(true);
         fetch(getApiUrl(`/api/pujas/${slug}`))
             .then(res => {

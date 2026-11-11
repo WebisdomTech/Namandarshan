@@ -781,6 +781,26 @@
       "statusCode": 301
     },
     {
+      "source": "/bhajan-aarti/santoshi-mata-chalisa-lyrics-hindi-hinglish",
+      "destination": "/bhajan-aarti/santoshi-mata-chalisa-lyrics-hindi-english",
+      "statusCode": 301
+    },
+    {
+      "source": "/bhajan-aarti/santoshi-mata-chalisa-lyrics-hindi-hinglish/",
+      "destination": "/bhajan-aarti/santoshi-mata-chalisa-lyrics-hindi-english",
+      "statusCode": 301
+    },
+    {
+      "source": "/media/aarti/santoshi-mata-chalisa-lyrics-hindi-hinglish",
+      "destination": "/bhajan-aarti/santoshi-mata-chalisa-lyrics-hindi-english",
+      "statusCode": 301
+    },
+    {
+      "source": "/media/aarti/santoshi-mata-chalisa-lyrics-hindi-hinglish/",
+      "destination": "/bhajan-aarti/santoshi-mata-chalisa-lyrics-hindi-english",
+      "statusCode": 301
+    },
+    {
       "source": "/media/aarti/solah-shukrawar-vidhi-anusar-lyrics",
       "destination": "/bhajan-aarti",
       "statusCode": 301
@@ -1432,6 +1452,16 @@
     },
     {
       "source": "/pujas_/sunderkand-path",
+      "destination": "/puja/sunderkand-paath-ayodhya-booking",
+      "statusCode": 301
+    },
+    {
+      "source": "/puja/sunderkand-path-puja",
+      "destination": "/puja/sunderkand-paath-ayodhya-booking",
+      "statusCode": 301
+    },
+    {
+      "source": "/puja/sunderkand-path-puja/",
       "destination": "/puja/sunderkand-paath-ayodhya-booking",
       "statusCode": 301
     },

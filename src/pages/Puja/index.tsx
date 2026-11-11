@@ -380,7 +380,7 @@ const Puja = () => {
             buttonText: "SEEK DIVINE BLESSINGS"
         },
         {
-            id: "sunderkand-path-puja",
+            id: "sunderkand-paath-ayodhya-booking",
             image: "/assets/BAJRANG BALI_Adobe illustrator (1).webp",
             mobileImage: "/assets/2.webp",
             subtitle: "BAJRANG BALI KRIPA",

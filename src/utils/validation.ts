@@ -140,13 +140,19 @@ export function normalizeDevoteeEmail(email?: string | null, phoneOrIdentifier?:
  */
 export function isValidText(
   value?: string | null,
-  options?: {
-    required?: boolean;
-    minLength?: number;
-    maxLength?: number;
-  }
+  options?:
+    | number
+    | {
+        required?: boolean;
+        minLength?: number;
+        maxLength?: number;
+      }
 ): boolean {
-  const { required = true, minLength = 1, maxLength = 1000 } = options || {};
+  const opts =
+    typeof options === "number"
+      ? { maxLength: options, required: false }
+      : options || {};
+  const { required = true, minLength = 1, maxLength = 1000 } = opts;
 
   if (value === undefined || value === null) {
     return !required;

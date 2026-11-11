@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
@@ -11,6 +11,13 @@ import { useAuth } from "@/context/AuthContext";
 import { useFormAbandonmentTracker } from "@/hooks/useFormAbandonmentTracker";
 import { isValidPhoneNumber, isValidEmail, isValidInteger, normalizeDevoteeEmail } from "@/utils/validation";
 
+const formatDateToYYYYMMDD = (d: Date) => {
+    const year = d.getFullYear();
+    const month = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    return `${year}-${month}-${day}`;
+};
+
 interface YatraBookingModalProps {
     isOpen: boolean;
     onClose: () => void;
@@ -20,6 +27,16 @@ interface YatraBookingModalProps {
 const YatraBookingModal = ({ isOpen, onClose, serviceName }: YatraBookingModalProps) => {
     const { user } = useAuth();
     const navigate = useNavigate();
+
+    const { minDate, maxDate } = useMemo(() => {
+        const today = new Date();
+        const max = new Date(today.getFullYear() + 10, today.getMonth(), today.getDate());
+        return {
+            minDate: formatDateToYYYYMMDD(today),
+            maxDate: formatDateToYYYYMMDD(max)
+        };
+    }, []);
+
     const [formData, setFormData] = useState({
         name: "",
         phone: "",
@@ -75,6 +92,28 @@ const YatraBookingModal = ({ isOpen, onClose, serviceName }: YatraBookingModalPr
 
         if (!formData.travelDate) {
             toast.error("Please select a travel date.");
+            return;
+        }
+
+        const dateRegex = /^\d{4}-\d{2}-\d{2}$/;
+        if (!dateRegex.test(formData.travelDate)) {
+            toast.error("Please enter a valid date in the format YYYY-MM-DD.");
+            return;
+        }
+
+        const parsedDate = new Date(formData.travelDate);
+        if (isNaN(parsedDate.getTime())) {
+            toast.error("Please enter a valid date.");
+            return;
+        }
+
+        if (formData.travelDate < minDate) {
+            toast.error("Travel date cannot be in the past.");
+            return;
+        }
+
+        if (formData.travelDate > maxDate) {
+            toast.error("Travel date must be within the next 10 years.");
             return;
         }
 
@@ -241,10 +280,18 @@ const YatraBookingModal = ({ isOpen, onClose, serviceName }: YatraBookingModalPr
                                     </div>
                                     <Input
                                         type="date"
-                                        min={new Date().toISOString().split("T")[0]}
+                                        min={minDate}
+                                        max={maxDate}
                                         value={formData.travelDate}
                                         onPointerDown={(e) => e.stopPropagation()}
-                                        onChange={(e) => handleChange("travelDate", e.target.value)}
+                                        onChange={(e) => {
+                                            const val = e.target.value;
+                                            if (val) {
+                                                const parts = val.split("-");
+                                                if (parts[0] && parts[0].length > 4) return;
+                                            }
+                                            handleChange("travelDate", val);
+                                        }}
                                         className="pl-10 h-11 border-orange-200 focus:border-orange-500 focus:ring-orange-500 rounded-lg"
                                         required
                                     />
