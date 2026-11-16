@@ -1,9 +1,10 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { BirthDetails } from "@/lib/kundali/kundali";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { isValidEmail } from "@/utils/validation";
+import { toast } from "sonner";
 
 // All Indian states + major UTs — sorted by region
 const POPULAR_CITIES = [
@@ -91,11 +92,19 @@ const POPULAR_CITIES = [
 ];
 
 
+const formatDateToYYYYMMDD = (d: Date) => {
+  const year = d.getFullYear();
+  const month = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+};
+
 interface BirthDetailsFormProps {
   onGenerate: (details: BirthDetails) => void;
 }
 
 export default function BirthDetailsForm({ onGenerate }: BirthDetailsFormProps) {
+  const today = useMemo(() => formatDateToYYYYMMDD(new Date()), []);
   const [name, setName] = useState("");
   const [date, setDate] = useState("");
   const [time, setTime] = useState("");
@@ -124,7 +133,14 @@ export default function BirthDetailsForm({ onGenerate }: BirthDetailsFormProps) 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!name || !date || !time || !lat || !lng) return;
-    if (!isValidEmail(email, false)) return;
+    if (date > today) {
+      toast.error("Date of birth cannot be in the future");
+      return;
+    }
+    if (!isValidEmail(email, false)) {
+      toast.error("Please enter a valid email address");
+      return;
+    }
     onGenerate({
       name,
       date,
@@ -162,11 +178,26 @@ export default function BirthDetailsForm({ onGenerate }: BirthDetailsFormProps) 
           <Input
             id="date"
             type="date"
+            max={today}
             value={date}
-            onChange={e => setDate(e.target.value)}
+            onChange={e => {
+              const val = e.target.value;
+              if (val) {
+                const parts = val.split("-");
+                if (parts[0] && parts[0].length > 4) return;
+              }
+              setDate(val);
+            }}
             required
-            className="bg-secondary border-border focus:border-primary focus:ring-primary/20"
+            className={`bg-secondary border-border focus:border-primary focus:ring-primary/20 ${
+              date && date > today ? "border-destructive focus:border-destructive" : ""
+            }`}
           />
+          {date && date > today && (
+            <p className="text-xs text-destructive font-medium mt-1">
+              Date of birth cannot be in the future
+            </p>
+          )}
         </div>
         <div className="space-y-2">
           <Label htmlFor="time" className="text-sm font-display tracking-wider uppercase text-muted-foreground">
