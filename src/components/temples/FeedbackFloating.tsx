@@ -17,19 +17,19 @@ const FeedbackFloating = () => {
     const [isSubmitted, setIsSubmitted] = useState(false);
     const [isSubmitting, setIsSubmitting] = useState(false);
     
-    // Initialize minimized state from localStorage, defaulting to false (expanded)
-    const [isMinimized, setIsMinimized] = useState(() => {
-        const saved = localStorage.getItem("feedbackBoxMinimized");
-        // Default to expanded (false) if not set
-        return saved === "true";
-    });
+    // Default to minimized (true) so the "Can't find your temple?" popup does not open automatically on page visit
+    const [isMinimized, setIsMinimized] = useState(true);
 
     const navigate = useNavigate();
 
-    // Persist minimized state to localStorage
+    // Clean up any stale minimized state from localStorage
     useEffect(() => {
-        localStorage.setItem("feedbackBoxMinimized", String(isMinimized));
-    }, [isMinimized]);
+        try {
+            localStorage.removeItem("feedbackBoxMinimized");
+        } catch {
+            // Ignore storage errors
+        }
+    }, []);
 
     useEffect(() => {
         const handleScroll = () => {
@@ -79,7 +79,7 @@ const FeedbackFloating = () => {
                     aria-label="Need Help?"
                 >
                     <HelpCircle className="w-5 h-5 md:w-6 md:h-6" />
-                    <span className="font-bold text-sm md:text-base whitespace-nowrap hidden sm:inline">
+                    <span className="font-bold text-xs sm:text-base whitespace-nowrap">
                         Need Help?
                     </span>
                     {/* Tooltip-like text for mobile if space is tight */}
@@ -103,9 +103,10 @@ const FeedbackFloating = () => {
                     <button 
                         onClick={toggleMinimize}
                         className="p-1 rounded-md hover:bg-orange-200 transition-colors text-orange-800"
-                        aria-label="Minimize"
+                        aria-label="Close"
+                        title="Close"
                     >
-                        <Minus className="w-4 h-4" />
+                        <X className="w-4 h-4" />
                     </button>
                 </div>
 
