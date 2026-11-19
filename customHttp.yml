@@ -497,6 +497,30 @@ customRules:
   - source: "/temple"
     target: "/temples"
     status: 301
+  - source: "/temple/sri-venkateswara-swami-temple"
+    target: "/temples/sri-venkateswara-swami-temple"
+    status: 301
+  - source: "/temple/sri-venkateswara-swami-temple/"
+    target: "/temples/sri-venkateswara-swami-temple"
+    status: 301
+  - source: "/temple/laxminarayan-temple-birla-mandir-temple"
+    target: "/temples/laxminarayan-temple-birla-mandir-temple"
+    status: 301
+  - source: "/temple/laxminarayan-temple-birla-mandir-temple/"
+    target: "/temples/laxminarayan-temple-birla-mandir-temple"
+    status: 301
+  - source: "/temple/shree-somnath-jyotirling-temple"
+    target: "/temples/shree-somnath-jyotirling-temple"
+    status: 301
+  - source: "/temple/shree-somnath-jyotirling-temple/"
+    target: "/temples/shree-somnath-jyotirling-temple"
+    status: 301
+  - source: "/temple/ram-janmabhoomi-temple"
+    target: "/temples/ram-janmabhoomi-temple"
+    status: 301
+  - source: "/temple/ram-janmabhoomi-temple/"
+    target: "/temples/ram-janmabhoomi-temple"
+    status: 301
   - source: "/kedarnath_blog"
     target: "/blog/chardham-yatra-medical-tips-packing-guide"
     status: 301

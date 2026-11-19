@@ -482,6 +482,27 @@ const App = () => {
                                   path="/temples/:slug"
                                   element={<TempleDetails />}
                                 />
+                                <Route path="/temple" element={<Navigate to="/temples" replace />} />
+                                <Route
+                                  path="/temple/sri-venkateswara-swami-temple"
+                                  element={<Navigate to="/temples/sri-venkateswara-swami-temple" replace />}
+                                />
+                                <Route
+                                  path="/temple/laxminarayan-temple-birla-mandir-temple"
+                                  element={<Navigate to="/temples/laxminarayan-temple-birla-mandir-temple" replace />}
+                                />
+                                <Route
+                                  path="/temple/shree-somnath-jyotirling-temple"
+                                  element={<Navigate to="/temples/shree-somnath-jyotirling-temple" replace />}
+                                />
+                                <Route
+                                  path="/temple/ram-janmabhoomi-temple"
+                                  element={<Navigate to="/temples/ram-janmabhoomi-temple" replace />}
+                                />
+                                <Route
+                                  path="/temple/sri-potuluri-veera-brahmendra-swamy-matam-vipdarshan"
+                                  element={<Navigate to="/darshan/sri-potuluri-veera-brahmendra-swamy-matam-vipdarshan" replace />}
+                                />
                                 <Route
                                   path="/suggest-temple"
                                   element={<SuggestTemple />}

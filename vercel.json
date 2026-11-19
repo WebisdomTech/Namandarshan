@@ -1326,6 +1326,26 @@
       "statusCode": 301
     },
     {
+      "source": "/temple/sri-venkateswara-swami-temple",
+      "destination": "/temples/sri-venkateswara-swami-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/temple/laxminarayan-temple-birla-mandir-temple",
+      "destination": "/temples/laxminarayan-temple-birla-mandir-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/temple/shree-somnath-jyotirling-temple",
+      "destination": "/temples/shree-somnath-jyotirling-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "",
+      "destination": "/temples/ram-janmabhoomi-temple",
+      "statusCode": 301
+    },
+    {
       "source": "/kedarnath_blog",
       "destination": "/blog/chardham-yatra-medical-tips-packing-guide",
       "statusCode": 301

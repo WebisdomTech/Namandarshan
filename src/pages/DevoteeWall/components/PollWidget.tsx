@@ -24,19 +24,24 @@ const PollWidget: React.FC<{ userId: string | null }> = ({ userId: propUserId })
     const navigate = useNavigate();
     const location = useLocation();
     
-    // Use prop userId or fallback to/generate a temp_user_id
-    const [userId, setUserId] = useState<string | null>(propUserId || localStorage.getItem('temp_user_id'));
-
-    useEffect(() => {
-        if (propUserId) {
-            setUserId(propUserId);
-        } else {
+    // Synchronously initialize userId to prevent double-mount fetching and socket spam
+    const [userId, setUserId] = useState<string>(() => {
+        if (propUserId) return propUserId;
+        try {
             let tid = localStorage.getItem('temp_user_id');
             if (!tid) {
                 tid = 'guest_' + Math.random().toString(36).substring(2, 15);
                 localStorage.setItem('temp_user_id', tid);
             }
-            setUserId(tid);
+            return tid;
+        } catch {
+            return 'guest_' + Math.random().toString(36).substring(2, 15);
+        }
+    });
+
+    useEffect(() => {
+        if (propUserId && propUserId !== userId) {
+            setUserId(propUserId);
         }
     }, [propUserId]);
 
@@ -52,23 +57,26 @@ const PollWidget: React.FC<{ userId: string | null }> = ({ userId: propUserId })
             const apiBase = getApiUrl('/api/polls/active');
             const url = new URL(apiBase.startsWith('http') ? apiBase : window.location.origin + apiBase);
             
-            // Use either state userId or the one we just detected
-            const currentId = userId || propUserId || localStorage.getItem('temp_user_id');
+            const currentId = userId || propUserId || (typeof window !== 'undefined' ? localStorage.getItem('temp_user_id') : null);
             if (currentId) url.searchParams.append('userId', currentId);
             
             const response = await fetch(url.toString());
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
             const data = await response.json();
-            if (data.success && data.poll) {
+            if (data.success && data.poll?._id && data.poll._id !== "fallback") {
                 setPoll(data.poll);
-                setUserVote(data.userVote);
-                if (data.userVote === "Other") setOtherValue(data.otherValue || "");
+                const localVote = typeof window !== 'undefined' ? localStorage.getItem(`poll_voted_${data.poll._id}`) : null;
+                const vote = data.userVote || localVote;
+                setUserVote(vote);
+                if (vote === "Other") setOtherValue(data.otherValue || "");
+                return;
             } else {
                 throw new Error("Invalid poll data");
             }
         } catch (err) {
             console.error("Poll fetch failed, using fallback:", err);
             // Fallback for visual continuity if API fails
-            setPoll({
+            setPoll(prev => prev || {
                 _id: "fallback",
                 question: "Which is your favorite God? 🙏",
                 options: [
@@ -87,25 +95,35 @@ const PollWidget: React.FC<{ userId: string | null }> = ({ userId: propUserId })
     useEffect(() => {
         fetchPoll();
 
-        const socket = io(getApiBaseUrl());
-        socket.on('poll_updated', (data: { pollId: string; options: PollOption[] }) => {
-            setPoll(prev => {
-                if (prev && data.pollId === prev._id) {
-                    return { ...prev, options: data.options };
-                }
-                return prev;
+        let socket: any = null;
+        try {
+            socket = io(getApiBaseUrl(), {
+                transports: ['websocket', 'polling'],
+                reconnectionAttempts: 3,
+                timeout: 5000,
             });
-        });
+            socket.on('poll_updated', (data: { pollId: string; options: PollOption[] }) => {
+                setPoll(prev => {
+                    if (prev && data.pollId === prev._id) {
+                        return { ...prev, options: data.options };
+                    }
+                    return prev;
+                });
+            });
+        } catch (err) {
+            console.warn("Socket.io initialization skipped:", err);
+        }
 
         return () => {
-            socket.disconnect();
+            if (socket) socket.disconnect();
         };
-    }, [userId]); // Only re-fetch if userId changes
+    }, [userId]);
 
     const handleVote = async () => {
         if (!poll || !selectedOption || isSubmitting) return;
         
-        if (!userId) {
+        const effectiveUserId = userId || propUserId || (typeof window !== 'undefined' ? localStorage.getItem('temp_user_id') : null);
+        if (!effectiveUserId) {
             toast.error("Unable to track your devotion. Please refresh and try again. 🙏");
             return;
         }
@@ -117,25 +135,61 @@ const PollWidget: React.FC<{ userId: string | null }> = ({ userId: propUserId })
 
         setIsSubmitting(true);
         try {
-            const response = await fetch(getApiUrl(`/api/polls/${poll._id}/vote`), {
+            // If the poll was loaded from fallback, recover the active poll ID before voting
+            let targetPollId = poll._id;
+            if (targetPollId === "fallback") {
+                try {
+                    const apiBase = getApiUrl('/api/polls/active');
+                    const activeRes = await fetch(apiBase);
+                    if (activeRes.ok) {
+                        const activeData = await activeRes.json();
+                        if (activeData.success && activeData.poll?._id && activeData.poll._id !== "fallback") {
+                            targetPollId = activeData.poll._id;
+                            setPoll(activeData.poll);
+                        }
+                    }
+                } catch (e) {
+                    console.error("Failed to recover active poll ID:", e);
+                }
+            }
+
+            if (targetPollId === "fallback") {
+                toast.error("Unable to record your vote right now. Please check your connection and try again.");
+                setIsSubmitting(false);
+                return;
+            }
+
+            const response = await fetch(getApiUrl(`/api/polls/${targetPollId}/vote`), {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
-                    userId,
+                    userId: effectiveUserId,
                     optionLabel: selectedOption,
-                    otherValue: selectedOption === "Other" ? otherValue : undefined
+                    otherValue: selectedOption === "Other" ? otherValue.trim() : undefined
                 })
             });
 
             const data = await response.json();
             if (data.success) {
                 setUserVote(selectedOption);
-                setPoll(data.poll);
+                if (data.poll) setPoll(data.poll);
+                try {
+                    localStorage.setItem(`poll_voted_${targetPollId}`, selectedOption);
+                } catch (_) {}
                 toast.success("🙏 Your devotion has been recorded! Jai Shri Ram!");
             } else {
-                toast.error(data.message || "Failed to submit vote");
+                if (data.message && data.message.includes("already shared")) {
+                    setUserVote(selectedOption);
+                    try {
+                        localStorage.setItem(`poll_voted_${targetPollId}`, selectedOption);
+                    } catch (_) {}
+                    toast.info(data.message);
+                } else {
+                    toast.error(data.message || "Failed to submit vote");
+                }
             }
         } catch (err) {
+            console.error("Vote submission error:", err);
             toast.error("Network error. Please try again.");
         } finally {
             setIsSubmitting(false);
