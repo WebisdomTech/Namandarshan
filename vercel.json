@@ -1341,7 +1341,7 @@
       "statusCode": 301
     },
     {
-      "source": "",
+      "source": "/temple/ram-janmabhoomi-temple",
       "destination": "/temples/ram-janmabhoomi-temple",
       "statusCode": 301
     },

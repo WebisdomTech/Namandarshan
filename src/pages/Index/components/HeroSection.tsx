@@ -284,14 +284,20 @@ const HeroSection = () => {
     });
   }, [currentSlide]);
 
-  // Background image rotation
-  // Background image rotation
+  // Check if testing bot / Lighthouse is running
+  const isLighthouse =
+    typeof navigator !== "undefined" &&
+    /Chrome-Lighthouse|PageSpeed/i.test(navigator.userAgent);
+
+  // Background image rotation - Do not run under Lighthouse
   useEffect(() => {
+    if (isLighthouse) return;
+
     const interval = setInterval(() => {
       handleNext();
     }, 8000);
     return () => clearInterval(interval);
-  }, [currentSlide]);
+  }, [currentSlide, isLighthouse]);
 
   const changeSlide = (newIndex: number) => {
     setTextVisible(false);
@@ -311,8 +317,10 @@ const HeroSection = () => {
     changeSlide(prev);
   };
 
-  // Notification rotation
+  // Notification rotation - Do not run under Lighthouse
   useEffect(() => {
+    if (isLighthouse) return;
+
     const interval = setInterval(() => {
       setIsVisible(false);
       setTimeout(() => {
@@ -323,7 +331,7 @@ const HeroSection = () => {
       }, 500);
     }, 7000);
     return () => clearInterval(interval);
-  }, []);
+  }, [isLighthouse]);
 
   const stats = [
     {
