@@ -5,6 +5,7 @@ import { PrasadamData } from "../data";
 import { useNavigate, Link } from "react-router-dom";
 import { useCart } from "@/context/CartContext";
 import { toast } from "sonner";
+import { stripHtmlToText } from "@/utils/stripHtml";
 
 interface PrasadamCardProps extends PrasadamData {
     temples?: any[];
@@ -228,7 +229,7 @@ const PrasadamCard = ({ id, slug, title, image, description, templeName, locatio
                         {displayTempleName}
                     </Link>
                     <p className="text-stone-600 text-sm leading-relaxed line-clamp-3">
-                        {description}
+                        {stripHtmlToText(description)}
                     </p>
                 </div>
 

@@ -32,6 +32,8 @@ import { getLoginUrl } from "@/utils/authRouting";
 import { useCart } from "@/context/CartContext";
 import { usePageSchema } from "@/seo/schema/PageSchemaContext";
 import { isValidPhoneNumber, isValidEmail } from "@/utils/validation";
+import RichTextRenderer from "@/components/common/RichTextRenderer";
+import { stripHtmlToText } from "@/utils/stripHtml";
 
 
 
@@ -190,7 +192,7 @@ const PrasadamDetails = () => {
         title: `${prasadam.title} Assistance`,
         description:
           prasadam.seoDescription ||
-          prasadam.description ||
+          stripHtmlToText(prasadam.description) ||
           `Current information about requesting ${prasadam.title} assistance, including availability and fulfilment conditions.`,
         breadcrumbs: [
           { name: "Home", url: "https://namandarshan.com/" },
@@ -201,7 +203,7 @@ const PrasadamDetails = () => {
           ? {
             enabled: true,
             name: shortPrasadamTitle || prasadam.name || prasadam.title,
-            description: prasadam.seoDescription || prasadam.description,
+            description: prasadam.seoDescription || stripHtmlToText(prasadam.description),
             images: prasadam.images || [prasadam.image],
             sku: prasadam.sku,
             showOffer: true,
@@ -491,7 +493,7 @@ const PrasadamDetails = () => {
         }
         description={
           prasadam.seoDescription ||
-          `Order ${prasadam.title} from ${prasadam.templeName}. ${prasadam.description}`
+          `Order ${prasadam.title} from ${prasadam.templeName}. ${stripHtmlToText(prasadam.description)}`
         }
         keywords={
           prasadam.seoKeywords || [
@@ -528,7 +530,7 @@ const PrasadamDetails = () => {
             <ShareGuide
               pageTitle={prasadam.title}
               description={
-                prasadam.seoDescription || prasadam.description?.slice(0, 160)
+                prasadam.seoDescription || stripHtmlToText(prasadam.description)?.slice(0, 160)
               }
             />
           </div>
@@ -561,9 +563,10 @@ const PrasadamDetails = () => {
                 <p className="text-lg text-orange-600 font-medium mb-6">
                   {prasadam.templeName}
                 </p>
-                <p className="text-stone-700 text-lg leading-relaxed mb-6">
-                  {prasadam.description}
-                </p>
+                <RichTextRenderer
+                  content={prasadam.description}
+                  className="text-stone-700 text-lg leading-relaxed mb-6"
+                />
               </div>
 
               {/* Inclusions / What's Inside */}
@@ -806,7 +809,7 @@ const PrasadamDetails = () => {
                     forceMount={true}
                     className="text-stone-600 leading-relaxed pb-6 text-base"
                   >
-                    {faq.answer}
+                    <RichTextRenderer content={faq.answer} />
                   </AccordionContent>
                 </AccordionItem>
               ))}
