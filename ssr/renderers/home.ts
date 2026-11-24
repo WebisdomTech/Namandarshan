@@ -67,7 +67,10 @@ export const renderHome = async (
       <!-- Hero Section -->
       <section class="relative bg-stone-900 text-white min-h-[500px] md:min-h-[600px] flex items-center overflow-hidden">
         <div class="absolute inset-0 z-0">
-          <img src="/assets/Home_page_banner/Navratri.webp" alt="Sharad Navratri 2026 Naman Darshan" class="w-full h-full object-cover object-center opacity-40" />
+          <picture>
+            <source media="(max-width: 767px)" srcset="/assets/Home_page_banner/Navratri_Mobile.webp" />
+            <img src="/assets/Home_page_banner/Navratri.webp" alt="Sharad Navratri 2026 Naman Darshan" class="w-full h-full object-cover object-center opacity-40" fetchpriority="high" loading="eager" />
+          </picture>
           <div class="absolute inset-0 bg-gradient-to-t from-stone-950 via-stone-900/60 to-transparent"></div>
         </div>
 

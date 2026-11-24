@@ -17,6 +17,7 @@ const PrasadamCard = ({ id, slug, title, image, description, templeName, locatio
 
     const cleanTempleName = (name: string) => {
         if (!name) return "";
+        const cleaned = stripHtmlToText(name);
 
         // Comprehensive manual overrides from the provided spreadsheet
         const overrides: Record<string, string> = {
@@ -65,16 +66,18 @@ const PrasadamCard = ({ id, slug, title, image, description, templeName, locatio
 
         // Check if the current name matches an override keyword
         for (const [key, value] of Object.entries(overrides)) {
-            if (name.includes(key)) return value;
+            if (cleaned.includes(key)) return value;
         }
 
         // Default logic: Take everything before the first bracket and trim
-        let base = name.split("(")[0].trim();
+        let base = cleaned.split("(")[0].trim();
         return base.replace(/[.]$/, "");
     };
 
     const cleanPrasadamName = (name: string, templeName: string) => {
         if (!name) return "";
+        const cleanedName = stripHtmlToText(name);
+        const cleanedTemple = stripHtmlToText(templeName);
 
         // Comprehensive manual overrides for Prasadam Names from spreadsheet
         const mapping: Record<string, string> = {
@@ -122,18 +125,18 @@ const PrasadamCard = ({ id, slug, title, image, description, templeName, locatio
         };
 
         // Check if temple name matches a key in the mapping
-        const templeKey = Object.keys(mapping).find(key => templeName.toLowerCase().includes(key));
+        const templeKey = Object.keys(mapping).find(key => cleanedTemple.toLowerCase().includes(key));
         if (templeKey) return mapping[templeKey];
 
         // If it's a long sentence, extract the core subject after "is/are"
         const sentenceSplitters = /\b(is|are)\s+(?:the|primarily\s+known\s+as|primarily\s+offered\s+as|typically\s+featuring|featuring|typically\s+offering)\s*(?:the)?\s*/i;
-        if (name.length > 45 && sentenceSplitters.test(name)) {
-            const parts = name.split(sentenceSplitters);
+        if (cleanedName.length > 45 && sentenceSplitters.test(cleanedName)) {
+            const parts = cleanedName.split(sentenceSplitters);
             let clean = parts[parts.length - 1].trim();
             clean = clean.split(/[.!(]/)[0].trim();
             return clean;
         }
-        return name.trim();
+        return cleanedName.trim();
     };
 
     const displayPrasadamName = cleanPrasadamName(title, templeName);
@@ -199,7 +202,7 @@ const PrasadamCard = ({ id, slug, title, image, description, templeName, locatio
             <div className="relative h-64 overflow-hidden bg-stone-100">
                 <img
                     src={image}
-                    alt={title}
+                    alt={stripHtmlToText(title)}
                     loading="lazy"
                     decoding="async"
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
@@ -210,7 +213,7 @@ const PrasadamCard = ({ id, slug, title, image, description, templeName, locatio
                 <div className="absolute top-4 left-4 right-4 flex justify-between items-start">
                     <Badge className="bg-white/90 text-stone-900 hover:bg-white backdrop-blur-sm">
                         <MapPin className="w-3 h-3 mr-1" />
-                        {location}
+                        {stripHtmlToText(location)}
                     </Badge>
                 </div>
             </div>
@@ -222,7 +225,7 @@ const PrasadamCard = ({ id, slug, title, image, description, templeName, locatio
                         {fullHeading}
                     </h3>
                     <Link
-                        to={`/temples/${getTempleSlug(templeName)}`}
+                        to={`/temples/${getTempleSlug(stripHtmlToText(templeName))}`}
                         onClick={(e) => e.stopPropagation()}
                         className="text-sm font-medium text-orange-600 mb-3 hover:text-orange-800 hover:underline inline-block transition-colors"
                     >

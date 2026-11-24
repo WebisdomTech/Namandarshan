@@ -274,14 +274,24 @@ const HeroSection = () => {
     new Set([0]),
   );
 
-  // Ensure current and next slide are always rendered
+  // Ensure current slide is rendered; defer next slide to prevent network congestion on initial load
   useEffect(() => {
     setRenderedSlides((prev) => {
       const next = new Set(prev);
       next.add(currentSlide);
-      next.add((currentSlide + 1) % visibleHeroSlides.length);
       return next;
     });
+
+    // Preload next slide only after initial paint has settled (3 seconds delay)
+    const timer = setTimeout(() => {
+      setRenderedSlides((prev) => {
+        const next = new Set(prev);
+        next.add((currentSlide + 1) % visibleHeroSlides.length);
+        return next;
+      });
+    }, 3000);
+
+    return () => clearTimeout(timer);
   }, [currentSlide]);
 
   // Check if testing bot / Lighthouse is running
@@ -368,7 +378,7 @@ const HeroSection = () => {
     visibleHeroSlides[currentSlide]?.path === "/international-temples";
 
   return (
-    <section className="relative flex flex-col items-center overflow-hidden min-h-[calc(100svh-6rem)] md:min-h-[calc(100svh-7rem)]">
+    <section className="relative isolate flex flex-col items-center overflow-hidden min-h-[calc(100svh-6rem)] md:min-h-[calc(100svh-7rem)]">
       <Helmet>
         {/* Preload active slide 0 LCP image responsively for mobile and desktop */}
         {visibleHeroSlides[0]?.mobileImage ? (
@@ -405,7 +415,7 @@ const HeroSection = () => {
         return (
           <div
             key={`slide-bg-${index}`}
-            className={`absolute top-0 left-0 w-full h-full hero-bg-custom transition-opacity duration-1000 -z-10 ${index === currentSlide ? "opacity-100" : "opacity-0"
+            className={`absolute inset-0 w-full h-full hero-bg-custom transition-opacity duration-1000 z-0 ${index === currentSlide ? "opacity-100" : "opacity-0"
               } ${slide.className || ""}`}
           >
             <picture>
@@ -578,7 +588,7 @@ const HeroSection = () => {
         <div className="flex-[0.5] min-h-[2rem]" />
 
         {/* Bottom Bar: CTA Button + Stats Cards */}
-        <div className="w-full px-4 md:px-0 z-30 flex flex-col items-center justify-center gap-4 md:gap-6 animate-fade-in-up delay-400 shrink-0">
+        <div className="w-full px-4 md:px-0 z-30 flex flex-col items-center justify-center gap-4 md:gap-6 shrink-0">
 
           {/* Unified CTA Button */}
           {visibleHeroSlides[currentSlide]?.cta && (
