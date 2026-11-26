@@ -1,5 +1,5 @@
 import { useEffect, useState, useRef, Fragment } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams, useNavigate, Link } from "react-router-dom";
 
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
@@ -401,6 +401,12 @@ const AartiDetailPage = () => {
   }, []);
 
   useEffect(() => {
+    setLoading(true);
+  setIsLyricsExpanded(false);
+  setIsRomanLyricsExpanded(false);
+  setIsPlaying(false);
+  setProgress(0);
+  setDuration(0);
     const fetchAarti = async () => {
       try {
         const response = await fetch(getApiUrl(`/api/aarti/${slug}`), {
@@ -475,7 +481,7 @@ const AartiDetailPage = () => {
       <div className="min-h-screen flex items-center justify-center bg-stone-50">
         <div className="text-center">
           <h1 className="text-2xl font-bold text-stone-700 mb-2">Aarti / Bhajan Not Found</h1>
-          <a href="/bhajan-aarti" className="text-orange-500 font-bold hover:underline">Go Back to Listing</a>
+          <Link to="/bhajan-aarti" className="text-orange-500 font-bold hover:underline">Go Back to Listing</Link>
         </div>
       </div>
     );
@@ -1166,12 +1172,12 @@ const AartiDetailPage = () => {
                             <h3 className="text-base font-bold text-stone-900 mb-1 leading-snug">{title}</h3>
                             {deity && <p className="text-orange-600 text-[10px] font-semibold mb-4 uppercase tracking-wider">{deity}</p>}
                           </div>
-                          <a
-                            href={`/bhajan-aarti/${slug}`}
+                          <Link
+                            to={`/bhajan-aarti/${slug}`}
                             className="inline-flex items-center justify-center w-full py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-sm transition-colors duration-300"
                           >
                             {isHindi ? "लिरिक्स पढ़ें" : "Read Lyrics"}
-                          </a>
+                          </Link>
                         </div>
                       </div>
                     );
@@ -1218,12 +1224,11 @@ const AartiDetailPage = () => {
                             <h3 className="text-base font-bold text-stone-900 mb-1 leading-snug">{title}</h3>
                             {deity && <p className="text-orange-600 text-[10px] font-semibold mb-4 uppercase tracking-wider">{deity}</p>}
                           </div>
-                          <a
-                            href={`/bhajan-aarti/${slug}`}
+                          <Link to={`/bhajan-aarti/${slug}`}
                             className="inline-flex items-center justify-center w-full py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-sm transition-colors duration-300"
                           >
                             {isHindi ? "लिरिक्स पढ़ें" : "Read Lyrics"}
-                          </a>
+                          </Link>
                         </div>
                       </div>
                     );

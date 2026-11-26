@@ -291,16 +291,20 @@ export const renderDarshanDetail = async (
         <section id="Why Us" class="scroll-mt-32">
             <h2 class="font-display text-2xl md:text-3xl font-bold text-orange-500 mb-8 flex items-center gap-3">
                 ${icon.heart('w-8 h-8 fill-current')}
-                Why Devotees Trust Naman Darshan?
+                ${esc(temple.whyUs?.title?.trim() || "Why Devotees Trust Naman Darshan?")}
             </h2>
             <ul class="space-y-4">
-                ${mapJoin([
-                    "Guided entry assistance",
-                    "Experienced spiritual coordinators",
-                    "Senior & special care help",
-                    "Devotee-first service approach",
-                    "Complete yatra coordination"
-                ], item => `
+                ${mapJoin(
+                    (temple.whyUs?.items && temple.whyUs.items.length > 0)
+                        ? (temple.whyUs.items as Array<any>).map(item => item.title).filter((t: any) => Boolean(t && String(t).trim()))
+                        : [
+                            "Guided entry assistance",
+                            "Experienced spiritual coordinators",
+                            "Senior & special care help",
+                            "Devotee-first service approach",
+                            "Complete yatra coordination"
+                        ],
+                    item => `
                     <li class="flex items-center gap-4 text-lg font-bold text-gray-800">
                         ${icon.checkCircle('w-6 h-6 text-green-600 fill-green-100')}
                         ${esc(item)}
@@ -313,22 +317,26 @@ export const renderDarshanDetail = async (
         <section id="What Naman Darshan Provides" class="scroll-mt-32">
             <h2 class="font-display text-2xl md:text-3xl font-bold text-orange-500 mb-4 flex items-center gap-3">
                 ${icon.handHeart('w-8 h-8')}
-                What Naman Darshan Provides
+                ${esc(temple.services?.title?.trim() || "What Naman Darshan Provides")}
             </h2>
             ${temple.services?.description ? `<div class="text-lg text-gray-700 mb-8 w-full whitespace-pre-line">${sanitizeRichTextSsr(temple.services.description)}</div>` : ''}
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                ${mapJoin([
-                    { title: "Personal Pickup Assistance", desc: "Pickup from nearby temple points or pre-decided locations." },
-                    { title: "Crowd Management", desc: "Guidance through the optimal entry gates to reduce waiting time." },
-                    { title: "Logistical Support", desc: "Help with locker facilities for belongings where items are restricted." },
-                    { title: "Senior-Friendly Care", desc: "Priority support ensuring elders reach comfortably with minimal strain." },
-                    { title: "Holistic Itinerary Guidance", desc: "Assistance planning visits to nearby sacred sites and temples." },
-                    { title: "Dedicated Darshan Assistance", desc: "End-to-end coordination from arrival to successful darshan." }
-                ], item => `
+                ${mapJoin(
+                    (temple.services?.items && temple.services.items.length > 0)
+                        ? (temple.services.items as Array<any>)
+                        : [
+                            { title: "Personal Pickup Assistance", description: "Pickup from nearby temple points or pre-decided locations." },
+                            { title: "Crowd Management", description: "Guidance through the optimal entry gates to reduce waiting time." },
+                            { title: "Logistical Support", description: "Help with locker facilities for belongings where items are restricted." },
+                            { title: "Senior-Friendly Care", description: "Priority support ensuring elders reach comfortably with minimal strain." },
+                            { title: "Holistic Itinerary Guidance", description: "Assistance planning visits to nearby sacred sites and temples." },
+                            { title: "Dedicated Darshan Assistance", description: "End-to-end coordination from arrival to successful darshan." }
+                        ],
+                    item => `
                     <div class="bg-orange-50/50 p-8 rounded-xl border border-orange-100/50">
                         <div class="mb-4">${icon.handHeart('w-8 h-8 text-orange-500')}</div>
-                        <h3 class="font-bold text-lg text-gray-900 mb-2">${esc(item.title)}</h3>
-                        <p class="text-gray-600 leading-relaxed text-sm">${esc(item.desc)}</p>
+                        <h3 class="font-bold text-lg text-gray-900 mb-2">${esc(item.title || '')}</h3>
+                        <div class="text-gray-600 leading-relaxed text-sm whitespace-pre-line">${sanitizeRichTextSsr(item.description || item.desc || '')}</div>
                     </div>
                 `)}
             </div>

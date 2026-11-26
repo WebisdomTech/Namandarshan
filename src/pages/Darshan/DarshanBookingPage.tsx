@@ -712,16 +712,19 @@ const DarshanBookingPage = () => {
                 <section id="Why Us" className="scroll-mt-32">
                     <h2 className="font-display text-2xl md:text-3xl font-bold text-orange-500 mb-8 flex items-center gap-3">
                         <Heart className="w-8 h-8 fill-current" />
-                        Why Devotees Trust Naman Darshan?
+                        {temple.whyUs?.title?.trim() || "Why Devotees Trust Naman Darshan?"}
                     </h2>
                     <ul className="space-y-4">
-                        {[
-                            "Guided entry assistance",
-                            "Experienced spiritual coordinators",
-                            "Senior & special care help",
-                            "Devotee-first service approach",
-                            "Complete yatra coordination"
-                        ].map((item, idx) => (
+                        {(temple.whyUs?.items && temple.whyUs.items.length > 0
+                            ? temple.whyUs.items.map((item: any) => item.title).filter((t: any) => Boolean(t && t.trim()))
+                            : [
+                                "Guided entry assistance",
+                                "Experienced spiritual coordinators",
+                                "Senior & special care help",
+                                "Devotee-first service approach",
+                                "Complete yatra coordination"
+                            ]
+                        ).map((item: string, idx: number) => (
                             <li key={idx} className="flex items-center gap-4 text-lg font-bold text-gray-800">
                                 <CheckCircle2 className="w-6 h-6 text-green-600 fill-green-100" />
                                 {item}
@@ -734,7 +737,7 @@ const DarshanBookingPage = () => {
                 <section id="What Naman Darshan Provides" className="scroll-mt-32">
                     <h2 className="font-display text-2xl md:text-3xl font-bold text-orange-500 mb-4 flex items-center gap-3">
                         <HandHeart className="w-8 h-8" />
-                        What Naman Darshan Provides
+                        {temple.services?.title?.trim() || "What Naman Darshan Provides"}
                     </h2>
                     {temple.services?.description && (
                         <RichTextRenderer
@@ -743,38 +746,41 @@ const DarshanBookingPage = () => {
                         />
                     )}
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                        {[
-                            {
-                                title: "Personal Pickup Assistance",
-                                desc: "Pickup from nearby temple points or pre-decided locations."
-                            },
-                            {
-                                title: "Crowd Management",
-                                desc: "Guidance through the optimal entry gates to reduce waiting time."
-                            },
-                            {
-                                title: "Logistical Support",
-                                desc: "Help with locker facilities for belongings where items are restricted."
-                            },
-                            {
-                                title: "Senior-Friendly Care",
-                                desc: "Priority support ensuring elders reach comfortably with minimal strain."
-                            },
-                            {
-                                title: "Holistic Itinerary Guidance",
-                                desc: "Assistance planning visits to nearby sacred sites and temples."
-                            },
-                            {
-                                title: "Dedicated Darshan Assistance",
-                                desc: "End-to-end coordination from arrival to successful darshan."
-                            }
-                        ].map((item, idx) => (
+                        {(temple.services?.items && temple.services.items.length > 0
+                            ? temple.services.items
+                            : [
+                                {
+                                    title: "Personal Pickup Assistance",
+                                    description: "Pickup from nearby temple points or pre-decided locations."
+                                },
+                                {
+                                    title: "Crowd Management",
+                                    description: "Guidance through the optimal entry gates to reduce waiting time."
+                                },
+                                {
+                                    title: "Logistical Support",
+                                    description: "Help with locker facilities for belongings where items are restricted."
+                                },
+                                {
+                                    title: "Senior-Friendly Care",
+                                    description: "Priority support ensuring elders reach comfortably with minimal strain."
+                                },
+                                {
+                                    title: "Holistic Itinerary Guidance",
+                                    description: "Assistance planning visits to nearby sacred sites and temples."
+                                },
+                                {
+                                    title: "Dedicated Darshan Assistance",
+                                    description: "End-to-end coordination from arrival to successful darshan."
+                                }
+                            ]
+                        ).map((item: any, idx: number) => (
                             <div key={idx} className="bg-orange-50/50 p-8 rounded-xl border border-orange-100/50">
                                 <div className="mb-4">
                                     <HandHeart className="w-8 h-8 text-orange-500" />
                                 </div>
                                 <h3 className="font-bold text-lg text-gray-900 mb-2">{item.title}</h3>
-                                <p className="text-gray-600 leading-relaxed text-sm">{item.desc}</p>
+                                {renderDarshanFormattedText(item.description || item.desc, "text-gray-600 leading-relaxed text-sm")}
                             </div>
                         ))}
                     </div>
