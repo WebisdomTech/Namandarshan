@@ -152,6 +152,9 @@ export const renderPrasadamDetail = async (
                 </div>`
                   : ''
               }
+              <p class="text-sm leading-relaxed text-stone-600">
+                <strong>Disclaimer:</strong> Prasadam is subject to availability. Shelf life and storage requirements vary by item. We recommend consuming it promptly after delivery. Please confirm availability and product details with our team before ordering.
+              </p>
               ${
                 prasadam.significance
                   ? `<div class="bg-orange-50/50 rounded-xl p-8 border-l-4 border-orange-500 shadow-sm">
@@ -231,6 +234,28 @@ ${labelledInput('state', 'State *', 'e.g. Delhi')}
                 </div>
               </div>
             </div>
+            </div>
+            <section aria-labelledby="how-to-order-prasadam" class="mt-8 space-y-6">
+              <h2 id="how-to-order-prasadam" class="font-display text-2xl md:text-3xl font-bold text-stone-900">
+                How to Order Prasadam Online
+              </h2>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                ${mapJoin(
+                  ['Select Your Prasadam', 'Submit Your Request', 'Confirm Your Order'],
+                  (title, index) => `<div class="rounded-2xl border border-orange-100 bg-white p-6 shadow-sm">
+                    <div class="mb-4 flex h-10 w-10 items-center justify-center rounded-full bg-orange-100 font-bold text-orange-700">
+                      ${index + 1}
+                    </div>
+                    <h3 class="font-display text-lg font-bold text-stone-900">
+                      Step ${index + 1}: ${esc(title)}
+                    </h3>
+                  </div>`
+                )}
+              </div>
+              <p class="text-sm leading-relaxed text-stone-600">
+                <strong>Note:</strong> Once we receive your order, we will dispatch the prasadam and share the tracking details with you.
+              </p>
+            </section>
           </div>
         </div>
         ${

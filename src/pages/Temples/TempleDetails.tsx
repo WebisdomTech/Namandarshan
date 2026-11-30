@@ -26,6 +26,7 @@ import { getApiUrl } from "@/utils/api";
 import { ShareGuide } from "@/components/common/ShareGuide";
 import RichTextRenderer from "@/components/common/RichTextRenderer";
 import { stripHtmlToText } from "@/utils/stripHtml";
+import { withDarshanBookingForm } from "@/utils/darshanBooking";
 import { usePageSchema } from "@/seo/schema/PageSchemaContext";
 
 const isHtml = (content?: string) => Boolean(content && /<[a-z][\s\S]*>/i.test(content));
@@ -295,7 +296,9 @@ const TempleDetails = () => {
   const ctaDescription = temple?.ctaDescription?.trim() || "";
   const rawContextualCtaLink = temple?.ctaLink?.trim() || temple?.darshan_cta_url?.trim() || "";
   const normalizedContextualCtaLink = getNormalizedRoute(rawContextualCtaLink);
-  const contextualCtaRoute = normalizedContextualCtaLink || `/darshan/${mappedSlug}`;
+  const contextualCtaRoute = withDarshanBookingForm(
+    normalizedContextualCtaLink || `/darshan/${mappedSlug}`
+  );
 
   const isSafeCtaUrl = (url: string) => {
     if (!url) return false;

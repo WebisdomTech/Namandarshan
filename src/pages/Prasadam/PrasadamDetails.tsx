@@ -612,6 +612,10 @@ const PrasadamDetails = () => {
                 </div>
               )}
 
+              <p className="text-sm leading-relaxed text-stone-600">
+                <strong>Disclaimer:</strong> Prasadam is subject to availability. Shelf life and storage requirements vary by item. We recommend consuming it promptly after delivery. Please confirm availability and product details with our team before ordering.
+              </p>
+
               {/* Significance of Offering */}
               {prasadam.significance && (
                 <div className="bg-orange-50/50 rounded-xl p-8 border-l-4 border-orange-500 shadow-sm">
@@ -638,6 +642,7 @@ const PrasadamDetails = () => {
                   </div>
                 </div>
               )}
+
             </div>
 
             {/* Right Column: Form & Add to Cart / Buy Now */}
@@ -751,6 +756,36 @@ const PrasadamDetails = () => {
               </div>
             </div>
           </div>
+            <section aria-labelledby="how-to-order-prasadam" className="mt-8 space-y-6">
+              <h2
+                id="how-to-order-prasadam"
+                className="font-display text-2xl md:text-3xl font-bold text-stone-900"
+              >
+                How to Order Prasadam Online
+              </h2>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                {[
+                  "Select Your Prasadam",
+                  "Submit Your Request",
+                  "Confirm Your Order",
+                ].map((title, index) => (
+                  <div
+                    key={title}
+                    className="rounded-2xl border border-orange-100 bg-white p-6 shadow-sm"
+                  >
+                    <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-full bg-orange-100 font-bold text-orange-700">
+                      {index + 1}
+                    </div>
+                    <h3 className="font-display text-lg font-bold text-stone-900">
+                      Step {index + 1}: {title}
+                    </h3>
+                  </div>
+                ))}
+              </div>
+              <p className="text-sm leading-relaxed text-stone-600">
+                <strong>Note:</strong> Once we receive your order, we will dispatch the prasadam and share the tracking details with you.
+              </p>
+            </section>
         </div>
 
         {/* Devotee Experiences */}

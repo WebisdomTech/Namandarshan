@@ -629,40 +629,6 @@ const DarshanBookingPage = () => {
                 )}
 
 
-                {/* Trust Points Section (New) */}
-                {temple.trustPoints && temple.trustPoints.length > 0 && (
-                    <section className="mt-8 px-4 py-6 bg-orange-50/50 rounded-2xl border border-orange-100">
-                        <ul className="space-y-3">
-                            {temple.trustPoints.map((point: string, idx: number) => {
-                                const isBookCta = point.toLowerCase().includes("book");
-                                let icon = <CheckCircle2 className="w-5 h-5 text-gray-700" />;
-                                let className = "text-gray-700 font-medium flex items-start gap-3 text-lg";
-
-                                if (point.toLowerCase().includes("trusted")) {
-                                    icon = <Star className="w-6 h-6 text-yellow-500 fill-yellow-500" />;
-                                    className = "text-gray-800 font-bold flex items-start gap-3 text-xl";
-                                } else if (isBookCta) {
-                                    icon = <span className="text-2xl">👉</span>;
-                                    className = "text-orange-600 font-bold flex items-center gap-3 text-xl mt-2 cursor-pointer hover:bg-orange-100 p-2 rounded-lg transition-colors -ml-2";
-                                } else {
-                                    icon = <span className="text-xl font-bold text-gray-700">✓</span>;
-                                }
-
-                                return (
-                                    <li
-                                        key={idx}
-                                        className={className}
-                                        onClick={isBookCta ? () => handleOpen("guided") : undefined}
-                                        >
-                                        <span className="mt-1 flex-shrink-0">{icon}</span>
-                                        <span>{point}</span>
-                                    </li>
-                                );
-                            })}
-                        </ul>
-                    </section>
-                )}
-
                 {/* Significance Section (New) */}
                 {temple.significance && (temple.significance.title || temple.significance.description || (temple.significance.points && temple.significance.points.length > 0)) && (
                     <section>
@@ -732,6 +698,43 @@ const DarshanBookingPage = () => {
                         ))}
                     </ul>
                 </section>
+
+                {/* Trust Points Section (New) */}
+                {temple.trustPoints && temple.trustPoints.length > 0 && (
+                    <section className="mt-8 px-4 py-6 bg-orange-50/50 rounded-2xl border border-orange-100">
+                        <ul className="space-y-3">
+                            {temple.trustPoints.map((point: string, idx: number) => {
+                                const plainPoint = stripHtmlToText(point).toLowerCase();
+                                const isBookCta = plainPoint.includes("book");
+                                let icon = <CheckCircle2 className="w-5 h-5 text-gray-700" />;
+                                let className = "text-gray-700 font-medium flex items-start gap-3 text-lg";
+
+                                if (plainPoint.includes("trusted")) {
+                                    icon = <Star className="w-6 h-6 text-yellow-500 fill-yellow-500" />;
+                                    className = "text-gray-800 font-bold flex items-start gap-3 text-xl";
+                                } else if (isBookCta) {
+                                    icon = <span className="text-2xl">👉</span>;
+                                    className = "text-orange-600 font-bold flex items-center gap-3 text-xl mt-2 cursor-pointer hover:bg-orange-100 p-2 rounded-lg transition-colors -ml-2";
+                                } else {
+                                    icon = <span className="text-xl font-bold text-gray-700">✓</span>;
+                                }
+
+                                return (
+                                    <li
+                                        key={idx}
+                                        className={className}
+                                        onClick={isBookCta ? () => handleOpen("guided") : undefined}
+                                        >
+                                        <span className="mt-1 flex-shrink-0">{icon}</span>
+                                        <div className="min-w-0 flex-1">
+                                            {renderDarshanFormattedText(point, "[&_p]:m-0 [&_p]:text-inherit [&_strong]:text-inherit [&_b]:text-inherit [&_strong]:font-bold [&_b]:font-bold")}
+                                        </div>
+                                    </li>
+                                );
+                            })}
+                        </ul>
+                    </section>
+                )}
 
                 {/* What We Provide Section */}
                 <section id="What Naman Darshan Provides" className="scroll-mt-32">

@@ -17,6 +17,7 @@ import { renderShareGuide } from '../components/shareGuide.js';
 const isHtml = (content?: string) => Boolean(content && /<[a-z][\s\S]*>/i.test(content));
 import { renderFooter, renderHeader } from '../shell.js';
 import { fetchApi, fetchApiDetailed, unwrap } from '../data.js';
+import { withDarshanBookingForm } from '../../src/utils/darshanBooking.js';
 import { accordionItem } from './shared.js';
 import type { RenderResult } from '../types.js';
 
@@ -143,7 +144,9 @@ export const renderTempleDetail = async (
   const ctaDescription = temple.ctaDescription ? String(temple.ctaDescription).trim() : '';
   const rawContextualCtaLink = temple.ctaLink ? String(temple.ctaLink).trim() : (temple.darshan_cta_url ? String(temple.darshan_cta_url).trim() : '');
   const normalizedContextualCtaLink = getNormalizedRoute(rawContextualCtaLink);
-  const contextualCtaRoute = normalizedContextualCtaLink || `/darshan/${mappedSlug}`;
+  const contextualCtaRoute = withDarshanBookingForm(
+    normalizedContextualCtaLink || `/darshan/${mappedSlug}`
+  );
 
   const isSafeCtaUrl = (url: string) => {
     if (!url) return false;
