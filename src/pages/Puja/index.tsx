@@ -5,6 +5,7 @@ import PujaCard from "./components/PujaCard";
 import diyaPair from "@/assets/home-decor/diya-pair.webp";
 import skyLanterns from "@/assets/home-decor/sky-lanterns.webp";
 import { useEffect, useState, useRef, useMemo } from "react";
+import { Helmet } from "react-helmet-async";
 import { getApiUrl, extractDataArray } from "@/utils/api";
 import Autoplay from "embla-carousel-autoplay";
 import {
@@ -412,6 +413,22 @@ const Puja = () => {
                 keywords={["Online Puja", "Vedic Rituals", "E-Puja", "Rudrabhishek Online", "Hindu Ceremonies"]}
                 description="Book online pujas performed by experienced priests."
             />
+            <Helmet>
+                <link
+                    rel="preload"
+                    as="image"
+                    href={heroSlides[0].mobileImage}
+                    media="(max-width: 768px)"
+                    {...({ fetchpriority: "high" } as Record<string, string>)}
+                />
+                <link
+                    rel="preload"
+                    as="image"
+                    href={heroSlides[0].image}
+                    media="(min-width: 769px)"
+                    {...({ fetchpriority: "high" } as Record<string, string>)}
+                />
+            </Helmet>
             <Header />
             <main className="flex-grow pt-40 md:pt-48 lg:pt-52 pb-16"> {/* Adjusted padding to match fixed header height */}
 
@@ -432,6 +449,9 @@ const Puja = () => {
                                                 <img
                                                     src={slide.image}
                                                     alt={slide.title}
+                                                    loading={index === 0 ? "eager" : "lazy"}
+                                                    decoding="async"
+                                                    {...(index === 0 ? { fetchpriority: "high" } : {})}
                                                     className="w-full aspect-[3/4] sm:aspect-[4/5] md:aspect-auto md:h-[500px] lg:h-[600px] object-cover transition-transform duration-1000 group-hover:scale-105"
                                                 />
                                             </picture>
@@ -964,7 +984,7 @@ const Puja = () => {
                     ) : filteredPujas.length > 0 ? (
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                             {filteredPujas.map((puja, index) => (
-                                <PujaCard key={index} {...puja} />
+                                <PujaCard key={puja.slug || puja.id || index} {...puja} />
                             ))}
                         </div>
                     ) : loadError ? (

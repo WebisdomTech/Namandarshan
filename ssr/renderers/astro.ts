@@ -64,7 +64,7 @@ export const renderAstro = async (
       </div>
       <div class="container mx-auto px-4 mb-16">
         <div class="relative rounded-3xl overflow-hidden h-[500px] md:h-[650px] shadow-xl max-w-6xl mx-auto">
-          <img src="/assets/panditji.jpg" alt="Astro Naman Sage" class="absolute inset-0 w-full h-full object-cover" />
+          <img src="/assets/panditji.webp" alt="Astro Naman Sage" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover" />
           <div class="absolute inset-0 bg-black/50 backdrop-blur-[2px]"></div>
           <div class="absolute inset-0 flex flex-col items-center justify-center text-center p-6 space-y-6">
             <h2 class="font-display text-5xl md:text-7xl font-bold text-white tracking-wide">

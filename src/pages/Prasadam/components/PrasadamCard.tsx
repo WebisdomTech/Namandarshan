@@ -9,9 +9,11 @@ import { stripHtmlToText } from "@/utils/stripHtml";
 
 interface PrasadamCardProps extends PrasadamData {
     temples?: any[];
+    priority?: boolean;
+    isAboveFold?: boolean;
 }
 
-const PrasadamCard = ({ id, slug, title, image, description, templeName, location, templeSlug, temples }: PrasadamCardProps) => {
+const PrasadamCard = ({ id, slug, title, image, description, templeName, location, templeSlug, temples, priority = false, isAboveFold = false }: PrasadamCardProps) => {
     const navigate = useNavigate();
     const { addToCart } = useCart();
 
@@ -203,8 +205,11 @@ const PrasadamCard = ({ id, slug, title, image, description, templeName, locatio
                 <img
                     src={image}
                     alt={stripHtmlToText(title)}
-                    loading="lazy"
+                    loading={isAboveFold ? "eager" : "lazy"}
                     decoding="async"
+                    {...(priority ? { fetchpriority: "high" } : {})}
+                    width={400}
+                    height={256}
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-60" />

@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { Helmet } from "react-helmet-async";
 import { useNavigate } from "react-router-dom";
 import { Video, CheckCircle2, HandHeart, Loader2 } from "lucide-react";
 import Header from "@/components/layout/Header";
@@ -108,6 +109,14 @@ const Chadhava = () => {
                 keywords={["Chadhava", "Temple Offerings", "Online Pooja", "Hindu Rituals", "Vedic Chadhava", "Temple Donation"]}
                 description="Offer sacred chadhava online through trusted temple rituals."
             />
+            <Helmet>
+                <link
+                    rel="preload"
+                    as="image"
+                    href="https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/chadhawa-banner_ufgxt2.png"
+                    {...({ fetchpriority: "high" } as Record<string, string>)}
+                />
+            </Helmet>
             <Header />
             <main className="flex-grow pt-40 md:pt-48 lg:pt-52 pb-16">
 
@@ -151,6 +160,11 @@ const Chadhava = () => {
                                 <img
                                     src="https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/chadhawa-banner_ufgxt2.png"
                                     alt="Vedic Chadhava Offerings"
+                                    loading="eager"
+                                    decoding="async"
+                                    width={600}
+                                    height={400}
+                                    {...({ fetchpriority: "high" } as Record<string, string>)}
                                     className="w-full h-auto object-cover transform transition-transform duration-700 hover:scale-105"
                                 />
                             </div>
@@ -220,6 +234,10 @@ const Chadhava = () => {
                                     <img
                                         src="https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/Ayodhya_Ram_Mandir_Inauguration_fhfbun.jpg"
                                         alt="Temple Chadhava Ceremony"
+                                        loading="lazy"
+                                        decoding="async"
+                                        width={600}
+                                        height={400}
                                         className="w-full h-auto object-cover hover:scale-105 transition-transform duration-700"
                                     />
                                 </div>
@@ -253,8 +271,8 @@ const Chadhava = () => {
                     ) : (
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                             {filteredOfferings.length > 0 ? (
-                                filteredOfferings.map((offering) => (
-                                    <div key={offering.id} className="animate-fade-up">
+                                filteredOfferings.map((offering, index) => (
+                                    <div key={offering.slug || offering.id || index} className="animate-fade-up">
                                         <ChadhavaCard offering={offering} onBook={handleBook} />
                                     </div>
                                 ))
@@ -298,8 +316,9 @@ const Chadhava = () => {
             </main>
 
             {/* Booking Modal */}
-            <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
-                <DialogContent className="sm:max-w-[425px]">
+            {isModalOpen && (
+                <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
+                    <DialogContent className="sm:max-w-[425px]">
                     <DialogHeader>
                         <DialogTitle>Complete Your Offering</DialogTitle>
                         <DialogDescription>
@@ -364,6 +383,7 @@ const Chadhava = () => {
                     </form>
                 </DialogContent>
             </Dialog>
+            )}
 
             <Footer />
         </div>

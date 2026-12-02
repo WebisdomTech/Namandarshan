@@ -1,9 +1,9 @@
 import { Button } from "@/components/ui/button";
-import { MapPin, CheckCircle2 } from "lucide-react";
-import { useState, useEffect } from "react";
+import { MapPin } from "lucide-react";
+import { useState, useEffect, lazy, Suspense } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import BookingModal from "@/components/booking/BookingModal";
-import { useNavigate } from "react-router-dom";
+
+const BookingModal = lazy(() => import("@/components/booking/BookingModal"));
 
 interface DarshanCardProps {
     name: string;
@@ -11,16 +11,17 @@ interface DarshanCardProps {
     location: string;
     id: number | string;
     slug?: string;
+    priority?: boolean;
+    isAboveFold?: boolean;
 }
 
 import { generateSlug, formatDarshanName } from "@/utils/slugUtils";
 import { getDarshanThumbnailUrl } from "@/utils/darshanImage";
 
-const DarshanCard = ({ name, image, location, id, slug }: DarshanCardProps) => {
+const DarshanCard = ({ name, image, location, id, slug, priority = false, isAboveFold = false }: DarshanCardProps) => {
     const [searchParams, setSearchParams] = useSearchParams();
     const uniqueId = slug || generateSlug(name, "darshan");
     const formId = `booking-darshan-${uniqueId}`;
-    const navigate = useNavigate();
     const [isBookingOpen, setIsBookingOpen] = useState(searchParams.get("form") === formId);
     const darshanName = formatDarshanName(name);
     const cardImageUrl = getDarshanThumbnailUrl(slug || (typeof id === 'string' ? id : undefined), image);
@@ -47,21 +48,26 @@ const DarshanCard = ({ name, image, location, id, slug }: DarshanCardProps) => {
 
     return (
         <>
-            <BookingModal
-                isOpen={isBookingOpen}
-                onClose={handleClose}
-                type="darshan"
-                serviceName={name}
-                serviceId={uniqueId}
-            />
+            {isBookingOpen && (
+                <Suspense fallback={null}>
+                    <BookingModal
+                        isOpen={isBookingOpen}
+                        onClose={handleClose}
+                        type="darshan"
+                        serviceName={name}
+                        serviceId={uniqueId}
+                    />
+                </Suspense>
+            )}
             <div className="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 border border-border/50 flex flex-col h-full group">
                 {/* Image */}
                 <div className="relative h-64 overflow-hidden">
                     <img
                         src={cardImageUrl}
                         alt={darshanName}
-                        loading="lazy"
+                        loading={isAboveFold ? "eager" : "lazy"}
                         decoding="async"
+                        {...(priority ? { fetchpriority: "high" } : {})}
                         width={400}
                         height={256}
                         onError={(e) => {

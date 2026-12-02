@@ -1,11 +1,15 @@
+import { lazy, Suspense } from "react";
 import { useNavigate } from "react-router-dom";
 import { getApiUrl } from "@/utils/api";
 import BirthDetailsForm from "@/components/kundali/BirthDetailsForm";
-import { generateKundali, BirthDetails } from "@/lib/kundali/kundali";
+import type { BirthDetails } from "@/lib/kundali/kundali";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
-import { ShareGuide } from "@/components/common/ShareGuide";
+
+const ShareGuide = lazy(() =>
+  import("@/components/common/ShareGuide").then((m) => ({ default: m.ShareGuide }))
+);
 
 const features = [
   { sym: "🪐", title: "Planetary Positions", desc: "Full Graha analysis with Nakshatra & Pada" },
@@ -18,7 +22,8 @@ const AiKundali = () => {
   const navigate = useNavigate();
 
   const handleGenerate = async (details: BirthDetails) => {
-    // 1. Generate Kundali data first
+    // 1. Dynamically load Kundali calculation engine only on form submit
+    const { generateKundali } = await import("@/lib/kundali/kundali");
     const data = generateKundali(details);
 
     // 2. Save lead info and trigger email via backend
@@ -66,7 +71,9 @@ const AiKundali = () => {
               <span>/</span>
               <span className="text-primary font-medium">Ai Kundali</span>
             </nav>
-            <ShareGuide />
+            <Suspense fallback={null}>
+              <ShareGuide />
+            </Suspense>
           </div>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
 

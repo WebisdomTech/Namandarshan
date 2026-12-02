@@ -139,7 +139,7 @@ const ShortCard: React.FC<ShortCardProps> = ({
                         loop
                         playsInline
                         autoPlay
-                        preload="auto"
+                        preload="metadata"
                         className={`w-full h-full lg:w-auto object-contain transition-all duration-1000 ${isLoading ? 'scale-110 blur-xl opacity-0' : 'scale-100 blur-0 opacity-100'}`}
                         onPlay={() => { setIsPlaying(true); setIsLoading(false); }}
                         onPause={() => setIsPlaying(false)}
@@ -269,7 +269,7 @@ const ShortCard: React.FC<ShortCardProps> = ({
                     loop
                     playsInline
                     autoPlay
-                    preload="auto"
+                    preload="metadata"
                     className={`w-full h-full object-cover transition-all duration-1000 ${isLoading ? 'scale-110 blur-xl opacity-0' : 'scale-100 blur-0 opacity-100'}`}
                     onPlay={() => { setIsPlaying(true); setIsLoading(false); }}
                     onPause={() => setIsPlaying(false)}

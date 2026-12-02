@@ -91,8 +91,14 @@ const Prasadam = () => {
                     ) : (
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                             {filteredPrasadams.length > 0 ? (
-                                filteredPrasadams.map((item: any) => (
-                                    <PrasadamCard key={item.id || item._id} {...item} temples={temples} />
+                                filteredPrasadams.map((item: any, index: number) => (
+                                    <PrasadamCard
+                                        key={item.slug || item.id || item._id || index}
+                                        {...item}
+                                        temples={temples}
+                                        priority={index === 0}
+                                        isAboveFold={index < 3}
+                                    />
                                 ))
                             ) : (
                                 <div className="col-span-full text-center py-12 text-stone-500">

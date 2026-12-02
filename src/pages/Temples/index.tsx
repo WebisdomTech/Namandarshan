@@ -1,16 +1,15 @@
-import { useState, useEffect } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { useState, useEffect, lazy, Suspense } from "react";
+import { useSearchParams } from "react-router-dom";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { getApiUrl, extractDataArray } from "@/utils/api";
-import { Button } from "@/components/ui/button";
-import { Search, MapPin, Filter } from "lucide-react";
-import BookingModal from "@/components/booking/BookingModal";
 import TempleCard from "./components/TempleCard";
 import SEO from "@/components/SEO";
 import FilterBar from "@/components/common/FilterBar";
 import PageHero from "@/components/common/PageHero";
-import FeedbackFloating from "@/components/temples/FeedbackFloating";
+
+const BookingModal = lazy(() => import("@/components/booking/BookingModal"));
+const FeedbackFloating = lazy(() => import("@/components/temples/FeedbackFloating"));
 
 
 const Temples = () => {
@@ -137,11 +136,15 @@ const Temples = () => {
             />
             <Header />
             <main className="flex-grow pt-52 md:pt-56 lg:pt-60 pb-16">
-                <BookingModal
-                    isOpen={isBookingOpen}
-                    onClose={handleClose}
-                    type="temple"
-                />
+                {isBookingOpen && (
+                    <Suspense fallback={null}>
+                        <BookingModal
+                            isOpen={isBookingOpen}
+                            onClose={handleClose}
+                            type="temple"
+                        />
+                    </Suspense>
+                )}
                 {/* Page Title */}
                 <PageHero eyebrow="Temple Directory" className="mb-10">
                     <h1 className="font-display text-4xl md:text-5xl font-bold text-[#30231d] mb-2">
@@ -184,16 +187,22 @@ const Temples = () => {
                     )}
 
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                        {filteredTemples.map((temple: any) => (
-                            <div key={temple.id}>
-                                <TempleCard temple={temple} />
+                        {filteredTemples.map((temple: any, index: number) => (
+                            <div key={temple.slug || temple.id || index}>
+                                <TempleCard
+                                    temple={temple}
+                                    priority={index === 0}
+                                    isAboveFold={index < 3}
+                                />
                             </div>
                         ))}
                     </div>
                 </div>
             </main>
             <Footer />
-            <FeedbackFloating />
+            <Suspense fallback={null}>
+                <FeedbackFloating />
+            </Suspense>
         </div>
     );
 };

@@ -54,7 +54,7 @@ const filterOption = (id: string, label: string, count: number): string =>
     }`
   )}">${id === 'all' ? '<div class="w-2 h-2 rounded-full bg-orange-600"></div>' : ''}</div></div><span>${esc(label)}</span></label>`;
 
-const aartiCard = (aarti: Aarti): string => {
+const aartiCard = (aarti: Aarti, index = 0): string => {
   const hindiTitle = aarti.title?.hindi
     ? aarti.title.hindi.replace(/\bLyrics\b/gi, 'लिरिक्स').trim()
     : '';
@@ -64,8 +64,10 @@ const aartiCard = (aarti: Aarti): string => {
     aarti.slug === 'शिव-जी-की-आरती–ॐ-जय-शिव-ओंकारा-Lyrics'
       ? 'Shiv Ji Ki Aarti - Om Jai Shiv Omkara'
       : aarti.title?.english || '';
+  const loadingAttr = index < 3 ? 'loading="eager"' : 'loading="lazy"';
+  const priorityAttr = index === 0 ? ' fetchpriority="high"' : '';
 
-  return `<div class="group bg-white rounded-[32px] overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 border border-orange-100"><div class="relative h-72 overflow-hidden"><img src="${attr(aarti.thumbnail)}" alt="${attr(aarti.title?.hindi)}" class="w-full h-full object-contain group-hover:scale-110 transition-transform duration-700" /><div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div><div class="absolute bottom-6 left-6 right-6"><div class="inline-flex items-center gap-2 bg-orange-500/90 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-[0.2em] text-white mb-3">${icon.flame('w-3 h-3')}${esc(aarti.deity?.hindi)}</div><h2 class="text-2xl font-black text-white leading-tight">${esc(hindiTitle)}</h2><p class="text-orange-100 text-sm mt-1">${esc(englishLine)}</p></div></div><div class="p-7"><a href="/bhajan-aarti/${attr(aarti.slug)}" class="inline-flex items-center gap-2 text-orange-600 font-bold hover:text-orange-700 transition-colors">${esc(
+  return `<div class="group bg-white rounded-[32px] overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 border border-orange-100"><div class="relative h-72 overflow-hidden"><img src="${attr(aarti.thumbnail)}" alt="${attr(aarti.title?.hindi)}" width="400" height="288" ${loadingAttr} decoding="async"${priorityAttr} class="w-full h-full object-contain group-hover:scale-110 transition-transform duration-700" /><div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div><div class="absolute bottom-6 left-6 right-6"><div class="inline-flex items-center gap-2 bg-orange-500/90 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-[0.2em] text-white mb-3">${icon.flame('w-3 h-3')}${esc(aarti.deity?.hindi)}</div><h2 class="text-2xl font-black text-white leading-tight">${esc(hindiTitle)}</h2><p class="text-orange-100 text-sm mt-1">${esc(englishLine)}</p></div></div><div class="p-7"><a href="/bhajan-aarti/${attr(aarti.slug)}" class="inline-flex items-center gap-2 text-orange-600 font-bold hover:text-orange-700 transition-colors">${esc(
     isAartiRecord(aarti) ? 'Read Full Aarti' : 'Read Full Bhajan'
   )}${icon.arrowRight('w-4 h-4 group-hover:translate-x-1 transition-transform')}</a></div></div>`;
 };

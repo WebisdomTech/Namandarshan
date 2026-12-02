@@ -82,7 +82,7 @@ export const renderAiKundali = async (
                 </div>
                 <div id="ai-kundali-form">
                   <!-- Hydrated form goes here -->
-                  <div class="h-64 animate-pulse bg-gray-100 rounded-xl"></div>
+                  <div class="min-h-[380px] animate-pulse bg-gray-100 rounded-xl"></div>
                 </div>
               </div>
             </div>

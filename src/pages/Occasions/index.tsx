@@ -1,4 +1,5 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, lazy, Suspense } from "react";
+import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
@@ -6,7 +7,10 @@ import SEO from "@/components/SEO";
 import { Badge } from "@/components/ui/badge";
 import { Sparkles, ArrowRight, Package, RefreshCw, Home, ChevronRight } from "lucide-react";
 import { getApiUrl, readJsonResponse } from "@/utils/api";
-import { ShareGuide } from "@/components/common/ShareGuide";
+
+const ShareGuide = lazy(() =>
+  import("@/components/common/ShareGuide").then((m) => ({ default: m.ShareGuide }))
+);
 
 interface OccasionItem {
   _id?: string;
@@ -130,6 +134,14 @@ const OccasionsPage: React.FC = () => {
         canonical="https://namandarshan.com/occasions"
         keywords={["occasions", "festivals", "diwali puja kit", "navratri samagri", "ganesh chaturthi", "janmashtami", "griha pravesh"]}
       />
+      <Helmet>
+        <link
+          rel="preload"
+          as="image"
+          href="/occasions/diwali.webp"
+          {...({ fetchpriority: "high" } as Record<string, string>)}
+        />
+      </Helmet>
 
       <Header />
 
@@ -146,10 +158,12 @@ const OccasionsPage: React.FC = () => {
                 Occasions
               </span>
             </div>
-            <ShareGuide
-              pageTitle="Occasions & Sacred Festivals | Naman Darshan"
-              description="Celebrate Indian festivals and sacred rituals with authentic temple-sourced puja kits, divine idols, and devotional essentials."
-            />
+            <Suspense fallback={null}>
+              <ShareGuide
+                pageTitle="Occasions & Sacred Festivals | Naman Darshan"
+                description="Celebrate Indian festivals and sacred rituals with authentic temple-sourced puja kits, divine idols, and devotional essentials."
+              />
+            </Suspense>
           </div>
 
           {/* Hero Banner (Orange gradient from reference) */}
@@ -196,7 +210,7 @@ const OccasionsPage: React.FC = () => {
 
           {/* 4-Column Occasions Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {occasions.map((item) => (
+            {occasions.map((item, index) => (
               <div
                 key={item._id || item.slug}
                 className="group bg-white rounded-2xl border border-stone-200/90 shadow-sm hover:shadow-xl hover:border-orange-300 transition-all duration-300 flex flex-col justify-between overflow-hidden"
@@ -208,7 +222,11 @@ const OccasionsPage: React.FC = () => {
                       <img
                         src={item.image}
                         alt={item.title}
-                        loading="lazy"
+                        loading={index < 4 ? "eager" : "lazy"}
+                        decoding="async"
+                        width={320}
+                        height={176}
+                        {...(index === 0 ? { fetchpriority: "high" } : {})}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                       />
                     ) : (

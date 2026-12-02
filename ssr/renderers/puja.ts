@@ -38,26 +38,26 @@ interface Puja {
 
 const HERO_SLIDES = [
   {
-    image: '/assets/shiv Rudrabhishek_Adobe illustrator (1).png',
-    mobileImage: '/assets/1.png',
+    image: '/assets/shiv Rudrabhishek_Adobe illustrator (1).webp',
+    mobileImage: '/assets/1.webp',
     subtitle: 'MAHADEV ARADHANA',
     title: 'Shiv Rudrabhishek',
   },
   {
-    image: '/assets/BAJRANG BALI_Adobe illustrator (1).png',
-    mobileImage: '/assets/2.png',
+    image: '/assets/BAJRANG BALI_Adobe illustrator (1).webp',
+    mobileImage: '/assets/2.webp',
     subtitle: 'BAJRANG BALI KRIPA',
     title: 'Shri Sunderkand Path',
   },
   {
-    image: '/assets/Maha Shakti Tridevi Puja_ Adobe illustrator (1).png',
-    mobileImage: '/assets/file_00000000530c71fd8af971b9a3f87ddb.png',
+    image: '/assets/Maha Shakti Tridevi Puja_ Adobe illustrator (1).webp',
+    mobileImage: '/assets/file_00000000530c71fd8af971b9a3f87ddb.webp',
     subtitle: 'SHAKTI INVOCATION',
     title: 'Maha Shakti Tridevi Puja',
   },
   {
-    image: '/assets/Maha Laxmi Mata Puja_ Adobe illustrator uhd (2).png',
-    mobileImage: '/assets/3.png',
+    image: '/assets/Maha Laxmi Mata Puja_ Adobe illustrator uhd (2).webp',
+    mobileImage: '/assets/3.webp',
     subtitle: 'SHRI-ABUNDANCE',
     title: 'Maha laxhmi Mata Puja',
   },
@@ -143,14 +143,15 @@ const CTA_ARROW_SVG =
   '<svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>';
 
 /** src/pages/Puja/components/PujaCard.tsx */
-export const renderPujaCard = (puja: Puja): string => {
+export const renderPujaCard = (puja: Puja, index = 0): string => {
   const location = puja.location ?? 'Kashi, Uttar Pradesh';
   const category = puja.category ?? 'Popular Pujas';
   const imageFit = puja.imageFit ?? 'cover';
+  const loadingAttr = index < 3 ? 'loading="eager"' : 'loading="lazy"';
 
   return `<div class="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 border border-slate-200 hover:border-orange-200 flex flex-col h-full group">
             <div class="relative h-48 w-full overflow-hidden bg-gray-50">
-                <img src="${attr(puja.image)}" alt="${attr(puja.title)}" class="w-full h-full object-${attr(imageFit)} transition-transform duration-700 group-hover:scale-105" />
+                <img src="${attr(puja.image)}" alt="${attr(puja.title)}" width="400" height="192" ${loadingAttr} decoding="async" class="w-full h-full object-${attr(imageFit)} transition-transform duration-700 group-hover:scale-105" />
                 <div class="absolute top-3 left-3 flex flex-col gap-1.5 z-10">
                     ${
                       puja.isOnline
@@ -223,12 +224,13 @@ const customSelect = (label: string): string =>
                                     </button>
                                 </div>`;
 
-const heroSlide = (slide: (typeof HERO_SLIDES)[number]): string =>
-  `<div role="group" aria-roledescription="slide" class="min-w-0 shrink-0 grow-0 basis-full pl-0 basis-full relative group">
+const heroSlide = (slide: (typeof HERO_SLIDES)[number], index = 0): string => {
+  const loadingAttr = index === 0 ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"';
+  return `<div role="group" aria-roledescription="slide" class="min-w-0 shrink-0 grow-0 basis-full pl-0 basis-full relative group">
                                         <div class="w-full overflow-hidden relative">
                                             <picture>
                                                 <source media="(max-width: 768px)" srcset="${attr(slide.mobileImage || slide.image)}" />
-                                                <img src="${attr(slide.image)}" alt="${attr(slide.title)}" class="w-full aspect-[3/4] sm:aspect-[4/5] md:aspect-auto md:h-[500px] lg:h-[600px] object-cover transition-transform duration-1000 group-hover:scale-105" />
+                                                <img src="${attr(slide.image)}" alt="${attr(slide.title)}" ${loadingAttr} decoding="async" class="w-full aspect-[3/4] sm:aspect-[4/5] md:aspect-auto md:h-[500px] lg:h-[600px] object-cover transition-transform duration-1000 group-hover:scale-105" />
                                             </picture>
                                             <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/60 to-black/10 md:bg-gradient-to-r md:from-black/90 md:via-black/60 md:to-transparent flex flex-col justify-end pb-20 pt-12 md:justify-center p-5 md:p-12 lg:p-20 items-start">
                                                 <span class="text-[#D77E1E] font-extrabold tracking-widest text-xs md:text-sm uppercase mb-2 md:mb-4 bg-[#FFF9F2] px-3 py-1 rounded-full border border-orange-100 shadow-sm animate-pulse">
@@ -259,6 +261,7 @@ const heroSlide = (slide: (typeof HERO_SLIDES)[number]): string =>
                                             </div>
                                         </div>
                                     </div>`;
+};
 
 const trustBadge = (svg: string, text: string): string =>
   `<div class="flex items-center gap-1.5 md:gap-3">

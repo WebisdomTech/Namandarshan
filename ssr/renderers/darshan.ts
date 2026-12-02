@@ -48,16 +48,18 @@ const STEPS = [
 ];
 
 /** src/pages/Darshan/components/DarshanCard.tsx */
-export const renderDarshanCard = (temple: DarshanTemple): string => {
+export const renderDarshanCard = (temple: DarshanTemple, index = 0): string => {
   const uniqueId = temple.slug || generateSlug(temple.name, 'darshan');
   const darshanName = formatDarshanName(temple.name);
   const isYatra =
     temple.slug === 'dwarkadhish-darshan-vipdarshan' ||
     temple.slug === 'somnath-jyotirlinga-darshan-vipdarshan';
+  const loadingAttr = index < 3 ? 'loading="eager"' : 'loading="lazy"';
+  const priorityAttr = index === 0 ? ' fetchpriority="high"' : '';
 
   return `<div class="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 border border-border/50 flex flex-col h-full group">
                 <div class="relative h-64 overflow-hidden">
-                    <img src="${attr(temple.image)}" alt="${attr(darshanName)}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                    <img src="${attr(temple.image)}" alt="${attr(darshanName)}" width="400" height="256" ${loadingAttr} decoding="async"${priorityAttr} class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
                     <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-60"></div>
                     <div class="absolute bottom-4 left-4 text-white">
                         <div class="flex items-center gap-1 text-sm font-medium mb-1 opacity-90">

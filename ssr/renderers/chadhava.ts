@@ -27,10 +27,11 @@ interface Offering {
 }
 
 /** src/pages/Chadhava/components/ChadhavaCard.tsx */
-export const renderChadhavaCard = (offering: Offering): string =>
-  card(
+export const renderChadhavaCard = (offering: Offering, index = 0): string => {
+  const loadingAttr = index < 3 ? 'loading="eager"' : 'loading="lazy"';
+  return card(
     `<div class="relative h-56 overflow-hidden">
-                <img src="${attr(offering.image)}" alt="${attr(offering.name)}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                <img src="${attr(offering.image)}" alt="${attr(offering.name)}" width="400" height="224" ${loadingAttr} decoding="async" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
                 <div class="absolute top-4 right-4 bg-[#FF7F50] text-white px-3 py-1 rounded-full text-[10px] md:text-xs font-bold uppercase tracking-wider shadow-md">
                     ${esc(offering.tag)}
                 </div>
@@ -57,6 +58,7 @@ export const renderChadhavaCard = (offering: Offering): string =>
             )}`,
     'flex flex-col h-full bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border-none group'
   );
+};
 
 const STEP = (n: string, title: string, description: string): string =>
   `<div class="flex items-start">
@@ -95,7 +97,7 @@ export const renderChadhavaListing = async (
                     </div>
                     <div class="flex-1 w-full max-w-lg">
                         <div class="relative rounded-[2rem] overflow-hidden shadow-2xl border-4 border-white">
-                            <img src="https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/chadhawa-banner_ufgxt2.png" alt="Vedic Chadhava Offerings" class="w-full h-auto object-cover transform transition-transform duration-700 hover:scale-105" />
+                            <img src="https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/chadhawa-banner_ufgxt2.png" alt="Vedic Chadhava Offerings" width="600" height="400" loading="eager" decoding="async" fetchpriority="high" class="w-full h-auto object-cover transform transition-transform duration-700 hover:scale-105" />
                         </div>
                     </div>
                 </div>
@@ -115,7 +117,7 @@ export const renderChadhavaListing = async (
                         </div>
                         <div class="flex-1 w-full">
                             <div class="relative rounded-2xl overflow-hidden shadow-lg">
-                                <img src="https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/Ayodhya_Ram_Mandir_Inauguration_fhfbun.jpg" alt="Temple Chadhava Ceremony" class="w-full h-auto object-cover hover:scale-105 transition-transform duration-700" />
+                                <img src="https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/Ayodhya_Ram_Mandir_Inauguration_fhfbun.jpg" alt="Temple Chadhava Ceremony" width="600" height="400" loading="lazy" decoding="async" class="w-full h-auto object-cover hover:scale-105 transition-transform duration-700" />
                             </div>
                         </div>
                     </div>
@@ -134,7 +136,7 @@ export const renderChadhavaListing = async (
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                     ${mapJoin(
                       offerings,
-                      (offering) => `<div class="animate-fade-up">${renderChadhavaCard(offering)}</div>`
+                      (offering, index) => `<div class="animate-fade-up">${renderChadhavaCard(offering, index)}</div>`
                     )}
                 </div>
             </main>

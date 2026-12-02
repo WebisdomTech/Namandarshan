@@ -214,8 +214,13 @@ const Darshan = () => {
                         {loading ? (
                             <div className="col-span-full text-center py-20 text-gray-500">Loading available darshans...</div>
                         ) : filteredTemples.length > 0 ? (
-                            filteredTemples.map((temple, index) => (
-                                <DarshanCard key={index} {...temple} />
+                            filteredTemples.map((temple: any, index) => (
+                                <DarshanCard
+                                    key={temple.slug || temple.id || index}
+                                    {...temple}
+                                    priority={index === 0}
+                                    isAboveFold={index < 3}
+                                />
                             ))
                         ) : (
                             <div className="col-span-full text-center py-12 text-muted-foreground">

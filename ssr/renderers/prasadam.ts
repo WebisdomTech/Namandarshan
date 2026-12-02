@@ -184,7 +184,7 @@ const getTempleSlug = (name: string, templeSlug: string | undefined, temples: Te
 };
 
 /** src/pages/Prasadam/components/PrasadamCard.tsx */
-export const renderPrasadamCard = (item: Prasadam, temples: TempleRef[]): string => {
+export const renderPrasadamCard = (item: Prasadam, temples: TempleRef[], index = 0): string => {
   const displayPrasadamName = cleanPrasadamName(item.title, item.templeName);
   const displayTempleName = cleanTempleName(item.templeName);
   let fullHeading = `${displayTempleName} Prasadam Online – ${displayPrasadamName}`;
@@ -194,10 +194,12 @@ export const renderPrasadamCard = (item: Prasadam, temples: TempleRef[]): string
           : displayPrasadamName;
   }
   const templeHref = `/temples/${getTempleSlug(item.templeName, item.templeSlug, temples)}`;
+  const loadingAttr = index < 3 ? 'loading="eager"' : 'loading="lazy"';
+  const priorityAttr = index === 0 ? ' fetchpriority="high"' : '';
 
   return `<div class="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-stone-100 flex flex-col h-full group">
             <div class="relative h-64 overflow-hidden bg-stone-100">
-                <img src="${attr(item.image)}" alt="${attr(item.title)}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                <img src="${attr(item.image)}" alt="${attr(item.title)}" width="400" height="256" ${loadingAttr} decoding="async"${priorityAttr} class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
                 <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-60"></div>
                 <div class="absolute top-4 left-4 right-4 flex justify-between items-start">
                     ${badge(`${icon.mapPin('w-3 h-3 mr-1')}${esc(item.location)}`, 'bg-white/90 text-stone-900 hover:bg-white backdrop-blur-sm')}
@@ -258,7 +260,7 @@ export const renderPrasadamListing = async (
                       className: 'mb-10 max-w-4xl mx-auto',
                     })}
                     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                        ${mapJoin(prasadams, (item) => renderPrasadamCard(item, temples))}
+                        ${mapJoin(prasadams, (item, index) => renderPrasadamCard(item, temples, index))}
                     </div>
                 </div>
                 <div class="bg-white py-24 border-t border-stone-100">

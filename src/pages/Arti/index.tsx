@@ -2,11 +2,14 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import PageHero from "@/components/common/PageHero";
-import { ShareGuide } from "@/components/common/ShareGuide";
 import { Flame, Music2, Heart, BookOpen, ArrowRight, Search } from "lucide-react";
 import { Link } from "react-router-dom";
-import { useEffect, useState } from "react";
+import { useEffect, useState, lazy, Suspense } from "react";
 import { getApiUrl, extractDataArray } from "@/utils/api";
+
+const ShareGuide = lazy(() =>
+  import("@/components/common/ShareGuide").then((m) => ({ default: m.ShareGuide }))
+);
 
 const sampleAartis = [
   {
@@ -126,7 +129,9 @@ const AartiPage = () => {
               <span className="text-primary font-medium">Aarti</span>
             </nav>
 
-            <ShareGuide />
+            <Suspense fallback={null}>
+              <ShareGuide />
+            </Suspense>
           </div>
         </div>
 
@@ -257,7 +262,7 @@ const AartiPage = () => {
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
             {filteredAarties.length > 0 ? (
-              filteredAarties.map((aarti: any) => {
+              filteredAarties.map((aarti: any, index: number) => {
                 const et = (aarti.title?.english || "").toLowerCase();
                 const ht = (aarti.title?.hindi || "").toLowerCase();
                 const tg = (aarti.tags || []).map((t: string) => t.toLowerCase());
@@ -275,6 +280,11 @@ const AartiPage = () => {
                       <img
                         src={aarti.thumbnail}
                         alt={aarti.title.hindi}
+                        loading={index < 3 ? "eager" : "lazy"}
+                        decoding="async"
+                        width={400}
+                        height={288}
+                        {...(index === 0 ? { fetchpriority: "high" } : {})}
                         className="w-full h-full object-contain group-hover:scale-110 transition-transform duration-700"
                       />
 
