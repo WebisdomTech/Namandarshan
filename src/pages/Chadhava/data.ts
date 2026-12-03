@@ -12,6 +12,7 @@ export interface Offering {
     reviews?: { name: string; location: string; comment: string; rating: number }[];
     faqs?: { question: string; answer: string }[];
     templeName: string;
+    location?: string;
     slug?: string;
     seoTitle?: string;
     seoDescription?: string;

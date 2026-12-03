@@ -7,10 +7,21 @@ import { getApiUrl, extractDataArray } from "@/utils/api";
 import { Loader2 } from "lucide-react";
 import FilterBar from "@/components/common/FilterBar";
 import PageHero from "@/components/common/PageHero";
+import { resolvePrasadamState } from "@/utils/indianStates";
+import { PrasadamData } from "./data";
+
+type PrasadamItem = PrasadamData & { _id?: string };
+
+interface TempleSummary {
+    _id?: string;
+    name?: string;
+    slug?: string;
+    location?: string;
+}
 
 const Prasadam = () => {
-    const [prasadams, setPrasadams] = useState<any[]>([]);
-    const [temples, setTemples] = useState<any[]>([]);
+    const [prasadams, setPrasadams] = useState<PrasadamItem[]>([]);
+    const [temples, setTemples] = useState<TempleSummary[]>([]);
     const [isLoading, setIsLoading] = useState(true);
     const [searchQuery, setSearchQuery] = useState("");
     const [selectedState, setSelectedState] = useState("all");
@@ -44,13 +55,26 @@ const Prasadam = () => {
 
     const safePrasadams = Array.isArray(prasadams) ? prasadams : [];
 
-    // Extract unique locations/states
-    const states = Array.from(new Set(safePrasadams.map((p: any) => p.location?.split(',').pop()?.trim() || "Unknown"))).filter(s => s !== "Unknown").sort();
+    // Extract unique canonical Indian states
+    const states = Array.from(
+        new Set(
+            safePrasadams
+                .map((p: PrasadamItem) => resolvePrasadamState(p, temples))
+                .filter((state): state is string => Boolean(state))
+        )
+    ).sort();
 
-    const filteredPrasadams = safePrasadams.filter((item: any) => {
-        const matchesSearch = item.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-            item.templeName.toLowerCase().includes(searchQuery.toLowerCase());
-        const matchesState = selectedState === "all" || selectedState === "all_states" || item.location?.includes(selectedState);
+    const query = searchQuery.toLowerCase();
+    const filteredPrasadams = safePrasadams.filter((item: PrasadamItem) => {
+        const matchesSearch =
+            (item.title || "").toLowerCase().includes(query) ||
+            (item.templeName || "").toLowerCase().includes(query) ||
+            (item.location || "").toLowerCase().includes(query);
+        const itemState = resolvePrasadamState(item, temples);
+        const matchesState =
+            selectedState === "all" ||
+            selectedState === "all_states" ||
+            itemState === selectedState;
         return matchesSearch && matchesState;
     });
 
@@ -91,7 +115,7 @@ const Prasadam = () => {
                     ) : (
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                             {filteredPrasadams.length > 0 ? (
-                                filteredPrasadams.map((item: any, index: number) => (
+                                filteredPrasadams.map((item: PrasadamItem, index: number) => (
                                     <PrasadamCard
                                         key={item.slug || item.id || item._id || index}
                                         {...item}

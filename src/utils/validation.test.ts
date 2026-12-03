@@ -5,6 +5,11 @@ import {
   isValidText,
   isValidInteger,
   isDateAfter,
+  isValidCalendarDate,
+  addYearsClamped,
+  formatDateToYYYYMMDD,
+  validateBirthDateAndTime,
+  validateAppointmentDate,
 } from "./validation";
 
 describe("Validation Utility Tests", () => {
@@ -119,6 +124,58 @@ describe("Validation Utility Tests", () => {
       expect(isDateAfter("2026-09-30", "2026-10-01")).toBe(false); // Inverted
       expect(isDateAfter("", "2026-10-01")).toBe(false);
       expect(isDateAfter("2026-10-02", "")).toBe(false);
+    });
+  });
+
+  describe("Astro Birth Date/Time & Appointment Date Validation", () => {
+    const fixedNow = new Date(2026, 11, 2, 16, 55); // 2026-12-02 16:55
+
+    it("rejects non-existent calendar dates", () => {
+      expect(isValidCalendarDate("2026-02-30")).toBe(false);
+      expect(isValidCalendarDate("2026-13-01")).toBe(false);
+      expect(isValidCalendarDate("2024-02-29")).toBe(true);
+    });
+
+    it("accepts birth dates and times up to current date and time only", () => {
+      expect(validateBirthDateAndTime("1995-05-15", "23:59", fixedNow)).toBeNull();
+      expect(validateBirthDateAndTime("2026-12-02", "16:55", fixedNow)).toBeNull();
+      expect(validateBirthDateAndTime("2026-12-02", "09:30", fixedNow)).toBeNull();
+
+      expect(validateBirthDateAndTime("2026-12-03", "10:00", fixedNow)).toBe(
+        "Birth date cannot be in the future."
+      );
+      expect(validateBirthDateAndTime("2026-12-02", "16:56", fixedNow)).toBe(
+        "Birth time cannot be in the future."
+      );
+      expect(validateBirthDateAndTime("2026-02-30", "10:00", fixedNow)).toBe(
+        "Please enter a valid birth date."
+      );
+      expect(validateBirthDateAndTime("1899-12-31", "10:00", fixedNow)).toBe(
+        "Please enter a valid birth date."
+      );
+      expect(validateBirthDateAndTime("2000-01-01", "25:00", fixedNow)).toBe(
+        "Please enter a valid birth time."
+      );
+    });
+
+    it("accepts appointment dates from current date up to 1 year ahead", () => {
+      expect(validateAppointmentDate("2026-12-02", fixedNow)).toBeNull();
+      expect(validateAppointmentDate("2027-12-02", fixedNow)).toBeNull();
+
+      expect(validateAppointmentDate("2026-12-01", fixedNow)).toBe(
+        "Appointment date cannot be in the past."
+      );
+      expect(validateAppointmentDate("2027-12-03", fixedNow)).toBe(
+        "Appointment date must be within 1 year from today."
+      );
+      expect(validateAppointmentDate("2026-02-30", fixedNow)).toBe(
+        "Please enter a valid appointment date."
+      );
+    });
+
+    it("clamps leap day Feb 29 when adding 1 year", () => {
+      const leapDay = new Date(2024, 1, 29);
+      expect(formatDateToYYYYMMDD(addYearsClamped(leapDay, 1))).toBe("2025-02-28");
     });
   });
 });

@@ -221,3 +221,90 @@ export function isDateAfter(afterDateStr?: string | null, beforeDateStr?: string
 
   return afterTime > beforeTime;
 }
+
+export const MIN_BIRTH_DATE = "1900-01-01";
+
+export function formatDateToYYYYMMDD(d: Date): string {
+  const year = d.getFullYear();
+  const month = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
+export function formatTimeToHHMM(d: Date): string {
+  const hours = String(d.getHours()).padStart(2, "0");
+  const minutes = String(d.getMinutes()).padStart(2, "0");
+  return `${hours}:${minutes}`;
+}
+
+export function addYearsClamped(date: Date, years: number): Date {
+  const result = new Date(date.getFullYear() + years, date.getMonth(), date.getDate());
+  if (result.getMonth() !== date.getMonth()) {
+    result.setDate(0);
+  }
+  return result;
+}
+
+export function isValidCalendarDate(dateStr?: string | null): boolean {
+  if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) {
+    return false;
+  }
+  const [year, month, day] = dateStr.split("-").map(Number);
+  const parsed = new Date(year, month - 1, day);
+  return (
+    parsed.getFullYear() === year &&
+    parsed.getMonth() === month - 1 &&
+    parsed.getDate() === day
+  );
+}
+
+export function isValidTimeHHMM(timeStr?: string | null): boolean {
+  return Boolean(timeStr && /^([01]\d|2[0-3]):[0-5]\d$/.test(timeStr));
+}
+
+export function validateBirthDateAndTime(
+  birthDate?: string | null,
+  birthTime?: string | null,
+  now: Date = new Date()
+): string | null {
+  if (!isValidCalendarDate(birthDate) || (birthDate as string) < MIN_BIRTH_DATE) {
+    return "Please enter a valid birth date.";
+  }
+
+  const todayStr = formatDateToYYYYMMDD(now);
+  if ((birthDate as string) > todayStr) {
+    return "Birth date cannot be in the future.";
+  }
+
+  if (!isValidTimeHHMM(birthTime)) {
+    return "Please enter a valid birth time.";
+  }
+
+  if (birthDate === todayStr && (birthTime as string) > formatTimeToHHMM(now)) {
+    return "Birth time cannot be in the future.";
+  }
+
+  return null;
+}
+
+export function validateAppointmentDate(
+  appointmentDate?: string | null,
+  now: Date = new Date()
+): string | null {
+  if (!isValidCalendarDate(appointmentDate)) {
+    return "Please enter a valid appointment date.";
+  }
+
+  const minDate = formatDateToYYYYMMDD(now);
+  const maxDate = formatDateToYYYYMMDD(addYearsClamped(now, 1));
+
+  if ((appointmentDate as string) < minDate) {
+    return "Appointment date cannot be in the past.";
+  }
+
+  if ((appointmentDate as string) > maxDate) {
+    return "Appointment date must be within 1 year from today.";
+  }
+
+  return null;
+}

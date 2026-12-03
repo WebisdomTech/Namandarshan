@@ -17,10 +17,19 @@ import FilterBar from "@/components/common/FilterBar";
 import PageHero from "@/components/common/PageHero";
 import SectionEyebrow from "@/components/common/SectionEyebrow";
 import { isValidPhoneNumber } from "@/utils/validation";
+import { resolveLocationState } from "@/utils/indianStates";
+
+interface TempleSummary {
+    _id?: string;
+    name?: string;
+    slug?: string;
+    location?: string;
+}
 
 const Chadhava = () => {
     const navigate = useNavigate();
     const [offerings, setOfferings] = useState<Offering[]>([]);
+    const [temples, setTemples] = useState<TempleSummary[]>([]);
     const [isLoading, setIsLoading] = useState(true);
     const [selectedOffering, setSelectedOffering] = useState<Offering | null>(null);
     const [isModalOpen, setIsModalOpen] = useState(false);
@@ -36,10 +45,17 @@ const Chadhava = () => {
     useEffect(() => {
         const fetchOfferings = async () => {
             try {
-                const response = await fetch(getApiUrl("/api/chadhava"));
-                if (response.ok) {
-                    const data = await response.json();
+                const [offeringsRes, templesRes] = await Promise.all([
+                    fetch(getApiUrl("/api/chadhava")),
+                    fetch(getApiUrl("/api/temples"))
+                ]);
+                if (offeringsRes.ok) {
+                    const data = await offeringsRes.json();
                     setOfferings(extractDataArray(data));
+                }
+                if (templesRes.ok) {
+                    const tData = await templesRes.json();
+                    setTemples(extractDataArray(tData));
                 }
             } catch (error) {
                 console.error("Failed to fetch chadhava offerings:", error);
@@ -54,14 +70,27 @@ const Chadhava = () => {
 
     const safeOfferings = Array.isArray(offerings) ? offerings : [];
 
-    // Extract unique temple names for filtering
-    const templeNames = Array.from(new Set(safeOfferings.map(o => o.templeName))).sort();
+    // Extract unique canonical Indian states for filtering
+    const states = Array.from(
+        new Set(
+            safeOfferings
+                .map((o) => resolveLocationState(o, temples))
+                .filter((state): state is string => Boolean(state))
+        )
+    ).sort();
 
-    const filteredOfferings = safeOfferings.filter(offering => {
-        const matchesSearch = offering.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-            offering.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
-            offering.templeName.toLowerCase().includes(searchQuery.toLowerCase());
-        const matchesState = selectedState === "all" || selectedState === "all_states" || offering.templeName === selectedState;
+    const query = searchQuery.toLowerCase();
+    const filteredOfferings = safeOfferings.filter((offering) => {
+        const matchesSearch =
+            (offering.name || "").toLowerCase().includes(query) ||
+            (offering.description || "").toLowerCase().includes(query) ||
+            (offering.templeName || "").toLowerCase().includes(query) ||
+            (offering.location || "").toLowerCase().includes(query);
+        const offeringState = resolveLocationState(offering, temples);
+        const matchesState =
+            selectedState === "all" ||
+            selectedState === "all_states" ||
+            offeringState === selectedState;
         return matchesSearch && matchesState;
     });
 
@@ -258,7 +287,7 @@ const Chadhava = () => {
                     <FilterBar
                         onSearch={setSearchQuery}
                         onStateChange={setSelectedState}
-                        states={templeNames}
+                        states={states}
                         placeholder="Search offerings..."
                         selectedState={selectedState}
                         className="mb-10 max-w-4xl mx-auto"
