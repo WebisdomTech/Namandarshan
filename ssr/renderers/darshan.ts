@@ -14,6 +14,7 @@ import { renderFilterBar } from '../components/filterBar.js';
 import { renderFooter, renderHeader } from '../shell.js';
 import { asArray, fetchApi } from '../data.js';
 import { formatDarshanName, generateSlug } from '../slug.js';
+import { isHiddenDarshanResult } from '../../src/utils/darshanVisibility.js';
 import type { RenderResult } from '../types.js';
 
 interface DarshanTemple {
@@ -91,7 +92,9 @@ export const renderDarshanListing = async (
   search: string,
   canonical: string
 ): Promise<RenderResult | null> => {
-  const darshans = asArray<DarshanTemple>(await fetchApi('/api/darshan'));
+  const darshans = asArray<DarshanTemple>(await fetchApi('/api/darshan')).filter(
+    (item) => !isHiddenDarshanResult(item)
+  );
   if (darshans.length === 0) return null;
 
   const params = new URLSearchParams(search);

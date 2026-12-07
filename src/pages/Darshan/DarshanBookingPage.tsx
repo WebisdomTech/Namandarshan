@@ -61,6 +61,8 @@ const DarshanBookingPage = () => {
             navigate("/darshan/padmanabhaswamy-temple-vipdarshan", { replace: true });
         } else if (slug === "sabarimala-temple-vipdarshan") {
             navigate("/darshan/sabarimala-sastha-temple-pathanamthitta-vipdarshan", { replace: true });
+        } else if (slug === "jagannath-temple-darshan-vipdarshan") {
+            navigate("/darshan/jagannath-puri-temple-darshan-vipdarshan", { replace: true });
         }
     }, [slug, navigate]);
 
@@ -192,7 +194,7 @@ const DarshanBookingPage = () => {
     }, [loading, temple]);
 
     useEffect(() => {
-        if (!slug) return;
+        if (!slug || slug === "jagannath-temple-darshan-vipdarshan") return;
 
         // Already served by SSR/prerender for this exact slug — no fetch needed.
         const ssrData = getInitialTempleData(slug);

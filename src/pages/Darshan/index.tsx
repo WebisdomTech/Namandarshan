@@ -5,6 +5,7 @@ import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import DarshanCard from "./components/DarshanCard";
 import { getApiUrl, extractDataArray } from "@/utils/api";
+import { isHiddenDarshanResult } from "@/utils/darshanVisibility";
 import PageHero from "@/components/common/PageHero";
 import { MousePointerClick, CalendarCheck, Ticket, ArrowRight } from "lucide-react";
 import FilterBar from "@/components/common/FilterBar";
@@ -51,7 +52,8 @@ const Darshan = () => {
         fetch(getApiUrl('/api/darshan'))
             .then(res => (res.ok ? res.json() : []))
             .then(data => {
-                setDarshanTemples(extractDataArray(data));
+                const visibleDarshans = extractDataArray(data).filter((item: any) => !isHiddenDarshanResult(item));
+                setDarshanTemples(visibleDarshans);
                 setLoading(false);
             })
             .catch(err => {

@@ -113,6 +113,12 @@ customRules:
   - source: "/prasadam/the-most-traditional-and-sacred-offering-is-the-neelkanth-maha-prasad-dry-fruit-mishri--panchamrit-and-bael-patra-wood-apple-leaves-prasadam"
     target: "/prasadam/shree-neelkanth-mahadev-temple-bhang-prasad"
     status: 301
+  - source: "/darshan/jagannath-temple-darshan-vipdarshan/"
+    target: "/darshan/jagannath-puri-temple-darshan-vipdarshan"
+    status: 301
+  - source: "/darshan/jagannath-temple-darshan-vipdarshan"
+    target: "/darshan/jagannath-puri-temple-darshan-vipdarshan"
+    status: 301
   - source: "/darshan/sri-potuluri-veera-brahmendra-swamy-vipdarshan"
     target: "/darshan/sri-potuluri-veera-brahmendra-swamy-matam-vipdarshan"
     status: 301

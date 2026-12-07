@@ -13,30 +13,30 @@ const GALLERY_IMAGES = [
         alt: "Pilgrims and devotees taking part in evening rituals along the banks of Shipra River",
         caption: "Devotees participating in the serene evening rituals at Shipra River",
     },
-    {
-        type: "image",
-        url: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/WhatsApp+Image+2026-09-05+at+18.42.14.jpeg",
-        alt: "Devotees gathered along the riverbank steps at Ram Ghat during Shipra Aarti",
-        caption: "Devotees gathering for the evening Shipra Aarti at Ram Ghat",
-    },
-    {
-        type: "image",
-        url: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/WhatsApp+Image+2026-09-05+at+18.42.15+(2).jpeg",
-        alt: "Priests holding elevated multi-tiered brass lamps during Shipra Aarti",
-        caption: "Priests offering illuminated worship with brass deepaks",
-    },
+    // {
+    //     type: "image",
+    //     url: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/WhatsApp+Image+2026-09-05+at+18.42.14.jpeg",
+    //     alt: "Devotees gathered along the riverbank steps at Ram Ghat during Shipra Aarti",
+    //     caption: "Devotees gathering for the evening Shipra Aarti at Ram Ghat",
+    // },
+    // {
+    //     type: "image",
+    //     url: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/WhatsApp+Image+2026-09-05+at+18.42.15+(2).jpeg",
+    //     alt: "Priests holding elevated multi-tiered brass lamps during Shipra Aarti",
+    //     caption: "Priests offering illuminated worship with brass deepaks",
+    // },
     {
         type: "image",
         url: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/WhatsApp+Image+2026-09-05+at+18.42.15+(1).jpeg",
         alt: "Close-up of a glowing multi-tiered sacred ritual lamp during Shipra Aarti",
         caption: "The radiant flames of the ceremonial Shipra Aarti lamp",
     },
-    {
-        type: "image",
-        url: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/WhatsApp+Image+2026-09-05+at+18.42.14.jpeg",
-        alt: "Illuminated evening view of Ram Ghat steps along the Shipra River during Aarti",
-        caption: "Evening devotion and spiritual gathering along the Shipra River",
-    },
+    // {
+    //     type: "image",
+    //     url: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/WhatsApp+Image+2026-09-05+at+18.42.14.jpeg",
+    //     alt: "Illuminated evening view of Ram Ghat steps along the Shipra River during Aarti",
+    //     caption: "Evening devotion and spiritual gathering along the Shipra River",
+    // },
     {
         type: "image",
         url: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/neelkanth-3_gg9djt.jpg",
@@ -97,6 +97,66 @@ const GALLERY_IMAGES = [
         url: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/nl_zytrga.jpg",
         alt: "Yatra Experience",
     },
+    {
+        type: "image",
+        url: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/WhatsApp+Image+2026-12-07+at+12.59.48+PM.webp",
+        alt: "Devotees and priest performing Shivling Abhishek inside the temple sanctum",
+        caption: "Devotees offering sacred milk and water during Shivling Abhishek",
+    },
+    {
+        type: "image",
+        url: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/WhatsApp+Image+2026-12-07+at+12.59.49+PM.webp",
+        alt: "Priest guiding devotees during sacred Shivling Rudrabhishek",
+        caption: "Sacred Rudrabhishek ritual performed inside the temple sanctum",
+    },
+    {
+        type: "image",
+        url: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/WhatsApp+Image+2026-12-07+at+12.59.57+PM.webp",
+        alt: "Devotee holding sacred kalash before the flower-adorned Shivling",
+        caption: "Devotee offering sacred jalabhishek at the Shivling",
+    },
+    {
+        type: "image",
+        url: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/WhatsApp+Image+2026-12-07+at+12.59.58+PM.webp",
+        alt: "Devotee pouring milk over the Shivling during Abhishek ritual",
+        caption: "Performing sacred milk Abhishek on the Shivling",
+    },
+    {
+        type: "image",
+        url: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/WhatsApp+Image+2026-12-07+at+12.59.58+PM+(1).webp",
+        alt: "Shivling adorned with marigold garlands, bilva leaves, and sacred offerings",
+        caption: "Flower and bilva-leaf adorned Shivling after Abhishek",
+    },
+    {
+        type: "image",
+        url: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/WhatsApp+Image+2026-12-07+at+1.09.43+PM.webp",
+        alt: "Sacred temple prasadam sealed in protective pouch",
+        caption: "Hygienically packed sacred temple prasadam",
+    },
+    {
+        type: "image",
+        url: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/WhatsApp+Image+2026-12-07+at+1.09.45+PM.webp",
+        alt: "Temple prasadam packed in protective box for delivery",
+        caption: "Sacred temple prasadam boxed for devotee delivery",
+    },
+    {
+        type: "image",
+        url: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/WhatsApp+Image+2026-12-07+at+1.09.46+PM.webp",
+        alt: "Stacked traditional sweet temple prasadam in sealed container",
+        caption: "Traditional sacred sweet prasadam sealed for devotees",
+    },
+    {
+        type: "image",
+        url: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/WhatsApp+Image+2026-12-07+at+1.09.47+PM.webp",
+        alt: "Box of traditional temple laddoo prasadam",
+        caption: "Sacred temple sweet prasadam prepared for dispatch",
+    },
+    {
+        type: "image",
+        url: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/WhatsApp+Image+2026-12-07+at+1.09.49+PM.webp",
+        alt: "Carton containing individually sealed temple prasadam packs",
+        caption: "Individually sealed temple prasadam packs ready for dispatch",
+    },
 
     // Video
     {
@@ -116,6 +176,12 @@ const GALLERY_IMAGES = [
     url: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/VID-20260905-WA0020.mp4",
     alt: "Aarti at Yamuna Ghat",
     caption: "Spiritual Aarti ceremony at the Yamuna Ghat",
+},
+{
+    type: "video",
+    url: "https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/puja.webm",
+    alt: "Sacred Shivling Rudrabhishek puja with Vedic chanting",
+    caption: "Rudrabhishek and milk Abhishek ceremony at the temple sanctum",
 },
 ];
 

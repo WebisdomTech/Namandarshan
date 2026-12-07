@@ -51,6 +51,7 @@
   "^/profile$",
   "^/volunteer$",
   "^/darshan$",
+  "^/darshan/jagannath-temple-darshan-vipdarshan$",
   "^/darshan/[^/]+$",
   "^/nested$",
   "^/puja$",

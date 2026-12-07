@@ -98,6 +98,11 @@
       "statusCode": 301
     },
     {
+      "source": "/darshan/jagannath-temple-darshan-vipdarshan/",
+      "destination": "/darshan/jagannath-puri-temple-darshan-vipdarshan",
+      "statusCode": 301
+    },
+    {
       "source": "/darshan/jagannath-temple-darshan-vipdarshan",
       "destination": "/darshan/jagannath-puri-temple-darshan-vipdarshan",
       "statusCode": 301

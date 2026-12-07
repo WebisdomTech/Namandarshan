@@ -520,6 +520,10 @@ const App = () => {
                                 <Route path="/volunteer" element={<VolunteerPage />} />
                                 <Route path="/darshan" element={<Darshan />} />
                                 <Route
+                                  path="/darshan/jagannath-temple-darshan-vipdarshan"
+                                  element={<Navigate to="/darshan/jagannath-puri-temple-darshan-vipdarshan" replace />}
+                                />
+                                <Route
                                   path="/darshan/:slug"
                                   element={<DarshanBookingPage />}
                                 />

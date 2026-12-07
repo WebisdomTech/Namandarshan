@@ -28,7 +28,7 @@ const TEMPLE_TO_DARSHAN_SLUG_MAP: Record<string, string> = {
   'dwarkadhish-temple': 'dwarkadhish-darshan-vipdarshan',
   'swaminarayan-akshardham-mandir-temple': 'swaminarayan-akshardham-vipdarshan',
   'shree-somnath-jyotirling-temple': 'somnath-jyotirlinga-darshan-vipdarshan',
-  'jagannath-temple': 'jagannath-temple-darshan-vipdarshan',
+  'jagannath-temple': 'jagannath-puri-temple-darshan-vipdarshan',
   'kalighat-kali-temple': 'kalighat-kali-temple-darshan-vipdarshan',
   'kedarnath-temple': 'kedarnath-dham-vipdarshan',
   'banke-bihari-temple': 'banke-bihari-temple-vrindavan-vipdarshan',
