@@ -18,8 +18,7 @@
     "test:watch": "vitest",
     "test:e2e": "npx playwright test",
     "test:e2e:ui": "npx playwright test --ui",
-    "amplify:rules": "node scripts/gen-amplify-rules.cjs",
-    "amplify:rules:validate": "node scripts/validate-amplify-rules.cjs"
+    "ssr": "node scripts/ssr-server.mjs"
   },
   "dependencies": {
     "@capacitor/android": "^8.1.0",
@@ -110,6 +109,7 @@
     "@types/node": "^22.19.15",
     "@types/react": "^18.3.23",
     "@types/react-dom": "^18.3.7",
+    "@vitejs/plugin-react": "^4.7.0",
     "@vitejs/plugin-react-swc": "^3.11.0",
     "ansi-styles": "^5.2.0",
     "autoprefixer": "^10.4.21",

@@ -1,4 +1,4 @@
-﻿import { useState, useMemo } from "react";
+import { useState, useMemo } from "react";
 import { MapPin, Navigation, ArrowRight, Search } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -149,6 +149,8 @@ const StateDestinationMap = ({ temples }: StateDestinationMapProps) => {
                                             <img
                                                 src={temple.image || "/assets/trimbakeshwar.webp"} // Fallback image
                                                 alt={temple.name}
+                                                loading="lazy"
+                                                decoding="async"
                                                 className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                                             />
                                             <span className="absolute bottom-3 left-3 text-white font-semibold z-20 text-sm flex items-center gap-1">

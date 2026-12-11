@@ -1,4 +1,4 @@
-﻿import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 
 import { useParams, Link, useSearchParams, useLocation, useNavigate } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
@@ -36,6 +36,17 @@ import { usePageSchema } from "@/seo/schema/PageSchemaContext";
 
 import InternationalTemple from "../InternationalTemple";
 
+const containsHtml = (str: string): boolean => /<[a-z][\s\S]*>/i.test(str);
+
+const renderDarshanFormattedText = (content: string | undefined | null, className?: string) => {
+    if (!content) return null;
+    const trimmed = content.trim();
+    if (containsHtml(trimmed)) {
+        return <RichTextRenderer content={trimmed} className={className} />;
+    }
+    return <LinkifiedText text={trimmed} className={className ? `whitespace-pre-line ${className}` : "whitespace-pre-line"} />;
+};
+
 const DarshanBookingPage = () => {
     const { slug: rawSlug } = useParams();
     const slug = rawSlug ? rawSlug.replace(/\/+$/, "") : "";
@@ -50,6 +61,8 @@ const DarshanBookingPage = () => {
             navigate("/darshan/padmanabhaswamy-temple-vipdarshan", { replace: true });
         } else if (slug === "sabarimala-temple-vipdarshan") {
             navigate("/darshan/sabarimala-sastha-temple-pathanamthitta-vipdarshan", { replace: true });
+        } else if (slug === "jagannath-temple-darshan-vipdarshan") {
+            navigate("/darshan/jagannath-puri-temple-darshan-vipdarshan", { replace: true });
         }
     }, [slug, navigate]);
 
@@ -181,7 +194,7 @@ const DarshanBookingPage = () => {
     }, [loading, temple]);
 
     useEffect(() => {
-        if (!slug) return;
+        if (!slug || slug === "jagannath-temple-darshan-vipdarshan") return;
 
         // Already served by SSR/prerender for this exact slug — no fetch needed.
         const ssrData = getInitialTempleData(slug);
@@ -462,7 +475,7 @@ const DarshanBookingPage = () => {
                     <div className="space-y-6 text-lg text-gray-700 leading-relaxed">
                         {/* <p className="whitespace-pre-line">{temple.description}</p> */}
                         {temple.historyArchitectureDesc && (
-                            <LinkifiedText text={temple.historyArchitectureDesc} className="whitespace-pre-line" />
+                            renderDarshanFormattedText(temple.historyArchitectureDesc)
                         )}
 
                       
@@ -477,7 +490,7 @@ const DarshanBookingPage = () => {
                     </h2>
 
                     {temple.scheduleDescription && (
-                        <LinkifiedText text={temple.scheduleDescription} className="text-lg text-gray-700 mb-8 max-w-4xl leading-relaxed" />
+                        renderDarshanFormattedText(temple.scheduleDescription, "text-lg text-gray-700 mb-8 max-w-4xl leading-relaxed")
                     )}
 
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
@@ -618,40 +631,6 @@ const DarshanBookingPage = () => {
                 )}
 
 
-                {/* Trust Points Section (New) */}
-                {temple.trustPoints && temple.trustPoints.length > 0 && (
-                    <section className="mt-8 px-4 py-6 bg-orange-50/50 rounded-2xl border border-orange-100">
-                        <ul className="space-y-3">
-                            {temple.trustPoints.map((point: string, idx: number) => {
-                                const isBookCta = point.toLowerCase().includes("book");
-                                let icon = <CheckCircle2 className="w-5 h-5 text-gray-700" />;
-                                let className = "text-gray-700 font-medium flex items-start gap-3 text-lg";
-
-                                if (point.toLowerCase().includes("trusted")) {
-                                    icon = <Star className="w-6 h-6 text-yellow-500 fill-yellow-500" />;
-                                    className = "text-gray-800 font-bold flex items-start gap-3 text-xl";
-                                } else if (isBookCta) {
-                                    icon = <span className="text-2xl">👉</span>;
-                                    className = "text-orange-600 font-bold flex items-center gap-3 text-xl mt-2 cursor-pointer hover:bg-orange-100 p-2 rounded-lg transition-colors -ml-2";
-                                } else {
-                                    icon = <span className="text-xl font-bold text-gray-700">✓</span>;
-                                }
-
-                                return (
-                                    <li
-                                        key={idx}
-                                        className={className}
-                                        onClick={isBookCta ? () => handleOpen("guided") : undefined}
-                                        >
-                                        <span className="mt-1 flex-shrink-0">{icon}</span>
-                                        <span>{point}</span>
-                                    </li>
-                                );
-                            })}
-                        </ul>
-                    </section>
-                )}
-
                 {/* Significance Section (New) */}
                 {temple.significance && (temple.significance.title || temple.significance.description || (temple.significance.points && temple.significance.points.length > 0)) && (
                     <section>
@@ -664,7 +643,7 @@ const DarshanBookingPage = () => {
                             {temple.significance.points && temple.significance.points.length > 0 && (
                                 <ul className="list-disc pl-6 space-y-2">
                                     {temple.significance.points.map((point: string, idx: number) => (
-                                        <li key={idx}><LinkifiedText text={point} /></li>
+                                        <li key={idx}>{renderDarshanFormattedText(point)}</li>
                                     ))}
                                 </ul>
                             )}
@@ -701,16 +680,19 @@ const DarshanBookingPage = () => {
                 <section id="Why Us" className="scroll-mt-32">
                     <h2 className="font-display text-2xl md:text-3xl font-bold text-orange-500 mb-8 flex items-center gap-3">
                         <Heart className="w-8 h-8 fill-current" />
-                        Why Devotees Trust Naman Darshan?
+                        {temple.whyUs?.title?.trim() || "Why Devotees Trust Naman Darshan?"}
                     </h2>
                     <ul className="space-y-4">
-                        {[
-                            "Guided entry assistance",
-                            "Experienced spiritual coordinators",
-                            "Senior & special care help",
-                            "Devotee-first service approach",
-                            "Complete yatra coordination"
-                        ].map((item, idx) => (
+                        {(temple.whyUs?.items && temple.whyUs.items.length > 0
+                            ? temple.whyUs.items.map((item: any) => item.title).filter((t: any) => Boolean(t && t.trim()))
+                            : [
+                                "Guided entry assistance",
+                                "Experienced spiritual coordinators",
+                                "Senior & special care help",
+                                "Devotee-first service approach",
+                                "Complete yatra coordination"
+                            ]
+                        ).map((item: string, idx: number) => (
                             <li key={idx} className="flex items-center gap-4 text-lg font-bold text-gray-800">
                                 <CheckCircle2 className="w-6 h-6 text-green-600 fill-green-100" />
                                 {item}
@@ -719,11 +701,48 @@ const DarshanBookingPage = () => {
                     </ul>
                 </section>
 
+                {/* Trust Points Section (New) */}
+                {temple.trustPoints && temple.trustPoints.length > 0 && (
+                    <section className="mt-8 px-4 py-6 bg-orange-50/50 rounded-2xl border border-orange-100">
+                        <ul className="space-y-3">
+                            {temple.trustPoints.map((point: string, idx: number) => {
+                                const plainPoint = stripHtmlToText(point).toLowerCase();
+                                const isBookCta = plainPoint.includes("book");
+                                let icon = <CheckCircle2 className="w-5 h-5 text-gray-700" />;
+                                let className = "text-gray-700 font-medium flex items-start gap-3 text-lg";
+
+                                if (plainPoint.includes("trusted")) {
+                                    icon = <Star className="w-6 h-6 text-yellow-500 fill-yellow-500" />;
+                                    className = "text-gray-800 font-bold flex items-start gap-3 text-xl";
+                                } else if (isBookCta) {
+                                    icon = <span className="text-2xl">👉</span>;
+                                    className = "text-orange-600 font-bold flex items-center gap-3 text-xl mt-2 cursor-pointer hover:bg-orange-100 p-2 rounded-lg transition-colors -ml-2";
+                                } else {
+                                    icon = <span className="text-xl font-bold text-gray-700">✓</span>;
+                                }
+
+                                return (
+                                    <li
+                                        key={idx}
+                                        className={className}
+                                        onClick={isBookCta ? () => handleOpen("guided") : undefined}
+                                        >
+                                        <span className="mt-1 flex-shrink-0">{icon}</span>
+                                        <div className="min-w-0 flex-1">
+                                            {renderDarshanFormattedText(point, "[&_p]:m-0 [&_p]:text-inherit [&_strong]:text-inherit [&_b]:text-inherit [&_strong]:font-bold [&_b]:font-bold")}
+                                        </div>
+                                    </li>
+                                );
+                            })}
+                        </ul>
+                    </section>
+                )}
+
                 {/* What We Provide Section */}
                 <section id="What Naman Darshan Provides" className="scroll-mt-32">
                     <h2 className="font-display text-2xl md:text-3xl font-bold text-orange-500 mb-4 flex items-center gap-3">
                         <HandHeart className="w-8 h-8" />
-                        What Naman Darshan Provides
+                        {temple.services?.title?.trim() || "What Naman Darshan Provides"}
                     </h2>
                     {temple.services?.description && (
                         <RichTextRenderer
@@ -732,38 +751,41 @@ const DarshanBookingPage = () => {
                         />
                     )}
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                        {[
-                            {
-                                title: "Personal Pickup Assistance",
-                                desc: "Pickup from nearby temple points or pre-decided locations."
-                            },
-                            {
-                                title: "Crowd Management",
-                                desc: "Guidance through the optimal entry gates to reduce waiting time."
-                            },
-                            {
-                                title: "Logistical Support",
-                                desc: "Help with locker facilities for belongings where items are restricted."
-                            },
-                            {
-                                title: "Senior-Friendly Care",
-                                desc: "Priority support ensuring elders reach comfortably with minimal strain."
-                            },
-                            {
-                                title: "Holistic Itinerary Guidance",
-                                desc: "Assistance planning visits to nearby sacred sites and temples."
-                            },
-                            {
-                                title: "Dedicated Darshan Assistance",
-                                desc: "End-to-end coordination from arrival to successful darshan."
-                            }
-                        ].map((item, idx) => (
+                        {(temple.services?.items && temple.services.items.length > 0
+                            ? temple.services.items
+                            : [
+                                {
+                                    title: "Personal Pickup Assistance",
+                                    description: "Pickup from nearby temple points or pre-decided locations."
+                                },
+                                {
+                                    title: "Crowd Management",
+                                    description: "Guidance through the optimal entry gates to reduce waiting time."
+                                },
+                                {
+                                    title: "Logistical Support",
+                                    description: "Help with locker facilities for belongings where items are restricted."
+                                },
+                                {
+                                    title: "Senior-Friendly Care",
+                                    description: "Priority support ensuring elders reach comfortably with minimal strain."
+                                },
+                                {
+                                    title: "Holistic Itinerary Guidance",
+                                    description: "Assistance planning visits to nearby sacred sites and temples."
+                                },
+                                {
+                                    title: "Dedicated Darshan Assistance",
+                                    description: "End-to-end coordination from arrival to successful darshan."
+                                }
+                            ]
+                        ).map((item: any, idx: number) => (
                             <div key={idx} className="bg-orange-50/50 p-8 rounded-xl border border-orange-100/50">
                                 <div className="mb-4">
                                     <HandHeart className="w-8 h-8 text-orange-500" />
                                 </div>
                                 <h3 className="font-bold text-lg text-gray-900 mb-2">{item.title}</h3>
-                                <p className="text-gray-600 leading-relaxed text-sm">{item.desc}</p>
+                                {renderDarshanFormattedText(item.description || item.desc, "text-gray-600 leading-relaxed text-sm")}
                             </div>
                         ))}
                     </div>
@@ -785,7 +807,7 @@ const DarshanBookingPage = () => {
                                         </div>
                                         <div className="pt-1">
                                             <h3 className="font-bold text-xl text-gray-900 mb-2">{step.step}</h3>
-                                            <LinkifiedText text={step.description} className="text-gray-600" />
+                                            {renderDarshanFormattedText(step.description, "text-gray-600")}
                                         </div>
                                     </div>
                                 ))}

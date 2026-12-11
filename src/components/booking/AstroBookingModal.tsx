@@ -10,7 +10,17 @@ import { getApiUrl } from "@/utils/api";
 import { useAuth } from "@/context/AuthContext";
 import { useFormAbandonmentTracker } from "@/hooks/useFormAbandonmentTracker";
 import { toast } from "sonner";
-import { isValidEmail, normalizeDevoteeEmail } from "@/utils/validation";
+import {
+    MIN_BIRTH_DATE,
+    addYearsClamped,
+    formatDateToYYYYMMDD,
+    formatTimeToHHMM,
+    isValidEmail,
+    normalizeDevoteeEmail,
+    validateAppointmentDate,
+    validateBirthDateAndTime,
+} from "@/utils/validation";
+import { buildThankYouNavigation, getBookingAttributionPayload } from "@/utils/utm";
 
 interface AstroBookingModalProps {
     isOpen: boolean;
@@ -88,6 +98,30 @@ const AstroBookingModal = ({ isOpen, onClose }: AstroBookingModalProps) => {
 
 
 
+    const now = new Date();
+    const currentDate = formatDateToYYYYMMDD(now);
+    const currentTime = formatTimeToHHMM(now);
+    const maxAppointmentDate = formatDateToYYYYMMDD(addYearsClamped(now, 1));
+
+    const birthDateError = formData.birthDate
+        ? formData.birthDate > currentDate
+            ? "Birth date cannot be in the future."
+            : formData.birthDate < MIN_BIRTH_DATE
+              ? "Please enter a valid birth date."
+              : null
+        : null;
+    const birthTimeError =
+        formData.birthDate === currentDate && formData.birthTime && formData.birthTime > currentTime
+            ? "Birth time cannot be in the future."
+            : null;
+    const appointmentDateError = formData.appointmentDate
+        ? formData.appointmentDate < currentDate
+            ? "Appointment date cannot be in the past."
+            : formData.appointmentDate > maxAppointmentDate
+              ? "Appointment date must be within 1 year from today."
+              : null
+        : null;
+
     const [isLoading, setIsLoading] = useState(false);
 
     const handleSubmit = async (e: React.FormEvent) => {
@@ -95,6 +129,26 @@ const AstroBookingModal = ({ isOpen, onClose }: AstroBookingModalProps) => {
 
         if (!isValidEmail(formData.email, false)) {
             toast.error("Please enter a valid email address.");
+            return;
+        }
+
+        const submitNow = new Date();
+        const birthValidationError = validateBirthDateAndTime(
+            formData.birthDate,
+            formData.birthTime,
+            submitNow
+        );
+        if (birthValidationError) {
+            toast.error(birthValidationError);
+            return;
+        }
+
+        const appointmentValidationError = validateAppointmentDate(
+            formData.appointmentDate,
+            submitNow
+        );
+        if (appointmentValidationError) {
+            toast.error(appointmentValidationError);
             return;
         }
 
@@ -116,7 +170,8 @@ const AstroBookingModal = ({ isOpen, onClose }: AstroBookingModalProps) => {
                 birthTime: formData.birthTime,
                 birthPlace: formData.birthPlace,
                 appointmentDate: formData.appointmentDate
-            }
+            },
+            ...getBookingAttributionPayload(),
         };
 
         try {
@@ -132,26 +187,9 @@ const AstroBookingModal = ({ isOpen, onClose }: AstroBookingModalProps) => {
 
                 onClose();
 
-                const currentPath = window.location.pathname;
-                let targetUrl = "/thank-you";
-                
-                // If we have a specific service ID/slug, and we are not already on its page, append it
-                const specificSlug = typeof serviceId !== 'undefined' ? serviceId : (typeof slug !== 'undefined' ? slug : null);
-                
-                if (currentPath !== "/" && currentPath !== "") {
-                    if (specificSlug && !currentPath.includes(specificSlug)) {
-                        targetUrl = `${currentPath}/${specificSlug}/thank-you`;
-                    } else {
-                        targetUrl = `${currentPath}/thank-you`;
-                    }
-                } else if (specificSlug) {
-                    targetUrl = `/${specificSlug}/thank-you`;
-                }
-                
-                // Clean up double slashes just in case
-                targetUrl = targetUrl.replace(/\/\//g, '/');
+                const { url: targetUrl, utm } = buildThankYouNavigation(window.location.pathname);
                 navigate(targetUrl, {
-                    state: { whatsappLink, returnUrl: window.location.pathname },
+                    state: { whatsappLink, returnUrl: window.location.pathname, utm },
                     replace: true
                 });
             } else {
@@ -267,25 +305,45 @@ const AstroBookingModal = ({ isOpen, onClose }: AstroBookingModalProps) => {
                                 <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider ml-1">Birth Date <span className="normal-case font-normal text-gray-400">(dd/mm/yyyy)</span></label>
                                 <Input
                                     type="date"
+                                    min={MIN_BIRTH_DATE}
+                                    max={currentDate}
                                     value={formData.birthDate}
                                     placeholder="dd/mm/yyyy"
                                     onPointerDown={(e) => e.stopPropagation()}
-                                    onChange={(e) => handleChange("birthDate", e.target.value)}
-                                    className="h-11 bg-orange-50/50 border-orange-100 focus:border-orange-500 focus:ring-orange-500 rounded-lg"
+                                    onChange={(e) => {
+                                        const val = e.target.value;
+                                        if (val) {
+                                            const parts = val.split("-");
+                                            if (parts[0] && parts[0].length > 4) return;
+                                        }
+                                        handleChange("birthDate", val);
+                                    }}
+                                    className={`h-11 bg-orange-50/50 border-orange-100 focus:border-orange-500 focus:ring-orange-500 rounded-lg ${
+                                        birthDateError ? "border-red-500 focus:border-red-500" : ""
+                                    }`}
                                     required
                                 />
+                                {birthDateError && (
+                                    <p className="text-xs text-red-600 font-medium ml-1">{birthDateError}</p>
+                                )}
                             </div>
                             <div className="space-y-1">
                                 <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider ml-1">Birth Time <span className="normal-case font-normal text-gray-400">(hh:mm)</span></label>
                                 <Input
                                     type="time"
+                                    max={formData.birthDate === currentDate ? currentTime : undefined}
                                     value={formData.birthTime}
                                     placeholder="hh:mm"
                                     onPointerDown={(e) => e.stopPropagation()}
                                     onChange={(e) => handleChange("birthTime", e.target.value)}
-                                    className="h-11 bg-orange-50/50 border-orange-100 focus:border-orange-500 focus:ring-orange-500 rounded-lg"
+                                    className={`h-11 bg-orange-50/50 border-orange-100 focus:border-orange-500 focus:ring-orange-500 rounded-lg ${
+                                        birthTimeError ? "border-red-500 focus:border-red-500" : ""
+                                    }`}
                                     required
                                 />
+                                {birthTimeError && (
+                                    <p className="text-xs text-red-600 font-medium ml-1">{birthTimeError}</p>
+                                )}
                             </div>
                         </div>
 
@@ -312,14 +370,28 @@ const AstroBookingModal = ({ isOpen, onClose }: AstroBookingModalProps) => {
                                 </div>
                                 <Input
                                     type="date"
+                                    min={currentDate}
+                                    max={maxAppointmentDate}
                                     value={formData.appointmentDate}
                                     onPointerDown={(e) => e.stopPropagation()}
                                     placeholder="dd/mm/yyyy"
-                                    onChange={(e) => handleChange("appointmentDate", e.target.value)}
-                                    className="pl-10 h-11 bg-orange-50/50 border-orange-100 focus:border-orange-500 focus:ring-orange-500 rounded-lg"
+                                    onChange={(e) => {
+                                        const val = e.target.value;
+                                        if (val) {
+                                            const parts = val.split("-");
+                                            if (parts[0] && parts[0].length > 4) return;
+                                        }
+                                        handleChange("appointmentDate", val);
+                                    }}
+                                    className={`pl-10 h-11 bg-orange-50/50 border-orange-100 focus:border-orange-500 focus:ring-orange-500 rounded-lg ${
+                                        appointmentDateError ? "border-red-500 focus:border-red-500" : ""
+                                    }`}
                                     required
                                 />
                             </div>
+                            {appointmentDateError && (
+                                <p className="text-xs text-red-600 font-medium ml-1">{appointmentDateError}</p>
+                            )}
                         </div>
 
                         <Button

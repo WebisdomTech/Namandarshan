@@ -4,11 +4,11 @@
 // Fully hardcoded; the only client state is the ?form= booking modal, a Radix
 // dialog that renders nothing while closed.
 
-import { attr, esc } from '../html';
-import { icon, sized } from '../icons';
-import { renderFooter, renderHeader } from '../shell';
-import { accommodationsSidebar, exploreByTopic } from './kanwarShared';
-import type { RenderResult } from '../types';
+import { attr, esc } from '../html.js';
+import { icon, sized } from '../icons.js';
+import { renderFooter, renderHeader } from '../shell.js';
+import { accommodationsSidebar, exploreByTopic } from './kanwarShared.js';
+import type { RenderResult } from '../types.js';
 
 type Difficulty =
   | 'Easy'

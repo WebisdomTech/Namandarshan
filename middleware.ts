@@ -1,20 +1,20 @@
 import { next } from '@vercel/edge';
-import { matchSsrRoute } from './ssr/registry';
-import { renderDocument } from './ssr/shell';
-import { SSR_CACHE_HEADERS } from './ssr/data';
-import { ssrDarshans } from './ssr/data/darshanFallbacks';
-import { DARSHAN_REDIRECTS } from './ssr/data/darshanRedirects';
-import { DARSHAN_ASSISTANCE_REDIRECTS } from './ssr/data/darshanAssistanceRedirects';
-import { LEGACY_404_REDIRECTS } from './ssr/data/legacyRedirects';
-import VALID_ROUTES from './ssr/data/validRoutes.json';
-import { getBaseTempleName, getDarshanSeoDescription, getDarshanSeoTitle } from './ssr/slug';
-import { isApprovedRobotsRoute } from './ssr/robots';
+import { matchSsrRoute } from './ssr/registry.js';
+import { renderDocument } from './ssr/shell.js';
+import { SSR_CACHE_HEADERS } from './ssr/data.js';
+import { ssrDarshans } from './ssr/data/darshanFallbacks.js';
+import { DARSHAN_REDIRECTS } from './ssr/data/darshanRedirects.js';
+import { DARSHAN_ASSISTANCE_REDIRECTS } from './ssr/data/darshanAssistanceRedirects.js';
+import { LEGACY_404_REDIRECTS } from './ssr/data/legacyRedirects.js';
+import VALID_ROUTES from './ssr/data/validRoutes.json' with { type: 'json' };
+import { getBaseTempleName, getDarshanSeoDescription, getDarshanSeoTitle } from './ssr/slug.js';
+import { isApprovedRobotsRoute } from './ssr/robots.js';
 import {
     canonicalUrlFor,
     isNumericIdPath,
     stripTrailingSlash,
     trimSegmentDashes,
-} from './ssr/path';
+} from './ssr/path.js';
 
 // Param-free React Router paths (from scripts/generate-routes.js). A static page such as
 // /blog/omkareshwar-jyotirlinga sits under an SSR `/:slug` prefix but has no CMS record, so
@@ -72,9 +72,17 @@ export default async function middleware(request: Request) {
     if (path === '/prasadam/73') {
         return Response.redirect('https://namandarshan.com/prasadam/shree-ji-mahaprabhu-prasad-from-dwarkadhish-temple', 301);
     }
+    if (path === '/temple') {
+        return Response.redirect('https://namandarshan.com/temples', 301);
+    }
 
     // Exact permanent 301 redirects for legacy URLs
     const EXACT_301_REDIRECTS: Record<string, string> = {
+        '/temple/sri-venkateswara-swami-temple': '/temples/sri-venkateswara-swami-temple',
+        '/temple/laxminarayan-temple-birla-mandir-temple': '/temples/laxminarayan-temple-birla-mandir-temple',
+        '/temple/shree-somnath-jyotirling-temple': '/temples/shree-somnath-jyotirling-temple',
+        '/temple/ram-janmabhoomi-temple': '/temples/ram-janmabhoomi-temple',
+        '/temple/sri-potuluri-veera-brahmendra-swamy-matam-vipdarshan': '/darshan/sri-potuluri-veera-brahmendra-swamy-matam-vipdarshan',
         '/prasadam/jagannath-puri-khaja-prasadam': '/prasadam/jagannath-puri-khaja-temple',
         '/darshan/golden-temple-vipdarshan': '/darshan/golden-temple-amritsar-vipdarshan',
         '/darshan/besakih-great-temple-the-mother-temple-of-bali-temple': '/darshan/besakih-great-temple-vipdarshan',
@@ -107,6 +115,8 @@ export default async function middleware(request: Request) {
         '/travel/vaishno-devi-temple': '/temples/vaishno-devi-temple',
         // 12. Retired Dwarkadhish assistance page (mirrors vercel.json so it redirects in 1 hop)
         '/darshan/dwarkadhish-darshan-assistance': '/darshan/dwarkadhish-darshan-vipdarshan',
+        // Jhandewalan Temple
+        '/temples/jhandewalan': '/temples/jhandewalan-temple',
     };
 
     const target301 = EXACT_301_REDIRECTS[url.pathname] || EXACT_301_REDIRECTS[path] || LEGACY_404_REDIRECTS[path];

@@ -4,11 +4,11 @@
 // empty and `isLoading` is false, so the server output is the pristine form.
 // Submission stays entirely client-side after hydration.
 
-import { attr, esc } from '../html';
-import { icon } from '../icons';
-import { container, layout } from '../components/layout';
-import { buttonClass, cn } from '../ui';
-import type { RenderResult } from '../types';
+import { attr, esc } from '../html.js';
+import { icon } from '../icons.js';
+import { container, layout } from '../components/layout.js';
+import { buttonClass, cn } from '../ui.js';
+import type { RenderResult } from '../types.js';
 
 const INPUT_BASE =
   'flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-base ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm';

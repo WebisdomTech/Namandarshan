@@ -10,17 +10,17 @@
 // `head.page`, and those fields are merged over the derived defaults. Nothing is
 // invented: a renderer that supplies nothing simply produces a smaller graph.
 
-import type { DocumentHead } from './shell';
+import type { DocumentHead } from './shell.js';
 import {
   buildPageSchema,
   serializeSchema,
   type PageRecord,
-} from '../src/seo/schema/buildPageSchema';
+} from '../src/seo/schema/buildPageSchema.js';
 import {
   breadcrumbsFor,
   classifyRoute,
   normalisePath,
-} from '../src/seo/schema/routeClassifier';
+} from '../src/seo/schema/routeClassifier.js';
 
 const SITE_ORIGIN = 'https://namandarshan.com';
 

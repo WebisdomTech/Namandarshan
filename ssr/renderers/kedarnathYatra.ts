@@ -8,12 +8,12 @@
 // Structured data comes from the shared registry via `page`, matching the
 // advisory copy this section actually shows.
 
-import { attr, esc } from '../html';
-import { icon } from '../icons';
-import { renderFooter, renderHeader } from '../shell';
-import { renderShareGuide } from '../components/shareGuide';
-import { buttonClass } from '../ui';
-import type { RenderResult } from '../types';
+import { attr, esc } from '../html.js';
+import { icon } from '../icons.js';
+import { renderFooter, renderHeader } from '../shell.js';
+import { renderShareGuide } from '../components/shareGuide.js';
+import { buttonClass } from '../ui.js';
+import type { RenderResult } from '../types.js';
 
 const PACKAGES = [
   {

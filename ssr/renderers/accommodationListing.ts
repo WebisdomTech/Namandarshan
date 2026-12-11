@@ -11,16 +11,16 @@
 // client render, but the settled DOM — what a visitor and a crawler see — is the
 // list, which is what the server sends.
 
-import { attr, esc } from '../html';
-import { icon } from '../icons';
-import { renderFooter, renderHeader } from '../shell';
-import { fetchApi } from '../data';
-import type { RenderResult } from '../types';
+import { attr, esc } from '../html.js';
+import { icon } from '../icons.js';
+import { renderFooter, renderHeader } from '../shell.js';
+import { fetchApi } from '../data.js';
+import type { RenderResult } from '../types.js';
 import {
   ACCOMMODATIONS_TIMEOUT_MS,
   matchTemple,
   type AccommodationType,
-} from './accommodationLanding';
+} from './accommodationLanding.js';
 
 const PLURAL: Record<AccommodationType, string> = {
   Hotel: 'Hotels',

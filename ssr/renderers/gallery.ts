@@ -3,10 +3,10 @@
 // The image list is hardcoded in the page (absolute S3 URLs, so nothing to
 // resolve against the build) and is transcribed here in the same order.
 
-import { attr, esc } from '../html';
-import { container, layout, DEFAULT_SEO_DESCRIPTION, DEFAULT_SEO_TITLE } from '../components/layout';
-import { renderShareGuide } from '../components/shareGuide';
-import type { RenderResult } from '../types';
+import { attr, esc } from '../html.js';
+import { container, layout, DEFAULT_SEO_DESCRIPTION, DEFAULT_SEO_TITLE } from '../components/layout.js';
+import { renderShareGuide } from '../components/shareGuide.js';
+import type { RenderResult } from '../types.js';
 
 const S3 = 'https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images';
 

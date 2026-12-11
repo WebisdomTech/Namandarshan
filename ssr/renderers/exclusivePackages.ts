@@ -6,12 +6,12 @@
 // on first paint, so every package is rendered — the same set the browser shows
 // before any interaction.
 
-import { attr, esc } from '../html';
-import { renderFooter, renderHeader } from '../shell';
-import { renderShareGuide } from '../components/shareGuide';
-import { renderFilterBar } from '../components/filterBar';
-import { buttonClass } from '../ui';
-import type { RenderResult } from '../types';
+import { attr, esc } from '../html.js';
+import { renderFooter, renderHeader } from '../shell.js';
+import { renderShareGuide } from '../components/shareGuide.js';
+import { renderFilterBar } from '../components/filterBar.js';
+import { buttonClass } from '../ui.js';
+import type { RenderResult } from '../types.js';
 
 const YATRA_PACKAGES = [
   {

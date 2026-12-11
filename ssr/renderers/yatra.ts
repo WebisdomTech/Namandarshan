@@ -12,13 +12,13 @@
 // Initial client state reproduced here: StateDestinationMap defaults to
 // "Uttarakhand", RegionTabs defaults to "north" and shows at most 4 temples.
 
-import { attr, esc, mapJoin } from '../html';
-import { icon } from '../icons';
-import { button, buttonClass, cn, input } from '../ui';
-import { renderFooter, renderHeader } from '../shell';
-import { renderTempleCard, type Temple } from './temples';
-import { asArray, fetchApi } from '../data';
-import type { RenderResult } from '../types';
+import { attr, esc, mapJoin } from '../html.js';
+import { icon } from '../icons.js';
+import { button, buttonClass, cn, input } from '../ui.js';
+import { renderFooter, renderHeader } from '../shell.js';
+import { renderTempleCard, type Temple } from './temples.js';
+import { asArray, fetchApi } from '../data.js';
+import type { RenderResult } from '../types.js';
 
 const YATRA_PACKAGES = [
   {

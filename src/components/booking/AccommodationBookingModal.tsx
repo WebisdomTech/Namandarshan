@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
@@ -11,6 +11,14 @@ import { getApiUrl } from "@/utils/api";
 import { useAuth } from "@/context/AuthContext";
 import { useFormAbandonmentTracker } from "@/hooks/useFormAbandonmentTracker";
 import { isValidPhoneNumber, isValidEmail, isDateAfter, normalizeDevoteeEmail } from "@/utils/validation";
+import { buildThankYouNavigation, getBookingAttributionPayload } from "@/utils/utm";
+
+const formatDateToYYYYMMDD = (d: Date) => {
+    const year = d.getFullYear();
+    const month = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    return `${year}-${month}-${day}`;
+};
 
 interface AccommodationBookingModalProps {
     isOpen: boolean;
@@ -29,6 +37,15 @@ const AccommodationBookingModal = ({
 }: AccommodationBookingModalProps) => {
     const { user } = useAuth();
     const navigate = useNavigate();
+
+    const { minDate, maxDate } = useMemo(() => {
+        const today = new Date();
+        const max = new Date(today.getFullYear() + 10, today.getMonth(), today.getDate());
+        return {
+            minDate: formatDateToYYYYMMDD(today),
+            maxDate: formatDateToYYYYMMDD(max)
+        };
+    }, []);
 
     const [formData, setFormData] = useState({
         temple: templeName || "Mahakaleshwar",
@@ -96,8 +113,34 @@ const AccommodationBookingModal = ({
             return;
         }
 
+        const dateRegex = /^\d{4}-\d{2}-\d{2}$/;
+        if (!dateRegex.test(formData.checkInDate)) {
+            toast.error("Please enter a valid check-in date in the format YYYY-MM-DD.");
+            return;
+        }
+
+        if (formData.checkInDate < minDate) {
+            toast.error("Check-in date cannot be in the past.");
+            return;
+        }
+
+        if (formData.checkInDate > maxDate) {
+            toast.error("Check-in date must be within the next 10 years.");
+            return;
+        }
+
         if (!formData.checkOutDate) {
             toast.error("Please select a check-out date.");
+            return;
+        }
+
+        if (!dateRegex.test(formData.checkOutDate)) {
+            toast.error("Please enter a valid check-out date in the format YYYY-MM-DD.");
+            return;
+        }
+
+        if (formData.checkOutDate > maxDate) {
+            toast.error("Check-out date must be within the next 10 years.");
             return;
         }
 
@@ -139,7 +182,8 @@ const AccommodationBookingModal = ({
                 message: formData.specialRequests
             },
             referredBy: localStorage.getItem("naman_referral_code") || undefined,
-            source: localStorage.getItem("naman_referral_code") ? "referral" : "website"
+            source: localStorage.getItem("naman_referral_code") ? "referral" : "website",
+            ...getBookingAttributionPayload(),
         };
 
         try {
@@ -159,26 +203,9 @@ const AccommodationBookingModal = ({
                 const whatsappLink = `https://api.whatsapp.com/send/?phone=918796973199&text=${encodeURIComponent(waMessage)}&type=phone_number&app_absent=0`;
 
                 onClose();
-                const currentPath = window.location.pathname;
-                let targetUrl = "/thank-you";
-                
-                // If we have a specific service ID/slug, and we are not already on its page, append it
-                const specificSlug = typeof serviceId !== 'undefined' ? serviceId : (typeof slug !== 'undefined' ? slug : null);
-                
-                if (currentPath !== "/" && currentPath !== "") {
-                    if (specificSlug && !currentPath.includes(specificSlug)) {
-                        targetUrl = `${currentPath}/${specificSlug}/thank-you`;
-                    } else {
-                        targetUrl = `${currentPath}/thank-you`;
-                    }
-                } else if (specificSlug) {
-                    targetUrl = `/${specificSlug}/thank-you`;
-                }
-                
-                // Clean up double slashes just in case
-                targetUrl = targetUrl.replace(/\/\//g, '/');
+                const { url: targetUrl, utm } = buildThankYouNavigation(window.location.pathname);
                 navigate(targetUrl, {
-                    state: { whatsappLink, returnUrl: window.location.pathname },
+                    state: { whatsappLink, returnUrl: window.location.pathname, utm },
                     replace: true
                 });
                 setFormData({
@@ -315,9 +342,17 @@ const AccommodationBookingModal = ({
                                 <Input
                                     required
                                     type="date"
-                                    min={new Date().toISOString().split("T")[0]}
+                                    min={minDate}
+                                    max={maxDate}
                                     value={formData.checkInDate}
-                                    onChange={(e) => handleChange("checkInDate", e.target.value)}
+                                    onChange={(e) => {
+                                        const val = e.target.value;
+                                        if (val) {
+                                            const parts = val.split("-");
+                                            if (parts[0] && parts[0].length > 4) return;
+                                        }
+                                        handleChange("checkInDate", val);
+                                    }}
                                     className="rounded-xl border-stone-300 focus:border-[#D77E1E] focus:ring-[#D77E1E]"
                                 />
                             </div>
@@ -329,9 +364,17 @@ const AccommodationBookingModal = ({
                                 <Input
                                     required
                                     type="date"
-                                    min={formData.checkInDate || new Date().toISOString().split("T")[0]}
+                                    min={formData.checkInDate || minDate}
+                                    max={maxDate}
                                     value={formData.checkOutDate}
-                                    onChange={(e) => handleChange("checkOutDate", e.target.value)}
+                                    onChange={(e) => {
+                                        const val = e.target.value;
+                                        if (val) {
+                                            const parts = val.split("-");
+                                            if (parts[0] && parts[0].length > 4) return;
+                                        }
+                                        handleChange("checkOutDate", val);
+                                    }}
                                     className="rounded-xl border-stone-300 focus:border-[#D77E1E] focus:ring-[#D77E1E]"
                                 />
                             </div>

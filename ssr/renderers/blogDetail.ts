@@ -4,11 +4,11 @@
 //   dynamic blog: src/pages/Blogs/BlogTemplate.tsx + GET /api/blogs/:slug
 //   static blogs:  src/pages/Blogs/*.tsx + src/data/blogData.ts
 
-import { attr, esc, sanitizeRichTextSsr, stripHtmlToText } from '../html';
-import { icon } from '../icons';
-import { renderFooter, renderHeader } from '../shell';
-import { fetchApi, fetchApiDetailed } from '../data';
-import type { RenderResult } from '../types';
+import { attr, esc, jsonForScript, sanitizeRichTextSsr, stripHtmlToText } from '../html.js';
+import { icon } from '../icons.js';
+import { renderFooter, renderHeader } from '../shell.js';
+import { fetchApi, fetchApiDetailed } from '../data.js';
+import type { RenderResult } from '../types.js';
 
 interface BlogData {
   _id?: string;
@@ -88,7 +88,7 @@ function extractTocAndProcessContent(htmlContent: string): { processedContent: s
   return { processedContent, toc };
 }
 
-import staticBlogContents from '../data/staticBlogContents.json';
+import staticBlogContents from '../data/staticBlogContents.json' with { type: 'json' };
 
 export const renderBlogDetail = async (
   pathname: string,
@@ -250,7 +250,7 @@ export const renderBlogDetail = async (
                 : ''
             }
 
-            <div class="prose prose-stone max-w-none prose-headings:font-display prose-headings:font-bold prose-h2:text-2xl md:prose-h2:text-3xl prose-h2:text-stone-900 prose-h2:mt-10 prose-h2:mb-4 prose-p:text-stone-700 prose-p:leading-relaxed prose-p:mb-6 prose-li:text-stone-700 prose-img:rounded-xl prose-a:text-orange-600 hover:prose-a:underline font-serif text-base md:text-lg">
+            <div class="prose prose-stone max-w-none prose-headings:font-display prose-headings:font-bold prose-h2:text-2xl md:prose-h2:text-3xl prose-h2:text-stone-900 prose-h2:mt-10 prose-h2:mb-4 prose-p:text-stone-700 prose-p:leading-relaxed prose-p:mb-6 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:mb-6 [&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:mb-6 [&_li]:mb-2 [&_li]:text-stone-700 prose-li:text-stone-700 prose-img:rounded-xl prose-a:text-orange-600 hover:prose-a:underline font-serif text-base md:text-lg">
               ${sanitizeRichTextSsr(processedContent)}
             </div>
 
@@ -393,8 +393,12 @@ export const renderBlogDetail = async (
         faqsVisible: Boolean(blog.faqs && blog.faqs.length),
         faqs: blog.faqs,
       },
+      // Admin CMS JSON-LD. When valid it is the page's only structured data.
+      manualSchema: isDynamic ? blog.structuredData : undefined,
     },
     body,
-    bootstrap: isDynamic ? `window.__INITIAL_BLOG_DATA__ = ${JSON.stringify(blog)};` : undefined,
+    // jsonForScript: CMS fields (structuredData holds a whole "<script>…</script>")
+    // must not be able to close this bootstrap tag early.
+    bootstrap: isDynamic ? `window.__INITIAL_BLOG_DATA__ = ${jsonForScript(blog)};` : undefined,
   };
 };

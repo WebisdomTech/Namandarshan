@@ -5,12 +5,12 @@
 // src/data/liveDarshanData.ts has no asset imports, so it is imported directly —
 // the page and this renderer read the same channel records.
 
-import { attr, esc } from '../html';
-import { icon } from '../icons';
-import { renderFooter, renderHeader } from '../shell';
-import { buttonClass } from '../ui';
-import type { RenderResult } from '../types';
-import { liveChannels } from '../../src/data/liveDarshanData';
+import { attr, esc } from '../html.js';
+import { icon } from '../icons.js';
+import { renderFooter, renderHeader } from '../shell.js';
+import { buttonClass } from '../ui.js';
+import type { RenderResult } from '../types.js';
+import { liveChannels } from '../../src/data/liveDarshanData.js';
 
 const AARTI_SCHEDULE = [
   { temple: 'Kashi Vishwanath', event: 'Mangala Aarti', time: '3:00 AM - 4:00 AM' },

@@ -8,14 +8,14 @@
 // `selectedInternational` from `?category=international`, so the server honours
 // the same initial URL state.
 
-import { attr, esc, mapJoin, stripHtmlToText } from '../html';
-import { icon } from '../icons';
-import { button } from '../ui';
-import { renderFilterBar } from '../components/filterBar';
-import { renderFooter, renderHeader } from '../shell';
-import { asArray, fetchApi } from '../data';
-import { generateSlug } from '../slug';
-import type { RenderResult } from '../types';
+import { attr, esc, mapJoin, stripHtmlToText } from '../html.js';
+import { icon } from '../icons.js';
+import { button } from '../ui.js';
+import { renderFilterBar } from '../components/filterBar.js';
+import { renderFooter, renderHeader } from '../shell.js';
+import { asArray, fetchApi } from '../data.js';
+import { generateSlug } from '../slug.js';
+import type { RenderResult } from '../types.js';
 
 export interface Temple {
   id: number | string;
@@ -32,14 +32,16 @@ const isInternational = (t: Temple): boolean =>
   !!t.seoKeywords && t.seoKeywords.toLowerCase().includes('international');
 
 /** src/pages/Temples/components/TempleCard.tsx */
-export const renderTempleCard = (temple: Temple): string => {
+export const renderTempleCard = (temple: Temple, index = 0): string => {
   const slug = temple.slug || generateSlug(temple.name, 'temple');
   const linkPath = isInternational(temple) ? `/international-temples/${slug}` : `/temples/${slug}`;
   const isYatraTemple = slug === 'dwarkadhish-temple' || slug === 'shree-somnath-jyotirling-temple';
+  const loadingAttr = index < 3 ? 'loading="eager"' : 'loading="lazy"';
+  const priorityAttr = index === 0 ? ' fetchpriority="high"' : '';
 
   return `<div class="group bg-card rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 border border-border/50 flex flex-col h-full">
         <div class="relative h-64 overflow-hidden">
-          <img src="${attr(temple.image)}" alt="${attr(temple.name)}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+          <img src="${attr(temple.image)}" alt="${attr(temple.name)}" width="400" height="256" ${loadingAttr} decoding="async"${priorityAttr} class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
         </div>
         <div class="p-6 pt-8 flex-grow flex flex-col">
           <div class="mb-4">
@@ -115,7 +117,7 @@ export const renderTemplesListing = async (
               className: 'max-w-4xl mx-auto mb-12',
             })}
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                ${mapJoin(filtered, (temple) => `<div>${renderTempleCard(temple)}</div>`)}
+                ${mapJoin(filtered, (temple, index) => `<div>${renderTempleCard(temple, index)}</div>`)}
             </div>
         </div>
     </main>

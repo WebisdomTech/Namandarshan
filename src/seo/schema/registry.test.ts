@@ -129,7 +129,7 @@ describe('registry: page graph per row', () => {
   it('article — Article + BreadcrumbList', () => {
     expect(classifyRoute('/blogs/holi-2026')).toBe('article');
     const types = typesIn(graphFor('https://namandarshan.com/blogs/holi-2026'));
-    expect(types).toEqual(expect.arrayContaining(['article', 'BreadcrumbList', 'Article']));
+    expect(types).toEqual(expect.arrayContaining(['WebPage', 'BreadcrumbList', 'Article']));
   });
 
   it('daily panchang — panchang + BreadcrumbList', () => {

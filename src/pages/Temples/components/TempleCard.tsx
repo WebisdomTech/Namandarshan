@@ -1,11 +1,11 @@
-import { useState } from "react";
+import { lazy, Suspense } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { MapPin } from "lucide-react";
-import BookingModal from "@/components/booking/BookingModal";
-import { useNavigate } from "react-router-dom";
 import { generateSlug } from "@/utils/slugUtils";
 import { stripHtmlToText } from "@/utils/stripHtml";
+
+const BookingModal = lazy(() => import("@/components/booking/BookingModal"));
 
 interface TempleCardProps {
   temple: {
@@ -17,11 +17,12 @@ interface TempleCardProps {
     description: string;
     seoKeywords?: string;
   };
+  priority?: boolean;
+  isAboveFold?: boolean;
 }
 
-const TempleCard = ({ temple }: TempleCardProps) => {
+const TempleCard = ({ temple, priority = false, isAboveFold = false }: TempleCardProps) => {
   const [searchParams, setSearchParams] = useSearchParams();
-  const navigate = useNavigate();
   const slug = temple.slug || generateSlug(temple.name, "temple");
   const isInternational = temple.seoKeywords
     ?.toLowerCase()
@@ -58,21 +59,28 @@ const TempleCard = ({ temple }: TempleCardProps) => {
 
   return (
     <>
-      <BookingModal
-        isOpen={isBookingOpen}
-        onClose={handleClose}
-        type="temple"
-        serviceName={temple.name}
-        serviceId={slug}
-      />
+      {isBookingOpen && (
+        <Suspense fallback={null}>
+          <BookingModal
+            isOpen={isBookingOpen}
+            onClose={handleClose}
+            type="temple"
+            serviceName={temple.name}
+            serviceId={slug}
+          />
+        </Suspense>
+      )}
       <div className="group bg-card rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 border border-border/50 flex flex-col h-full">
         {/* Image Container */}
         <div className="relative h-64 overflow-hidden">
           <img
             src={temple.image}
             alt={temple.name}
-            loading="lazy"
+            loading={isAboveFold ? "eager" : "lazy"}
             decoding="async"
+            {...(priority ? { fetchpriority: "high" } : {})}
+            width={400}
+            height={256}
             className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
           />
         </div>

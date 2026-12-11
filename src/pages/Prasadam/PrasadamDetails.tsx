@@ -32,11 +32,14 @@ import { getLoginUrl } from "@/utils/authRouting";
 import { useCart } from "@/context/CartContext";
 import { usePageSchema } from "@/seo/schema/PageSchemaContext";
 import { isValidPhoneNumber, isValidEmail } from "@/utils/validation";
+import RichTextRenderer from "@/components/common/RichTextRenderer";
+import { stripHtmlToText } from "@/utils/stripHtml";
 
 
 
 const cleanTempleName = (name: string) => {
   if (!name) return "";
+  const cleaned = stripHtmlToText(name);
 
   const overrides: Record<string, string> = {
     "Shri Nathji": "Chhapan Bhog Shri Nathji",
@@ -83,15 +86,17 @@ const cleanTempleName = (name: string) => {
   };
 
   for (const [key, value] of Object.entries(overrides)) {
-    if (name.includes(key)) return value;
+    if (cleaned.includes(key)) return value;
   }
 
-  let base = name.split("(")[0].trim();
+  let base = cleaned.split("(")[0].trim();
   return base.replace(/[.]$/, "");
 };
 
 const cleanPrasadamName = (name: string, templeName: string) => {
   if (!name) return "";
+  const cleanedName = stripHtmlToText(name);
+  const cleanedTemple = stripHtmlToText(templeName);
 
   const mapping: Record<string, string> = {
     nathji: "Chhappan Bhog",
@@ -138,19 +143,19 @@ const cleanPrasadamName = (name: string, templeName: string) => {
   };
 
   const templeKey = Object.keys(mapping).find((key) =>
-    templeName.toLowerCase().includes(key),
+    cleanedTemple.toLowerCase().includes(key),
   );
   if (templeKey) return mapping[templeKey];
 
   const sentenceSplitters =
     /\b(is|are)\s+(?:the|primarily\s+known\s+as|primarily\s+offered\s+as|typically\s+featuring|featuring|typically\s+offering)\s*(?:the)?\s*/i;
-  if (name.length > 45 && sentenceSplitters.test(name)) {
-    const parts = name.split(sentenceSplitters);
+  if (cleanedName.length > 45 && sentenceSplitters.test(cleanedName)) {
+    const parts = cleanedName.split(sentenceSplitters);
     let clean = parts[parts.length - 1].trim();
     clean = clean.split(/[.!(]/)[0].trim();
     return clean;
   }
-  return name.trim();
+  return cleanedName.trim();
 };
 
 const PrasadamDetails = () => {
@@ -190,7 +195,7 @@ const PrasadamDetails = () => {
         title: `${prasadam.title} Assistance`,
         description:
           prasadam.seoDescription ||
-          prasadam.description ||
+          stripHtmlToText(prasadam.description) ||
           `Current information about requesting ${prasadam.title} assistance, including availability and fulfilment conditions.`,
         breadcrumbs: [
           { name: "Home", url: "https://namandarshan.com/" },
@@ -201,7 +206,7 @@ const PrasadamDetails = () => {
           ? {
             enabled: true,
             name: shortPrasadamTitle || prasadam.name || prasadam.title,
-            description: prasadam.seoDescription || prasadam.description,
+            description: prasadam.seoDescription || stripHtmlToText(prasadam.description),
             images: prasadam.images || [prasadam.image],
             sku: prasadam.sku,
             showOffer: true,
@@ -341,6 +346,7 @@ const PrasadamDetails = () => {
     }
 
     if (formData.name || formData.email || formData.mobile) {
+      const itemTotal = basePrice * quantity;
       fetch(getApiUrl("/api/crm/leads/public"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -358,6 +364,30 @@ const PrasadamDetails = () => {
             serviceType: "prasadam",
           },
           intent: "add_to_cart",
+          bookingDetails: {
+            amount: itemTotal,
+            quantity: quantity,
+            prasadamId: prasadam?.id || prasadam?._id,
+            items: [
+              {
+                id: prasadam?.id || prasadam?._id,
+                title: prasadam?.title,
+                price: basePrice,
+                quantity: quantity,
+              }
+            ]
+          },
+          revenue: itemTotal,
+          pricing: {
+            subtotal: itemTotal,
+            totalAmount: itemTotal,
+          },
+          paymentTracking: {
+            totalAmount: itemTotal,
+            paidAmount: 0,
+            remainingAmount: itemTotal,
+            panditPayoutStatus: "pending",
+          },
         }),
       }).catch((err) => console.error("Lead submission failed", err));
     }
@@ -391,6 +421,7 @@ const PrasadamDetails = () => {
     }
 
     if (formData.name || formData.email || formData.mobile) {
+      const itemTotal = basePrice * quantity;
       fetch(getApiUrl("/api/crm/leads/public"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -408,6 +439,30 @@ const PrasadamDetails = () => {
             serviceType: "prasadam",
           },
           intent: "buy_now",
+          bookingDetails: {
+            amount: itemTotal,
+            quantity: quantity,
+            prasadamId: prasadam?.id || prasadam?._id,
+            items: [
+              {
+                id: prasadam?.id || prasadam?._id,
+                title: prasadam?.title,
+                price: basePrice,
+                quantity: quantity,
+              }
+            ]
+          },
+          revenue: itemTotal,
+          pricing: {
+            subtotal: itemTotal,
+            totalAmount: itemTotal,
+          },
+          paymentTracking: {
+            totalAmount: itemTotal,
+            paidAmount: 0,
+            remainingAmount: itemTotal,
+            panditPayoutStatus: "pending",
+          },
         }),
       }).catch((err) => console.error("Lead submission failed", err));
     }
@@ -441,7 +496,7 @@ const PrasadamDetails = () => {
         }
         description={
           prasadam.seoDescription ||
-          `Order ${prasadam.title} from ${prasadam.templeName}. ${prasadam.description}`
+          `Order ${prasadam.title} from ${prasadam.templeName}. ${stripHtmlToText(prasadam.description)}`
         }
         keywords={
           prasadam.seoKeywords || [
@@ -472,13 +527,13 @@ const PrasadamDetails = () => {
               </Link>
               <ChevronRight className="w-4 h-4" />
               <span className="text-stone-900 font-medium">
-                {prasadam.title}
+                {displayPrasadamName || stripHtmlToText(prasadam.title)}
               </span>
             </div>
             <ShareGuide
-              pageTitle={prasadam.title}
+              pageTitle={displayPrasadamName || stripHtmlToText(prasadam.title)}
               description={
-                prasadam.seoDescription || prasadam.description?.slice(0, 160)
+                stripHtmlToText(prasadam.seoDescription) || stripHtmlToText(prasadam.description)?.slice(0, 160)
               }
             />
           </div>
@@ -490,13 +545,13 @@ const PrasadamDetails = () => {
               <div className="rounded-3xl overflow-hidden shadow-xl bg-white relative aspect-square md:aspect-auto md:h-[500px] border border-stone-100">
                 <img
                   src={prasadam.image}
-                  alt={prasadam.title}
+                  alt={displayPrasadamName || stripHtmlToText(prasadam.title)}
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute top-6 left-6">
                   <Badge className="bg-white/90 text-stone-900 hover:bg-white backdrop-blur-md px-4 py-2 text-base shadow-sm">
                     <MapPin className="w-4 h-4 mr-2 text-orange-600" />
-                    {prasadam.location}
+                    {stripHtmlToText(prasadam.location)}
                   </Badge>
                 </div>
               </div>
@@ -509,11 +564,12 @@ const PrasadamDetails = () => {
                   </h1>
                 </div>
                 <p className="text-lg text-orange-600 font-medium mb-6">
-                  {prasadam.templeName}
+                  {displayTempleName || stripHtmlToText(prasadam.templeName)}
                 </p>
-                <p className="text-stone-700 text-lg leading-relaxed mb-6">
-                  {prasadam.description}
-                </p>
+                <RichTextRenderer
+                  content={prasadam.description}
+                  className="text-stone-700 text-lg leading-relaxed mb-6"
+                />
               </div>
 
               {/* Inclusions / What's Inside */}
@@ -521,29 +577,65 @@ const PrasadamDetails = () => {
                 <div className="bg-white rounded-3xl p-8 shadow-sm border border-stone-100">
                   <h2 className="font-display text-2xl font-bold text-stone-900 mb-6 flex items-center gap-3">
                     <ShoppingBag className="w-6 h-6 text-orange-600" />
-                    What's Inside {prasadam.title} Package?
+                    What's Inside {displayPrasadamName || stripHtmlToText(prasadam.title)} Package?
                   </h2>
                   <div className="space-y-6">
-                    {prasadam.inclusions.map((inc: any, idx: number) => (
-                      <div key={idx} className="flex gap-4">
-                        <div className="flex-shrink-0 mt-1">
-                          <CheckCircle2 className="w-6 h-6 text-green-600" />
-                        </div>
-                        <div>
-                          {inc.item.includes(":") ? (
-                            <div className="text-lg leading-relaxed">
-                              <h3 className="font-bold text-stone-900 inline">
-                                {inc.item.split(":")[0]}:
+                    {prasadam.inclusions.map((inc: any, idx: number) => {
+                      const itemText = typeof inc === "string" ? inc : (inc?.item || "");
+                      const cleanText = stripHtmlToText(itemText);
+                      const hasColon = cleanText.includes(":");
+                      return (
+                        <div key={idx} className="flex gap-4">
+                          <div className="flex-shrink-0 mt-1">
+                            <CheckCircle2 className="w-6 h-6 text-green-600" />
+                          </div>
+                          <div>
+                            {hasColon ? (
+                              <div className="text-lg leading-relaxed">
+                                <h3 className="font-bold text-stone-900 inline">
+                                  {cleanText.split(":")[0]}:
+                                </h3>
+                                <span className="text-stone-700 ml-1">
+                                  {cleanText.split(":").slice(1).join(":")}
+                                </span>
+                              </div>
+                            ) : (
+                              <h3 className="font-bold text-stone-900 text-lg">
+                                {cleanText}
                               </h3>
-                              <span className="text-stone-700 ml-1">
-                                {inc.item.split(":").slice(1).join(":")}
-                              </span>
-                            </div>
-                          ) : (
-                            <h3 className="font-bold text-stone-900 text-lg">
-                              {inc.item}
+                            )}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+              <p className="text-sm leading-relaxed text-stone-600">
+                <strong>Disclaimer:</strong> Prasadam is subject to availability. Shelf life and storage requirements vary by item. We recommend consuming it promptly after delivery. Please confirm availability and product details with our team before ordering.
+              </p>
+
+              {/* Significance of Offering */}
+              {prasadam.significance && (
+                <div className="bg-orange-50/50 rounded-xl p-8 border-l-4 border-orange-500 shadow-sm">
+                  <h2 className="font-display text-xl font-bold text-orange-700 mb-6 flex items-center gap-3 uppercase tracking-wide">
+                    <span className="text-2xl">🕉️</span>
+                    Significance of {displayPrasadamName || stripHtmlToText(prasadam.title)}
+                  </h2>
+                  <div className="space-y-4">
+                    {prasadam.significance.map((sig: any, idx: number) => (
+                      <div key={idx}>
+                        <div className="text-stone-700 text-lg leading-relaxed">
+                          {sig.item && (
+                            <h3 className="font-bold text-stone-900 inline mr-1.5">
+                              {stripHtmlToText(sig.item)}:
                             </h3>
                           )}
+                          <RichTextRenderer
+                            content={sig.description}
+                            className="inline text-stone-700 text-lg leading-relaxed [&>p]:inline [&>p]:mb-0 [&>p+p]:block [&>p+p]:mt-2"
+                          />
                         </div>
                       </div>
                     ))}
@@ -551,27 +643,6 @@ const PrasadamDetails = () => {
                 </div>
               )}
 
-              {/* Significance of Offering */}
-              {prasadam.significance && (
-                <div className="bg-orange-50/50 rounded-xl p-8 border-l-4 border-orange-500 shadow-sm">
-                  <h2 className="font-display text-xl font-bold text-orange-700 mb-6 flex items-center gap-3 uppercase tracking-wide">
-                    <span className="text-2xl">🕉️</span>
-                    Significance of {prasadam.title}
-                  </h2>
-                  <div className="space-y-4">
-                    {prasadam.significance.map((sig: any, idx: number) => (
-                      <div key={idx}>
-                        <div className="text-stone-700 text-lg leading-relaxed">
-                          <h3 className="font-bold text-stone-900 inline">
-                            {sig.item}:
-                          </h3>{" "}
-                          {sig.description}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
             </div>
 
             {/* Right Column: Form & Add to Cart / Buy Now */}
@@ -685,13 +756,42 @@ const PrasadamDetails = () => {
               </div>
             </div>
           </div>
+            <section aria-labelledby="how-to-order-prasadam" className="mt-8 space-y-6">
+              <h2
+                id="how-to-order-prasadam"
+                className="font-display text-2xl md:text-3xl font-bold text-stone-900"
+              >
+                How to Order Prasadam Online
+              </h2>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                {[
+                  "Select Your Prasadam",
+                  "Submit Your Request",
+                  "Confirm Your Order",
+                ].map((title, index) => (
+                  <div
+                    key={title}
+                    className="rounded-2xl border border-orange-100 bg-white p-6 shadow-sm"
+                  >
+                    <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-full bg-orange-100 font-bold text-orange-700">
+                      {index + 1}
+                    </div>
+                    <h3 className="font-display text-lg font-bold text-stone-900">
+                      Step {index + 1}: {title}
+                    </h3>
+                  </div>
+                ))}
+              </div>
+              <p className="text-sm leading-relaxed text-stone-600">
+                <strong>Note:</strong> Once we receive your order, we will dispatch the prasadam and share the tracking details with you.
+              </p>
+            </section>
         </div>
 
         {/* Devotee Experiences */}
         {prasadam.reviews && (
           <div className="container mx-auto px-4 max-w-6xl mt-24">
             <h2 className="font-display text-3xl font-bold text-stone-900 mb-8">
-              {" "}
               Devotee Experiences
             </h2>
             <div className="grid md:grid-cols-2 gap-6">
@@ -703,14 +803,14 @@ const PrasadamDetails = () => {
                   <div className="flex items-center justify-between mb-4">
                     <div>
                       <h4 className="font-bold text-stone-900 inline-block mr-2">
-                        {review.name},
+                        {stripHtmlToText(review.name)},
                       </h4>
                       <span className="text-stone-500 text-sm">
-                        {review.location}
+                        {stripHtmlToText(review.location)}
                       </span>
                     </div>
                     <div className="flex text-yellow-400">
-                      {[...Array(review.rating)].map((_, i) => (
+                      {[...Array(review.rating || 5)].map((_, i) => (
                         <svg
                           key={i}
                           xmlns="http://www.w3.org/2000/svg"
@@ -727,9 +827,9 @@ const PrasadamDetails = () => {
                       ))}
                     </div>
                   </div>
-                  <p className="text-stone-700 text-lg italic leading-relaxed">
-                    “{review.comment}”
-                  </p>
+                  <div className="text-stone-700 text-lg italic leading-relaxed">
+                    “<RichTextRenderer content={review.comment} className="inline italic [&>p]:inline [&>p]:mb-0 [&>p+p]:block [&>p+p]:mt-2" />”
+                  </div>
                 </div>
               ))}
             </div>
@@ -740,7 +840,7 @@ const PrasadamDetails = () => {
         {prasadam.faqs && (
           <div className="container mx-auto px-4 max-w-3xl mt-24">
             <h2 className="font-display text-3xl font-bold text-stone-900 mb-8 text-center">
-              Common Questions About {prasadam.title}
+              Common Questions About {displayPrasadamName || stripHtmlToText(prasadam.title)}
             </h2>
             <Accordion type="single" collapsible className="w-full">
               {prasadam.faqs.map((faq: any, idx: number) => (
@@ -750,13 +850,13 @@ const PrasadamDetails = () => {
                   className="border-b border-stone-200"
                 >
                   <AccordionTrigger className="text-left font-medium text-stone-900 hover:text-orange-600 text-lg py-4">
-                    <span>{faq.question}</span>
+                    <span>{stripHtmlToText(faq.question)}</span>
                   </AccordionTrigger>
                   <AccordionContent
                     forceMount={true}
                     className="text-stone-600 leading-relaxed pb-6 text-base"
                   >
-                    {faq.answer}
+                    <RichTextRenderer content={faq.answer} />
                   </AccordionContent>
                 </AccordionItem>
               ))}

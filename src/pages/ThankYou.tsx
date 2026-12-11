@@ -1,13 +1,15 @@
-import { useEffect, useState } from "react";
-import { useLocation, useNavigate, Link, useParams } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
+import { useLocation, useNavigate, Link, useParams, useSearchParams } from "react-router-dom";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import { Helmet } from "react-helmet-async";
 import SEO from "@/components/SEO";
 import namanLogo from "@/assets/naman.webp";
 import { Button } from "@/components/ui/button";
 import { CheckCircle2, MessageSquare, ArrowLeft, Flame, ShoppingBag, MapPin, Check } from "lucide-react";
 import { getApiUrl } from "@/utils/api";
 import { useUserActivity } from "@/hooks/useUserActivity";
+import { getStoredUtmQueryParams, UTM_KEYS, type UtmQueryParams } from "@/utils/utm";
 
 const validCategories = ['darshan', 'puja', 'prasadam', 'yatra', 'temples', 'astro-naman'];
 
@@ -15,7 +17,14 @@ const ThankYou = () => {
     const location = useLocation();
     const navigate = useNavigate();
     const { category, slug } = useParams();
-    const { whatsappLink, returnUrl, serviceName } = location.state || {};
+    const [searchParams, setSearchParams] = useSearchParams();
+    const { whatsappLink, returnUrl, serviceName, utm: stateUtm } = (location.state || {}) as {
+        whatsappLink?: string;
+        returnUrl?: string;
+        serviceName?: string;
+        utm?: UtmQueryParams;
+    };
+    const conversionFiredRef = useRef(false);
 
     const [contextEntity, setContextEntity] = useState<any>(null);
     const [relatedTemples, setRelatedTemples] = useState<any[]>([]);
@@ -23,6 +32,71 @@ const ThankYou = () => {
     const [relatedDarshans, setRelatedDarshans] = useState<any[]>([]);
     const [relatedPrasadams, setRelatedPrasadams] = useState<any[]>([]);
     const { logActivity } = useUserActivity();
+
+    // Ensure UTM query parameters from location.state or localStorage appear in the Thank-You URL
+    // without modifying the route pathname (so canonical stays strictly self-referencing without query params).
+    useEffect(() => {
+        const fallbackUtm = getStoredUtmQueryParams(location.search);
+        const mergedUtm: UtmQueryParams = { ...fallbackUtm, ...(stateUtm || {}) };
+        const nextParams = new URLSearchParams(searchParams);
+        let changed = false;
+
+        for (const key of UTM_KEYS) {
+            const val = searchParams.get(key) || mergedUtm[key];
+            if (val && !nextParams.get(key)) {
+                nextParams.set(key, val);
+                changed = true;
+            }
+        }
+
+        if (changed) {
+            setSearchParams(nextParams, { replace: true });
+        }
+    }, [location.search, searchParams, setSearchParams, stateUtm]);
+
+    useEffect(() => {
+        // Trigger Google Ads config / conversion tag and push UTM attribution once per thank-you visit
+        if (typeof window !== "undefined" && !conversionFiredRef.current) {
+            conversionFiredRef.current = true;
+            const win = window as any;
+            win.dataLayer = win.dataLayer || [];
+            if (!win.gtag) {
+                win.gtag = function () {
+                    win.dataLayer.push(arguments);
+                };
+            }
+
+            const resolvedUtm = {
+                ...getStoredUtmQueryParams(location.search),
+                ...(stateUtm || {}),
+            };
+
+            win.gtag('js', new Date());
+            const clickIdentifiers: Record<string, string> = {};
+            if (resolvedUtm.gclid) clickIdentifiers.gclid = resolvedUtm.gclid;
+            if (resolvedUtm.gbraid) clickIdentifiers.gbraid = resolvedUtm.gbraid;
+            if (resolvedUtm.wbraid) clickIdentifiers.wbraid = resolvedUtm.wbraid;
+            if (Object.keys(clickIdentifiers).length > 0) {
+                win.gtag('set', clickIdentifiers);
+            }
+            win.gtag('config', 'AW-18547998765');
+
+            const conversionLabel = import.meta.env.VITE_GOOGLE_ADS_CONVERSION_LABEL;
+            if (conversionLabel) {
+                win.gtag('event', 'conversion', {
+                    send_to: `AW-18547998765/${conversionLabel}`,
+                    ...resolvedUtm,
+                });
+            }
+
+            win.dataLayer.push({
+                event: 'thank_you_conversion',
+                page_path: location.pathname,
+                service_name: serviceName || slug || '',
+                ...resolvedUtm,
+            });
+        }
+    }, [location.pathname, location.search, serviceName, slug, stateUtm]);
 
 
 
@@ -114,6 +188,11 @@ const ThankYou = () => {
                 title="Booking Successful | Naman Darshan"
                 description="Thank you for your submission. We will process your request shortly."
             />
+            <Helmet>
+                {/* Google tag (gtag.js) */}
+                <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18547998765" />
+            </Helmet>
+
             {/* Minimal Header */}
             <header className="bg-white/80 backdrop-blur-md border-b border-orange-100/50 py-3 md:py-5 flex-shrink-0 sticky top-0 z-50">
                 <div className="container mx-auto px-4 flex justify-between items-center">

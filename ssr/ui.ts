@@ -1,4 +1,4 @@
-import { attr, esc } from './html';
+import { attr, esc } from './html.js';
 
 export type ClassValue = string | number | boolean | undefined | null | { [key: string]: any } | ClassValue[];
 

@@ -1,14 +1,16 @@
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, lazy, Suspense } from "react";
 import { useSearchParams } from "react-router-dom";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
-import { ShareGuide } from "@/components/common/ShareGuide";
-
-import AstroBookingModal from "@/components/booking/AstroBookingModal";
-import BlogSidebar from "@/components/astro/BlogSidebar";
 import { ShieldCheck, UserCheck, FileText, Lock, ScrollText, Briefcase, Heart, Star, ChevronDown, ChevronUp, Volume2, VolumeX, ArrowRight } from "lucide-react";
 import panditjiImage from "../../assets/panditji.webp";
+
+const ShareGuide = lazy(() =>
+  import("@/components/common/ShareGuide").then((m) => ({ default: m.ShareGuide }))
+);
+const AstroBookingModal = lazy(() => import("@/components/booking/AstroBookingModal"));
+const BlogSidebar = lazy(() => import("@/components/astro/BlogSidebar"));
 
 
 
@@ -124,10 +126,14 @@ const Astro = () => {
             />
             <Header />
             <main className="flex-grow pt-40 md:pt-48 lg:pt-52 pb-16">
-                <AstroBookingModal
-                    isOpen={isBookingOpen}
-                    onClose={handleClose}
-                />
+                {isBookingOpen && (
+                    <Suspense fallback={null}>
+                        <AstroBookingModal
+                            isOpen={isBookingOpen}
+                            onClose={handleClose}
+                        />
+                    </Suspense>
+                )}
 
                 {/* Breadcrumbs and Share */}
                 <div className="container mx-auto px-4 mb-8">
@@ -137,7 +143,9 @@ const Astro = () => {
                             <span>/</span>
                             <span className="text-primary font-medium">Astro</span>
                         </nav>
-                        <ShareGuide />
+                        <Suspense fallback={null}>
+                            <ShareGuide />
+                        </Suspense>
                     </div>
                 </div>
 
@@ -146,7 +154,9 @@ const Astro = () => {
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
                         {/* Blog Section - Left Side */}
                         <div className="lg:col-span-4">
-                            <BlogSidebar />
+                            <Suspense fallback={<div className="min-h-[300px]" />}>
+                                <BlogSidebar />
+                            </Suspense>
                         </div>
 
                         {/* Horoscope Section - Right Side */}
@@ -231,6 +241,8 @@ const Astro = () => {
                         <img
                             src={panditjiImage}
                             alt="Astro Naman Sage"
+                            loading="lazy"
+                            decoding="async"
                             className="absolute inset-0 w-full h-full object-cover"
                         />
                         {/* Overlay */}

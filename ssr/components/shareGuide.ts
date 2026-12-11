@@ -2,8 +2,8 @@
 // Every control is a <button> that shares imperatively, so this contributes no
 // links to the page — only the "Share" label and the icon buttons.
 
-import { attr, esc } from '../html';
-import { icon } from '../icons';
+import { attr, esc } from '../html.js';
+import { icon } from '../icons.js';
 
 const BTN =
   'w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center rounded-full bg-white shadow-md transition-all duration-300 hover:scale-110';

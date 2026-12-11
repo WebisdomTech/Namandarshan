@@ -5,12 +5,12 @@
 // Both are fully static; /daily-aarti additionally embeds a third-party iframe,
 // which is reproduced with the same attributes React renders.
 
-import { esc } from '../html';
-import { renderFooter, renderHeader } from '../shell';
-import { renderShareGuide } from '../components/shareGuide';
-import { INDEX_HTML_DESCRIPTION, INDEX_HTML_TITLE } from '../components/layout';
-import type { RenderResult } from '../types';
-import { INTERMEDIARY_TERMS_HEADING, INTERMEDIARY_TERMS_PARAGRAPHS } from '../../src/utils/intermediaryTerms';
+import { esc } from '../html.js';
+import { renderFooter, renderHeader } from '../shell.js';
+import { renderShareGuide } from '../components/shareGuide.js';
+import { INDEX_HTML_DESCRIPTION, INDEX_HTML_TITLE } from '../components/layout.js';
+import type { RenderResult } from '../types.js';
+import { INTERMEDIARY_TERMS_HEADING, INTERMEDIARY_TERMS_PARAGRAPHS } from '../../src/utils/intermediaryTerms.js';
 
 /* ------------------------------------------------------------------ */
 /* /termsandconditionprasadam                                          */

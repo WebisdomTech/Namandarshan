@@ -7,7 +7,7 @@
 //
 // Pure and dependency-free: it is imported into the edge bundle.
 
-import type { Crumb, PageType } from './buildPageSchema';
+import type { Crumb, PageType } from './buildPageSchema.js';
 
 /* ------------------------------------------------------------ page types -- */
 

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, lazy, Suspense } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext";
 import { getLoginUrl } from "@/utils/authRouting";
@@ -30,11 +30,11 @@ import {
 import { Input } from "@/components/ui/input";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import CommentSection from "./components/CommentSection";
-import ShareWaveMenu from "./components/ShareWaveMenu";
-import ShortsViewer from "./components/ShortsViewer";
-import ShortCard from "./components/ShortCard";
-import UploadShortModal from "./components/UploadShortModal";
+const CommentSection = lazy(() => import("./components/CommentSection"));
+const ShareWaveMenu = lazy(() => import("./components/ShareWaveMenu"));
+const ShortsViewer = lazy(() => import("./components/ShortsViewer"));
+const ShortCard = lazy(() => import("./components/ShortCard"));
+const UploadShortModal = lazy(() => import("./components/UploadShortModal"));
 import { io } from "socket.io-client";
 import {
     DropdownMenu,
@@ -218,60 +218,74 @@ const DevoteeWallPage: React.FC = () => {
         // This call will silently fetch DB posts and update the feed.
         loadAllPosts(true);
 
-        const apiBaseUrl = getApiBaseUrl();
-        const socket = io(apiBaseUrl);
+        let socket: ReturnType<typeof io> | null = null;
+        let idleId: number | null = null;
+        let timerId: ReturnType<typeof setTimeout> | null = null;
+        let disposed = false;
 
-        socket.on('wall_post_global', (newPost: any) => {
-            setPosts(prev => [newPost, ...prev]);
-        });
+        const connectSocket = () => {
+            if (disposed) return;
+            const apiBaseUrl = getApiBaseUrl();
+            socket = io(apiBaseUrl);
 
-        socket.on('wall_post_deleted', (postId: string) => {
-            setPosts(prev => prev.filter(p => p.id !== postId));
-        });
+            socket.on('wall_post_global', (newPost: any) => {
+                setPosts(prev => [newPost, ...prev]);
+            });
 
-        socket.on('wall_comment_global', ({ postId, comment }: any) => {
-            setPosts(prev => prev.map(p => {
-                if (p.id !== postId) return p;
+            socket.on('wall_post_deleted', (postId: string) => {
+                setPosts(prev => prev.filter(p => p.id !== postId));
+            });
 
-                const alreadyExists = p.comments?.some((existing: any) => {
-                    const eid = String(existing._id || existing.id || '');
-                    const cid = String(comment._id || comment.id || '');
-                    const isSameId = eid !== '' && cid !== '' && eid === cid;
-                    const isSameContent = existing.text === comment.text &&
-                        existing.userId === comment.userId &&
-                        Math.abs(new Date(existing.createdAt).getTime() - new Date(comment.createdAt).getTime()) < 5000;
-                    return isSameId || isSameContent;
-                });
-                if (alreadyExists) {
-                    console.log("[Socket] Duplicate comment detected, skipping", comment.text);
-                    return p;
-                }
+            socket.on('wall_comment_global', ({ postId, comment }: any) => {
+                setPosts(prev => prev.map(p => {
+                    if (p.id !== postId) return p;
 
-                const optimisticMatchIndex = (p.comments || []).findIndex((c: any) =>
-                    c.isOptimistic &&
-                    c.userId === comment.userId &&
-                    c.text === comment.text
-                );
+                    const alreadyExists = p.comments?.some((existing: any) => {
+                        const eid = String(existing._id || existing.id || '');
+                        const cid = String(comment._id || comment.id || '');
+                        const isSameId = eid !== '' && cid !== '' && eid === cid;
+                        const isSameContent = existing.text === comment.text &&
+                            existing.userId === comment.userId &&
+                            Math.abs(new Date(existing.createdAt).getTime() - new Date(comment.createdAt).getTime()) < 5000;
+                        return isSameId || isSameContent;
+                    });
+                    if (alreadyExists) {
+                        console.log("[Socket] Duplicate comment detected, skipping", comment.text);
+                        return p;
+                    }
 
-                if (optimisticMatchIndex !== -1) {
-                    const updatedComments = [...(p.comments || [])];
-                    updatedComments[optimisticMatchIndex] = { ...comment, isOptimistic: false };
-                    return { ...p, comments: updatedComments };
-                }
+                    const optimisticMatchIndex = (p.comments || []).findIndex((c: any) =>
+                        c.isOptimistic &&
+                        c.userId === comment.userId &&
+                        c.text === comment.text
+                    );
 
-                return { ...p, comments: [comment, ...(p.comments || [])] };
-            }));
-        });
+                    if (optimisticMatchIndex !== -1) {
+                        const updatedComments = [...(p.comments || [])];
+                        updatedComments[optimisticMatchIndex] = { ...comment, isOptimistic: false };
+                        return { ...p, comments: updatedComments };
+                    }
 
-        socket.on('wall_comment_deleted', ({ postId, commentId }: any) => {
-            setPosts(prev => prev.map(p =>
-                p.id === postId ? { ...p, comments: (p.comments || []).filter((c: any) => (c._id || c.id) !== commentId) } : p
-            ));
-        });
+                    return { ...p, comments: [comment, ...(p.comments || [])] };
+                }));
+            });
 
-        socket.on('wall_like_global', ({ postId, likes }: any) => {
-            setPosts(prev => prev.map(p => p.id === postId ? { ...p, likes } : p));
-        });
+            socket.on('wall_comment_deleted', ({ postId, commentId }: any) => {
+                setPosts(prev => prev.map(p =>
+                    p.id === postId ? { ...p, comments: (p.comments || []).filter((c: any) => (c._id || c.id) !== commentId) } : p
+                ));
+            });
+
+            socket.on('wall_like_global', ({ postId, likes }: any) => {
+                setPosts(prev => prev.map(p => p.id === postId ? { ...p, likes } : p));
+            });
+        };
+
+        if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
+            idleId = (window as any).requestIdleCallback(connectSocket, { timeout: 1500 });
+        } else {
+            timerId = setTimeout(connectSocket, 800);
+        }
 
         const handleNewPost = () => loadAllPosts();
 
@@ -279,9 +293,16 @@ const DevoteeWallPage: React.FC = () => {
         window.addEventListener("naman_post_deleted", handleNewPost);
 
         return () => {
+            disposed = true;
+            if (idleId !== null && typeof window !== 'undefined' && 'cancelIdleCallback' in window) {
+                (window as any).cancelIdleCallback(idleId);
+            }
+            if (timerId !== null) {
+                clearTimeout(timerId);
+            }
             window.removeEventListener("naman_post_created", handleNewPost);
             window.removeEventListener("naman_post_deleted", handleNewPost);
-            socket.disconnect();
+            socket?.disconnect();
         };
     }, [user, authLoading]);
 
@@ -580,50 +601,54 @@ const DevoteeWallPage: React.FC = () => {
                                             return true;
                                         })
                                         .slice(0, visibleItems)
-                                        .map((post) => {
+                                        .map((post, postIndex) => {
                                             const isShort = post.videoUrl || post.mediaType === 'video';
                                             if (isShort && (activeTab === "all" || activeTab === "shorts")) {
                                                 return (
                                                     <div key={post.id} className="space-y-4">
-                                                        <ShortCard
-                                                            post={post}
-                                                            variant={activeTab === 'shorts' ? 'grid' : 'wide'}
-                                                            onDelete={(id) => setPostToDelete(id)}
-                                                            onEdit={handleEditStart}
-                                                            onLike={() => handleLike(post.id)}
-                                                            onCommentToggle={() => toggleComments(post.id)}
-                                                            isCommentsExpanded={expandedComments.has(post.id)}
-                                                            onCommentAdded={(newComment) => handleCommentAdded(post.id, newComment)}
-                                                            onCommentDeleted={(commentId) => {
-                                                                setPosts(prev => prev.map(p => {
-                                                                    if (p.id !== post.id) return p;
-                                                                    return { ...p, comments: (p.comments || []).filter((c: any) => (c._id || c.id) !== commentId) };
-                                                                }));
-                                                            }}
-                                                            onShare={() => handleShare(post)}
-                                                            onPopOut={() => {
-                                                                const videoPosts = posts.filter(p => p.videoUrl || p.mediaType === 'video');
-                                                                const index = videoPosts.findIndex(p => p.id === post.id);
-                                                                setActivePopOutIndex(index >= 0 ? index : 0);
-                                                            }}
-                                                            currentUserId={(user as any)?._id || (user as any)?.id || localStorage.getItem("temp_user_id") || null}
-                                                            isBackgroundPaused={activePopOutIndex !== null}
-                                                        />
+                                                        <Suspense fallback={<PostSkeleton />}>
+                                                            <ShortCard
+                                                                post={post}
+                                                                variant={activeTab === 'shorts' ? 'grid' : 'wide'}
+                                                                onDelete={(id) => setPostToDelete(id)}
+                                                                onEdit={handleEditStart}
+                                                                onLike={() => handleLike(post.id)}
+                                                                onCommentToggle={() => toggleComments(post.id)}
+                                                                isCommentsExpanded={expandedComments.has(post.id)}
+                                                                onCommentAdded={(newComment) => handleCommentAdded(post.id, newComment)}
+                                                                onCommentDeleted={(commentId) => {
+                                                                    setPosts(prev => prev.map(p => {
+                                                                        if (p.id !== post.id) return p;
+                                                                        return { ...p, comments: (p.comments || []).filter((c: any) => (c._id || c.id) !== commentId) };
+                                                                    }));
+                                                                }}
+                                                                onShare={() => handleShare(post)}
+                                                                onPopOut={() => {
+                                                                    const videoPosts = posts.filter(p => p.videoUrl || p.mediaType === 'video');
+                                                                    const index = videoPosts.findIndex(p => p.id === post.id);
+                                                                    setActivePopOutIndex(index >= 0 ? index : 0);
+                                                                }}
+                                                                currentUserId={(user as any)?._id || (user as any)?.id || localStorage.getItem("temp_user_id") || null}
+                                                                isBackgroundPaused={activePopOutIndex !== null}
+                                                            />
+                                                        </Suspense>
                                                         {expandedComments.has(post.id) && activeTab !== 'shorts' && (
                                                             <div className="bg-white rounded-[32px] p-6 shadow-sm border border-orange-50 mt-[-20px] pt-10">
-                                                                <CommentSection
-                                                                    postId={post.id}
-                                                                    postOwnerId={post.userId}
-                                                                    currentUserId={(user as any)?._id || (user as any)?.id || localStorage.getItem("temp_user_id") || null}
-                                                                    initialComments={Array.isArray(post.comments) ? post.comments : []}
-                                                                    onCommentAdded={(newComment) => handleCommentAdded(post.id, newComment)}
-                                                                    onCommentDeleted={(commentId) => {
-                                                                        setPosts(prev => prev.map(p => {
-                                                                            if (p.id !== post.id) return p;
-                                                                            return { ...p, comments: (p.comments || []).filter((c: any) => (c._id || c.id) !== commentId) };
-                                                                        }));
-                                                                    }}
-                                                                />
+                                                                <Suspense fallback={null}>
+                                                                    <CommentSection
+                                                                        postId={post.id}
+                                                                        postOwnerId={post.userId}
+                                                                        currentUserId={(user as any)?._id || (user as any)?.id || localStorage.getItem("temp_user_id") || null}
+                                                                        initialComments={Array.isArray(post.comments) ? post.comments : []}
+                                                                        onCommentAdded={(newComment) => handleCommentAdded(post.id, newComment)}
+                                                                        onCommentDeleted={(commentId) => {
+                                                                            setPosts(prev => prev.map(p => {
+                                                                                if (p.id !== post.id) return p;
+                                                                                return { ...p, comments: (p.comments || []).filter((c: any) => (c._id || c.id) !== commentId) };
+                                                                            }));
+                                                                        }}
+                                                                    />
+                                                                </Suspense>
                                                             </div>
                                                         )}
                                                     </div>
@@ -643,16 +668,20 @@ const DevoteeWallPage: React.FC = () => {
                                                                     <img
                                                                         src={user.avatar}
                                                                         alt={post.userName}
+                                                                        loading="lazy"
+                                                                        decoding="async"
                                                                         className="w-full h-full object-cover"
                                                                     />
                                                                 ) : (user?._id === post.userId || post.isLocal) && (localStorage.getItem("user.profileImage") && localStorage.getItem("user.profileImage") !== "" && localStorage.getItem("user.profileImage") !== "DELETED") ? (
                                                                     <img
                                                                         src={localStorage.getItem("user.profileImage") || ""}
                                                                         alt={post.userName}
+                                                                        loading="lazy"
+                                                                        decoding="async"
                                                                         className="w-full h-full object-cover"
                                                                     />
                                                                 ) : (post.userAvatar && post.userAvatar.trim() !== "" && post.userAvatar !== "DELETED") ? (
-                                                                    <img src={post.userAvatar} alt={post.userName} className="w-full h-full object-cover" />
+                                                                    <img src={post.userAvatar} alt={post.userName} loading="lazy" decoding="async" className="w-full h-full object-cover" />
                                                                 ) : (
                                                                     <span className="text-white text-lg font-bold uppercase" id={`avatar-initial-${post.id}`}>
                                                                         {post.userName ? post.userName.charAt(0) : "ॐ"}
@@ -712,7 +741,9 @@ const DevoteeWallPage: React.FC = () => {
                                                             <img
                                                                 src={post.image}
                                                                 alt={post.templeName}
-                                                                loading={posts.indexOf(post) < 2 ? "eager" : "lazy"}
+                                                                loading={postIndex < 2 ? "eager" : "lazy"}
+                                                                decoding="async"
+                                                                {...(postIndex === 0 ? { fetchpriority: "high" } : {})}
                                                                 className="w-full h-auto max-h-[500px] object-cover transition-transform duration-700 group-hover/image:scale-[1.02]"
                                                             />
                                                             <div className="absolute inset-0 bg-black/5 opacity-0 group-hover/image:opacity-100 transition-opacity" />
@@ -753,19 +784,21 @@ const DevoteeWallPage: React.FC = () => {
                                                         </div>
 
                                                         {expandedComments.has(post.id) && (
-                                                            <CommentSection
-                                                                postId={post.id}
-                                                                postOwnerId={post.userId}
-                                                                currentUserId={(user as any)?._id || (user as any)?.id || localStorage.getItem("temp_user_id") || null}
-                                                                initialComments={Array.isArray(post.comments) ? post.comments : []}
-                                                                onCommentAdded={(newComment) => handleCommentAdded(post.id, newComment)}
-                                                                onCommentDeleted={(commentId) => {
-                                                                    setPosts(prev => prev.map(p => {
-                                                                        if (p.id !== post.id) return p;
-                                                                        return { ...p, comments: (p.comments || []).filter((c: any) => (c._id || c.id) !== commentId) };
-                                                                    }));
-                                                                }}
-                                                            />
+                                                            <Suspense fallback={null}>
+                                                                <CommentSection
+                                                                    postId={post.id}
+                                                                    postOwnerId={post.userId}
+                                                                    currentUserId={(user as any)?._id || (user as any)?.id || localStorage.getItem("temp_user_id") || null}
+                                                                    initialComments={Array.isArray(post.comments) ? post.comments : []}
+                                                                    onCommentAdded={(newComment) => handleCommentAdded(post.id, newComment)}
+                                                                    onCommentDeleted={(commentId) => {
+                                                                        setPosts(prev => prev.map(p => {
+                                                                            if (p.id !== post.id) return p;
+                                                                            return { ...p, comments: (p.comments || []).filter((c: any) => (c._id || c.id) !== commentId) };
+                                                                        }));
+                                                                    }}
+                                                                />
+                                                            </Suspense>
                                                         )}
                                                     </div>
                                                 </Card>
@@ -827,32 +860,40 @@ const DevoteeWallPage: React.FC = () => {
             {activeShareId && (
                 <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm animate-in fade-in duration-300">
                     <div className="w-full max-w-md bg-white rounded-[32px] overflow-hidden shadow-2xl animate-in zoom-in-95 duration-200">
-                        <ShareWaveMenu
-                            postId={activeShareId}
-                            postTitle={posts.find(p => p.id === activeShareId)?.templeName || "Sacred Story"}
-                            onClose={() => setActiveShareId(null)}
-                        />
+                        <Suspense fallback={null}>
+                            <ShareWaveMenu
+                                postId={activeShareId}
+                                postTitle={posts.find(p => p.id === activeShareId)?.templeName || "Sacred Story"}
+                                onClose={() => setActiveShareId(null)}
+                            />
+                        </Suspense>
                     </div>
                 </div>
             )}
 
-            <UploadShortModal
-                isOpen={isShortModalOpen}
-                onClose={() => setIsShortModalOpen(false)}
-                onSuccess={() => loadAllPosts()}
-            />
+            {isShortModalOpen && (
+                <Suspense fallback={null}>
+                    <UploadShortModal
+                        isOpen={isShortModalOpen}
+                        onClose={() => setIsShortModalOpen(false)}
+                        onSuccess={() => loadAllPosts()}
+                    />
+                </Suspense>
+            )}
 
             {/* Shorts Pop-out Viewer */}
             {activePopOutIndex !== null && (
-                <ShortsViewer
-                    shorts={posts.filter(p => p.videoUrl || p.mediaType === 'video')}
-                    initialIndex={activePopOutIndex}
-                    onClose={() => setActivePopOutIndex(null)}
-                    currentUserId={(user as any)?._id || (user as any)?.id || localStorage.getItem("temp_user_id") || null}
-                    onEdit={handleEditStart}
-                    onDelete={(id) => setPostToDelete(id)}
-                    isEditing={!!postToEdit}
-                />
+                <Suspense fallback={null}>
+                    <ShortsViewer
+                        shorts={posts.filter(p => p.videoUrl || p.mediaType === 'video')}
+                        initialIndex={activePopOutIndex}
+                        onClose={() => setActivePopOutIndex(null)}
+                        currentUserId={(user as any)?._id || (user as any)?.id || localStorage.getItem("temp_user_id") || null}
+                        onEdit={handleEditStart}
+                        onDelete={(id) => setPostToDelete(id)}
+                        isEditing={!!postToEdit}
+                    />
+                </Suspense>
             )}
 
             {/* Edit Description Modal */}

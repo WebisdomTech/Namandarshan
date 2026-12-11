@@ -4,11 +4,11 @@
 // Fully hardcoded; the only client state is the ?form= booking modal, a Radix
 // dialog that renders nothing while closed.
 
-import { esc } from '../html';
-import { icon, sized } from '../icons';
-import { renderFooter, renderHeader } from '../shell';
-import { exploreByTopic, quickLinksSidebar, type KanwarQuickLink } from './kanwarShared';
-import type { RenderResult } from '../types';
+import { esc } from '../html.js';
+import { icon, sized } from '../icons.js';
+import { renderFooter, renderHeader } from '../shell.js';
+import { exploreByTopic, quickLinksSidebar, type KanwarQuickLink } from './kanwarShared.js';
+import type { RenderResult } from '../types.js';
 
 const CHECKLIST_ITEMS = [
   'Gangajal (holy water)',

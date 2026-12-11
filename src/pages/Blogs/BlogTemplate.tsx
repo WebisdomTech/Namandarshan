@@ -131,6 +131,8 @@ const BlogTemplate = () => {
                   ],
                   faqsVisible: Boolean(blog.faqs?.length),
                   faqs: blog.faqs || [],
+                  // Admin CMS JSON-LD; when valid it replaces the generated graph.
+                  manualSchema: blog.structuredData ?? null,
               }
             : null
     );
@@ -468,6 +470,12 @@ const BlogTemplate = () => {
                                         }
                                         .blog-content ul {
                                             list-style-type: disc;
+                                            padding-left: 1.5rem;
+                                            margin-bottom: 1.5rem;
+                                            color: #4A4A4F;
+                                        }
+                                        .blog-content ol {
+                                            list-style-type: decimal;
                                             padding-left: 1.5rem;
                                             margin-bottom: 1.5rem;
                                             color: #4A4A4F;

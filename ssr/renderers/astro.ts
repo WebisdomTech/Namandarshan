@@ -1,7 +1,10 @@
-import { esc } from '../html';
-import { container, layout } from '../components/layout';
-import { icon } from '../icons';
-import type { RenderResult } from '../types';
+import { esc } from '../html.js';
+import { container, layout } from '../components/layout.js';
+import { icon } from '../icons.js';
+import type { RenderResult } from '../types.js';
+import { ssrAsset } from '../assetManifest.js';
+
+const PANDITJI_IMAGE = ssrAsset('src/assets/panditji.webp');
 
 export const renderAstro = async (
   pathname: string,
@@ -64,7 +67,7 @@ export const renderAstro = async (
       </div>
       <div class="container mx-auto px-4 mb-16">
         <div class="relative rounded-3xl overflow-hidden h-[500px] md:h-[650px] shadow-xl max-w-6xl mx-auto">
-          <img src="/assets/panditji.jpg" alt="Astro Naman Sage" class="absolute inset-0 w-full h-full object-cover" />
+          <img src="${PANDITJI_IMAGE}" alt="Astro Naman Sage" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover" />
           <div class="absolute inset-0 bg-black/50 backdrop-blur-[2px]"></div>
           <div class="absolute inset-0 flex flex-col items-center justify-center text-center p-6 space-y-6">
             <h2 class="font-display text-5xl md:text-7xl font-bold text-white tracking-wide">

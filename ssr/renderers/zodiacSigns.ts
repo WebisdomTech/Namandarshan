@@ -10,12 +10,12 @@
 // markup: the finder's selected day/month and its `foundSign` result panel.
 // framer-motion nodes render their `initial`/`hidden` variant as inline style.
 
-import { attr, esc } from '../html';
-import { icon } from '../icons';
-import { renderFooter, renderHeader } from '../shell';
-import { renderShareGuide } from '../components/shareGuide';
-import type { RenderResult } from '../types';
-import { zodiacSigns } from '../../src/data/zodiacData';
+import { attr, esc } from '../html.js';
+import { icon } from '../icons.js';
+import { renderFooter, renderHeader } from '../shell.js';
+import { renderShareGuide } from '../components/shareGuide.js';
+import type { RenderResult } from '../types.js';
+import { zodiacSigns } from '../../src/data/zodiacData.js';
 
 interface ElementTheme {
   iconSvg: (cls: string) => string;

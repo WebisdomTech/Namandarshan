@@ -11,12 +11,12 @@
 // First-paint state reproduced here: the booking modal and the fullscreen image
 // viewer are both closed, and every HighlightExpandableText is collapsed.
 
-import { attr, esc, sanitizeRichTextSsr, stripHtmlToText } from '../html';
-import { icon } from '../icons';
-import { renderFooter, renderHeader } from '../shell';
-import { fetchApi } from '../data';
-import type { RenderResult } from '../types';
-import { ACCOMMODATIONS_TIMEOUT_MS, type AccommodationType } from './accommodationLanding';
+import { attr, esc, sanitizeRichTextSsr, stripHtmlToText } from '../html.js';
+import { icon } from '../icons.js';
+import { renderFooter, renderHeader } from '../shell.js';
+import { fetchApi } from '../data.js';
+import type { RenderResult } from '../types.js';
+import { ACCOMMODATIONS_TIMEOUT_MS, type AccommodationType } from './accommodationLanding.js';
 
 const LISTING_BASE: Record<AccommodationType, string> = {
   Hotel: '/yatra/hotels',

@@ -5,13 +5,13 @@
 // Now" button are rendered rather than the YouTube iframe.
 // An unknown slug returns null, leaving the client "Channel Not Found" view.
 
-import { attr, esc } from '../html';
-import { icon } from '../icons';
-import { renderFooter, renderHeader } from '../shell';
-import { renderShareGuide } from '../components/shareGuide';
-import { buttonClass } from '../ui';
-import type { RenderResult } from '../types';
-import { liveChannels } from '../../src/data/liveDarshanData';
+import { attr, esc } from '../html.js';
+import { icon } from '../icons.js';
+import { renderFooter, renderHeader } from '../shell.js';
+import { renderShareGuide } from '../components/shareGuide.js';
+import { buttonClass } from '../ui.js';
+import type { RenderResult } from '../types.js';
+import { liveChannels } from '../../src/data/liveDarshanData.js';
 
 const DEFAULT_WITNESS = [
   'Daily Rituals & Aarti',

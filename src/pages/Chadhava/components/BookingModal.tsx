@@ -21,6 +21,7 @@ import { useAuth } from "@/context/AuthContext";
 import { getLoginUrl } from "@/utils/authRouting";
 import { useFormAbandonmentTracker } from "@/hooks/useFormAbandonmentTracker";
 import { isValidPhoneNumber, isValidEmail, normalizeDevoteeEmail } from "@/utils/validation";
+import { getBookingAttributionPayload } from "@/utils/utm";
 
 interface BookingModalProps {
   isOpen: boolean;
@@ -133,6 +134,7 @@ const BookingModal = ({
         message: trimmedMessage,
         amount: selectedOffering?.price || 1500,
       },
+      ...getBookingAttributionPayload(),
     };
 
      localStorage.setItem("phoneNumber", formData.whatsapp);
@@ -170,6 +172,16 @@ const BookingModal = ({
 
         if (packageRes.ok) {
           const order = await packageRes.json();
+
+          if (chadhavaDetails.userDetails?.whatsapp) {
+            localStorage.setItem("phoneNumber", chadhavaDetails.userDetails.whatsapp);
+          }
+          if (chadhavaDetails.userDetails?.name) {
+            localStorage.setItem("devotee_name", chadhavaDetails.userDetails.name);
+          }
+          if (chadhavaDetails.userDetails?.email) {
+            localStorage.setItem("devotee_email", chadhavaDetails.userDetails.email);
+          }
 
           toast({
             title: "Offering Confirmed! 🙏",

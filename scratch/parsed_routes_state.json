@@ -1,0 +1,1613 @@
+[
+  {
+    "path": "/kanwar-yatra",
+    "elementStr": "<KanwarYatra />",
+    "targetComp": "KanwarYatra",
+    "isRedirect": false,
+    "importPath": "./pages/Yatra/Kanwar Yatra/KanwarYatra",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Yatra\\Kanwar Yatra\\KanwarYatra.tsx"
+  },
+  {
+    "path": "/kanwar-yatra-2026/routes",
+    "elementStr": "<KanwarYatraRoutes />",
+    "targetComp": "KanwarYatraRoutes",
+    "isRedirect": false,
+    "importPath": "./pages/Yatra/Kanwar Yatra/KanwarYatraRoutes",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Yatra\\Kanwar Yatra\\KanwarYatraRoutes.tsx"
+  },
+  {
+    "path": "/kanwar-yatra-2026/dates",
+    "elementStr": "<KanwarYatraDates />",
+    "targetComp": "KanwarYatraDates",
+    "isRedirect": false,
+    "importPath": "./pages/Yatra/Kanwar Yatra/KanwarYatraDates",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Yatra\\Kanwar Yatra\\KanwarYatraDates.tsx"
+  },
+  {
+    "path": "/kanwar-yatra-2026/samagri",
+    "elementStr": "<KanwarYatraSamagri />",
+    "targetComp": "KanwarYatraSamagri",
+    "isRedirect": false,
+    "importPath": "./pages/Yatra/Kanwar Yatra/KanwarYatraSamagri",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Yatra\\Kanwar Yatra\\KanwarYatraSamagri.tsx"
+  },
+  {
+    "path": "/kanwar-yatra-2026/at-home-jalabhishek",
+    "elementStr": "<AtHomeJalabhishek />",
+    "targetComp": "AtHomeJalabhishek",
+    "isRedirect": false,
+    "importPath": "./pages/Yatra/Kanwar Yatra/AtHomeJalabhishek",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Yatra\\Kanwar Yatra\\AtHomeJalabhishek.tsx"
+  },
+  {
+    "path": "/kanwar-yatra-2026/stays",
+    "elementStr": "<KanwarYatraStays />",
+    "targetComp": "KanwarYatraStays",
+    "isRedirect": false,
+    "importPath": "./pages/Yatra/Kanwar Yatra/KanwarYatraStays",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Yatra\\Kanwar Yatra\\KanwarYatraStays.tsx"
+  },
+  {
+    "path": "/kanwar-yatra-2026/stays/haridwar",
+    "elementStr": "<KanwarYatraStays initialCity=\"Haridwar\" />",
+    "targetComp": "KanwarYatraStays",
+    "isRedirect": false,
+    "importPath": "./pages/Yatra/Kanwar Yatra/KanwarYatraStays",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Yatra\\Kanwar Yatra\\KanwarYatraStays.tsx"
+  },
+  {
+    "path": "/kanwar-yatra-2026/stays/deoghar",
+    "elementStr": "<KanwarYatraStays initialCity=\"Deoghar\" />",
+    "targetComp": "KanwarYatraStays",
+    "isRedirect": false,
+    "importPath": "./pages/Yatra/Kanwar Yatra/KanwarYatraStays",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Yatra\\Kanwar Yatra\\KanwarYatraStays.tsx"
+  },
+  {
+    "path": "/kanwar-yatra-2026/stays/city/:city",
+    "elementStr": "<KanwarYatraStays />",
+    "targetComp": "KanwarYatraStays",
+    "isRedirect": false,
+    "importPath": "./pages/Yatra/Kanwar Yatra/KanwarYatraStays",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Yatra\\Kanwar Yatra\\KanwarYatraStays.tsx"
+  },
+  {
+    "path": "/kanwar-yatra-2026/stays/:slug",
+    "elementStr": "<KanwarYatraStayDetails />",
+    "targetComp": "KanwarYatraStayDetails",
+    "isRedirect": false,
+    "importPath": "./pages/Yatra/Kanwar Yatra/KanwarYatraStayDetails",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Yatra\\Kanwar Yatra\\KanwarYatraStayDetails.tsx"
+  },
+  {
+    "path": "/",
+    "elementStr": "<Index />",
+    "targetComp": "Index",
+    "isRedirect": false,
+    "importPath": "./pages/Index",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Index\\index.tsx"
+  },
+  {
+    "path": "/diwali-puja",
+    "elementStr": "<Navigate to=\"/puja/diwali-lakshmi-puja\" replace />",
+    "targetComp": "Navigate",
+    "isRedirect": true,
+    "fullPath": null
+  },
+  {
+    "path": "/diwali-lakshmi-puja",
+    "elementStr": "<Navigate to=\"/puja/diwali-lakshmi-puja\" replace />",
+    "targetComp": "Navigate",
+    "isRedirect": true,
+    "fullPath": null
+  },
+  {
+    "path": "/diwali-puja-for-nri",
+    "elementStr": "<Navigate to=\"/puja/diwali-puja-nri\" replace />",
+    "targetComp": "Navigate",
+    "isRedirect": true,
+    "fullPath": null
+  },
+  {
+    "path": "/diwali-puja-nri",
+    "elementStr": "<Navigate to=\"/puja/diwali-puja-nri\" replace />",
+    "targetComp": "Navigate",
+    "isRedirect": true,
+    "fullPath": null
+  },
+  {
+    "path": "/namandarshan-app",
+    "elementStr": "<EarlyAccess />",
+    "targetComp": "EarlyAccess",
+    "isRedirect": false,
+    "importPath": "./pages/EarlyAccess",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\EarlyAccess\\index.tsx"
+  },
+  {
+    "path": "/app-early-access",
+    "elementStr": "<Navigate to=\"/namandarshan-app\" replace />",
+    "targetComp": "Navigate",
+    "isRedirect": true,
+    "fullPath": null
+  },
+  {
+    "path": "/exclusive-temple-darshan-packeges",
+    "elementStr": "<ExclusivePackages />",
+    "targetComp": "ExclusivePackages",
+    "isRedirect": false,
+    "importPath": "./pages/ExclusivePackages",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\ExclusivePackages.tsx"
+  },
+  {
+    "path": "/referral",
+    "elementStr": "<Referral />",
+    "targetComp": "Referral",
+    "isRedirect": false,
+    "importPath": "./pages/Referral",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Referral.tsx"
+  },
+  {
+    "path": "/termsandconditionprasadam",
+    "elementStr": "<TermsConditionsPrasadam />",
+    "targetComp": "TermsConditionsPrasadam",
+    "isRedirect": false,
+    "importPath": "./pages/Prasadam/components/Terms&ConditonsPrasadam",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Prasadam\\components\\Terms&ConditonsPrasadam.tsx"
+  },
+  {
+    "path": "/ai-yatra-planner",
+    "elementStr": "<AiYatraPlanner />",
+    "targetComp": "AiYatraPlanner",
+    "isRedirect": false,
+    "importPath": "./pages/AiYatraPlanner",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\AiYatraPlanner\\index.tsx"
+  },
+  {
+    "path": "/daily-aarti",
+    "elementStr": "<DailyAarti />",
+    "targetComp": "DailyAarti",
+    "isRedirect": false,
+    "importPath": "./pages/DailyAarti",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\DailyAarti\\index.tsx"
+  },
+  {
+    "path": "/aaj-ki-tithi",
+    "elementStr": "<HinduCalendar />",
+    "targetComp": "HinduCalendar",
+    "isRedirect": false,
+    "importPath": "./pages/HinduCalendar",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\HinduCalendar\\index.tsx"
+  },
+  {
+    "path": "/hindu-calendar",
+    "elementStr": "<HinduCalendar />",
+    "targetComp": "HinduCalendar",
+    "isRedirect": false,
+    "importPath": "./pages/HinduCalendar",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\HinduCalendar\\index.tsx"
+  },
+  {
+    "path": "/naman-calendar",
+    "elementStr": "<HinduCalendar />",
+    "targetComp": "HinduCalendar",
+    "isRedirect": false,
+    "importPath": "./pages/HinduCalendar",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\HinduCalendar\\index.tsx"
+  },
+  {
+    "path": "/ai-kundali",
+    "elementStr": "<AiKundali />",
+    "targetComp": "AiKundali",
+    "isRedirect": false,
+    "importPath": "./pages/AiKundali",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\AiKundali\\index.tsx"
+  },
+  {
+    "path": "/ai-kundli",
+    "elementStr": "<AiKundali />",
+    "targetComp": "AiKundali",
+    "isRedirect": false,
+    "importPath": "./pages/AiKundali",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\AiKundali\\index.tsx"
+  },
+  {
+    "path": "/AIkundali",
+    "elementStr": "<AiKundali />",
+    "targetComp": "AiKundali",
+    "isRedirect": false,
+    "importPath": "./pages/AiKundali",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\AiKundali\\index.tsx"
+  },
+  {
+    "path": "/ai-kundali/report",
+    "elementStr": "<KundaliReport />",
+    "targetComp": "KundaliReport",
+    "isRedirect": false,
+    "importPath": "./pages/AiKundali/KundaliReport",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\AiKundali\\KundaliReport.tsx"
+  },
+  {
+    "path": "/yatra",
+    "elementStr": "<Yatra />",
+    "targetComp": "Yatra",
+    "isRedirect": false,
+    "importPath": "./pages/Yatra",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Yatra\\index.tsx"
+  },
+  {
+    "path": "/shirdi-yatra",
+    "elementStr": "<ShirdiYatra />",
+    "targetComp": "ShirdiYatra",
+    "isRedirect": false,
+    "importPath": "./pages/Yatra/ShirdiYatra",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Yatra\\ShirdiYatra.tsx"
+  },
+  {
+    "path": "/char-dham-yatra",
+    "elementStr": "<CharDhamYatra />",
+    "targetComp": "CharDhamYatra",
+    "isRedirect": false,
+    "importPath": "./pages/Yatra/CharDhamYatra",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Yatra\\CharDhamYatra.tsx"
+  },
+  {
+    "path": "/kedarnath-yatra",
+    "elementStr": "<KedarnathYatra />",
+    "targetComp": "KedarnathYatra",
+    "isRedirect": false,
+    "importPath": "./pages/Yatra/KedarnathYatra",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Yatra\\KedarnathYatra.tsx"
+  },
+  {
+    "path": "/ayodhya-yatra",
+    "elementStr": "<AyodhyaYatra />",
+    "targetComp": "AyodhyaYatra",
+    "isRedirect": false,
+    "importPath": "./pages/Yatra/AyodhyaYatra",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Yatra\\AyodhyaYatra.tsx"
+  },
+  {
+    "path": "/vrindavan-yatra",
+    "elementStr": "<VrindavanYatra />",
+    "targetComp": "VrindavanYatra",
+    "isRedirect": false,
+    "importPath": "./pages/Yatra/VrindavanYatra",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Yatra\\VrindavanYatra.tsx"
+  },
+  {
+    "path": "/jagannath-yatra",
+    "elementStr": "<JagannathYatra />",
+    "targetComp": "JagannathYatra",
+    "isRedirect": false,
+    "importPath": "./pages/Yatra/JagannathYatra",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Yatra\\JagannathYatra.tsx"
+  },
+  {
+    "path": "/char-dham-yatra-helicopter-dehradun",
+    "elementStr": "<HelicopterCharDham />",
+    "targetComp": "HelicopterCharDham",
+    "isRedirect": false,
+    "importPath": "./pages/Yatra/HelicopterCharDham",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Yatra\\HelicopterCharDham.tsx"
+  },
+  {
+    "path": "/booking",
+    "elementStr": "<BookNowPage />",
+    "targetComp": "BookNowPage",
+    "isRedirect": false,
+    "importPath": "./pages/BookNow",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\BookNow\\index.tsx"
+  },
+  {
+    "path": "/temples",
+    "elementStr": "<Temples />",
+    "targetComp": "Temples",
+    "isRedirect": false,
+    "importPath": "./pages/Temples",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Temples\\index.tsx"
+  },
+  {
+    "path": "/temples/:slug",
+    "elementStr": "<TempleDetails />",
+    "targetComp": "TempleDetails",
+    "isRedirect": false,
+    "importPath": "./pages/Temples/TempleDetails",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Temples\\TempleDetails.tsx"
+  },
+  {
+    "path": "/suggest-temple",
+    "elementStr": "<SuggestTemple />",
+    "targetComp": "SuggestTemple",
+    "isRedirect": false,
+    "importPath": "./pages/Temples/SuggestTemple",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Temples\\SuggestTemple.tsx"
+  },
+  {
+    "path": "/temples/new",
+    "elementStr": "<NewTemplesPage />",
+    "targetComp": "NewTemplesPage",
+    "isRedirect": false,
+    "importPath": "./pages/Temples/NewTemplesPage",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Temples\\NewTemplesPage.tsx"
+  },
+  {
+    "path": "/devotee-wall",
+    "elementStr": "<DevoteeWallPage />",
+    "targetComp": "DevoteeWallPage",
+    "isRedirect": false,
+    "importPath": "./pages/DevoteeWall/DevoteeWallPage",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\DevoteeWall\\DevoteeWallPage.tsx"
+  },
+  {
+    "path": "/profile",
+    "elementStr": "<ProfilePage />",
+    "targetComp": "ProfilePage",
+    "isRedirect": false,
+    "importPath": "./pages/DevoteeWall/ProfilePage",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\DevoteeWall\\ProfilePage.tsx"
+  },
+  {
+    "path": "/volunteer",
+    "elementStr": "<VolunteerPage />",
+    "targetComp": "VolunteerPage",
+    "isRedirect": false,
+    "importPath": "./pages/Volunteers/VoluenteerPage",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Volunteers\\VoluenteerPage.tsx"
+  },
+  {
+    "path": "/darshan",
+    "elementStr": "<Darshan />",
+    "targetComp": "Darshan",
+    "isRedirect": false,
+    "importPath": "./pages/Darshan",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Darshan\\index.tsx"
+  },
+  {
+    "path": "/darshan/:slug",
+    "elementStr": "<DarshanBookingPage />",
+    "targetComp": "DarshanBookingPage",
+    "isRedirect": false,
+    "importPath": "./pages/Darshan/DarshanBookingPage",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Darshan\\DarshanBookingPage.tsx"
+  },
+  {
+    "path": "/nested",
+    "elementStr": "<DarshanNestedLayout />",
+    "targetComp": "DarshanNestedLayout",
+    "isRedirect": false,
+    "importPath": "./pages/Darshan/NestedDarshan/DarshanNestedLayout",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Darshan\\NestedDarshan\\DarshanNestedLayout.tsx"
+  },
+  {
+    "path": "temple",
+    "elementStr": "<TempleSection />",
+    "targetComp": "TempleSection",
+    "isRedirect": false,
+    "importPath": "./pages/Darshan/NestedDarshan/sections/TempleSection",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Darshan\\NestedDarshan\\sections\\TempleSection.tsx"
+  },
+  {
+    "path": "darshan",
+    "elementStr": "<DarshanSection />",
+    "targetComp": "DarshanSection",
+    "isRedirect": false,
+    "importPath": "./pages/Darshan/NestedDarshan/sections/DarshanSection",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Darshan\\NestedDarshan\\sections\\DarshanSection.tsx"
+  },
+  {
+    "path": "puja",
+    "elementStr": "<PujaSection />",
+    "targetComp": "PujaSection",
+    "isRedirect": false,
+    "importPath": "./pages/Darshan/NestedDarshan/sections/PujaSection",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Darshan\\NestedDarshan\\sections\\PujaSection.tsx"
+  },
+  {
+    "path": "chadwa",
+    "elementStr": "<ChadhavaSection />",
+    "targetComp": "ChadhavaSection",
+    "isRedirect": false,
+    "importPath": "./pages/Darshan/NestedDarshan/sections/ChadhavaSection",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Darshan\\NestedDarshan\\sections\\ChadhavaSection.tsx"
+  },
+  {
+    "path": "prasadam",
+    "elementStr": "<PrasadamSection />",
+    "targetComp": "PrasadamSection",
+    "isRedirect": false,
+    "importPath": "./pages/Darshan/NestedDarshan/sections/PrasadamSection",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Darshan\\NestedDarshan\\sections\\PrasadamSection.tsx"
+  },
+  {
+    "path": "/media/aarti",
+    "elementStr": "<Navigate to=\"/bhajan-aarti\" replace />",
+    "targetComp": "Navigate",
+    "isRedirect": true,
+    "fullPath": null
+  },
+  {
+    "path": "/media/aarti/:slug",
+    "elementStr": "<ParamsRedirect targetPattern=\"/bhajan-aarti/:slug\" />",
+    "targetComp": "ParamsRedirect",
+    "isRedirect": true,
+    "fullPath": null
+  },
+  {
+    "path": "/bhajan-aarti",
+    "elementStr": "<Arti />",
+    "targetComp": "Arti",
+    "isRedirect": false,
+    "importPath": "./pages/Arti",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Arti\\index.tsx"
+  },
+  {
+    "path": "/bhajan-aarti/:slug",
+    "elementStr": "<AartiDetails />",
+    "targetComp": "AartiDetails",
+    "isRedirect": false,
+    "importPath": "./pages/Arti/ArtiDetails",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Arti\\ArtiDetails.tsx"
+  },
+  {
+    "path": "/puja",
+    "elementStr": "<Puja />",
+    "targetComp": "Puja",
+    "isRedirect": false,
+    "importPath": "./pages/Puja",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Puja\\index.tsx"
+  },
+  {
+    "path": "/puja/diwali-lakshmi-puja",
+    "elementStr": "<DiwaliPujaIndia />",
+    "targetComp": "DiwaliPujaIndia",
+    "isRedirect": false,
+    "importPath": "./pages/DiwaliPuja/DiwaliPujaIndia",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\DiwaliPuja\\DiwaliPujaIndia.tsx"
+  },
+  {
+    "path": "/puja/diwali-puja-nri",
+    "elementStr": "<DiwaliPujaNRI />",
+    "targetComp": "DiwaliPujaNRI",
+    "isRedirect": false,
+    "importPath": "./pages/DiwaliPuja/DiwaliPujaNRI",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\DiwaliPuja\\DiwaliPujaNRI.tsx"
+  },
+  {
+    "path": "/puja/diwali-puja",
+    "elementStr": "<Navigate to=\"/puja/diwali-lakshmi-puja\" replace />",
+    "targetComp": "Navigate",
+    "isRedirect": true,
+    "fullPath": null
+  },
+  {
+    "path": "/puja/diwali-puja-for-nri",
+    "elementStr": "<Navigate to=\"/puja/diwali-puja-nri\" replace />",
+    "targetComp": "Navigate",
+    "isRedirect": true,
+    "fullPath": null
+  },
+  {
+    "path": "/puja/36",
+    "elementStr": "<Navigate to=\"/puja/shikharji-moksha-kalyanak-puja-online\" replace />",
+    "targetComp": "Navigate",
+    "isRedirect": true,
+    "fullPath": null
+  },
+  {
+    "path": "/puja/:slug",
+    "elementStr": "<PujaDetails />",
+    "targetComp": "PujaDetails",
+    "isRedirect": false,
+    "importPath": "./pages/Puja/PujaDetails",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Puja\\PujaDetails.tsx"
+  },
+  {
+    "path": "/puja/booking",
+    "elementStr": "<PujaBooking />",
+    "targetComp": "PujaBooking",
+    "isRedirect": false,
+    "importPath": "./pages/Puja/PujaBooking",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Puja\\PujaBooking.tsx"
+  },
+  {
+    "path": "/prasadam",
+    "elementStr": "<Prasadam />",
+    "targetComp": "Prasadam",
+    "isRedirect": false,
+    "importPath": "./pages/Prasadam",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Prasadam\\index.tsx"
+  },
+  {
+    "path": "/prasadam/73",
+    "elementStr": "<Navigate to=\"/prasadam/shree-ji-mahaprabhu-prasad-from-dwarkadhish-temple\" replace />",
+    "targetComp": "Navigate",
+    "isRedirect": true,
+    "fullPath": null
+  },
+  {
+    "path": "/prasadam/:slug",
+    "elementStr": "<PrasadamDetails />",
+    "targetComp": "PrasadamDetails",
+    "isRedirect": false,
+    "importPath": "./pages/Prasadam/PrasadamDetails",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Prasadam\\PrasadamDetails.tsx"
+  },
+  {
+    "path": "/product",
+    "elementStr": "<ProductListing />",
+    "targetComp": "ProductListing",
+    "isRedirect": false,
+    "importPath": "./pages/Product",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Product\\index.tsx"
+  },
+  {
+    "path": "/product/:slug",
+    "elementStr": "<ProductDetails />",
+    "targetComp": "ProductDetails",
+    "isRedirect": false,
+    "importPath": "./pages/Product/ProductDetails",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Product\\ProductDetails.tsx"
+  },
+  {
+    "path": "/cart",
+    "elementStr": "<Cart />",
+    "targetComp": "Cart",
+    "isRedirect": false,
+    "importPath": "./pages/Cart",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Cart\\index.tsx"
+  },
+  {
+    "path": "/checkout",
+    "elementStr": "<Checkout />",
+    "targetComp": "Checkout",
+    "isRedirect": false,
+    "importPath": "./pages/Checkout",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Checkout\\index.tsx"
+  },
+  {
+    "path": "/order-confirmation",
+    "elementStr": "<OrderConfirmation />",
+    "targetComp": "OrderConfirmation",
+    "isRedirect": false,
+    "importPath": "./pages/OrderConfirmation",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\OrderConfirmation\\index.tsx"
+  },
+  {
+    "path": "/occasions",
+    "elementStr": "<Occasions />",
+    "targetComp": "Occasions",
+    "isRedirect": false,
+    "importPath": "./pages/Occasions",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Occasions\\index.tsx"
+  },
+  {
+    "path": "/occasions/:slug",
+    "elementStr": "<OccasionDetail />",
+    "targetComp": "OccasionDetail",
+    "isRedirect": false,
+    "importPath": "./pages/Occasions/OccasionDetail",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Occasions\\OccasionDetail.tsx"
+  },
+  {
+    "path": "/occasion",
+    "elementStr": "<Navigate to=\"/occasions\" replace />",
+    "targetComp": "Navigate",
+    "isRedirect": true,
+    "fullPath": null
+  },
+  {
+    "path": "/occasion/:slug",
+    "elementStr": "<OccasionDetail />",
+    "targetComp": "OccasionDetail",
+    "isRedirect": false,
+    "importPath": "./pages/Occasions/OccasionDetail",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Occasions\\OccasionDetail.tsx"
+  },
+  {
+    "path": "/festivals",
+    "elementStr": "<Occasions />",
+    "targetComp": "Occasions",
+    "isRedirect": false,
+    "importPath": "./pages/Occasions",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Occasions\\index.tsx"
+  },
+  {
+    "path": "/festivals/:slug",
+    "elementStr": "<OccasionDetail />",
+    "targetComp": "OccasionDetail",
+    "isRedirect": false,
+    "importPath": "./pages/Occasions/OccasionDetail",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Occasions\\OccasionDetail.tsx"
+  },
+  {
+    "path": "/chadhava",
+    "elementStr": "<Chadhava />",
+    "targetComp": "Chadhava",
+    "isRedirect": false,
+    "importPath": "./pages/Chadhava",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Chadhava\\index.tsx"
+  },
+  {
+    "path": "/chadhava/36",
+    "elementStr": "<Navigate to=\"/chadhava/Maha-Swarnakarshana-Bhairavar-Homam-&-Dhanakarshana-Puja\" replace />",
+    "targetComp": "Navigate",
+    "isRedirect": true,
+    "fullPath": null
+  },
+  {
+    "path": "/chadhava/:slug",
+    "elementStr": "<ChadhavaDetails />",
+    "targetComp": "ChadhavaDetails",
+    "isRedirect": false,
+    "importPath": "./pages/Chadhava/ChadhavaDetails",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Chadhava\\ChadhavaDetails.tsx"
+  },
+  {
+    "path": "/accommodation/dharamshala/:temple_name/:dharamshala_name",
+    "elementStr": "<ParamsRedirect targetPattern=\"/yatra/dharamshalas/:temple_name/:dharamshala_name\" />",
+    "targetComp": "ParamsRedirect",
+    "isRedirect": true,
+    "fullPath": null
+  },
+  {
+    "path": "/yatra/dharamshalas/:temple_name/:dharamshala_name",
+    "elementStr": "<AccommodationDetails />",
+    "targetComp": "AccommodationDetails",
+    "isRedirect": false,
+    "importPath": "./pages/Accommodation/AccommodationDetails",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Accommodation\\AccommodationDetails.tsx"
+  },
+  {
+    "path": "/accommodation/hotel/:temple_name/:dharamshala_name",
+    "elementStr": "<ParamsRedirect targetPattern=\"/yatra/hotels/:temple_name/:dharamshala_name\" />",
+    "targetComp": "ParamsRedirect",
+    "isRedirect": true,
+    "fullPath": null
+  },
+  {
+    "path": "/yatra/hotels/:temple_name/:dharamshala_name",
+    "elementStr": "<AccommodationDetails />",
+    "targetComp": "AccommodationDetails",
+    "isRedirect": false,
+    "importPath": "./pages/Accommodation/AccommodationDetails",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Accommodation\\AccommodationDetails.tsx"
+  },
+  {
+    "path": "/accommodation/ashram/:temple_name/:dharamshala_name",
+    "elementStr": "<ParamsRedirect targetPattern=\"/yatra/ashrams/:temple_name/:dharamshala_name\" />",
+    "targetComp": "ParamsRedirect",
+    "isRedirect": true,
+    "fullPath": null
+  },
+  {
+    "path": "/yatra/ashrams/:temple_name/:dharamshala_name",
+    "elementStr": "<AccommodationDetails />",
+    "targetComp": "AccommodationDetails",
+    "isRedirect": false,
+    "importPath": "./pages/Accommodation/AccommodationDetails",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Accommodation\\AccommodationDetails.tsx"
+  },
+  {
+    "path": "/accommodation/:category/detail/:dharamshala_name",
+    "elementStr": "<AccommodationDetails />",
+    "targetComp": "AccommodationDetails",
+    "isRedirect": false,
+    "importPath": "./pages/Accommodation/AccommodationDetails",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Accommodation\\AccommodationDetails.tsx"
+  },
+  {
+    "path": "/accommodation/hotel/detail/:dharamshala_name",
+    "elementStr": "<ParamsRedirect targetPattern=\"/yatra/hotels/detail/:dharamshala_name\" />",
+    "targetComp": "ParamsRedirect",
+    "isRedirect": true,
+    "fullPath": null
+  },
+  {
+    "path": "/yatra/hotels/detail/:dharamshala_name",
+    "elementStr": "<AccommodationDetails />",
+    "targetComp": "AccommodationDetails",
+    "isRedirect": false,
+    "importPath": "./pages/Accommodation/AccommodationDetails",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Accommodation\\AccommodationDetails.tsx"
+  },
+  {
+    "path": "/accommodation/ashram/detail/:dharamshala_name",
+    "elementStr": "<ParamsRedirect targetPattern=\"/yatra/ashrams/detail/:dharamshala_name\" />",
+    "targetComp": "ParamsRedirect",
+    "isRedirect": true,
+    "fullPath": null
+  },
+  {
+    "path": "/yatra/ashrams/detail/:dharamshala_name",
+    "elementStr": "<AccommodationDetails />",
+    "targetComp": "AccommodationDetails",
+    "isRedirect": false,
+    "importPath": "./pages/Accommodation/AccommodationDetails",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Accommodation\\AccommodationDetails.tsx"
+  },
+  {
+    "path": "/accommodation/dharamshala/detail/:dharamshala_name",
+    "elementStr": "<ParamsRedirect targetPattern=\"/yatra/dharamshalas/detail/:dharamshala_name\" />",
+    "targetComp": "ParamsRedirect",
+    "isRedirect": true,
+    "fullPath": null
+  },
+  {
+    "path": "/yatra/dharamshalas/detail/:dharamshala_name",
+    "elementStr": "<AccommodationDetails />",
+    "targetComp": "AccommodationDetails",
+    "isRedirect": false,
+    "importPath": "./pages/Accommodation/AccommodationDetails",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Accommodation\\AccommodationDetails.tsx"
+  },
+  {
+    "path": "/accommodation/dharamshala/:slug",
+    "elementStr": "<ParamsRedirect targetPattern=\"/yatra/dharamshalas/:slug\" />",
+    "targetComp": "ParamsRedirect",
+    "isRedirect": true,
+    "fullPath": null
+  },
+  {
+    "path": "/yatra/dharamshalas/:slug",
+    "elementStr": "<Accommodation />",
+    "targetComp": "Accommodation",
+    "isRedirect": false,
+    "importPath": "./pages/Accommodation",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Accommodation\\index.tsx"
+  },
+  {
+    "path": "/accommodation/hotel/:slug",
+    "elementStr": "<ParamsRedirect targetPattern=\"/yatra/hotels/:slug\" />",
+    "targetComp": "ParamsRedirect",
+    "isRedirect": true,
+    "fullPath": null
+  },
+  {
+    "path": "/yatra/hotels/:slug",
+    "elementStr": "<Accommodation />",
+    "targetComp": "Accommodation",
+    "isRedirect": false,
+    "importPath": "./pages/Accommodation",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Accommodation\\index.tsx"
+  },
+  {
+    "path": "/accommodation/ashram/:slug",
+    "elementStr": "<ParamsRedirect targetPattern=\"/yatra/ashrams/:slug\" />",
+    "targetComp": "ParamsRedirect",
+    "isRedirect": true,
+    "fullPath": null
+  },
+  {
+    "path": "/yatra/ashrams/:slug",
+    "elementStr": "<Accommodation />",
+    "targetComp": "Accommodation",
+    "isRedirect": false,
+    "importPath": "./pages/Accommodation",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Accommodation\\index.tsx"
+  },
+  {
+    "path": "/accommodation/dharamshala",
+    "elementStr": "<Navigate to=\"/yatra/dharamshalas\" replace />",
+    "targetComp": "Navigate",
+    "isRedirect": true,
+    "fullPath": null
+  },
+  {
+    "path": "/yatra/dharamshalas",
+    "elementStr": "<AccommodationLanding />",
+    "targetComp": "AccommodationLanding",
+    "isRedirect": false,
+    "importPath": "./pages/Accommodation/AccommodationLanding",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Accommodation\\AccommodationLanding.tsx"
+  },
+  {
+    "path": "/accommodation/hotel",
+    "elementStr": "<Navigate to=\"/yatra/hotels\" replace />",
+    "targetComp": "Navigate",
+    "isRedirect": true,
+    "fullPath": null
+  },
+  {
+    "path": "/yatra/hotels",
+    "elementStr": "<AccommodationLanding />",
+    "targetComp": "AccommodationLanding",
+    "isRedirect": false,
+    "importPath": "./pages/Accommodation/AccommodationLanding",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Accommodation\\AccommodationLanding.tsx"
+  },
+  {
+    "path": "/accommodation/ashram",
+    "elementStr": "<Navigate to=\"/yatra/ashrams\" replace />",
+    "targetComp": "Navigate",
+    "isRedirect": true,
+    "fullPath": null
+  },
+  {
+    "path": "/yatra/ashrams",
+    "elementStr": "<AccommodationLanding />",
+    "targetComp": "AccommodationLanding",
+    "isRedirect": false,
+    "importPath": "./pages/Accommodation/AccommodationLanding",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Accommodation\\AccommodationLanding.tsx"
+  },
+  {
+    "path": "/accommodation",
+    "elementStr": "<Navigate to=\"/yatra/dharamshalas\" replace />",
+    "targetComp": "Navigate",
+    "isRedirect": true,
+    "fullPath": null
+  },
+  {
+    "path": "/dharamshala",
+    "elementStr": "<Navigate to=\"/yatra/dharamshalas\" replace />",
+    "targetComp": "Navigate",
+    "isRedirect": true,
+    "fullPath": null
+  },
+  {
+    "path": "/astro-naman",
+    "elementStr": "<Astro />",
+    "targetComp": "Astro",
+    "isRedirect": false,
+    "importPath": "./pages/Astro",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Astro\\index.tsx"
+  },
+  {
+    "path": "/astro-call",
+    "elementStr": "<AstroCall />",
+    "targetComp": "AstroCall",
+    "isRedirect": false,
+    "importPath": "./pages/AstroCall",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\AstroCall\\index.tsx"
+  },
+  {
+    "path": "/astro-chat",
+    "elementStr": "<AstroChat />",
+    "targetComp": "AstroChat",
+    "isRedirect": false,
+    "importPath": "./pages/AstroChat",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\AstroChat\\index.tsx"
+  },
+  {
+    "path": "/devotee-dashboard",
+    "elementStr": "<DevoteeDashboard />",
+    "targetComp": "DevoteeDashboard",
+    "isRedirect": false,
+    "importPath": "./pages/DevoteeDashboard",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\DevoteeDashboard\\index.tsx"
+  },
+  {
+    "path": "/pandit-dashboard",
+    "elementStr": "<PanditDashboard />",
+    "targetComp": "PanditDashboard",
+    "isRedirect": false,
+    "importPath": "./pages/PanditDashboard",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\PanditDashboard\\index.tsx"
+  },
+  {
+    "path": "/wallet",
+    "elementStr": "<Wallet />",
+    "targetComp": "Wallet",
+    "isRedirect": false,
+    "importPath": "./pages/Wallet",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Wallet\\index.tsx"
+  },
+  {
+    "path": "/pandit-portal",
+    "elementStr": "<Navigate to=\"/login?mode=login&role=pandit&redirect=%2Fpandit-dashboard\" replace />",
+    "targetComp": "Navigate",
+    "isRedirect": true,
+    "fullPath": null
+  },
+  {
+    "path": "/pandit-portal/login",
+    "elementStr": "<Navigate to=\"/login?mode=login&role=pandit&redirect=%2Fpandit-dashboard\" replace />",
+    "targetComp": "Navigate",
+    "isRedirect": true,
+    "fullPath": null
+  },
+  {
+    "path": "/astro/:tab?",
+    "elementStr": "<VedicConsultants />",
+    "targetComp": "VedicConsultants",
+    "isRedirect": false,
+    "importPath": "./pages/Astro/VedicConsultants",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Astro\\VedicConsultants.tsx"
+  },
+  {
+    "path": "/vedic-consultants",
+    "elementStr": "<VedicConsultants />",
+    "targetComp": "VedicConsultants",
+    "isRedirect": false,
+    "importPath": "./pages/Astro/VedicConsultants",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Astro\\VedicConsultants.tsx"
+  },
+  {
+    "path": "/thank-you",
+    "elementStr": "<ThankYou />",
+    "targetComp": "ThankYou",
+    "isRedirect": false,
+    "importPath": "./pages/ThankYou",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\ThankYou.tsx"
+  },
+  {
+    "path": "/live-darshan",
+    "elementStr": "<LiveDarshan />",
+    "targetComp": "LiveDarshan",
+    "isRedirect": false,
+    "importPath": "./pages/LiveDarshan",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\LiveDarshan\\index.tsx"
+  },
+  {
+    "path": "/live-darshan/:slug",
+    "elementStr": "<LiveDarshanDetail />",
+    "targetComp": "LiveDarshanDetail",
+    "isRedirect": false,
+    "importPath": "./pages/LiveDarshan/LiveDarshanDetail",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\LiveDarshan\\LiveDarshanDetail.tsx"
+  },
+  {
+    "path": "/my-trips",
+    "elementStr": "<MyTrips />",
+    "targetComp": "MyTrips",
+    "isRedirect": false,
+    "importPath": "./pages/MyTrips",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\MyTrips\\index.tsx"
+  },
+  {
+    "path": "/login",
+    "elementStr": "<Login />",
+    "targetComp": "Login",
+    "isRedirect": false,
+    "importPath": "./pages/Login",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Login\\index.tsx"
+  },
+  {
+    "path": "/reset-password/:token",
+    "elementStr": "<ResetPassword />",
+    "targetComp": "ResetPassword",
+    "isRedirect": false,
+    "importPath": "./pages/Login/ResetPassword",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Login\\ResetPassword.tsx"
+  },
+  {
+    "path": "/blogs",
+    "elementStr": "<Blogs />",
+    "targetComp": "Blogs",
+    "isRedirect": false,
+    "importPath": "./pages/Blogs",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Blogs\\index.tsx"
+  },
+  {
+    "path": "/blog",
+    "elementStr": "<Blogs />",
+    "targetComp": "Blogs",
+    "isRedirect": false,
+    "importPath": "./pages/Blogs",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Blogs\\index.tsx"
+  },
+  {
+    "path": "/consultation",
+    "elementStr": "<Consultation />",
+    "targetComp": "Consultation",
+    "isRedirect": false,
+    "importPath": "./pages/Consultation/Consultation",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Consultation\\Consultation.tsx"
+  },
+  {
+    "path": "/blog/shirdi-yatra",
+    "elementStr": "<ShirdiYatra />",
+    "targetComp": "ShirdiYatra",
+    "isRedirect": false,
+    "importPath": "./pages/Yatra/ShirdiYatra",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Yatra\\ShirdiYatra.tsx"
+  },
+  {
+    "path": "/blogs/legend-of-kedarnath",
+    "elementStr": "<KedarnathLegend />",
+    "targetComp": "KedarnathLegend",
+    "isRedirect": false,
+    "importPath": "./pages/Blogs/KedarnathLegend",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Blogs\\KedarnathLegend.tsx"
+  },
+  {
+    "path": "/blogs/mysteries-of-jagannath-puri",
+    "elementStr": "<JagannathMystery />",
+    "targetComp": "JagannathMystery",
+    "isRedirect": false,
+    "importPath": "./pages/Blogs/JagannathMystery",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Blogs\\JagannathMystery.tsx"
+  },
+  {
+    "path": "/blog/kedarnath-temple-yatra-history-legend",
+    "elementStr": "<KedarnathBlog />",
+    "targetComp": "KedarnathBlog",
+    "isRedirect": false,
+    "importPath": "./pages/Blogs/KedarnathBlog",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Blogs\\KedarnathBlog.tsx"
+  },
+  {
+    "path": "/blog/ram-mandir-ayodhya-history-darshan-guide",
+    "elementStr": "<RamMandirBlog />",
+    "targetComp": "RamMandirBlog",
+    "isRedirect": false,
+    "importPath": "./pages/Blogs/RamMandirBlog",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Blogs\\RamMandirBlog.tsx"
+  },
+  {
+    "path": "/blog/tirupati-balaji-darshan-booking-laddu-mystery",
+    "elementStr": "<TirupatiBlog />",
+    "targetComp": "TirupatiBlog",
+    "isRedirect": false,
+    "importPath": "./pages/Blogs/TirupatiBlog",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Blogs\\TirupatiBlog.tsx"
+  },
+  {
+    "path": "/blog/golden-temple-amritsar-history-langar-guide",
+    "elementStr": "<GoldenTempleBlog />",
+    "targetComp": "GoldenTempleBlog",
+    "isRedirect": false,
+    "importPath": "./pages/Blogs/GoldenTempleBlog",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Blogs\\GoldenTempleBlog.tsx"
+  },
+  {
+    "path": "/blog/chardham-yatra-medical-tips-packing-guide",
+    "elementStr": "<ChardhamBlog />",
+    "targetComp": "ChardhamBlog",
+    "isRedirect": false,
+    "importPath": "./pages/Blogs/ChardhamBlog",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Blogs\\ChardhamBlog.tsx"
+  },
+  {
+    "path": "/blog/kashi-vishwanath-moksha-ganga-aarti-guide",
+    "elementStr": "<KashiBlog />",
+    "targetComp": "KashiBlog",
+    "isRedirect": false,
+    "importPath": "./pages/Blogs/KashiBlog",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Blogs\\KashiBlog.tsx"
+  },
+  {
+    "path": "/blog/mahakaleshwar-ujjain-jyotirlinga-bhasma-aarti",
+    "elementStr": "<MahakaleshwarBlog />",
+    "targetComp": "MahakaleshwarBlog",
+    "isRedirect": false,
+    "importPath": "./pages/Blogs/MahakaleshwarBlog",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Blogs\\MahakaleshwarBlog.tsx"
+  },
+  {
+    "path": "/blog/shirdi-sai-baba-11-vachan-promises-meaning",
+    "elementStr": "<ShirdiPromisesBlog />",
+    "targetComp": "ShirdiPromisesBlog",
+    "isRedirect": false,
+    "importPath": "./pages/Blogs/ShirdiPromisesBlog",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Blogs\\ShirdiPromisesBlog.tsx"
+  },
+  {
+    "path": "/blog/vedic-astrology-temple-remedies",
+    "elementStr": "<VedicAstrologyBlog />",
+    "targetComp": "VedicAstrologyBlog",
+    "isRedirect": false,
+    "importPath": "./pages/Blogs/VedicAstrologyBlog",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Blogs\\VedicAstrologyBlog.tsx"
+  },
+  {
+    "path": "/blog/holi-2026-history-significance-rituals",
+    "elementStr": "<Holi2026Blog />",
+    "targetComp": "Holi2026Blog",
+    "isRedirect": false,
+    "importPath": "./pages/Blogs/Holi2026Blog",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Blogs\\Holi2026Blog.tsx"
+  },
+  {
+    "path": "/blog/hanuman-jayanti-2026-date-puja-rituals",
+    "elementStr": "<HanumanJayanti2026Blog />",
+    "targetComp": "HanumanJayanti2026Blog",
+    "isRedirect": false,
+    "importPath": "./pages/Blogs/HanumanJayanti2026Blog",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Blogs\\HanumanJayanti2026Blog.tsx"
+  },
+  {
+    "path": "/blog/chaitra-navratri-2026-dates-muhurat-rituals",
+    "elementStr": "<ChaitraNavratri2026Blog />",
+    "targetComp": "ChaitraNavratri2026Blog",
+    "isRedirect": false,
+    "importPath": "./pages/Blogs/ChaitraNavratri2026Blog",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Blogs\\ChaitraNavratri2026Blog.tsx"
+  },
+  {
+    "path": "/blog/krishna-janmashtami-2026-date-puja-rituals",
+    "elementStr": "<KrishnaJanmashtami2026Blog />",
+    "targetComp": "KrishnaJanmashtami2026Blog",
+    "isRedirect": false,
+    "importPath": "./pages/Blogs/KrishnaJanmashtami2026Blog",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Blogs\\KrishnaJanmashtami2026Blog.tsx"
+  },
+  {
+    "path": "/blog/april-full-moon-2026-pink-moon-guide",
+    "elementStr": "<PinkMoon2026Blog />",
+    "targetComp": "PinkMoon2026Blog",
+    "isRedirect": false,
+    "importPath": "./pages/Blogs/PinkMoon2026Blog",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Blogs\\PinkMoon2026Blog.tsx"
+  },
+  {
+    "path": "/blog/satyanarayan-pooja-peace-positivity-guide",
+    "elementStr": "<SatyanarayanPoojaBlog />",
+    "targetComp": "SatyanarayanPoojaBlog",
+    "isRedirect": false,
+    "importPath": "./pages/Blogs/SatyanarayanPoojaBlog",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Blogs\\SatyanarayanPoojaBlog.tsx"
+  },
+  {
+    "path": "/blog/vastu-shanti-puja-new-home-guide",
+    "elementStr": "<VastuShantiPujaBlog />",
+    "targetComp": "VastuShantiPujaBlog",
+    "isRedirect": false,
+    "importPath": "./pages/Blogs/VastuShantiPujaBlog",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Blogs\\VastuShantiPujaBlog.tsx"
+  },
+  {
+    "path": "/blog/vastu-shastra-guide-home",
+    "elementStr": "<VastuShastraBlog />",
+    "targetComp": "VastuShastraBlog",
+    "isRedirect": false,
+    "importPath": "./pages/Blogs/VastuShastra",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Blogs\\VastuShastra.tsx"
+  },
+  {
+    "path": "/blog/graha-shanti-puja-planetary-balance-guide",
+    "elementStr": "<GrahaShantiPujaBlog />",
+    "targetComp": "GrahaShantiPujaBlog",
+    "isRedirect": false,
+    "importPath": "./pages/Blogs/GrahaShantiPujaBlog",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Blogs\\GrahaShantiPujaBlog.tsx"
+  },
+  {
+    "path": "/blog/sabarimala-case-explained-complete-story-legal-battle",
+    "elementStr": "<SabarimalaCaseBlog />",
+    "targetComp": "SabarimalaCaseBlog",
+    "isRedirect": false,
+    "importPath": "./pages/Blogs/SabarimalaCaseBlog",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Blogs\\SabarimalaCaseBlog.tsx"
+  },
+  {
+    "path": "/blog/Everything-You-Should-Know-About-the-12-Jyotirlingas-of-Lord-Shiva-and-Their-Spiritual-Significance",
+    "elementStr": "<JyotirLing />",
+    "targetComp": "JyotirLing",
+    "isRedirect": false,
+    "importPath": "./pages/Blogs/JyotirlingaBlog",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Blogs\\JyotirlingaBlog.tsx"
+  },
+  {
+    "path": "/blog/mallikarjuna-jyotirlinga",
+    "elementStr": "<MallikarjunaJyotirlinga />",
+    "targetComp": "MallikarjunaJyotirlinga",
+    "isRedirect": false,
+    "importPath": "./pages/Blogs/TwelveJyotirlingas/MallikarjunaJyotirlinga",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Blogs\\TwelveJyotirlingas\\MallikarjunaJyotirlinga.tsx"
+  },
+  {
+    "path": "/blog/omkareshwar-jyotirlinga",
+    "elementStr": "<OmkareshwarJyotirling />",
+    "targetComp": "OmkareshwarJyotirling",
+    "isRedirect": false,
+    "importPath": "./pages/Blogs/TwelveJyotirlingas/OmkareshwarJyotirling",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Blogs\\TwelveJyotirlingas\\OmkareshwarJyotirling.tsx"
+  },
+  {
+    "path": "/blog/grishneshwar-jyotirlinga",
+    "elementStr": "<GrishneshwarJyotirling />",
+    "targetComp": "GrishneshwarJyotirling",
+    "isRedirect": false,
+    "importPath": "./pages/Blogs/TwelveJyotirlingas/GrishneshwarJyotirlinga",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Blogs\\TwelveJyotirlingas\\GrishneshwarJyotirlinga.tsx"
+  },
+  {
+    "path": "/blog/rameshwaram-jyotirlinga",
+    "elementStr": "<RameshwaramJyotirlinga />",
+    "targetComp": "RameshwaramJyotirlinga",
+    "isRedirect": false,
+    "importPath": "./pages/Blogs/TwelveJyotirlingas/RameshwaramJyotirlinga",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Blogs\\TwelveJyotirlingas\\RameshwaramJyotirlinga.tsx"
+  },
+  {
+    "path": "/blog/kashiVishwanath-jyotirlinga",
+    "elementStr": "<KashiVishwanathJyotirlinga />",
+    "targetComp": "KashiVishwanathJyotirlinga",
+    "isRedirect": false,
+    "importPath": "./pages/Blogs/TwelveJyotirlingas/KashiVishwanathJyotirlinga",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Blogs\\TwelveJyotirlingas\\KashiVishwanathJyotirlinga.tsx"
+  },
+  {
+    "path": "/blog/phag-nimantran-barsana-holi-guide",
+    "elementStr": "<PhagNimantranBlog />",
+    "targetComp": "PhagNimantranBlog",
+    "isRedirect": false,
+    "importPath": "./pages/Blogs/PhagNimantranBlog",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Blogs\\PhagNimantranBlog.tsx"
+  },
+  {
+    "path": "/blog/laddu-mar-holi-barsana-guide",
+    "elementStr": "<LadduMarHoliBlog />",
+    "targetComp": "LadduMarHoliBlog",
+    "isRedirect": false,
+    "importPath": "./pages/Blogs/LadduMarHoliBlog",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Blogs\\LadduMarHoliBlog.tsx"
+  },
+  {
+    "path": "/blog/lathmar-holi-barsana-2026-darshan-guide",
+    "elementStr": "<LathmarHoliBlog />",
+    "targetComp": "LathmarHoliBlog",
+    "isRedirect": false,
+    "importPath": "@/pages/Blogs/LathmarHoliBlog",
+    "fullPath": null
+  },
+  {
+    "path": "/blog/nandgaon-lathmar-holi-2026-darshan-guide",
+    "elementStr": "<NandgaonLathmarHoliBlog />",
+    "targetComp": "NandgaonLathmarHoliBlog",
+    "isRedirect": false,
+    "importPath": "@/pages/Blogs/NandgaonLathmarHoliBlog",
+    "fullPath": null
+  },
+  {
+    "path": "/blog/rangbharni-ekadashi-vrindavan-2026-darshan-guide",
+    "elementStr": "<RangbharniEkadashiBlog />",
+    "targetComp": "RangbharniEkadashiBlog",
+    "isRedirect": false,
+    "importPath": "@/pages/Blogs/RangbharniEkadashiBlog",
+    "fullPath": null
+  },
+  {
+    "path": "/blog/mathura-janmabhoomi-huranga-2026-darshan-guide",
+    "elementStr": "<MathuraJanmabhoomiBlog />",
+    "targetComp": "MathuraJanmabhoomiBlog",
+    "isRedirect": false,
+    "importPath": "@/pages/Blogs/MathuraJanmabhoomiBlog",
+    "fullPath": null
+  },
+  {
+    "path": "/blog/chhadimar-holi-gokul-2026-darshan-guide-tips",
+    "elementStr": "<GokulChhadimarHoliBlog />",
+    "targetComp": "GokulChhadimarHoliBlog",
+    "isRedirect": false,
+    "importPath": "@/pages/Blogs/GokulChhadimarHoliBlog",
+    "fullPath": null
+  },
+  {
+    "path": "/blog/phalen-gaon-ki-holi-2026-fire-ritual-travel-guide-tips",
+    "elementStr": "<PhalenGaonHoliBlog />",
+    "targetComp": "PhalenGaonHoliBlog",
+    "isRedirect": false,
+    "importPath": "@/pages/Blogs/PhalenGaonHoliBlog",
+    "fullPath": null
+  },
+  {
+    "path": "/blog/dauji-huranga-2026-baldeo-darshan-guide-tips",
+    "elementStr": "<DaujiHurangaBlog />",
+    "targetComp": "DaujiHurangaBlog",
+    "isRedirect": false,
+    "importPath": "@/pages/Blogs/DaujiHurangaBlog",
+    "fullPath": null
+  },
+  {
+    "path": "/blog/sun-sign-vs-moon-sign-difference",
+    "elementStr": "<SunMoonSignBlog />",
+    "targetComp": "SunMoonSignBlog",
+    "isRedirect": false,
+    "importPath": "./pages/Blogs/SunMoonSignBlog",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Blogs\\SunMoonSignBlog.tsx"
+  },
+  {
+    "path": "/blog/vedic-vs-western-astrology-difference",
+    "elementStr": "<AstrologyComparisonBlog />",
+    "targetComp": "AstrologyComparisonBlog",
+    "isRedirect": false,
+    "importPath": "./pages/Blogs/AstrologyComparisonBlog",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Blogs\\AstrologyComparisonBlog.tsx"
+  },
+  {
+    "path": "/blog/vedic-astrology-predictions-global-tensions-2026",
+    "elementStr": "<GlobalTensions2026Blog />",
+    "targetComp": "GlobalTensions2026Blog",
+    "isRedirect": false,
+    "importPath": "./pages/Blogs/GlobalTensions2026Blog",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Blogs\\GlobalTensions2026Blog.tsx"
+  },
+  {
+    "path": "/blog/shukra-gochar-april-2026-venus-in-taurus",
+    "elementStr": "<ShukraGocharApril2026Blog />",
+    "targetComp": "ShukraGocharApril2026Blog",
+    "isRedirect": false,
+    "importPath": "./pages/Blogs/ShukraGocharApril2026Blog",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Blogs\\ShukraGocharApril2026Blog.tsx"
+  },
+  {
+    "path": "/blog/bankey-bihari-temple-darshan-update-2026-reforms",
+    "elementStr": "<BankeyBihariDarshan2026Blog />",
+    "targetComp": "BankeyBihariDarshan2026Blog",
+    "isRedirect": false,
+    "importPath": "./pages/Blogs/BankeyBihariDarshan2026Blog",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Blogs\\BankeyBihariDarshan2026Blog.tsx"
+  },
+  {
+    "path": "/blog/buddha-purnima-2026-guide",
+    "elementStr": "<BuddhaPurnima2026Blog />",
+    "targetComp": "BuddhaPurnima2026Blog",
+    "isRedirect": false,
+    "importPath": "./pages/Blogs/BuddhaPurnima2026Blog",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Blogs\\BuddhaPurnima2026Blog.tsx"
+  },
+  {
+    "path": "/blog/mahakaleshwar-jyotirlinga-ujjain-guide",
+    "elementStr": "<MahakaleshwarJyotirlinga />",
+    "targetComp": "MahakaleshwarJyotirlinga",
+    "isRedirect": false,
+    "importPath": "./pages/Blogs/TwelveJyotirlingas/MahakaleshwarJyotirlinga",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Blogs\\TwelveJyotirlingas\\MahakaleshwarJyotirlinga.tsx"
+  },
+  {
+    "path": "/blog/somnath-jyotirlinga-gujarat-guide",
+    "elementStr": "<SomnathJyotrilinga />",
+    "targetComp": "SomnathJyotrilinga",
+    "isRedirect": false,
+    "importPath": "./pages/Blogs/TwelveJyotirlingas/SomnathJyotrilinga",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Blogs\\TwelveJyotirlingas\\SomnathJyotrilinga.tsx"
+  },
+  {
+    "path": "/blog/trimbakeshwar-jyotirlinga-nashik-guide",
+    "elementStr": "<TrimbakeshwarJyotirlinga />",
+    "targetComp": "TrimbakeshwarJyotirlinga",
+    "isRedirect": false,
+    "importPath": "./pages/Blogs/TwelveJyotirlingas/TrimbakeshwarJyotirlinga",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Blogs\\TwelveJyotirlingas\\TrimbakeshwarJyotirlinga.tsx"
+  },
+  {
+    "path": "/blog/bhimashankar-jyotirlinga-guide",
+    "elementStr": "<BhimashankarJyotirlinga />",
+    "targetComp": "BhimashankarJyotirlinga",
+    "isRedirect": false,
+    "importPath": "./pages/Blogs/TwelveJyotirlingas/BhimashankarJyotirlinga",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Blogs\\TwelveJyotirlingas\\BhimashankarJyotirlinga.tsx"
+  },
+  {
+    "path": "/blog/kedarnath-jyotirlinga-guide",
+    "elementStr": "<KedarnathJyotirlinga />",
+    "targetComp": "KedarnathJyotirlinga",
+    "isRedirect": false,
+    "importPath": "./pages/Blogs/TwelveJyotirlingas/KedarnathJyotirlinga",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Blogs\\TwelveJyotirlingas\\KedarnathJyotirlinga.tsx"
+  },
+  {
+    "path": "/blog/nageshwar-jyotirlinga-guide",
+    "elementStr": "<NageshwarJyotirlinga />",
+    "targetComp": "NageshwarJyotirlinga",
+    "isRedirect": false,
+    "importPath": "./pages/Blogs/TwelveJyotirlingas/NageshwarJyotirlinga",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Blogs\\TwelveJyotirlingas\\NageshwarJyotirlinga.tsx"
+  },
+  {
+    "path": "/blog/vaidyanath-jyotirlinga-guide",
+    "elementStr": "<VaidyanathJyotirlinga />",
+    "targetComp": "VaidyanathJyotirlinga",
+    "isRedirect": false,
+    "importPath": "./pages/Blogs/TwelveJyotirlingas/VaidyanathJyotirlinga",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Blogs\\TwelveJyotirlingas\\VaidyanathJyotirlinga.tsx"
+  },
+  {
+    "path": "/blog/:slug",
+    "elementStr": "<BlogTemplate />",
+    "targetComp": "BlogTemplate",
+    "isRedirect": false,
+    "importPath": "./pages/Blogs/BlogTemplate",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Blogs\\BlogTemplate.tsx"
+  },
+  {
+    "path": "/blogs/:slug",
+    "elementStr": "<BlogTemplate />",
+    "targetComp": "BlogTemplate",
+    "isRedirect": false,
+    "importPath": "./pages/Blogs/BlogTemplate",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Blogs\\BlogTemplate.tsx"
+  },
+  {
+    "path": "/zodiac-signs",
+    "elementStr": "<ZodiacSigns />",
+    "targetComp": "ZodiacSigns",
+    "isRedirect": false,
+    "importPath": "./pages/ZodiacSigns",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\ZodiacSigns\\index.tsx"
+  },
+  {
+    "path": "/zodiac-signs/:slug",
+    "elementStr": "<ZodiacSignDetail />",
+    "targetComp": "ZodiacSignDetail",
+    "isRedirect": false,
+    "importPath": "./pages/ZodiacSigns/ZodiacSignDetail",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\ZodiacSigns\\ZodiacSignDetail.tsx"
+  },
+  {
+    "path": "/game",
+    "elementStr": "<Game />",
+    "targetComp": "Game",
+    "isRedirect": false,
+    "importPath": "./pages/Game",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Game.tsx"
+  },
+  {
+    "path": "/mahashivratari",
+    "elementStr": "<Mahashivratri />",
+    "targetComp": "Mahashivratri",
+    "isRedirect": false,
+    "importPath": "./pages/Mahashivratari",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Mahashivratari.tsx"
+  },
+  {
+    "path": "/international-temples",
+    "elementStr": "<InternationalTemple />",
+    "targetComp": "InternationalTemple",
+    "isRedirect": false,
+    "importPath": "./pages/InternationalTemple",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\InternationalTemple.tsx"
+  },
+  {
+    "path": "/international-temples/:slug",
+    "elementStr": "<InternationalTemple />",
+    "targetComp": "InternationalTemple",
+    "isRedirect": false,
+    "importPath": "./pages/InternationalTemple",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\InternationalTemple.tsx"
+  },
+  {
+    "path": "/about-us",
+    "elementStr": "<AboutUs />",
+    "targetComp": "AboutUs",
+    "isRedirect": false,
+    "importPath": "./pages/AboutUs",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\AboutUs.tsx"
+  },
+  {
+    "path": "/news-events",
+    "elementStr": "<NewsEvents />",
+    "targetComp": "NewsEvents",
+    "isRedirect": false,
+    "importPath": "./pages/NewsEvents",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\NewsEvents.tsx"
+  },
+  {
+    "path": "/news-events/:slug",
+    "elementStr": "<NewsDetail />",
+    "targetComp": "NewsDetail",
+    "isRedirect": false,
+    "importPath": "./pages/NewsEvents/NewsDetail",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\NewsEvents\\NewsDetail.tsx"
+  },
+  {
+    "path": "/gallery",
+    "elementStr": "<Gallery />",
+    "targetComp": "Gallery",
+    "isRedirect": false,
+    "importPath": "./pages/Gallery",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Gallery.tsx"
+  },
+  {
+    "path": "/terms-conditions",
+    "elementStr": "<TermsConditions />",
+    "targetComp": "TermsConditions",
+    "isRedirect": false,
+    "importPath": "./pages/TermsConditions",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\TermsConditions.tsx"
+  },
+  {
+    "path": "/privacy-policy",
+    "elementStr": "<PrivacyPolicy />",
+    "targetComp": "PrivacyPolicy",
+    "isRedirect": false,
+    "importPath": "./pages/PrivacyPolicy",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\PrivacyPolicy.tsx"
+  },
+  {
+    "path": "/disclaimer",
+    "elementStr": "<Disclaimer />",
+    "targetComp": "Disclaimer",
+    "isRedirect": false,
+    "importPath": "./pages/Disclaimer",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\Disclaimer.tsx"
+  },
+  {
+    "path": "/thank-you",
+    "elementStr": "<ThankYou />",
+    "targetComp": "ThankYou",
+    "isRedirect": false,
+    "importPath": "./pages/ThankYou",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\ThankYou.tsx"
+  },
+  {
+    "path": "/temples/thank-you",
+    "elementStr": "<ThankYou />",
+    "targetComp": "ThankYou",
+    "isRedirect": false,
+    "importPath": "./pages/ThankYou",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\ThankYou.tsx"
+  },
+  {
+    "path": "/yatra/thank-you",
+    "elementStr": "<ThankYou />",
+    "targetComp": "ThankYou",
+    "isRedirect": false,
+    "importPath": "./pages/ThankYou",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\ThankYou.tsx"
+  },
+  {
+    "path": "/puja/thank-you",
+    "elementStr": "<ThankYou />",
+    "targetComp": "ThankYou",
+    "isRedirect": false,
+    "importPath": "./pages/ThankYou",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\ThankYou.tsx"
+  },
+  {
+    "path": "/darshan/thank-you",
+    "elementStr": "<ThankYou />",
+    "targetComp": "ThankYou",
+    "isRedirect": false,
+    "importPath": "./pages/ThankYou",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\ThankYou.tsx"
+  },
+  {
+    "path": "/prasadam/thank-you",
+    "elementStr": "<ThankYou />",
+    "targetComp": "ThankYou",
+    "isRedirect": false,
+    "importPath": "./pages/ThankYou",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\ThankYou.tsx"
+  },
+  {
+    "path": "/accommodation/thank-you",
+    "elementStr": "<ThankYou />",
+    "targetComp": "ThankYou",
+    "isRedirect": false,
+    "importPath": "./pages/ThankYou",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\ThankYou.tsx"
+  },
+  {
+    "path": "/:category/thank-you",
+    "elementStr": "<ThankYou />",
+    "targetComp": "ThankYou",
+    "isRedirect": false,
+    "importPath": "./pages/ThankYou",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\ThankYou.tsx"
+  },
+  {
+    "path": "/:category/:slug/thank-you",
+    "elementStr": "<ThankYou />",
+    "targetComp": "ThankYou",
+    "isRedirect": false,
+    "importPath": "./pages/ThankYou",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\ThankYou.tsx"
+  },
+  {
+    "path": "/delete-account",
+    "elementStr": "<DeleteAccount />",
+    "targetComp": "DeleteAccount",
+    "isRedirect": false,
+    "importPath": "./pages/DeleteAccount",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\DeleteAccount.tsx"
+  },
+  {
+    "path": "/404",
+    "elementStr": "<NotFound />",
+    "targetComp": "NotFound",
+    "isRedirect": false,
+    "importPath": "./pages/NotFound",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\NotFound.tsx"
+  },
+  {
+    "path": "*",
+    "elementStr": "<NotFound />",
+    "targetComp": "NotFound",
+    "isRedirect": false,
+    "importPath": "./pages/NotFound",
+    "fullPath": "D:\\Webisdom\\Namandarshan\\namandarshan\\src\\pages\\NotFound.tsx"
+  }
+]

@@ -1,4 +1,4 @@
-// Server-rendered equivalent of the shared app chrome.
+ // Server-rendered equivalent of the shared app chrome.
 //
 // This mirrors, element for element, what these components render on first paint
 // for an anonymous visitor:
@@ -9,10 +9,15 @@
 // Anything conditional on client state (mobile menu, mobile search, auth-dependent
 // links, Radix portals) is rendered in its initial/closed form, exactly as React does.
 
-import { attr, esc } from './html';
-import { icon } from './icons';
-import { pageSchemaFor } from './pageRecord';
-import type { PageRecord } from '../src/seo/schema/buildPageSchema';
+import { attr, esc } from './html.js';
+import { icon } from './icons.js';
+import { pageSchemaFor } from './pageRecord.js';
+import type { PageRecord } from '../src/seo/schema/buildPageSchema.js';
+import {
+  parseManualSchema,
+  renderManualSchemaInvalidMarker,
+  renderManualSchemaScripts,
+} from '../src/seo/schema/manualSchema.js';
 import {
   CSP,
   GTM_NOSCRIPT,
@@ -20,10 +25,11 @@ import {
   META_PIXEL_NOSCRIPT,
   META_PIXEL_SNIPPET,
   SITE_JSON_LD,
-} from './indexSnippets';
-import { ENTRY_JS, ENTRY_CSS } from './bundleAssets';
+} from './indexSnippets.js';
+import { ENTRY_JS, ENTRY_CSS } from './bundleAssets.js';
+import { ssrAsset } from './assetManifest.js';
 
-const LOGO_SRC = '/assets/naman-header-BqC4DKla.webp';
+const LOGO_SRC = ssrAsset('src/assets/naman-header.webp');
 
 /** Mirrors getLoginUrl() from src/utils/authRouting.ts for the logged-out header link. */
 export const loginHref = (pathname: string, search = ''): string => {
@@ -352,6 +358,13 @@ export interface DocumentHead {
    */
   page?: Partial<PageRecord>;
   /**
+   * The record's manually authored JSON-LD (Admin CMS `structuredData`), passed
+   * through untouched. When it is valid it replaces the generated graph entirely;
+   * when it is present but invalid the page ships no JSON-LD at all. Leave it
+   * undefined for routes that have no manual schema field.
+   */
+  manualSchema?: unknown;
+  /**
    * @deprecated No longer read. <SEO> no longer emits a per-page Organization
    * block, so there is nothing left for a page to opt out of. Kept so existing
    * renderers that still pass it keep type-checking.
@@ -365,7 +378,16 @@ export interface DocumentHead {
  * than sitting alongside it. Routes with no record (noindex, or no canonical) fall
  * back to the identity alone.
  */
-const pageJsonLd = (head: DocumentHead): string => pageSchemaFor(head) || SITE_JSON_LD;
+const pageJsonLd = (head: DocumentHead): string => {
+  const manual = parseManualSchema(head.manualSchema);
+  if (manual.status === 'valid') return renderManualSchemaScripts(manual.blocks);
+  if (manual.status === 'invalid') {
+    // Never substitute the generated graph for a broken manual one.
+    console.warn(`[schema] invalid manual JSON-LD for ${head.canonical}: ${manual.error}`);
+    return renderManualSchemaInvalidMarker();
+  }
+  return pageSchemaFor(head) || SITE_JSON_LD;
+};
 
 export interface DocumentOptions {
   head: DocumentHead;

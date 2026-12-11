@@ -16,6 +16,7 @@ import { DiwaliPackage, DIWALI_PACKAGES, COUNTRIES_CONFIG, CountryConfig } from 
 import { loadRazorpay } from "@/utils/razorpay";
 import { getApiUrl } from "@/utils/api";
 import { isValidEmail, isValidPhoneNumber, normalizeDevoteeEmail } from "@/utils/validation";
+import { getBookingAttributionPayload } from "@/utils/utm";
 
 interface DiwaliBookingModalProps {
   isOpen: boolean;
@@ -131,6 +132,12 @@ export const DiwaliBookingModal: React.FC<DiwaliBookingModalProps> = ({
     let paymentInitiated = false;
 
     try {
+      // Never open an order-less payment: Razorpay cannot auto-capture payments without an Order ID.
+      // Throwing here falls through to the existing "payment pending" fallback below.
+      if (!razorpayOrderId || typeof razorpayOrderId !== "string" || !razorpayOrderId.startsWith("order_")) {
+        throw new Error("Razorpay order id missing from create-payment response.");
+      }
+
       await loadRazorpay();
 
       if (typeof (window as any).Razorpay === "function") {
@@ -138,6 +145,7 @@ export const DiwaliBookingModal: React.FC<DiwaliBookingModalProps> = ({
           key: RAZORPAY_KEY,
           amount: amountInPaise,
           currency: "INR",
+          order_id: razorpayOrderId,
           name: "Naman Darshan",
           description: `${packageToPay.name} - Diwali Lakshmi-Ganesh Puja`,
           image: "https://namandarshan.com/assets/icons/icon-192.webp",
@@ -187,6 +195,18 @@ export const DiwaliBookingModal: React.FC<DiwaliBookingModalProps> = ({
           modal: {
             ondismiss: function () {
               setIsProcessing(false);
+              toast.error("Payment cancelled.");
+              if (dbOrderId && !dbOrderId.startsWith("ND-DWL-")) {
+                fetch(getApiUrl(`/api/bookings/${dbOrderId}/status`), {
+                  method: "PUT",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({
+                    status: "failed",
+                    paymentStatus: "failed",
+                    error: "Payment cancelled by devotee",
+                  })
+                }).catch(() => null);
+              }
               // Lead is already created in CRM, record pending payment pass state
               setBookingSuccess({
                 ...payload,
@@ -201,14 +221,23 @@ export const DiwaliBookingModal: React.FC<DiwaliBookingModalProps> = ({
           }
         };
 
-        if (razorpayOrderId) {
-          options.order_id = razorpayOrderId;
-        }
-
         const rzp = new (window as any).Razorpay(options);
         rzp.on("payment.failed", function (response: any) {
           console.error("Razorpay failure:", response.error);
           toast.error(response?.error?.description || "Payment failed. Your request is registered and our team will assist you.");
+          if (dbOrderId && !dbOrderId.startsWith("ND-DWL-")) {
+            fetch(getApiUrl(`/api/bookings/${dbOrderId}/status`), {
+              method: "PUT",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                status: "failed",
+                paymentStatus: "failed",
+                error: response?.error?.description || "Payment failed",
+                razorpayOrderId: response?.error?.metadata?.order_id,
+                paymentId: response?.error?.metadata?.payment_id,
+              })
+            }).catch(() => null);
+          }
           setIsProcessing(false);
           setBookingSuccess({
             ...payload,
@@ -312,7 +341,8 @@ export const DiwaliBookingModal: React.FC<DiwaliBookingModalProps> = ({
       status: "new lead",
       payment: {
         status: "pending"
-      }
+      },
+      ...getBookingAttributionPayload(),
     };
 
     let dbOrderId = bookingRefId;

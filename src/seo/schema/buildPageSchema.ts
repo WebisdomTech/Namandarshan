@@ -9,7 +9,7 @@
 // Pure and dependency-free on purpose: this module is imported by React pages and
 // by the Vercel Edge middleware bundle, so it must not pull in either runtime.
 
-import { SCHEMA_IDS, SITE } from './siteIdentity';
+import { SCHEMA_IDS, SITE } from './siteIdentity.js';
 
 /* ------------------------------------------------------------------ types -- */
 
@@ -441,7 +441,7 @@ export function buildPageSchema(
 
     case 'article':
       graph.push(
-        baseWebPage(page, canonical, 'article'),
+        baseWebPage(page, canonical),
         crumbs(),
         articleNode(page, canonical),
         faqNode(page, canonical)

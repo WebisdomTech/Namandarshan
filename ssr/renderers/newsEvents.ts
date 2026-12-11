@@ -5,12 +5,12 @@
 // Records come from ssr/data/newsDataSsr.ts (see the header there for why
 // src/data/newsData.ts cannot be imported directly).
 
-import { attr, esc } from '../html';
-import { icon } from '../icons';
-import { container, layout, DEFAULT_SEO_DESCRIPTION, DEFAULT_SEO_TITLE } from '../components/layout';
-import { renderShareGuide } from '../components/shareGuide';
-import type { RenderResult } from '../types';
-import { ssrNewsData } from '../data/newsDataSsr';
+import { attr, esc } from '../html.js';
+import { icon } from '../icons.js';
+import { container, layout, DEFAULT_SEO_DESCRIPTION, DEFAULT_SEO_TITLE } from '../components/layout.js';
+import { renderShareGuide } from '../components/shareGuide.js';
+import type { RenderResult } from '../types.js';
+import { ssrNewsData } from '../data/newsDataSsr.js';
 
 export const renderNewsEventsListing = async (
   pathname: string,

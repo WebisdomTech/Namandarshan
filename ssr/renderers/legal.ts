@@ -6,9 +6,9 @@
 // All three are hardcoded in React, so the copy below is a transcription of the
 // JSX text nodes — same headings, same order, same wrapper classes.
 
-import { esc } from '../html';
-import { container, layout, DEFAULT_SEO_DESCRIPTION, DEFAULT_SEO_TITLE } from '../components/layout';
-import type { RenderResult } from '../types';
+import { esc } from '../html.js';
+import { container, layout, DEFAULT_SEO_DESCRIPTION, DEFAULT_SEO_TITLE } from '../components/layout.js';
+import type { RenderResult } from '../types.js';
 
 /** The shared shell: centered title block + a `prose` body. */
 const policyPage = (

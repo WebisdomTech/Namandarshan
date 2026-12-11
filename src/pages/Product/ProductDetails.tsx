@@ -21,6 +21,8 @@ import { PRODUCTS_DATA, ProductData } from "./data";
 import { useCart } from "@/context/CartContext";
 import { toast } from "sonner";
 import { ShareGuide } from "@/components/common/ShareGuide";
+import RichTextRenderer from "@/components/common/RichTextRenderer";
+import { stripHtmlToText } from "@/utils/stripHtml";
 
 const ProductDetails: React.FC = () => {
   const { slug: rawSlug } = useParams();
@@ -96,12 +98,12 @@ const ProductDetails: React.FC = () => {
   return (
     <div className="min-h-screen flex flex-col bg-stone-50">
       <SEO
-        title={`${product.name} - ${product.brand} | Naman Darshan`}
-        description={product.description}
+        title={`${stripHtmlToText(product.name)} - ${stripHtmlToText(product.brand)} | Naman Darshan`}
+        description={stripHtmlToText(product.description)}
         keywords={[
-          product.name,
-          product.brand,
-          product.category,
+          stripHtmlToText(product.name),
+          stripHtmlToText(product.brand),
+          stripHtmlToText(product.category),
           "NamanKart Products",
           "Puja Essentials",
         ]}
@@ -130,8 +132,8 @@ const ProductDetails: React.FC = () => {
               </span>
             </div>
             <ShareGuide
-              pageTitle={product.name}
-              description={product.description.slice(0, 160)}
+              pageTitle={stripHtmlToText(product.name)}
+              description={stripHtmlToText(product.description).slice(0, 160)}
             />
           </div>
 
@@ -187,9 +189,10 @@ const ProductDetails: React.FC = () => {
                   </div>
                 </div>
 
-                <p className="text-stone-700 text-base leading-relaxed pt-1">
-                  {product.description}
-                </p>
+                <RichTextRenderer
+                  content={product.description}
+                  className="text-stone-700 text-base leading-relaxed pt-1"
+                />
               </div>
 
               {/* Inclusions / What's Inside */}
@@ -197,14 +200,14 @@ const ProductDetails: React.FC = () => {
                 <div className="bg-white rounded-3xl p-8 shadow-sm border border-stone-100">
                   <h2 className="font-display text-2xl font-bold text-stone-900 mb-6 flex items-center gap-3">
                     <ShoppingBag className="w-6 h-6 text-amber-600" />
-                    What's Inside {product.name} Package?
+                    What's Inside {stripHtmlToText(product.name)} Package?
                   </h2>
                   <div className="space-y-4">
                     {product.inclusions.map((inc, idx) => (
                       <div key={idx} className="flex items-start gap-3">
                         <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
                         <span className="text-stone-700 text-base leading-relaxed">
-                          {inc}
+                          {stripHtmlToText(inc)}
                         </span>
                       </div>
                     ))}
@@ -223,11 +226,12 @@ const ProductDetails: React.FC = () => {
                     {product.significance.map((sig, idx) => (
                       <div key={idx}>
                         <h3 className="font-bold text-stone-900 text-base mb-1">
-                          {sig.item}
+                          {stripHtmlToText(sig.item)}
                         </h3>
-                        <p className="text-stone-600 text-sm leading-relaxed">
-                          {sig.description}
-                        </p>
+                        <RichTextRenderer
+                          content={sig.description}
+                          className="text-stone-600 text-sm leading-relaxed"
+                        />
                       </div>
                     ))}
                   </div>

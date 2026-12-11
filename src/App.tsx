@@ -22,6 +22,7 @@ import UserActivityTracker from "./components/common/UserActivityTracker";
 import ReferralTracker from "./components/common/ReferralTracker";
 import MetaPixelTracker from "./components/common/MetaPixelTracker";
 import UtmTracker from "./components/common/UtmTracker";
+import Index from "./pages/Index";
 
 // Lazy 
 const FloatingActionButtons = React.lazy(() => import("./components/layout/FloatingActionButtons"));
@@ -32,7 +33,7 @@ const KanwarYatraDates = React.lazy(() => import("./pages/Yatra/Kanwar Yatra/Kan
 const KanwarYatraSamagri = React.lazy(() => import("./pages/Yatra/Kanwar Yatra/KanwarYatraSamagri"));
 const KanwarYatraStays = React.lazy(() => import("./pages/Yatra/Kanwar Yatra/KanwarYatraStays"));
 const KanwarYatraStayDetails = React.lazy(() => import("./pages/Yatra/Kanwar Yatra/KanwarYatraStayDetails"));
-const Index = React.lazy(() => import("./pages/Index"));
+// Index is eagerly imported above to prevent hydration unmount flash on home page
 const ExclusivePackages = React.lazy(() => import("./pages/ExclusivePackages"));
 const Yatra = React.lazy(() => import("./pages/Yatra"));
 const Temples = React.lazy(() => import("./pages/Temples"));
@@ -482,6 +483,27 @@ const App = () => {
                                   path="/temples/:slug"
                                   element={<TempleDetails />}
                                 />
+                                <Route path="/temple" element={<Navigate to="/temples" replace />} />
+                                <Route
+                                  path="/temple/sri-venkateswara-swami-temple"
+                                  element={<Navigate to="/temples/sri-venkateswara-swami-temple" replace />}
+                                />
+                                <Route
+                                  path="/temple/laxminarayan-temple-birla-mandir-temple"
+                                  element={<Navigate to="/temples/laxminarayan-temple-birla-mandir-temple" replace />}
+                                />
+                                <Route
+                                  path="/temple/shree-somnath-jyotirling-temple"
+                                  element={<Navigate to="/temples/shree-somnath-jyotirling-temple" replace />}
+                                />
+                                <Route
+                                  path="/temple/ram-janmabhoomi-temple"
+                                  element={<Navigate to="/temples/ram-janmabhoomi-temple" replace />}
+                                />
+                                <Route
+                                  path="/temple/sri-potuluri-veera-brahmendra-swamy-matam-vipdarshan"
+                                  element={<Navigate to="/darshan/sri-potuluri-veera-brahmendra-swamy-matam-vipdarshan" replace />}
+                                />
                                 <Route
                                   path="/suggest-temple"
                                   element={<SuggestTemple />}
@@ -497,6 +519,10 @@ const App = () => {
                                 <Route path="/profile" element={<ProfilePage />} />
                                 <Route path="/volunteer" element={<VolunteerPage />} />
                                 <Route path="/darshan" element={<Darshan />} />
+                                <Route
+                                  path="/darshan/jagannath-temple-darshan-vipdarshan"
+                                  element={<Navigate to="/darshan/jagannath-puri-temple-darshan-vipdarshan" replace />}
+                                />
                                 <Route
                                   path="/darshan/:slug"
                                   element={<DarshanBookingPage />}

@@ -2,9 +2,9 @@
 // The Radix <Select> lists live in a portal and only exist once opened, so the
 // server output is the search input plus the two collapsed triggers.
 
-import { attr } from '../html';
-import { icon } from '../icons';
-import { cn, input, selectTrigger } from '../ui';
+import { attr } from '../html.js';
+import { icon } from '../icons.js';
+import { cn, input, selectTrigger } from '../ui.js';
 
 export interface FilterBarState {
   placeholder: string;

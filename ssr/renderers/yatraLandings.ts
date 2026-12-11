@@ -8,12 +8,12 @@
 // dialog, so while closed it renders nothing — the server markup is the page
 // behind it, which is what an anonymous first paint shows.
 
-import { attr, esc } from '../html';
-import { icon } from '../icons';
-import { renderFooter, renderHeader } from '../shell';
-import { renderShareGuide } from '../components/shareGuide';
-import { buttonClass } from '../ui';
-import type { RenderResult } from '../types';
+import { attr, esc } from '../html.js';
+import { icon } from '../icons.js';
+import { renderFooter, renderHeader } from '../shell.js';
+import { renderShareGuide } from '../components/shareGuide.js';
+import { buttonClass } from '../ui.js';
+import type { RenderResult } from '../types.js';
 
 const PHONE_HREF_9311 = 'tel:+919311973199';
 

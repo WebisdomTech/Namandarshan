@@ -3,40 +3,41 @@
 // Source of truth: src/pages/Darshan/DarshanBookingPage.tsx
 // API: GET /api/darshan/:slug (with fallback to ssrDarshans)
 
-import { attr, esc, jsonForScript, mapJoin, sanitizeRichTextSsr } from '../html';
-import { icon } from '../icons';
-import { button } from '../ui';
-import { renderFooter, renderHeader } from '../shell';
-import { renderShareGuide } from '../components/shareGuide';
-import { fetchApi, fetchApiDetailed, unwrap } from '../data';
-import { accordionItem } from './shared';
+import { attr, esc, jsonForScript, mapJoin, sanitizeRichTextSsr } from '../html.js';
+import { icon } from '../icons.js';
+import { button } from '../ui.js';
+import { renderFooter, renderHeader } from '../shell.js';
+import { renderShareGuide } from '../components/shareGuide.js';
+import { fetchApi, fetchApiDetailed, unwrap } from '../data.js';
+import { accordionItem } from './shared.js';
 import {
   formatDarshanName,
   getBaseTempleName,
   getDarshanSeoDescription,
   getDarshanSeoTitle,
-} from '../slug';
-import { ssrDarshans } from '../data/darshanFallbacks';
-import { liveChannels } from '../../src/data/liveDarshanData';
-import type { RenderResult } from '../types';
+} from '../slug.js';
+import { ssrDarshans } from '../data/darshanFallbacks.js';
+import { liveChannels } from '../../src/data/liveDarshanData.js';
+import type { RenderResult } from '../types.js';
+import { ssrAsset } from '../assetManifest.js';
 
 const TESTIMONIALS_SAMPLE = [
   {
     name: 'Rajesh Sharma',
     location: 'Mumbai',
-    image: '/assets/man_image1-BTUzU61X.avif',
+    image: ssrAsset('src/assets/man_image1.avif'),
     text: 'Amazing experience! The Guided Darshan Assistance at Ram Mandir was seamless. Pandit Ji guided us through every step, and the prasad was delivered right to my home. Highly recommended!',
   },
   {
     name: 'Priya Patel',
     location: 'Ahmedabad',
-    image: '/assets/women_image1-BonCvnQY.avif',
+    image: ssrAsset('src/assets/women_image1.avif'),
     text: 'Requested Kedarnath Yatra package for my family. The arrangements were perfect - from helicopter transfer to hotel stays. A truly divine experience!',
   },
   {
     name: 'Anand Kumar',
     location: 'Delhi',
-    image: '/assets/man_image2-BV3cnklQ.avif',
+    image: ssrAsset('src/assets/man_image2.avif'),
     text: 'The online puja service is wonderful. Watched the entire Rudrabhishek live and received the prasad within 3 days. Panditji performed it beautifully.',
   },
 ];
@@ -177,7 +178,7 @@ export const renderDarshanDetail = async (
                 <span class="text-3xl">🕉</span>About ${esc(darshanName)}
             </h2>
             <div class="space-y-6 text-lg text-gray-700 leading-relaxed">
-                ${historyText ? `<div class="whitespace-pre-line">${sanitizeRichTextSsr(historyText)}</div>` : (descriptionText ? `<div class="whitespace-pre-line">${sanitizeRichTextSsr(descriptionText)}</div>` : '')}
+                ${historyText ? (/<[a-z][\s\S]*>/i.test(historyText) ? `<div>${sanitizeRichTextSsr(historyText)}</div>` : `<div class="whitespace-pre-line">${sanitizeRichTextSsr(historyText)}</div>`) : (descriptionText ? (/<[a-z][\s\S]*>/i.test(descriptionText) ? `<div>${sanitizeRichTextSsr(descriptionText)}</div>` : `<div class="whitespace-pre-line">${sanitizeRichTextSsr(descriptionText)}</div>`) : '')}
             </div>
         </section>
 
@@ -187,7 +188,7 @@ export const renderDarshanDetail = async (
                 ${icon.clock('w-8 h-8')}
                 ${esc(baseTempleName)} Darshan & Seva Timings
             </h2>
-            ${scheduleText ? `<div class="text-lg text-gray-700 mb-8 max-w-4xl leading-relaxed whitespace-pre-line">${sanitizeRichTextSsr(scheduleText)}</div>` : ''}
+            ${scheduleText ? (/<[a-z][\s\S]*>/i.test(scheduleText) ? `<div class="text-lg text-gray-700 mb-8 max-w-4xl leading-relaxed">${sanitizeRichTextSsr(scheduleText)}</div>` : `<div class="text-lg text-gray-700 mb-8 max-w-4xl leading-relaxed whitespace-pre-line">${sanitizeRichTextSsr(scheduleText)}</div>`) : ''}
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
                 <div>
                     ${(!temple.scheduleSummer?.length && !temple.scheduleWinter?.length) ? `
@@ -291,16 +292,20 @@ export const renderDarshanDetail = async (
         <section id="Why Us" class="scroll-mt-32">
             <h2 class="font-display text-2xl md:text-3xl font-bold text-orange-500 mb-8 flex items-center gap-3">
                 ${icon.heart('w-8 h-8 fill-current')}
-                Why Devotees Trust Naman Darshan?
+                ${esc(temple.whyUs?.title?.trim() || "Why Devotees Trust Naman Darshan?")}
             </h2>
             <ul class="space-y-4">
-                ${mapJoin([
-                    "Guided entry assistance",
-                    "Experienced spiritual coordinators",
-                    "Senior & special care help",
-                    "Devotee-first service approach",
-                    "Complete yatra coordination"
-                ], item => `
+                ${mapJoin(
+                    (temple.whyUs?.items && temple.whyUs.items.length > 0)
+                        ? (temple.whyUs.items as Array<any>).map(item => item.title).filter((t: any) => Boolean(t && String(t).trim()))
+                        : [
+                            "Guided entry assistance",
+                            "Experienced spiritual coordinators",
+                            "Senior & special care help",
+                            "Devotee-first service approach",
+                            "Complete yatra coordination"
+                        ],
+                    item => `
                     <li class="flex items-center gap-4 text-lg font-bold text-gray-800">
                         ${icon.checkCircle('w-6 h-6 text-green-600 fill-green-100')}
                         ${esc(item)}
@@ -313,22 +318,26 @@ export const renderDarshanDetail = async (
         <section id="What Naman Darshan Provides" class="scroll-mt-32">
             <h2 class="font-display text-2xl md:text-3xl font-bold text-orange-500 mb-4 flex items-center gap-3">
                 ${icon.handHeart('w-8 h-8')}
-                What Naman Darshan Provides
+                ${esc(temple.services?.title?.trim() || "What Naman Darshan Provides")}
             </h2>
             ${temple.services?.description ? `<div class="text-lg text-gray-700 mb-8 w-full whitespace-pre-line">${sanitizeRichTextSsr(temple.services.description)}</div>` : ''}
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                ${mapJoin([
-                    { title: "Personal Pickup Assistance", desc: "Pickup from nearby temple points or pre-decided locations." },
-                    { title: "Crowd Management", desc: "Guidance through the optimal entry gates to reduce waiting time." },
-                    { title: "Logistical Support", desc: "Help with locker facilities for belongings where items are restricted." },
-                    { title: "Senior-Friendly Care", desc: "Priority support ensuring elders reach comfortably with minimal strain." },
-                    { title: "Holistic Itinerary Guidance", desc: "Assistance planning visits to nearby sacred sites and temples." },
-                    { title: "Dedicated Darshan Assistance", desc: "End-to-end coordination from arrival to successful darshan." }
-                ], item => `
+                ${mapJoin(
+                    (temple.services?.items && temple.services.items.length > 0)
+                        ? (temple.services.items as Array<any>)
+                        : [
+                            { title: "Personal Pickup Assistance", description: "Pickup from nearby temple points or pre-decided locations." },
+                            { title: "Crowd Management", description: "Guidance through the optimal entry gates to reduce waiting time." },
+                            { title: "Logistical Support", description: "Help with locker facilities for belongings where items are restricted." },
+                            { title: "Senior-Friendly Care", description: "Priority support ensuring elders reach comfortably with minimal strain." },
+                            { title: "Holistic Itinerary Guidance", description: "Assistance planning visits to nearby sacred sites and temples." },
+                            { title: "Dedicated Darshan Assistance", description: "End-to-end coordination from arrival to successful darshan." }
+                        ],
+                    item => `
                     <div class="bg-orange-50/50 p-8 rounded-xl border border-orange-100/50">
                         <div class="mb-4">${icon.handHeart('w-8 h-8 text-orange-500')}</div>
-                        <h3 class="font-bold text-lg text-gray-900 mb-2">${esc(item.title)}</h3>
-                        <p class="text-gray-600 leading-relaxed text-sm">${esc(item.desc)}</p>
+                        <h3 class="font-bold text-lg text-gray-900 mb-2">${esc(item.title || '')}</h3>
+                        <div class="text-gray-600 leading-relaxed text-sm whitespace-pre-line">${sanitizeRichTextSsr(item.description || item.desc || '')}</div>
                     </div>
                 `)}
             </div>

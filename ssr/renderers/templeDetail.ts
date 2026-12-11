@@ -9,16 +9,17 @@
 // BOOKING_GLOBALLY_DISABLED is true in the component, so every booking CTA and
 // both modals are absent from the rendered output.
 
-import { attr, esc, mapJoin, sanitizeRichTextSsr, stripHtmlToText } from '../html';
-import { icon } from '../icons';
-import { button } from '../ui';
-import { renderShareGuide } from '../components/shareGuide';
+import { attr, esc, mapJoin, sanitizeRichTextSsr, stripHtmlToText } from '../html.js';
+import { icon } from '../icons.js';
+import { button } from '../ui.js';
+import { renderShareGuide } from '../components/shareGuide.js';
 
 const isHtml = (content?: string) => Boolean(content && /<[a-z][\s\S]*>/i.test(content));
-import { renderFooter, renderHeader } from '../shell';
-import { fetchApi, fetchApiDetailed, unwrap } from '../data';
-import { accordionItem } from './shared';
-import type { RenderResult } from '../types';
+import { renderFooter, renderHeader } from '../shell.js';
+import { fetchApi, fetchApiDetailed, unwrap } from '../data.js';
+import { withDarshanBookingForm } from '../../src/utils/darshanBooking.js';
+import { accordionItem } from './shared.js';
+import type { RenderResult } from '../types.js';
 
 /** Copied from TempleDetails.tsx — maps a temple slug to its darshan page slug. */
 const TEMPLE_TO_DARSHAN_SLUG_MAP: Record<string, string> = {
@@ -27,7 +28,7 @@ const TEMPLE_TO_DARSHAN_SLUG_MAP: Record<string, string> = {
   'dwarkadhish-temple': 'dwarkadhish-darshan-vipdarshan',
   'swaminarayan-akshardham-mandir-temple': 'swaminarayan-akshardham-vipdarshan',
   'shree-somnath-jyotirling-temple': 'somnath-jyotirlinga-darshan-vipdarshan',
-  'jagannath-temple': 'jagannath-temple-darshan-vipdarshan',
+  'jagannath-temple': 'jagannath-puri-temple-darshan-vipdarshan',
   'kalighat-kali-temple': 'kalighat-kali-temple-darshan-vipdarshan',
   'kedarnath-temple': 'kedarnath-dham-vipdarshan',
   'banke-bihari-temple': 'banke-bihari-temple-vrindavan-vipdarshan',
@@ -143,7 +144,9 @@ export const renderTempleDetail = async (
   const ctaDescription = temple.ctaDescription ? String(temple.ctaDescription).trim() : '';
   const rawContextualCtaLink = temple.ctaLink ? String(temple.ctaLink).trim() : (temple.darshan_cta_url ? String(temple.darshan_cta_url).trim() : '');
   const normalizedContextualCtaLink = getNormalizedRoute(rawContextualCtaLink);
-  const contextualCtaRoute = normalizedContextualCtaLink || `/darshan/${mappedSlug}`;
+  const contextualCtaRoute = withDarshanBookingForm(
+    normalizedContextualCtaLink || `/darshan/${mappedSlug}`
+  );
 
   const isSafeCtaUrl = (url: string) => {
     if (!url) return false;

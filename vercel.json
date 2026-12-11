@@ -39,6 +39,15 @@
       ]
     },
     {
+      "source": "/images/:match*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
       "source": "/rss.xml",
       "headers": [
         {
@@ -85,6 +94,11 @@
     },
     {
       "source": "/darshan/jagannath-temple-vipdarshan",
+      "destination": "/darshan/jagannath-puri-temple-darshan-vipdarshan",
+      "statusCode": 301
+    },
+    {
+      "source": "/darshan/jagannath-temple-darshan-vipdarshan/",
       "destination": "/darshan/jagannath-puri-temple-darshan-vipdarshan",
       "statusCode": 301
     },
@@ -761,6 +775,11 @@
       "statusCode": 301
     },
     {
+      "source": "/temples/sri-koteswara-siddeshwara-swamy-temple",
+      "destination": "/temples/sri-trikoteswara-swamy-temple",
+      "statusCode": 301
+    },
+    {
       "source": "/prasadam/the-most-traditional-and-sacred-offering-is-the-neelkanth-maha-prasad-dry-fruit-mishri--panchamrit-and-bael-patra-wood-apple-leaves-prasadam",
       "destination": "/prasadam/shree-neelkanth-mahadev-temple-bhang-prasad",
       "statusCode": 301
@@ -801,6 +820,11 @@
       "statusCode": 301
     },
     {
+      "source": "/temples/jhandewalan",
+      "destination": "/temples/jhandewalan-temple",
+      "statusCode": 301
+    },
+    {
       "source": "/temples/jhandewalan-mandir-delhi",
       "destination": "/temples/jhandewalan-temple",
       "statusCode": 301
@@ -838,6 +862,26 @@
     {
       "source": "/bhajan-aarti/maa-saraswati-aarti-om-jai-veene-wali",
       "destination": "/bhajan-aarti/maa-saraswati-aarti-hindi-lyrics",
+      "statusCode": 301
+    },
+    {
+      "source": "/bhajan-aarti/santoshi-mata-chalisa-lyrics-hindi-hinglish",
+      "destination": "/bhajan-aarti/santoshi-mata-chalisa-lyrics-hindi-english",
+      "statusCode": 301
+    },
+    {
+      "source": "/bhajan-aarti/santoshi-mata-chalisa-lyrics-hindi-hinglish/",
+      "destination": "/bhajan-aarti/santoshi-mata-chalisa-lyrics-hindi-english",
+      "statusCode": 301
+    },
+    {
+      "source": "/media/aarti/santoshi-mata-chalisa-lyrics-hindi-hinglish",
+      "destination": "/bhajan-aarti/santoshi-mata-chalisa-lyrics-hindi-english",
+      "statusCode": 301
+    },
+    {
+      "source": "/media/aarti/santoshi-mata-chalisa-lyrics-hindi-hinglish/",
+      "destination": "/bhajan-aarti/santoshi-mata-chalisa-lyrics-hindi-english",
       "statusCode": 301
     },
     {
@@ -1366,6 +1410,26 @@
       "statusCode": 301
     },
     {
+      "source": "/temple/sri-venkateswara-swami-temple",
+      "destination": "/temples/sri-venkateswara-swami-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/temple/laxminarayan-temple-birla-mandir-temple",
+      "destination": "/temples/laxminarayan-temple-birla-mandir-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/temple/shree-somnath-jyotirling-temple",
+      "destination": "/temples/shree-somnath-jyotirling-temple",
+      "statusCode": 301
+    },
+    {
+      "source": "/temple/ram-janmabhoomi-temple",
+      "destination": "/temples/ram-janmabhoomi-temple",
+      "statusCode": 301
+    },
+    {
       "source": "/kedarnath_blog",
       "destination": "/blog/chardham-yatra-medical-tips-packing-guide",
       "statusCode": 301
@@ -1492,6 +1556,16 @@
     },
     {
       "source": "/pujas_/sunderkand-path",
+      "destination": "/puja/sunderkand-paath-ayodhya-booking",
+      "statusCode": 301
+    },
+    {
+      "source": "/puja/sunderkand-path-puja",
+      "destination": "/puja/sunderkand-paath-ayodhya-booking",
+      "statusCode": 301
+    },
+    {
+      "source": "/puja/sunderkand-path-puja/",
       "destination": "/puja/sunderkand-paath-ayodhya-booking",
       "statusCode": 301
     },

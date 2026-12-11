@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Search, Loader2 } from "lucide-react";
 import { getApiUrl } from "@/utils/api";
+import { isHiddenDarshanResult } from "@/utils/darshanVisibility";
 
 interface SearchResult {
     title: string;
@@ -160,7 +161,8 @@ const GlobalSearch = ({ className, placeholder = "Search city, package, panditji
                     if (serverRes.ok) {
                         const serverData = await serverRes.json();
                         if (Array.isArray(serverData)) {
-                            const combined = [...staticResults, ...serverData];
+                            const visibleServerData = serverData.filter((item: SearchResult) => !isHiddenDarshanResult(item));
+                            const combined = [...staticResults, ...visibleServerData];
                             searchResultsCache.set(trimmed, combined);
                             if (!abortController.signal.aborted) {
                                 setResults(combined);
@@ -195,7 +197,7 @@ const GlobalSearch = ({ className, placeholder = "Search city, package, panditji
                     });
                 };
 
-                processItems(catalog.darshan, "Darshan", "/darshan");
+                processItems(catalog.darshan.filter((item: any) => !isHiddenDarshanResult({ ...item, category: "Darshan" })), "Darshan", "/darshan");
                 processItems(catalog.temples, "Temple", "/temples");
                 processItems(catalog.prasadam, "Prasadam", "/prasadam");
                 processItems(catalog.chadhava, "Chadhava", "/chadhava");

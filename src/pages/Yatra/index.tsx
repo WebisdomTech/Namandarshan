@@ -1,12 +1,10 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, lazy, Suspense } from "react";
+import { Helmet } from "react-helmet-async";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import SectionEyebrow from "@/components/common/SectionEyebrow";
 import YatraPackageCard from "./components/YatraPackageCard";
-import RegionTabs from "./components/RegionTabs";
-import SpiritualReads from "./components/SpiritualReads";
-import AstroBookingModal from "@/components/booking/AstroBookingModal";
 import Autoplay from "embla-carousel-autoplay";
 import { getApiUrl } from "@/utils/api";
 import { MapPin, Calendar, Users, ArrowRight, ShieldCheck, Star, Car, Sparkles } from "lucide-react";
@@ -21,7 +19,11 @@ import {
 } from "@/components/ui/carousel";
 import TempleNetworkCard from "./components/TempleNetworkCard";
 import TempleSearch from "./components/TempleSearch";
-import StateDestinationMap from "./components/StateDestinationMap";
+
+const RegionTabs = lazy(() => import("./components/RegionTabs"));
+const SpiritualReads = lazy(() => import("./components/SpiritualReads"));
+const AstroBookingModal = lazy(() => import("@/components/booking/AstroBookingModal"));
+const StateDestinationMap = lazy(() => import("./components/StateDestinationMap"));
 
 const yatraPackages = [
     {
@@ -42,7 +44,7 @@ const yatraPackages = [
     },
     {
         title: "Char Dham Yatra (Helicopter Dehradun)",
-        image: "https://images.unsplash.com/photo-1544735716-392fe2489ffa?q=80&w=2070&auto=format&fit=crop",
+        image: "https://images.unsplash.com/photo-1544735716-392fe2489ffa?q=75&w=800&fm=webp&auto=format&fit=crop",
         duration: "6 Days / 5 Nights",
         location: "Dehradun",
         description: "Premium spiritual journey with helicopter transfers and Guided Darshan Assistance.",
@@ -171,11 +173,18 @@ const Yatra = () => {
                 ]}
                 description="Plan your pilgrimage with temple yatra packages and travel support."
             />
+            <Helmet>
+                <link rel="preload" as="image" href="/assets/hero-aarti.webp" {...({ fetchpriority: "high" } as Record<string, string>)} />
+            </Helmet>
             <Header />
-            <AstroBookingModal
-                isOpen={isAstroBookingOpen}
-                onClose={handleAstroClose}
-            />
+            {isAstroBookingOpen && (
+                <Suspense fallback={null}>
+                    <AstroBookingModal
+                        isOpen={isAstroBookingOpen}
+                        onClose={handleAstroClose}
+                    />
+                </Suspense>
+            )}
             <main className="flex-grow pt-40 md:pt-48 lg:pt-52 pb-16">
 
                 {/* Sacred Hero Banner */}
@@ -184,6 +193,9 @@ const Yatra = () => {
                         <img
                             src="/assets/hero-aarti.webp"
                             alt="Yatra Specials"
+                            loading="eager"
+                            decoding="async"
+                            {...({ fetchpriority: "high" } as Record<string, string>)}
                             className="w-full h-full object-cover"
                         />
                         {/* Sacred Devotional Gradient Overlay matching Figma Theme */}
@@ -371,11 +383,15 @@ const Yatra = () => {
                 </div>
 
                 {/* State Destination Map */}
-                <StateDestinationMap temples={temples} />
+                <Suspense fallback={<div className="min-h-[320px]" />}>
+                    <StateDestinationMap temples={temples} />
+                </Suspense>
 
                 {/* Explore by Region */}
                 <div className="bg-stone-100 mt-20 pb-20">
-                    <RegionTabs temples={temples} />
+                    <Suspense fallback={<div className="min-h-[320px]" />}>
+                        <RegionTabs temples={temples} />
+                    </Suspense>
                 </div>
 
                 {/* Sacred Temple Network */}
@@ -401,8 +417,8 @@ const Yatra = () => {
                             className="w-full max-w-6xl mx-auto"
                         >
                             <CarouselContent>
-                                {temples.map((temple: any, index) => (
-                                    <CarouselItem key={index} className="pl-4 md:basis-1/2 lg:basis-1/3">
+                                {temples.slice(0, 12).map((temple: any, index) => (
+                                    <CarouselItem key={temple._id || temple.slug || index} className="pl-4 md:basis-1/2 lg:basis-1/3">
                                         <div className="h-full py-2">
                                             <TempleNetworkCard {...temple} />
                                         </div>
@@ -429,7 +445,9 @@ const Yatra = () => {
 
                 {/* Spiritual Reads */}
                 <div className="bg-stone-50 border-t border-stone-100 py-10">
-                    <SpiritualReads />
+                    <Suspense fallback={<div className="min-h-[240px]" />}>
+                        <SpiritualReads />
+                    </Suspense>
                 </div>
 
                 {/* Mantra Banner */}

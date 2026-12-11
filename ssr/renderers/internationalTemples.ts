@@ -18,13 +18,13 @@
 // report; a non-scrolling parity check will report the below-fold headings as
 // "extra" in SSR.
 
-import { attr, esc, sanitizeRichTextSsr, stripHtmlToText } from '../html';
-import { icon } from '../icons';
-import { renderFooter, renderHeader } from '../shell';
-import { renderShareGuide } from '../components/shareGuide';
-import { accordionItem } from './shared';
-import { fetchApi, unwrap } from '../data';
-import type { RenderResult } from '../types';
+import { attr, esc, sanitizeRichTextSsr, stripHtmlToText } from '../html.js';
+import { icon } from '../icons.js';
+import { renderFooter, renderHeader } from '../shell.js';
+import { renderShareGuide } from '../components/shareGuide.js';
+import { accordionItem } from './shared.js';
+import { fetchApi, unwrap } from '../data.js';
+import type { RenderResult } from '../types.js';
 
 /** src/pages/InternationalTemple.tsx — split on newlines, drop blanks. */
 const parseList = (text?: string): string[] =>

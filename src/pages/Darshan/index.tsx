@@ -5,6 +5,7 @@ import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import DarshanCard from "./components/DarshanCard";
 import { getApiUrl, extractDataArray } from "@/utils/api";
+import { isHiddenDarshanResult } from "@/utils/darshanVisibility";
 import PageHero from "@/components/common/PageHero";
 import { MousePointerClick, CalendarCheck, Ticket, ArrowRight } from "lucide-react";
 import FilterBar from "@/components/common/FilterBar";
@@ -51,7 +52,8 @@ const Darshan = () => {
         fetch(getApiUrl('/api/darshan'))
             .then(res => (res.ok ? res.json() : []))
             .then(data => {
-                setDarshanTemples(extractDataArray(data));
+                const visibleDarshans = extractDataArray(data).filter((item: any) => !isHiddenDarshanResult(item));
+                setDarshanTemples(visibleDarshans);
                 setLoading(false);
             })
             .catch(err => {
@@ -214,8 +216,13 @@ const Darshan = () => {
                         {loading ? (
                             <div className="col-span-full text-center py-20 text-gray-500">Loading available darshans...</div>
                         ) : filteredTemples.length > 0 ? (
-                            filteredTemples.map((temple, index) => (
-                                <DarshanCard key={index} {...temple} />
+                            filteredTemples.map((temple: any, index) => (
+                                <DarshanCard
+                                    key={temple.slug || temple.id || index}
+                                    {...temple}
+                                    priority={index === 0}
+                                    isAboveFold={index < 3}
+                                />
                             ))
                         ) : (
                             <div className="col-span-full text-center py-12 text-muted-foreground">

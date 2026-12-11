@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import { X } from "lucide-react";
@@ -9,6 +9,14 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { getApiUrl } from "@/utils/api";
 import { isValidPhoneNumber, isValidEmail, isValidText } from "@/utils/validation";
+import { buildThankYouNavigation } from "@/utils/utm";
+
+const formatDateToYYYYMMDD = (d: Date) => {
+    const year = d.getFullYear();
+    const month = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    return `${year}-${month}-${day}`;
+};
 
 const Consultation = () => {
     const navigate = useNavigate();
@@ -20,6 +28,15 @@ const Consultation = () => {
         preferredDate: "",
         specialRequest: ""
     });
+
+    const { minDate, maxDate } = useMemo(() => {
+        const today = new Date();
+        const max = new Date(today.getFullYear() + 10, today.getMonth(), today.getDate());
+        return {
+            minDate: formatDateToYYYYMMDD(today),
+            maxDate: formatDateToYYYYMMDD(max)
+        };
+    }, []);
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
@@ -44,7 +61,29 @@ const Consultation = () => {
             return;
         }
 
-        if (!isValidText(formData.specialRequest, 1000)) {
+        const dateRegex = /^\d{4}-\d{2}-\d{2}$/;
+        if (!dateRegex.test(formData.preferredDate)) {
+            toast.error("Please enter a valid date in the format YYYY-MM-DD.");
+            return;
+        }
+
+        const parsedDate = new Date(formData.preferredDate);
+        if (isNaN(parsedDate.getTime())) {
+            toast.error("Please enter a valid date.");
+            return;
+        }
+
+        if (formData.preferredDate < minDate) {
+            toast.error("Preferred date cannot be in the past.");
+            return;
+        }
+
+        if (formData.preferredDate > maxDate) {
+            toast.error("Preferred date must be within the next 10 years.");
+            return;
+        }
+
+        if (formData.specialRequest && !isValidText(formData.specialRequest, { required: false, maxLength: 1000 })) {
             toast.error("Special request cannot exceed 1000 characters.");
             return;
         }
@@ -75,8 +114,9 @@ const Consultation = () => {
             const message = `Namaste 🙏\n\nI just booked a Consultation using the form.\n\n*Name:* ${formData.fullName}\n*Date:* ${formData.preferredDate}\n*Email:* ${formData.email}\n*Request:* ${formData.specialRequest}\n\nPlease confirm my booking.`;
             const whatsappLink = `https://api.whatsapp.com/send/?phone=918796973199&text=${encodeURIComponent(message)}&type=phone_number&app_absent=0`;
 
-            navigate("/thank-you", {
-                state: { whatsappLink, returnUrl: "/blogs" },
+            const { url: targetUrl, utm } = buildThankYouNavigation(window.location.pathname, null, "/thank-you");
+            navigate(targetUrl, {
+                state: { whatsappLink, returnUrl: "/blogs", utm },
                 replace: true
             });
         } catch (error) {
@@ -159,13 +199,24 @@ const Consultation = () => {
                                 <Input
                                     id="date"
                                     type="date"
-                                    min={new Date().toISOString().split('T')[0]}
+                                    min={minDate}
+                                    max={maxDate}
                                     value={formData.preferredDate}
-                                    onChange={(e) => setFormData({ ...formData, preferredDate: e.target.value })}
+                                    onChange={(e) => {
+                                        const val = e.target.value;
+                                        if (val) {
+                                            const parts = val.split("-");
+                                            // Prevent entering year longer than 4 digits (e.g. 55555)
+                                            if (parts[0] && parts[0].length > 4) {
+                                                return;
+                                            }
+                                        }
+                                        setFormData({ ...formData, preferredDate: val });
+                                    }}
                                     className={`h-12 border-stone-200 rounded-xl focus:border-orange-500 focus:ring-orange-500 text-base ${!formData.preferredDate ? 'text-stone-400' : 'text-stone-900'}`}
                                     required
                                 />
-                                <p className="text-[10px] text-stone-400 ml-2 mt-1 italic">Format: dd-mm-yyyy</p>
+                                <p className="text-[10px] text-stone-400 ml-2 mt-1 italic">Select a date between today and 10 years ahead</p>
                             </div>
 
                             <div className="space-y-1">
@@ -173,6 +224,7 @@ const Consultation = () => {
                                 <Textarea
                                     id="request"
                                     placeholder="Any specific requirements?"
+                                    maxLength={1000}
                                     value={formData.specialRequest}
                                     onChange={(e) => setFormData({ ...formData, specialRequest: e.target.value })}
                                     className="min-h-[100px] border-stone-200 rounded-xl focus:border-orange-500 focus:ring-orange-500 text-base resize-none p-4"

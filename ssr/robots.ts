@@ -20,6 +20,9 @@ const EXCLUDED_EXACT_ROUTES = new Set<string>([
 ]);
 
 const EXACT_APPROVED_ROUTES = new Set<string>([
+  // HOME
+  '/',
+
   // TEMPLE
   '/temples',
 

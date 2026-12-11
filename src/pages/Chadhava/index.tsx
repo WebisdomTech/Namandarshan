@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { Helmet } from "react-helmet-async";
 import { useNavigate } from "react-router-dom";
 import { Video, CheckCircle2, HandHeart, Loader2 } from "lucide-react";
 import Header from "@/components/layout/Header";
@@ -16,10 +17,19 @@ import FilterBar from "@/components/common/FilterBar";
 import PageHero from "@/components/common/PageHero";
 import SectionEyebrow from "@/components/common/SectionEyebrow";
 import { isValidPhoneNumber } from "@/utils/validation";
+import { resolveLocationState } from "@/utils/indianStates";
+
+interface TempleSummary {
+    _id?: string;
+    name?: string;
+    slug?: string;
+    location?: string;
+}
 
 const Chadhava = () => {
     const navigate = useNavigate();
     const [offerings, setOfferings] = useState<Offering[]>([]);
+    const [temples, setTemples] = useState<TempleSummary[]>([]);
     const [isLoading, setIsLoading] = useState(true);
     const [selectedOffering, setSelectedOffering] = useState<Offering | null>(null);
     const [isModalOpen, setIsModalOpen] = useState(false);
@@ -35,10 +45,17 @@ const Chadhava = () => {
     useEffect(() => {
         const fetchOfferings = async () => {
             try {
-                const response = await fetch(getApiUrl("/api/chadhava"));
-                if (response.ok) {
-                    const data = await response.json();
+                const [offeringsRes, templesRes] = await Promise.all([
+                    fetch(getApiUrl("/api/chadhava")),
+                    fetch(getApiUrl("/api/temples"))
+                ]);
+                if (offeringsRes.ok) {
+                    const data = await offeringsRes.json();
                     setOfferings(extractDataArray(data));
+                }
+                if (templesRes.ok) {
+                    const tData = await templesRes.json();
+                    setTemples(extractDataArray(tData));
                 }
             } catch (error) {
                 console.error("Failed to fetch chadhava offerings:", error);
@@ -53,14 +70,27 @@ const Chadhava = () => {
 
     const safeOfferings = Array.isArray(offerings) ? offerings : [];
 
-    // Extract unique temple names for filtering
-    const templeNames = Array.from(new Set(safeOfferings.map(o => o.templeName))).sort();
+    // Extract unique canonical Indian states for filtering
+    const states = Array.from(
+        new Set(
+            safeOfferings
+                .map((o) => resolveLocationState(o, temples))
+                .filter((state): state is string => Boolean(state))
+        )
+    ).sort();
 
-    const filteredOfferings = safeOfferings.filter(offering => {
-        const matchesSearch = offering.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-            offering.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
-            offering.templeName.toLowerCase().includes(searchQuery.toLowerCase());
-        const matchesState = selectedState === "all" || selectedState === "all_states" || offering.templeName === selectedState;
+    const query = searchQuery.toLowerCase();
+    const filteredOfferings = safeOfferings.filter((offering) => {
+        const matchesSearch =
+            (offering.name || "").toLowerCase().includes(query) ||
+            (offering.description || "").toLowerCase().includes(query) ||
+            (offering.templeName || "").toLowerCase().includes(query) ||
+            (offering.location || "").toLowerCase().includes(query);
+        const offeringState = resolveLocationState(offering, temples);
+        const matchesState =
+            selectedState === "all" ||
+            selectedState === "all_states" ||
+            offeringState === selectedState;
         return matchesSearch && matchesState;
     });
 
@@ -108,6 +138,14 @@ const Chadhava = () => {
                 keywords={["Chadhava", "Temple Offerings", "Online Pooja", "Hindu Rituals", "Vedic Chadhava", "Temple Donation"]}
                 description="Offer sacred chadhava online through trusted temple rituals."
             />
+            <Helmet>
+                <link
+                    rel="preload"
+                    as="image"
+                    href="https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/chadhawa-banner_ufgxt2.png"
+                    {...({ fetchpriority: "high" } as Record<string, string>)}
+                />
+            </Helmet>
             <Header />
             <main className="flex-grow pt-40 md:pt-48 lg:pt-52 pb-16">
 
@@ -151,6 +189,11 @@ const Chadhava = () => {
                                 <img
                                     src="https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/chadhawa-banner_ufgxt2.png"
                                     alt="Vedic Chadhava Offerings"
+                                    loading="eager"
+                                    decoding="async"
+                                    width={600}
+                                    height={400}
+                                    {...({ fetchpriority: "high" } as Record<string, string>)}
                                     className="w-full h-auto object-cover transform transition-transform duration-700 hover:scale-105"
                                 />
                             </div>
@@ -220,6 +263,10 @@ const Chadhava = () => {
                                     <img
                                         src="https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/Ayodhya_Ram_Mandir_Inauguration_fhfbun.jpg"
                                         alt="Temple Chadhava Ceremony"
+                                        loading="lazy"
+                                        decoding="async"
+                                        width={600}
+                                        height={400}
                                         className="w-full h-auto object-cover hover:scale-105 transition-transform duration-700"
                                     />
                                 </div>
@@ -240,7 +287,7 @@ const Chadhava = () => {
                     <FilterBar
                         onSearch={setSearchQuery}
                         onStateChange={setSelectedState}
-                        states={templeNames}
+                        states={states}
                         placeholder="Search offerings..."
                         selectedState={selectedState}
                         className="mb-10 max-w-4xl mx-auto"
@@ -253,8 +300,8 @@ const Chadhava = () => {
                     ) : (
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                             {filteredOfferings.length > 0 ? (
-                                filteredOfferings.map((offering) => (
-                                    <div key={offering.id} className="animate-fade-up">
+                                filteredOfferings.map((offering, index) => (
+                                    <div key={offering.slug || offering.id || index} className="animate-fade-up">
                                         <ChadhavaCard offering={offering} onBook={handleBook} />
                                     </div>
                                 ))
@@ -298,8 +345,9 @@ const Chadhava = () => {
             </main>
 
             {/* Booking Modal */}
-            <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
-                <DialogContent className="sm:max-w-[425px]">
+            {isModalOpen && (
+                <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
+                    <DialogContent className="sm:max-w-[425px]">
                     <DialogHeader>
                         <DialogTitle>Complete Your Offering</DialogTitle>
                         <DialogDescription>
@@ -364,6 +412,7 @@ const Chadhava = () => {
                     </form>
                 </DialogContent>
             </Dialog>
+            )}
 
             <Footer />
         </div>

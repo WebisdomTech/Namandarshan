@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { getApiUrl } from '@/utils/api';
+import { isHiddenDarshanResult } from '@/utils/darshanVisibility';
 
 interface AppLink {
     keyword: string;
@@ -23,7 +24,7 @@ const fetchLinks = async (): Promise<AppLink[]> => {
 
         if (Array.isArray(darshans)) {
             darshans.forEach((d: any) => {
-                if (d.name && d.slug) links.push({ keyword: d.name, url: `/darshan/${d.slug}` });
+                if (d.name && d.slug && !isHiddenDarshanResult(d)) links.push({ keyword: d.name, url: `/darshan/${d.slug}` });
             });
         }
         if (Array.isArray(pujas)) {

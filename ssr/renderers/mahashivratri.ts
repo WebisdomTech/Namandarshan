@@ -6,13 +6,13 @@
 // rendered in their revealed state so the content is present for crawlers — see
 // the note in ssr/renderers/internationalTemples.ts.
 
-import { attr, esc } from '../html';
-import { icon } from '../icons';
-import { renderFooter, renderHeader } from '../shell';
-import { renderShareGuide } from '../components/shareGuide';
-import { accordionItem } from './shared';
-import { buttonClass } from '../ui';
-import type { RenderResult } from '../types';
+import { attr, esc } from '../html.js';
+import { icon } from '../icons.js';
+import { renderFooter, renderHeader } from '../shell.js';
+import { renderShareGuide } from '../components/shareGuide.js';
+import { accordionItem } from './shared.js';
+import { buttonClass } from '../ui.js';
+import type { RenderResult } from '../types.js';
 
 const INTRO =
   'Mahashivratri is the most sacred night devoted to Lord Shiva, when the universe resonates with divine energy, devotion, and transformation. It is believed that prayers offered on this auspicious occasion bring inner peace, remove obstacles, and invite powerful blessings into one’s life. On this holy night, lakhs of devotees gather at Shiva temples across India, especially at the 12 Jyotirlingas, making darshan extremely crowded and time-consuming. To help devotees experience Mahadev’s blessings peacefully, Naman Darshan presents a Mahashivratri Guided Darshan Assistance Service, thoughtfully curated for a smooth, spiritually fulfilling journey. A knowledgeable Pandit Ji will accompany you, guide you through the temple, and share insights about the temple\'s history and significance.';
