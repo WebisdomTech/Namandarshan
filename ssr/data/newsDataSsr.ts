@@ -6,6 +6,8 @@
 // ssr/shell.ts pins the logo. Text is copied verbatim; if newsData.ts changes,
 // this file has to change with it.
 
+import { ssrAsset } from '../assetManifest.js';
+
 export interface SsrNewsItem {
   id: string;
   slug: string;
@@ -23,7 +25,7 @@ export const ssrNewsData: SsrNewsItem[] = [
     slug: 'padmanabhaswamy-treasure-limit',
     title: 'Supreme Court Verdict on Padmanabhaswamy Temple Vault B',
     date: 'February 14, 2024',
-    image: '/assets/padmanabhaswamy-CtWDrLYT.png',
+    image: ssrAsset('src/assets/news/padmanabhaswamy.webp'),
     summary:
       'The Supreme Court has deferred the decision on opening the mysterious Vault B of the Sree Padmanabhaswamy Temple.',
     content: `
@@ -40,7 +42,7 @@ export const ssrNewsData: SsrNewsItem[] = [
     slug: 'golden-temple-renovation',
     title: 'Golden Temple: New Gold Plating Project Initiated',
     date: 'March 01, 2024',
-    image: '/assets/golden-temple-C8yzM5Dh.png',
+    image: ssrAsset('src/assets/news/golden-temple.webp'),
     summary:
       'The SGPC has announced a comprehensive project to renovate the gold plating of the Harmandir Sahib.',
     content: `
@@ -55,7 +57,7 @@ export const ssrNewsData: SsrNewsItem[] = [
     slug: 'vaishno-devi-ropeway',
     title: 'New Ropeway for Vaishno Devi Pilgrims',
     date: 'March 10, 2024',
-    image: '/assets/vaishno-devi-DB0vDdmH.png',
+    image: ssrAsset('src/assets/news/vaishno-devi.webp'),
     summary:
       'A new passenger ropeway from Trikuta Hills to the Bhawan is set to reduce travel time significantly.',
     content: `

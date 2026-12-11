@@ -1,4 +1,4 @@
-// Server-rendered equivalent of the shared app chrome.
+ // Server-rendered equivalent of the shared app chrome.
 //
 // This mirrors, element for element, what these components render on first paint
 // for an anonymous visitor:
@@ -27,8 +27,9 @@ import {
   SITE_JSON_LD,
 } from './indexSnippets.js';
 import { ENTRY_JS, ENTRY_CSS } from './bundleAssets.js';
+import { ssrAsset } from './assetManifest.js';
 
-const LOGO_SRC = '/assets/naman-header-BqC4DKla.webp';
+const LOGO_SRC = ssrAsset('src/assets/naman-header.webp');
 
 /** Mirrors getLoginUrl() from src/utils/authRouting.ts for the logged-out header link. */
 export const loginHref = (pathname: string, search = ''): string => {

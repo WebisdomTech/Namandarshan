@@ -21,6 +21,7 @@ import { useAuth } from "@/context/AuthContext";
 import { getLoginUrl } from "@/utils/authRouting";
 import { useFormAbandonmentTracker } from "@/hooks/useFormAbandonmentTracker";
 import { isValidPhoneNumber, isValidEmail, normalizeDevoteeEmail } from "@/utils/validation";
+import { getBookingAttributionPayload } from "@/utils/utm";
 
 interface BookingModalProps {
   isOpen: boolean;
@@ -133,6 +134,7 @@ const BookingModal = ({
         message: trimmedMessage,
         amount: selectedOffering?.price || 1500,
       },
+      ...getBookingAttributionPayload(),
     };
 
      localStorage.setItem("phoneNumber", formData.whatsapp);

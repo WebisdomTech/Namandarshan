@@ -2,8 +2,9 @@ import { esc } from '../html.js';
 import { container, layout } from '../components/layout.js';
 import { icon } from '../icons.js';
 import type { RenderResult } from '../types.js';
+import { ssrAsset } from '../assetManifest.js';
 
-const VOLUNTEER_IMG = '/assets/Volunteerimg.png';
+const VOLUNTEER_IMG = ssrAsset('src/assets/Volunteerimg.webp');
 
 export const renderVolunteer = async (
   pathname: string,

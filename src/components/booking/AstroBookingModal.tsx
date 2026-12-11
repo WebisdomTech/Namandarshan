@@ -20,6 +20,7 @@ import {
     validateAppointmentDate,
     validateBirthDateAndTime,
 } from "@/utils/validation";
+import { buildThankYouNavigation, getBookingAttributionPayload } from "@/utils/utm";
 
 interface AstroBookingModalProps {
     isOpen: boolean;
@@ -169,7 +170,8 @@ const AstroBookingModal = ({ isOpen, onClose }: AstroBookingModalProps) => {
                 birthTime: formData.birthTime,
                 birthPlace: formData.birthPlace,
                 appointmentDate: formData.appointmentDate
-            }
+            },
+            ...getBookingAttributionPayload(),
         };
 
         try {
@@ -185,26 +187,9 @@ const AstroBookingModal = ({ isOpen, onClose }: AstroBookingModalProps) => {
 
                 onClose();
 
-                const currentPath = window.location.pathname;
-                let targetUrl = "/thank-you";
-                
-                // If we have a specific service ID/slug, and we are not already on its page, append it
-                const specificSlug = typeof serviceId !== 'undefined' ? serviceId : (typeof slug !== 'undefined' ? slug : null);
-                
-                if (currentPath !== "/" && currentPath !== "") {
-                    if (specificSlug && !currentPath.includes(specificSlug)) {
-                        targetUrl = `${currentPath}/${specificSlug}/thank-you`;
-                    } else {
-                        targetUrl = `${currentPath}/thank-you`;
-                    }
-                } else if (specificSlug) {
-                    targetUrl = `/${specificSlug}/thank-you`;
-                }
-                
-                // Clean up double slashes just in case
-                targetUrl = targetUrl.replace(/\/\//g, '/');
+                const { url: targetUrl, utm } = buildThankYouNavigation(window.location.pathname);
                 navigate(targetUrl, {
-                    state: { whatsappLink, returnUrl: window.location.pathname },
+                    state: { whatsappLink, returnUrl: window.location.pathname, utm },
                     replace: true
                 });
             } else {

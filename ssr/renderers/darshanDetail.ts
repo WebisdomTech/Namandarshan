@@ -19,24 +19,25 @@ import {
 import { ssrDarshans } from '../data/darshanFallbacks.js';
 import { liveChannels } from '../../src/data/liveDarshanData.js';
 import type { RenderResult } from '../types.js';
+import { ssrAsset } from '../assetManifest.js';
 
 const TESTIMONIALS_SAMPLE = [
   {
     name: 'Rajesh Sharma',
     location: 'Mumbai',
-    image: '/assets/man_image1-BTUzU61X.avif',
+    image: ssrAsset('src/assets/man_image1.avif'),
     text: 'Amazing experience! The Guided Darshan Assistance at Ram Mandir was seamless. Pandit Ji guided us through every step, and the prasad was delivered right to my home. Highly recommended!',
   },
   {
     name: 'Priya Patel',
     location: 'Ahmedabad',
-    image: '/assets/women_image1-BonCvnQY.avif',
+    image: ssrAsset('src/assets/women_image1.avif'),
     text: 'Requested Kedarnath Yatra package for my family. The arrangements were perfect - from helicopter transfer to hotel stays. A truly divine experience!',
   },
   {
     name: 'Anand Kumar',
     location: 'Delhi',
-    image: '/assets/man_image2-BV3cnklQ.avif',
+    image: ssrAsset('src/assets/man_image2.avif'),
     text: 'The online puja service is wonderful. Watched the entire Rudrabhishek live and received the prasad within 3 days. Panditji performed it beautifully.',
   },
 ];

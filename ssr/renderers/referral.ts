@@ -15,8 +15,9 @@ import { renderShareGuide } from '../components/shareGuide.js';
 import { buttonClass, cn } from '../ui.js';
 import { DEFAULT_SEO_DESCRIPTION, DEFAULT_SEO_TITLE } from '../components/layout.js';
 import type { RenderResult } from '../types.js';
+import { ssrAsset } from '../assetManifest.js';
 
-const NAMAN_LOGO = '/assets/naman-header-BqC4DKla.webp';
+const NAMAN_LOGO = ssrAsset('src/assets/naman-header.webp');
 const BASE_URL = 'https://namandarshan.com';
 
 const INPUT_BASE =

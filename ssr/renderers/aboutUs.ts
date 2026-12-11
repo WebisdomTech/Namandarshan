@@ -11,11 +11,12 @@ import { container, layout } from '../components/layout.js';
 import { renderShareGuide } from '../components/shareGuide.js';
 import { icon } from '../icons.js';
 import type { RenderResult } from '../types.js';
+import { ssrAsset } from '../assetManifest.js';
 
-const TEMPLE_LINE_ART = '/assets/temple-line-art-Duc3C84L.gif';
-const PRAYER_HANDS = '/assets/prayer-hands-1P25TDeB.png';
-const TEMPLE_BG = '/assets/temple-bg-BBVLg2VH.jpg';
-const MISSION_ILLUSTRATION = '/assets/mission-illustration-CMGZ1cSE.png';
+const TEMPLE_LINE_ART = ssrAsset('src/assets/about/temple-line-art.gif');
+const PRAYER_HANDS = ssrAsset('src/assets/about/prayer-hands.webp');
+const TEMPLE_BG = ssrAsset('src/assets/about/temple-bg.webp');
+const MISSION_ILLUSTRATION = ssrAsset('src/assets/about/mission-illustration.webp');
 
 const WHY_NAMAN = [
   {

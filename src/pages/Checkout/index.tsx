@@ -28,6 +28,7 @@ import { useAuth } from "@/context/AuthContext";
 import { LoginModal } from "@/components/auth/LoginModal";
 import { isValidEmail, isValidPhoneNumber, normalizeDevoteeEmail } from "@/utils/validation";
 import { loadRazorpay } from "@/utils/razorpay";
+import { getBookingAttributionPayload } from "@/utils/utm";
 import { PRODUCTS_DATA } from "@/pages/Product/data";
 
 const Checkout = () => {
@@ -542,6 +543,7 @@ const Checkout = () => {
         aadhaarCardName: aadhaarFileName || undefined,
         aadhaarCardBase64: aadhaarBase64 || undefined,
       },
+      ...getBookingAttributionPayload(),
     };
     localStorage.setItem("phoneNumber", formData.mobile);
 

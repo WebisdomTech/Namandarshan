@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { getApiUrl } from "@/utils/api";
 import { isValidPhoneNumber, isValidEmail, isValidText } from "@/utils/validation";
+import { buildThankYouNavigation } from "@/utils/utm";
 
 const formatDateToYYYYMMDD = (d: Date) => {
     const year = d.getFullYear();
@@ -113,8 +114,9 @@ const Consultation = () => {
             const message = `Namaste 🙏\n\nI just booked a Consultation using the form.\n\n*Name:* ${formData.fullName}\n*Date:* ${formData.preferredDate}\n*Email:* ${formData.email}\n*Request:* ${formData.specialRequest}\n\nPlease confirm my booking.`;
             const whatsappLink = `https://api.whatsapp.com/send/?phone=918796973199&text=${encodeURIComponent(message)}&type=phone_number&app_absent=0`;
 
-            navigate("/thank-you", {
-                state: { whatsappLink, returnUrl: "/blogs" },
+            const { url: targetUrl, utm } = buildThankYouNavigation(window.location.pathname, null, "/thank-you");
+            navigate(targetUrl, {
+                state: { whatsappLink, returnUrl: "/blogs", utm },
                 replace: true
             });
         } catch (error) {

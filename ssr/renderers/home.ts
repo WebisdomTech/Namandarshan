@@ -1,18 +1,60 @@
 // SSR renderer for the Homepage ('/')
 // Source of truth: src/pages/Index/index.tsx + src/pages/Index/components/*
 
-import { attr, esc } from '../html.js';
+import { attr, esc, mapJoin } from '../html.js';
 import { renderFooter, renderHeader } from '../shell.js';
 import { icon } from '../icons.js';
 import { button } from '../ui.js';
+import { asArray, fetchApi } from '../data.js';
+import { generateSlug } from '../slug.js';
+import { isHiddenDarshanResult } from '../../src/utils/darshanVisibility.js';
+import { getDarshanThumbnailUrl } from '../../src/utils/darshanImage.js';
 import type { RenderResult } from '../types.js';
 import { PRODUCTS_DATA as TRENDING_PRODUCTS } from '../../src/pages/Product/data.js';
+
+interface PremiumTemple {
+  id: number | string;
+  name: string;
+  location: string;
+  image: string;
+  slug?: string;
+}
+
+const FALLBACK_PREMIUM_TEMPLES: PremiumTemple[] = [
+  {
+    id: 14,
+    name: 'Somnath Temple',
+    location: 'Prabhas Patan, Veraval, Gujarat',
+    image: 'https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/file-1775651506060-355745042.jpeg',
+    slug: 'somnath-jyotirlinga-darshan-vipdarshan',
+  },
+  {
+    id: 15,
+    name: 'Dakshineswar Kali Temple',
+    location: 'Kolkata, West Bengal',
+    image: 'https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/file-1775651547558-449488181.jpeg',
+    slug: 'dakshineswar-kali-temple-darshan-vipdarshan',
+  },
+  {
+    id: 16,
+    name: 'Shri Siddhivinayak Ganapati Temple',
+    location: 'Prabhadevi, Mumbai',
+    image: 'https://namandarshan-bucket.s3.ap-south-1.amazonaws.com/images/file-1775651668970-681298050.jpeg',
+    slug: 'shri-siddhivinayak-ganapati-temple-vipdarshan',
+  },
+];
 
 export const renderHome = async (
   pathname: string,
   search: string,
   canonical: string
 ): Promise<RenderResult | null> => {
+  const apiTemples = asArray<PremiumTemple>(
+    await fetchApi('/api/darshan?limit=3&fields=id,name,location,image,slug')
+  )
+    .filter((item) => !isHiddenDarshanResult(item))
+    .slice(0, 3);
+  const premiumTemples = apiTemples.length > 0 ? apiTemples : FALLBACK_PREMIUM_TEMPLES;
 
   const trendingProductsHtml = TRENDING_PRODUCTS.map(
     (p) => `<div class="snap-start shrink-0 flex-[0_0_82%] sm:flex-[0_0_calc(50%-0.625rem)] md:flex-[0_0_calc(33.333%-0.833rem)] lg:flex-[0_0_calc(25%-0.938rem)] xl:flex-[0_0_calc(20%-1rem)] group bg-white rounded-2xl border border-stone-200/80 shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col justify-between">
@@ -146,38 +188,20 @@ export const renderHome = async (
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div class="group bg-white rounded-2xl overflow-hidden border border-stone-200 shadow-sm hover:shadow-lg transition-all">
+            ${mapJoin(premiumTemples, (temple) => {
+              const slug = temple.slug || generateSlug(temple.name, 'darshan');
+              const imageUrl = getDarshanThumbnailUrl(slug, temple.image);
+              return `<div class="group bg-white rounded-2xl overflow-hidden border border-stone-200 shadow-sm hover:shadow-lg transition-all">
               <div class="h-56 overflow-hidden">
-                <img src="/assets/banke-bihari.webp" alt="Banke Bihari Temple Vrindavan" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                <img src="${attr(imageUrl)}" alt="${attr(temple.name)}" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
               </div>
               <div class="p-6">
-                <h3 class="font-bold text-stone-900 text-xl mb-2">Banke Bihari Temple</h3>
-                <p class="text-xs text-stone-500 mb-4">Vrindavan, Uttar Pradesh</p>
-                <a href="/darshan/banke-bihari">${button('View Darshan Details', { variant: 'outline', className: 'w-full font-semibold' })}</a>
+                <h3 class="font-bold text-stone-900 text-xl mb-2">${esc(temple.name)}</h3>
+                <p class="text-xs text-stone-500 mb-4">${esc(temple.location)}</p>
+                <a href="${attr(`/darshan/${slug}`)}">${button('View Darshan Details', { variant: 'outline', className: 'w-full font-semibold' })}</a>
               </div>
-            </div>
-
-            <div class="group bg-white rounded-2xl overflow-hidden border border-stone-200 shadow-sm hover:shadow-lg transition-all">
-              <div class="h-56 overflow-hidden">
-                <img src="/assets/somnath.jpg" alt="Somnath Jyotirlinga Temple" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-              </div>
-              <div class="p-6">
-                <h3 class="font-bold text-stone-900 text-xl mb-2">Somnath Jyotirlinga</h3>
-                <p class="text-xs text-stone-500 mb-4">Veraval, Gujarat</p>
-                <a href="/darshan/shree-somnath-jyotirling-temple">${button('View Darshan Details', { variant: 'outline', className: 'w-full font-semibold' })}</a>
-              </div>
-            </div>
-
-            <div class="group bg-white rounded-2xl overflow-hidden border border-stone-200 shadow-sm hover:shadow-lg transition-all">
-              <div class="h-56 overflow-hidden">
-                <img src="/assets/kashi.avif" alt="Kashi Vishwanath Temple" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-              </div>
-              <div class="p-6">
-                <h3 class="font-bold text-stone-900 text-xl mb-2">Kashi Vishwanath Temple</h3>
-                <p class="text-xs text-stone-500 mb-4">Varanasi, Uttar Pradesh</p>
-                <a href="/darshan/kashi-vishwanath-temple">${button('View Darshan Details', { variant: 'outline', className: 'w-full font-semibold' })}</a>
-              </div>
-            </div>
+            </div>`;
+            })}
           </div>
         </div>
       </section>

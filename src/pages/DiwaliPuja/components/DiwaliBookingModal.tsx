@@ -16,6 +16,7 @@ import { DiwaliPackage, DIWALI_PACKAGES, COUNTRIES_CONFIG, CountryConfig } from 
 import { loadRazorpay } from "@/utils/razorpay";
 import { getApiUrl } from "@/utils/api";
 import { isValidEmail, isValidPhoneNumber, normalizeDevoteeEmail } from "@/utils/validation";
+import { getBookingAttributionPayload } from "@/utils/utm";
 
 interface DiwaliBookingModalProps {
   isOpen: boolean;
@@ -340,7 +341,8 @@ export const DiwaliBookingModal: React.FC<DiwaliBookingModalProps> = ({
       status: "new lead",
       payment: {
         status: "pending"
-      }
+      },
+      ...getBookingAttributionPayload(),
     };
 
     let dbOrderId = bookingRefId;

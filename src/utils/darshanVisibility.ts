@@ -37,3 +37,4 @@ export const isHiddenDarshanResult = (item: DarshanLike): boolean => {
 
   return false;
 };
+
