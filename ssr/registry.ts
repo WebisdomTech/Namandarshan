@@ -67,6 +67,8 @@ import { renderKundaliReport } from './renderers/kundaliReport.js';
 import { renderHinduCalendar } from './renderers/hinduCalendar.js';
 import { renderGame } from './renderers/game.js';
 import { renderHome } from './renderers/home.js';
+import { renderOccasionDetail, renderOccasionsListing } from './renderers/occasions.js';
+import { renderProductListing } from './renderers/productListing.js';
 
 interface RouteEntry {
   /** Exact path, or a prefix with `:slug` for a single dynamic segment. */
