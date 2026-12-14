@@ -72,7 +72,10 @@ const UtmTracker = () => {
                     utmCampaign,
                     utmTerm,
                     utmContent,
-                    gclid: gclid || gbraid || wbraid,
+                    gclid: gclid || undefined,
+                    gbraid: gbraid || undefined,
+                    wbraid: wbraid || undefined,
+                    referrer: document.referrer || undefined,
                 });
             }
         } else {
@@ -82,6 +85,7 @@ const UtmTracker = () => {
                 recordUtmTrack({
                     utmSource: "organic",
                     utmMedium: "direct",
+                    referrer: document.referrer || undefined,
                 });
              }
         }

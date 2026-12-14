@@ -40,36 +40,6 @@ interface HeroSlide {
 }
 
 const heroSlides: HeroSlide[] = [
-  // Sharad Navratri 2026 Promotional Banner
-  {
-    image: "/assets/Home_page_banner/Navratri.webp",
-    mobileImage: "/assets/Home_page_banner/Navratri_Mobile.webp",
-    tagline: "SHARAD NAVRATRI 2026",
-    heading: "Seek Maa Durga’s Divine Blessings This Navratri",
-    supportingText: "Plan Your Sacred Darshan & Puja at India’s Revered Temples",
-    cta: "Explore Navratri Darshan",
-    path: "/darshan/mata-vaishno-devi-vipdarshan",
-    hideByNaman: true,
-    style: {
-      objectFit: "cover",
-      objectPosition: "center 30%",
-    },
-  },
-  // Diwali 2026 Promotional Banner
-  {
-    image: "/assets/Home_page_banner/Diwali.webp",
-    mobileImage: "/assets/Home_page_banner/Diwali_Mobile.webp",
-    tagline: "DIWALI 2026",
-    heading: "Light Up Your Diwali with Divine Blessings",
-    supportingText: "Experience Sacred Darshan & Lakshmi Puja at India’s Revered Temples",
-    cta: "Explore Diwali Puja",
-    path: "/puja/maha-laxhmi-mata-puja",
-    hideByNaman: true,
-    style: {
-      objectFit: "cover",
-      objectPosition: "center 30%",
-    },
-  },
   // NamanDarshan App Promotion Banner
   {
     image: "/assets/Home_page_banner/namandarshan-app-banner.webp",

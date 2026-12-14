@@ -110,24 +110,24 @@ export const renderHome = async (
       <section class="relative bg-stone-900 text-white min-h-[500px] md:min-h-[600px] flex items-center overflow-hidden">
         <div class="absolute inset-0 z-0">
           <picture>
-            <source media="(max-width: 767px)" srcset="/assets/Home_page_banner/Navratri_Mobile.webp" />
-            <img src="/assets/Home_page_banner/Navratri.webp" alt="Sharad Navratri 2026 Naman Darshan" class="w-full h-full object-cover object-center opacity-40" fetchpriority="high" loading="eager" />
+            <source media="(max-width: 767px)" srcset="/assets/Home_page_banner/namandarshan-app-banner-mobile.webp" />
+            <img src="/assets/Home_page_banner/namandarshan-app-banner.webp" alt="NamanDarshan app promotion featuring live temple darshan, online puja, prasadam, and the Google Play download option" class="w-full h-full object-cover object-center opacity-40" fetchpriority="high" loading="eager" />
           </picture>
           <div class="absolute inset-0 bg-gradient-to-t from-stone-950 via-stone-900/60 to-transparent"></div>
         </div>
 
         <div class="container mx-auto px-4 relative z-10 py-16 text-center max-w-4xl">
-          <p class="text-amber-400 font-semibold text-sm md:text-base uppercase tracking-widest mb-3">SHARAD NAVRATRI 2026</p>
+          <p class="text-amber-400 font-semibold text-sm md:text-base uppercase tracking-widest mb-3">NAMANDARSHAN – SPIRITUAL & TEMPLE APP</p>
           <h1 class="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-white mb-4 leading-tight">
-            Seek Maa Durga’s Divine Blessings This Navratri
+            Discover Divine India with the NamanDarshan App
           </h1>
           <p class="text-stone-300 text-base md:text-lg max-w-2xl mx-auto mb-8 leading-relaxed">
-            Explore trusted temple darshan assistance, online pujas, authentic prasadam, chadhava and pilgrimage yatra packages across India.
+            Enjoy Live Temple Darshan, Book Online Puja & Seva, Order Prasadam to Your Home, and Explore Your Spiritual Journey Anytime, Anywhere.
           </p>
 
           <div class="flex flex-wrap justify-center gap-4">
-            <a href="/darshan/mata-vaishno-devi-vipdarshan">
-              ${button('Explore Navratri Darshan', { variant: 'default', className: 'bg-gradient-to-r from-orange-600 to-amber-600 text-white font-bold px-8 py-3 rounded-xl text-base shadow-lg hover:scale-105 transition-all' })}
+            <a href="https://play.google.com/store/apps/details?id=com.webisdom.namandarshan&pcampaignid=web_share" target="_blank" rel="noopener noreferrer">
+              ${button('Download the NamanDarshan App', { variant: 'default', className: 'bg-gradient-to-r from-orange-600 to-amber-600 text-white font-bold px-8 py-3 rounded-xl text-base shadow-lg hover:scale-105 transition-all' })}
             </a>
             <a href="/darshan">
               ${button('View All Temples & Shrines', { variant: 'outline', className: 'bg-white/10 text-white border-white/30 font-semibold px-8 py-3 rounded-xl text-base hover:bg-white/20 transition-all' })}
