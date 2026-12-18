@@ -6,11 +6,11 @@ import HeroSection from "./components/HeroSection";
 import RevealOnScroll from "@/components/ui/RevealOnScroll";
 import AiYatraBanner from "./components/AiYatraBanner";
 import AajKiTithiWidget from "./components/AajKiTithiWidget";
+import MissionSection from "./components/MissionSection";
+import PremiumTemples from "./components/PremiumTemples";
+import TrendingProducts from "./components/TrendingProducts";
 
-const MissionSection = lazy(() => import("./components/MissionSection"));
 const PopularYatras = lazy(() => import("./components/PopularYatras"));
-const PremiumTemples = lazy(() => import("./components/PremiumTemples"));
-const TrendingProducts = lazy(() => import("./components/TrendingProducts"));
 const DailyAartiSection = lazy(() => import("./components/DailyAartiSection"));
 const LiveDarshan = lazy(() => import("./components/LiveDarshan"));
 const PujaServices = lazy(() => import("./components/PujaServices"));
@@ -55,29 +55,13 @@ const Index = () => {
 
         <HeroSection />
 
-        <Suspense fallback={<div className="min-h-[200px]" />}>
-          <RevealOnScroll>
-            <MissionSection />
-          </RevealOnScroll>
-        </Suspense>
+        <MissionSection />
 
-        <Suspense fallback={<div className="min-h-[200px]" />}>
-          <RevealOnScroll>
-            <AiYatraBanner />
-          </RevealOnScroll>
-        </Suspense>
+        <AiYatraBanner />
 
-        <Suspense fallback={<div className="min-h-[400px]" />}>
-          <RevealOnScroll>
-            <PremiumTemples />
-          </RevealOnScroll>
-        </Suspense>
+        <PremiumTemples />
 
-        <Suspense fallback={<div className="min-h-[400px]" />}>
-          <RevealOnScroll>
-            <TrendingProducts />
-          </RevealOnScroll>
-        </Suspense>
+        <TrendingProducts />
 
         <Suspense fallback={<div className="min-h-[400px]" />}>
           <RevealOnScroll>

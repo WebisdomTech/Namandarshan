@@ -645,9 +645,8 @@ const HeroSection = () => {
         <div className="bg-white/95 backdrop-blur-md rounded-full px-3 py-1.5 md:px-4 md:py-2 shadow-lg flex items-center gap-2">
           <span className="text-base md:text-xl">🚩</span>
           <span className="text-[10px] md:text-sm font-medium text-foreground whitespace-normal leading-tight">
-            <strong>{bookingNotifications[currentNotification].name}</strong>{" "}
-            just booked {bookingNotifications[currentNotification].service} at{" "}
-            {bookingNotifications[currentNotification].temple}
+            <strong>{bookingNotifications[currentNotification].name}</strong>
+            {` just booked ${bookingNotifications[currentNotification].service} at ${bookingNotifications[currentNotification].temple}`}
           </span>
         </div>
       </div>

@@ -5,15 +5,25 @@ import DarshanCard from "../../Darshan/components/DarshanCard";
 import { useState, useEffect } from "react";
 import { getApiUrl } from "@/utils/api";
 
+const getInitialTemples = (): any[] => {
+  if (typeof window !== "undefined") {
+    const seeded = (window as any).__INITIAL_HOME_TEMPLES__;
+    if (Array.isArray(seeded) && seeded.length > 0) {
+      return seeded.slice(0, 3);
+    }
+  }
+  return [];
+};
+
 const PremiumTemples = () => {
-  const [temples, setTemples] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [temples, setTemples] = useState<any[]>(getInitialTemples);
+  const [loading, setLoading] = useState<boolean>(() => getInitialTemples().length === 0);
 
   useEffect(() => {
     fetch(getApiUrl('/api/darshan?limit=3&fields=id,name,location,image,slug'))
       .then(res => res.json())
       .then(data => {
-        if (Array.isArray(data)) {
+        if (Array.isArray(data) && data.length > 0) {
           setTemples(data.slice(0, 3));
         }
         setLoading(false);

@@ -9,7 +9,7 @@ import { User, Phone, Mail, Users, Calendar, MessageSquare } from "lucide-react"
 import { getApiUrl } from "@/utils/api";
 import { useAuth } from "@/context/AuthContext";
 import { useFormAbandonmentTracker } from "@/hooks/useFormAbandonmentTracker";
-import { isValidPhoneNumber, isValidEmail, isValidInteger, normalizeDevoteeEmail } from "@/utils/validation";
+import { isValidMobileNumber, isValidEmail, isValidInteger, normalizeDevoteeEmail, sanitizeMobileNumber } from "@/utils/validation";
 import { buildThankYouNavigation, getBookingAttributionPayload } from "@/utils/utm";
 
 const formatDateToYYYYMMDD = (d: Date) => {
@@ -76,8 +76,8 @@ const YatraBookingModal = ({ isOpen, onClose, serviceName }: YatraBookingModalPr
             return;
         }
 
-        if (!isValidPhoneNumber(formData.phone, true)) {
-            toast.error("Please enter a valid WhatsApp / phone number.");
+        if (!isValidMobileNumber(formData.phone, true)) {
+            toast.error("Please enter a valid 10-digit WhatsApp / mobile number.");
             return;
         }
 
@@ -221,9 +221,11 @@ const YatraBookingModal = ({ isOpen, onClose, serviceName }: YatraBookingModalPr
                                 </div>
                                 <Input
                                     type="tel"
-                                    placeholder="WhatsApp Number"
+                                    inputMode="numeric"
+                                    maxLength={10}
+                                    placeholder="10-digit WhatsApp number"
                                     value={formData.phone}
-                                    onChange={(e) => handleChange("phone", e.target.value)}
+                                    onChange={(e) => handleChange("phone", sanitizeMobileNumber(e.target.value))}
                                     className="pl-10 h-11 border-orange-200 focus:border-orange-500 focus:ring-orange-500 rounded-lg"
                                     required
                                 />

@@ -62,7 +62,10 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     const [isAdminAuthenticated, setIsAdminAuthenticated] = useState<boolean>(false);
     const [user, setUser] = useState<User | null>(null);
     const [admin, setAdmin] = useState<User | null>(null);
-    const [isLoading, setIsLoading] = useState<boolean>(true);
+    const [isLoading, setIsLoading] = useState<boolean>(() => {
+        if (typeof window === 'undefined') return false;
+        return Boolean(localStorage.getItem('userToken'));
+    });
 
     useEffect(() => {
         // App Load: Check Tokens

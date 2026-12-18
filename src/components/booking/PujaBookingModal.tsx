@@ -11,7 +11,7 @@ import { Loader2 } from "lucide-react";
 import { getApiUrl } from "@/utils/api";
 import { useAuth } from "@/context/AuthContext";
 import { useFormAbandonmentTracker } from "@/hooks/useFormAbandonmentTracker";
-import { isValidPhoneNumber, isValidEmail, isValidInteger, normalizeDevoteeEmail } from "@/utils/validation";
+import { isValidMobileNumber, isValidEmail, isValidInteger, normalizeDevoteeEmail, sanitizeMobileNumber } from "@/utils/validation";
 import { buildThankYouNavigation, getBookingAttributionPayload } from "@/utils/utm";
 
 const formatDateToYYYYMMDD = (d: Date) => {
@@ -110,8 +110,8 @@ const PujaBookingModal = ({ isOpen, onClose, mode, bookingType = "Individual", p
             return;
         }
 
-        if (!isValidPhoneNumber(formData.mobile, true)) {
-            toast.error("Please enter a valid WhatsApp / phone number.");
+        if (!isValidMobileNumber(formData.mobile, true)) {
+            toast.error("Please enter a valid 10-digit WhatsApp / mobile number.");
             return;
         }
 
@@ -264,10 +264,12 @@ const PujaBookingModal = ({ isOpen, onClose, mode, bookingType = "Individual", p
                                 <Input
                                     id="mobile"
                                     type="tel"
+                                    inputMode="numeric"
+                                    maxLength={10}
                                     required
-                                    placeholder="91XXXXXXXXXX"
+                                    placeholder="10-digit WhatsApp number"
                                     value={formData.mobile}
-                                    onChange={(e) => setFormData({ ...formData, mobile: e.target.value })}
+                                    onChange={(e) => setFormData({ ...formData, mobile: sanitizeMobileNumber(e.target.value) })}
                                     className="h-12 border-orange-200 focus:ring-orange-500 rounded-xl bg-orange-50/30"
                                 />
                             </div>

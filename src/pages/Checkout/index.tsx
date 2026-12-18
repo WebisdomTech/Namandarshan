@@ -26,7 +26,7 @@ import { indianStates } from "@/utils/indianStates";
 import { useCart, CartItem } from "@/context/CartContext";
 import { useAuth } from "@/context/AuthContext";
 import { LoginModal } from "@/components/auth/LoginModal";
-import { isValidEmail, isValidPhoneNumber, normalizeDevoteeEmail } from "@/utils/validation";
+import { isValidEmail, isValidMobileNumber, normalizeDevoteeEmail, normalizePrefilledMobile, sanitizeMobileNumber } from "@/utils/validation";
 import { loadRazorpay } from "@/utils/razorpay";
 import { getBookingAttributionPayload } from "@/utils/utm";
 import { PRODUCTS_DATA } from "@/pages/Product/data";
@@ -129,9 +129,9 @@ const Checkout = () => {
 
   const [formData, setFormData] = useState({
     name: incomingAddress.name || "",
-    mobile: incomingAddress.mobile || "",
+    mobile: normalizePrefilledMobile(incomingAddress.mobile),
     email: incomingAddress.email || "",
-    whatsapp: incomingAddress.whatsapp || incomingAddress.mobile || "",
+    whatsapp: normalizePrefilledMobile(incomingAddress.whatsapp || incomingAddress.mobile),
     pincode: incomingAddress.pincode || "",
     state: incomingAddress.state || "",
     city: incomingAddress.city || "",
@@ -210,7 +210,9 @@ const Checkout = () => {
         if (parsedAddresses && parsedAddresses.length > 0 && !incomingAddress.mobile) {
           setFormData(prev => ({
             ...prev,
-            ...parsedAddresses[0]
+            ...parsedAddresses[0],
+            mobile: normalizePrefilledMobile(parsedAddresses[0].mobile),
+            whatsapp: normalizePrefilledMobile(parsedAddresses[0].whatsapp || parsedAddresses[0].mobile),
           }));
           setSaveAddress(true);
         }
@@ -272,15 +274,19 @@ const Checkout = () => {
   }, [formData.pincode]);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setFormData({ ...formData, [e.target.id]: e.target.value });
+    const { id, value } = e.target;
+    setFormData({
+      ...formData,
+      [id]: id === "mobile" ? sanitizeMobileNumber(value) : value,
+    });
   };
 
   const selectAddress = (addr: any) => {
     setFormData({
       name: addr.name || "",
-      mobile: addr.mobile || "",
+      mobile: normalizePrefilledMobile(addr.mobile),
       email: addr.email || "",
-      whatsapp: addr.whatsapp || "",
+      whatsapp: normalizePrefilledMobile(addr.whatsapp || addr.mobile),
       pincode: addr.pincode || "",
       state: addr.state || "",
       city: addr.city || "",
@@ -455,8 +461,8 @@ const Checkout = () => {
       setCheckoutStep(1);
       return;
     }
-    if (!isValidPhoneNumber(formData.mobile, true)) {
-      toast.error("Please enter a valid mobile number.");
+    if (!isValidMobileNumber(formData.mobile, true)) {
+      toast.error("Please enter a valid 10-digit mobile number.");
       setCheckoutStep(1);
       return;
     }
@@ -995,7 +1001,7 @@ const Checkout = () => {
                           <div className="grid md:grid-cols-2 gap-6">
                             <div className="space-y-2 group">
                               <Label htmlFor="mobile" className="text-stone-700 font-semibold group-focus-within:text-orange-600 transition-colors">Mobile Number *</Label>
-                              <Input id="mobile" type="tel" value={formData.mobile} onChange={handleInputChange} required className="h-14 rounded-2xl bg-stone-50/50 border-stone-200 focus-visible:ring-orange-500 focus-visible:border-orange-500 transition-all shadow-sm" placeholder="+91 98765 43210" />
+                              <Input id="mobile" type="tel" inputMode="numeric" maxLength={10} value={formData.mobile} onChange={handleInputChange} required className="h-14 rounded-2xl bg-stone-50/50 border-stone-200 focus-visible:ring-orange-500 focus-visible:border-orange-500 transition-all shadow-sm" placeholder="10-digit mobile number" />
                             </div>
                             <div className="space-y-2 group relative">
                               <Label htmlFor="pincode" className="text-stone-700 font-semibold group-focus-within:text-orange-600 transition-colors">Pincode *</Label>
@@ -1080,8 +1086,8 @@ const Checkout = () => {
                                   toast.error("Please enter a valid email address.");
                                   return;
                                 }
-                                if (!isValidPhoneNumber(formData.mobile, true)) {
-                                  toast.error("Please enter a valid mobile number.");
+                                if (!isValidMobileNumber(formData.mobile, true)) {
+                                  toast.error("Please enter a valid 10-digit mobile number.");
                                   return;
                                 }
                                 if (!formData.pincode.trim() || formData.pincode.length !== 6) {

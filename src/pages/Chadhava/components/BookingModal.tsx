@@ -20,7 +20,7 @@ import { getApiUrl } from "@/utils/api";
 import { useAuth } from "@/context/AuthContext";
 import { getLoginUrl } from "@/utils/authRouting";
 import { useFormAbandonmentTracker } from "@/hooks/useFormAbandonmentTracker";
-import { isValidPhoneNumber, isValidEmail, normalizeDevoteeEmail } from "@/utils/validation";
+import { isValidMobileNumber, isValidEmail, normalizeDevoteeEmail, sanitizeMobileNumber } from "@/utils/validation";
 import { getBookingAttributionPayload } from "@/utils/utm";
 
 interface BookingModalProps {
@@ -79,10 +79,10 @@ const BookingModal = ({
       return;
     }
 
-    if (!isValidPhoneNumber(formData.whatsapp, true)) {
+    if (!isValidMobileNumber(formData.whatsapp, true)) {
       toast({
         title: "Validation Error",
-        description: "Please enter a valid WhatsApp / phone number.",
+        description: "Please enter a valid 10-digit WhatsApp / mobile number.",
         variant: "destructive"
       });
       return;
@@ -279,11 +279,13 @@ const BookingModal = ({
                     id="whatsapp"
                     required
                     type="tel"
+                    inputMode="numeric"
+                    maxLength={10}
                     value={formData.whatsapp}
                     onChange={(e) =>
-                      setFormData({ ...formData, whatsapp: e.target.value })
+                      setFormData({ ...formData, whatsapp: sanitizeMobileNumber(e.target.value) })
                     }
-                    placeholder="+91 98765 43210"
+                    placeholder="10-digit WhatsApp number"
                     className="h-12 text-base border-[#FED7AA] focus:ring-[#FB923C] focus:border-[#FB923C] rounded-xl bg-white placeholder:text-gray-400 font-medium"
                   />
                 </div>

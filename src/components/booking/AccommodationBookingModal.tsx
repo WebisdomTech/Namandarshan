@@ -10,7 +10,7 @@ import { User, Phone, Mail, Calendar, Home, Users, Building, MessageSquare, Shie
 import { getApiUrl } from "@/utils/api";
 import { useAuth } from "@/context/AuthContext";
 import { useFormAbandonmentTracker } from "@/hooks/useFormAbandonmentTracker";
-import { isValidPhoneNumber, isValidEmail, isDateAfter, normalizeDevoteeEmail } from "@/utils/validation";
+import { isValidMobileNumber, isValidEmail, isDateAfter, normalizeDevoteeEmail, sanitizeMobileNumber } from "@/utils/validation";
 import { buildThankYouNavigation, getBookingAttributionPayload } from "@/utils/utm";
 
 const formatDateToYYYYMMDD = (d: Date) => {
@@ -98,8 +98,8 @@ const AccommodationBookingModal = ({
             return;
         }
 
-        if (!isValidPhoneNumber(formData.phone, true)) {
-            toast.error("Please enter a valid mobile / WhatsApp number.");
+        if (!isValidMobileNumber(formData.phone, true)) {
+            toast.error("Please enter a valid 10-digit mobile / WhatsApp number.");
             return;
         }
 
@@ -311,9 +311,11 @@ const AccommodationBookingModal = ({
                                 <Input
                                     required
                                     type="tel"
-                                    placeholder="+91 98765 43210"
+                                    inputMode="numeric"
+                                    maxLength={10}
+                                    placeholder="10-digit mobile number"
                                     value={formData.phone}
-                                    onChange={(e) => handleChange("phone", e.target.value)}
+                                    onChange={(e) => handleChange("phone", sanitizeMobileNumber(e.target.value))}
                                     className="rounded-xl border-stone-300 focus:border-[#D77E1E] focus:ring-[#D77E1E]"
                                 />
                             </div>

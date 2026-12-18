@@ -16,7 +16,7 @@ import { getApiUrl, extractDataArray } from "@/utils/api";
 import FilterBar from "@/components/common/FilterBar";
 import PageHero from "@/components/common/PageHero";
 import SectionEyebrow from "@/components/common/SectionEyebrow";
-import { isValidPhoneNumber } from "@/utils/validation";
+import { isValidMobileNumber, sanitizeMobileNumber } from "@/utils/validation";
 import { resolveLocationState } from "@/utils/indianStates";
 
 interface TempleSummary {
@@ -111,10 +111,10 @@ const Chadhava = () => {
             return;
         }
 
-        if (!isValidPhoneNumber(formData.phone, true)) {
+        if (!isValidMobileNumber(formData.phone, true)) {
             toast({
                 title: "Validation Error",
-                description: "Please enter a valid phone number.",
+                description: "Please enter a valid 10-digit mobile number.",
                 variant: "destructive"
             });
             return;
@@ -398,9 +398,11 @@ const Chadhava = () => {
                                 id="phone"
                                 required
                                 type="tel"
+                                inputMode="numeric"
+                                maxLength={10}
                                 value={formData.phone}
-                                onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                                placeholder="+9187969 73199"
+                                onChange={(e) => setFormData({ ...formData, phone: sanitizeMobileNumber(e.target.value) })}
+                                placeholder="10-digit mobile number"
                             />
                         </div>
 

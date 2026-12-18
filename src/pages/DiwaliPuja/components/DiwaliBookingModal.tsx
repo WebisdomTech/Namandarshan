@@ -15,7 +15,7 @@ import {
 import { DiwaliPackage, DIWALI_PACKAGES, COUNTRIES_CONFIG, CountryConfig } from "../data/diwaliData";
 import { loadRazorpay } from "@/utils/razorpay";
 import { getApiUrl } from "@/utils/api";
-import { isValidEmail, isValidPhoneNumber, normalizeDevoteeEmail } from "@/utils/validation";
+import { isValidEmail, isValidMobileNumber, isValidPhoneNumber, normalizeDevoteeEmail, sanitizeMobileNumber } from "@/utils/validation";
 import { getBookingAttributionPayload } from "@/utils/utm";
 
 interface DiwaliBookingModalProps {
@@ -278,8 +278,13 @@ export const DiwaliBookingModal: React.FC<DiwaliBookingModalProps> = ({
       toast.error("Please enter your Full Name.");
       return;
     }
-    if (!formData.whatsapp.trim() || !isValidPhoneNumber(formData.whatsapp, true)) {
-      toast.error("Please enter a valid WhatsApp phone number with country code.");
+    if (isNRI) {
+      if (!formData.whatsapp.trim() || !isValidPhoneNumber(formData.whatsapp, true)) {
+        toast.error("Please enter a valid WhatsApp phone number with country code.");
+        return;
+      }
+    } else if (!isValidMobileNumber(formData.whatsapp, true)) {
+      toast.error("Please enter a valid 10-digit WhatsApp number.");
       return;
     }
     if (!formData.email.trim() || !isValidEmail(formData.email, false)) {
@@ -668,12 +673,20 @@ export const DiwaliBookingModal: React.FC<DiwaliBookingModalProps> = ({
                   </div>
 
                   <div className="space-y-1.5">
-                    <Label className="text-stone-300 text-xs">WhatsApp Number (with Country Code) *</Label>
+                    <Label className="text-stone-300 text-xs">
+                      {isNRI ? "WhatsApp Number (with Country Code) *" : "WhatsApp Number *"}
+                    </Label>
                     <Input 
                       required
-                      placeholder="e.g. +91 98765 43210 or +65 9123 4567"
+                      type="tel"
+                      inputMode={isNRI ? "tel" : "numeric"}
+                      maxLength={isNRI ? undefined : 10}
+                      placeholder={isNRI ? "e.g. +91 98765 43210 or +65 9123 4567" : "10-digit WhatsApp number"}
                       value={formData.whatsapp}
-                      onChange={(e) => setFormData({...formData, whatsapp: e.target.value})}
+                      onChange={(e) => setFormData({
+                        ...formData,
+                        whatsapp: isNRI ? e.target.value : sanitizeMobileNumber(e.target.value)
+                      })}
                       className="bg-stone-800/80 border-stone-700 text-white focus:border-amber-500"
                     />
                   </div>

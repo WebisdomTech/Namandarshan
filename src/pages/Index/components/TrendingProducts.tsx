@@ -216,7 +216,7 @@ const TrendingProducts: React.FC = () => {
                     <span>{product.ratingValue}</span>
                   </div>
                   <span className="text-stone-400 text-[11px]">
-                    ({product.reviewCount} reviews)
+                    {`(${product.reviewCount} reviews)`}
                   </span>
                 </div>
 
@@ -225,10 +225,10 @@ const TrendingProducts: React.FC = () => {
                   <div>
                     <div className="flex items-baseline gap-1.5">
                       <span className="font-extrabold text-stone-900 text-lg">
-                        ₹{product.price.toLocaleString("en-IN")}
+                        {`₹${product.price.toLocaleString("en-IN")}`}
                       </span>
                       <span className="text-xs text-stone-400 line-through">
-                        ₹{product.originalPrice.toLocaleString("en-IN")}
+                        {`₹${product.originalPrice.toLocaleString("en-IN")}`}
                       </span>
                     </div>
                   </div>

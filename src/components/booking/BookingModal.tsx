@@ -12,7 +12,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { getApiUrl } from "@/utils/api";
 import { useAuth } from "@/context/AuthContext";
 import { useFormAbandonmentTracker } from "@/hooks/useFormAbandonmentTracker";
-import { isValidPhoneNumber, isValidEmail, normalizeDevoteeEmail } from "@/utils/validation";
+import { isValidMobileNumber, isValidEmail, normalizeDevoteeEmail, sanitizeMobileNumber } from "@/utils/validation";
 import { INTERMEDIARY_TERMS_HEADING, INTERMEDIARY_TERMS_PARAGRAPHS } from "@/utils/intermediaryTerms";
 import { buildThankYouNavigation, getBookingAttributionPayload } from "@/utils/utm";
 
@@ -101,8 +101,8 @@ const BookingModal = ({ isOpen, onClose, title, type = "general", darshanType, s
             return;
         }
 
-        if (!isValidPhoneNumber(formData.whatsapp, true)) {
-            toast.error("Please enter a valid WhatsApp / phone number.");
+        if (!isValidMobileNumber(formData.whatsapp, true)) {
+            toast.error("Please enter a valid 10-digit WhatsApp / mobile number.");
             return;
         }
 
@@ -241,9 +241,11 @@ const BookingModal = ({ isOpen, onClose, title, type = "general", darshanType, s
                                     <Input
                                         id="whatsapp"
                                         type="tel"
-                                        placeholder="91XXXXXXXXXX"
+                                        inputMode="numeric"
+                                        maxLength={10}
+                                        placeholder="10-digit WhatsApp number"
                                         value={formData.whatsapp}
-                                        onChange={(e) => setFormData({ ...formData, whatsapp: e.target.value })}
+                                        onChange={(e) => setFormData({ ...formData, whatsapp: sanitizeMobileNumber(e.target.value) })}
                                         className="h-12 border-orange-200 rounded-xl focus:border-orange-500 focus:ring-orange-500 text-base bg-orange-50/30"
                                         required
                                     />

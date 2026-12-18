@@ -9,7 +9,7 @@ import { X, Lock, Loader2 } from "lucide-react";
 import { getApiUrl } from "@/utils/api";
 import { useAuth } from "@/context/AuthContext";
 import { useFormAbandonmentTracker } from "@/hooks/useFormAbandonmentTracker";
-import { isValidEmail, normalizeDevoteeEmail } from "@/utils/validation";
+import { isValidEmail, isValidMobileNumber, normalizeDevoteeEmail, sanitizeMobileNumber } from "@/utils/validation";
 import { buildThankYouNavigation, getBookingAttributionPayload } from "@/utils/utm";
 
 interface RequestServiceModalProps {
@@ -49,6 +49,24 @@ const RequestServiceModal = ({ isOpen, onClose, templeName, serviceType }: Reque
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
+
+        if (!formData.name.trim()) {
+            toast({
+                title: "Validation Error",
+                description: "Please enter your full name.",
+                variant: "destructive"
+            });
+            return;
+        }
+
+        if (!isValidMobileNumber(formData.phone, true)) {
+            toast({
+                title: "Validation Error",
+                description: "Please enter a valid 10-digit mobile number.",
+                variant: "destructive"
+            });
+            return;
+        }
 
         if (!isValidEmail(formData.email, false)) {
             toast({
@@ -169,9 +187,11 @@ const RequestServiceModal = ({ isOpen, onClose, templeName, serviceType }: Reque
                                 id="req-phone"
                                 required
                                 type="tel"
+                                inputMode="numeric"
+                                maxLength={10}
                                 value={formData.phone}
-                                onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                                placeholder="Mobile Number"
+                                onChange={(e) => setFormData({ ...formData, phone: sanitizeMobileNumber(e.target.value) })}
+                                placeholder="10-digit mobile number"
                                 className="h-10 text-sm border-gray-300 focus:ring-orange-500 focus:border-orange-500 rounded-lg"
                             />
                         </div>

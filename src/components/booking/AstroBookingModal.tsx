@@ -16,7 +16,9 @@ import {
     formatDateToYYYYMMDD,
     formatTimeToHHMM,
     isValidEmail,
+    isValidMobileNumber,
     normalizeDevoteeEmail,
+    sanitizeMobileNumber,
     validateAppointmentDate,
     validateBirthDateAndTime,
 } from "@/utils/validation";
@@ -126,6 +128,16 @@ const AstroBookingModal = ({ isOpen, onClose }: AstroBookingModalProps) => {
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
+
+        if (!formData.name.trim()) {
+            toast.error("Please enter your full name.");
+            return;
+        }
+
+        if (!isValidMobileNumber(formData.phone, true)) {
+            toast.error("Please enter a valid 10-digit mobile number.");
+            return;
+        }
 
         if (!isValidEmail(formData.email, false)) {
             toast.error("Please enter a valid email address.");
@@ -248,9 +260,11 @@ const AstroBookingModal = ({ isOpen, onClose }: AstroBookingModalProps) => {
                                 </div>
                                 <Input
                                     type="tel"
-                                    placeholder="Mobile Number"
+                                    inputMode="numeric"
+                                    maxLength={10}
+                                    placeholder="10-digit mobile number"
                                     value={formData.phone}
-                                    onChange={(e) => handleChange("phone", e.target.value)}
+                                    onChange={(e) => handleChange("phone", sanitizeMobileNumber(e.target.value))}
                                     className="pl-10 h-11 bg-orange-50/50 border-orange-100 focus:border-orange-500 focus:ring-orange-500 rounded-lg"
                                     required
                                 />

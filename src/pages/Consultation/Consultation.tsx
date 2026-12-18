@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { getApiUrl } from "@/utils/api";
-import { isValidPhoneNumber, isValidEmail, isValidText } from "@/utils/validation";
+import { isValidMobileNumber, isValidEmail, isValidText, sanitizeMobileNumber } from "@/utils/validation";
 import { buildThankYouNavigation } from "@/utils/utm";
 
 const formatDateToYYYYMMDD = (d: Date) => {
@@ -46,8 +46,8 @@ const Consultation = () => {
             return;
         }
 
-        if (!isValidPhoneNumber(formData.whatsappNumber, true)) {
-            toast.error("Please enter a valid WhatsApp contact number (7-15 digits).");
+        if (!isValidMobileNumber(formData.whatsappNumber, true)) {
+            toast.error("Please enter a valid 10-digit WhatsApp number.");
             return;
         }
 
@@ -174,9 +174,11 @@ const Consultation = () => {
                                 <Input
                                     id="whatsapp"
                                     type="tel"
-                                    placeholder="Contact Number"
+                                    inputMode="numeric"
+                                    maxLength={10}
+                                    placeholder="10-digit WhatsApp number"
                                     value={formData.whatsappNumber}
-                                    onChange={(e) => setFormData({ ...formData, whatsappNumber: e.target.value })}
+                                    onChange={(e) => setFormData({ ...formData, whatsappNumber: sanitizeMobileNumber(e.target.value) })}
                                     className="h-12 border-stone-200 rounded-xl focus:border-orange-500 focus:ring-orange-500 text-base"
                                     required
                                 />

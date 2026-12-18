@@ -8,7 +8,7 @@ import { Link, useLocation } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext";
 import { getLoginUrl } from "@/utils/authRouting";
 import { getApiUrl } from "@/utils/api";
-import { isValidEmail, isValidPhoneNumber } from "@/utils/validation";
+import { isValidEmail, isValidMobileNumber, sanitizeMobileNumber } from "@/utils/validation";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
@@ -64,7 +64,10 @@ const VolunteerPage = () => {
 
     const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         const { name, value } = e.target;
-        setFormData(prev => ({ ...prev, [name]: value }));
+        setFormData(prev => ({
+            ...prev,
+            [name]: name === "mobile" ? sanitizeMobileNumber(value) : value
+        }));
     };
 
     const handleSelectChange = (name: string, value: string) => {
@@ -84,8 +87,8 @@ const VolunteerPage = () => {
             return;
         }
 
-        if (!isValidPhoneNumber(formData.mobile, true)) {
-            import("sonner").then(({ toast }) => toast.error("Please enter a valid mobile number (7-15 digits)."));
+        if (!isValidMobileNumber(formData.mobile, true)) {
+            import("sonner").then(({ toast }) => toast.error("Please enter a valid 10-digit mobile number."));
             return;
         }
 
@@ -477,7 +480,10 @@ const VolunteerPage = () => {
                                                             <Input
                                                                 name="mobile"
                                                                 type="tel"
-                                                                placeholder="Phone Number"
+                                                                inputMode="numeric"
+                                                                maxLength={10}
+                                                                required
+                                                                placeholder="10-digit mobile number"
                                                                 value={formData.mobile}
                                                                 onChange={handleInputChange}
                                                                 className="h-14 rounded-2xl border-gray-100 bg-gray-50/50 pl-14 pr-6 focus:bg-white transition-all text-gray-900 font-medium"

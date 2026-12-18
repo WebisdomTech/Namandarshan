@@ -2,12 +2,52 @@
  * Shared Frontend Validation Utilities for NamanDarshan
  *
  * Implements standard syntactic validation for:
+ * - Strict 10-digit mobile numbers (`isValidMobileNumber`, `sanitizeMobileNumber`)
  * - International phone numbers (ITU-T E.164 compatible: 7-15 digits, optional '+', common formatting)
  * - Global email addresses (RFC 5322 compatible regex supporting modern TLDs without domain restrictions)
  * - Required / optional text and names
  * - Integers & numeric ranges (preventing NaN)
  * - Date ranges & ordering
  */
+
+/**
+ * Strips non-digit characters and limits mobile input to 10 digits.
+ */
+export function sanitizeMobileNumber(value: string): string {
+  return value.replace(/\D/g, "").slice(0, 10);
+}
+
+/**
+ * Normalizes a prefilled phone/mobile string (e.g. from user profile or saved address)
+ * to a 10-digit mobile number by stripping country prefix (+91 / 0) when present.
+ */
+export function normalizePrefilledMobile(value?: string | null): string {
+  if (!value) return "";
+  const digits = String(value).replace(/\D/g, "");
+  if (digits.length === 12 && digits.startsWith("91")) {
+    return digits.slice(2);
+  }
+  if (digits.length === 11 && digits.startsWith("0")) {
+    return digits.slice(1);
+  }
+  return digits.slice(0, 10);
+}
+
+/**
+ * Validates that a mobile number contains exactly 10 numeric digits.
+ */
+export function isValidMobileNumber(value?: string | null, required = true): boolean {
+  if (value === undefined || value === null) {
+    return !required;
+  }
+
+  const trimmed = typeof value === "string" ? value.trim() : String(value).trim();
+  if (trimmed === "") {
+    return !required;
+  }
+
+  return /^\d{10}$/.test(trimmed);
+}
 
 /**
  * Validates international phone numbers.

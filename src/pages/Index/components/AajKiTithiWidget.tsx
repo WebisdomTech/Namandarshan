@@ -221,22 +221,24 @@ const weekdays = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Frida
 const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
 const AajKiTithiWidget = () => {
-  const [data, setData] = useState<PanchangData | null>(() => {
+  const [data, setData] = useState<PanchangData | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
     try {
       const saved = localStorage.getItem("panchang_today");
       if (saved) {
         const parsed = JSON.parse(saved);
         const todayKey = new Date().toISOString().split('T')[0];
-        if (parsed.date === todayKey) return parsed;
+        if (parsed.date === todayKey) {
+          setData(parsed);
+          setLoading(false);
+        }
       }
     } catch (e) {
       console.error("Error loading panchang from localStorage", e);
     }
-    return null;
-  });
-  const [loading, setLoading] = useState(!data);
 
-  useEffect(() => {
     const fetchData = async () => {
       try {
         const res = await fetch(getApiUrl("/api/panchang/today"));
@@ -295,8 +297,8 @@ const AajKiTithiWidget = () => {
             </div>
             <div className="flex items-center gap-1.5 bg-orange-100 dark:bg-orange-900/40 px-2.5 py-1 rounded-lg md:ml-2">
               <Calendar className="w-3 h-3 text-orange-600 dark:text-orange-400" />
-              <span className="text-xs font-semibold text-orange-800 dark:text-orange-300">
-                {months[monthIndex]} {dateNum} · {weekdays[dayOfWeek]}
+              <span suppressHydrationWarning className="text-xs font-semibold text-orange-800 dark:text-orange-300">
+                {`${months[monthIndex]} ${dateNum} · ${weekdays[dayOfWeek]}`}
               </span>
             </div>
           </div>

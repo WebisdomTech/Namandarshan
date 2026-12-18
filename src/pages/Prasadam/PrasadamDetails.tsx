@@ -31,7 +31,7 @@ import { useAuth } from "@/context/AuthContext";
 import { getLoginUrl } from "@/utils/authRouting";
 import { useCart } from "@/context/CartContext";
 import { usePageSchema } from "@/seo/schema/PageSchemaContext";
-import { isValidPhoneNumber, isValidEmail } from "@/utils/validation";
+import { isValidMobileNumber, isValidEmail, normalizePrefilledMobile, sanitizeMobileNumber } from "@/utils/validation";
 import RichTextRenderer from "@/components/common/RichTextRenderer";
 import { stripHtmlToText } from "@/utils/stripHtml";
 
@@ -237,13 +237,17 @@ const PrasadamDetails = () => {
         ...prev,
         name: user.name || prev.name,
         email: user.email || prev.email,
-        mobile: user.mobile || (user as any).phone || prev.mobile,
+        mobile: normalizePrefilledMobile(user.mobile || (user as any).phone) || prev.mobile,
       }));
     }
   }, [user]);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setFormData((prev) => ({ ...prev, [e.target.id]: e.target.value }));
+    const { id, value } = e.target;
+    setFormData((prev) => ({
+      ...prev,
+      [id]: id === "mobile" ? sanitizeMobileNumber(value) : value,
+    }));
   };
 
   useEffect(() => {
@@ -336,8 +340,8 @@ const PrasadamDetails = () => {
       toast.error("Please enter your full name.");
       return;
     }
-    if (!isValidPhoneNumber(formData.mobile, true)) {
-      toast.error("Please enter a valid mobile number (7-15 digits).");
+    if (!isValidMobileNumber(formData.mobile, true)) {
+      toast.error("Please enter a valid 10-digit mobile number.");
       return;
     }
     if (!isValidEmail(formData.email, false)) {
@@ -411,8 +415,8 @@ const PrasadamDetails = () => {
       toast.error("Please enter your full name.");
       return;
     }
-    if (!isValidPhoneNumber(formData.mobile, true)) {
-      toast.error("Please enter a valid mobile number (7-15 digits).");
+    if (!isValidMobileNumber(formData.mobile, true)) {
+      toast.error("Please enter a valid 10-digit mobile number.");
       return;
     }
     if (!isValidEmail(formData.email, false)) {
@@ -709,10 +713,13 @@ const PrasadamDetails = () => {
                     </Label>
                     <Input
                       id="mobile"
+                      type="tel"
+                      inputMode="numeric"
+                      maxLength={10}
                       value={formData.mobile}
                       onChange={handleInputChange}
                       className="h-12 rounded-xl bg-stone-50/50 border-stone-200 focus-visible:ring-orange-500 focus-visible:border-orange-500"
-                      placeholder="+91 98765 43210"
+                      placeholder="10-digit mobile number"
                     />
                   </div>
 
