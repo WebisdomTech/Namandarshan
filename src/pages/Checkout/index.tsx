@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect } from "react";
 import { useLocation, useNavigate, Link } from "react-router-dom";
 import { toast } from "sonner";
@@ -29,6 +30,7 @@ import { LoginModal } from "@/components/auth/LoginModal";
 import { isValidEmail, isValidMobileNumber, normalizeDevoteeEmail, normalizePrefilledMobile, sanitizeMobileNumber } from "@/utils/validation";
 import { loadRazorpay } from "@/utils/razorpay";
 import { getBookingAttributionPayload } from "@/utils/utm";
+import { prepareAadhaarDataUrl } from "@/utils/aadhaarUpload";
 import { PRODUCTS_DATA } from "@/pages/Product/data";
 
 const Checkout = () => {
@@ -80,6 +82,7 @@ const Checkout = () => {
   const [aadhaarFile, setAadhaarFile] = useState<File | null>(null);
   const [aadhaarFileName, setAadhaarFileName] = useState("");
   const [aadhaarBase64, setAadhaarBase64] = useState("");
+  const [isProcessingAadhaar, setIsProcessingAadhaar] = useState(false);
   const [isOtherChargesOpen, setIsOtherChargesOpen] = useState(false);
 
   const totalQuantity = checkoutItems.reduce((acc, item) => acc + (item.quantity || 1), 0);
@@ -92,21 +95,24 @@ const Checkout = () => {
   const aadhaarAddonFee = isAadhaarAddon ? 299 : 0;
   const totalAmount = subtotal + otherCharges + aadhaarAddonFee;
 
-  const handleAadhaarFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (e.target.files && e.target.files[0]) {
-      const file = e.target.files[0];
-      if (file.size > 5 * 1024 * 1024) {
-        toast.error("Aadhaar card file must be smaller than 5MB");
-        return;
-      }
+  const handleAadhaarFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    setIsProcessingAadhaar(true);
+    try {
+      const compactDataUrl = await prepareAadhaarDataUrl(file);
       setAadhaarFile(file);
       setAadhaarFileName(file.name);
-
-      const reader = new FileReader();
-      reader.onloadend = () => {
-        setAadhaarBase64(reader.result as string);
-      };
-      reader.readAsDataURL(file);
+      setAadhaarBase64(compactDataUrl);
+    } catch (err: any) {
+      setAadhaarFile(null);
+      setAadhaarFileName("");
+      setAadhaarBase64("");
+      e.target.value = "";
+      toast.error(err?.message || "Failed to process Aadhaar card file.");
+    } finally {
+      setIsProcessingAadhaar(false);
     }
   };
 
@@ -477,7 +483,12 @@ const Checkout = () => {
       return;
     }
 
-    if (isAadhaarAddon && !aadhaarFile) {
+    if (isAadhaarAddon && isProcessingAadhaar) {
+      toast.error("Please wait while your Aadhaar card file is being prepared.");
+      return;
+    }
+
+    if (isAadhaarAddon && (!aadhaarFile || !aadhaarBase64)) {
       toast.error("Please upload your Aadhaar card to verify your name for the personalized Prasad card, or uncheck the option.");
       return;
     }
@@ -563,7 +574,7 @@ const Checkout = () => {
       if (res.ok) {
         const prasadamRes = await res.json();
 
-        const packageItems = checkoutItems.map((item) => {
+        const packageItems = checkoutItems.map((item, idx) => {
           const isProd = isProductItem(item);
           return {
             id: item.id,
@@ -573,6 +584,7 @@ const Checkout = () => {
             serviceType: isProd ? "product" : "prasadam",
             type: "order",
             isProduct: isProd,
+            isAadhaarAddon: Boolean(isAadhaarAddon && idx === 0),
             title: item.title,
             serviceName: item.title,
             name: item.title,
@@ -583,9 +595,9 @@ const Checkout = () => {
         });
 
         const packageData = {
-          name: prasadamRes.userDetails.name,
-          phoneNumber: prasadamRes.userDetails.mobile,
-          email: prasadamRes.userDetails.email,
+          name: prasadamRes?.userDetails?.name || formData.name,
+          phoneNumber: prasadamRes?.userDetails?.mobile || formData.mobile,
+          email: prasadamRes?.userDetails?.email || normalizeDevoteeEmail(formData.email, formData.mobile),
           item: packageItems[0],
           items: packageItems,
           totalAmount,
@@ -630,7 +642,11 @@ const Checkout = () => {
       }
     } catch (error) {
       console.error("Order submission error:", error);
-      toast.error("An error occurred during checkout.");
+      toast.error(
+        error instanceof TypeError
+          ? "Network error while submitting checkout. If you attached a large file, please try a smaller image."
+          : "An error occurred during checkout."
+      );
     } finally {
       if (!paymentModalOpened) {
         setIsLoading(false);
@@ -1334,7 +1350,7 @@ const Checkout = () => {
                                     <label className="text-xs font-semibold text-stone-700 flex items-center gap-1">
                                       Upload Aadhaar Card (For Name Verification) <span className="text-red-500">*</span>
                                     </label>
-                                    <span className="text-[11px] text-stone-500">Max 5MB (JPG, PNG, PDF)</span>
+                                    <span className="text-[11px] text-stone-500">JPG/PNG/WebP up to 5MB, PDF up to 600KB</span>
                                   </div>
 
                                   {!aadhaarFile ? (
@@ -1366,7 +1382,9 @@ const Checkout = () => {
                                         </div>
                                         <div className="truncate min-w-0">
                                           <p className="font-semibold text-stone-800 truncate">{aadhaarFileName}</p>
-                                          <p className="text-[10px] text-emerald-600 font-medium">Ready to attach with order</p>
+                                          <p className="text-[10px] text-emerald-600 font-medium">
+                                            {isProcessingAadhaar ? "Optimizing document..." : "Ready to attach with order"}
+                                          </p>
                                         </div>
                                       </div>
                                       <button

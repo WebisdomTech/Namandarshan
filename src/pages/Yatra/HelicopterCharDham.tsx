@@ -361,7 +361,7 @@ const HelicopterCharDham = () => {
                 {/* Booking CTA Section - Standalone named block */}
                 <section id="booking-cta" className="bg-orange-600 py-24 relative overflow-hidden">
                     <div className="absolute inset-0 opacity-10">
-                        <img src="https://www.transparenttextures.com/patterns/mandala.png" alt="pattern" className="w-full h-full" />
+                        <img src="/images/patterns/mandala-pattern.svg" alt="pattern" className="w-full h-full object-cover" />
                     </div>
                     <div className="container mx-auto px-4 text-center relative z-10 text-white">
                         <h2 className="font-display text-4xl md:text-5xl font-bold mb-8 uppercase tracking-wide">Request Your Char Dham Helicopter Tour Today</h2>
