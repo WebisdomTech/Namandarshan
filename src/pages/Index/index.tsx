@@ -46,7 +46,7 @@ const Index = () => {
 
       <Header />
 
-      <main>
+      <main style={{ paddingTop: "var(--header-height, 174px)" }}>
         {/* User Requested Sequence:
            Panchang Widget -> Hero -> Bridging Gap (Mission) -> AI Yatra Banner -> Premium Darshan ->
            AI Kundli + Game -> Popular Packages (Yatras) -> Live Darshan -> Puja Services -> Rest 

@@ -435,12 +435,13 @@ const Yatra = () => {
 
                 {/* Masked Text Naman Darshan */}
                 <div className="container mx-auto px-4 mb-32 flex justify-center w-full overflow-hidden">
-                    <h1
+                    <div
+                        aria-hidden="true"
                         className="text-[12vw] sm:text-[10vw] md:text-[120px] lg:text-[150px] font-black tracking-tighter uppercase leading-none bg-center bg-cover bg-clip-text text-transparent select-none drop-shadow-sm whitespace-nowrap"
                         style={{ backgroundImage: "url('/assets/kedarnath.webp')" }}
                     >
                         नमन<span className="font-sans">DARSHAN</span>
-                    </h1>
+                    </div>
                 </div>
 
                 {/* Spiritual Reads */}

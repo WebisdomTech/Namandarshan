@@ -64,7 +64,11 @@ export const renderGallery = async (
   );
 
   return {
-    head: { title: DEFAULT_SEO_TITLE, description: DEFAULT_SEO_DESCRIPTION, canonical },
+    head: {
+      title: 'Sacred Gallery - Photos & Videos | Naman Darshan',
+      description: 'Glimpses of spiritual journeys, divine darshan and rituals with Naman.',
+      canonical,
+    },
     body,
   };
 };

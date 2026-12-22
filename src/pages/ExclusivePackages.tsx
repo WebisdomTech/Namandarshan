@@ -83,7 +83,10 @@ const ExclusivePackages = () => {
     return (
         <div className="min-h-screen flex flex-col bg-stone-50">
             <Header />
-            <SEO />
+            <SEO
+                title="Exclusive Temple Darshan & Yatra Packages | Naman Darshan"
+                description="Explore curated pilgrimage and guided temple darshan packages including Char Dham, Ayodhya, Kedarnath, Jagannath, Vrindavan, and Shirdi Yatras."
+            />
             <main className="flex-grow pt-40 md:pt-48 lg:pt-52 pb-16">
                 <div className="container mx-auto px-4">
                     {/* Breadcrumbs and Share */}

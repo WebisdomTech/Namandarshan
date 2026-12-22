@@ -553,7 +553,12 @@ export const renderReferral = async (
   </div>`;
 
   return {
-    head: { title: DEFAULT_SEO_TITLE, description: DEFAULT_SEO_DESCRIPTION, canonical },
+    head: {
+      title: 'Spread Sanatan Dharma - Refer & Earn Blessings | Naman Darshan',
+      description:
+        'Invite friends and family to Naman Darshan, spread Sanatan Dharma, and earn sacred Prasadam and Chadhava Seva blessings.',
+      canonical,
+    },
     body,
   };
 };

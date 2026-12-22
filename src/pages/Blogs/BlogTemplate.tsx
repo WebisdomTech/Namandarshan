@@ -316,7 +316,11 @@ const BlogTemplate = () => {
     return (
         <div className="min-h-screen flex flex-col bg-[#F8F9FA] text-[#1D1D1F]">
             <SEO
-                title={blog.seoTitle || `${blog.title} | Namandarshan`}
+                title={
+                    blog.seoTitle && blog.seoTitle.trim().toLowerCase() !== (blog.title || '').trim().toLowerCase()
+                        ? blog.seoTitle
+                        : `${blog.title} | Namandarshan`
+                }
                 description={blog.seoDescription || (blog.excerpt ? stripHtmlToText(blog.excerpt) : undefined)}
                 keywords={blog.seoKeywords || [blog.category, ...blog.tags]}
                 image={blog.featuredImage}

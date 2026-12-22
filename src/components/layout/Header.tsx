@@ -85,7 +85,7 @@ const Header = () => {
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16 md:h-20">
           {/* Logo */}
-          <Link to={user?.role === "pandit" || user?.role === "astrologer" ? "/pandit-dashboard" : "/"} className="flex flex-col items-center leading-none">
+          <Link to={user?.role === "pandit" || user?.role === "astrologer" ? "/pandit-dashboard" : "/"} className="flex flex-col items-center leading-none w-24 md:w-28 shrink-0">
             {/* Intrinsic size (240x173) lets the browser reserve the box before the
                 image decodes. The height/w-auto classes still control rendered size. */}
             <img src={namanLogo} alt="Naman" width={240} height={173} className="h-10 md:h-14 w-auto object-contain" />
@@ -103,7 +103,7 @@ const Header = () => {
 
 
           {/* Right Actions */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 shrink-0">
             {/* Mobile Search Toggle */}
             <button
               onClick={() => setIsSearchOpen(!isSearchOpen)}
@@ -125,7 +125,7 @@ const Header = () => {
             <div className="hidden md:flex items-center gap-2">
               <Link
                 to="/referral"
-                className="bg-green-600 hover:bg-green-700 text-white font-extrabold py-2 px-6 rounded-full mr-4 transition-all shadow-md hover:shadow-lg animate-pulse"
+                className="bg-green-600 hover:bg-green-700 text-white font-extrabold py-2 px-6 rounded-full mr-4 transition-all shadow-md hover:shadow-lg animate-pulse whitespace-nowrap inline-flex items-center justify-center md:w-[258px]"
               >
                 {/* Join Naman Parivaar */} Spread Sanatan Dharma
               </Link>

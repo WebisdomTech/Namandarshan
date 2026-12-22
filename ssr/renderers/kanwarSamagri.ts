@@ -297,7 +297,7 @@ export const renderKanwarSamagri = async (
 
   return {
     head: {
-      title: 'Kanwar Yatra 2026: Complete Packing List',
+      title: 'Kanwar Yatra 2026 Packing List & Samagri Guide | Naman Darshan',
       description:
         "Everything a kanwariya needs to pack for Kanwar Yatra 2026 — essential items, clothing, gear, what's banned on official routes, and smart packing tips.",
       canonical,

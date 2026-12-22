@@ -11,6 +11,7 @@ export const renderGame = async (
     pathname,
     search,
     `<div class="w-full h-[calc(100vh-80px)] overflow-hidden bg-black flex flex-col items-center justify-center relative">
+        <h1 class="sr-only">Naman Khel</h1>
         <div class="animate-pulse bg-gray-800 absolute inset-0"></div>
     </div>`
   );

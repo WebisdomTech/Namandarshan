@@ -105,6 +105,7 @@ export const renderDailyAarti = async (
     ${renderHeader(pathname, search)}
 
     <main class="flex-1 w-full min-h-[600px] md:min-h-[750px] bg-[#111111] overflow-hidden relative">
+                <h1 class="sr-only">Daily Aarti &amp; Live Temple Aarti</h1>
                 <div class="absolute top-4 left-4 right-4 z-20">
                     <div class="container mx-auto">
                         <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-black/40 backdrop-blur-md p-4 rounded-2xl border border-white/10">

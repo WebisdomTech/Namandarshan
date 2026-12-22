@@ -1,4 +1,4 @@
-﻿import Header from "@/components/layout/Header";
+import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import { Button } from "@/components/ui/button";
@@ -35,7 +35,7 @@ const JagannathMystery = () => {
     return (
         <div className="min-h-screen bg-slate-50">
             <SEO
-                title="Mysteries of Jagannath Puri: Where Science Bows to Divinity"
+                title="Mysteries of Jagannath Puri Temple Explained | Naman Darshan"
                 description="Explore the miraculous mysteries of Jagannath Temple in Puri, from the flag that flies against the wind to the Sudarshan Chakra that always faces you."
                 image="/assets/blogs/jagannath.webp"
             />

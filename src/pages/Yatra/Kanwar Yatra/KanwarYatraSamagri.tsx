@@ -1,4 +1,4 @@
-﻿import Header from "@/components/layout/Header";
+import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import { Link, useSearchParams } from "react-router-dom";
@@ -89,7 +89,7 @@ const KanwarYatraSamagri = () => {
   return (
     <div className="min-h-screen flex flex-col bg-stone-50">
       <SEO
-        title="Kanwar Yatra 2026: Complete Packing List"
+        title="Kanwar Yatra 2026 Packing List & Samagri Guide | Naman Darshan"
         description="Everything a kanwariya needs to pack for Kanwar Yatra 2026 — essential items, clothing, gear, what's banned on official routes, and smart packing tips."
         keywords={[
           "kanwar yatra samagri list",

@@ -20,10 +20,9 @@
 @layer base {
   :root {
     /* Header height initial estimate to avoid CLS from JS-delayed ResizeObserver.
-       Mobile:  TopBar (~56px, 2-row) + nav h-16 (64px) = 120px
-       Desktop: TopBar (~36px, 1-row) + nav h-20 (80px) = 116px
-       JS (Header.tsx ResizeObserver) will correct this after mount. */
-    --header-height: 120px;
+       Mobile: TopBar (~110px) + nav h-16 (64px) = 174px
+       JS (Header.tsx ResizeObserver) corrects this if wrapping varies. */
+    --header-height: 174px;
     /* Sacred Saffron Theme */
     --background: 30 50% 98%;
     --foreground: 20 25% 15%;
@@ -553,17 +552,24 @@
   }
 }
 
-/* Desktop initial --header-height estimate (TopBar ~36px + nav h-20 80px = 116px) */
+/* Tablet initial --header-height estimate (TopBar ~85px + nav h-20 80px = 165px) */
 @media (min-width: 768px) {
   :root {
-    --header-height: 116px;
+    --header-height: 165px;
   }
 }
 
-/* Large Desktop initial --header-height estimate (TopBar ~36px + nav h-20 80px + secondary nav h-12 48px = 164px) */
+/* Small Desktop initial --header-height estimate (TopBar ~62px + nav h-20 80px + secondary nav h-12 48px + marquee h-8 32px = 222px) */
 @media (min-width: 1024px) {
   :root {
-    --header-height: 164px;
+    --header-height: 222px;
+  }
+}
+
+/* Large Desktop initial --header-height estimate (TopBar ~42px + nav h-20 80px + secondary nav h-12 48px + marquee h-8 32px = 202px) */
+@media (min-width: 1280px) {
+  :root {
+    --header-height: 202px;
   }
 }
 

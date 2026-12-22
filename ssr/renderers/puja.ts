@@ -236,9 +236,9 @@ const heroSlide = (slide: (typeof HERO_SLIDES)[number], index = 0): string => {
                                                 <span class="text-[#D77E1E] font-extrabold tracking-widest text-xs md:text-sm uppercase mb-2 md:mb-4 bg-[#FFF9F2] px-3 py-1 rounded-full border border-orange-100 shadow-sm animate-pulse">
                                                     ${esc(slide.subtitle)} • ${esc(slide.title)}
                                                 </span>
-                                                <h1 class="font-display text-2xl md:text-5xl lg:text-6xl font-bold text-white mb-3 md:mb-4 leading-tight drop-shadow-md select-none max-w-2xl">
+                                                <${index === 0 ? 'h1' : 'h2'} class="font-display text-2xl md:text-5xl lg:text-6xl font-bold text-white mb-3 md:mb-4 leading-tight drop-shadow-md select-none max-w-2xl">
                                                     Sacred Puja Bookings at India's Holiest Temples
-                                                </h1>
+                                                </${index === 0 ? 'h1' : 'h2'}>
                                                 <p class="text-gray-300 text-xs md:text-sm lg:text-base max-w-xl mb-6 md:mb-8 font-medium leading-relaxed">
                                                     Performed by verified pandits · Video proof guaranteed · Prasad delivered
                                                 </p>
@@ -362,11 +362,11 @@ export const renderPujaListing = async (
                                 `<p class="leading-relaxed"><span class="font-bold text-gray-900">${label}</span> ${text}</p>`
                             )}
                             <div class="leading-relaxed mt-8">
-                                <h1 class="text-3xl font-bold text-gray-900 mb-3">Seva Team Contact</h1>
+                                <h2 class="text-3xl font-bold text-gray-900 mb-3">Seva Team Contact</h2>
                                 Our Seva team will reach out from an official NAMANDARSHAN number or email. Typical contact steps: confirmation call or WhatsApp message, payment guidance, and final puja schedule confirmation. If you prefer a specific contact method, mention it in the Sankalp form.
                             </div>
                             <div class="leading-relaxed mt-8">
-                                <h1 class="text-3xl font-bold text-gray-900 mb-3">Notes on Gotra and Names</h1>
+                                <h2 class="text-3xl font-bold text-gray-900 mb-3">Notes on Gotra and Names</h2>
                                 Please provide correct spellings and, if possible, phonetic hints for names and gotra to ensure accurate chanting. If you have a family priest or specific tradition, mention it in the Sankalp form and we will accommodate where possible.
                             </div>
                         </div>
