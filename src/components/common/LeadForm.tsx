@@ -5,7 +5,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { CheckCircle2 } from "lucide-react";
 import { toast } from "sonner";
-import { isValidPhoneNumber, isValidEmail } from "@/utils/validation";
+import { isValidMobileNumber, isValidEmail, sanitizeMobileNumber } from "@/utils/validation";
 
 interface LeadFormProps {
     triggerText?: string;
@@ -34,8 +34,8 @@ const LeadForm = ({ triggerText = "Plan This Yatra", title = "Plan Your Journey"
             return;
         }
 
-        if (!isValidPhoneNumber(formData.phone, true)) {
-            toast.error("Please enter a valid phone number.");
+        if (!isValidMobileNumber(formData.phone, true)) {
+            toast.error("Please enter a valid 10-digit mobile number.");
             return;
         }
 
@@ -97,10 +97,12 @@ const LeadForm = ({ triggerText = "Plan This Yatra", title = "Plan Your Journey"
                                 <Input
                                     id="lead-phone"
                                     type="tel"
+                                    inputMode="numeric"
+                                    maxLength={10}
                                     required
-                                    placeholder="+91 98765 43210"
+                                    placeholder="10-digit mobile number"
                                     value={formData.phone}
-                                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                                    onChange={(e) => setFormData({ ...formData, phone: sanitizeMobileNumber(e.target.value) })}
                                 />
                             </div>
                             <div className="space-y-2">

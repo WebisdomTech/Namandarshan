@@ -34,7 +34,11 @@ const GoldenTempleBlog = () => {
     return (
         <div className="min-h-screen bg-slate-50">
             <SEO
+<<<<<<< HEAD
                 title="Golden Temple Yatra: The Shining Jewel of Amritsar"
+=======
+                title="Golden Temple Amritsar Yatra Guide & History | Naman Darshan"
+>>>>>>> beac1847724bdbe3eaeb39f7cab1aadbef64d412
                 description="Read about Golden Temple Yatra: The Shining Jewel of Amritsar on Naman Darshan."
             />
             <Header />

@@ -32,11 +32,14 @@
   <url><loc>https://namandarshan.com/termsandconditionprasadam</loc><priority>0.8</priority></url>
   <url><loc>https://namandarshan.com/ai-kundali</loc><priority>0.8</priority></url>
   <url><loc>https://namandarshan.com/ai-kundali/report</loc><priority>0.8</priority></url>
-  <url><loc>https://namandarshan.com/app-early-access</loc><priority>0.8</priority></url>
   <url><loc>https://namandarshan.com/astro-call</loc><priority>0.8</priority></url>
   <url><loc>https://namandarshan.com/astro-chat</loc><priority>0.8</priority></url>
+<<<<<<< HEAD
   <url><loc>https://namandarshan.com/hindu-calendar</loc><priority>0.8</priority></url>
   <url><loc>https://namandarshan.com/news-events/golden-temple-renovation</loc><priority>0.8</priority></url>
   <url><loc>https://namandarshan.com/news-events/padmanabhaswamy-treasure-limit</loc><priority>0.8</priority></url>
   <url><loc>https://namandarshan.com/news-events/vaishno-devi-ropeway</loc><priority>0.8</priority></url>
 </urlset>
+=======
+</urlset>
+>>>>>>> beac1847724bdbe3eaeb39f7cab1aadbef64d412

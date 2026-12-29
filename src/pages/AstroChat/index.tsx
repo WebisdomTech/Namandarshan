@@ -843,7 +843,7 @@ const AstroChat = ({ initialState, embedded = false, onExit }: AstroChatProps = 
                 className="h-10 w-10 shrink-0 rounded-full object-cover sm:h-12 sm:w-12"
               />
               <div className="min-w-0">
-                <h2 className="truncate text-base font-bold sm:text-lg">{chatHeaderPerson.name}</h2>
+                <h1 className="truncate text-base font-bold sm:text-lg">{chatHeaderPerson.name}</h1>
                 <p className={`text-sm ${isConnected ? "text-green-600" : "text-gray-400"}`}>
                   {isConnected ? "Online" : "Connecting..."}
                 </p>

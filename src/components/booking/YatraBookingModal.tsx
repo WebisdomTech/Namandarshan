@@ -9,7 +9,8 @@ import { User, Phone, Mail, Users, Calendar, MessageSquare } from "lucide-react"
 import { getApiUrl } from "@/utils/api";
 import { useAuth } from "@/context/AuthContext";
 import { useFormAbandonmentTracker } from "@/hooks/useFormAbandonmentTracker";
-import { isValidPhoneNumber, isValidEmail, isValidInteger, normalizeDevoteeEmail } from "@/utils/validation";
+import { isValidMobileNumber, isValidEmail, isValidInteger, normalizeDevoteeEmail, sanitizeMobileNumber } from "@/utils/validation";
+import { buildThankYouNavigation, getBookingAttributionPayload } from "@/utils/utm";
 
 const formatDateToYYYYMMDD = (d: Date) => {
     const year = d.getFullYear();
@@ -75,8 +76,8 @@ const YatraBookingModal = ({ isOpen, onClose, serviceName }: YatraBookingModalPr
             return;
         }
 
-        if (!isValidPhoneNumber(formData.phone, true)) {
-            toast.error("Please enter a valid WhatsApp / phone number.");
+        if (!isValidMobileNumber(formData.phone, true)) {
+            toast.error("Please enter a valid 10-digit WhatsApp / mobile number.");
             return;
         }
 
@@ -138,7 +139,8 @@ const YatraBookingModal = ({ isOpen, onClose, serviceName }: YatraBookingModalPr
                 people: Number(formData.people),
                 travelDate: formData.travelDate,
                 message: trimmedMessage
-            }
+            },
+            ...getBookingAttributionPayload(),
         };
 
         try {
@@ -155,26 +157,9 @@ const YatraBookingModal = ({ isOpen, onClose, serviceName }: YatraBookingModalPr
                 const whatsappLink = `https://api.whatsapp.com/send/?phone=918796973199&text=${encodeURIComponent(message)}&type=phone_number&app_absent=0`;
 
                 onClose();
-                const currentPath = window.location.pathname;
-                let targetUrl = "/thank-you";
-                
-                // If we have a specific service ID/slug, and we are not already on its page, append it
-                const specificSlug = typeof serviceId !== 'undefined' ? serviceId : (typeof slug !== 'undefined' ? slug : null);
-                
-                if (currentPath !== "/" && currentPath !== "") {
-                    if (specificSlug && !currentPath.includes(specificSlug)) {
-                        targetUrl = `${currentPath}/${specificSlug}/thank-you`;
-                    } else {
-                        targetUrl = `${currentPath}/thank-you`;
-                    }
-                } else if (specificSlug) {
-                    targetUrl = `/${specificSlug}/thank-you`;
-                }
-                
-                // Clean up double slashes just in case
-                targetUrl = targetUrl.replace(/\/\//g, '/');
+                const { url: targetUrl, utm } = buildThankYouNavigation(window.location.pathname);
                 navigate(targetUrl, {
-                    state: { whatsappLink, returnUrl: window.location.pathname },
+                    state: { whatsappLink, returnUrl: window.location.pathname, serviceName, utm },
                     replace: true
                 });
                 setFormData({ name: "", phone: "", email: "", people: "", travelDate: "", message: "" });
@@ -236,9 +221,11 @@ const YatraBookingModal = ({ isOpen, onClose, serviceName }: YatraBookingModalPr
                                 </div>
                                 <Input
                                     type="tel"
-                                    placeholder="WhatsApp Number"
+                                    inputMode="numeric"
+                                    maxLength={10}
+                                    placeholder="10-digit WhatsApp number"
                                     value={formData.phone}
-                                    onChange={(e) => handleChange("phone", e.target.value)}
+                                    onChange={(e) => handleChange("phone", sanitizeMobileNumber(e.target.value))}
                                     className="pl-10 h-11 border-orange-200 focus:border-orange-500 focus:ring-orange-500 rounded-lg"
                                     required
                                 />

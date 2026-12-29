@@ -10,6 +10,7 @@ const Game = () => {
                 description="Engage in Naman Khel, a unique spiritual gaming experience curated by Naman Darshan."
             />
             <div className="w-full h-[calc(100vh-80px)] overflow-hidden bg-black flex flex-col items-center justify-center relative">
+                <h1 className="sr-only">Naman Khel</h1>
                 <iframe
                     src="https://naman-kheel.vercel.app/"
                     className="w-full h-full border-0 absolute inset-0"

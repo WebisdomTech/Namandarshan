@@ -11,7 +11,8 @@ import { Loader2 } from "lucide-react";
 import { getApiUrl } from "@/utils/api";
 import { useAuth } from "@/context/AuthContext";
 import { useFormAbandonmentTracker } from "@/hooks/useFormAbandonmentTracker";
-import { isValidPhoneNumber, isValidEmail, isValidInteger, normalizeDevoteeEmail } from "@/utils/validation";
+import { isValidMobileNumber, isValidEmail, isValidInteger, normalizeDevoteeEmail, sanitizeMobileNumber } from "@/utils/validation";
+import { buildThankYouNavigation, getBookingAttributionPayload } from "@/utils/utm";
 
 const formatDateToYYYYMMDD = (d: Date) => {
     const year = d.getFullYear();
@@ -109,8 +110,8 @@ const PujaBookingModal = ({ isOpen, onClose, mode, bookingType = "Individual", p
             return;
         }
 
-        if (!isValidPhoneNumber(formData.mobile, true)) {
-            toast.error("Please enter a valid WhatsApp / phone number.");
+        if (!isValidMobileNumber(formData.mobile, true)) {
+            toast.error("Please enter a valid 10-digit WhatsApp / mobile number.");
             return;
         }
 
@@ -172,7 +173,8 @@ const PujaBookingModal = ({ isOpen, onClose, mode, bookingType = "Individual", p
                 message: trimmedMessage
             },
             referredBy: localStorage.getItem("naman_referral_code") || undefined,
-            source: localStorage.getItem("naman_referral_code") ? "referral" : "website"
+            source: localStorage.getItem("naman_referral_code") ? "referral" : "website",
+            ...getBookingAttributionPayload(),
         };
 
         try {
@@ -189,26 +191,9 @@ const PujaBookingModal = ({ isOpen, onClose, mode, bookingType = "Individual", p
                 const whatsappLink = `https://api.whatsapp.com/send/?phone=918796973199&text=${encodeURIComponent(message)}&type=phone_number&app_absent=0`;
 
                 onClose();
-                const currentPath = window.location.pathname;
-                let targetUrl = "/thank-you";
-                
-                // If we have a specific service ID/slug, and we are not already on its page, append it
-                const specificSlug = typeof serviceId !== 'undefined' ? serviceId : (typeof slug !== 'undefined' ? slug : null);
-                
-                if (currentPath !== "/" && currentPath !== "") {
-                    if (specificSlug && !currentPath.includes(specificSlug)) {
-                        targetUrl = `${currentPath}/${specificSlug}/thank-you`;
-                    } else {
-                        targetUrl = `${currentPath}/thank-you`;
-                    }
-                } else if (specificSlug) {
-                    targetUrl = `/${specificSlug}/thank-you`;
-                }
-                
-                // Clean up double slashes just in case
-                targetUrl = targetUrl.replace(/\/\//g, '/');
+                const { url: targetUrl, utm } = buildThankYouNavigation(window.location.pathname);
                 navigate(targetUrl, {
-                    state: { whatsappLink, returnUrl: window.location.pathname },
+                    state: { whatsappLink, returnUrl: window.location.pathname, serviceName: bookingData.serviceName, utm },
                     replace: true
                 });
                 setFormData({ name: "", email: "", mobile: "", date: "", persons: 1, message: "" });
@@ -279,10 +264,12 @@ const PujaBookingModal = ({ isOpen, onClose, mode, bookingType = "Individual", p
                                 <Input
                                     id="mobile"
                                     type="tel"
+                                    inputMode="numeric"
+                                    maxLength={10}
                                     required
-                                    placeholder="91XXXXXXXXXX"
+                                    placeholder="10-digit WhatsApp number"
                                     value={formData.mobile}
-                                    onChange={(e) => setFormData({ ...formData, mobile: e.target.value })}
+                                    onChange={(e) => setFormData({ ...formData, mobile: sanitizeMobileNumber(e.target.value) })}
                                     className="h-12 border-orange-200 focus:ring-orange-500 rounded-xl bg-orange-50/30"
                                 />
                             </div>

@@ -6,6 +6,8 @@ export interface RenderResult {
   body: string;
   /** Optional `window.__INITIAL_*__` assignments injected before the markup. */
   bootstrap?: string;
+  /** Optional route-specific app chrome override (used by homepage). */
+  chrome?: string;
   /** Non-rendered diagnostics, surfaced by the verification harness. */
   debug?: Record<string, number | string>;
 }

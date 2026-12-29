@@ -20,7 +20,7 @@ export const renderHinduCalendar = async (
                   <span class="w-4 h-4 rounded-full bg-gray-200 animate-pulse"></span>
                   <span class="w-48 h-4 bg-gray-200 rounded animate-pulse"></span>
                 </div>
-                <div class="h-12 w-3/4 bg-gray-200 rounded animate-pulse mb-4"></div>
+                <h1 class="text-3xl md:text-5xl font-bold text-[#7A1F2B] mb-4">Today's Hindu Panchang &amp; Aaj Ki Tithi</h1>
                 <div class="h-12 w-1/2 bg-gray-200 rounded animate-pulse mb-6"></div>
                 <p class="text-[#6B5A4D] text-base md:text-lg leading-relaxed max-w-xl mb-6">
                   पंचांग के अनुसार आज का दिन आराधना के लिए विशेष

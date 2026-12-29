@@ -59,7 +59,7 @@ const ChaitraNavratri2026Blog = () => {
     return (
         <div className="min-h-screen bg-slate-50">
             <SEO
-                title="Chaitra Navratri 2026: Dates, Muhurat Timings & Fasting Rituals"
+                title="Chaitra Navratri 2026 Dates, Muhurat & Rituals | Naman Darshan"
                 description="Plan your Chaitra Navratri 2026 with our complete guide. Find dates, auspicious muhurat, daily rituals, fasting guides, and explore powerful Shakti temples for darshan."
                 keywords={[
                     "Chaitra Navratri 2026",

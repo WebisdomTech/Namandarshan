@@ -178,7 +178,7 @@ export const PRODUCTS_DATA: ProductData[] = [
     ratingValue: 4.5,
     reviewCount: 86,
     image:
-      "https://res.cloudinary.com/hrtldntt/image/upload/v1785990873/namankart/products/6a60b79847a3b4beb948511d/img-1785990871459-1.png",
+      "https://res.cloudinary.com/hrtldntt/image/upload/f_auto,q_auto,w_400,c_limit/v1785990873/namankart/products/6a60b79847a3b4beb948511d/img-1785990871459-1.png",
     url: "https://www.namankart.com/product/bhagavad-gita-book",
     inclusions: [
       "Hardbound Gold-Foil Embossed Edition",
@@ -214,7 +214,7 @@ export const PRODUCTS_DATA: ProductData[] = [
     ratingValue: 4.5,
     reviewCount: 95,
     image:
-      "https://res.cloudinary.com/hrtldntt/image/upload/v1787565054/namankart/products/6a8c1232d31cea3f31f50cd8/img-1787565051200-1.png",
+      "https://res.cloudinary.com/hrtldntt/image/upload/f_auto,q_auto,w_400,c_limit/v1787565054/namankart/products/6a8c1232d31cea3f31f50cd8/img-1787565051200-1.png",
     url: "https://www.namankart.com/product/jagannath-idol",
     inclusions: [
       "Hand-Painted Lord Jagannath Idol",
@@ -287,7 +287,7 @@ export const PRODUCTS_DATA: ProductData[] = [
     ratingValue: 4.5,
     reviewCount: 120,
     image:
-      "https://res.cloudinary.com/hrtldntt/image/upload/f_auto,q_auto,w_800,c_limit/v1789650440/namankart/products/b8cb75de-8392-4f4c-a8b1-8e320ca219ec/img-1789650439009-1.webp",
+      "https://res.cloudinary.com/hrtldntt/image/upload/f_auto,q_auto,w_400,c_limit/v1789650440/namankart/products/b8cb75de-8392-4f4c-a8b1-8e320ca219ec/img-1789650439009-1.webp",
     url: "https://www.namankart.com/product/navratri-puja-samagri-kit",
     inclusions: [
       "Ghat Sthapana Kalash & Clay Earthen Diya",

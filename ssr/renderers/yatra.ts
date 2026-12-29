@@ -483,9 +483,9 @@ export const renderYatraListing = async (
                     </div>
                 </div>
                 <div class="container mx-auto px-4 mb-32 flex justify-center w-full overflow-hidden">
-                    <h1 class="text-[12vw] sm:text-[10vw] md:text-[120px] lg:text-[150px] font-black tracking-tighter uppercase leading-none bg-center bg-cover bg-clip-text text-transparent select-none drop-shadow-sm whitespace-nowrap" style="background-image:url('/assets/kedarnath.jpg')">
+                    <div aria-hidden="true" class="text-[12vw] sm:text-[10vw] md:text-[120px] lg:text-[150px] font-black tracking-tighter uppercase leading-none bg-center bg-cover bg-clip-text text-transparent select-none drop-shadow-sm whitespace-nowrap" style="background-image:url('/assets/kedarnath.jpg')">
                         नमन<span class="font-sans">DARSHAN</span>
-                    </h1>
+                    </div>
                 </div>
                 <div class="bg-stone-50 border-t border-stone-100 py-10">
                     <div class="container mx-auto px-4 mb-24">

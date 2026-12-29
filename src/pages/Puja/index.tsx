@@ -463,10 +463,16 @@ const Puja = () => {
                                                     {slide.subtitle} • {slide.title}
                                                 </span>
 
-                                                {/* Keyword-Rich H1 Headline */}
-                                                <h1 className="font-display text-2xl md:text-5xl lg:text-6xl font-bold text-white mb-3 md:mb-4 leading-tight drop-shadow-md select-none max-w-2xl">
-                                                    Sacred Puja Bookings at India's Holiest Temples
-                                                </h1>
+                                                {/* Keyword-Rich H1 Headline (only first slide uses h1) */}
+                                                {index === 0 ? (
+                                                    <h1 className="font-display text-2xl md:text-5xl lg:text-6xl font-bold text-white mb-3 md:mb-4 leading-tight drop-shadow-md select-none max-w-2xl">
+                                                        Sacred Puja Bookings at India's Holiest Temples
+                                                    </h1>
+                                                ) : (
+                                                    <h2 className="font-display text-2xl md:text-5xl lg:text-6xl font-bold text-white mb-3 md:mb-4 leading-tight drop-shadow-md select-none max-w-2xl">
+                                                        Sacred Puja Bookings at India's Holiest Temples
+                                                    </h2>
+                                                )}
 
                                                 {/* Sub-headline / Trust Ticker */}
                                                 <p className="text-gray-300 text-xs md:text-sm lg:text-base max-w-xl mb-6 md:mb-8 font-medium leading-relaxed">
@@ -1024,12 +1030,12 @@ const Puja = () => {
                             <p className="leading-relaxed"><span className="font-bold text-gray-900">8. Follow-up — </span> After the puja, our Seva team confirms delivery of the video and Shraddha Box, and records any feedback or additional requests for future services.</p>
 
                             <div className="leading-relaxed mt-8">
-                                <h1 className="text-3xl font-bold text-gray-900 mb-3">Seva Team Contact</h1>
+                                <h2 className="text-3xl font-bold text-gray-900 mb-3">Seva Team Contact</h2>
                                 Our Seva team will reach out from an official NAMANDARSHAN number or email. Typical contact steps: confirmation call or WhatsApp message, payment guidance, and final puja schedule confirmation. If you prefer a specific contact method, mention it in the Sankalp form.
                             </div>
 
                             <div className="leading-relaxed mt-8">
-                                <h1 className="text-3xl font-bold text-gray-900 mb-3">Notes on Gotra and Names</h1>
+                                <h2 className="text-3xl font-bold text-gray-900 mb-3">Notes on Gotra and Names</h2>
                                 Please provide correct spellings and, if possible, phonetic hints for names and gotra to ensure accurate chanting. If you have a family priest or specific tradition, mention it in the Sankalp form and we will accommodate where possible.
                             </div>
 

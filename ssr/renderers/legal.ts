@@ -137,8 +137,8 @@ export const renderPrivacyPolicy = async (
   canonical: string
 ): Promise<RenderResult | null> => ({
   head: {
-    title: DEFAULT_SEO_TITLE,
-    description: DEFAULT_SEO_DESCRIPTION,
+    title: 'Privacy Policy | Naman Darshan',
+    description: 'Your privacy is important to us. Learn how Naman Darshan protects your personal information.',
     canonical,
   },
   body: policyPage(
@@ -268,8 +268,8 @@ export const renderTermsConditions = async (
   canonical: string
 ): Promise<RenderResult | null> => ({
   head: {
-    title: DEFAULT_SEO_TITLE,
-    description: DEFAULT_SEO_DESCRIPTION,
+    title: 'Terms & Conditions | Naman Darshan',
+    description: 'Please read our terms and conditions carefully regarding our spiritual pilgrimage services.',
     canonical,
   },
   body: policyPage(

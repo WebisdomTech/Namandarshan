@@ -26,6 +26,10 @@ const CANONICAL_ALIASES: Record<string, string> = {
     '/blog/index': '/blog',
     '/blog/mathurahurangablog': '/blog/mathura-janmabhoomi-huranga-2026-darshan-guide',
     '/blog/legend-of-kedarnath': '/blogs/legend-of-kedarnath',
+<<<<<<< HEAD
+=======
+    '/blog/mysteries-of-jagannath-puri': '/blogs/mysteries-of-jagannath-puri',
+>>>>>>> beac1847724bdbe3eaeb39f7cab1aadbef64d412
     '/festivals': '/occasions',
     '/occasion': '/occasions',
 };

@@ -31,7 +31,11 @@ const ShirdiPromisesBlog = () => {
     return (
         <div className="min-h-screen bg-slate-50">
             <SEO
+<<<<<<< HEAD
                 title="Shirdi Sai Baba’s 11 Promises (11 Vachan)"
+=======
+                title="Shirdi Sai Baba 11 Vachan Meaning & Guide | Naman Darshan"
+>>>>>>> beac1847724bdbe3eaeb39f7cab1aadbef64d412
                 description="Read about Shirdi Sai Baba’s 11 Promises (11 Vachan) on Naman Darshan."
             />
             <Header />

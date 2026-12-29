@@ -152,9 +152,9 @@ export const renderExclusivePackages = async (
 
   return {
     head: {
-      title: 'Namandarshan - Your Gateway to Divine India',
+      title: 'Exclusive Temple Darshan & Yatra Packages | Naman Darshan',
       description:
-        "Book verified online darshan, puja, and offerings at India's most sacred temples. Experience spiritual journeys with ease and trust.",
+        'Explore curated pilgrimage and guided temple darshan packages including Char Dham, Ayodhya, Kedarnath, Jagannath, Vrindavan, and Shirdi Yatras.',
       canonical,
     },
     body,

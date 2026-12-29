@@ -12,8 +12,9 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { getApiUrl } from "@/utils/api";
 import { useAuth } from "@/context/AuthContext";
 import { useFormAbandonmentTracker } from "@/hooks/useFormAbandonmentTracker";
-import { isValidPhoneNumber, isValidEmail, normalizeDevoteeEmail } from "@/utils/validation";
+import { isValidMobileNumber, isValidEmail, normalizeDevoteeEmail, sanitizeMobileNumber } from "@/utils/validation";
 import { INTERMEDIARY_TERMS_HEADING, INTERMEDIARY_TERMS_PARAGRAPHS } from "@/utils/intermediaryTerms";
+import { buildThankYouNavigation, getBookingAttributionPayload } from "@/utils/utm";
 
 const formatDateToYYYYMMDD = (d: Date) => {
     const year = d.getFullYear();
@@ -100,8 +101,8 @@ const BookingModal = ({ isOpen, onClose, title, type = "general", darshanType, s
             return;
         }
 
-        if (!isValidPhoneNumber(formData.whatsapp, true)) {
-            toast.error("Please enter a valid WhatsApp / phone number.");
+        if (!isValidMobileNumber(formData.whatsapp, true)) {
+            toast.error("Please enter a valid 10-digit WhatsApp / mobile number.");
             return;
         }
 
@@ -160,7 +161,8 @@ const BookingModal = ({ isOpen, onClose, title, type = "general", darshanType, s
                 message: formData.request
             },
             referredBy: localStorage.getItem("naman_referral_code") || undefined,
-            source: localStorage.getItem("naman_referral_code") ? "referral" : "website"
+            source: localStorage.getItem("naman_referral_code") ? "referral" : "website",
+            ...getBookingAttributionPayload(),
         };
 
         console.log("[Referral Debug] Sending booking with data:", bookingData);
@@ -179,26 +181,9 @@ const BookingModal = ({ isOpen, onClose, title, type = "general", darshanType, s
                 const whatsappLink = `https://api.whatsapp.com/send/?phone=918796973199&text=${encodeURIComponent(message)}&type=phone_number&app_absent=0`;
 
                 onClose();
-                const currentPath = window.location.pathname;
-                let targetUrl = "/thank-you";
-                
-                // If we have a specific service ID/slug, and we are not already on its page, append it
-                const specificSlug = typeof serviceId !== 'undefined' ? serviceId : (typeof slug !== 'undefined' ? slug : null);
-                
-                if (currentPath !== "/" && currentPath !== "") {
-                    if (specificSlug && !currentPath.includes(specificSlug)) {
-                        targetUrl = `${currentPath}/${specificSlug}/thank-you`;
-                    } else {
-                        targetUrl = `${currentPath}/thank-you`;
-                    }
-                } else if (specificSlug) {
-                    targetUrl = `/${specificSlug}/thank-you`;
-                }
-                
-                // Clean up double slashes just in case
-                targetUrl = targetUrl.replace(/\/\//g, '/');
+                const { url: targetUrl, utm } = buildThankYouNavigation(window.location.pathname, serviceId);
                 navigate(targetUrl, {
-                    state: { whatsappLink, returnUrl: window.location.pathname },
+                    state: { whatsappLink, returnUrl: window.location.pathname, serviceName: serviceName || title, utm },
                     replace: true
                 });
                 setFormData({ name: "", whatsapp: "", email: "", date: "", request: "", termsAccepted: true });
@@ -256,9 +241,11 @@ const BookingModal = ({ isOpen, onClose, title, type = "general", darshanType, s
                                     <Input
                                         id="whatsapp"
                                         type="tel"
-                                        placeholder="91XXXXXXXXXX"
+                                        inputMode="numeric"
+                                        maxLength={10}
+                                        placeholder="10-digit WhatsApp number"
                                         value={formData.whatsapp}
-                                        onChange={(e) => setFormData({ ...formData, whatsapp: e.target.value })}
+                                        onChange={(e) => setFormData({ ...formData, whatsapp: sanitizeMobileNumber(e.target.value) })}
                                         className="h-12 border-orange-200 rounded-xl focus:border-orange-500 focus:ring-orange-500 text-base bg-orange-50/30"
                                         required
                                     />

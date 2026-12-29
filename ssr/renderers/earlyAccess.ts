@@ -10,10 +10,10 @@ import { icon } from '../icons.js';
 import { layout } from '../components/layout.js';
 import { buttonClass, cn } from '../ui.js';
 import type { RenderResult } from '../types.js';
+import { ssrAsset } from '../assetManifest.js';
 
-// Vite asset import, pinned to the built content-hashed filename. Vite emits the
-// URL percent-encoded because the source filename contains spaces.
-const HERO_IMAGE = '/assets/ChatGPT%20Image%20Aug%2010_%202026_%2006_47_12%20PM-CY7D7QYW.png';
+// Vite asset import, synced from the Vite manifest after build.
+const HERO_IMAGE = ssrAsset('src/assets/ChatGPT Image Aug 10, 2026, 06_47_12 PM.webp');
 
 const INPUT_BASE =
   'flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-base ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm';

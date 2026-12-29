@@ -11,6 +11,7 @@ import { useCallback } from "react";
 import { getApiUrl, getAuthHeaders } from "@/utils/api";
 import { getLoginUrl } from "@/utils/authRouting";
 import { loadRazorpay } from "@/utils/razorpay";
+import { buildThankYouNavigation } from "@/utils/utm";
 
 const BookNow = () => {
   const { id } = useParams();
@@ -250,12 +251,14 @@ const BookNow = () => {
                 if (verifyData.success) {
                   const serviceLabel = selectedServiceNames ? `Booking for ${selectedServiceNames}` : "Booking";
                   toast.success(`${serviceLabel} placed successfully!`);
-                  navigate("/thank-you", {
+                  const { url: targetUrl, utm } = buildThankYouNavigation(window.location.pathname, null, "/thank-you");
+                  navigate(targetUrl, {
                     state: {
                       whatsappLink: `https://api.whatsapp.com/send/?phone=918796973199&text=${encodeURIComponent(
                         `Namaste 🙏\n\nI have completed the payment for my booking.\n\n*Name:* ${verifyData.order?.name || devoteeName}\n*Booking ID:* ${verifyData.order?._id || data.packageId}\n\nPlease confirm my booking and provide further details.`,
                       )}&type=phone_number&app_absent=0`,
                       returnUrl: `/`,
+                      utm,
                     },
                     replace: true,
                   });

@@ -162,7 +162,11 @@ export const renderBlogDetail = async (
 
   const { processedContent, toc } = extractTocAndProcessContent(blog.content || '');
 
-  const pageTitle = blog.seoTitle || blog.title || 'Naman Darshan Blog';
+  const rawTitle = blog.seoTitle || blog.title || 'Naman Darshan Blog';
+  const pageTitle =
+    blog.title && rawTitle.trim().toLowerCase() === blog.title.trim().toLowerCase()
+      ? `${rawTitle.trim()} | Naman Darshan`
+      : rawTitle;
   const pageDescription = blog.seoDescription || (blog.excerpt ? stripHtmlToText(blog.excerpt) : '') || `Read about ${blog.title} on Naman Darshan.`;
   const keywords = Array.isArray(blog.seoKeywords)
     ? blog.seoKeywords.join(', ')

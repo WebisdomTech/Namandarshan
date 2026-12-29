@@ -33,7 +33,11 @@ const KashiBlog = () => {
     return (
         <div className="min-h-screen bg-slate-50">
             <SEO
+<<<<<<< HEAD
                 title="Kashi: The City of Light & Moksha"
+=======
+                title="Kashi Vishwanath, Ganga Aarti & Moksha Guide | Naman Darshan"
+>>>>>>> beac1847724bdbe3eaeb39f7cab1aadbef64d412
                 description="Read about Kashi: The City of Light & Moksha on Naman Darshan."
             />
             <Header />

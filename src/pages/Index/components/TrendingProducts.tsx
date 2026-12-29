@@ -166,21 +166,24 @@ const TrendingProducts: React.FC = () => {
         {/* Product Cards Responsive Scroller (5 Visible on Desktop) */}
         <div
           ref={scrollRef}
-          className="flex gap-4 sm:gap-5 overflow-x-auto scrollbar-none snap-x snap-mandatory scroll-smooth py-3 px-1 -mx-1"
+          className="flex gap-4 sm:gap-5 overflow-x-auto scrollbar-none scroll-smooth py-3 px-1 -mx-1"
           style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
         >
           {TRENDING_PRODUCTS.map((product) => (
             <div
               key={product.id}
               onClick={() => navigate(`/product/${product.slug}`)}
-              className="snap-start shrink-0 flex-[0_0_82%] sm:flex-[0_0_calc(50%-0.625rem)] md:flex-[0_0_calc(33.333%-0.833rem)] lg:flex-[0_0_calc(25%-0.938rem)] xl:flex-[0_0_calc(20%-1rem)] group bg-white rounded-2xl border border-stone-200/80 shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col justify-between cursor-pointer"
+              className="shrink-0 flex-[0_0_82%] sm:flex-[0_0_calc(50%-0.625rem)] md:flex-[0_0_calc(33.333%-0.833rem)] lg:flex-[0_0_calc(25%-0.938rem)] xl:flex-[0_0_calc(20%-1rem)] group bg-white rounded-2xl border border-stone-200/80 shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col justify-between cursor-pointer"
             >
               {/* Product Image Box */}
               <div className="relative aspect-square overflow-hidden bg-stone-100/60 flex items-center justify-center p-4">
                 <img
                   src={product.image}
                   alt={product.name}
+                  width={400}
+                  height={400}
                   loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
                 />
 
@@ -216,7 +219,7 @@ const TrendingProducts: React.FC = () => {
                     <span>{product.ratingValue}</span>
                   </div>
                   <span className="text-stone-400 text-[11px]">
-                    ({product.reviewCount} reviews)
+                    {`(${product.reviewCount} reviews)`}
                   </span>
                 </div>
 
@@ -225,10 +228,10 @@ const TrendingProducts: React.FC = () => {
                   <div>
                     <div className="flex items-baseline gap-1.5">
                       <span className="font-extrabold text-stone-900 text-lg">
-                        ₹{product.price.toLocaleString("en-IN")}
+                        {`₹${product.price.toLocaleString("en-IN")}`}
                       </span>
                       <span className="text-xs text-stone-400 line-through">
-                        ₹{product.originalPrice.toLocaleString("en-IN")}
+                        {`₹${product.originalPrice.toLocaleString("en-IN")}`}
                       </span>
                     </div>
                   </div>

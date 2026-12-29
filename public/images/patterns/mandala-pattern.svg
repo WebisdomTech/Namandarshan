@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="480" viewBox="0 0 1200 480" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <pattern id="mandala-tile" width="120" height="120" patternUnits="userSpaceOnUse">
+      <g fill="none" stroke="#ffffff" stroke-width="1.2" opacity="0.9">
+        <circle cx="60" cy="60" r="10" />
+        <circle cx="60" cy="60" r="22" stroke-dasharray="4 3" />
+        <circle cx="60" cy="60" r="36" />
+        <circle cx="60" cy="60" r="48" stroke-dasharray="2 4" />
+        <path d="M60 12 C66 26, 66 34, 60 44 C54 34, 54 26, 60 12 Z" />
+        <path d="M60 108 C66 94, 66 86, 60 76 C54 86, 54 94, 60 108 Z" />
+        <path d="M12 60 C26 66, 34 66, 44 60 C34 54, 26 54, 12 60 Z" />
+        <path d="M108 60 C94 66, 86 66, 76 60 C86 54, 94 54, 108 60 Z" />
+        <path d="M26 26 C38 32, 44 38, 49 49 C38 44, 32 38, 26 26 Z" />
+        <path d="M94 26 C82 32, 76 38, 71 49 C82 44, 88 38, 94 26 Z" />
+        <path d="M26 94 C38 88, 44 82, 49 71 C38 76, 32 82, 26 94 Z" />
+        <path d="M94 94 C82 88, 76 82, 71 71 C82 76, 88 82, 94 94 Z" />
+        <circle cx="0" cy="0" r="18" />
+        <circle cx="120" cy="0" r="18" />
+        <circle cx="0" cy="120" r="18" />
+        <circle cx="120" cy="120" r="18" />
+      </g>
+    </pattern>
+  </defs>
+  <rect width="1200" height="480" fill="url(#mandala-tile)" />
+</svg>

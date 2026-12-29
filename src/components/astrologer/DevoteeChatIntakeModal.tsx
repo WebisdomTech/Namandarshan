@@ -6,6 +6,7 @@ import { Label } from "@/components/ui/label";
 import { PanditProfile } from "@/utils/consultationSession";
 import { useAuth } from "@/context/AuthContext";
 import { getApiUrl, getAuthHeaders, readJsonResponse } from "@/utils/api";
+import { normalizePrefilledMobile, sanitizeMobileNumber } from "@/utils/validation";
 import { toast } from "sonner";
 
 interface DevoteeChatIntakeModalProps {
@@ -34,7 +35,7 @@ export const DevoteeChatIntakeModal: React.FC<DevoteeChatIntakeModalProps> = ({
         setName(user.name);
       }
       if (user?.phone || user?.mobile) {
-        setMobile(user.phone || user.mobile || "");
+        setMobile(normalizePrefilledMobile(user.phone || user.mobile));
       }
       setError(null);
     }
@@ -46,11 +47,8 @@ export const DevoteeChatIntakeModal: React.FC<DevoteeChatIntakeModalProps> = ({
   const panditImage = pandit.image || pandit.avatar || "/assets/pandit-assistant.webp";
 
   const handleMobileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const rawVal = e.target.value.replace(/\D/g, ""); // digits only
-    if (rawVal.length <= 10) {
-      setMobile(rawVal);
-      if (error) setError(null);
-    }
+    setMobile(sanitizeMobileNumber(e.target.value));
+    if (error) setError(null);
   };
 
   const handleSubmit = async (e: React.FormEvent) => {

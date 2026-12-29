@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 ﻿import Header from "@/components/layout/Header";
+=======
+import Header from "@/components/layout/Header";
+>>>>>>> beac1847724bdbe3eaeb39f7cab1aadbef64d412
 import SEO from "@/components/SEO";
 import Footer from "@/components/layout/Footer";
 import { Button } from "@/components/ui/button";
@@ -34,7 +38,11 @@ const KedarnathLegend = () => {
     return (
         <div className="min-h-screen bg-slate-50">
             <SEO
+<<<<<<< HEAD
                 title="The Legend of Kedarnath: The Divine Hump & the Pandavas' Redemption"
+=======
+                title="Legend of Kedarnath: History & Pandavas Story | Naman Darshan"
+>>>>>>> beac1847724bdbe3eaeb39f7cab1aadbef64d412
                 description="Read about The Legend of Kedarnath: The Divine Hump & the Pandavas' Redemption on Naman Darshan."
             />
             <Header />

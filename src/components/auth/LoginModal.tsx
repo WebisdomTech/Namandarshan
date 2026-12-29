@@ -9,6 +9,7 @@ import { SafeGoogleLoginButton } from "@/components/common/SafeGoogleLoginButton
 import { Loader2 } from "lucide-react";
 
 import { isGoogleAuthConfigured } from "@/utils/googleAuth";
+import { isValidMobileNumber, sanitizeMobileNumber } from "@/utils/validation";
 
 interface LoginModalProps {
   isOpen: boolean;
@@ -38,6 +39,10 @@ export const LoginModal = ({ isOpen, onClose, onSuccess }: LoginModalProps) => {
     e.preventDefault();
     if (!email || !password || (mode === "signup" && !name)) {
       toast.error("Please fill all required fields");
+      return;
+    }
+    if (mode === "signup" && !isValidMobileNumber(phone, false)) {
+      toast.error("Please enter a valid 10-digit mobile number.");
       return;
     }
     
@@ -114,9 +119,11 @@ export const LoginModal = ({ isOpen, onClose, onSuccess }: LoginModalProps) => {
                 <Input 
                   id="signup-modal-phone" 
                   type="tel"
+                  inputMode="numeric"
+                  maxLength={10}
                   placeholder="10-digit mobile number" 
                   value={phone}
-                  onChange={(e) => setPhone(e.target.value.replace(/\D/g, "").slice(0, 10))}
+                  onChange={(e) => setPhone(sanitizeMobileNumber(e.target.value))}
                   className="h-12 rounded-xl bg-stone-50/50 border-stone-200 focus-visible:ring-orange-500 focus-visible:border-orange-500 transition-all"
                 />
               </div>

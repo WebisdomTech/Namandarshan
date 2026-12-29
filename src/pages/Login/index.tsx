@@ -17,7 +17,7 @@ import { getApiUrl } from "@/utils/api";
 import { toast } from "sonner";
 import { getPostAuthPath } from "@/utils/authRouting";
 import { SafeGoogleLoginButton } from "@/components/common/SafeGoogleLoginButton";
-import { isValidEmail } from "@/utils/validation";
+import { isValidEmail, isValidMobileNumber, sanitizeMobileNumber } from "@/utils/validation";
 
 type RedirectState = { from?: { pathname?: string } | string };
 
@@ -121,6 +121,11 @@ const Login = () => {
         const trimmedEmail = email.trim();
         if (!isValidEmail(trimmedEmail, true)) {
             toast.error("Please enter a valid email address.");
+            return;
+        }
+
+        if (!isValidMobileNumber(signupPhone, false)) {
+            toast.error("Please enter a valid 10-digit mobile number.");
             return;
         }
 
@@ -436,9 +441,11 @@ const Login = () => {
                                                 <Input
                                                     id="signup-phone"
                                                     type="tel"
+                                                    inputMode="numeric"
+                                                    maxLength={10}
                                                     placeholder="10-digit mobile number"
                                                     value={signupPhone}
-                                                    onChange={(e) => setSignupPhone(e.target.value.replace(/\D/g, "").slice(0, 10))}
+                                                    onChange={(e) => setSignupPhone(sanitizeMobileNumber(e.target.value))}
                                                     className="bg-white"
                                                 />
                                             </div>

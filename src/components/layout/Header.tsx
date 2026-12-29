@@ -3,9 +3,6 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Search, Menu, X, User, CreditCard, LogOut, ChevronDown, ShoppingCart } from "lucide-react";
 import namanLogo from "@/assets/naman-header.webp";
-import garland from "@/assets/home-decor/garland.webp";
-import diyaPair from "@/assets/home-decor/diya-pair.webp";
-import navMandala from "@/assets/home-decor/nav-mandala.webp";
 import { useAuth } from "@/context/AuthContext";
 import { useCart } from "@/context/CartContext";
 import { getLoginUrl } from "@/utils/authRouting";
@@ -85,18 +82,10 @@ const Header = () => {
   return (
     <header ref={headerRef} className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md shadow-sm safe-area-top">
       <TopBar />
-      {/* Hanging marigold garlands framing the header (wide screens only, where they clear the logo) */}
-      <img src={garland} alt="" aria-hidden="true" width={86} height={169} className="pointer-events-none select-none hidden min-[1480px]:block absolute z-10 -left-1.5 top-[18px] w-[86px] h-[169px]" />
-      <img src={garland} alt="" aria-hidden="true" width={88} height={173} className="pointer-events-none select-none hidden min-[1480px]:block absolute z-10 -right-0.5 top-[17px] w-[88px] h-[173px]" />
-      {/* Mobile Figma frame: smaller garlands straddling the top bar and logo row */}
-      <img src={garland} alt="" aria-hidden="true" width={28} height={55} className="pointer-events-none select-none md:hidden absolute z-10 left-2 top-[82px] w-[28px] h-[55px]" />
-      <img src={garland} alt="" aria-hidden="true" width={28} height={55} className="pointer-events-none select-none md:hidden absolute z-10 right-4 top-[82px] w-[28px] h-[55px]" />
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16 md:h-20">
           {/* Logo */}
-          <Link to={user?.role === "pandit" || user?.role === "astrologer" ? "/pandit-dashboard" : "/"} className="relative flex flex-col items-center leading-none">
-            {/* Mobile Figma frame: diya pair sitting just right of the logo */}
-            <img src={diyaPair} alt="" aria-hidden="true" width={42} height={22} className="pointer-events-none select-none md:hidden absolute left-full top-5 w-[42px] h-[22px] rounded-[45px] object-cover object-bottom" />
+          <Link to={user?.role === "pandit" || user?.role === "astrologer" ? "/pandit-dashboard" : "/"} className="flex flex-col items-center leading-none w-24 md:w-28 shrink-0">
             {/* Intrinsic size (240x173) lets the browser reserve the box before the
                 image decodes. The height/w-auto classes still control rendered size. */}
             <img src={namanLogo} alt="Naman" width={240} height={173} className="h-10 md:h-14 w-auto object-contain" />
@@ -114,7 +103,7 @@ const Header = () => {
 
 
           {/* Right Actions */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 shrink-0">
             {/* Mobile Search Toggle */}
             <button
               onClick={() => setIsSearchOpen(!isSearchOpen)}
@@ -136,7 +125,7 @@ const Header = () => {
             <div className="hidden md:flex items-center gap-2">
               <Link
                 to="/referral"
-                className="bg-green-600 hover:bg-green-700 text-white font-extrabold py-2 px-6 rounded-full mr-4 transition-all shadow-md hover:shadow-lg animate-pulse"
+                className="bg-green-600 hover:bg-green-700 text-white font-extrabold py-2 px-6 rounded-full mr-4 transition-all shadow-md hover:shadow-lg animate-pulse whitespace-nowrap inline-flex items-center justify-center md:w-[258px]"
               >
                 {/* Join Naman Parivaar */} Spread Sanatan Dharma
               </Link>
@@ -194,16 +183,8 @@ const Header = () => {
       </div>
 
       {/* Secondary Navigation Bar */}
-      <div className="hidden lg:block relative bg-primary text-primary-foreground">
-        {/* Faint mandala accents, clipped to the bar so the Astro dropdown can still overflow */}
-        <div aria-hidden="true" className="pointer-events-none select-none absolute inset-0 overflow-hidden">
-          <img src={navMandala} alt="" width={98} height={95} className="absolute top-1/2 -translate-y-1/2 left-[calc(50%-590px)] w-[98px] h-[95px] object-cover object-bottom" />
-          <img src={navMandala} alt="" width={98} height={95} className="absolute top-1/2 -translate-y-1/2 left-[calc(50%+514px)] w-[98px] h-[95px] object-cover object-bottom" />
-        </div>
-        {/* Diya pairs at either end of the bar */}
-        <img src={diyaPair} alt="" aria-hidden="true" width={78} height={40} className="pointer-events-none select-none hidden xl:block absolute z-10 left-14 top-4 w-[78px] h-10 rounded-[45px] object-cover object-bottom" />
-        <img src={diyaPair} alt="" aria-hidden="true" width={78} height={40} className="pointer-events-none select-none hidden xl:block absolute z-10 right-[52px] top-4 w-[78px] h-10 rounded-[45px] object-cover object-bottom -scale-x-100" />
-        <div className="container relative mx-auto px-4">
+      <div className="hidden lg:block bg-primary text-primary-foreground">
+        <div className="container mx-auto px-4">
           <div className="flex items-center justify-center gap-8 h-12">
             {navLinks.map((link) => {
               const isActive = location.pathname === link.href;

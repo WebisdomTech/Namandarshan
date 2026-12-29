@@ -243,7 +243,10 @@ const Referral = () => {
 
     return (
         <div className="min-h-screen bg-background flex flex-col">
-            <SEO />
+            <SEO
+                title="Spread Sanatan Dharma - Refer & Earn Blessings | Naman Darshan"
+                description="Invite friends and family to Naman Darshan, spread Sanatan Dharma, and earn sacred Prasadam and Chadhava Seva blessings."
+            />
             <Header />
 
             <main className="flex-grow pt-40 md:pt-48 lg:pt-52 pb-16">

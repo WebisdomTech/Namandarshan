@@ -3,7 +3,7 @@ import { BirthDetails } from "@/lib/kundali/kundali";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
-import { isValidEmail } from "@/utils/validation";
+import { isValidEmail, isValidMobileNumber, sanitizeMobileNumber } from "@/utils/validation";
 import { toast } from "sonner";
 
 // All Indian states + major UTs — sorted by region
@@ -139,6 +139,10 @@ export default function BirthDetailsForm({ onGenerate }: BirthDetailsFormProps) 
     }
     if (!isValidEmail(email, false)) {
       toast.error("Please enter a valid email address");
+      return;
+    }
+    if (!isValidMobileNumber(phone, true)) {
+      toast.error("Please enter a valid 10-digit WhatsApp number");
       return;
     }
     onGenerate({
@@ -342,9 +346,11 @@ export default function BirthDetailsForm({ onGenerate }: BirthDetailsFormProps) 
           <Input
             id="phone"
             type="tel"
+            inputMode="numeric"
+            maxLength={10}
             value={phone}
-            onChange={e => setPhone(e.target.value)}
-            placeholder="For WhatsApp report"
+            onChange={e => setPhone(sanitizeMobileNumber(e.target.value))}
+            placeholder="10-digit WhatsApp number"
             required
             className="bg-secondary border-border focus:border-primary focus:ring-primary/20"
           />

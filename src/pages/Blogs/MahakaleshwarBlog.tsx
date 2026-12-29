@@ -33,7 +33,7 @@ const MahakaleshwarBlog = () => {
     return (
         <div className="min-h-screen bg-slate-50">
             <SEO 
-                title="Mahakaleshwar Ujjain: The Lord of Time (Mahakal)"
+                title="Mahakaleshwar Ujjain Jyotirlinga & Aarti Guide | Naman Darshan"
                 description="Experience the divine power of Mahakaleshwar Jyotirlinga in Ujjain. Learn about Bhasma Aarti, the Dakshin-Mukhi idol, and the Mahakal Lok Corridor."
                 image="https://trainyatra.com/assets/images/bus-yatra/mahakaleshwar.jpg"
             />

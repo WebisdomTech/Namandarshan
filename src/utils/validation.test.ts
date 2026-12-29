@@ -1,6 +1,9 @@
 import { describe, it, expect } from "vitest";
 import {
   isValidPhoneNumber,
+  isValidMobileNumber,
+  sanitizeMobileNumber,
+  normalizePrefilledMobile,
   isValidEmail,
   isValidText,
   isValidInteger,
@@ -47,6 +50,50 @@ describe("Validation Utility Tests", () => {
       expect(isValidEmail("user@domain")).toBe(false);
       expect(isValidEmail("user@domain.c")).toBe(false); // Single-char TLD invalid
       expect(isValidEmail("user..name@domain.com")).toBe(false);
+    });
+  });
+
+  describe("10-Digit Mobile Number Validation", () => {
+    it("fails when required mobile is empty", () => {
+      expect(isValidMobileNumber("", true)).toBe(false);
+      expect(isValidMobileNumber("   ", true)).toBe(false);
+      expect(isValidMobileNumber(null, true)).toBe(false);
+      expect(isValidMobileNumber(undefined, true)).toBe(false);
+    });
+
+    it("passes when optional mobile is empty", () => {
+      expect(isValidMobileNumber("", false)).toBe(true);
+      expect(isValidMobileNumber("   ", false)).toBe(true);
+      expect(isValidMobileNumber(null, false)).toBe(true);
+      expect(isValidMobileNumber(undefined, false)).toBe(true);
+    });
+
+    it("accepts strictly 10 numeric digits", () => {
+      expect(isValidMobileNumber("9876543210")).toBe(true);
+      expect(isValidMobileNumber("0123456789")).toBe(true);
+      expect(isValidMobileNumber(" 9876543210 ")).toBe(true);
+    });
+
+    it("rejects numbers shorter or longer than 10 digits or with non-digits", () => {
+      expect(isValidMobileNumber("123456789")).toBe(false); // 9 digits
+      expect(isValidMobileNumber("12345678901")).toBe(false); // 11 digits
+      expect(isValidMobileNumber("+919876543210")).toBe(false); // country code
+      expect(isValidMobileNumber("98765 43210")).toBe(false); // spaces
+      expect(isValidMobileNumber("98765-43210")).toBe(false); // hyphens
+      expect(isValidMobileNumber("98765abc10")).toBe(false); // letters
+    });
+
+    it("sanitizes mobile input to at most 10 digits", () => {
+      expect(sanitizeMobileNumber("98765abc43210")).toBe("9876543210");
+      expect(sanitizeMobileNumber("987654321099")).toBe("9876543210");
+      expect(sanitizeMobileNumber("123-45")).toBe("12345");
+    });
+
+    it("normalizes prefilled mobile numbers by stripping +91 or leading 0", () => {
+      expect(normalizePrefilledMobile("+91 98765 43210")).toBe("9876543210");
+      expect(normalizePrefilledMobile("09876543210")).toBe("9876543210");
+      expect(normalizePrefilledMobile("9876543210")).toBe("9876543210");
+      expect(normalizePrefilledMobile(null)).toBe("");
     });
   });
 

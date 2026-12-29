@@ -15,8 +15,9 @@ import { renderShareGuide } from '../components/shareGuide.js';
 import { buttonClass, cn } from '../ui.js';
 import { DEFAULT_SEO_DESCRIPTION, DEFAULT_SEO_TITLE } from '../components/layout.js';
 import type { RenderResult } from '../types.js';
+import { ssrAsset } from '../assetManifest.js';
 
-const NAMAN_LOGO = '/assets/naman-header-BqC4DKla.webp';
+const NAMAN_LOGO = ssrAsset('src/assets/naman-header.webp');
 const BASE_URL = 'https://namandarshan.com';
 
 const INPUT_BASE =
@@ -552,7 +553,12 @@ export const renderReferral = async (
   </div>`;
 
   return {
-    head: { title: DEFAULT_SEO_TITLE, description: DEFAULT_SEO_DESCRIPTION, canonical },
+    head: {
+      title: 'Spread Sanatan Dharma - Refer & Earn Blessings | Naman Darshan',
+      description:
+        'Invite friends and family to Naman Darshan, spread Sanatan Dharma, and earn sacred Prasadam and Chadhava Seva blessings.',
+      canonical,
+    },
     body,
   };
 };

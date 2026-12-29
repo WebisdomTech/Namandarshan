@@ -17,7 +17,7 @@ export const renderAstroChat = async (
              <div class="flex min-w-0 items-center gap-3">
                 <div class="h-10 w-10 shrink-0 rounded-full bg-gray-200 animate-pulse sm:h-12 sm:w-12"></div>
                 <div class="min-w-0">
-                  <h2 class="truncate text-base font-bold sm:text-lg text-gray-800">Pandit Chat</h2>
+                  <h1 class="truncate text-base font-bold sm:text-lg text-gray-800">Pandit Chat</h1>
                   <p class="text-sm text-gray-400">Loading...</p>
                 </div>
              </div>

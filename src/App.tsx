@@ -23,9 +23,9 @@ import ReferralTracker from "./components/common/ReferralTracker";
 import MetaPixelTracker from "./components/common/MetaPixelTracker";
 import UtmTracker from "./components/common/UtmTracker";
 import Index from "./pages/Index";
+import FloatingActionButtons from "./components/layout/FloatingActionButtons";
 
 // Lazy 
-const FloatingActionButtons = React.lazy(() => import("./components/layout/FloatingActionButtons"));
 const KanwarYatra = React.lazy(() => import("./pages/Yatra/Kanwar Yatra/KanwarYatra"));
 const KanwarYatraRoutes = React.lazy(() => import("./pages/Yatra/Kanwar Yatra/KanwarYatraRoutes"));
 const AtHomeJalabhishek = React.lazy(() => import("./pages/Yatra/Kanwar Yatra/AtHomeJalabhishek"));
@@ -389,9 +389,7 @@ const App = () => {
                           <Sonner />
                           <ScrollToTop />
                           <BackButtonListener />
-                          <Suspense fallback={null}>
-                            <FloatingActionButtons />
-                          </Suspense>
+                          <FloatingActionButtons />
                           <Suspense
                             fallback={
                               <div className="flex h-screen w-screen items-center justify-center">

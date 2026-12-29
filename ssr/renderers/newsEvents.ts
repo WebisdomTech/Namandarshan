@@ -39,7 +39,11 @@ export const renderNewsEventsListing = async (
   );
 
   return {
-    head: { title: DEFAULT_SEO_TITLE, description: DEFAULT_SEO_DESCRIPTION, canonical },
+    head: {
+      title: 'News & Events | Naman Darshan',
+      description: 'Latest news, announcements and devotional events from Naman Darshan.',
+      canonical,
+    },
     body,
     debug: { items: ssrNewsData.length },
   };

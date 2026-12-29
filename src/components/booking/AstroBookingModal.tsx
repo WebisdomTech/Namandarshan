@@ -16,10 +16,13 @@ import {
     formatDateToYYYYMMDD,
     formatTimeToHHMM,
     isValidEmail,
+    isValidMobileNumber,
     normalizeDevoteeEmail,
+    sanitizeMobileNumber,
     validateAppointmentDate,
     validateBirthDateAndTime,
 } from "@/utils/validation";
+import { buildThankYouNavigation, getBookingAttributionPayload } from "@/utils/utm";
 
 interface AstroBookingModalProps {
     isOpen: boolean;
@@ -126,6 +129,16 @@ const AstroBookingModal = ({ isOpen, onClose }: AstroBookingModalProps) => {
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
 
+        if (!formData.name.trim()) {
+            toast.error("Please enter your full name.");
+            return;
+        }
+
+        if (!isValidMobileNumber(formData.phone, true)) {
+            toast.error("Please enter a valid 10-digit mobile number.");
+            return;
+        }
+
         if (!isValidEmail(formData.email, false)) {
             toast.error("Please enter a valid email address.");
             return;
@@ -169,7 +182,8 @@ const AstroBookingModal = ({ isOpen, onClose }: AstroBookingModalProps) => {
                 birthTime: formData.birthTime,
                 birthPlace: formData.birthPlace,
                 appointmentDate: formData.appointmentDate
-            }
+            },
+            ...getBookingAttributionPayload(),
         };
 
         try {
@@ -185,26 +199,9 @@ const AstroBookingModal = ({ isOpen, onClose }: AstroBookingModalProps) => {
 
                 onClose();
 
-                const currentPath = window.location.pathname;
-                let targetUrl = "/thank-you";
-                
-                // If we have a specific service ID/slug, and we are not already on its page, append it
-                const specificSlug = typeof serviceId !== 'undefined' ? serviceId : (typeof slug !== 'undefined' ? slug : null);
-                
-                if (currentPath !== "/" && currentPath !== "") {
-                    if (specificSlug && !currentPath.includes(specificSlug)) {
-                        targetUrl = `${currentPath}/${specificSlug}/thank-you`;
-                    } else {
-                        targetUrl = `${currentPath}/thank-you`;
-                    }
-                } else if (specificSlug) {
-                    targetUrl = `/${specificSlug}/thank-you`;
-                }
-                
-                // Clean up double slashes just in case
-                targetUrl = targetUrl.replace(/\/\//g, '/');
+                const { url: targetUrl, utm } = buildThankYouNavigation(window.location.pathname);
                 navigate(targetUrl, {
-                    state: { whatsappLink, returnUrl: window.location.pathname },
+                    state: { whatsappLink, returnUrl: window.location.pathname, utm },
                     replace: true
                 });
             } else {
@@ -263,9 +260,11 @@ const AstroBookingModal = ({ isOpen, onClose }: AstroBookingModalProps) => {
                                 </div>
                                 <Input
                                     type="tel"
-                                    placeholder="Mobile Number"
+                                    inputMode="numeric"
+                                    maxLength={10}
+                                    placeholder="10-digit mobile number"
                                     value={formData.phone}
-                                    onChange={(e) => handleChange("phone", e.target.value)}
+                                    onChange={(e) => handleChange("phone", sanitizeMobileNumber(e.target.value))}
                                     className="pl-10 h-11 bg-orange-50/50 border-orange-100 focus:border-orange-500 focus:ring-orange-500 rounded-lg"
                                     required
                                 />

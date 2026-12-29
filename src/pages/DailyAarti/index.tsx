@@ -15,6 +15,7 @@ const DailyAarti = () => {
             <Header />
 
             <main className="flex-1 w-full min-h-[600px] md:min-h-[750px] bg-[#111111] overflow-hidden relative">
+                <h1 className="sr-only">Daily Aarti &amp; Live Temple Aarti</h1>
                 {/* Breadcrumbs and Share */}
                 <div className="absolute top-4 left-4 right-4 z-20">
                     <div className="container mx-auto">

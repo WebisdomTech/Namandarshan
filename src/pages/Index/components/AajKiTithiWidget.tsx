@@ -221,22 +221,24 @@ const weekdays = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Frida
 const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
 const AajKiTithiWidget = () => {
-  const [data, setData] = useState<PanchangData | null>(() => {
+  const [data, setData] = useState<PanchangData | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
     try {
       const saved = localStorage.getItem("panchang_today");
       if (saved) {
         const parsed = JSON.parse(saved);
         const todayKey = new Date().toISOString().split('T')[0];
-        if (parsed.date === todayKey) return parsed;
+        if (parsed.date === todayKey) {
+          setData(parsed);
+          setLoading(false);
+        }
       }
     } catch (e) {
       console.error("Error loading panchang from localStorage", e);
     }
-    return null;
-  });
-  const [loading, setLoading] = useState(!data);
 
-  useEffect(() => {
     const fetchData = async () => {
       try {
         const res = await fetch(getApiUrl("/api/panchang/today"));
@@ -275,7 +277,6 @@ const AajKiTithiWidget = () => {
   return (
     <div
       className="w-full relative z-40 bg-gradient-to-r from-orange-50 via-amber-50 to-orange-50 dark:from-orange-950/30 dark:via-amber-950/20 dark:to-orange-950/30 border-y border-orange-200/50 dark:border-orange-800/30"
-      style={{ marginTop: "var(--header-height, 140px)" }}
     >
       <div className="container mx-auto px-4 py-3 md:py-2.5">
         <div className="flex flex-col gap-2 md:flex-row md:items-center md:justify-between md:gap-6">
@@ -295,14 +296,14 @@ const AajKiTithiWidget = () => {
             </div>
             <div className="flex items-center gap-1.5 bg-orange-100 dark:bg-orange-900/40 px-2.5 py-1 rounded-lg md:ml-2">
               <Calendar className="w-3 h-3 text-orange-600 dark:text-orange-400" />
-              <span className="text-xs font-semibold text-orange-800 dark:text-orange-300">
-                {months[monthIndex]} {dateNum} · {weekdays[dayOfWeek]}
+              <span suppressHydrationWarning className="text-xs font-semibold text-orange-800 dark:text-orange-300">
+                {`${months[monthIndex]} ${dateNum} · ${weekdays[dayOfWeek]}`}
               </span>
             </div>
           </div>
 
           {/* Row 2 on mobile / Center on desktop: Key Data */}
-          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-sm">
+          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-sm min-h-[44px] md:min-h-[24px]">
             {hasPanchangData ? (
               <>
                 {tithiName && (
