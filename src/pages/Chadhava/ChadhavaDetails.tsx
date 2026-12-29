@@ -372,7 +372,6 @@ const ChadhavaDetails = () => {
                 isOpen={isModalOpen}
                 onClose={handleClose}
                 selectedOffering={offering}
-                termsContext="chadhava"
             />
 
             <Footer />

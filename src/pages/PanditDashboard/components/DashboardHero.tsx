@@ -1,7 +1,7 @@
 import React from "react";
 import { IndianRupee, MessageCircle, Phone, Star, Clock, ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
-import { DashboardTotals } from "../../../../temple-whisperer-co-77f0e080/shared/types";
+import type { DashboardTotals } from "../index";
 
 interface DashboardHeroProps {
   panditName: string;

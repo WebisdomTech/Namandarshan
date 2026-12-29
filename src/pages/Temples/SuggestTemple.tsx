@@ -529,7 +529,7 @@ const SuggestTemple = () => {
 
                         <div className="flex flex-col gap-3">
                             <Button 
-                                onClick={() => { setLoginPopUp(false); navigate(getLoginUrl(location), { replace: true }); }}
+                                onClick={() => { setShowLoginModal(false); navigate(getLoginUrl(location), { replace: true }); }}
                                 className="w-full h-14 rounded-2xl bg-[#E8530A] hover:bg-[#D44A09] text-white font-black uppercase tracking-widest text-sm shadow-lg shadow-orange-200/50 group transition-all"
                             >
                                 <span className="flex items-center gap-2 group-hover:gap-4 transition-all">

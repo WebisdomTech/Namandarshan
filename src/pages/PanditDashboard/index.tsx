@@ -51,7 +51,7 @@ import { IncomingRequestPopup } from "./components/IncomingRequestPopup";
 
 type RangeOption = "7d" | "30d" | "90d" | "all";
 
-interface DashboardTotals {
+export interface DashboardTotals {
   totalBookings: number;
   callBookings: number;
   chatBookings: number;
